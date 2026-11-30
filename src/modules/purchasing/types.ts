@@ -230,6 +230,36 @@ export interface LagerZeile {
   unterwegs: number
   unter_mindest: boolean
   lagerplatz: string | null
+  /** Einstandspreis (EKP) in Rappen; nur mit Recht «preise» sichtbar. */
+  ekp_rappen: number | null
+  lagerwert_rappen: number | null
+  lagerplatz_bereich: string | null
+  notiz: string | null
+}
+
+/** Fester Lagerplatz (Code wie «S3»), z. B. im Lager Muri. */
+export interface Lagerplatz {
+  id: string
+  lagerort_id: string
+  code: string
+  bereich: string | null
+  beschreibung: string | null
+  hubwagen: string | null
+}
+
+/** Ergebnis von `lager_import` (Probelauf oder übernommen). */
+export interface LagerImportErgebnis {
+  probe: boolean
+  plaetze_neu: number
+  plaetze_geaendert: number
+  artikel_neu: number
+  artikel_vorhanden: number
+  inventur: number
+  bewegungen: number
+  bewegungen_doppelt: number
+  reserviert: number
+  geliefert: number
+  probleme: { blatt: string; zeile: number; text: string; wert: string | null }[]
 }
 
 export interface Lieferant {

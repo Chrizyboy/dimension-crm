@@ -31,10 +31,9 @@ export function MaterialTabelle({
   const [rueckgabe, setRueckgabe] = useState<MaterialZeile | null>(null)
 
   const buchen = (z: MaterialZeile, art: 'reservierung' | 'freigabe' | 'entnahme', menge: number) => {
-    if (!lager || !z.artikel_id) return
-    void aus(() =>
-      lagerBuchen({ art, lagerort_id: lager.id, artikel_id: z.artikel_id ?? '', menge, projekt_material_id: z.id }),
-    )
+    if (!z.artikel_id) return
+    // Ohne Lagerort bucht die Datenbank im Lager am Standort des Projekts (Muri oder Bulle).
+    void aus(() => lagerBuchen({ art, artikel_id: z.artikel_id ?? '', menge, projekt_material_id: z.id }))
   }
 
   return (

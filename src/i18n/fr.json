@@ -5482,7 +5482,14 @@
       "bezeichnung": "Désignation",
       "ohneArtikel": "Sans article, cette ligne ne peut pas être commandée automatiquement.",
       "menge": "Quantité",
-      "einheit": "Unité"
+      "einheit": "Unité",
+      "imLager": "En stock",
+      "frei": "{{menge}} {{einheit}} libre(s)",
+      "platz": "Emplacement {{platz}}",
+      "nichtImLager": "Cet article n’est dans aucun stock.",
+      "reservieren": "Réserver au stock",
+      "reservierenHinweis": "Dans le stock du projet. 0 = ne pas réserver.",
+      "unterMindest": "Attention : ensuite sous le stock minimum à {{lager}}."
     },
     "lager": {
       "artikel": "Article",
@@ -5501,7 +5508,7 @@
       "gezaehlt": "Stock compté",
       "korrekturHinweis": "Négatif pour moins, p. ex. -2",
       "leer": "Le stock est vide",
-      "leerText": "Le stock se crée avec la réception ou avec «Mouvement de stock».",
+      "leerText": "Le stock se crée avec la réception, avec «Mouvement de stock» ou avec «Import».",
       "arten": {
         "eingang": "Entrée",
         "entnahme": "Sortie",
@@ -5515,7 +5522,14 @@
         "reserviert": "Réservés"
       },
       "platz": "Emplacement",
-      "platzHinweis": "Par exemple A-03. La liste de préparation et l’inventaire sont triés ainsi."
+      "platzHinweis": "Code comme S3 ou U1. La liste de préparation et l’inventaire sont triés ainsi.",
+      "ort": "Stock",
+      "ekp": "PA",
+      "lagerwert": "Valeur du stock",
+      "wertTotal": "Valeur totale du stock {{wert}}",
+      "keinPlatz": "Aucun emplacement",
+      "ekpHinweis": "Prix d’achat par unité en CHF, pour la valeur du stock et la planification.",
+      "bemerkung": "Remarque"
     },
     "lieferant": {
       "name": "Nom",
@@ -5719,12 +5733,12 @@
       "buchen_other": "Enregistrer {{count}} écarts"
     },
     "ruest": {
-      "knopf": "Liste de préparation",
-      "titel": "Liste de préparation",
-      "text": "Ce qui part encore du stock vers le chantier, par emplacement. Adapter la quantité, imprimer, puis sortir.",
+      "knopf": "Sortir du stock",
+      "titel": "Sortir du stock",
+      "text": "Ce qui sort du stock pour cette commande, par emplacement. Adapter la quantité (le reste reste en stock), imprimer, puis sortir.",
       "offen": "Restant",
-      "menge": "À sortir",
-      "mengeFuer": "À sortir : {{name}}",
+      "menge": "Sortir",
+      "mengeFuer": "Sortir : {{name}}",
       "geruestet": "Préparé",
       "visum": "Préparé par",
       "drucken": "Imprimer",
@@ -5774,6 +5788,43 @@
         "ersatz": "Remplacement livré",
         "ruecksendung": "Renvoyé",
         "keine": "Aucune"
+      }
+    },
+    "import": {
+      "knopf": "Import",
+      "titel": "Importer le tableau du stock : {{lager}}",
+      "text": "Excel avec les feuilles Articles, Emplacements, Mouvements et Réservations, ou un fichier CSV par feuille. Vous voyez d’abord ce qui change.",
+      "uebernehmen": "Reprendre",
+      "liest": "Lecture …",
+      "waehlen": "Choisir un fichier (.xlsx ou .csv)",
+      "formate": "Plusieurs fichiers CSV possibles à la fois",
+      "probe": "Voici ce qui se passe en reprenant :",
+      "leer": "Aucune feuille connue dans le fichier (Articles, Emplacements, Mouvements, Réservations).",
+      "unlesbar": "Le fichier ne peut pas être lu.",
+      "z": {
+        "plaetze": "Emplacements : {{n}} nouveaux, {{m}} adaptés",
+        "artikel": "Articles : {{n}} nouveaux, {{m}} déjà présents",
+        "inventur": "Inventaire initial : {{n}} articles comptés",
+        "bewegungen": "Mouvements : {{n}} enregistrés, {{m}} déjà présents",
+        "reserviert": "Réservations : {{n}} réservées",
+        "geliefert": "Livrés : {{n}} sortis du stock"
+      },
+      "probleme_one": "{{count}} ligne sera ignorée",
+      "probleme_other": "{{count}} lignes seront ignorées ou sont à vérifier",
+      "blatt": {
+        "artikel": "Articles",
+        "plaetze": "Emplacements",
+        "bewegungen": "Mouvements",
+        "reservierungen": "Réservations"
+      },
+      "zeile": "ligne {{n}}",
+      "problem": {
+        "ohne_bezeichnung": "Nouvel article {{wert}} sans désignation",
+        "lieferant_unbekannt": "Fournisseur «{{wert}}» introuvable",
+        "platz_unbekannt": "L’emplacement {{wert}} n’existe pas encore",
+        "artikel_unbekannt": "Article {{wert}} introuvable",
+        "zu_wenig": "{{wert}} : pas assez en stock",
+        "auftrag_unbekannt": "Commande «{{wert}}» introuvable"
       }
     }
   },

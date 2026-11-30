@@ -1,4 +1,6 @@
-import type { LagerArt, Lagerort, LagerZeile, Lieferant } from '../types'
+import type { Json } from '@/types/datenbank'
+import type { LagerArt, LagerImportErgebnis, Lagerort, Lagerplatz, LagerZeile, Lieferant } from '../types'
+import type { LagerDaten } from '../lib/lagerImport'
 import type { RuestZeile } from '../lib/lagerTypen'
 import { db } from './bestellungen'
 
@@ -11,7 +13,14 @@ export async function ladeLager(): Promise<LagerZeile[]> {
   return data as unknown as LagerZeile[]
 }
 
-/** Aktive Lagerorte (heute nur Bulle). */
+/** Bestand eines Artikels in allen Lagern (frei, Platz, EKP), für die Planung eines Auftrags. */
+export async function ladeLagerFuerArtikel(artikelId: string): Promise<LagerZeile[]> {
+  const { data, error } = await db().from('lager_uebersicht').select('*').eq('artikel_id', artikelId).order('lagerort')
+  if (error) throw error
+  return data as unknown as LagerZeile[]
+}
+
+/** Aktive Lagerorte (Bulle und Muri). */
 export async function ladeLagerorte(): Promise<Lagerort[]> {
   const { data, error } = await db()
     .from('lagerorte')
@@ -26,7 +35,8 @@ export async function ladeLagerorte(): Promise<Lagerort[]> {
 /** Lager buchen: Eingang, Korrektur, Inventur, Reservierung, Freigabe oder Entnahme. */
 export async function lagerBuchen(p: {
   art: LagerArt
-  lagerort_id: string
+  /** Ohne Lagerort nimmt die Datenbank das Lager am Standort des Projekts. */
+  lagerort_id?: string
   artikel_id: string
   menge: number
   projekt_material_id?: string
@@ -108,4 +118,39 @@ export async function inventurBuchen(
   const { data, error } = await db().rpc('inventur_buchen', { p_lagerort: lagerortId, p: zeilen, p_notiz: notiz })
   if (error) throw error
   return data
+}
+
+/** Feste Lagerplätze aller Lager, nach Reihenfolge. */
+export async function ladeLagerplaetze(): Promise<Lagerplatz[]> {
+  const { data, error } = await db()
+    .from('lagerplaetze')
+    .select('id, lagerort_id, code, bereich, beschreibung, hubwagen')
+    .is('geloescht_am', null)
+    .order('reihenfolge')
+    .order('code')
+  if (error) throw error
+  return data
+}
+
+/** Einstandspreis (EKP) eines Artikels setzen, leer = keiner. Nur mit Recht «preise». */
+export async function ekpSetzen(artikelId: string, rappen: number | null): Promise<void> {
+  const { error } = await db().from('artikel').update({ lager_ekp_rappen: rappen }).eq('id', artikelId)
+  if (error) throw error
+}
+
+/** Bemerkung zu einem Artikel im Lager setzen. */
+export async function lagerNotizSetzen(id: string, notiz: string | null): Promise<void> {
+  const { error } = await db().from('lagerbestand').update({ notiz }).eq('id', id)
+  if (error) throw error
+}
+
+/** Lagertabelle importieren; mit `probe` wird nur gezählt (nichts gespeichert). */
+export async function lagerImport(lagerortId: string, daten: LagerDaten, probe: boolean): Promise<LagerImportErgebnis> {
+  const { data, error } = await db().rpc('lager_import', {
+    p_lagerort: lagerortId,
+    p: daten as unknown as Json,
+    p_probe: probe,
+  })
+  if (error) throw error
+  return data as unknown as LagerImportErgebnis
 }

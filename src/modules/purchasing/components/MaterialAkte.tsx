@@ -19,7 +19,7 @@ import { MaterialTabelle } from './MaterialTabelle'
 import { MaterialZeileDialog } from './MaterialZeileDialog'
 import { NeueBestellungDialog } from './NeueBestellungDialog'
 import { RuestlisteDialog } from './RuestlisteDialog'
-import { EINKAUF_ZUSAETZE } from '../lib/zusaetze'
+import { LAGER_PLANUNG } from '../lib/zusaetze'
 
 /**
  * Materialliste eines Projekts: Vorschlag aus Kalkulation oder Offerte, von Hand ergänzen, Deckung je Zeile
@@ -60,7 +60,7 @@ export function MaterialAkte({
   const titel = projekt ? `${projekt.nummer} · ${projekt.kunde}` : t('einkauf.material.titel')
   const fuss = (
     <>
-      {EINKAUF_ZUSAETZE && (
+      {LAGER_PLANUNG && (
         <Button
           variant="ghost"
           disabled={!zeilen.some((z) => z.menge > z.entnommen)}

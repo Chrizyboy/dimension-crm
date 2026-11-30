@@ -1,8 +1,10 @@
 # Modul: Einkauf & Material
 
 **Zweck:** Material je Projekt erfassen (Vorschlag aus Kalkulation oder Offerte), bei den Lieferanten bestellen
-(Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigenes
-Lager nur in Bulle (Bestand, Reservierung je Projekt, Mindestmenge); Lagerorte sind Daten.
+(Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigene
+Lager in Bulle und Muri (Bestand je Lagerplatz, Reservierung je Projekt, Mindestmenge, EKP, Lagerwert); Lagerorte und
+Lagerplätze sind Daten. Lager Muri seit 30.11.2026 (Entscheid 0065): Import der Lagertabelle, Reservieren beim Erfassen,
+Ausbuchen beim Abschluss.
 
 Freigegeben von Chris am 21.10.2026 (ERP-Lückenanalyse, Entscheid 0009), gebaut in Phase 9a (Entscheid 0019),
 vervollständigt am 2.11.2026 (Entscheid 0041): Leitstand, Bestellen je Lieferant (Sammelbestellung), Materialplan
@@ -11,7 +13,7 @@ mit «bestellen bis», Freigabegrenze, Auftragsbestätigung (KI liest Mail/PDF),
 ## Daten
 
 - Besitzt: `projekt_material`, `bestellungen`, `bestellpositionen`, `lagerbestand` (mit `lagerplatz`), `lagerbewegungen`,
-  `lieferanten`, `einkauf_reklamationen`.
+  `lieferanten`, `einkauf_reklamationen`, `lagerplaetze`.
 - Liest: `projekte`, `kalkulationen`, `offerten`, `artikel`, `lieferantenpreise` (Recht `preise`), `lagerorte`.
 - Sichten: `bestellungen_liste` (mit `schritt`, `gefaehrdet`, `projekte`), `projekt_material_stand`, `lager_uebersicht`,
   `einkauf_bedarf` (Bedarf je Lieferant mit `bestellen_bis`), `materialplan` (Deckung je Projekt), `lieferanten_kennzahlen`.
@@ -20,7 +22,7 @@ mit «bestellen bis», Freigabegrenze, Auftragsbestätigung (KI liest Mail/PDF),
   `bestellung_freigeben`, `bestellung_zuruecknehmen`, `bestellung_bestellt`, `bestellung_stornieren`,
   `wareneingang_buchen`, `lager_buchen`, `sammelbestellung`, `bestellung_vorlegen`, `bestellung_ab_erfassen`,
   `bestellung_rechnungen`, `bestellung_rechnung`, `bestellung_mails`, `einkauf_melden` (Zeitplan, stündlich),
-  `lagerplatz_setzen`, `ruestliste`, `projekt_ruesten`, `inventur_buchen`, `reklamation_speichern`; Rückgabe von der
+  `lagerplatz_setzen`, `lager_import`, `ruestliste`, `projekt_ruesten`, `inventur_buchen`, `reklamation_speichern`; Rückgabe von der
   Baustelle über `lager_buchen` mit Art `rueckgabe`.
   Fehler als `einkauf.*`.
 

@@ -1054,6 +1054,7 @@ export type Database = {
           hersteller_gruppe: string | null
           id: string
           kategorie: string
+          lager_ekp_rappen: number | null
           leistung_w: number | null
           marge: number | null
           masse: string | null
@@ -1086,6 +1087,7 @@ export type Database = {
           hersteller_gruppe?: string | null
           id?: string
           kategorie: string
+          lager_ekp_rappen?: number | null
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1117,6 +1119,7 @@ export type Database = {
           hersteller_gruppe?: string | null
           id?: string
           kategorie?: string
+          lager_ekp_rappen?: number | null
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -7413,6 +7416,7 @@ export type Database = {
           lagerplatz: string | null
           menge: number
           mindestmenge: number | null
+          notiz: string | null
           reserviert: number
         }
         ComputedFields: never
@@ -7429,6 +7433,7 @@ export type Database = {
           lagerplatz?: string | null
           menge?: number
           mindestmenge?: number | null
+          notiz?: string | null
           reserviert?: number
         }
         Update: {
@@ -7444,6 +7449,7 @@ export type Database = {
           lagerplatz?: string | null
           menge?: number
           mindestmenge?: number | null
+          notiz?: string | null
           reserviert?: number
         }
         Relationships: [
@@ -7482,6 +7488,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          import_schluessel: string | null
           lagerort_id: string
           menge: number
           notiz: string | null
@@ -7501,6 +7508,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          import_schluessel?: string | null
           lagerort_id: string
           menge: number
           notiz?: string | null
@@ -7519,6 +7527,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          import_schluessel?: string | null
           lagerort_id?: string
           menge?: number
           notiz?: string | null
@@ -7681,6 +7690,63 @@ export type Database = {
             columns: ['standort_id']
             isOneToOne: false
             referencedRelation: 'standorte'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      lagerplaetze: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bereich: string | null
+          beschreibung: string | null
+          code: string
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          hubwagen: string | null
+          id: string
+          lagerort_id: string
+          reihenfolge: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bereich?: string | null
+          beschreibung?: string | null
+          code: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          hubwagen?: string | null
+          id?: string
+          lagerort_id: string
+          reihenfolge?: number
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bereich?: string | null
+          beschreibung?: string | null
+          code?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          hubwagen?: string | null
+          id?: string
+          lagerort_id?: string
+          reihenfolge?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'lagerplaetze_lagerort_id_fkey'
+            columns: ['lagerort_id']
+            isOneToOne: false
+            referencedRelation: 'lagerorte'
             referencedColumns: ['id']
           },
         ]
@@ -17261,6 +17327,7 @@ export type Database = {
           artikel_id: string | null
           artikelnummer: string | null
           einheit: string | null
+          ekp_rappen: number | null
           frei: number | null
           geaendert_am: string | null
           id: string | null
@@ -17268,8 +17335,11 @@ export type Database = {
           lagerort: string | null
           lagerort_id: string | null
           lagerplatz: string | null
+          lagerplatz_bereich: string | null
+          lagerwert_rappen: number | null
           menge: number | null
           mindestmenge: number | null
+          notiz: string | null
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
@@ -20046,6 +20116,7 @@ export type Database = {
       kurs_entscheiden: { Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }; Returns: undefined }
       kurs_speichern: { Args: { p: Json; p_id: string | null }; Returns: string }
       lager_buchen: { Args: { p: Json }; Returns: undefined }
+      lager_import: { Args: { p: Json; p_lagerort: string; p_probe?: boolean }; Returns: Json }
       lager_nachbestellen: { Args: { p_lagerort: string }; Returns: Json }
       lagerplatz_setzen: { Args: { p_artikel: string; p_lagerort: string; p_platz: string }; Returns: undefined }
       lead_anlegen: { Args: { p: Json }; Returns: string }

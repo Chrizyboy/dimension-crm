@@ -1,17 +1,17 @@
 ---
-stand: 2026-11-27
+stand: 2026-11-30
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
 # Achats & matériel
 
-Saisir le matériel par projet, commander chez les fournisseurs (Krannich, Solarmarkt, Tritec, PM Green et d’autres), surveiller les délais de livraison et comptabiliser l’entrée de marchandise. Le stock propre est à Bulle : quantités, réservation par projet et quantités minimales.
+Saisir le matériel par projet, commander chez les fournisseurs (Krannich, Solarmarkt, Tritec, PM Green et d’autres), surveiller les délais de livraison et comptabiliser l’entrée de marchandise. Nos stocks sont à Muri et à Bulle : quantités par emplacement, réservation par commande, stock minimum, prix d’achat et valeur du stock.
 
 ## Qui travaille ici {#wer}
 
 - **Direction de projet** : liste de matériel par projet, proposition de commande, entrée de marchandise.
 - **Avec le droit Prix** : voit les prix d’achat, approuve les commandes.
-- **Stock Bulle** : comptabilise les entrées et sorties et corrige le stock.
+- **Stock Muri et Bulle** : comptabilise les entrées et sorties, fait l’inventaire et corrige le stock.
 
 ## Comment faire {#so}
 
@@ -51,10 +51,35 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 1. Après la livraison, dans la commande, section **Facture fournisseur** : le CRM propose les factures correspondantes d’AbaNinja, avec le montant attendu.
 2. Choisir la facture, **Marquer comme contrôlée**. Si elle diffère nettement (plus de CHF 50 ou 1 %), une note est nécessaire (p. ex. port). La facture est alors aussi contrôlée dans les finances.
 
-### Prendre du matériel au stock
+### Réserver du matériel pour une commande
 
-1. Dans la liste de matériel, à la ligne : **réserver … du stock** ou **sortir … pour le chantier**.
-2. Sans commande : onglet **Stock**, **Comptabiliser le stock** avec entrée, sortie, correction ou inventaire.
+1. Dans la liste de matériel de la commande, **Ligne**, chercher et choisir l’article.
+2. Le CRM montre ce qui est libre à **Muri** et à **Bulle**, avec emplacement et prix d’achat.
+3. Sous **Réserver au stock**, saisir la quantité (proposée : ce qui est libre), **Enregistrer**. La réservation se fait dans le stock du site du projet. Si le stock passe ensuite sous le minimum, un avertissement s’affiche.
+4. Pour une ligne existante, passer par le menu de la ligne : **réserver … du stock** ou **Libérer la réservation**.
+
+### Sortir du stock à la fin
+
+1. Dans la liste de matériel, **Sortir du stock** : liste par emplacement, quantité proposée par position.
+2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer**.
+3. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
+
+### Stock Muri : emplacements, prix d’achat et valeur
+
+1. Onglet **Stock**, choisir en haut **Lager Muri** ou **Lager Bulle**.
+2. La liste montre par article l’emplacement (p. ex. **S3**, rayonnage rails), le stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale.
+3. Cliquer l’article : comptabiliser, minimum, emplacement (choix K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), prix d’achat et remarque.
+4. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
+
+### Importer le tableau du stock
+
+1. Onglet **Stock**, choisir le stock, **Import**.
+2. Choisir l’Excel avec les feuilles **Articles**, **Emplacements**, **Mouvements** et **Réservations** (ou un fichier CSV par feuille).
+3. Le CRM montre d’abord ce qui est nouveau, ce qui sera comptabilisé et quelles lignes ne conviennent pas (p. ex. commande inconnue). **Reprendre**.
+
+### Comptabiliser sans commande
+
+Onglet **Stock**, **Mouvement de stock** avec entrée, sortie, correction ou inventaire.
 
 ### Réapprovisionner le stock
 
@@ -83,7 +108,8 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 ## Règles {#regeln}
 
-- Commandes et prix d’achat seulement avec le droit **Prix**.
+- Commandes, prix d’achat, valeur du stock et import seulement avec le droit **Prix**.
+- Le CRM calcule toujours : stock = inventaire + mouvements, libre = stock − réservé, valeur = stock × prix d’achat.
 - L’e-mail de commande ne part que pour les commandes approuvées.
 - Au-dessus de la limite de validation (par défaut CHF 5'000), seules les personnes définies valident. Limite et personnes : seulement l’administration.
 
@@ -97,7 +123,17 @@ La saisir sous **Fournisseurs** ou à la main dans l’e-mail.
 
 Onglet **Stock**, cliquer l’article, **Comptabiliser le stock** avec le type inventaire et le stock compté ; la correction reste visible dans les mouvements.
 
+### J’importe le tableau du stock une deuxième fois.
+
+C’est possible. Emplacements et articles sont mis à jour, mouvements et réservations ne sont pas comptés deux fois. La quantité d’inventaire ne compte que la première fois ; ensuite, c’est l’**inventaire** du CRM qui compte.
+
+### Où se trouve la commande dans le tableau ?
+
+La colonne **Commande** des mouvements et réservations est le numéro de projet dans le CRM. Sans projet correspondant, la réservation est ignorée.
+
 ## Nouveautés {#neu}
+
+- 30.11.2026 : Stock Muri avec emplacements fixes (K, S, M, E, U, T), prix d’achat et valeur du stock, import du tableau du stock. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
 
 - 27.11.2026: Achats & matériel se trouve sous **Planification** (bascule en haut).
 - 27.11.2026 : Emplacement, inventaire en un passage, liste de préparation, retour du chantier et réclamations sont masqués (jamais convenus).

@@ -5,20 +5,25 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
+import { formatChf, parseChf } from '@/lib/format'
+import { hatRecht } from '@/lib/rechte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
+import { useLagerplaetze } from '../hooks/useEinkauf'
 import { alsZahl, formatMenge } from '../lib/anzeige'
-import { lagerBuchen, lagerplatzSetzen, mindestmengeSetzen } from '../services/lager'
+import { ekpSetzen, lagerBuchen, lagerNotizSetzen, lagerplatzSetzen, mindestmengeSetzen } from '../services/lager'
 import type { ArtikelTreffer, LagerZeile } from '../types'
 import { ArtikelWahl } from './ArtikelWahl'
-import { EINKAUF_ZUSAETZE } from '../lib/zusaetze'
+import { LAGER_PLANUNG } from '../lib/zusaetze'
 
 const ARTEN = ['eingang', 'entnahme', 'korrektur', 'inventur'] as const
 type Art = (typeof ARTEN)[number]
+const KEIN_PLATZ = '–'
 
 /**
  * Lager buchen ohne Bestellung: Eingang, Entnahme, Korrektur (+/−) oder Inventur (gezählter Bestand).
  * Jede Buchung steht als Bewegung im Protokoll. Dazu die Mindestmenge für die Warnung «nachbestellen» und der
- * Lagerplatz (Rüstliste und Inventur sind danach sortiert).
+ * Lagerplatz (Rüstliste und Inventur sind danach sortiert); mit Recht «preise» auch der EKP für den Lagerwert.
  */
 export function LagerBuchenDialog({
   lagerortId,
@@ -37,6 +42,14 @@ export function LagerBuchenDialog({
   const [notiz, setNotiz] = useState('')
   const [mindest, setMindest] = useState(zeile?.mindestmenge === null || !zeile ? '' : formatMenge(zeile.mindestmenge))
   const [platz, setPlatz] = useState(zeile?.lagerplatz ?? '')
+  const [ekp, setEkp] = useState(!zeile || zeile.ekp_rappen === null ? '' : formatChf(zeile.ekp_rappen))
+  const [bemerkung, setBemerkung] = useState(zeile?.notiz ?? '')
+  const ich = useAnmeldung((z) => z.ich)
+  const preise = hatRecht(ich, 'preise')
+  const plaetze = (useLagerplaetze().data ?? []).filter((p) => p.lagerort_id === lagerortId)
+  const e = ekp.trim() === '' ? null : parseChf(ekp)
+  const ekpNeu = zeile !== null && preise && (ekp.trim() === '' || e !== null) && e !== zeile.ekp_rappen
+  const notizNeu = zeile !== null && bemerkung.trim() !== (zeile.notiz ?? '')
   const artikelId = zeile?.artikel_id ?? artikel?.id ?? null
   const platzNeu = zeile !== null && platz.trim() !== (zeile.lagerplatz ?? '')
   const n = alsZahl(menge)
@@ -52,6 +65,8 @@ export function LagerBuchenDialog({
         }
         if (zeile && mindestNeu) await mindestmengeSetzen(zeile.id, mindest.trim() === '' ? null : m)
         if (zeile && platzNeu) await lagerplatzSetzen(lagerortId, zeile.artikel_id, platz)
+        if (zeile && ekpNeu) await ekpSetzen(zeile.artikel_id, e)
+        if (zeile && notizNeu) await lagerNotizSetzen(zeile.id, bemerkung.trim() || null)
       },
       { de: 'Gebucht', fr: 'Enregistré' },
     )
@@ -84,7 +99,7 @@ export function LagerBuchenDialog({
             <Button
               onClick={() => void speichern()}
               laedt={laeuft}
-              disabled={!artikelId || (!buchungGueltig && !mindestNeu && !platzNeu)}
+              disabled={!artikelId || (!buchungGueltig && !mindestNeu && !platzNeu && !ekpNeu && !notizNeu)}
             >
               {t('allgemein.speichern')}
             </Button>
@@ -148,17 +163,55 @@ export function LagerBuchenDialog({
                   }}
                 />
               </Feld>
-              {EINKAUF_ZUSAETZE && (
+              {LAGER_PLANUNG && (
                 <Feld id="lb-platz" label={t('einkauf.lager.platz')} hinweis={t('einkauf.lager.platzHinweis')}>
+                  {plaetze.length > 0 ? (
+                    <Auswahl
+                      id="lb-platz"
+                      value={platz || KEIN_PLATZ}
+                      onValueChange={(w) => {
+                        setPlatz(w === KEIN_PLATZ ? '' : w)
+                      }}
+                      optionen={[
+                        { wert: KEIN_PLATZ, text: t('einkauf.lager.keinPlatz') },
+                        ...plaetze.map((p) => ({
+                          wert: p.code,
+                          text: [p.code, p.beschreibung ?? p.bereich].filter(Boolean).join(' · '),
+                        })),
+                      ]}
+                    />
+                  ) : (
+                    <Input
+                      id="lb-platz"
+                      value={platz}
+                      onChange={(ev) => {
+                        setPlatz(ev.target.value)
+                      }}
+                    />
+                  )}
+                </Feld>
+              )}
+              {preise && (
+                <Feld id="lb-ekp" label={t('einkauf.lager.ekp')} hinweis={t('einkauf.lager.ekpHinweis')}>
                   <Input
-                    id="lb-platz"
-                    value={platz}
-                    onChange={(e) => {
-                      setPlatz(e.target.value)
+                    id="lb-ekp"
+                    inputMode="decimal"
+                    value={ekp}
+                    onChange={(ev) => {
+                      setEkp(ev.target.value)
                     }}
                   />
                 </Feld>
               )}
+              <Feld id="lb-bemerkung" label={t('einkauf.lager.bemerkung')}>
+                <Input
+                  id="lb-bemerkung"
+                  value={bemerkung}
+                  onChange={(ev) => {
+                    setBemerkung(ev.target.value)
+                  }}
+                />
+              </Feld>
             </div>
           )}
         </div>

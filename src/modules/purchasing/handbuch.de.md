@@ -1,17 +1,17 @@
 ---
-stand: 2026-11-27
+stand: 2026-11-30
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
 # Einkauf & Material
 
-Material je Projekt erfassen, bei den Lieferanten bestellen (Krannich, Solarmarkt, Tritec, PM Green und andere), Liefertermine überwachen und den Wareneingang buchen. Das eigene Lager ist in Bulle: Bestand, Reservierung je Projekt und Mindestmengen.
+Material je Projekt erfassen, bei den Lieferanten bestellen (Krannich, Solarmarkt, Tritec, PM Green und andere), Liefertermine überwachen und den Wareneingang buchen. Eigene Lager gibt es in Muri und in Bulle: Bestand je Lagerplatz, Reservierung je Auftrag, Mindestbestand, EKP und Lagerwert.
 
 ## Wer arbeitet hier {#wer}
 
 - **Projektleitung**: Materialliste je Projekt, Bestellvorschlag, Wareneingang.
 - **Mit Recht Preise**: sieht Einkaufspreise, gibt Bestellungen frei.
-- **Lager Bulle**: bucht Eingänge und Entnahmen und korrigiert den Bestand.
+- **Lager Muri und Bulle**: bucht Eingänge und Entnahmen, zählt die Inventur und korrigiert den Bestand.
 
 ## So geht's {#so}
 
@@ -51,10 +51,35 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 1. Nach der Lieferung in der Bestellung, Abschnitt **Lieferantenrechnung**: das CRM schlägt passende Rechnungen aus AbaNinja vor, mit dem erwarteten Betrag.
 2. Rechnung wählen, **Als geprüft markieren**. Weicht sie deutlich ab (mehr als CHF 50 oder 1 %), braucht es eine Notiz (z. B. Fracht). Die Rechnung gilt dann auch in den Finanzen als geprüft.
 
-### Material aus dem Lager nehmen
+### Material für einen Auftrag reservieren
 
-1. In der Materialliste bei der Zeile **… aus dem Lager reservieren** oder **… an die Baustelle ausgeben**.
-2. Ohne Bestellung: Reiter **Lager**, **Lager buchen** mit Eingang, Entnahme, Korrektur oder Inventur.
+1. In der Materialliste des Auftrags **Zeile**, Artikel suchen und wählen.
+2. Das CRM zeigt, was in **Muri** und **Bulle** frei ist, mit Lagerplatz und EKP.
+3. Bei **Aus dem Lager reservieren** die Menge eintragen (vorgeschlagen ist, was frei ist), **Speichern**. Reserviert wird im Lager am Standort des Projekts. Fällt das Lager danach unter den Mindestbestand, steht eine Warnung.
+4. Bei bestehenden Zeilen geht es über das Menü der Zeile: **… aus dem Lager reservieren** oder **Reservierung aufheben**.
+
+### Beim Abschluss ausbuchen
+
+1. In der Materialliste **Ausbuchen**: Liste nach Lagerplatz, Menge je Position vorgeschlagen.
+2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**.
+3. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
+
+### Lager Muri: Lagerplätze, EKP und Lagerwert
+
+1. Reiter **Lager**, oben **Lager Muri** oder **Lager Bulle** wählen.
+2. Die Liste zeigt je Artikel Lagerplatz (z. B. **S3**, Schienenregal), Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total.
+3. Artikel anklicken: buchen, Mindestmenge, Lagerplatz (Auswahl K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), EKP und Bemerkung.
+4. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
+
+### Lagertabelle importieren
+
+1. Reiter **Lager**, Lager wählen, **Import**.
+2. Excel mit den Blättern **Artikel**, **Lagerplätze**, **Bewegungen** und **Reservierungen** wählen (oder je Blatt eine CSV-Datei).
+3. Das CRM zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
+
+### Ohne Auftrag buchen
+
+Reiter **Lager**, **Lager buchen** mit Eingang, Entnahme, Korrektur oder Inventur.
 
 ### Nachbestellen fürs Lager
 
@@ -83,7 +108,8 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ## Regeln {#regeln}
 
-- Bestellungen und Einkaufspreise nur mit Recht **Preise**.
+- Bestellungen, Einkaufspreise, EKP, Lagerwert und der Import nur mit Recht **Preise**.
+- Berechnet wird immer im CRM: Bestand = Inventur + Bewegungen, Frei = Bestand − Reserviert, Lagerwert = Bestand × EKP.
 - Die Bestell-Mail geht nur für freigegebene Bestellungen.
 - Über der Freigabegrenze (Standard CHF 5'000) geben nur die eingestellten Personen frei. Grenze und Personen ändert nur die Administration.
 
@@ -97,7 +123,17 @@ Unter **Lieferanten** eintragen oder in der Mail von Hand eingeben.
 
 Reiter **Lager**, Artikel anklicken, **Lager buchen** mit Art Inventur und dem gezählten Bestand; die Korrektur bleibt in den Lagerbewegungen sichtbar.
 
+### Ich importiere die Lagertabelle ein zweites Mal.
+
+Das geht. Lagerplätze und Artikel werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** im CRM.
+
+### Wo steht der Auftrag in der Tabelle?
+
+Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM. Ohne passendes Projekt wird die Reservierung übersprungen.
+
 ## Neu {#neu}
+
+- 30.11.2026: Lager Muri mit festen Lagerplätzen (K, S, M, E, U, T), EKP und Lagerwert, Import der Lagertabelle. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
 
 - 27.11.2026: Einkauf & Material steht unter **Bauplanung** (oben umschalten).
 - 27.11.2026: Lagerplatz, Inventur in einem Durchgang, Rüstliste, Rückgabe von der Baustelle und Reklamationen sind ausgeblendet (nie so besprochen).
