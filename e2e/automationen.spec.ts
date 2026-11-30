@@ -137,14 +137,15 @@ test('Aufgaben: anlegen, erledigen, unter «Erledigt» wiederfinden', async ({ p
   await dialog.getByRole('button', { name: 'Speichern' }).click()
   await expect(dialog.getByText('Bitte einen Titel eingeben.')).toBeVisible()
   await dialog.getByLabel('Was ist zu tun?').fill(titel)
-  await dialog.getByLabel('Fällig am').fill('2026-12-01')
+  // Fester Tag weit in der Zukunft: «Heute»/«Morgen» zeigen sonst kein Datum.
+  await dialog.getByLabel('Fällig am').fill('2030-12-02')
   await dialog.getByRole('button', { name: 'Speichern' }).click()
   await expect(dialog).toBeHidden()
 
   // Die Liste ist nach Fälligkeit gruppiert (Entscheid 0045), eine Aufgabe ist ein Listeneintrag.
   const zeile = page.getByRole('listitem').filter({ hasText: titel })
   await expect(zeile).toBeVisible()
-  await expect(zeile.getByText('01.12.2026')).toBeVisible()
+  await expect(zeile.getByText('02.12.2030')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   await zeile.getByRole('checkbox', { name: `«${titel}» erledigt` }).click()
   await expect(page.getByRole('listitem').filter({ hasText: titel })).toHaveCount(0)
