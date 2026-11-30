@@ -2,7 +2,9 @@
 
 **Zweck:** Material je Projekt erfassen (Vorschlag aus Kalkulation oder Offerte), bei den Lieferanten bestellen
 (Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigenes
-Lager nur in Bulle (Bestand, Reservierung je Projekt, Mindestmenge); Lagerorte sind Daten.
+Lager in Bulle (Bestand je Lagerplatz, Reservierung je Projekt, Mindestmenge, EKP, Lagerwert); Lagerorte und
+Bereiche sind Daten (Auswahlliste `lagerbereich`), der Platz ist freier Text (Entscheid 0066, 30.11.2026): Import der Lagertabelle, Reservieren beim Erfassen,
+Ausbuchen beim Abschluss.
 
 Freigegeben von Chris am 21.10.2026 (ERP-Lückenanalyse, Entscheid 0009), gebaut in Phase 9a (Entscheid 0019),
 vervollständigt am 2.11.2026 (Entscheid 0041): Leitstand, Bestellen je Lieferant (Sammelbestellung), Materialplan
@@ -20,7 +22,7 @@ mit «bestellen bis», Freigabegrenze, Auftragsbestätigung (KI liest Mail/PDF),
   `bestellung_freigeben`, `bestellung_zuruecknehmen`, `bestellung_bestellt`, `bestellung_stornieren`,
   `wareneingang_buchen`, `lager_buchen`, `sammelbestellung`, `bestellung_vorlegen`, `bestellung_ab_erfassen`,
   `bestellung_rechnungen`, `bestellung_rechnung`, `bestellung_mails`, `einkauf_melden` (Zeitplan, stündlich),
-  `lagerplatz_setzen`, `ruestliste`, `projekt_ruesten`, `inventur_buchen`, `reklamation_speichern`; Rückgabe von der
+  `lagerplatz_setzen`, `lager_import`, `ruestliste`, `projekt_ruesten`, `inventur_buchen`, `reklamation_speichern`; Rückgabe von der
   Baustelle über `lager_buchen` mit Art `rueckgabe`.
   Fehler als `einkauf.*`.
 

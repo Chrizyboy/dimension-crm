@@ -156,11 +156,10 @@ test('Handy: Wareneingang, ohne Reklamationen', async ({ page }) => {
   await expect(akte.getByRole('button', { name: 'Reklamation erfassen' })).toHaveCount(0)
 })
 
-test('Lager: ohne Lagerplatz und Inventur (Entscheid 0061)', async ({ page }) => {
+test('Lager Bulle: Inventur wieder sichtbar (Entscheid 0066)', async ({ page }) => {
   await anmelden(page, 'admin@test.local')
   await page.goto('/#/purchasing?reiter=lager')
   await expect(page.getByRole('button', { name: 'Lager buchen' })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Inventur' })).toHaveCount(0)
-  await expect(page.getByRole('columnheader', { name: 'Lagerplatz' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Inventur' })).toBeVisible()
   expect(await verstoesse(page), 'Lager').toEqual([])
 })

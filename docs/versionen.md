@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.17
+
+- Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert.
+- «Import» übernimmt die Inventur-Zählliste (Bereich, Artikel, Platz, Menge, Einheit, EKP) und zeigt vorher, was passiert.
+- Neue Materialzeile: du siehst, was frei ist, und reservierst gleich. Beim Abschluss «Ausbuchen». Braucht das Cloud-Update.
+
 ## 1.3.16
 
 - Lieferantenrechnungen einfach ins CRM ziehen (Rechnungen › Eingangsrechnungen): das CRM liest Rechnungssteller, Nummer, Betrag, MWST, Fälligkeit, Skonto, IBAN und Leistungsperiode.

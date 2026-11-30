@@ -5494,7 +5494,14 @@
       "bezeichnung": "Bezeichnung",
       "ohneArtikel": "Ohne Artikel kann diese Zeile nicht automatisch bestellt werden.",
       "menge": "Menge",
-      "einheit": "Einheit"
+      "einheit": "Einheit",
+      "imLager": "Im Lager",
+      "frei": "{{menge}} {{einheit}} frei",
+      "platz": "Platz {{platz}}",
+      "nichtImLager": "Dieser Artikel liegt in keinem Lager.",
+      "reservieren": "Aus dem Lager reservieren",
+      "reservierenHinweis": "Im Lager des Projekts. 0 = nicht reservieren.",
+      "unterMindest": "Achtung: danach unter dem Mindestbestand in {{lager}}."
     },
     "lager": {
       "artikel": "Artikel",
@@ -5507,13 +5514,13 @@
       "suche": "Artikel suchen",
       "nachbestellen": "Nachbestellen",
       "buchen": "Lager buchen",
-      "buchenText": "Eingang, Entnahme, Korrektur oder Inventur ohne Bestellung.",
+      "buchenText": "Artikel einräumen oder ausbuchen: Bereich wählen, Platz frei eintragen.",
       "stand": "Bestand {{bestand}} {{einheit}}, davon {{reserviert}} reserviert",
       "art": "Buchung",
       "gezaehlt": "Gezählter Bestand",
       "korrekturHinweis": "Minus für weniger, z. B. -2",
       "leer": "Lager ist leer",
-      "leerText": "Bestand entsteht mit dem Wareneingang oder mit «Lager buchen».",
+      "leerText": "Bestand entsteht mit dem Wareneingang, mit «Lager buchen» oder mit «Import».",
       "arten": {
         "eingang": "Eingang",
         "entnahme": "Entnahme",
@@ -5527,7 +5534,17 @@
         "reserviert": "Reserviert"
       },
       "platz": "Lagerplatz",
-      "platzHinweis": "Zum Beispiel A-03. Rüstliste und Inventur sind danach sortiert."
+      "platzHinweis": "Frei eintragen, z. B. «Regal 2 oben». Rüstliste und Inventur sind danach sortiert.",
+      "ort": "Lager",
+      "ekp": "EKP",
+      "lagerwert": "Lagerwert",
+      "wertTotal": "Lagerwert total {{wert}}",
+      "ekpHinweis": "Einstandspreis je Einheit in CHF, für Lagerwert und Planung.",
+      "bemerkung": "Bemerkung",
+      "bereich": "Bereich",
+      "keinBereich": "Kein Bereich",
+      "neuerArtikel": "Neuen Artikel erfassen",
+      "neu": "Neuer Artikel"
     },
     "lieferant": {
       "name": "Name",
@@ -5731,17 +5748,17 @@
       "buchen_other": "{{count}} Abweichungen buchen"
     },
     "ruest": {
-      "knopf": "Rüstliste",
-      "titel": "Rüstliste",
-      "text": "Was noch aus dem Lager an die Baustelle geht, nach Lagerplatz. Menge anpassen, drucken, dann ausgeben.",
+      "knopf": "Ausbuchen",
+      "titel": "Ausbuchen",
+      "text": "Was für diesen Auftrag aus dem Lager geht, nach Lagerplatz. Menge anpassen (Reste bleiben im Lager), drucken, dann ausbuchen.",
       "offen": "Offen",
-      "menge": "Ausgeben",
-      "mengeFuer": "Ausgeben: {{name}}",
+      "menge": "Ausbuchen",
+      "mengeFuer": "Ausbuchen: {{name}}",
       "geruestet": "Gerüstet",
       "visum": "Gerüstet von",
       "drucken": "Drucken",
-      "ausgeben_one": "{{count}} Position ausgeben",
-      "ausgeben_other": "{{count}} Positionen ausgeben",
+      "ausgeben_one": "{{count}} Position ausbuchen",
+      "ausgeben_other": "{{count}} Positionen ausbuchen",
       "leer": "Nichts zu rüsten",
       "leerText": "Für dieses Projekt liegt nichts mehr im Lager bereit."
     },
@@ -5786,6 +5803,40 @@
         "ersatz": "Ersatz geliefert",
         "ruecksendung": "Zurückgeschickt",
         "keine": "Keine"
+      }
+    },
+    "import": {
+      "knopf": "Import",
+      "titel": "Lagertabelle importieren: {{lager}}",
+      "text": "Excel mit dem Blatt Artikel (Bereich, Artikel, Platz, Menge, Einheit, EKP), zum Beispiel die Inventur-Zählliste. Zuerst siehst du, was sich ändert.",
+      "uebernehmen": "Übernehmen",
+      "liest": "Wird gelesen …",
+      "waehlen": "Datei wählen (.xlsx oder .csv)",
+      "formate": "Mehrere CSV-Dateien gleichzeitig möglich",
+      "probe": "Das passiert beim Übernehmen:",
+      "leer": "In der Datei wurde kein bekanntes Blatt gefunden (Artikel, Lagerplätze, Bewegungen, Reservierungen).",
+      "unlesbar": "Die Datei lässt sich nicht lesen.",
+      "z": {
+        "artikel": "Artikel: {{n}} neu, {{m}} schon vorhanden",
+        "inventur": "Erstinventur: {{n}} Artikel gezählt",
+        "bewegungen": "Bewegungen: {{n}} gebucht, {{m}} schon da",
+        "reserviert": "Reservierungen: {{n}} reserviert",
+        "geliefert": "Geliefert: {{n}} ausgebucht"
+      },
+      "probleme_one": "{{count}} Zeile wird übersprungen",
+      "probleme_other": "{{count}} Zeilen werden übersprungen oder brauchen einen Blick",
+      "blatt": {
+        "artikel": "Artikel",
+        "bewegungen": "Bewegungen",
+        "reservierungen": "Reservierungen"
+      },
+      "zeile": "Zeile {{n}}",
+      "problem": {
+        "ohne_bezeichnung": "Neuer Artikel {{wert}} ohne Bezeichnung",
+        "lieferant_unbekannt": "Lieferant «{{wert}}» nicht gefunden",
+        "artikel_unbekannt": "Artikel {{wert}} nicht gefunden",
+        "zu_wenig": "{{wert}}: im Lager nicht genug",
+        "auftrag_unbekannt": "Auftrag «{{wert}}» nicht gefunden"
       }
     }
   },

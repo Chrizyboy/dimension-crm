@@ -67,14 +67,20 @@ export async function zeileSpeichern(z: {
   menge: number
   einheit: string
   notiz: string | null
-}): Promise<void> {
+}): Promise<string> {
   const { id, ...felder } = z
-  const { error } = id
-    ? await db().from('projekt_material').update(felder).eq('id', id)
-    : await db()
-        .from('projekt_material')
-        .insert({ ...felder, quelle: 'hand', reihenfolge: 1000 })
+  if (id) {
+    const { error } = await db().from('projekt_material').update(felder).eq('id', id)
+    if (error) throw error
+    return id
+  }
+  const { data, error } = await db()
+    .from('projekt_material')
+    .insert({ ...felder, quelle: 'hand', reihenfolge: 1000 })
+    .select('id')
+    .single()
   if (error) throw error
+  return data.id
 }
 
 /** Zeile entfernen (Papierkorb). */
