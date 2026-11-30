@@ -5514,7 +5514,7 @@
       "suche": "Rechercher un article",
       "nachbestellen": "Réapprovisionner",
       "buchen": "Mouvement de stock",
-      "buchenText": "Entrée, sortie, correction ou inventaire sans commande.",
+      "buchenText": "Ranger ou sortir un article : choisir la zone, saisir l’emplacement librement.",
       "stand": "Stock {{bestand}} {{einheit}}, dont {{reserviert}} réservé",
       "art": "Mouvement",
       "gezaehlt": "Stock compté",
@@ -5534,14 +5534,17 @@
         "reserviert": "Réservés"
       },
       "platz": "Emplacement",
-      "platzHinweis": "Code comme S3 ou U1. La liste de préparation et l’inventaire sont triés ainsi.",
+      "platzHinweis": "Texte libre, p. ex. « étagère 2 en haut ». La liste de préparation et l’inventaire sont triés ainsi.",
       "ort": "Stock",
       "ekp": "PA",
       "lagerwert": "Valeur du stock",
       "wertTotal": "Valeur totale du stock {{wert}}",
-      "keinPlatz": "Aucun emplacement",
       "ekpHinweis": "Prix d’achat par unité en CHF, pour la valeur du stock et la planification.",
-      "bemerkung": "Remarque"
+      "bemerkung": "Remarque",
+      "bereich": "Zone",
+      "keinBereich": "Aucune zone",
+      "neuerArtikel": "Saisir un nouvel article",
+      "neu": "Nouvel article"
     },
     "lieferant": {
       "name": "Nom",
@@ -5805,7 +5808,7 @@
     "import": {
       "knopf": "Import",
       "titel": "Importer le tableau du stock : {{lager}}",
-      "text": "Excel avec les feuilles Articles, Emplacements, Mouvements et Réservations, ou un fichier CSV par feuille. Vous voyez d’abord ce qui change.",
+      "text": "Excel avec la feuille Articles (zone, article, emplacement, quantité, unité, prix d’achat), par exemple la liste d’inventaire. Vous voyez d’abord ce qui change.",
       "uebernehmen": "Reprendre",
       "liest": "Lecture …",
       "waehlen": "Choisir un fichier (.xlsx ou .csv)",
@@ -5814,7 +5817,6 @@
       "leer": "Aucune feuille connue dans le fichier (Articles, Emplacements, Mouvements, Réservations).",
       "unlesbar": "Le fichier ne peut pas être lu.",
       "z": {
-        "plaetze": "Emplacements : {{n}} nouveaux, {{m}} adaptés",
         "artikel": "Articles : {{n}} nouveaux, {{m}} déjà présents",
         "inventur": "Inventaire initial : {{n}} articles comptés",
         "bewegungen": "Mouvements : {{n}} enregistrés, {{m}} déjà présents",
@@ -5825,7 +5827,6 @@
       "probleme_other": "{{count}} lignes seront ignorées ou sont à vérifier",
       "blatt": {
         "artikel": "Articles",
-        "plaetze": "Emplacements",
         "bewegungen": "Mouvements",
         "reservierungen": "Réservations"
       },
@@ -5833,7 +5834,6 @@
       "problem": {
         "ohne_bezeichnung": "Nouvel article {{wert}} sans désignation",
         "lieferant_unbekannt": "Fournisseur «{{wert}}» introuvable",
-        "platz_unbekannt": "L’emplacement {{wert}} n’existe pas encore",
         "artikel_unbekannt": "Article {{wert}} introuvable",
         "zu_wenig": "{{wert}} : pas assez en stock",
         "auftrag_unbekannt": "Commande «{{wert}}» introuvable"

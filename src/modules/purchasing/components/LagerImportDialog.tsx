@@ -12,7 +12,7 @@ import { lagerImport } from '../services/lager'
 import type { LagerImportErgebnis } from '../types'
 
 /**
- * Lagertabelle ins Lager übernehmen: Excel mit den Blättern Artikel, Lagerplätze, Bewegungen, Reservierungen
+ * Lagertabelle ins Lager übernehmen: Excel mit dem Blatt Artikel (z. B. die Inventur-Zählliste), dazu Bewegungen, Reservierungen
  * (oder je Blatt eine CSV-Datei). Zuerst ein Probelauf mit Zahlen und Problemzeilen, dann «Übernehmen».
  */
 export function LagerImportDialog({
@@ -50,7 +50,7 @@ export function LagerImportDialog({
       }
       const d = leseLagerdaten(blaetter)
       setDateien(files.map((f) => f.name))
-      if (d.artikel.length + d.plaetze.length + d.bewegungen.length + d.reservierungen.length === 0) {
+      if (d.artikel.length + d.bewegungen.length + d.reservierungen.length === 0) {
         setFehler(t('einkauf.import.leer'))
         return
       }
@@ -76,13 +76,12 @@ export function LagerImportDialog({
 
   const zahlen = probe
     ? [
-        ['plaetze', probe.plaetze_neu, probe.plaetze_geaendert],
         ['artikel', probe.artikel_neu, probe.artikel_vorhanden],
         ['inventur', probe.inventur, null],
         ['bewegungen', probe.bewegungen, probe.bewegungen_doppelt],
         ['reserviert', probe.reserviert, null],
         ['geliefert', probe.geliefert, null],
-      ]
+      ].filter(([art, n, m]) => art === 'artikel' || Number(n) > 0 || Number(m) > 0)
     : []
   return (
     <Dialog

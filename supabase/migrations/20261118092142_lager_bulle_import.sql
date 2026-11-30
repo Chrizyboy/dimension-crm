@@ -11,59 +11,30 @@ alter table public.lagerbewegungen add column if not exists import_schluessel te
 create index if not exists lagerbewegungen_import_idx on public.lagerbewegungen (import_schluessel)
   where import_schluessel is not null;
 
--- Lagerplätze je Lager (Code wie «S3» oder «U1»). Lagerbestand.lagerplatz enthält den Code.
-create table public.lagerplaetze (
-  id           uuid primary key default gen_random_uuid(),
-  lagerort_id  uuid not null references public.lagerorte (id),
-  code         text not null check (code <> ''),
-  bereich      text,
-  beschreibung text,
-  hubwagen     text,
-  reihenfolge  int not null default 0
-);
-select intern.richte_fachtabelle_ein('lagerplaetze');
-create unique index lagerplaetze_code_idx on public.lagerplaetze (lagerort_id, upper(code)) where geloescht_am is null;
+-- Lagerplätze sind nicht fest (Chris 30.11.2026): wer einen Artikel einräumt, wählt den Bereich und schreibt den Platz
+-- frei dazu. Bereiche sind Daten (Auswahlliste «lagerbereich»), der Platz bleibt Text in `lagerbestand.lagerplatz`.
+alter table public.lagerbestand add column if not exists bereich text;
+comment on column public.lagerbestand.bereich is 'Bereich im Lager (Schlüssel aus Auswahlliste «lagerbereich»), Platz frei in lagerplatz.';
 
-insert into public.lagerplaetze (lagerort_id, code, bereich, beschreibung, hubwagen, reihenfolge)
-select lo.id, v.code, v.bereich, v.beschreibung, v.hubwagen, v.r
-  from public.lagerorte lo
-  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'bulle'
- cross join (values
-   ('K1', 'Kabelwand', 'Kabelwand vorne links, Spalte 1', 'nein', 10),
-   ('K2', 'Kabelwand', 'Kabelwand vorne links, Spalte 2', 'nein', 11),
-   ('K3', 'Kabelwand', 'Kabelwand vorne links, Spalte 3', 'nein', 12),
-   ('K4', 'Kabelwand', 'Kabelwand vorne links, Spalte 4', 'nein', 13),
-   ('K5', 'Kabelwand', 'Kabelwand vorne links, Spalte 5', 'nein', 14),
-   ('S1', 'Schienenregal', 'Kragarmregal links, Ebene 1 (unten)', 'nein', 20),
-   ('S2', 'Schienenregal', 'Kragarmregal links, Ebene 2', 'nein', 21),
-   ('S3', 'Schienenregal', 'Kragarmregal links, Ebene 3', 'nein', 22),
-   ('S4', 'Schienenregal', 'Kragarmregal links, Ebene 4', 'nein', 23),
-   ('S5', 'Schienenregal', 'Kragarmregal links, Ebene 5', 'nein', 24),
-   ('S6', 'Schienenregal', 'Kragarmregal links, Ebene 6', 'nein', 25),
-   ('S7', 'Schienenregal', 'Kragarmregal links, Ebene 7 (oben)', 'nein', 26),
-   ('M1', 'Modulpaletten', 'Modulpalette Mitte vorne', 'ja', 30),
-   ('M2', 'Modulpaletten', 'Modulpalette Mitte hinten', 'ja', 31),
-   ('E1', 'Steine', 'Bodenfach Kleinteilregal, am Gangende', 'ja', 40),
-   ('E2', 'Steine', 'Bodenfach Kleinteilregal, neben E1', 'nur wenn M2 leer', 41),
-   ('T1', 'Regal Kleinteile', 'Regal hinten, Ebene 1 über den Steinen', 'nein', 200),
-   ('T2', 'Regal Kleinteile', 'Regal hinten, Ebene 2', 'nein', 201),
-   ('T3', 'Regal Kleinteile', 'Regal hinten, Ebene 3', 'nein', 202),
-   ('T4', 'Regal Kleinteile', 'Regal hinten, Ebene 4', 'nein', 203)
- ) as v(code, bereich, beschreibung, hubwagen, r)
- where lo.geloescht_am is null
-   and not exists (select 1 from public.lagerplaetze p where p.lagerort_id = lo.id and p.geloescht_am is null);
+insert into public.auswahlwerte (liste, schluessel, text_de, text_fr, reihenfolge) values
+  ('lagerbereich', 'kabel', 'Kabel', 'Câbles', 10),
+  ('lagerbereich', 'schienen', 'Schienen', 'Rails', 20),
+  ('lagerbereich', 'paletten', 'Paletten', 'Palettes', 30),
+  ('lagerbereich', 'uk_wr', 'UK / WR', 'Sous-construction / onduleurs', 40),
+  ('lagerbereich', 'kleinteile', 'Kleinteile', 'Petit matériel', 50);
 
--- Regal UK + WR (Chris 30.11.2026): 3 Tablare, je Seite A (vorne) und B (hinten) bis 6 Plätze, Code U<Tablar>-<Seite><Platz>.
-insert into public.lagerplaetze (lagerort_id, code, bereich, beschreibung, hubwagen, reihenfolge)
-select lo.id, format('U%s-%s%s', t, sd, pl), 'Regal UK + WR',
-       format('Regal rechts, Tablar %s (1 = unten), Seite %s, Platz %s', t, sd, pl), 'nein',
-       100 + t * 20 + (case sd when 'A' then 0 else 10 end) + pl
-  from public.lagerorte lo
-  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'bulle'
- cross join generate_series(1, 3) t
- cross join (values ('A'), ('B')) as seite(sd)
- cross join generate_series(1, 6) pl
- where lo.geloescht_am is null;
+/** Bereich aus der Tabelle («UK», «Kabel», «Câbles» …) als Schlüssel der Auswahlliste, sonst der Text selbst. */
+create or replace function intern.lager_bereich(p text) returns text
+language sql stable set search_path = '' as $$
+  select coalesce(
+    (select a.schluessel from public.auswahlwerte a
+      where a.liste = 'lagerbereich' and a.geloescht_am is null
+        and (lower(trim(p)) in (lower(a.schluessel), lower(a.text_de), lower(a.text_fr))
+             or (a.schluessel = 'uk_wr' and lower(trim(p)) ~ '^(uk|wr|unterkonstruktion|wechselrichter)')
+             or (a.schluessel = 'kleinteile' and lower(trim(p)) ~ '^klein'))
+      order by a.reihenfolge limit 1),
+    nullif(trim(p), ''))
+$$;
 
 -- Lager-Übersicht wie bisher, dazu EKP, Lagerwert, Bereich des Lagerplatzes und Bemerkung (am Ende angehängt).
 create or replace view public.lager_uebersicht with (security_invoker = true) as
@@ -80,9 +51,7 @@ select lb.id, lb.lagerort_id, lo.name as lagerort, lb.artikel_id, a.name as arti
        a.lager_ekp_rappen as ekp_rappen,
        case when a.lager_ekp_rappen is not null then round(greatest(lb.menge, 0) * a.lager_ekp_rappen)::bigint end
          as lagerwert_rappen,
-       (select lp.bereich from public.lagerplaetze lp
-         where lp.lagerort_id = lb.lagerort_id and upper(lp.code) = upper(lb.lagerplatz) and lp.geloescht_am is null
-         limit 1) as lagerplatz_bereich,
+       lb.bereich,
        lb.notiz
   from public.lagerbestand lb
   join public.lagerorte lo on lo.id = lb.lagerort_id
@@ -105,11 +74,10 @@ $$;
 
 /**
  * Lagertabelle importieren (nur Recht «preise», weil EKP und Artikel darin stehen).
- * p: {plaetze: [{code, bereich, beschreibung, hubwagen}],
- *     artikel: [{artikelnummer, name, lagerplatz, einheit, ekp_rappen, mindestmenge, kategorie, inventur, lieferant, bemerkung}],
+ * p: {artikel: [{artikelnummer, name, bereich, lagerplatz, einheit, ekp_rappen, mindestmenge, kategorie, inventur, lieferant, bemerkung}],
  *     bewegungen: [{datum, artikelnummer, lagerplatz, auftrag, menge, wer, bemerkung}],
  *     reservierungen: [{auftrag, artikelnummer, menge, datum, status}]}
- * Wiederholbar: Lagerplätze und Artikel werden nachgeführt, die Inventur-Menge nur beim ersten Mal gebucht
+ * Wiederholbar: Artikel, Bereich und Platz werden nachgeführt, die Inventur-Menge nur beim ersten Mal gebucht
  * (danach zählt die Inventur im CRM), Bewegungen nur einmal (Schlüssel aus Datum, Artikel, Auftrag, Menge),
  * Reservierungen nur bis zur Menge der Tabelle. Mit p_probe = true wird nur gezählt, nichts gespeichert.
  * Gibt die Zahlen und eine Liste der Zeilen mit Problemen zurück.
@@ -119,7 +87,6 @@ language plpgsql security invoker set search_path = '' as $$
 declare
   x jsonb;
   i int;
-  v_code text;
   v_nr text;
   v_art public.artikel;
   v_lief uuid;
@@ -131,7 +98,7 @@ declare
   m public.projekt_material;
   v_status text;
   v_fehlt numeric;
-  n jsonb := jsonb_build_object('plaetze_neu', 0, 'plaetze_geaendert', 0, 'artikel_neu', 0, 'artikel_vorhanden', 0,
+  n jsonb := jsonb_build_object('artikel_neu', 0, 'artikel_vorhanden', 0,
                                 'inventur', 0, 'bewegungen', 0, 'bewegungen_doppelt', 0, 'reserviert', 0, 'geliefert', 0);
   v_probleme jsonb := '[]';
 begin
@@ -143,30 +110,6 @@ begin
   end if;
 
   begin
-    -- 1) Lagerplätze
-    i := 0;
-    for x in select * from jsonb_array_elements(coalesce(p -> 'plaetze', '[]')) loop
-      i := i + 1;
-      v_code := upper(trim(coalesce(x ->> 'code', '')));
-      continue when v_code = '';
-      update public.lagerplaetze set
-        bereich = coalesce(nullif(trim(x ->> 'bereich'), ''), bereich),
-        beschreibung = coalesce(nullif(trim(x ->> 'beschreibung'), ''), beschreibung),
-        hubwagen = coalesce(nullif(trim(x ->> 'hubwagen'), ''), hubwagen)
-       where lagerort_id = p_lagerort and upper(code) = v_code and geloescht_am is null
-         and (bereich, beschreibung, hubwagen) is distinct from
-             (coalesce(nullif(trim(x ->> 'bereich'), ''), bereich), coalesce(nullif(trim(x ->> 'beschreibung'), ''), beschreibung),
-              coalesce(nullif(trim(x ->> 'hubwagen'), ''), hubwagen));
-      if found then
-        n := jsonb_set(n, '{plaetze_geaendert}', to_jsonb((n ->> 'plaetze_geaendert')::int + 1));
-      elsif not exists (select 1 from public.lagerplaetze where lagerort_id = p_lagerort and upper(code) = v_code and geloescht_am is null) then
-        insert into public.lagerplaetze (lagerort_id, code, bereich, beschreibung, hubwagen, reihenfolge)
-        values (p_lagerort, v_code, nullif(trim(x ->> 'bereich'), ''), nullif(trim(x ->> 'beschreibung'), ''),
-                nullif(trim(x ->> 'hubwagen'), ''), 1000 + i);
-        n := jsonb_set(n, '{plaetze_neu}', to_jsonb((n ->> 'plaetze_neu')::int + 1));
-      end if;
-    end loop;
-
     -- 2) Artikel: bestehende (gleiche Artikelnummer) behalten Name und Kategorie aus der Preisliste.
     i := 0;
     for x in select * from jsonb_array_elements(coalesce(p -> 'artikel', '[]')) loop
@@ -207,17 +150,12 @@ begin
       end if;
       z := intern.lager_zeile(p_lagerort, v_art.id);
       update public.lagerbestand set
-        lagerplatz = coalesce(nullif(upper(trim(x ->> 'lagerplatz')), ''), lagerplatz),
+        lagerplatz = coalesce(nullif(trim(x ->> 'lagerplatz'), ''), lagerplatz),
+        bereich = coalesce(intern.lager_bereich(x ->> 'bereich'), bereich),
         mindestmenge = case when x ? 'mindestmenge' and nullif(x ->> 'mindestmenge', '') is not null
                             then (x ->> 'mindestmenge')::numeric else mindestmenge end,
         notiz = coalesce(nullif(trim(x ->> 'bemerkung'), ''), notiz)
        where id = z.id;
-      if nullif(trim(x ->> 'lagerplatz'), '') is not null and not exists (
-          select 1 from public.lagerplaetze where lagerort_id = p_lagerort and upper(code) = upper(trim(x ->> 'lagerplatz'))
-             and geloescht_am is null) then
-        v_probleme := v_probleme || jsonb_build_object('blatt', 'artikel', 'zeile', i, 'text', 'platz_unbekannt',
-                                                       'wert', upper(trim(x ->> 'lagerplatz')));
-      end if;
       -- Erstinventur nur, solange für diesen Artikel in diesem Lager noch nichts gebucht ist.
       v_menge := nullif(x ->> 'inventur', '')::numeric;
       if v_menge is not null and v_menge >= 0 and not exists (

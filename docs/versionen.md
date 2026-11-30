@@ -8,8 +8,8 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.17
 
-- Lager Bulle: feste Lagerplätze (K, S, M, E, U, T), EKP und Lagerwert im Reiter Lager.
-- «Import» übernimmt die Lagertabelle (Artikel, Lagerplätze, Bewegungen, Reservierungen) und die Inventur-Zählliste (Platz, Artikel, Menge) und zeigt vorher, was passiert. Regal UK/WR mit 3 Tablaren × 2 Seiten × 6 Plätzen (U1-A1 bis U3-B6).
+- Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert.
+- «Import» übernimmt die Inventur-Zählliste (Bereich, Artikel, Platz, Menge, Einheit, EKP) und zeigt vorher, was passiert.
 - Neue Materialzeile: du siehst, was frei ist, und reservierst gleich. Beim Abschluss «Ausbuchen». Braucht das Cloud-Update.
 
 ## 1.3.16

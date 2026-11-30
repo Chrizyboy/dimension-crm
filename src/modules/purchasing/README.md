@@ -3,7 +3,7 @@
 **Zweck:** Material je Projekt erfassen (Vorschlag aus Kalkulation oder Offerte), bei den Lieferanten bestellen
 (Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigenes
 Lager in Bulle (Bestand je Lagerplatz, Reservierung je Projekt, Mindestmenge, EKP, Lagerwert); Lagerorte und
-Lagerplätze sind Daten. Lagerplätze seit 30.11.2026 (Entscheid 0066): Import der Lagertabelle, Reservieren beim Erfassen,
+Bereiche sind Daten (Auswahlliste `lagerbereich`), der Platz ist freier Text (Entscheid 0066, 30.11.2026): Import der Lagertabelle, Reservieren beim Erfassen,
 Ausbuchen beim Abschluss.
 
 Freigegeben von Chris am 21.10.2026 (ERP-Lückenanalyse, Entscheid 0009), gebaut in Phase 9a (Entscheid 0019),
@@ -13,7 +13,7 @@ mit «bestellen bis», Freigabegrenze, Auftragsbestätigung (KI liest Mail/PDF),
 ## Daten
 
 - Besitzt: `projekt_material`, `bestellungen`, `bestellpositionen`, `lagerbestand` (mit `lagerplatz`), `lagerbewegungen`,
-  `lieferanten`, `einkauf_reklamationen`, `lagerplaetze`.
+  `lieferanten`, `einkauf_reklamationen`.
 - Liest: `projekte`, `kalkulationen`, `offerten`, `artikel`, `lieferantenpreise` (Recht `preise`), `lagerorte`.
 - Sichten: `bestellungen_liste` (mit `schritt`, `gefaehrdet`, `projekte`), `projekt_material_stand`, `lager_uebersicht`,
   `einkauf_bedarf` (Bedarf je Lieferant mit `bestellen_bis`), `materialplan` (Deckung je Projekt), `lieferanten_kennzahlen`.

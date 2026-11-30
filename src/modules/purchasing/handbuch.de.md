@@ -64,17 +64,17 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**.
 3. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
 
-### Lagerplätze, EKP und Lagerwert
+### Artikel einräumen
 
-1. Reiter **Lager**.
-2. Die Liste zeigt je Artikel Lagerplatz (z. B. **S3**, Schienenregal), Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total.
-3. Artikel anklicken: buchen, Mindestmenge, Lagerplatz (Auswahl K1–K5, S1–S7, M1–M2, E1–E2, T1–T4; im Regal UK + WR U1-A1 bis U3-B6 = Tablar 1–3, Seite A/B, Platz 1–6), EKP und Bemerkung.
+1. Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
+2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (z. B. «Regal 2 oben»), mit Recht «Preise» auch den EKP. **Speichern**.
+3. Die Liste zeigt je Artikel Platz und Bereich, Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total. Artikel anklicken, um zu buchen oder Platz, Bereich, Mindestmenge, EKP und Bemerkung zu ändern.
 4. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
 
 ### Lagertabelle importieren
 
 1. Reiter **Lager**, **Import**.
-2. Excel mit den Blättern **Artikel**, **Lagerplätze**, **Bewegungen** und **Reservierungen** wählen (oder je Blatt eine CSV-Datei).
+2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest das CRM auch.
 3. Das CRM zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
 
 ### Ohne Auftrag buchen
@@ -125,7 +125,7 @@ Reiter **Lager**, Artikel anklicken, **Lager buchen** mit Art Inventur und dem g
 
 ### Ich importiere die Lagertabelle ein zweites Mal.
 
-Das geht. Lagerplätze und Artikel werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** im CRM.
+Das geht. Artikel, Bereich und Platz werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** im CRM.
 
 ### Wo steht der Auftrag in der Tabelle?
 
@@ -133,7 +133,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM
 
 ## Neu {#neu}
 
-- 30.11.2026: Lager Bulle mit festen Lagerplätzen (K, S, M, E, U, T), EKP und Lagerwert, Import der Lagertabelle und der Inventur-Zählliste. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
+- 30.11.2026: Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert, Import der Lagertabelle und der Inventur-Zählliste. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
 
 - 27.11.2026: Einkauf & Material steht unter **Bauplanung** (oben umschalten).
 - 27.11.2026: Lagerplatz, Inventur in einem Durchgang, Rüstliste, Rückgabe von der Baustelle und Reklamationen sind ausgeblendet (nie so besprochen).

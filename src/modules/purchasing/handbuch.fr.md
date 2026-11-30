@@ -64,17 +64,17 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer**.
 3. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
 
-### Emplacements, prix d’achat et valeur
+### Ranger un article
 
-1. Onglet **Stock**.
-2. La liste montre par article l’emplacement (p. ex. **S3**, rayonnage rails), le stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale.
-3. Cliquer l’article : comptabiliser, minimum, emplacement (choix K1–K5, S1–S7, M1–M2, E1–E2, T1–T4 ; rayonnage UK + WR U1-A1 à U3-B6 = tablette 1–3, côté A/B, place 1–6), prix d’achat et remarque.
+1. Onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
+2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (p. ex. « étagère 2 en haut »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
+3. La liste montre par article emplacement et zone, stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale. Cliquer l’article pour comptabiliser ou modifier emplacement, zone, minimum, prix d’achat et remarque.
 4. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
 
 ### Importer le tableau du stock
 
-1. Onglet **Stock**, choisir le stock, **Import**.
-2. Choisir l’Excel avec les feuilles **Articles**, **Emplacements**, **Mouvements** et **Réservations** (ou un fichier CSV par feuille).
+1. Onglet **Stock**, **Import**.
+2. Choisir l’Excel avec la feuille **Articles** (zone, article, emplacement, quantité, unité, prix d’achat), p. ex. la liste d’inventaire remplie. Les feuilles **Mouvements** et **Réservations** sont aussi lues.
 3. Le CRM montre d’abord ce qui est nouveau, ce qui sera comptabilisé et quelles lignes ne conviennent pas (p. ex. commande inconnue). **Reprendre**.
 
 ### Comptabiliser sans commande
@@ -125,7 +125,7 @@ Onglet **Stock**, cliquer l’article, **Comptabiliser le stock** avec le type i
 
 ### J’importe le tableau du stock une deuxième fois.
 
-C’est possible. Emplacements et articles sont mis à jour, mouvements et réservations ne sont pas comptés deux fois. La quantité d’inventaire ne compte que la première fois ; ensuite, c’est l’**inventaire** du CRM qui compte.
+C’est possible. Articles, zone et emplacement sont mis à jour, mouvements et réservations ne sont pas comptés deux fois. La quantité d’inventaire ne compte que la première fois ; ensuite, c’est l’**inventaire** du CRM qui compte.
 
 ### Où se trouve la commande dans le tableau ?
 
@@ -133,7 +133,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
-- 30.11.2026 : Stock Bulle avec emplacements fixes (K, S, M, E, U, T), prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
+- 30.11.2026 : Stock Bulle : en rangeant, choisir la zone et saisir l’emplacement librement, saisir les nouveaux articles directement, prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
 
 - 27.11.2026: Achats & matériel se trouve sous **Planification** (bascule en haut).
 - 27.11.2026 : Emplacement, inventaire en un passage, liste de préparation, retour du chantier et réclamations sont masqués (jamais convenus).

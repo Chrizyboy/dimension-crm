@@ -45,10 +45,6 @@ export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled
 export const useLagerorte = () =>
   useQuery({ queryKey: ['einkauf', 'lagerorte'], enabled: an, queryFn: l.ladeLagerorte, staleTime: 30 * 60_000 })
 
-/** Feste Lagerplätze (Codes wie «S3») aller Lager. */
-export const useLagerplaetze = () =>
-  useQuery({ queryKey: ['einkauf', 'lagerplaetze'], enabled: an, queryFn: l.ladeLagerplaetze, staleTime: 5 * 60_000 })
-
 export const useLieferanten = () =>
   useQuery({ queryKey: ['einkauf', 'lieferanten'], enabled: an, queryFn: l.ladeLieferanten })
 

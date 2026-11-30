@@ -6,6 +6,7 @@ import { Filterchips } from '@/components/shared/Filterchips'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatChf } from '@/lib/format'
 import { hatRecht } from '@/lib/rechte'
 import { spaltenHelfer } from '@/lib/tabelle'
@@ -37,7 +38,7 @@ function gemerkt(): string | null {
 }
 
 /**
- * Lager (bei mehreren oben umschalten): Lagerplatz, Bestand, für Projekte reserviert, frei, unterwegs, Mindestmenge,
+ * Lager (bei mehreren oben umschalten): Bereich und Lagerplatz, Bestand, für Projekte reserviert, frei, unterwegs, Mindestmenge,
  * EKP und Lagerwert. Ein Klick öffnet die Buchung; «Nachbestellen» legt Entwürfe für alles unter der Mindestmenge
  * an, «Inventur» zählt alles in einem Durchgang, «Import» übernimmt die bisherige Lagertabelle.
  */
@@ -55,6 +56,7 @@ export function Lager({ onBestellung }: { onBestellung: (id: string) => void }) 
   const [suche, setSuche] = useState('')
   const [buchen, setBuchen] = useState<LagerZeile | 'neu' | null>(null)
   const [inventur, setInventur] = useState(false)
+  const { text: bereichText } = useAuswahl('lagerbereich')
   const imLager = useMemo(
     () => (lager.data ?? []).filter((z) => !lagerort || z.lagerort_id === lagerort.id),
     [lager.data, lagerort],
@@ -90,9 +92,9 @@ export function Lager({ onBestellung }: { onBestellung: (id: string) => void }) 
                 header: t('einkauf.lager.platz'),
                 cell: (c) => (
                   <span className="flex flex-col">
-                    <span className="font-mono text-xs">{c.getValue() || '–'}</span>
-                    {c.row.original.lagerplatz_bereich && (
-                      <span className="text-muted-foreground text-xs">{c.row.original.lagerplatz_bereich}</span>
+                    <span className="text-sm">{c.getValue() || '–'}</span>
+                    {c.row.original.bereich && (
+                      <span className="text-muted-foreground text-xs">{bereichText(c.row.original.bereich)}</span>
                     )}
                   </span>
                 ),
@@ -157,7 +159,7 @@ export function Lager({ onBestellung }: { onBestellung: (id: string) => void }) 
             ]
           : []),
       ]),
-    [t, mitEkp],
+    [t, mitEkp, bereichText],
   )
   const daten = useMemo(() => {
     const s = suche.trim().toLowerCase()

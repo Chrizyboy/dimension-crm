@@ -1,4 +1,4 @@
--- Prüft Lager Bulle (Entscheid 0066): ein Lager mit 56 Lagerplätzen, Reservieren und Ausbuchen im Lager Bulle,
+-- Prüft Lager Bulle (Entscheid 0066): Bereiche als Auswahlliste, Platz frei, Reservieren und Ausbuchen im Lager Bulle,
 -- EKP und Lagerwert, Import der Lagertabelle (Probelauf, Übernehmen,
 -- wiederholbar) und nur mit Recht «preise».
 -- Ausführen: npm run db:test
@@ -17,8 +17,8 @@ insert into public.projekte (id, nummer, kontakt_id, status, standort_id) values
   ('00000000-0000-0000-0000-00000065a0e1', 'PLM-1', '00000000-0000-0000-0000-00000065a0c1', 'auftrag',
    (select id from public.standorte where kuerzel = 'bulle'));
 
-select is((select count(*)::int from public.lagerplaetze p join public.lagerorte lo on lo.id = p.lagerort_id
-            where lo.name = 'Lager Bulle'), 56, 'Lager Bulle mit 56 Lagerplätzen (Regal UK + WR: 3 Tablare × 2 Seiten × 6)');
+select is((select count(*)::int from public.auswahlwerte where liste = 'lagerbereich'), 5,
+  'Fünf Bereiche: Kabel, Schienen, Paletten, UK/WR, Kleinteile');
 select is((select count(*)::int from public.lagerorte where geloescht_am is null), 1, 'Nur ein Lager (Bulle)');
 select is(intern.projekt_lagerort('00000000-0000-0000-0000-00000065a0e1'),
   (select id from public.lagerorte where name = 'Lager Bulle'), 'Reserviert wird im Lager Bulle');
@@ -28,28 +28,27 @@ select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-000000
 
 create temp table t_lm (r jsonb) on commit drop;
 insert into t_lm select public.lager_import((select id from public.lagerorte where name = 'Lager Bulle'), $j${
-  "plaetze": [{"code": "x1", "bereich": "Test", "beschreibung": "Testplatz"}],
   "artikel": [
-    {"artikelnummer": "LM-MOD-1", "name": "Testmodul", "lagerplatz": "M1", "einheit": "Stk", "ekp_rappen": 12000,
+    {"artikelnummer": "LM-MOD-1", "name": "Testmodul", "bereich": "Paletten", "lagerplatz": "M1", "einheit": "Stk", "ekp_rappen": 12000,
      "mindestmenge": 10, "kategorie": "Module", "inventur": 36},
-    {"artikelnummer": "LM-KAB-1", "name": "Testkabel", "lagerplatz": "Z9", "einheit": "m", "inventur": 100}],
+    {"artikelnummer": "LM-KAB-1", "name": "Testkabel", "einheit": "m", "inventur": 100}],
   "bewegungen": [{"datum": "2026-11-20", "artikelnummer": "LM-MOD-1", "menge": -6, "wer": "CR"},
                  {"datum": "2026-11-20", "artikelnummer": "GIBTS-NICHT", "menge": 2}],
   "reservierungen": [{"auftrag": "PLM-1", "artikelnummer": "LM-MOD-1", "menge": 20, "status": "geplant"},
                      {"auftrag": "P-UNBEKANNT", "artikelnummer": "LM-MOD-1", "menge": 1}]}$j$, true);
 select is((select (r ->> 'artikel_neu')::int + (r ->> 'reserviert')::int from t_lm), 3, 'Probelauf zählt Artikel und Reservierung');
-select is((select jsonb_array_length(r -> 'probleme') from t_lm), 3, 'Probelauf meldet Platz, Artikel und Auftrag');
+select is((select jsonb_array_length(r -> 'probleme') from t_lm), 2, 'Probelauf meldet Artikel und Auftrag');
 select is((select count(*)::int from public.artikel where artikelnummer = 'LM-MOD-1'), 0, 'Probelauf speichert nichts');
 
 select lives_ok($$ select public.lager_import((select id from public.lagerorte where name = 'Lager Bulle'), $j${
-  "artikel": [{"artikelnummer": "LM-MOD-1", "name": "Testmodul", "lagerplatz": "m1", "ekp_rappen": 12000,
+  "artikel": [{"artikelnummer": "LM-MOD-1", "name": "Testmodul", "bereich": "UK", "lagerplatz": "Regal 2 oben", "ekp_rappen": 12000,
                "mindestmenge": 10, "kategorie": "Module", "inventur": 36}],
   "bewegungen": [{"datum": "2026-11-20", "artikelnummer": "LM-MOD-1", "menge": -6, "wer": "CR"}],
   "reservierungen": [{"auftrag": "PLM-1", "artikelnummer": "LM-MOD-1", "menge": 20, "status": "geplant"}]}$j$, false) $$,
   'Import übernommen');
-select is((select row(menge, reserviert, frei, lagerplatz, lagerplatz_bereich, ekp_rappen, lagerwert_rappen)::text
+select is((select row(menge, reserviert, frei, lagerplatz, bereich, ekp_rappen, lagerwert_rappen)::text
              from public.lager_uebersicht where artikelnummer = 'LM-MOD-1'),
-  '(30.000,20.000,10.000,M1,Modulpaletten,12000,360000)', 'Bestand = Inventur + Bewegungen, Lagerwert = Bestand × EKP');
+  '(30.000,20.000,10.000,"Regal 2 oben",uk_wr,12000,360000)', 'Bestand = Inventur + Bewegungen, Lagerwert = Bestand × EKP');
 select is((select kategorie from public.artikel where artikelnummer = 'LM-MOD-1'), 'module', 'Kategorie aus der Tabelle');
 
 select is((select (r ->> 'bewegungen_doppelt')::int + (r ->> 'inventur')::int * 10 + (r ->> 'reserviert')::int * 100

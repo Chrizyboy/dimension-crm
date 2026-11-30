@@ -5514,7 +5514,7 @@
       "suche": "Artikel suchen",
       "nachbestellen": "Nachbestellen",
       "buchen": "Lager buchen",
-      "buchenText": "Eingang, Entnahme, Korrektur oder Inventur ohne Bestellung.",
+      "buchenText": "Artikel einräumen oder ausbuchen: Bereich wählen, Platz frei eintragen.",
       "stand": "Bestand {{bestand}} {{einheit}}, davon {{reserviert}} reserviert",
       "art": "Buchung",
       "gezaehlt": "Gezählter Bestand",
@@ -5534,14 +5534,17 @@
         "reserviert": "Reserviert"
       },
       "platz": "Lagerplatz",
-      "platzHinweis": "Code wie S3 oder U1. Rüstliste und Inventur sind danach sortiert.",
+      "platzHinweis": "Frei eintragen, z. B. «Regal 2 oben». Rüstliste und Inventur sind danach sortiert.",
       "ort": "Lager",
       "ekp": "EKP",
       "lagerwert": "Lagerwert",
       "wertTotal": "Lagerwert total {{wert}}",
-      "keinPlatz": "Kein Lagerplatz",
       "ekpHinweis": "Einstandspreis je Einheit in CHF, für Lagerwert und Planung.",
-      "bemerkung": "Bemerkung"
+      "bemerkung": "Bemerkung",
+      "bereich": "Bereich",
+      "keinBereich": "Kein Bereich",
+      "neuerArtikel": "Neuen Artikel erfassen",
+      "neu": "Neuer Artikel"
     },
     "lieferant": {
       "name": "Name",
@@ -5805,7 +5808,7 @@
     "import": {
       "knopf": "Import",
       "titel": "Lagertabelle importieren: {{lager}}",
-      "text": "Excel mit den Blättern Artikel, Lagerplätze, Bewegungen und Reservierungen, oder je Blatt eine CSV-Datei. Zuerst siehst du, was sich ändert.",
+      "text": "Excel mit dem Blatt Artikel (Bereich, Artikel, Platz, Menge, Einheit, EKP), zum Beispiel die Inventur-Zählliste. Zuerst siehst du, was sich ändert.",
       "uebernehmen": "Übernehmen",
       "liest": "Wird gelesen …",
       "waehlen": "Datei wählen (.xlsx oder .csv)",
@@ -5814,7 +5817,6 @@
       "leer": "In der Datei wurde kein bekanntes Blatt gefunden (Artikel, Lagerplätze, Bewegungen, Reservierungen).",
       "unlesbar": "Die Datei lässt sich nicht lesen.",
       "z": {
-        "plaetze": "Lagerplätze: {{n}} neu, {{m}} angepasst",
         "artikel": "Artikel: {{n}} neu, {{m}} schon vorhanden",
         "inventur": "Erstinventur: {{n}} Artikel gezählt",
         "bewegungen": "Bewegungen: {{n}} gebucht, {{m}} schon da",
@@ -5825,7 +5827,6 @@
       "probleme_other": "{{count}} Zeilen werden übersprungen oder brauchen einen Blick",
       "blatt": {
         "artikel": "Artikel",
-        "plaetze": "Lagerplätze",
         "bewegungen": "Bewegungen",
         "reservierungen": "Reservierungen"
       },
@@ -5833,7 +5834,6 @@
       "problem": {
         "ohne_bezeichnung": "Neuer Artikel {{wert}} ohne Bezeichnung",
         "lieferant_unbekannt": "Lieferant «{{wert}}» nicht gefunden",
-        "platz_unbekannt": "Lagerplatz {{wert}} gibt es noch nicht",
         "artikel_unbekannt": "Artikel {{wert}} nicht gefunden",
         "zu_wenig": "{{wert}}: im Lager nicht genug",
         "auftrag_unbekannt": "Auftrag «{{wert}}» nicht gefunden"

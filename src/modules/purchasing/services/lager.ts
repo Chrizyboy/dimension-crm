@@ -1,5 +1,5 @@
 import type { Json } from '@/types/datenbank'
-import type { LagerArt, LagerImportErgebnis, Lagerort, Lagerplatz, LagerZeile, Lieferant } from '../types'
+import type { LagerArt, LagerImportErgebnis, Lagerort, LagerZeile, Lieferant } from '../types'
 import type { LagerDaten } from '../lib/lagerImport'
 import type { RuestZeile } from '../lib/lagerTypen'
 import { db } from './bestellungen'
@@ -82,7 +82,7 @@ export async function lieferantSpeichern(l: Omit<Lieferant, 'id'> & { id?: strin
   if (error) throw error
 }
 
-/** Lagerplatz eines Artikels setzen (z. B. «A-03»), leer = keiner. */
+/** Lagerplatz eines Artikels setzen (freier Text wie «Regal 2 oben»), leer = keiner. */
 export async function lagerplatzSetzen(lagerortId: string, artikelId: string, platz: string): Promise<void> {
   const { error } = await db().rpc('lagerplatz_setzen', {
     p_lagerort: lagerortId,
@@ -120,18 +120,6 @@ export async function inventurBuchen(
   return data
 }
 
-/** Feste Lagerplätze aller Lager, nach Reihenfolge. */
-export async function ladeLagerplaetze(): Promise<Lagerplatz[]> {
-  const { data, error } = await db()
-    .from('lagerplaetze')
-    .select('id, lagerort_id, code, bereich, beschreibung, hubwagen')
-    .is('geloescht_am', null)
-    .order('reihenfolge')
-    .order('code')
-  if (error) throw error
-  return data
-}
-
 /** Einstandspreis (EKP) eines Artikels setzen, leer = keiner. Nur mit Recht «preise». */
 export async function ekpSetzen(artikelId: string, rappen: number | null): Promise<void> {
   const { error } = await db().from('artikel').update({ lager_ekp_rappen: rappen }).eq('id', artikelId)
@@ -141,6 +129,17 @@ export async function ekpSetzen(artikelId: string, rappen: number | null): Promi
 /** Bemerkung zu einem Artikel im Lager setzen. */
 export async function lagerNotizSetzen(id: string, notiz: string | null): Promise<void> {
   const { error } = await db().from('lagerbestand').update({ notiz }).eq('id', id)
+  if (error) throw error
+}
+
+/** Bereich eines Artikels im Lager setzen (Schlüssel aus «lagerbereich»), leer = keiner. */
+export async function lagerBereichSetzen(lagerortId: string, artikelId: string, bereich: string | null): Promise<void> {
+  const { error } = await db()
+    .from('lagerbestand')
+    .update({ bereich })
+    .eq('lagerort_id', lagerortId)
+    .eq('artikel_id', artikelId)
+    .is('geloescht_am', null)
   if (error) throw error
 }
 

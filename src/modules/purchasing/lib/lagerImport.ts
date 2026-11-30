@@ -1,5 +1,5 @@
 /**
- * Lagertabelle lesen (Excel mit den Blättern Artikel, Lagerplätze, Bewegungen, Reservierungen oder je Blatt eine
+ * Lagertabelle lesen (Excel mit den Blättern Artikel, Bewegungen, Reservierungen oder je Blatt eine
  * CSV-Datei) und in die Form von `lager_import` bringen. Berechnete Spalten (Bestand, Verfügbar, Reserviert,
  * Lagerwert, Status) werden nicht gelesen, die rechnet das CRM selbst.
  */
@@ -10,6 +10,7 @@ export type Blatt = readonly (readonly Zelle[])[]
 export interface ArtikelZeile {
   artikelnummer: string
   name: string
+  bereich: string
   lagerplatz: string
   einheit: string
   ekp_rappen: number | null
@@ -18,12 +19,6 @@ export interface ArtikelZeile {
   inventur: number | null
   lieferant: string
   bemerkung: string
-}
-export interface PlatzZeile {
-  code: string
-  bereich: string
-  beschreibung: string
-  hubwagen: string
 }
 export interface BewegungZeile {
   datum: string | null
@@ -43,7 +38,6 @@ export interface ReservierungZeile {
 }
 export interface LagerDaten {
   artikel: ArtikelZeile[]
-  plaetze: PlatzZeile[]
   bewegungen: BewegungZeile[]
   reservierungen: ReservierungZeile[]
 }
@@ -54,6 +48,7 @@ const SPALTEN = {
   artikel: {
     artikelnummer: /^(artikel\s*nr|artikelnummer|art\s*nr|no\s*article|ref)/,
     name: /^(bezeichnung|designation|désignation|name|artikel$)/,
+    bereich: /^(bereich|zone|secteur)/,
     lagerplatz: /^(lagerplatz|platz|emplacement)/,
     einheit: /^(einheit|unite|unité)/,
     ekp: /^(ekp|einkauf|prix\s*d\s*achat|pa\b)/,
@@ -62,12 +57,6 @@ const SPALTEN = {
     inventur: /^(inventur|inventaire|menge|quantite|quantité)/,
     lieferant: /^(lieferant|fournisseur)/,
     bemerkung: /^(bemerkung|remarque|notiz|note)/,
-  },
-  plaetze: {
-    code: /^(code|platz|lagerplatz|emplacement)/,
-    bereich: /^(bereich|zone|secteur)/,
-    beschreibung: /^(beschreibung|description)/,
-    hubwagen: /^(hubwagen|transpalette)/,
   },
   bewegungen: {
     datum: /^(datum|date)/,
@@ -90,7 +79,6 @@ const SPALTEN = {
 /** Blattnamen (DE/FR); sonst entscheidet die Kopfzeile. */
 const BLATTNAMEN: Record<BlattArt, RegExp> = {
   artikel: /^(artikel|articles?)/,
-  plaetze: /^(lagerpl|emplacements?|platz)/,
   bewegungen: /^(beweg|mouvements?)/,
   reservierungen: /^(reserv|réserv)/,
 }
@@ -155,7 +143,6 @@ export function blattArt(name: string, kopf: readonly Zelle[]): BlattArt | null 
   if (hat('reservierungen', ['auftrag', 'artikelnummer', 'menge', 'status'])) return 'reservierungen'
   if (hat('bewegungen', ['datum', 'artikelnummer', 'menge'])) return 'bewegungen'
   if (hat('artikel', ['artikelnummer', 'name'])) return 'artikel'
-  if (hat('plaetze', ['code', 'bereich'])) return 'plaetze'
   return null
 }
 
@@ -181,7 +168,8 @@ export function leseBlatt(art: BlattArt, blatt: Blatt): LagerDaten[BlattArt] {
           return {
             artikelnummer: text(w(r, 'artikelnummer')),
             name: text(w(r, 'name')),
-            lagerplatz: text(w(r, 'lagerplatz')).toUpperCase(),
+            bereich: text(w(r, 'bereich')),
+            lagerplatz: text(w(r, 'lagerplatz')),
             einheit: text(w(r, 'einheit')),
             ekp_rappen: ekp === null ? null : Math.round(ekp * 100),
             mindestmenge: zahl(w(r, 'mindestmenge')),
@@ -192,21 +180,12 @@ export function leseBlatt(art: BlattArt, blatt: Blatt): LagerDaten[BlattArt] {
           }
         })
         .filter((a) => a.artikelnummer || a.name)
-    case 'plaetze':
-      return zellen
-        .map((r) => ({
-          code: text(w(r, 'code')).toUpperCase(),
-          bereich: text(w(r, 'bereich')),
-          beschreibung: text(w(r, 'beschreibung')),
-          hubwagen: text(w(r, 'hubwagen')),
-        }))
-        .filter((p) => p.code)
     case 'bewegungen':
       return zellen
         .map((r) => ({
           datum: datum(w(r, 'datum')),
           artikelnummer: text(w(r, 'artikelnummer')),
-          lagerplatz: text(w(r, 'lagerplatz')).toUpperCase(),
+          lagerplatz: text(w(r, 'lagerplatz')),
           auftrag: text(w(r, 'auftrag')),
           menge: zahl(w(r, 'menge')),
           wer: text(w(r, 'wer')),
@@ -228,7 +207,7 @@ export function leseBlatt(art: BlattArt, blatt: Blatt): LagerDaten[BlattArt] {
 
 /** Alle Blätter (Excel) oder Dateien (CSV) zusammenführen. Unbekannte Blätter werden übersprungen. */
 export function leseLagerdaten(blaetter: { name: string; daten: Blatt }[]): LagerDaten {
-  const aus: LagerDaten = { artikel: [], plaetze: [], bewegungen: [], reservierungen: [] }
+  const aus: LagerDaten = { artikel: [], bewegungen: [], reservierungen: [] }
   for (const b of blaetter) {
     const kopf = b.daten.slice(0, 10).find((r) => r.some((c) => text(c) !== '')) ?? []
     const art = blattArt(b.name, kopf)

@@ -15,10 +15,13 @@ export function ArtikelWahl({
   id,
   onWahl,
   onFrei,
+  freiText,
 }: {
   id: string
   onWahl: (a: ArtikelTreffer) => void
   onFrei: (text: string) => void
+  /** Beschriftung des Knopfs, wenn nichts gefunden wird (Standard «Als freie Position»). */
+  freiText?: string
 }) {
   const { t } = useTranslation()
   const [text, setText] = useState('')
@@ -105,7 +108,7 @@ export function ArtikelWahl({
             }}
           >
             <Plus />
-            {t('einkauf.freiePosition')}
+            {freiText ?? t('einkauf.freiePosition')}
           </Button>
         </div>
       )}
