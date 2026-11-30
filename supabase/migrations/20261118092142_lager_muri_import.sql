@@ -87,18 +87,25 @@ select lo.id, v.code, v.bereich, v.beschreibung, v.hubwagen, v.r
    ('M2', 'Modulpaletten', 'Modulpalette Mitte hinten', 'ja', 31),
    ('E1', 'Steine', 'Bodenfach Kleinteilregal, am Gangende', 'ja', 40),
    ('E2', 'Steine', 'Bodenfach Kleinteilregal, neben E1', 'nur wenn M2 leer', 41),
-   ('U1', 'Regal UK + WR', 'Regal rechts, Ebene 1 (Wechselrichter)', 'nein', 50),
-   ('U2', 'Regal UK + WR', 'Regal rechts, Ebene 2 (Wechselrichter)', 'nein', 51),
-   ('U3', 'Regal UK + WR', 'Regal rechts, Ebene 3 (Unterkonstruktion)', 'nein', 52),
-   ('U4', 'Regal UK + WR', 'Regal rechts, Ebene 4 (Unterkonstruktion)', 'nein', 53),
-   ('U5', 'Regal UK + WR', 'Regal rechts, Ebene 5 (Unterkonstruktion)', 'nein', 54),
-   ('T1', 'Regal Kleinteile', 'Regal hinten, Ebene 1 über den Steinen', 'nein', 60),
-   ('T2', 'Regal Kleinteile', 'Regal hinten, Ebene 2', 'nein', 61),
-   ('T3', 'Regal Kleinteile', 'Regal hinten, Ebene 3', 'nein', 62),
-   ('T4', 'Regal Kleinteile', 'Regal hinten, Ebene 4', 'nein', 63)
+   ('T1', 'Regal Kleinteile', 'Regal hinten, Ebene 1 über den Steinen', 'nein', 200),
+   ('T2', 'Regal Kleinteile', 'Regal hinten, Ebene 2', 'nein', 201),
+   ('T3', 'Regal Kleinteile', 'Regal hinten, Ebene 3', 'nein', 202),
+   ('T4', 'Regal Kleinteile', 'Regal hinten, Ebene 4', 'nein', 203)
  ) as v(code, bereich, beschreibung, hubwagen, r)
  where lo.geloescht_am is null
    and not exists (select 1 from public.lagerplaetze p where p.lagerort_id = lo.id and p.geloescht_am is null);
+
+-- Regal UK + WR (Chris 30.11.2026): 3 Tablare, je Seite A (vorne) und B (hinten) bis 6 Plätze, Code U<Tablar>-<Seite><Platz>.
+insert into public.lagerplaetze (lagerort_id, code, bereich, beschreibung, hubwagen, reihenfolge)
+select lo.id, format('U%s-%s%s', t, sd, pl), 'Regal UK + WR',
+       format('Regal rechts, Tablar %s (1 = unten), Seite %s, Platz %s', t, sd, pl), 'nein',
+       100 + t * 20 + (case sd when 'A' then 0 else 10 end) + pl
+  from public.lagerorte lo
+  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'muri'
+ cross join generate_series(1, 3) t
+ cross join (values ('A'), ('B')) as seite(sd)
+ cross join generate_series(1, 6) pl
+ where lo.geloescht_am is null;
 
 -- Lager-Übersicht wie bisher, dazu EKP, Lagerwert, Bereich des Lagerplatzes und Bemerkung (am Ende angehängt).
 create or replace view public.lager_uebersicht with (security_invoker = true) as

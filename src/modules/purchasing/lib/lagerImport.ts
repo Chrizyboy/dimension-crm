@@ -59,7 +59,7 @@ const SPALTEN = {
     ekp: /^(ekp|einkauf|prix\s*d\s*achat|pa\b)/,
     mindestmenge: /^(mindest|stock\s*min|minimum)/,
     kategorie: /^(kategorie|categorie|catégorie)/,
-    inventur: /^(inventur|inventaire)/,
+    inventur: /^(inventur|inventaire|menge|quantite|quantité)/,
     lieferant: /^(lieferant|fournisseur)/,
     bemerkung: /^(bemerkung|remarque|notiz|note)/,
   },

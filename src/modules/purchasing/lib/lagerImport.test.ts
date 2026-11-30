@@ -93,4 +93,36 @@ describe('lagerImport', () => {
       { auftrag: '101701', artikelnummer: 'MOD-001', menge: 20, datum: '2026-12-05', status: 'geplant' },
     ])
   })
+  it('liest die Zählliste (Platz, Artikel, Menge), leere Plätze fallen weg', () => {
+    const d = leseLagerdaten([
+      {
+        name: 'Artikel',
+        daten: [
+          ['Inventur Lager Muri'],
+          [
+            'Platz',
+            'Artikelnr',
+            'Artikel',
+            'Menge',
+            'Einheit',
+            'EKP CHF',
+            'Mindestbestand',
+            'Kategorie',
+            'Lieferant',
+            'Bemerkung',
+          ],
+          ['u1-a1', '', 'Wechselrichter 10 kW', 3, 'Stk', "2'450.00", 1, 'Wechselrichter', '', ''],
+          ['U1-A2', '', '', '', '', '', '', '', '', ''],
+        ],
+      },
+    ])
+    expect(d.artikel).toHaveLength(1)
+    expect(d.artikel[0]).toMatchObject({
+      name: 'Wechselrichter 10 kW',
+      lagerplatz: 'U1-A1',
+      inventur: 3,
+      ekp_rappen: 245000,
+      mindestmenge: 1,
+    })
+  })
 })

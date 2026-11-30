@@ -1,4 +1,4 @@
--- Prüft Lager Muri (Entscheid 0066): Lager mit 25 Lagerplätzen, Bestellungen in Muri weiter an die Baustelle,
+-- Prüft Lager Muri (Entscheid 0066): Lager mit 56 Lagerplätzen, Bestellungen in Muri weiter an die Baustelle,
 -- Reservieren und Ausbuchen im Lager des Projekts, EKP und Lagerwert, Import der Lagertabelle (Probelauf, Übernehmen,
 -- wiederholbar) und nur mit Recht «preise».
 -- Ausführen: npm run db:test
@@ -18,7 +18,7 @@ insert into public.projekte (id, nummer, kontakt_id, status, standort_id) values
    (select id from public.standorte where kuerzel = 'muri'));
 
 select is((select count(*)::int from public.lagerplaetze p join public.lagerorte lo on lo.id = p.lagerort_id
-            where lo.name = 'Lager Muri'), 25, 'Lager Muri mit 25 Lagerplätzen');
+            where lo.name = 'Lager Muri'), 56, 'Lager Muri mit 56 Lagerplätzen (Regal UK + WR: 3 Tablare × 2 Seiten × 6)');
 select is(intern.projekt_lagerort('00000000-0000-0000-0000-00000065a0e1'), null::uuid,
   'Bestellungen für Muri gehen weiter auf die Baustelle');
 select is(intern.projekt_lager('00000000-0000-0000-0000-00000065a0e1'),

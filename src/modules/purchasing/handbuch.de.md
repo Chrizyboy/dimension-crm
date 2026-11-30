@@ -68,7 +68,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 1. Reiter **Lager**, oben **Lager Muri** oder **Lager Bulle** wählen.
 2. Die Liste zeigt je Artikel Lagerplatz (z. B. **S3**, Schienenregal), Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total.
-3. Artikel anklicken: buchen, Mindestmenge, Lagerplatz (Auswahl K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), EKP und Bemerkung.
+3. Artikel anklicken: buchen, Mindestmenge, Lagerplatz (Auswahl K1–K5, S1–S7, M1–M2, E1–E2, T1–T4; im Regal UK + WR U1-A1 bis U3-B6 = Tablar 1–3, Seite A/B, Platz 1–6), EKP und Bemerkung.
 4. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
 
 ### Lagertabelle importieren

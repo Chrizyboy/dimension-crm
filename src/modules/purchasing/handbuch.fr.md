@@ -68,7 +68,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 1. Onglet **Stock**, choisir en haut **Lager Muri** ou **Lager Bulle**.
 2. La liste montre par article l’emplacement (p. ex. **S3**, rayonnage rails), le stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale.
-3. Cliquer l’article : comptabiliser, minimum, emplacement (choix K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), prix d’achat et remarque.
+3. Cliquer l’article : comptabiliser, minimum, emplacement (choix K1–K5, S1–S7, M1–M2, E1–E2, T1–T4 ; rayonnage UK + WR U1-A1 à U3-B6 = tablette 1–3, côté A/B, place 1–6), prix d’achat et remarque.
 4. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
 
 ### Importer le tableau du stock

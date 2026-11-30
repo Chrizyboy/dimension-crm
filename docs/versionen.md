@@ -9,7 +9,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 ## 1.3.17
 
 - Lager Muri: im Reiter Lager oben Muri oder Bulle wählen. Feste Lagerplätze (K, S, M, E, U, T), EKP und Lagerwert.
-- «Import» übernimmt die Lagertabelle (Artikel, Lagerplätze, Bewegungen, Reservierungen) und zeigt vorher, was passiert.
+- «Import» übernimmt die Lagertabelle (Artikel, Lagerplätze, Bewegungen, Reservierungen) und die Inventur-Zählliste (Platz, Artikel, Menge) und zeigt vorher, was passiert. Regal UK/WR mit 3 Tablaren × 2 Seiten × 6 Plätzen (U1-A1 bis U3-B6).
 - Neue Materialzeile: du siehst, was frei ist, und reservierst gleich. Beim Abschluss «Ausbuchen». Braucht das Cloud-Update.
 
 ## 1.3.16
