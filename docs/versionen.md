@@ -6,11 +6,17 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.16
+## 1.3.17
 
 - Lager Muri: im Reiter Lager oben Muri oder Bulle wählen. Feste Lagerplätze (K, S, M, E, U, T), EKP und Lagerwert.
 - «Import» übernimmt die Lagertabelle (Artikel, Lagerplätze, Bewegungen, Reservierungen) und zeigt vorher, was passiert.
 - Neue Materialzeile: du siehst, was frei ist, und reservierst gleich. Beim Abschluss «Ausbuchen». Braucht das Cloud-Update.
+
+## 1.3.16
+
+- Lieferantenrechnungen einfach ins CRM ziehen (Rechnungen › Eingangsrechnungen): das CRM liest Rechnungssteller, Nummer, Betrag, MWST, Fälligkeit, Skonto, IBAN und Leistungsperiode.
+- Die Datei heisst danach wie in Compta («20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf») und liegt in Administration › Compta › factures im Jahr der Leistung; Abgrenzungen werden angezeigt.
+- Erich oder Chris geben frei (nie wer hochgeladen hat). Braucht das Cloud-Update.
 
 ## 1.3.15
 
