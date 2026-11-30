@@ -1,4 +1,4 @@
--- Prüft Lager Muri (Entscheid 0065): Lager mit 25 Lagerplätzen, Bestellungen in Muri weiter an die Baustelle,
+-- Prüft Lager Muri (Entscheid 0066): Lager mit 25 Lagerplätzen, Bestellungen in Muri weiter an die Baustelle,
 -- Reservieren und Ausbuchen im Lager des Projekts, EKP und Lagerwert, Import der Lagertabelle (Probelauf, Übernehmen,
 -- wiederholbar) und nur mit Recht «preise».
 -- Ausführen: npm run db:test

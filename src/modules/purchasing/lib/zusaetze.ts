@@ -6,6 +6,6 @@ export const EINKAUF_ZUSAETZE: boolean = false
 
 /**
  * Lagerplatz, Inventur und Ausbuchen (Rüstliste): seit 30.11.2026 wieder sichtbar, weil Chris sie mit der
- * Lagerplanung Muri verlangt hat (Übergabe «Solarlager», Entscheid 0065).
+ * Lagerplanung Muri verlangt hat (Übergabe «Solarlager», Entscheid 0066).
  */
 export const LAGER_PLANUNG: boolean = true

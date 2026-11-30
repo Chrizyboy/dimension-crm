@@ -1,4 +1,4 @@
-# 0065 – Lager Muri, Lagerplätze, EKP und Import der Lagertabelle
+# 0066 – Lager Muri, Lagerplätze, EKP und Import der Lagertabelle
 
 Stand: 30.11.2026
 

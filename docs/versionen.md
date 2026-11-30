@@ -12,6 +12,10 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - «Import» übernimmt die Lagertabelle (Artikel, Lagerplätze, Bewegungen, Reservierungen) und zeigt vorher, was passiert.
 - Neue Materialzeile: du siehst, was frei ist, und reservierst gleich. Beim Abschluss «Ausbuchen». Braucht das Cloud-Update.
 
+## 1.3.15
+
+- Kündigung erfassen: unter Einstellungen › Personen den letzten Arbeitstag und die Nachfolge eintragen. Danach erlischt der Zugang von selbst, die Daten bleiben, die Nachfolge übernimmt das Offene. Braucht das Cloud-Update.
+
 ## 1.3.14
 
 - Wer was sieht, pro Person: alles sieht nur die Administration (Chris, Loris), alle anderen nur, was unter Einstellungen › Personen › «Bereiche je Person» angehakt ist.
