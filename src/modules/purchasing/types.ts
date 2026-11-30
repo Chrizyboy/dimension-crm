@@ -237,7 +237,7 @@ export interface LagerZeile {
   notiz: string | null
 }
 
-/** Fester Lagerplatz (Code wie «S3»), z. B. im Lager Muri. */
+/** Fester Lagerplatz (Code wie «S3»), z. B. im Lager Bulle. */
 export interface Lagerplatz {
   id: string
   lagerort_id: string

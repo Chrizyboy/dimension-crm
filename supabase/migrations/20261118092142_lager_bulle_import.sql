@@ -1,48 +1,6 @@
--- Lager Muri (Übergabe Lagerplanung, Chris 30.11.2026): zweites Lager neben Bulle, feste Lagerplätze als Daten
+-- Lager Bulle (Übergabe Lagerplanung, Chris 30.11.2026; das Lager ist in Bulle, kein zweites Lager): feste Lagerplätze als Daten
 -- (K/S/M/E/U/T), Einstandspreis (EKP) und Lagerwert, Import der bisherigen Lagertabelle (Artikel, Lagerplätze,
 -- Bewegungen, Reservierungen). Bestand, Reservierung und Ausbuchen laufen wie bisher über `lager_buchen`.
-
--- Bestellungen für Projekte gehen weiter wie bisher: in Bulle ans Lager, in Muri direkt auf die Baustelle. Das Lager
--- Muri dient dem Bestand (Reservieren, Ausbuchen, Inventur), Bestellungen dorthin nur von Hand («Nachbestellen»).
-alter table public.lagerorte add column if not exists ware_hierhin boolean not null default true;
-comment on column public.lagerorte.ware_hierhin is
-  'Bestellungen für Projekte am Standort gehen an dieses Lager (sonst direkt auf die Baustelle).';
-
-insert into public.lagerorte (standort_id, name, adresse, ware_hierhin)
-select s.id, 'Lager Muri', null, false
-  from public.standorte s
- where s.kuerzel = 'muri'
-   and not exists (select 1 from public.lagerorte lo where lo.standort_id = s.id and lo.geloescht_am is null);
-
-/** Lager am Standort des Projekts, an das Bestellungen gehen (heute Bulle); sonst null = auf die Baustelle. */
-create or replace function intern.projekt_lagerort(p_projekt uuid) returns uuid
-language sql stable security definer set search_path = '' as $$
-  select lo.id
-    from public.projekte pr
-    left join public.offerten o on o.id = pr.offerte_id
-    left join public.kontakte k on k.id = pr.kontakt_id
-    join public.standorte s on s.id = coalesce(pr.standort_id, o.standort_id,
-      (select id from public.standorte where kuerzel = case when coalesce(pr.vertrag_sprache, k.sprache) = 'fr' then 'bulle' else 'muri' end))
-    join public.lagerorte lo on lo.standort_id = s.id and lo.aktiv and lo.ware_hierhin and lo.geloescht_am is null
-   where pr.id = p_projekt
-   order by lo.erstellt_am
-   limit 1
-$$;
-
-/** Lager am Standort des Projekts, aus dem reserviert und ausgebucht wird (Muri oder Bulle). */
-create or replace function intern.projekt_lager(p_projekt uuid) returns uuid
-language sql stable security definer set search_path = '' as $$
-  select lo.id
-    from public.projekte pr
-    left join public.offerten o on o.id = pr.offerte_id
-    left join public.kontakte k on k.id = pr.kontakt_id
-    join public.standorte s on s.id = coalesce(pr.standort_id, o.standort_id,
-      (select id from public.standorte where kuerzel = case when coalesce(pr.vertrag_sprache, k.sprache) = 'fr' then 'bulle' else 'muri' end))
-    join public.lagerorte lo on lo.standort_id = s.id and lo.aktiv and lo.geloescht_am is null
-   where pr.id = p_projekt
-   order by lo.erstellt_am
-   limit 1
-$$;
 
 -- EKP für Lagerwert und Planung. Liegt am Artikel, den nur das Recht «preise» lesen darf.
 alter table public.artikel add column if not exists lager_ekp_rappen bigint check (lager_ekp_rappen >= 0);
@@ -69,7 +27,7 @@ create unique index lagerplaetze_code_idx on public.lagerplaetze (lagerort_id, u
 insert into public.lagerplaetze (lagerort_id, code, bereich, beschreibung, hubwagen, reihenfolge)
 select lo.id, v.code, v.bereich, v.beschreibung, v.hubwagen, v.r
   from public.lagerorte lo
-  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'muri'
+  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'bulle'
  cross join (values
    ('K1', 'Kabelwand', 'Kabelwand vorne links, Spalte 1', 'nein', 10),
    ('K2', 'Kabelwand', 'Kabelwand vorne links, Spalte 2', 'nein', 11),
@@ -101,7 +59,7 @@ select lo.id, format('U%s-%s%s', t, sd, pl), 'Regal UK + WR',
        format('Regal rechts, Tablar %s (1 = unten), Seite %s, Platz %s', t, sd, pl), 'nein',
        100 + t * 20 + (case sd when 'A' then 0 else 10 end) + pl
   from public.lagerorte lo
-  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'muri'
+  join public.standorte s on s.id = lo.standort_id and s.kuerzel = 'bulle'
  cross join generate_series(1, 3) t
  cross join (values ('A'), ('B')) as seite(sd)
  cross join generate_series(1, 6) pl
@@ -375,8 +333,8 @@ $$;
 revoke execute on function public.lager_import(uuid, jsonb, boolean) from public, anon;
 grant execute on function public.lager_import(uuid, jsonb, boolean) to authenticated;
 
--- Lager buchen wie bisher; ohne Lagerort nimmt eine Buchung zu einer Materialzeile das Lager am Standort des Projekts
--- (Muri oder Bulle), sonst das erste Lager.
+-- Lager buchen wie bisher; ohne Lagerort nimmt eine Buchung zu einer Materialzeile das Lager am Standort des Projekts,
+-- sonst das erste Lager (heute für alle Projekte Lager Bulle).
 /**
  * Lager buchen (p: art, lagerort_id, artikel_id, menge, projekt_material_id, notiz). Arten wie bisher (eingang,
  * korrektur, inventur, reservierung, freigabe, entnahme) und neu «rueckgabe»: Rest von der Baustelle zurück ins
@@ -406,7 +364,7 @@ begin
   elsif v_art in ('reservierung', 'freigabe') then
     raise exception using errcode = 'P0001', message = 'einkauf.material_fehlt';
   end if;
-  v_lager := coalesce(v_lager, intern.projekt_lager(m.projekt_id),
+  v_lager := coalesce(v_lager, intern.projekt_lagerort(m.projekt_id),
                       (select id from public.lagerorte where aktiv and geloescht_am is null order by erstellt_am limit 1));
   if v_artikel is null or v_lager is null then raise exception using errcode = 'P0001', message = 'einkauf.artikel_fehlt'; end if;
   if (v_art = 'korrektur' and v_menge = 0) or (v_art = 'inventur' and v_menge < 0)
@@ -454,64 +412,5 @@ begin
             nullif(trim(concat_ws(' · ', case when v_art = 'inventur' then 'Inventur' end, nullif(trim(p ->> 'notiz'), ''))), ''));
   end if;
   perform intern.material_stand_setzen(m.projekt_id);
-end
-$$;
-
--- Bestellvorschlag wie bisher; reserviert auch aus dem Lager Muri, bestellt aber weiter an die Baustelle.
-/**
- * Bestellvorschlag für ein Projekt: was fehlt, wird zuerst aus dem freien Lager am Standort reserviert (Muri oder
- * Bulle),
- * der Rest kommt als Entwurf zum günstigsten Lieferanten. Nichts geht hinaus, bevor jemand freigibt.
- * Gibt {reserviert, bestellungen, ohne_lieferant} zurück.
- */
-create or replace function public.bestellvorschlag(p_projekt uuid) returns jsonb
-language plpgsql security invoker set search_path = '' as $$
-declare
-  v_lager uuid := intern.projekt_lager(p_projekt);
-  v_ziel uuid := intern.projekt_lagerort(p_projekt);
-  m record;
-  z public.lagerbestand;
-  l record;
-  v_rest numeric;
-  v_nimm numeric;
-  v_res int := 0;
-  v_ohne int := 0;
-  v_best uuid[] := '{}';
-  v_id uuid;
-begin
-  if not intern.hat_recht('preise') then raise exception using errcode = 'P0001', message = 'einkauf.kein_recht'; end if;
-  if not exists (select 1 from public.projekte where id = p_projekt and geloescht_am is null) then
-    raise exception using errcode = 'P0001', message = 'projekt.nicht_gefunden';
-  end if;
-  for m in select * from public.projekt_material_stand
-            where projekt_id = p_projekt and fehlt > 0 order by reihenfolge loop
-    v_rest := m.fehlt;
-    if m.artikel_id is null then v_ohne := v_ohne + 1; continue; end if;
-    if v_lager is not null then
-      select * into z from public.lagerbestand where lagerort_id = v_lager and artikel_id = m.artikel_id
-         and geloescht_am is null for update;
-      v_nimm := least(v_rest, greatest(coalesce(z.menge - z.reserviert, 0), 0));
-      if v_nimm > 0 then
-        update public.lagerbestand set reserviert = reserviert + v_nimm where id = z.id;
-        update public.projekt_material set reserviert = reserviert + v_nimm where id = m.id;
-        insert into public.lagerbewegungen (lagerort_id, artikel_id, art, menge, projekt_id, person_id)
-        values (v_lager, m.artikel_id, 'reservierung', v_nimm, p_projekt, intern.meine_person_id());
-        v_rest := v_rest - v_nimm;
-        v_res := v_res + 1;
-      end if;
-    end if;
-    if v_rest <= 0 then continue; end if;
-    select * into l from intern.lieferant_fuer(m.artikel_id);
-    if l.lieferant_id is null then
-      select bevorzugter_lieferant_id as lieferant_id, null::text as artikelnummer, null::bigint as ek_rappen into l
-        from public.artikel where id = m.artikel_id;
-    end if;
-    if l.lieferant_id is null then v_ohne := v_ohne + 1; continue; end if;
-    v_id := intern.in_entwurf_legen(l.lieferant_id, p_projekt, v_ziel, m.id, m.artikel_id, m.bezeichnung, v_rest, m.einheit,
-      coalesce(l.artikelnummer, m.artikelnummer), l.ek_rappen);
-    if not v_id = any (v_best) then v_best := v_best || v_id; end if;
-  end loop;
-  perform intern.material_stand_setzen(p_projekt);
-  return jsonb_build_object('reserviert', v_res, 'bestellungen', to_jsonb(v_best), 'ohne_lieferant', v_ohne);
 end
 $$;

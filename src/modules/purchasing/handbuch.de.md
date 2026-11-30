@@ -5,13 +5,13 @@ rollen: projektleitung, innendienst, geschaeftsleitung
 
 # Einkauf & Material
 
-Material je Projekt erfassen, bei den Lieferanten bestellen (Krannich, Solarmarkt, Tritec, PM Green und andere), Liefertermine überwachen und den Wareneingang buchen. Eigene Lager gibt es in Muri und in Bulle: Bestand je Lagerplatz, Reservierung je Auftrag, Mindestbestand, EKP und Lagerwert.
+Material je Projekt erfassen, bei den Lieferanten bestellen (Krannich, Solarmarkt, Tritec, PM Green und andere), Liefertermine überwachen und den Wareneingang buchen. Das eigene Lager ist in Bulle: Bestand je Lagerplatz, Reservierung je Auftrag, Mindestbestand, EKP und Lagerwert.
 
 ## Wer arbeitet hier {#wer}
 
 - **Projektleitung**: Materialliste je Projekt, Bestellvorschlag, Wareneingang.
 - **Mit Recht Preise**: sieht Einkaufspreise, gibt Bestellungen frei.
-- **Lager Muri und Bulle**: bucht Eingänge und Entnahmen, zählt die Inventur und korrigiert den Bestand.
+- **Lager Bulle**: bucht Eingänge und Entnahmen, zählt die Inventur und korrigiert den Bestand.
 
 ## So geht's {#so}
 
@@ -54,8 +54,8 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 ### Material für einen Auftrag reservieren
 
 1. In der Materialliste des Auftrags **Zeile**, Artikel suchen und wählen.
-2. Das CRM zeigt, was in **Muri** und **Bulle** frei ist, mit Lagerplatz und EKP.
-3. Bei **Aus dem Lager reservieren** die Menge eintragen (vorgeschlagen ist, was frei ist), **Speichern**. Reserviert wird im Lager am Standort des Projekts. Fällt das Lager danach unter den Mindestbestand, steht eine Warnung.
+2. Das CRM zeigt, was im Lager frei ist, mit Lagerplatz und EKP.
+3. Bei **Aus dem Lager reservieren** die Menge eintragen (vorgeschlagen ist, was frei ist), **Speichern**. Reserviert wird im Lager Bulle. Fällt das Lager danach unter den Mindestbestand, steht eine Warnung.
 4. Bei bestehenden Zeilen geht es über das Menü der Zeile: **… aus dem Lager reservieren** oder **Reservierung aufheben**.
 
 ### Beim Abschluss ausbuchen
@@ -64,16 +64,16 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**.
 3. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
 
-### Lager Muri: Lagerplätze, EKP und Lagerwert
+### Lagerplätze, EKP und Lagerwert
 
-1. Reiter **Lager**, oben **Lager Muri** oder **Lager Bulle** wählen.
+1. Reiter **Lager**.
 2. Die Liste zeigt je Artikel Lagerplatz (z. B. **S3**, Schienenregal), Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total.
 3. Artikel anklicken: buchen, Mindestmenge, Lagerplatz (Auswahl K1–K5, S1–S7, M1–M2, E1–E2, T1–T4; im Regal UK + WR U1-A1 bis U3-B6 = Tablar 1–3, Seite A/B, Platz 1–6), EKP und Bemerkung.
 4. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
 
 ### Lagertabelle importieren
 
-1. Reiter **Lager**, Lager wählen, **Import**.
+1. Reiter **Lager**, **Import**.
 2. Excel mit den Blättern **Artikel**, **Lagerplätze**, **Bewegungen** und **Reservierungen** wählen (oder je Blatt eine CSV-Datei).
 3. Das CRM zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
 
@@ -133,7 +133,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM
 
 ## Neu {#neu}
 
-- 30.11.2026: Lager Muri mit festen Lagerplätzen (K, S, M, E, U, T), EKP und Lagerwert, Import der Lagertabelle. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
+- 30.11.2026: Lager Bulle mit festen Lagerplätzen (K, S, M, E, U, T), EKP und Lagerwert, Import der Lagertabelle und der Inventur-Zählliste. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
 
 - 27.11.2026: Einkauf & Material steht unter **Bauplanung** (oben umschalten).
 - 27.11.2026: Lagerplatz, Inventur in einem Durchgang, Rüstliste, Rückgabe von der Baustelle und Reklamationen sind ausgeblendet (nie so besprochen).

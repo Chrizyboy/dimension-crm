@@ -5,13 +5,13 @@ rollen: projektleitung, innendienst, geschaeftsleitung
 
 # Achats & matériel
 
-Saisir le matériel par projet, commander chez les fournisseurs (Krannich, Solarmarkt, Tritec, PM Green et d’autres), surveiller les délais de livraison et comptabiliser l’entrée de marchandise. Nos stocks sont à Muri et à Bulle : quantités par emplacement, réservation par commande, stock minimum, prix d’achat et valeur du stock.
+Saisir le matériel par projet, commander chez les fournisseurs (Krannich, Solarmarkt, Tritec, PM Green et d’autres), surveiller les délais de livraison et comptabiliser l’entrée de marchandise. Notre stock est à Bulle : quantités par emplacement, réservation par commande, stock minimum, prix d’achat et valeur du stock.
 
 ## Qui travaille ici {#wer}
 
 - **Direction de projet** : liste de matériel par projet, proposition de commande, entrée de marchandise.
 - **Avec le droit Prix** : voit les prix d’achat, approuve les commandes.
-- **Stock Muri et Bulle** : comptabilise les entrées et sorties, fait l’inventaire et corrige le stock.
+- **Stock Bulle** : comptabilise les entrées et sorties, fait l’inventaire et corrige le stock.
 
 ## Comment faire {#so}
 
@@ -54,7 +54,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 ### Réserver du matériel pour une commande
 
 1. Dans la liste de matériel de la commande, **Ligne**, chercher et choisir l’article.
-2. Le CRM montre ce qui est libre à **Muri** et à **Bulle**, avec emplacement et prix d’achat.
+2. Le CRM montre ce qui est libre au stock, avec emplacement et prix d’achat.
 3. Sous **Réserver au stock**, saisir la quantité (proposée : ce qui est libre), **Enregistrer**. La réservation se fait dans le stock du site du projet. Si le stock passe ensuite sous le minimum, un avertissement s’affiche.
 4. Pour une ligne existante, passer par le menu de la ligne : **réserver … du stock** ou **Libérer la réservation**.
 
@@ -64,9 +64,9 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer**.
 3. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
 
-### Stock Muri : emplacements, prix d’achat et valeur
+### Emplacements, prix d’achat et valeur
 
-1. Onglet **Stock**, choisir en haut **Lager Muri** ou **Lager Bulle**.
+1. Onglet **Stock**.
 2. La liste montre par article l’emplacement (p. ex. **S3**, rayonnage rails), le stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale.
 3. Cliquer l’article : comptabiliser, minimum, emplacement (choix K1–K5, S1–S7, M1–M2, E1–E2, T1–T4 ; rayonnage UK + WR U1-A1 à U3-B6 = tablette 1–3, côté A/B, place 1–6), prix d’achat et remarque.
 4. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
@@ -133,7 +133,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
-- 30.11.2026 : Stock Muri avec emplacements fixes (K, S, M, E, U, T), prix d’achat et valeur du stock, import du tableau du stock. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
+- 30.11.2026 : Stock Bulle avec emplacements fixes (K, S, M, E, U, T), prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
 
 - 27.11.2026: Achats & matériel se trouve sous **Planification** (bascule en haut).
 - 27.11.2026 : Emplacement, inventaire en un passage, liste de préparation, retour du chantier et réclamations sont masqués (jamais convenus).

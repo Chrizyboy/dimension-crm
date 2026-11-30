@@ -1,25 +1,28 @@
-# 0066 – Lager Muri, Lagerplätze, EKP und Import der Lagertabelle
+# 0066 – Lager Bulle: Lagerplätze, EKP und Import der Lagertabelle
 
 Stand: 30.11.2026
 
 ## Ausgangslage
 
-Chris hat die Lagerplanung für das Lager Muri (7 × 4 m, Kanton Aargau) übergeben: feste Lagerplätze, Erstinventur,
+Chris hat die Lagerplanung für das Lager übergeben (in der Übergabe «Lager Muri»; Chris 30.11.2026: «das Lager ist in
+Bulle»): feste Lagerplätze, Erstinventur,
 laufende Entnahmen je Auftrag und eine Tabelle mit den Blättern Artikel, Lagerplätze, Bewegungen und Reservierungen.
 Im CRM soll man beim Planen eines Auftrags Artikel wählen, Verfügbarkeit und EKP sehen und reservieren, beim
 Abschluss ausbuchen, und es soll vor dem Mindestbestand warnen. Bestand, Reservierung, Inventur, Lagerplatz und
-Rüstliste gab es im Einkauf schon (Entscheid 0019, 0041), nur für Bulle.
+Rüstliste gab es im Einkauf schon (Entscheid 0019, 0041).
 
 ## Entscheid
 
-- Kein neues Modul: das Lager bleibt der Reiter **Lager** im Einkauf, oben umschaltbar zwischen Lager Bulle und Muri.
-- **Lager Muri** ist ein zweiter Lagerort (`ware_hierhin = false`): Bestellungen für Muri-Projekte gehen weiter direkt
-  auf die Baustelle (`intern.projekt_lagerort`), reserviert und ausgebucht wird aber im Lager am Standort des Projekts
-  (`intern.projekt_lager`, auch `bestellvorschlag` und `lager_buchen` ohne Lagerort).
-- **Lagerplätze** sind Daten (`lagerplaetze`: Code, Bereich, Beschreibung, Hubwagen). Muri startet mit K1–K5, S1–S7,
+- Kein neues Modul und kein zweites Lager: das Lager bleibt der Reiter **Lager** im Einkauf, Lagerort ist das
+  bestehende **Lager Bulle**. Bestellungen, Reservieren und Ausbuchen wie bisher (`intern.projekt_lagerort`,
+  `lager_buchen` ohne Lagerort nimmt das Lager des Projekts, sonst das erste Lager).
+- **Lagerplätze** sind Daten (`lagerplaetze`: Code, Bereich, Beschreibung, Hubwagen). Bulle startet mit K1–K5, S1–S7,
   M1–M2, E1–E2, U1-A1 bis U3-B6 (Regal UK + WR: Tablar 1–3, Seite A/B, Platz 1–6), T1–T4. `lagerbestand.lagerplatz` hält den Code.
 - **EKP** liegt am Artikel (`artikel.lager_ekp_rappen`, nur Recht «preise» lesbar), Lagerwert = Bestand × EKP in
   `lager_uebersicht`.
+- **Inventur-Zählliste** (PDF zum Drucken, Excel mit Platz, Artikel, Menge, Einheit, EKP, Mindestbestand) für die
+  Erstinventur beim Einräumen; der Import liest «Menge» als Inventur-Menge. Danach fortlaufend im CRM (Buchungen,
+  «Inventur» zählt nach, nur Abweichungen).
 - **Import** über `lager_import(lagerort, daten, probe)`: zuerst Probelauf mit Zahlen und Problemzeilen, dann
   übernehmen. Wiederholbar: Inventur-Menge nur beim ersten Mal, Bewegungen mit `import_schluessel` nur einmal,
   Reservierungen nur bis zur Menge der Tabelle. «Auftrag» ist die Projektnummer. Berechnete Spalten (Bestand,

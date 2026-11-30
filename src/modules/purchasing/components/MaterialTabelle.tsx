@@ -32,7 +32,7 @@ export function MaterialTabelle({
 
   const buchen = (z: MaterialZeile, art: 'reservierung' | 'freigabe' | 'entnahme', menge: number) => {
     if (!z.artikel_id) return
-    // Ohne Lagerort bucht die Datenbank im Lager am Standort des Projekts (Muri oder Bulle).
+    // Ohne Lagerort bucht die Datenbank im Lager am Standort des Projekts (heute Lager Bulle).
     void aus(() => lagerBuchen({ art, artikel_id: z.artikel_id ?? '', menge, projekt_material_id: z.id }))
   }
 

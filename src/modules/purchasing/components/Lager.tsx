@@ -37,7 +37,7 @@ function gemerkt(): string | null {
 }
 
 /**
- * Lager Bulle und Muri (oben umschalten): Lagerplatz, Bestand, für Projekte reserviert, frei, unterwegs, Mindestmenge,
+ * Lager (bei mehreren oben umschalten): Lagerplatz, Bestand, für Projekte reserviert, frei, unterwegs, Mindestmenge,
  * EKP und Lagerwert. Ein Klick öffnet die Buchung; «Nachbestellen» legt Entwürfe für alles unter der Mindestmenge
  * an, «Inventur» zählt alles in einem Durchgang, «Import» übernimmt die bisherige Lagertabelle.
  */

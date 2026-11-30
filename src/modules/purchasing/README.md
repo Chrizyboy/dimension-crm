@@ -1,9 +1,9 @@
 # Modul: Einkauf & Material
 
 **Zweck:** Material je Projekt erfassen (Vorschlag aus Kalkulation oder Offerte), bei den Lieferanten bestellen
-(Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigene
-Lager in Bulle und Muri (Bestand je Lagerplatz, Reservierung je Projekt, Mindestmenge, EKP, Lagerwert); Lagerorte und
-Lagerplätze sind Daten. Lager Muri seit 30.11.2026 (Entscheid 0066): Import der Lagertabelle, Reservieren beim Erfassen,
+(Krannich, Solarmarkt, Tritec, PM Green u. a.), Liefertermine überwachen und den Wareneingang buchen. Eigenes
+Lager in Bulle (Bestand je Lagerplatz, Reservierung je Projekt, Mindestmenge, EKP, Lagerwert); Lagerorte und
+Lagerplätze sind Daten. Lagerplätze seit 30.11.2026 (Entscheid 0066): Import der Lagertabelle, Reservieren beim Erfassen,
 Ausbuchen beim Abschluss.
 
 Freigegeben von Chris am 21.10.2026 (ERP-Lückenanalyse, Entscheid 0009), gebaut in Phase 9a (Entscheid 0019),

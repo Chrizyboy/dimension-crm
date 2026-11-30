@@ -15,7 +15,7 @@ import { ArtikelWahl } from './ArtikelWahl'
 
 /**
  * Zeile der Materialliste anlegen oder ändern: Artikel aus der Preisliste (oder freier Text), Menge, Einheit.
- * Mit Artikel zeigt der Dialog, was in Muri und Bulle frei ist (Platz, EKP), und reserviert bei einer neuen Zeile
+ * Mit Artikel zeigt der Dialog, was in jedem Lager frei ist (Platz, EKP), und reserviert bei einer neuen Zeile
  * gleich die gewünschte Menge im Lager des Projekts. Fällt das Lager danach unter den Mindestbestand, warnt er.
  */
 export function MaterialZeileDialog({
@@ -62,7 +62,7 @@ export function MaterialZeileDialog({
         einheit: einheit.trim() || 'Stk',
         notiz: notiz.trim() || null,
       })
-      // Ohne Lagerort bucht die Datenbank im Lager am Standort des Projekts (Muri oder Bulle).
+      // Ohne Lagerort bucht die Datenbank im Lager am Standort des Projekts (heute Lager Bulle).
       if (darfReservieren && artikelId && r > 0) {
         await lagerBuchen({
           art: 'reservierung',

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { blattArt, datum, leseLagerdaten, zahl } from './lagerImport'
 
 const ARTIKEL = [
-  ['Lagersystem Muri'],
+  ['Lagersystem Bulle'],
   [
     'Artikelnr',
     'Bezeichnung',
@@ -98,7 +98,7 @@ describe('lagerImport', () => {
       {
         name: 'Artikel',
         daten: [
-          ['Inventur Lager Muri'],
+          ['Inventur Lager Bulle'],
           [
             'Platz',
             'Artikelnr',
