@@ -6,11 +6,15 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.20
+## 1.3.21
 
 - Zeiterfassung oben in der Leiste zwischen Glocke und Kurzzeichen, für alle: Start/Stopp mit einem Klick, laufende Zeit im Knopf.
 - Posteingang ausgeblendet (Mails in Outlook); es werden keine Mails mehr abgeholt und keine Erinnerungen gesendet. Braucht das Cloud-Update.
 - Preise: Chris und Loris sehen wieder Einkauf und Marge (Preisliste), nicht nur «Für Kunden». Braucht das Cloud-Update.
+
+## 1.3.20
+
+- Zeiterfassung: Der Kalender zeigt die gesetzlichen Feiertage je Standort (grün «FT») in jedem Monat und Jahr, getrennt von Ferien (blau); Abwesenheiten des nächsten Jahres erscheinen direkt im Kalender.
 
 ## 1.3.19
 
