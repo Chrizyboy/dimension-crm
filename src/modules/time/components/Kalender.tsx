@@ -6,8 +6,11 @@ import { Button } from '@/components/ui/button'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { cn } from '@/lib/utils'
 import { useUi } from '@/stores/ui'
+import { useKalender } from '../hooks/useZeit'
 import { heute, monatsTage, wochentag } from '../lib/zeit'
-import type { Abwesenheit, Zeiterfassung } from '../types'
+import type { Abwesenheit, StandortFeiertag, Zeiterfassung } from '../types'
+import { KalenderLegende, FEIERTAG_FARBE, WOCHENENDE_FARBE } from './KalenderLegende'
+import { MonatsFeiertage } from './MonatsFeiertage'
 
 const FARBE: Record<string, string> = {
   info: 'bg-info-soft text-info',
@@ -17,8 +20,9 @@ const FARBE: Record<string, string> = {
 }
 
 /**
- * Monatskalender: eine Zeile je sichtbare Person, ein Feld je Tag. Bewilligte Abwesenheiten farbig nach Art,
- * beantragte nur umrandet, Wochenende und Feiertage grau. Für die Zeit-Leitung «wer ist wann weg», sonst die eigene.
+ * Monatskalender: eine Zeile je sichtbare Person, ein Feld je Tag. Feiertage des Standorts der Person (Muri AG,
+ * Bulle FR) grün mit «FT», Wochenende grau, bewilligte Abwesenheiten farbig nach Art, beantragte gestrichelt.
+ * Lädt je Monat selbst (`zeit_kalender`), damit auch das nächste Jahr stimmt, egal welches Jahr oben gewählt ist.
  */
 export function Kalender({ daten }: { daten: Zeiterfassung }) {
   const { t } = useTranslation()
@@ -27,20 +31,24 @@ export function Kalender({ daten }: { daten: Zeiterfassung }) {
   const jetzt = heute()
   const [monat, setMonat] = useState(() => ({ jahr: Number(jetzt.slice(0, 4)), monat: Number(jetzt.slice(5, 7)) }))
   const tage = monatsTage(monat.jahr, monat.monat)
-  const feiertage = new Map(daten.feiertage.map((f) => [f.tag, f[sprache]]))
+  const von = tage[0] ?? jetzt
+  const bis = tage[tage.length - 1] ?? jetzt
+  const kalender = useKalender(von, bis)
+  const feiertage = kalender.data?.feiertage ?? []
+  const abwesenheiten = kalender.data?.abwesenheiten ?? []
   const titel = new Intl.DateTimeFormat(sprache === 'fr' ? 'fr-CH' : 'de-CH', {
     month: 'long',
     year: 'numeric',
-  }).format(new Date(`${tage[0] ?? jetzt}T12:00:00Z`))
+  }).format(new Date(`${von}T12:00:00Z`))
   const verschieben = (n: number) => {
     const m = monat.monat + n
     setMonat({ jahr: monat.jahr + Math.floor((m - 1) / 12), monat: ((m - 1 + 12) % 12) + 1 })
   }
+  const feiertag = (standort: string | null, tag: string): StandortFeiertag | undefined =>
+    feiertage.find((f) => f.tag === tag && f.standort === (standort ?? 'muri'))
+  const irgendeinFeiertag = (tag: string) => feiertage.find((f) => f.tag === tag)
   const finde = (personId: string, tag: string): Abwesenheit | undefined =>
-    daten.abwesenheiten.find(
-      (a) => a.person_id === personId && a.status !== 'abgelehnt' && a.von <= tag && a.bis >= tag,
-    )
-  const imJahr = monat.jahr === daten.jahr
+    abwesenheiten.find((a) => a.person_id === personId && a.von <= tag && a.bis >= tag)
 
   return (
     <div className="flex flex-col gap-2">
@@ -66,7 +74,7 @@ export function Kalender({ daten }: { daten: Zeiterfassung }) {
         >
           <ChevronRight />
         </Button>
-        {!imJahr && <span className="text-muted-foreground text-xs">{t('zeit.kalender.anderesJahr')}</span>}
+        {kalender.isLoading && <span className="text-muted-foreground text-xs">{t('zeit.kalender.laden')}</span>}
       </div>
       <div className="overflow-x-auto rounded-lg border">
         <table className="w-full border-collapse text-xs">
@@ -75,20 +83,24 @@ export function Kalender({ daten }: { daten: Zeiterfassung }) {
               <th scope="col" className="bg-surface sticky left-0 px-2 py-1 text-left font-medium">
                 {t('zeit.person')}
               </th>
-              {tage.map((d) => (
-                <th
-                  key={d}
-                  scope="col"
-                  title={feiertage.get(d)}
-                  className={cn(
-                    'zahlen min-w-6 px-0.5 py-1 text-center font-medium',
-                    (wochentag(d) > 5 || feiertage.has(d)) && 'text-muted-foreground',
-                    d === jetzt && 'text-accent-ink',
-                  )}
-                >
-                  {Number(d.slice(8))}
-                </th>
-              ))}
+              {tage.map((d) => {
+                const f = irgendeinFeiertag(d)
+                return (
+                  <th
+                    key={d}
+                    scope="col"
+                    title={f?.[sprache]}
+                    className={cn(
+                      'zahlen min-w-6 px-0.5 py-1 text-center font-medium',
+                      wochentag(d) > 5 && 'text-muted-foreground',
+                      f && 'text-ok underline decoration-2 underline-offset-2',
+                      d === jetzt && 'text-accent-ink',
+                    )}
+                  >
+                    {Number(d.slice(8))}
+                  </th>
+                )
+              })}
             </tr>
           </thead>
           <tbody>
@@ -101,22 +113,35 @@ export function Kalender({ daten }: { daten: Zeiterfassung }) {
                   </span>
                 </th>
                 {tage.map((d) => {
-                  const frei = wochentag(d) > 5 || feiertage.has(d)
-                  const a = imJahr && !frei ? finde(p.id, d) : undefined
+                  const f = feiertag(p.standort, d)
+                  const wochenende = wochentag(d) > 5
+                  const a = !f && !wochenende ? finde(p.id, d) : undefined
                   const farbe = a ? (FARBE[arten.finde(a.art)?.farbe ?? 'neutral'] ?? FARBE.neutral) : ''
                   const text = a ? arten.text(a.art) : ''
                   return (
-                    <td key={d} className={cn('p-0.5', frei && 'bg-muted/60')}>
-                      {a && (
+                    <td key={d} className={cn('p-0.5', wochenende && !f && WOCHENENDE_FARBE)}>
+                      {f ? (
                         <span
-                          title={`${text}${a.status === 'beantragt' ? ` (${t('zeit.stand.beantragt')})` : ''}`}
+                          title={f[sprache]}
                           className={cn(
                             'flex h-6 items-center justify-center rounded text-[0.7rem] font-semibold',
-                            a.status === 'beantragt' ? 'border-warn border border-dashed' : farbe,
+                            FEIERTAG_FARBE,
                           )}
                         >
-                          {a.halbtag ? '½' : text.slice(0, 1)}
+                          {t('zeit.kalender.feiertagKurz')}
                         </span>
+                      ) : (
+                        a && (
+                          <span
+                            title={`${text}${a.status === 'beantragt' ? ` (${t('zeit.stand.beantragt')})` : ''}`}
+                            className={cn(
+                              'flex h-6 items-center justify-center rounded text-[0.7rem] font-semibold',
+                              a.status === 'beantragt' ? 'border-warn border border-dashed' : farbe,
+                            )}
+                          >
+                            {a.halbtag ? '½' : text.slice(0, 1)}
+                          </span>
+                        )
                       )}
                     </td>
                   )
@@ -126,7 +151,11 @@ export function Kalender({ daten }: { daten: Zeiterfassung }) {
           </tbody>
         </table>
       </div>
-      <p className="text-muted-foreground text-xs">{t('zeit.kalender.legende')}</p>
+      <KalenderLegende
+        ferien={FARBE[arten.finde('ferien')?.farbe ?? 'info'] ?? 'bg-info-soft text-info'}
+        ferienText={arten.text('ferien')}
+      />
+      <MonatsFeiertage feiertage={feiertage} />
     </div>
   )
 }

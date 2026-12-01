@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
-import { ladeTage, ladeZeiten, ladeZeiterfassung } from '../services/zeit'
+import { ladeKalender, ladeTage, ladeZeiten, ladeZeiterfassung } from '../services/zeit'
 
 const mitDb = supabase !== null
 
@@ -11,6 +11,14 @@ export const useZeiterfassung = (jahr: number, montag: string) =>
     enabled: mitDb,
     queryFn: () => ladeZeiterfassung(jahr, montag),
     refetchInterval: 60_000,
+  })
+
+/** Kalender (Feiertage je Standort, Abwesenheiten) für einen Monat, unabhängig vom oben gewählten Jahr. */
+export const useKalender = (von: string, bis: string) =>
+  useQuery({
+    queryKey: ['zeit', 'kalender', von, bis],
+    enabled: mitDb,
+    queryFn: () => ladeKalender(von, bis),
   })
 
 /** Tage einer Person im Zeitraum. */

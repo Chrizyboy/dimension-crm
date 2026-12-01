@@ -88,6 +88,20 @@ export interface Zeiterfassung {
   posten: Posten[]
 }
 
+/** Feiertag eines Standorts (Kürzel muri/bulle). */
+export interface StandortFeiertag {
+  tag: string
+  standort: string
+  de: string
+  fr: string
+}
+
+/** Kalender eines Monats (`zeit_kalender()`): Feiertage je Standort und sichtbare Abwesenheiten. */
+export interface ZeitKalender {
+  feiertage: StandortFeiertag[]
+  abwesenheiten: Abwesenheit[]
+}
+
 /** Ein Tag einer Person: Soll, Ist, Feiertag, bewilligte Abwesenheit. */
 export interface ZeitTag {
   tag: string

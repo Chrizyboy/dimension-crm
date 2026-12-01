@@ -13011,8 +13011,16 @@
       "titel": "Calendrier",
       "vorher": "Mois précédent",
       "nachher": "Mois suivant",
-      "anderesJahr": "Pour les absences de cette année, changer l’année en haut (semaine)",
-      "legende": "En couleur = validée, pointillé = demandée, ½ = demi-journée, gris = week-end ou jour férié."
+      "legende": "Les jours fériés ne comptent pas comme jours de vacances. Les vacances et autres absences ne s’affichent que les jours ouvrables.",
+      "laden": "Chargement du calendrier …",
+      "feiertag": "Jour férié",
+      "feiertagKurz": "JF",
+      "wochenende": "Week-end",
+      "beantragt": "demandée",
+      "halbtag": "½ = demi-journée",
+      "feiertageMonat": "Jours fériés du mois",
+      "keineFeiertage": "Aucun jour férié ce mois-ci.",
+      "nurStandort": "seulement {{standort}}"
     },
     "team": {
       "jetzt": "Maintenant",

@@ -1,7 +1,7 @@
 import { supabase } from '@/services/supabase'
 import type { Json } from '@/types/datenbank'
 import { plusTage, zeitpunkt } from '../lib/zeit'
-import type { AbwesenheitEingabe, Zeit, Zeiterfassung, ZeitTag } from '../types'
+import type { AbwesenheitEingabe, Zeit, Zeiterfassung, ZeitKalender, ZeitTag } from '../types'
 
 /**
  * Datenzugriff der Zeiterfassung. Wer was sieht (Zeit-Leitung alle, sonst nur sich selbst) und wer bewilligt,
@@ -18,6 +18,13 @@ export async function ladeZeiterfassung(jahr: number, montag: string): Promise<Z
   const { data, error } = await db().rpc('zeiterfassung', { p_jahr: jahr, p_montag: montag })
   if (error) throw error
   return data as unknown as Zeiterfassung
+}
+
+/** Kalender eines Zeitraums (höchstens zwei Monate): Feiertage je Standort und sichtbare Abwesenheiten. */
+export async function ladeKalender(von: string, bis: string): Promise<ZeitKalender> {
+  const { data, error } = await db().rpc('zeit_kalender', { p_von: von, p_bis: bis })
+  if (error) throw error
+  return data as unknown as ZeitKalender
 }
 
 /** Tage einer Person (Soll, Ist, Feiertag, Abwesenheit), höchstens zwei Monate. */

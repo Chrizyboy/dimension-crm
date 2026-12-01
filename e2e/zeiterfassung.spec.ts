@@ -76,3 +76,21 @@ test('Zeit-Leitung bewilligt und sieht das Team', async ({ page }) => {
   await expect(page.getByRole('table', { name: 'Team' }).getByText('Vera Verkauf')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 })
+
+test('Kalender zeigt Feiertage im nächsten Jahr', async ({ page }) => {
+  await anmelden(page, 'admin@test.local')
+  await page.goto('/#/time?reiter=abwesenheiten')
+  const naechster = page.getByRole('button', { name: 'Nächster Monat' })
+  const januar = `Januar ${String(new Date().getFullYear() + 1)}`
+  for (let i = 0; i < 13 && !(await page.getByText(januar, { exact: true }).isVisible()); i++) await naechster.click()
+  await expect(page.getByText(januar, { exact: true })).toBeVisible()
+  const liste = page.getByRole('heading', { name: 'Feiertage im Monat' }).locator('..')
+  await expect(liste.getByText('Neujahr')).toBeVisible()
+  await expect(page.locator('td span[title="Neujahr"]').first()).toHaveText('FT')
+  if (process.env.VORSCHAU) {
+    await page.screenshot({ path: `${process.env.VORSCHAU}/7-kalender-januar.png`, fullPage: true })
+    await page.getByRole('button', { name: 'Vorheriger Monat' }).click()
+    await page.screenshot({ path: `${process.env.VORSCHAU}/8-kalender-dezember.png`, fullPage: true })
+  }
+  expect(await verstoesse(page)).toEqual([])
+})

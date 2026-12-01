@@ -21126,6 +21126,7 @@ export type Database = {
       zeit_speichern: { Args: { p: Json }; Returns: string }
       zeit_starten: { Args: { p: Json }; Returns: string }
       zeit_stoppen: { Args: { p: Json }; Returns: undefined }
+      zeit_kalender: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zeit_tage: { Args: { p_bis: string; p_person: string; p_von: string }; Returns: Json }
       zeit_team: { Args: { p: Json }; Returns: number }
       zeit_team_starten: { Args: { p: Json }; Returns: number }
