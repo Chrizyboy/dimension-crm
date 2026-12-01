@@ -23,8 +23,8 @@ insert into public.posteingang (id, kennung, outlook_id, postfach, abgeholt_von,
 select is(intern.wirksame_rechte('00000000-0000-0000-0000-0000000055b1'),
   '{basis,finanzen,gl,marge,personal,planung,preise,visum}', 'GL umfasst alle Fachrechte, nicht admin');
 select is(intern.wirksame_rechte('00000000-0000-0000-0000-0000000055b2'),
-  '{admin,basis,finanzen,marge,planung,preise,visum}',
-  'Administration ohne GL: Fachrechte wie GL, aber ohne Personal (Chris 1.12.2026)');
+  '{admin,basis,marge,planung,preise,visum}',
+  'Administration ohne GL: Einkauf/Marge, Planung, Visum; ohne Finanzen und Personal (Chris 1.12.2026)');
 select ok('00000000-0000-0000-0000-0000000055b1' = any (intern.personal_berechtigte())
           and not '00000000-0000-0000-0000-0000000055b2' = any (intern.personal_berechtigte()),
   'Personal-Fristen gehen an GL, nicht an die Administration');
@@ -32,8 +32,8 @@ select ok('00000000-0000-0000-0000-0000000055b1' = any (intern.personal_berechti
 set local role authenticated;
 -- 2. Administration ohne GL
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000055a2", "role": "authenticated"}', true);
-select ok(intern.hat_recht('admin') and intern.hat_recht('finanzen') and not intern.hat_recht('personal'),
-  'Administration sieht Finanzen, aber keine fremden Personal-Akten');
+select ok(intern.hat_recht('admin') and not intern.hat_recht('finanzen') and not intern.hat_recht('personal'),
+  'Administration sieht keine Finanzen (nur mit eigenem Recht) und keine fremden Personal-Akten');
 select ok(intern.hat_recht('preise'), 'Administration sieht Einkaufspreise (Preisliste intern)');
 select is(public.meine_anmeldung() -> 'bereiche' -> 0, '"dashboard"'::jsonb, 'Seitenleiste nach der Rolle im Geschäft');
 select is((select count(*)::int from public.zeiten where id = '00000000-0000-0000-0000-0000000055c1'), 1,

@@ -10,7 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Zeiterfassung oben in der Leiste zwischen Glocke und Kurzzeichen, für alle: Start/Stopp mit einem Klick, laufende Zeit im Knopf.
 - Posteingang ausgeblendet (Mails in Outlook); es werden keine Mails mehr abgeholt und keine Erinnerungen gesendet. Braucht das Cloud-Update.
-- Preise: Chris und Loris sehen wieder Einkauf und Marge (Preisliste), nicht nur «Für Kunden». Braucht das Cloud-Update.
+- Preise: Chris und Loris sehen wieder Einkauf und Marge (Preisliste), nicht nur «Für Kunden». Finanzen bleiben bei Chris, Erich, Andy und Loris. Braucht das Cloud-Update.
 
 ## 1.3.20
 
