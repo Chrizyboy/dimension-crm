@@ -1,10 +1,12 @@
-import { ArrowLeft, ArrowRightLeft, CalendarPlus, CircleAlert, Plus } from 'lucide-react'
+import { Archive, ArchiveRestore, ArrowLeft, CalendarPlus, CircleAlert, Pencil, Plus, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
+import { useAktion } from '../hooks/useAktion'
 import { useFahrzeuge, useNamen } from '../hooks/useRessourcen'
+import { fahrzeugSpeichern } from '../services/ressourcen'
 import type { Schaden } from '../types'
 import { AnBordBox, BelegungBox, SchaedenBox } from './AkteListen'
 import { Box } from './Box'
@@ -33,6 +35,7 @@ export function FahrzeugSeite({
 }) {
   const { t } = useTranslation()
   const namen = useNamen()
+  const { laeuft, aus } = useAktion()
   const daten = useFahrzeuge()
   const f = daten.data?.find((x) => x.id === id)
   if (daten.error) return <Fehlerzustand details={String(daten.error)} onNochmal={() => void daten.refetch()} />
@@ -47,7 +50,12 @@ export function FahrzeugSeite({
         <p className="text-muted-foreground">{t('fuhrpark.akte.weg')}</p>
       </div>
     )
-  const knopf = (a: AkteAktion, icon: typeof Plus, haupt = false) => {
+  const archivieren = () =>
+    void aus(
+      () => fahrzeugSpeichern({ ausser_betrieb: !f.ausser_betrieb }, f.id),
+      f.ausser_betrieb ? { de: 'Wieder im Betrieb', fr: 'Remis en service' } : { de: 'Archiviert', fr: 'Archivé' },
+    )
+  const knopf = (a: AkteAktion, icon: typeof Plus, haupt = false, text?: string) => {
     const Icon = icon
     return (
       <Button
@@ -57,7 +65,7 @@ export function FahrzeugSeite({
         }}
       >
         <Icon />
-        {t(`fuhrpark.aktion.${a}`)}
+        {text ?? t(`fuhrpark.aktion.${a}`)}
       </Button>
     )
   }
@@ -76,13 +84,25 @@ export function FahrzeugSeite({
               {f.ausser_betrieb && <Badge>{t('fuhrpark.ausserBetrieb')}</Badge>}
             </div>
             <p className="text-muted-foreground text-sm">
-              {[f.marke_modell, f.jahrgang, namen.standort(f.standort_id), namen.person(f.person_id)]
+              {[
+                f.marke_modell,
+                f.jahrgang,
+                namen.standort(f.standort_id),
+                f.person_id
+                  ? t('fuhrpark.akte.faehrt', { name: namen.person(f.person_id) })
+                  : t('fuhrpark.akte.niemand'),
+              ]
                 .filter((x) => x && x !== '–')
                 .join(' · ')}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            {knopf('uebergeben', ArrowRightLeft)}
+            {knopf('uebergeben', UserRound, false, t('fuhrpark.aktion.fahrer'))}
+            {knopf('bearbeiten', Pencil)}
+            <Button variant="secondary" laedt={laeuft} onClick={archivieren}>
+              {f.ausser_betrieb ? <ArchiveRestore /> : <Archive />}
+              {f.ausser_betrieb ? t('fuhrpark.aktion.zurueckholen') : t('fuhrpark.aktion.archivieren')}
+            </Button>
             {knopf('reservieren', CalendarPlus)}
             {knopf('schaden', CircleAlert)}
             {knopf('eintrag', Plus, true)}

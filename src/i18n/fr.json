@@ -10219,7 +10219,8 @@
       "meine": "Les miens",
       "beiMir": "Chez moi",
       "faellig": "À faire",
-      "defekt": "Défaut ou manques"
+      "defekt": "Défaut ou manques",
+      "archiviert": "Archivés"
     },
     "reiter": {
       "fahrzeuge": "Véhicules",
@@ -10322,7 +10323,9 @@
       "seitTagen_other": "depuis {{count}} jours",
       "ueberLimite": "Environ {{km}} km au-dessus de la limite prévus, soit env. {{chf}} de frais supplémentaires.",
       "unterLimite": "Probablement sous la limite, pas de km supplémentaires.",
-      "versicherung": "Assurance et impôts"
+      "versicherung": "Assurance et impôts",
+      "faehrt": "Conducteur : {{name}}",
+      "niemand": "Aucun conducteur attribué"
     },
     "feld": {
       "kennzeichen": "Plaques",
@@ -10380,14 +10383,15 @@
       "praemie": "Prime annuelle",
       "verkehrssteuer_rappen": "Impôt sur les véhicules par an (CHF)",
       "verkehrssteuer": "Impôt sur les véhicules par an",
-      "ausser_betrieb": "Hors service",
+      "ausser_betrieb": "Archivé (hors service)",
       "lieferant": "Fournisseur",
       "pruefstelle": "Organisme de contrôle",
       "garantie_bis": "Garantie jusqu’au",
       "zurueck_bis": "Retour au plus tard le",
       "ausgemustert_am": "Mis hors service le",
       "ungueltig": "Veuillez vérifier",
-      "privat_anteil": "Part privée (véhicule utilisé en privé)"
+      "privat_anteil": "Part privée (véhicule utilisé en privé)",
+      "person_id": "Conducteur"
     },
     "fahrzeug": {
       "neu": "Saisir un véhicule",
@@ -10453,7 +10457,10 @@
       "eintrag": "Saisir une entrée",
       "uebergeben": "Remettre",
       "reservieren": "Réserver",
-      "schaden": "Signaler un dégât"
+      "schaden": "Signaler un dégât",
+      "fahrer": "Attribuer un conducteur",
+      "archivieren": "Archiver",
+      "zurueckholen": "Remettre en service"
     },
     "abschnitt": {
       "grund": "Données de base",

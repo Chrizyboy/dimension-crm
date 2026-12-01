@@ -10,9 +10,9 @@ import { heuteZuerich, istFaellig } from '../lib/fristen'
 import type { Fahrzeug } from '../types'
 import { fahrzeugSpalten } from './fahrzeugSpalten'
 
-type Filter = 'alle' | 'meine' | 'faellig'
+type Filter = 'alle' | 'meine' | 'faellig' | 'archiviert'
 
-/** Fahrzeuge als Liste; Filter «Meine» und «Fällig». Klick öffnet die Akte. */
+/** Fahrzeuge als Liste; Filter «Meine», «Fällig» und «Archiviert» (ausser Betrieb, sonst ausgeblendet). Klick öffnet die Akte. */
 export function FahrzeugListe({ aktiveId, onOeffnen }: { aktiveId: string | null; onOeffnen: (id: string) => void }) {
   const { t } = useTranslation()
   const ich = useAnmeldung((z) => z.ich)
@@ -22,7 +22,9 @@ export function FahrzeugListe({ aktiveId, onOeffnen }: { aktiveId: string | null
   const heute = heuteZuerich()
   const alle = daten.data ?? []
   const passt = (f: Fahrzeug, x: Filter) =>
-    x === 'alle' || (x === 'meine' ? f.person_id === ich?.id : istFaellig(f, heute))
+    x === 'archiviert'
+      ? f.ausser_betrieb
+      : !f.ausser_betrieb && (x === 'alle' || (x === 'meine' ? f.person_id === ich?.id : istFaellig(f, heute)))
   const liste = alle.filter((f) => passt(f, filter))
   const spalten = fahrzeugSpalten(t, namen.person)
 
@@ -31,7 +33,7 @@ export function FahrzeugListe({ aktiveId, onOeffnen }: { aktiveId: string | null
       <Filterchips
         einzeln
         beschriftung={t('fuhrpark.filter')}
-        optionen={(['alle', 'meine', 'faellig'] as const).map((x) => ({
+        optionen={(['alle', 'meine', 'faellig', 'archiviert'] as const).map((x) => ({
           wert: x,
           text: t(`fuhrpark.filterwert.${x}`),
           anzahl: alle.filter((f) => passt(f, x)).length,

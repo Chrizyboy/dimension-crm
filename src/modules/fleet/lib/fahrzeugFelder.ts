@@ -26,6 +26,7 @@ export const ABSCHNITTE: { id: string; felder: FeldDef[] }[] = [
       { k: 'jahrgang', art: 'zahl' },
       { k: 'treibstoff', art: 'auswahl' },
       { k: 'standort_id', art: 'auswahl' },
+      { k: 'person_id', art: 'auswahl' },
       { k: 'km_stand', art: 'zahl', nurNeu: true },
       { k: 'naechste_mfk', art: 'datum', nurNeu: true },
       { k: 'naechster_service', art: 'datum', nurNeu: true },
