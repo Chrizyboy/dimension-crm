@@ -35,6 +35,7 @@ import { darfModul } from '@/lib/rechte'
 import { kuerzelText } from '@/lib/tastenkuerzel'
 import { meta as assistentMeta } from '@/modules/ai'
 import { AusgangKnopf, meta as ausgangMeta } from '@/modules/outbox'
+import { ZeitKnopf } from '@/modules/time'
 import { abmelden } from '@/services/anmeldung'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi, type Darstellung } from '@/stores/ui'
@@ -103,6 +104,12 @@ export function Kopfzeile() {
           </Suspense>
         )}
         <Glocke />
+        {/* Zeiterfassung zwischen Glocke und Kurzzeichen, für alle (Chris 1.12.2026). */}
+        {ich && (
+          <Suspense fallback={null}>
+            <ZeitKnopf />
+          </Suspense>
+        )}
         {hilfe.panel}
 
         <Menue>

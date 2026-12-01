@@ -87,6 +87,7 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 01.12.2026: En haut dans la barre, entre la cloche et les initiales, la **Saisie du temps** : un clic ouvre la pointeuse (**Démarrer**/**Arrêter**) ; si un temps court, il s’affiche dans le bouton.
 - 01.12.2026 : le calendrier montre les jours fériés par site en vert avec « JF » et les liste par mois, aussi pour l’année suivante ; vacances (bleu) et jours fériés sont bien distincts.
 - 12.11.2026 : la norme est maintenant la semaine de 40 heures (8 heures par jour à 100 %) et 5 semaines de vacances.
 - 11.11.2026: Domaine créé : pointeuse pour le bureau, semaine avec prévu et solde, compte de vacances, demandes avec validation, calendrier et vue d’équipe pour la direction du temps.

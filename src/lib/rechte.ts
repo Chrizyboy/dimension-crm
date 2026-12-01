@@ -18,6 +18,7 @@ export function hatRecht(anmeldung: MeineAnmeldung | null, recht: Recht): boolea
  * Ohne Anmeldung (Vorschau ohne Datenbank) ist alles sichtbar.
  */
 export function darfModul(modul: ModulMeta, anmeldung: MeineAnmeldung | null): boolean {
+  if (modul.ausgeblendet) return false
   if (!anmeldung) return true
   const rechte: readonly Recht[] =
     modul.recht === undefined ? [] : typeof modul.recht === 'string' ? [modul.recht] : modul.recht

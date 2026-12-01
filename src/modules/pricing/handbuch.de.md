@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-02
+stand: 2026-12-01
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -61,4 +61,5 @@ Nein. Offerten behalten ihren Betrag; nur neue Kalkulationen nehmen den neuen Pr
 
 ## Neu {#neu}
 
+- 01.12.2026: Die Administration (Chris, Loris) sieht wieder die Preisliste mit Einkauf und Marge, nicht nur **Für Kunden**.
 - 24.10.2026: Bessere Lesbarkeit der Listen in Hell und Dunkel.

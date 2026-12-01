@@ -17,6 +17,9 @@ export const meta: ModulMeta = {
   icon: 'inbox',
   gruppe: 'uebersicht',
   phase: 18,
+  // Chris 1.12.2026: «entferne posteingang aus dem crm, das machen wir im outlook». Nur ausgeblendet; der Zeitplan
+  // holt keine Mails mehr (einstellungen.posteingang.aus).
+  ausgeblendet: true,
 }
 
 /** Die Seite: Posteingang, Reaktionszeit, Einstellungen; Mail als Seitenpanel. */
