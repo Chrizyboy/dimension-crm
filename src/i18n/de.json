@@ -10219,7 +10219,8 @@
       "meine": "Meine",
       "beiMir": "Bei mir",
       "faellig": "Fällig",
-      "defekt": "Defekt oder Mängel"
+      "defekt": "Defekt oder Mängel",
+      "archiviert": "Archiviert"
     },
     "reiter": {
       "fahrzeuge": "Fahrzeuge",
@@ -10322,7 +10323,9 @@
       "seitTagen_other": "seit {{count}} Tagen",
       "ueberLimite": "Voraussichtlich {{km}} km über der Limite, rund {{chf}} Mehrkosten.",
       "unterLimite": "Voraussichtlich unter der Limite, keine Mehr-km.",
-      "versicherung": "Versicherung und Steuern"
+      "versicherung": "Versicherung und Steuern",
+      "faehrt": "Fährt: {{name}}",
+      "niemand": "Noch niemand zugeteilt"
     },
     "feld": {
       "kennzeichen": "Kennzeichen",
@@ -10380,14 +10383,15 @@
       "praemie": "Prämie pro Jahr",
       "verkehrssteuer_rappen": "Verkehrssteuer pro Jahr (CHF)",
       "verkehrssteuer": "Verkehrssteuer pro Jahr",
-      "ausser_betrieb": "Ausser Betrieb",
+      "ausser_betrieb": "Archiviert (ausser Betrieb)",
       "lieferant": "Lieferant",
       "pruefstelle": "Prüfstelle",
       "garantie_bis": "Garantie bis",
       "zurueck_bis": "Zurück bis",
       "ausgemustert_am": "Ausgemustert am",
       "ungueltig": "Bitte prüfen",
-      "privat_anteil": "Privatanteil (Geschäftsauto privat)"
+      "privat_anteil": "Privatanteil (Geschäftsauto privat)",
+      "person_id": "Fährt"
     },
     "fahrzeug": {
       "neu": "Fahrzeug erfassen",
@@ -10453,7 +10457,10 @@
       "eintrag": "Eintrag erfassen",
       "uebergeben": "Übergeben",
       "reservieren": "Reservieren",
-      "schaden": "Schaden melden"
+      "schaden": "Schaden melden",
+      "fahrer": "Fahrer zuteilen",
+      "archivieren": "Archivieren",
+      "zurueckholen": "Wieder in Betrieb"
     },
     "abschnitt": {
       "grund": "Grunddaten",

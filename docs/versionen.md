@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.24
+
+- Fahrzeuge: oben in der Akte «Fahrer zuteilen», «Angaben ändern» und «Archivieren»; unter dem Namen steht, wer fährt.
+- Archivierte Fahrzeuge stehen unter dem Filter «Archiviert», «Wieder in Betrieb» holt sie zurück.
+
 ## 1.3.23
 
 - Die App nennt sich in allen Texten und im Handbuch «Dimension Work» statt «das CRM» (DE/FR).

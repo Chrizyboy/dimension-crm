@@ -12,7 +12,7 @@ import { useAktion } from '../hooks/useAktion'
 import { useWahl } from '../hooks/useRessourcen'
 import { ABSCHNITTE, alsFormular, ausFormular, type FeldDef } from '../lib/fahrzeugFelder'
 import { heuteZuerich } from '../lib/fristen'
-import { entfernen, fahrzeugSpeichern } from '../services/ressourcen'
+import { entfernen, fahrzeugSpeichern, uebergeben } from '../services/ressourcen'
 import { TREIBSTOFFE, type Fahrzeug } from '../types'
 
 const KEINE = '-'
@@ -20,7 +20,7 @@ const FUEHRERAUSWEIS = /^fuehrerausweis_/
 
 /**
  * Fahrzeug anlegen oder ändern, in Abschnitten (Grunddaten, Technik, Leasing und Kauf, Versicherung, Weiteres).
- * Die Fristen setzt man hier nur beim Anlegen; danach setzen sie die Einträge (MFK erfasst, Service gemacht,
+ * «Fährt» wird als Übergabe gespeichert. Die Fristen setzt man hier nur beim Anlegen; danach setzen sie die Einträge (MFK erfasst, Service gemacht,
  * Reifen gewechselt), damit der Verlauf stimmt.
  */
 export function FahrzeugDialog({
@@ -47,6 +47,7 @@ export function FahrzeugDialog({
     if (k === 'art') return arten.werte.map((a) => ({ wert: a.schluessel, text: arten.text(a.schluessel) }))
     if (k === 'treibstoff') return mitLeer(TREIBSTOFFE.map((x) => ({ wert: x, text: t(`fuhrpark.treibstoff.${x}`) })))
     if (k === 'standort_id') return mitLeer((wahl?.standorte ?? []).map((s) => ({ wert: s.id, text: s.name })))
+    if (k === 'person_id') return mitLeer((wahl?.personen ?? []).map((p) => ({ wert: p.id, text: p.name })))
     return mitLeer(
       ausweise.werte
         .filter((a) => FUEHRERAUSWEIS.test(a.schluessel))
@@ -119,7 +120,10 @@ export function FahrzeugDialog({
     let id: string | null = null
     const ok = await aus(
       async () => {
-        id = await fahrzeugSpeichern(werte, f?.id)
+        // Wer fährt, geht über die Übergabe, damit der Wechsel im Verlauf steht.
+        const { person_id: fahrer = null, ...rest } = werte
+        id = await fahrzeugSpeichern(rest, f?.id)
+        if (id && fahrer !== (f?.person_id ?? null)) await uebergeben({ fahrzeug: id }, fahrer, null, '')
       },
       { de: 'Gespeichert', fr: 'Enregistré' },
     )
