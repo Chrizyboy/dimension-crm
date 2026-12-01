@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.20
+
+- Zeiterfassung: Der Kalender zeigt die gesetzlichen Feiertage je Standort (grün «FT») in jedem Monat und Jahr, getrennt von Ferien (blau); Abwesenheiten des nächsten Jahres erscheinen direkt im Kalender.
+
 ## 1.3.19
 
 - Lager: Artikelnummer beim Einbuchen und in der Liste; Drucksymbol beim Lagerplatz druckt das Etikett.
