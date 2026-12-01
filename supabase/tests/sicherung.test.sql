@@ -4,7 +4,7 @@
 -- Ausgangskorb in Ruhe und schaltet die Fach-Trigger danach wieder ein. Aufräumen nach 14 bzw. 90 Tagen.
 -- Ausführen: npm run db:test
 begin;
-select plan(21);
+select plan(27);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000016a1', 'p16-vk@test.local'),
@@ -20,6 +20,9 @@ select ok((select stufe from public.sicherung_tabellen() where tabelle = 'kontak
           < (select stufe from public.sicherung_tabellen() where tabelle = 'verkaufschancen'),
   'Reihenfolge: erst Kontakte, dann Leads');
 select ok(jsonb_typeof(public.sicherung_tabelle('rollen')) = 'array', 'Tabelle als JSON');
+select is(jsonb_array_length(public.sicherung_tabelle('rollen', 0, 2)), 2, 'in Teilen: höchstens so viele Zeilen');
+select is(public.sicherung_tabelle('rollen', 1, 1) -> 0, public.sicherung_tabelle('rollen') -> 1,
+  'in Teilen: zweiter Teil beginnt bei der zweiten Zeile (nach Primärschlüssel)');
 select throws_ok($$ select public.sicherung_tabelle('aenderungsprotokoll') $$, 'P0001', 'sicherung.tabelle_unbekannt',
   'Protokoll lässt sich nicht auslesen');
 
@@ -38,9 +41,23 @@ select is((select count(*)::int from public.benachrichtigungen
             where person_id = '00000000-0000-0000-0000-0000000016b2' and titel_de = 'Datensicherung fehlgeschlagen'),
   1, 'Fehler: Administration bekommt eine Glocke');
 select isnt(public.sicherung_beginnen('2030-01-15-12', 'automatisch'), null, 'nach einem Fehler darf der Termin neu beginnen');
+select public.sicherung_abschliessen((select id from public.sicherungen where slot = '2030-01-15-12'), false, '{}', null,
+  null, 'zeitlimit');
+select public.dienste_pruefen();
+select is((select count(*)::int from public.benachrichtigungen
+            where person_id = '00000000-0000-0000-0000-0000000016b2' and titel_de = 'Datensicherung fehlgeschlagen'),
+  1, 'gleicher Fehler nochmals (auch über den Wächter): keine zweite Glocke');
 select public.sicherung_abschliessen((select id from public.sicherungen where slot = '2030-01-15-12'), true,
   '{"kontakte": 1}', 10, 'CRM-Backup_2030-01-15-12.json.gz');
 select is(public.sicherung_faellig('2030-01-15 13:00+01'), null, 'gesicherter Termin ist erledigt');
+select ok(not exists (select 1 from intern.dienst_meldungen where schluessel = 'sicherung'),
+  'nach einer erfolgreichen Sicherung läutet ein neuer Ausfall wieder');
+
+-- Nach einem Fehler erst nach 30 Minuten wieder versuchen (nicht bei jedem Zeitplan-Lauf)
+insert into public.sicherungen (slot, art, status, fertig_am, fehler)
+values ('2031-03-03-12', 'automatisch', 'fehler', '2031-03-03 12:20+01', 'p16-test');
+select is(public.sicherung_faellig('2031-03-03 12:25+01'), null, 'kurz nach einem Fehler nicht fällig');
+select is(public.sicherung_faellig('2031-03-03 12:51+01'), '2031-03-03-12', 'nach 30 Minuten wieder fällig');
 
 -- Rechte
 set local role authenticated;

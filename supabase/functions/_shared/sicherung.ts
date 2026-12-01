@@ -57,6 +57,86 @@ export function istSicherung(x: unknown): x is SicherungsInhalt {
   return Boolean(s && s.format === FORMAT && s.version === 1 && s.tabellen && typeof s.tabellen === 'object')
 }
 
+/** Zeilen je Teil beim Lesen; wird ein Teil zu langsam, halbiert die Sicherung ihn bis auf eine Zeile. */
+export const TEIL_ZEILEN = 500
+
+/** Zeitlimit der Schnittstelle (statement_timeout) erkennen, damit nur dann kleiner gelesen wird. */
+export function istZeitlimit(f: unknown): boolean {
+  const text = f instanceof DienstFehler ? `${f.code} ${f.message}` : f instanceof Error ? f.message : String(f)
+  return /statement timeout|57014|zeitlimit|timeout/i.test(text)
+}
+
+/** Ein Teil einer Tabelle aus sicherung_teil: Anzahl Zeilen und die Zeilen als JSON-Text, mit Komma getrennt. */
+export interface Teil {
+  anzahl: number
+  json: string
+}
+
+/** Antwort von sicherung_teil («Anzahl\nZeile,Zeile») zerlegen, ohne die Zeilen selbst zu lesen. */
+export function teilLesen(text: string): Teil {
+  const umbruch = text.indexOf('\n')
+  return { anzahl: Number(text.slice(0, umbruch)), json: text.slice(umbruch + 1) }
+}
+
+/**
+ * Liest eine Tabelle in Teilen (nach Primärschlüssel). Läuft ein Teil ins Zeitlimit, wird er halbiert und erneut
+ * gelesen; erst wenn schon eine einzelne Zeile zu lange braucht, gibt die Sicherung auf.
+ * @param lese für Tests ersetzbar; Standard ist die Datenbank-Funktion sicherung_teil
+ */
+export async function* tabelleInTeilen(
+  tabelle: string,
+  lese: (ab: number, anzahl: number) => Promise<string> = (ab, anzahl) =>
+    dienst.rpc<string>('sicherung_teil', { p_tabelle: tabelle, p_ab: ab, p_anzahl: anzahl }, 30_000),
+  groesse = TEIL_ZEILEN,
+): AsyncGenerator<Teil> {
+  let ab = 0
+  for (;;) {
+    let teil: Teil
+    try {
+      teil = teilLesen(await lese(ab, groesse))
+    } catch (f) {
+      if (groesse > 1 && istZeitlimit(f)) {
+        groesse = Math.max(1, Math.floor(groesse / 2))
+        continue
+      }
+      throw f
+    }
+    if (teil.anzahl) yield teil
+    if (teil.anzahl < groesse) return
+    ab += teil.anzahl
+  }
+}
+
+/** Schreibt Text laufend in eine gzip-Datei (CompressionStream), ohne alles im Speicher zu sammeln. */
+export class GzipSchreiber {
+  private strom = new CompressionStream('gzip')
+  private schreiber = this.strom.writable.getWriter()
+  private ergebnis = new Response(this.strom.readable).arrayBuffer()
+  private kodierer = new TextEncoder()
+  private puffer = ''
+
+  /** Text anhängen (gesammelt in Stücken von 64 KB, damit gzip gut packt). */
+  async schreibe(text: string): Promise<void> {
+    this.puffer += text
+    if (this.puffer.length >= 65_536) await this.leeren()
+  }
+
+  private async leeren(): Promise<void> {
+    if (!this.puffer) return
+    const stueck = this.kodierer.encode(this.puffer)
+    this.puffer = ''
+    await this.schreiber.write(stueck)
+  }
+
+  /** Letzten Text anhängen, abschliessen und die gepackte Datei zurückgeben. */
+  async schliesse(text = ''): Promise<Bytes> {
+    this.puffer += text
+    await this.leeren()
+    await this.schreiber.close()
+    return new Uint8Array(await this.ergebnis)
+  }
+}
+
 interface Einstellung {
   sharepoint_ordner?: string
 }
@@ -98,22 +178,30 @@ export async function sicherungErstellen(
   if (!id) return null
   try {
     const liste = await dienst.rpc<{ tabelle: string }[]>('sicherung_tabellen', {})
-    const tabellen: Record<string, unknown[]> = {}
     const anzahl: Record<string, number> = {}
-    for (const { tabelle } of liste) {
-      tabellen[tabelle] = await dienst.rpc<unknown[]>('sicherung_tabelle', { p_tabelle: tabelle }, 30_000)
-      anzahl[tabelle] = tabellen[tabelle].length
-    }
-    const inhalt: SicherungsInhalt = {
+    const datei = new GzipSchreiber()
+    const kopf = {
       format: FORMAT,
       version: 1,
       slot,
       art,
       erstellt_am: new Date().toISOString(),
       von: person?.name ?? 'Zeitplan',
-      tabellen,
     }
-    const bytes = await packen(JSON.stringify(inhalt))
+    // Gleicher Aufbau wie SicherungsInhalt, aber Zeile für Zeile geschrieben: So liegt nie die ganze Datenbank im
+    // Speicher der Edge Function, und jede Abfrage bleibt unter dem Zeitlimit der Schnittstelle.
+    await datei.schreibe(JSON.stringify(kopf).slice(0, -1) + ',"tabellen":{')
+    for (const [i, { tabelle }] of liste.entries()) {
+      await datei.schreibe(`${i ? ',' : ''}${JSON.stringify(tabelle)}:[`)
+      let n = 0
+      for await (const teil of tabelleInTeilen(tabelle)) {
+        await datei.schreibe(`${n ? ',' : ''}${teil.json}`)
+        n += teil.anzahl
+      }
+      await datei.schreibe(']')
+      anzahl[tabelle] = n
+    }
+    const bytes = await datei.schliesse('}}')
     const pfad = dateiname(slot)
     await dienst.hochladen('sicherungen', pfad, bytes, 'application/gzip', true)
     await dienst.rpc('sicherung_abschliessen', {

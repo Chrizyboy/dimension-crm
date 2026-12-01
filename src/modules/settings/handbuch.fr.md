@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: administration
 ---
 
@@ -114,6 +114,7 @@ Tout ce qui se règle dans Dimension Work se trouve ici, en quatre groupes : **E
 - Chaque modification va dans le journal, aussi les automatiques (comme « Système »).
 - La base de données attribue les nouveaux leads, offres et cas SAV selon les responsabilités, pas l’app.
 - La sauvegarde tourne sur le serveur, même si personne n’est connecté, et dépose une copie dans SharePoint.
+- Si une sauvegarde échoue, le serveur la relance seul après 30 minutes. L’administration reçoit une seule cloche ; seule une nouvelle cause ou une nouvelle panne après une sauvegarde réussie sonne à nouveau.
 - Les mises à jour de l’app Windows arrivent toutes seules ; la version figure dans Mon compte sous « Cette app ».
 
 ## Règles {#regeln}
@@ -138,6 +139,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : La sauvegarde lit les grandes tables par parties et fonctionne à nouveau. En cas d’échec, une seule cloche au lieu d’une nouvelle toutes les 5 minutes ; nouvel essai après 30 minutes.
 - 27.11.2026 : **Saisir un départ** sur la personne : dernier jour de travail et successeur. Ensuite l’accès expire tout seul, les données restent.
 - 27.11.2026 : Seule l’administration (Chris et Loris) voit tout. Tous les autres, direction comprise, ne voient que les domaines autorisés sous **Personnes › Domaines par personne** ; sans autorisation, seulement Ma journée. Rôles du 2.11 enregistrés (Andy et José gestion de projet, Filipe vente, Erich comptabilité, Davis service interne).
 - 19.11.2026 : Attribution de nouveau comme dans l’ancien CRM (leads selon le site du NPA, offres à qui s’est rendu sur place, offres indicatives à Andy) ; nouveau **Attribuer les cas SAV** ; fiches mal attribuées corrigées, avec **Annuler la correction**.
