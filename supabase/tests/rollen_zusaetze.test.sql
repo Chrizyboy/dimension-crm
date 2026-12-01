@@ -22,8 +22,9 @@ insert into public.posteingang (id, kennung, outlook_id, postfach, abgeholt_von,
 -- 1. Wirksame Rechte
 select is(intern.wirksame_rechte('00000000-0000-0000-0000-0000000055b1'),
   '{basis,finanzen,gl,marge,personal,planung,preise,visum}', 'GL umfasst alle Fachrechte, nicht admin');
-select is(intern.wirksame_rechte('00000000-0000-0000-0000-0000000055b2'), '{admin,basis,marge}',
-  'Administration ohne GL: nur System plus die Rechte der Rolle');
+select is(intern.wirksame_rechte('00000000-0000-0000-0000-0000000055b2'),
+  '{admin,basis,finanzen,marge,planung,preise,visum}',
+  'Administration ohne GL: Fachrechte wie GL, aber ohne Personal (Chris 1.12.2026)');
 select ok('00000000-0000-0000-0000-0000000055b1' = any (intern.personal_berechtigte())
           and not '00000000-0000-0000-0000-0000000055b2' = any (intern.personal_berechtigte()),
   'Personal-Fristen gehen an GL, nicht an die Administration');
@@ -31,17 +32,19 @@ select ok('00000000-0000-0000-0000-0000000055b1' = any (intern.personal_berechti
 set local role authenticated;
 -- 2. Administration ohne GL
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000055a2", "role": "authenticated"}', true);
-select ok(intern.hat_recht('admin') and not intern.hat_recht('finanzen') and not intern.hat_recht('personal'),
-  'Administration sieht keine Finanzen und keine Personal-Akten');
-select is((select count(*)::int from public.rechnungen), 0, 'keine Rechnungen für die Administration ohne GL');
+select ok(intern.hat_recht('admin') and intern.hat_recht('finanzen') and not intern.hat_recht('personal'),
+  'Administration sieht Finanzen, aber keine fremden Personal-Akten');
+select ok(intern.hat_recht('preise'), 'Administration sieht Einkaufspreise (Preisliste intern)');
 select is(public.meine_anmeldung() -> 'bereiche' -> 0, '"dashboard"'::jsonb, 'Seitenleiste nach der Rolle im Geschäft');
 select is((select count(*)::int from public.zeiten where id = '00000000-0000-0000-0000-0000000055c1'), 1,
   'Vorgesetzter sieht die Zeiten der eigenen Mitarbeitenden');
 select lives_ok($$insert into public.abwesenheiten (person_id, art, von, bis)
                   values ('00000000-0000-0000-0000-0000000055b3', 'ferien', current_date + 40, current_date + 41)$$,
   'Vorgesetzter erfasst Abwesenheiten der eigenen Mitarbeitenden');
+-- Seit 1.12.2026 hat die Administration das Recht «planung» und darf darum für alle erfassen (wie GL).
 select ok(public.darf_abwesenheit_erfassen('00000000-0000-0000-0000-0000000055b3')
-          and not public.darf_abwesenheit_erfassen('00000000-0000-0000-0000-0000000055b1'), 'Anzeige: nur eigene Mitarbeitende');
+          and public.darf_abwesenheit_erfassen('00000000-0000-0000-0000-0000000055b1'),
+  'Anzeige: Administration mit Planung erfasst für alle');
 select is((select count(*)::int from public.posteingang where id = '00000000-0000-0000-0000-0000000055d1'), 0,
   'persönliches Postfach anderer unsichtbar, auch für die Administration');
 select is((select count(*)::int from public.posteingang where id = '00000000-0000-0000-0000-0000000055d2'), 1, 'info@ sieht jede Person');

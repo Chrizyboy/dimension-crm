@@ -52,6 +52,11 @@ export interface ModulMeta {
   sichtbarWie?: string
   /** Name des Eintrags in der Seitenleiste, wenn andere Bereiche `teilVon` hierher zeigen (z. B. «Verträge»). */
   sammeltitel?: Zweisprachig
+  /**
+   * Für alle ausgeblendet, nicht gelöscht (z. B. Posteingang, Chris 1.12.2026: «das machen wir im outlook»). Kein
+   * Eintrag, keine Suche, keine Karten; Daten und Einstellungen bleiben.
+   */
+  ausgeblendet?: boolean
 }
 
 /**

@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -116,6 +116,7 @@ Mail öffnen und unter **Zugeordnet** die **Art** ändern. Die Frist richtet sic
 
 ## Neu {#neu}
 
+- 01.12.2026: Der Posteingang ist ausgeblendet; Mails bearbeiten wir in Outlook. Es werden keine Mails mehr abgeholt und keine Erinnerungen mehr gesendet. Die bisherigen Daten bleiben.
 - 27.11.2026: Der Posteingang zeigt nur noch den Arbeitsplatz. Absender-Regeln und Einstellungen stehen unter **Einstellungen**; Team-Übersicht und Reaktionszeit sind ausgeblendet.
 - 04.11.2026: Wartet niemand auf eine Antwort, zeigt «Mein Tag» nur eine schmale Zeile statt einer leeren Karte.
 - 03.11.2026: Arbeitsplatz: Für mich, Zu verteilen, Warten auf Kunde, Zurückgestellt, nächster Schritt, Unterhaltung und Anhänge, Notizen mit @, Absender-Regeln, Team-Übersicht.

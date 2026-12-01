@@ -275,11 +275,17 @@ Deno.serve(async (req) => {
     return `${n} ${n === 1 ? 'Meldung' : 'Meldungen'} Einkauf`
   })
 
+  // Posteingang aus (Chris 1.12.2026: «das machen wir im outlook»): einstellungen.posteingang.aus hält Abholen,
+  // Nachholen und Erinnern an; die Daten bleiben.
+  const [pe] = await dienst.lies<{ wert: { aus?: boolean } }[]>('einstellungen?schluessel=eq.posteingang&select=wert')
+  const posteingangAus = pe?.wert.aus === true
+
   // Posteingang (Phase 18): Erinnerungen nur intern (Glocke), darum ohne Microsoft.
-  ergebnis.posteingang_erinnern = await job('posteingang_erinnern', 5, async () => {
-    const n = await dienst.rpc<number>('posteingang_erinnern', {})
-    return `${n} ${n === 1 ? 'Erinnerung' : 'Erinnerungen'}`
-  })
+  if (!posteingangAus)
+    ergebnis.posteingang_erinnern = await job('posteingang_erinnern', 5, async () => {
+      const n = await dienst.rpc<number>('posteingang_erinnern', {})
+      return `${n} ${n === 1 ? 'Erinnerung' : 'Erinnerungen'}`
+    })
 
   // Leads (02.11.2026): neue Leads ohne Anruf nach 15 Minuten melden, nach 2 Stunden an die Geschäftsleitung (nur
   // Glocke), dann Dachdaten von sonnendach.ch zu neuen Adressen. Werte in einstellungen.verkauf.
@@ -397,34 +403,36 @@ Deno.serve(async (req) => {
       })
     })
     // Nach «anfragen», damit Formular-Anfragen schon ihren Lead haben.
-    ergebnis.posteingang = await job('posteingang', 5, async () => {
-      let mitTeam = true
-      let neu = 0
-      let beantwortet = 0
-      const meldung = await fuerAlle(async (id) => {
-        const r = await posteingangAbholen(id, s, mitTeam)
-        mitTeam = false // Team-Postfächer nur einmal pro Lauf lesen
-        neu += r.neu
-        beantwortet += r.beantwortet
-        return r.neu
+    if (!posteingangAus)
+      ergebnis.posteingang = await job('posteingang', 5, async () => {
+        let mitTeam = true
+        let neu = 0
+        let beantwortet = 0
+        const meldung = await fuerAlle(async (id) => {
+          const r = await posteingangAbholen(id, s, mitTeam)
+          mitTeam = false // Team-Postfächer nur einmal pro Lauf lesen
+          neu += r.neu
+          beantwortet += r.beantwortet
+          return r.neu
+        })
+        return `${meldung}; ${neu} neu, ${beantwortet} beantwortet; ${await posteingangEinordnen(15)}`
       })
-      return `${meldung}; ${neu} neu, ${beantwortet} beantwortet; ${await posteingangEinordnen(15)}`
-    })
     // Ältere Mails: höchstens 40 Sekunden pro Lauf, gleich verteilt, damit jede Person vorankommt.
-    ergebnis.posteingang_nachholen = await job('posteingang_nachholen', 2, async () => {
-      const personen = await dienst.rpc<{ person_id: string }[]>('ms_verbundene', {})
-      const proPerson = 40_000 / Math.max(1, personen.length)
-      let neu = 0
-      let fehler = 0
-      for (const p of personen) {
-        try {
-          neu += await posteingangNachholen(p.person_id, s, true, Date.now() + proPerson)
-        } catch {
-          fehler++
+    if (!posteingangAus)
+      ergebnis.posteingang_nachholen = await job('posteingang_nachholen', 2, async () => {
+        const personen = await dienst.rpc<{ person_id: string }[]>('ms_verbundene', {})
+        const proPerson = 40_000 / Math.max(1, personen.length)
+        let neu = 0
+        let fehler = 0
+        for (const p of personen) {
+          try {
+            neu += await posteingangNachholen(p.person_id, s, true, Date.now() + proPerson)
+          } catch {
+            fehler++
+          }
         }
-      }
-      return `${neu} ältere Mails${fehler ? `, ${fehler} Fehler` : ''}`
-    })
+        return `${neu} ältere Mails${fehler ? `, ${fehler} Fehler` : ''}`
+      })
 
     // Ablage vor der Sicherung: Dateien von Offerten und Projekten gehören in deren Ordner, nicht ins Kunden-Backup.
     ergebnis.ablage = await job('ablage', 5, () => ablageAbarbeiten(s))

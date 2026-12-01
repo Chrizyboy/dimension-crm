@@ -13070,6 +13070,12 @@
       "maria_empfaengnis": "Mariä Empfängnis",
       "weihnachten": "Weihnachten",
       "stephanstag": "Stephanstag"
+    },
+    "knopf": {
+      "titel": "Zeiterfassung",
+      "laeuft": "Zeiterfassung, Zeit läuft seit {{dauer}}",
+      "oeffnen": "Zur Zeiterfassung",
+      "laedt": "Zeit wird geladen …"
     }
   },
   "kontextmenue": {

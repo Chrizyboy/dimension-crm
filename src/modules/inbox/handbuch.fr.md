@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -116,6 +116,7 @@ Ouvre l’e-mail et change le **Type** sous **Rattaché à**. Le délai suit alo
 
 ## Nouveautés {#neu}
 
+- 01.12.2026: La boîte de réception est masquée ; les e-mails se traitent dans Outlook. Plus aucun e-mail n’est récupéré ni aucun rappel envoyé. Les données existantes restent.
 - 27.11.2026 : La boîte de réception ne montre plus que le poste de travail. Règles d’expéditeur et paramètres sont sous **Paramètres** ; vue équipe et délai de réponse sont masqués.
 - 04.11.2026: Si personne n’attend de réponse, « Ma journée » n’affiche qu’une ligne au lieu d’une carte vide.
 - 03.11.2026: Poste de travail : Pour moi, À attribuer, En attente du client, Mis de côté, étape suivante, conversation et pièces jointes, notes avec @, règles d’expéditeur, vue d’équipe.

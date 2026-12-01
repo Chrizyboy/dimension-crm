@@ -87,6 +87,7 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 01.12.2026: Oben in der Leiste zwischen Glocke und Kurzzeichen steht die **Zeiterfassung**: Klick öffnet die Stempeluhr (**Start**/**Stopp**), läuft eine Zeit, steht sie im Knopf.
 - 01.12.2026: Kalender zeigt die Feiertage je Standort grün mit «FT» und listet sie pro Monat auf, auch im nächsten Jahr; Ferien (blau) und Feiertage sind klar getrennt.
 - 12.11.2026: Standard ist jetzt die 40-Stunden-Woche (8 Stunden pro Tag bei 100 %) und 5 Wochen Ferien.
 - 11.11.2026: Bereich angelegt: Stempeluhr fürs Büro, Woche mit Soll und Saldo, Ferienkonto, Anträge mit Bewilligung, Kalender und Team-Übersicht für die Zeit-Leitung.
