@@ -5484,7 +5484,8 @@
       "reservieren": "Réserver {{menge}} du stock",
       "ausgeben": "Sortir {{menge}} pour le chantier",
       "freigeben": "Libérer la réservation",
-      "entfernen": "Retirer"
+      "entfernen": "Retirer",
+      "imLager": "Libre en stock"
     },
     "zeile": {
       "neu": "Nouvelle ligne",
@@ -5547,7 +5548,11 @@
       "neu": "Nouvel article",
       "vorschau3dHilfe": "Glisser = tourner · molette ou deux doigts = zoomer",
       "vorschau3dBereich": "Toute la zone s’allume. Avec un emplacement comme «U3», l’aperçu montre le niveau exact.",
-      "vorschau3dLeer": "Choisir une zone ou saisir un emplacement comme «U3» pour voir où l’article va."
+      "vorschau3dLeer": "Choisir une zone ou saisir un emplacement comme «U3» pour voir où l’article va.",
+      "artikelnummer": "Numéro d’article",
+      "artikelnummerHinweis": "Figure sur la liste de matériel et l’étiquette.",
+      "etikett": "Imprimer l’étiquette : {{platz}}",
+      "etikettFuss": "Dimension Solaire · Dépôt de Bulle"
     },
     "lieferant": {
       "name": "Nom",
@@ -5763,7 +5768,13 @@
       "ausgeben_one": "Sortir {{count}} position",
       "ausgeben_other": "Sortir {{count}} positions",
       "leer": "Rien à préparer",
-      "leerText": "Plus rien n’attend au stock pour ce projet."
+      "leerText": "Plus rien n’attend au stock pour ce projet.",
+      "bestand": "Stock",
+      "bleibt": "Reste",
+      "gezaehlt": "Compté",
+      "anpassen": "Corriger le stock",
+      "anpassenFuer": "Corriger le stock : {{name}}",
+      "druckTitel": "Liste de matériel"
     },
     "rueck": {
       "menue": "Retour au stock",

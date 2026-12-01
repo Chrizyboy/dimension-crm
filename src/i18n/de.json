@@ -5484,7 +5484,8 @@
       "reservieren": "{{menge}} aus dem Lager reservieren",
       "ausgeben": "{{menge}} an die Baustelle ausgeben",
       "freigeben": "Reservierung aufheben",
-      "entfernen": "Entfernen"
+      "entfernen": "Entfernen",
+      "imLager": "Im Lager frei"
     },
     "zeile": {
       "neu": "Neue Zeile",
@@ -5547,7 +5548,11 @@
       "neu": "Neuer Artikel",
       "vorschau3dHilfe": "Ziehen = drehen · Rad oder zwei Finger = zoomen",
       "vorschau3dBereich": "Der ganze Bereich leuchtet. Mit einem Platz wie «U3» zeigt die Vorschau die genaue Ebene.",
-      "vorschau3dLeer": "Bereich wählen oder Platz wie «U3» eintragen, dann zeigt die Vorschau, wohin der Artikel kommt."
+      "vorschau3dLeer": "Bereich wählen oder Platz wie «U3» eintragen, dann zeigt die Vorschau, wohin der Artikel kommt.",
+      "artikelnummer": "Artikelnummer",
+      "artikelnummerHinweis": "Steht auf der Stückliste und dem Etikett.",
+      "etikett": "Etikett drucken: {{platz}}",
+      "etikettFuss": "Dimension Solaire · Lager Bulle"
     },
     "lieferant": {
       "name": "Name",
@@ -5763,7 +5768,13 @@
       "ausgeben_one": "{{count}} Position ausbuchen",
       "ausgeben_other": "{{count}} Positionen ausbuchen",
       "leer": "Nichts zu rüsten",
-      "leerText": "Für dieses Projekt liegt nichts mehr im Lager bereit."
+      "leerText": "Für dieses Projekt liegt nichts mehr im Lager bereit.",
+      "bestand": "Lagerbestand",
+      "bleibt": "Bleibt",
+      "gezaehlt": "Gezählt",
+      "anpassen": "Bestand anpassen",
+      "anpassenFuer": "Bestand anpassen: {{name}}",
+      "druckTitel": "Stückliste"
     },
     "rueck": {
       "menue": "Rückgabe ins Lager",

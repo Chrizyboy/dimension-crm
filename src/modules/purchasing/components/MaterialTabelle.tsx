@@ -47,6 +47,9 @@ export function MaterialTabelle({
             <Kopfzelle zahl className="hidden sm:table-cell">
               {t('einkauf.material.unterwegs')}
             </Kopfzelle>
+            <Kopfzelle zahl className="hidden sm:table-cell">
+              {t('einkauf.material.imLager')}
+            </Kopfzelle>
             <Kopfzelle zahl>{t('einkauf.material.fehlt')}</Kopfzelle>
             <Kopfzelle className="w-8">
               <span className="sr-only">{t('tabelle.aktionen')}</span>
@@ -70,6 +73,9 @@ export function MaterialTabelle({
               <Zelle zahl>{formatMenge(z.vorhanden)}</Zelle>
               <Zelle zahl className="hidden sm:table-cell">
                 {formatMenge(z.unterwegs)}
+              </Zelle>
+              <Zelle zahl className="hidden sm:table-cell">
+                {z.artikel_id ? formatMenge(z.frei_im_lager) : '–'}
               </Zelle>
               <Zelle zahl>
                 {z.fehlt > 0 ? <Badge ton="warnung">{formatMenge(z.fehlt)}</Badge> : <Badge ton="ok">0</Badge>}

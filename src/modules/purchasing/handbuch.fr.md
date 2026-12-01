@@ -60,9 +60,10 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 ### Sortir du stock à la fin
 
-1. Dans la liste de matériel, **Sortir du stock** : liste par emplacement, quantité proposée par position.
-2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer**.
-3. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
+1. Dans la liste de matériel, **Sortir du stock** : liste par emplacement avec numéro d’article, **stock** et quantité par position (proposée). La colonne **Libre en stock** de la liste de matériel montre déjà avant ce qui est là.
+2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer** : la liste de matériel montre le stock, la sortie, ce qui doit rester et un champ « Compté ».
+3. Si le stock est faux : symbole **Corriger le stock** à côté de la ligne, saisir la quantité comptée, **Enregistrer** (seule la différence est comptabilisée).
+4. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
 
 ### Ranger un article
 
@@ -71,8 +72,9 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 1. **Stock** (barre latérale) ou onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
 2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (de préférence le code de l’étiquette, p. ex. « U3 »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
 3. La liste montre par article emplacement et zone, stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale. Cliquer l’article pour comptabiliser ou modifier emplacement, zone, minimum, prix d’achat et remarque.
-4. À droite, l’**aperçu 3D** du dépôt de Bulle montre où va l’article : avec un code comme « U3 » le niveau exact, sinon toute la zone s’allume. Glisser pour tourner, molette ou deux doigts pour zoomer.
-5. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
+4. Saisir le **numéro d’article** (figure sur la liste et l’étiquette). Le **symbole d’impression** à côté de l’emplacement (aussi dans la liste) imprime l’étiquette pour marquer l’emplacement.
+5. À droite, l’**aperçu 3D** du dépôt de Bulle montre où va l’article : avec un code comme « U3 » le niveau exact, sinon toute la zone s’allume. Glisser pour tourner, molette ou deux doigts pour zoomer.
+6. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
 
 ### Importer le tableau du stock
 
@@ -136,6 +138,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : numéro d’article en rangeant et dans la liste, **symbole d’impression** pour l’étiquette de l’emplacement, liste de matériel de la commande avec stock et sortie, **Corriger le stock** directement là.
 - 01.12.2026 : **Stock** a sa propre entrée dans la barre latérale : chercher, **Mouvement de stock**, liste par zone. Un aperçu 3D montre où va l’article.
 - 30.11.2026 : Stock Bulle : en rangeant, choisir la zone et saisir l’emplacement librement, saisir les nouveaux articles directement, prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
 

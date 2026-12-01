@@ -60,9 +60,10 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Beim Abschluss ausbuchen
 
-1. In der Materialliste **Ausbuchen**: Liste nach Lagerplatz, Menge je Position vorgeschlagen.
-2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**.
-3. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
+1. In der Materialliste **Ausbuchen**: Liste nach Lagerplatz mit Artikelnummer, **Lagerbestand** und Menge je Position (vorgeschlagen). Die Spalte **Im Lager frei** in der Materialliste zeigt schon vorher, was da ist.
+2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**: die Stückliste zeigt Lagerbestand, Entnahme, was danach bleiben muss, und ein Feld «Gezählt».
+3. Stimmt der Bestand nicht: Symbol **Bestand anpassen** neben der Zeile, gezählte Menge eintragen, **Speichern** (gebucht wird nur die Abweichung).
+4. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
 
 ### Artikel einräumen
 
@@ -71,8 +72,9 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 1. **Lager** (Seitenleiste) oder Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
 2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild, z. B. «U3»), mit Recht «Preise» auch den EKP. **Speichern**.
 3. Die Liste zeigt je Artikel Platz und Bereich, Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total. Artikel anklicken, um zu buchen oder Platz, Bereich, Mindestmenge, EKP und Bemerkung zu ändern.
-4. Rechts zeigt die **3D-Vorschau** des Lagers Bulle, wohin der Artikel kommt: mit Code wie «U3» die genaue Ebene, sonst leuchtet der ganze Bereich. Ziehen dreht, Rad oder zwei Finger zoomen.
-5. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
+4. **Artikelnummer** eintragen (steht auf Stückliste und Etikett). Das **Drucksymbol** neben dem Lagerplatz (auch in der Liste) druckt das Etikett zum Anschreiben des Platzes.
+5. Rechts zeigt die **3D-Vorschau** des Lagers Bulle, wohin der Artikel kommt: mit Code wie «U3» die genaue Ebene, sonst leuchtet der ganze Bereich. Ziehen dreht, Rad oder zwei Finger zoomen.
+6. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
 
 ### Lagertabelle importieren
 
@@ -136,6 +138,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM
 
 ## Neu {#neu}
 
+- 01.12.2026: Artikelnummer beim Einbuchen und in der Liste, **Drucksymbol** für das Etikett am Lagerplatz, Stückliste beim Auftrag mit Lagerbestand und Entnahme, **Bestand anpassen** direkt dort.
 - 01.12.2026: **Lager** mit eigenem Eintrag in der Seitenleiste: suchen, **Lager buchen**, Liste nach Bereich. Beim Buchen zeigt eine 3D-Vorschau, wohin der Artikel kommt.
 - 30.11.2026: Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert, Import der Lagertabelle und der Inventur-Zählliste. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
 

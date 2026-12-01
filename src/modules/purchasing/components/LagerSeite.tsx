@@ -13,6 +13,7 @@ import { useLager, useLagerorte } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import type { LagerZeile } from '../types'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
+import { LagerEtikettKnopf } from './LagerEtikett'
 import { LagerImportDialog } from './LagerImportDialog'
 
 const OHNE = '–'
@@ -126,21 +127,26 @@ export default function LagerSeite() {
                 </h2>
                 <ul className="bg-surface divide-y rounded-xl border">
                   {g.zeilen.map((z) => (
-                    <li key={z.id}>
+                    <li key={z.id} className="hover:bg-surface-2 flex items-center pr-2">
                       <button
                         type="button"
-                        className="hover:bg-surface-2 grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 px-4 py-2.5 text-left"
+                        className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 py-2.5 pl-4 text-left"
                         onClick={() => {
                           setBuchen(z)
                         }}
                       >
                         <span className="min-w-0">
                           <span className="line-clamp-2 font-medium">{z.artikel}</span>
-                          {z.reserviert > 0 && (
-                            <span className="text-muted-foreground text-xs">
-                              {t('lagerSeite.reserviert', { menge: formatMenge(z.reserviert), einheit: z.einheit })}
-                            </span>
-                          )}
+                          <span className="text-muted-foreground block text-xs">
+                            {[
+                              z.artikelnummer,
+                              z.reserviert > 0
+                                ? t('lagerSeite.reserviert', { menge: formatMenge(z.reserviert), einheit: z.einheit })
+                                : null,
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </span>
                         </span>
                         <span className="text-muted-foreground text-sm">{z.lagerplatz || '–'}</span>
                         <span className="zahlen w-24 text-right font-semibold">
@@ -148,6 +154,14 @@ export default function LagerSeite() {
                           <span className="text-muted-foreground text-sm font-normal">{z.einheit}</span>
                         </span>
                       </button>
+                      <LagerEtikettKnopf
+                        inhalt={{
+                          platz: z.lagerplatz ?? '',
+                          bereich: z.bereich ? bereiche.text(z.bereich) : null,
+                          artikel: z.artikel,
+                          artikelnummer: z.artikelnummer,
+                        }}
+                      />
                     </li>
                   ))}
                 </ul>
