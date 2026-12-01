@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2026-12-01
 rollen: projektleitung, montage, buchhaltung, geschaeftsleitung
 ---
 
@@ -14,6 +14,12 @@ Alles zu Fahrzeugen und Geräten an einem Ort: was ansteht, die Akte jedes Fahrz
 - **Buchhaltung und Geschäftsleitung**: Kosten pro Fahrzeug, Belege der Firmenkarte, Leasing und Versicherung.
 
 ## So geht's {#so}
+
+### Fahrer zuteilen, archivieren, löschen
+
+1. Fahrzeug öffnen, oben **Fahrer zuteilen** und die Person wählen. Unter dem Namen steht dann «Fährt: …». Auch in **Angaben ändern** gibt es das Feld **Fährt**.
+2. Ein Fahrzeug, das nicht mehr gebraucht wird: oben **Archivieren**. Es verschwindet aus der Liste und steht unter dem Filter **Archiviert**. **Wieder in Betrieb** holt es zurück.
+3. Ganz löschen: **Angaben ändern**, unten **In den Papierkorb**. Aus dem Papierkorb lässt es sich wiederherstellen.
 
 ### Sehen, was ansteht
 
@@ -77,6 +83,7 @@ In der Akte unter **Dokumente**, mit Datum und Art im Namen.
 
 ## Neu {#neu}
 
+- 01.12.2026: **Fahrer zuteilen**, **Angaben ändern** und **Archivieren** oben in der Akte; Feld **Fährt** im Formular; Filter **Archiviert**.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.
 - 03.11.2026: Beleg (Foto oder PDF) beim Tanken und bei Kosten für die Firmenkarte; Fahrzeuge nur noch von Hand reservieren.
 - 02.11.2026: Zu erledigen, Fahrzeug-Akte mit Leasing, Versicherung und Kosten, Belegung, Schäden mit Stand, QR-Etiketten.

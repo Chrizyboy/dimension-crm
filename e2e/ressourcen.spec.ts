@@ -61,7 +61,7 @@ test('Fahrzeug: anlegen, Kilometer und Service erfassen, Papierkorb', async ({ p
   await expect(akte).toContainText(/bei 72['’]000 km/)
   await expect(akte.getByRole('listitem').filter({ hasText: /Service · 52['’]000 km/ })).toContainText('CHF 450.00')
 
-  await akte.getByRole('button', { name: 'Angaben ändern' }).click()
+  await akte.getByRole('button', { name: 'Angaben ändern' }).first().click()
   await page.getByRole('dialog', { name: 'Fahrzeug ändern' }).getByRole('button', { name: 'In den Papierkorb' }).click()
   await expect(page.getByRole('cell', { name: new RegExp(`E2E Bus ${kennung}`) })).toBeHidden()
 })

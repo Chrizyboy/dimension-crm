@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2026-12-01
 rollen: projektleitung, montage, buchhaltung, geschaeftsleitung
 ---
 
@@ -14,6 +14,12 @@ Tout sur les véhicules et appareils au même endroit : ce qui est en attente, l
 - **Comptabilité et direction** : coûts par véhicule, justificatifs de la carte d’entreprise, leasing et assurance.
 
 ## Comment faire {#so}
+
+### Attribuer un conducteur, archiver, supprimer
+
+1. Ouvrir le véhicule, en haut **Attribuer un conducteur** et choisir la personne. Sous le nom figure alors «Conducteur : …». Le champ **Conducteur** existe aussi dans **Modifier**.
+2. Un véhicule qui ne sert plus : en haut **Archiver**. Il disparaît de la liste et se trouve sous le filtre **Archivés**. **Remettre en service** le fait revenir.
+3. Supprimer : **Modifier**, en bas **Mettre à la corbeille**. On peut le restaurer depuis la corbeille.
 
 ### Voir ce qui est en attente
 
@@ -77,6 +83,7 @@ Dans la fiche sous **Documents**, avec la date et le type dans le nom.
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : **Attribuer un conducteur**, **Modifier** et **Archiver** en haut de la fiche ; champ **Conducteur** dans le formulaire ; filtre **Archivés**.
 - 04.11.2026: La fiche n’affiche les champs vides qu’après **+ autres informations** ; les champs remplis restent visibles.
 - 03.11.2026: Justificatif (photo ou PDF) pour le plein et les coûts payés avec la carte d’entreprise ; véhicules réservés uniquement à la main.
 - 02.11.2026: À faire, fiche véhicule avec leasing, assurance et coûts, planning, dégâts avec état, étiquettes QR.
