@@ -76,7 +76,7 @@ export const GRUPPEN: readonly NavGruppe[] = ['uebersicht', 'verkauf', 'abwicklu
 
 /** Hat der Bereich einen eigenen Eintrag in der Seitenleiste (nicht Teil eines sichtbaren Bereichs, nicht `ohneEintrag`)? */
 export function hatEintrag(m: ModulMeta, sichtbar: readonly ModulMeta[]): boolean {
-  return !m.ohneEintrag && !(m.teilVon && sichtbar.some((h) => h.id === m.teilVon))
+  return !m.ohneEintrag && !m.ausgeblendet && !(m.teilVon && sichtbar.some((h) => h.id === m.teilVon))
 }
 
 /** Module einer Gruppe, in Seitenleisten-Reihenfolge. */

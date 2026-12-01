@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-02
+stand: 2026-12-01
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -61,4 +61,5 @@ Non. Les offres gardent leur montant ; seuls les nouveaux calculs prennent le no
 
 ## Nouveautés {#neu}
 
+- 01.12.2026: L’administration (Chris, Loris) voit de nouveau la liste de prix avec achat et marge, pas seulement **Pour clients**.
 - 24.10.2026: Meilleure lisibilité des listes en clair et en sombre.

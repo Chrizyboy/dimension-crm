@@ -27,3 +27,6 @@ export const Zeiterfassung = lazy(() => import('./components/Zeiterfassung'))
 export { einstellungen } from './einstellungen'
 export { REITER } from './types'
 export type * from './types'
+
+/** Knopf oben in der Leiste: laufende Zeit und Stempeluhr für alle (Chris 1.12.2026). */
+export const ZeitKnopf = lazy(() => import('./components/ZeitKnopf'))

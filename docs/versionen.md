@@ -11,6 +11,12 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Finanzen › Fixkosten: jede Position hat jetzt ein **Konto (AbaNinja)** aus dem Kontenplan von AbaNinja; der Finanzplan vom 19.11. ist übernommen.
 - Spesen buchen auf die Konten, die es in AbaNinja gibt (Treibstoff 4691, Parkieren 5820, Sonstiges 6740).
 
+## 1.3.21
+
+- Zeiterfassung oben in der Leiste zwischen Glocke und Kurzzeichen, für alle: Start/Stopp mit einem Klick, laufende Zeit im Knopf.
+- Posteingang ausgeblendet (Mails in Outlook); es werden keine Mails mehr abgeholt und keine Erinnerungen gesendet. Braucht das Cloud-Update.
+- Preise: Chris und Loris sehen wieder Einkauf und Marge (Preisliste), nicht nur «Für Kunden». Finanzen bleiben bei Chris, Erich, Andy und Loris. Braucht das Cloud-Update.
+
 ## 1.3.20
 
 - Zeiterfassung: Der Kalender zeigt die gesetzlichen Feiertage je Standort (grün «FT») in jedem Monat und Jahr, getrennt von Ferien (blau); Abwesenheiten des nächsten Jahres erscheinen direkt im Kalender.

@@ -13073,6 +13073,12 @@
       "maria_empfaengnis": "Immaculée Conception",
       "weihnachten": "Noël",
       "stephanstag": "Saint-Étienne"
+    },
+    "knopf": {
+      "titel": "Saisie du temps",
+      "laeuft": "Saisie du temps, en cours depuis {{dauer}}",
+      "oeffnen": "Vers la saisie du temps",
+      "laedt": "Chargement du temps …"
     }
   },
   "kontextmenue": {

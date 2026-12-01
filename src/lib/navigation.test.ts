@@ -30,7 +30,6 @@ it('Seitenleiste wie V234: nur Übersicht, Verkauf, Abwicklung und Team haben Ei
   expect(new Set(eintraege.map((m) => m.gruppe))).toEqual(new Set(['uebersicht', 'verkauf', 'abwicklung', 'betrieb']))
   expect(eintraege.map((m) => m.id)).toEqual([
     'today',
-    'inbox',
     'dashboard',
     'marketing',
     'sales',

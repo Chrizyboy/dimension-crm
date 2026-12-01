@@ -39,11 +39,13 @@ test('Unbekannte Adresse zeigt eine verständliche Seite', async ({ page }) => {
 test.describe('Desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'nur Desktop')
 
-  test('Seitenleiste wie im alten CRM: 17 Einträge (mit Lager), Teile hängen am Hauptbereich', async ({ page }) => {
+  test('Seitenleiste wie im alten CRM: 16 Einträge (mit Lager, ohne Posteingang), Teile hängen am Hauptbereich', async ({
+    page,
+  }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     // Wie V234 sind alle Gruppen offen (Entscheid 0063); jede lässt sich weiter zuklappen.
-    await expect(nav.getByRole('link')).toHaveCount(17)
+    await expect(nav.getByRole('link')).toHaveCount(16)
     await nav.getByRole('link', { name: 'Verträge' }).click()
     await page.getByRole('link', { name: 'Wartungsverträge' }).click()
     await expect(page).toHaveURL(/#\/contracts$/)
