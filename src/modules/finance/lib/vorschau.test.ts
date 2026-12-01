@@ -117,6 +117,7 @@ describe('Bewegungen', () => {
       firma_id: null,
       bezeichnung: 'Miete',
       gruppe: 'Miete',
+      konto: null,
       detail: null,
       betrag_rappen: 300_000,
       rhythmus: 'monat',

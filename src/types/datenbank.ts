@@ -5076,6 +5076,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           gruppe: string | null
+          konto: string | null
           id: string
           notiz: string | null
           quelle: string | null
@@ -5100,6 +5101,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           gruppe?: string | null
+          konto?: string | null
           id?: string
           notiz?: string | null
           quelle?: string | null
@@ -5123,6 +5125,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           gruppe?: string | null
+          konto?: string | null
           id?: string
           notiz?: string | null
           quelle?: string | null

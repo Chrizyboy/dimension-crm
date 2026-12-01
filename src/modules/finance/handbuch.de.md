@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -40,6 +40,8 @@ Finanzen für Geschäftsleitung und Buchhaltung: was auf den Konten ist, wer uns
 
 - Die App löst keine Zahlung aus; bezahlt wird in AbaNinja oder im E-Banking.
 - Buchhaltung, Lohn und MWST-Abrechnung bleiben in AbaNinja. Nichts wird gelöscht.
+- Jede Fixkosten-Position hat ein **Konto (AbaNinja)** aus dem Kontenplan von AbaNinja (z. B. 4692 Leasing Fahrzeuge), damit Plan und Buchhaltung dieselben Nummern haben.
+- Finanzen sehen nur Chris, Erich, Andy und Loris.
 
 ## Häufige Fragen {#fragen}
 
@@ -53,6 +55,7 @@ Oben **Löhne verbergen**. Die Summe bleibt in der Rechnung, nur die Zeilen sind
 
 ## Neu {#neu}
 
+- 01.12.2026: Fixkosten aus dem Finanzplan (Stand 19.11.2026) übernommen, jede mit **Konto (AbaNinja)**. Spesen-Kategorien buchen auf die Konten von AbaNinja.
 - 27.11.2026: Finanzen hat keinen eigenen Eintrag mehr: **Rechnungen** öffnen, oben **Finanzen** wählen.
 - 27.11.2026: Zahllauf, Kontoauszug einlesen, MWST-Schätzung und Monatsabschluss ausgeblendet (nie so besprochen; MWST läuft in AbaNinja). Kontostände stehen jetzt unter **Liquidität**.
 - 20.11.2026: Liquidität: Diagramm mit Achse, deutlicher Nulllinie und tiefstem Stand; Gesellschaft steht neben den Reitern.

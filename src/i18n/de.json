@@ -7537,7 +7537,10 @@
       "bisFeld": "Bis",
       "detail": "Detail",
       "standort": "Standort",
-      "aktiv": "Aktiv"
+      "aktiv": "Aktiv",
+      "konto": "Konto (AbaNinja)",
+      "ohneKonto": "Kein Konto",
+      "kontoKurz": "Konto {{konto}}"
     },
     "eingang": {
       "text": "Offene Rechnungen und Tranchen kommen aus dem CRM. «Anpassen» ändert nur die Vorschau.",

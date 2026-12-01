@@ -19,6 +19,12 @@ export interface SpesenKategorie {
   beleg_ab_rappen?: number | null
 }
 
+/** Konto im Kontenplan von AbaNinja (Nummer und Name wie dort). */
+export interface Konto {
+  nr: string
+  name: string
+}
+
 /** Regeln der Spesen: Kilometer-Ansatz, Frist zum Einreichen, Standard der Auszahlung. */
 export interface SpesenRegeln {
   km_satz_rappen: number
@@ -36,6 +42,8 @@ export interface FinanzEinstellungen {
   spesen: SpesenRegeln
   /** Eingangsrechnungen: ab diesem Betrag braucht es das Zweitvisum der Geschäftsleitung. */
   eingang?: { visum_gl_ab_rappen?: number }
+  /** Aufwandkonten aus AbaNinja, für Fixkosten und Spesen (gleiche Nummern wie in der Buchhaltung). */
+  kontenplan?: Konto[]
 }
 
 const STANDARD: FinanzEinstellungen = {
