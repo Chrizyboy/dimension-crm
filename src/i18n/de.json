@@ -13011,8 +13011,16 @@
       "titel": "Kalender",
       "vorher": "Vorheriger Monat",
       "nachher": "Nächster Monat",
-      "anderesJahr": "Abwesenheiten für dieses Jahr oben beim Jahr wechseln (Woche)",
-      "legende": "Farbig = bewilligt, gestrichelt = beantragt, ½ = halber Tag, grau = Wochenende oder Feiertag."
+      "legende": "Feiertage zählen nicht als Ferientage. Ferien und andere Abwesenheiten werden nur an Arbeitstagen gezeigt.",
+      "laden": "Kalender wird geladen …",
+      "feiertag": "Feiertag",
+      "feiertagKurz": "FT",
+      "wochenende": "Wochenende",
+      "beantragt": "beantragt",
+      "halbtag": "½ = halber Tag",
+      "feiertageMonat": "Feiertage im Monat",
+      "keineFeiertage": "Keine Feiertage in diesem Monat.",
+      "nurStandort": "nur {{standort}}"
     },
     "team": {
       "jetzt": "Jetzt",

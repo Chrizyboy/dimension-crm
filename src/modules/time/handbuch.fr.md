@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-12
+stand: 2026-12-01
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -42,7 +42,7 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 
 1. Onglet **Absences** : en haut, les demandes ouvertes avec jours ouvrables et vacances restantes.
 2. Cliquer **Valider** ou **Refuser** (avec motif).
-3. Le **Calendrier** en dessous montre par mois qui est absent quand.
+3. Le **Calendrier** en dessous montre par mois qui est absent quand. Les jours fériés du site (Muri AG, Bulle FR) sont en vert avec « JF », les vacances en bleu, le week-end en gris. En dessous figurent les jours fériés du mois avec leur nom.
 
 ### Vue d’équipe (direction du temps)
 
@@ -87,5 +87,6 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : le calendrier montre les jours fériés par site en vert avec « JF » et les liste par mois, aussi pour l’année suivante ; vacances (bleu) et jours fériés sont bien distincts.
 - 12.11.2026 : la norme est maintenant la semaine de 40 heures (8 heures par jour à 100 %) et 5 semaines de vacances.
 - 11.11.2026: Domaine créé : pointeuse pour le bureau, semaine avec prévu et solde, compte de vacances, demandes avec validation, calendrier et vue d’équipe pour la direction du temps.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-12
+stand: 2026-12-01
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -42,7 +42,7 @@ Hier stempelt jede Person ihre Arbeitszeit, sieht Soll, Saldo und Ferienkonto un
 
 1. Reiter **Abwesenheiten**: oben stehen die offenen Anträge mit Arbeitstagen und Restferien.
 2. **Bewilligen** oder **Ablehnen** (mit Grund) klicken.
-3. Der **Kalender** darunter zeigt pro Monat, wer wann weg ist.
+3. Der **Kalender** darunter zeigt pro Monat, wer wann weg ist. Feiertage des eigenen Standorts (Muri AG, Bulle FR) sind grün mit «FT», Ferien blau, Wochenende grau. Darunter stehen die Feiertage des Monats mit Namen.
 
 ### Team im Blick (Zeit-Leitung)
 
@@ -87,5 +87,6 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 01.12.2026: Kalender zeigt die Feiertage je Standort grün mit «FT» und listet sie pro Monat auf, auch im nächsten Jahr; Ferien (blau) und Feiertage sind klar getrennt.
 - 12.11.2026: Standard ist jetzt die 40-Stunden-Woche (8 Stunden pro Tag bei 100 %) und 5 Wochen Ferien.
 - 11.11.2026: Bereich angelegt: Stempeluhr fürs Büro, Woche mit Soll und Saldo, Ferienkonto, Anträge mit Bewilligung, Kalender und Team-Übersicht für die Zeit-Leitung.
