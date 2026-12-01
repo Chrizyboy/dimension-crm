@@ -26,14 +26,14 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 
 1. In der Akte **Bearbeiten** bei den Eckdaten: Leistung, Schätzung, Fristen und Zuschlagskriterien (zusammen 100 %).
 2. **Offerte öffnen** und rechnen, siehe [Offerten](kapitel:quotes).
-3. Checkliste abhaken. «Nachweise» und «Prüfung» setzt das CRM selbst.
+3. Checkliste abhaken. «Nachweise» und «Prüfung» setzt Dimension Work selbst.
 4. Ab CHF 100'000 bestätigt eine zweite Person mit **Als geprüft bestätigen**.
 5. **Eingereicht** mit Datum, Form und Betrag exkl. MWST.
 
 ### Öffnung und Zuschlag
 
 1. Im Block **Öffnungsprotokoll** auf **Erfassen**: alle Angebote mit Betrag, unseres mit «wir» markieren.
-2. **Zuschlag erhalten**: das CRM legt das Projekt an. Oder **Absage** mit Gewinner; die Beschwerdefrist steht dann bei den Fristen.
+2. **Zuschlag erhalten**: Dimension Work legt das Projekt an. Oder **Absage** mit Gewinner; die Beschwerdefrist steht dann bei den Fristen.
 
 ### Eine Firma anschreiben (Spur Akquise)
 
@@ -44,7 +44,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 ### Nachweise und Referenzen
 
 1. Reiter **Nachweise & Referenzen**: je Firma, was gültig ist und was fehlt.
-2. **Nachweis ablegen** mit Datei; die Gültigkeit rechnet das CRM aus der Art.
+2. **Nachweis ablegen** mit Datei; die Gültigkeit rechnet Dimension Work aus der Art.
 3. Referenzen **Aus Projekten** übernehmen und angeben, ob die Ansprechperson angefragt werden darf.
 
 ### Einen Treffer von Hand erfassen
@@ -79,7 +79,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 
 Der Monitor sendet keine Mails. Neue Treffer stehen im Leitstand und auf Mein Tag.
 
-### Rechnet das CRM die Montage-Kapazität?
+### Rechnet Dimension Work die Montage-Kapazität?
 
 Nein. Die Akte erinnert daran, sie im Ausführungszeitraum selbst zu prüfen.
 

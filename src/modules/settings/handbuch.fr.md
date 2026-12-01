@@ -5,7 +5,7 @@ rollen: administration
 
 # Paramètres
 
-Tout ce qui se règle dans le CRM se trouve ici, en quatre groupes : **Entreprise** (personnes, rôles, responsabilités, sites et régions, sociétés et banque), **Processus et listes** (listes de choix, boîte de réception, automatisations, catégories de frais), **Système** (connexions, classement, assistant, helpdesk, sauvegarde, exploitation, journal des modifications, corbeille). En haut à gauche, **Rechercher dans les réglages** (touche « / ») cherche dans tous les domaines, p. ex. « IBAN » ou « rappel ». Chaque personne gère son propre compte (données, Microsoft, signature) sous [Mon compte](/konto).
+Tout ce qui se règle dans Dimension Work se trouve ici, en quatre groupes : **Entreprise** (personnes, rôles, responsabilités, sites et régions, sociétés et banque), **Processus et listes** (listes de choix, boîte de réception, automatisations, catégories de frais), **Système** (connexions, classement, assistant, helpdesk, sauvegarde, exploitation, journal des modifications, corbeille). En haut à gauche, **Rechercher dans les réglages** (touche « / ») cherche dans tous les domaines, p. ex. « IBAN » ou « rappel ». Chaque personne gère son propre compte (données, Microsoft, signature) sous [Mon compte](/konto).
 
 ## Qui travaille ici {#wer}
 
@@ -38,7 +38,7 @@ Tout ce qui se règle dans le CRM se trouve ici, en quatre groupes : **Entrepris
 
 1. Domaine **Personnes**, ouvrir la personne, **Saisir un départ** (administration seulement).
 2. Indiquer le **Dernier jour de travail** et, si besoin, choisir le **Successeur**, puis **Enregistrer**. La liste affiche ensuite « Départ » avec la date.
-3. Jusqu’au dernier jour de travail inclus, la personne travaille normalement. Dès le lendemain, elle ne peut plus se connecter ; ses données restent dans le CRM. Une erreur ? **Annuler le départ**.
+3. Jusqu’au dernier jour de travail inclus, la personne travaille normalement. Dès le lendemain, elle ne peut plus se connecter ; ses données restent dans Dimension Work. Une erreur ? **Annuler le départ**.
 
 ### Fixer les droits et les domaines visibles
 
@@ -89,7 +89,7 @@ Tout ce qui se règle dans le CRM se trouve ici, en quatre groupes : **Entrepris
 
 1. Domaine **Sauvegarde** : automatique à 12:00 et 16:00, en plus **Sauvegarder maintenant**.
 2. **Télécharger** fournit la sauvegarde sous forme de fichier.
-3. **Restaurer** revient à cet état. Avant, le CRM sauvegarde l’état du jour ; ce qui est nouveau depuis va à la corbeille.
+3. **Restaurer** revient à cet état. Avant, Dimension Work sauvegarde l’état du jour ; ce qui est nouveau depuis va à la corbeille.
 
 ### Vérifier que tout est prêt
 
@@ -120,9 +120,9 @@ Tout ce qui se règle dans le CRM se trouve ici, en quatre groupes : **Entrepris
 
 - Seule l’administration modifie les réglages de l’entreprise, aussi dans les différents domaines (p. ex. sociétés, catégories de frais, modèles marketing, coût par lead). Les autres les voient en lecture seule. La base de données le vérifie aussi.
 - Ce qui ne concerne que soi (profil, langue, signature, style d’écriture, vues personnelles), chaque personne le règle elle-même.
-- Rien n’est supprimé définitivement dans le CRM ; les éléments supprimés sont dans la corbeille.
+- Rien n’est supprimé définitivement dans Dimension Work ; les éléments supprimés sont dans la corbeille.
 - Les entrées des listes de choix ne sont jamais supprimées, seulement masquées, car des données y renvoient.
-- Les clés API ne sont jamais dans le CRM, mais comme secret sur le serveur.
+- Les clés API ne sont jamais dans Dimension Work, mais comme secret sur le serveur.
 - Seules les personnes saisies peuvent se connecter.
 - Les personnes ne sont pas supprimées, mais désactivées.
 
@@ -142,7 +142,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 - 27.11.2026 : Seule l’administration (Chris et Loris) voit tout. Tous les autres, direction comprise, ne voient que les domaines autorisés sous **Personnes › Domaines par personne** ; sans autorisation, seulement Ma journée. Rôles du 2.11 enregistrés (Andy et José gestion de projet, Filipe vente, Erich comptabilité, Davis service interne).
 - 19.11.2026 : Attribution de nouveau comme dans l’ancien CRM (leads selon le site du NPA, offres à qui s’est rendu sur place, offres indicatives à Andy) ; nouveau **Attribuer les cas SAV** ; fiches mal attribuées corrigées, avec **Annuler la correction**.
 - 19.11.2026 : **Personnes › Domaines par personne** : toutes les personnes et tous les domaines d’un coup d’œil, avec des coches comme dans la gestion des utilisateurs de l’ancien CRM. Retour au rôle en un clic.
-- 05.11.2026 : Si ASPSMS refuse les identifiants, le CRM ne vérifie plus la connexion SMS qu’une fois par jour au lieu de chaque heure, jusqu’à ce que **Tester maintenant** réussisse.
+- 05.11.2026 : Si ASPSMS refuse les identifiants, Dimension Work ne vérifie plus la connexion SMS qu’une fois par jour au lieu de chaque heure, jusqu’à ce que **Tester maintenant** réussisse.
 - 04.11.2026 : Si la cause d’une panne de service change, une nouvelle cloche arrive avec la nouvelle cause. SMS : les identifiants refusés sont signalés comme tels.
 - 03.11.2026: Compléments direction et administration, lien pour le téléphone pour les personnes sans e-mail de l’entreprise.
 - 03.11.2026: Tous les réglages au même endroit avec recherche ; nouveau listes de choix, sites et régions (règles NPA), journal des modifications et corbeille ; seule l’administration modifie les réglages de l’entreprise ; réglages des factures, boîte de réception, automatisations, frais, assistant et helpdesk aussi ici.

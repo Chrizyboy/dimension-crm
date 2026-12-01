@@ -18,16 +18,16 @@ Contrats d’entretien selon les trois formules du site : **Essentiel**, **Comfo
 ### Saisir un nouveau contrat
 
 1. **Nouveau contrat**, choisir le client.
-2. Choisir l’installation : puissance, batterie, mise en service et onduleur sont repris de l’installation existante. Sans installation dans le CRM : **Saisir à la main**. Pas installée par nous : cocher **Installation tierce**.
+2. Choisir l’installation : puissance, batterie, mise en service et onduleur sont repris de l’installation existante. Sans installation dans Dimension Work : **Saisir à la main**. Pas installée par nous : cocher **Installation tierce**.
 3. Choisir la **Formule**. Le prix annuel hors TVA arrive comme tarif selon la tranche de kWc. Un prix plus bas est possible et s’affiche comme **Rabais**.
 4. Pour une installation tierce ou de 2 ans et plus, **État des lieux nécessaire** apparaît : **Facturer** ou **Offrir**.
-5. Fixer **Début du contrat** et **Langue du contrat**, **Enregistrer**. Numéro (W001 …), rythme et première inspection sont fixés par le CRM.
+5. Fixer **Début du contrat** et **Langue du contrat**, **Enregistrer**. Numéro (W001 …), rythme et première inspection sont fixés par Dimension Work.
 6. Dans le dossier, **Contrat en PDF**, imprimer ou envoyer par mail et faire signer.
 
 ### Noter une inspection
 
 1. Ouvrir le contrat, **Entretien effectué**.
-2. **Effectué le** et en bref ce qui a été fait. Le CRM calcule la prochaine inspection selon la formule.
+2. **Effectué le** et en bref ce qui a été fait. Dimension Work calcule la prochaine inspection selon la formule.
 
 ### Planifier une inspection
 
@@ -45,7 +45,7 @@ Contrats d’entretien selon les trois formules du site : **Essentiel**, **Comfo
 ### Saisir une résiliation
 
 1. Ouvrir le contrat, **Saisir une résiliation**, date de réception.
-2. Le CRM indique quand le contrat prend fin (fin de l’année contractuelle en cours). Jusque-là, il court normalement.
+2. Dimension Work indique quand le contrat prend fin (fin de l’année contractuelle en cours). Jusque-là, il court normalement.
 3. Erreur ou le client reste : **Annuler la résiliation**.
 
 ### Créer une facture annuelle à la main
@@ -58,12 +58,12 @@ Contrats d’entretien selon les trois formules du site : **Essentiel**, **Comfo
 - **Actifs** : en cours, inspections et factures suivent.
 - **Résiliable dans 90 jours** : le délai de résiliation (3 mois avant l’échéance) approche.
 - **Résiliés** : court jusqu’à **Prend fin le**.
-- **Terminé** : après la fin, fixé par le CRM.
+- **Terminé** : après la fin, fixé par Dimension Work.
 
 ## Automatique {#automatisch}
 
-- 14 jours avant un rendez-vous planifié, le CRM met l’annonce au client dans la corbeille de sortie (attend la validation). Après «Entretien effectué», le rendez-vous est à nouveau vide.
-- 30 jours avant chaque année contractuelle, le CRM crée la facture annuelle en brouillon. « facturé jusqu’au » évite les doublons.
+- 14 jours avant un rendez-vous planifié, Dimension Work met l’annonce au client dans la corbeille de sortie (attend la validation). Après «Entretien effectué», le rendez-vous est à nouveau vide.
+- 30 jours avant chaque année contractuelle, Dimension Work crée la facture annuelle en brouillon. « facturé jusqu’au » évite les doublons.
 - Les entretiens dus dans les 30 jours figurent sur [Ma journée](kapitel:today).
 - Après la durée minimale (3 ans), le contrat se prolonge d’une année à chaque fois.
 

@@ -5,7 +5,7 @@ rollen: geschaeftsleitung, verkauf
 
 # Grossprojekte
 
-Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann: grosse Dächer, Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen. Jeder Treffer bekommt 0 bis 100 Punkte und eine Schätzung von Grösse, Investition und Contracting-Preis. Pro Woche kommen die besten zehn in die Liste. Alles bleibt im CRM, keine Mail.
+Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann: grosse Dächer, Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen. Jeder Treffer bekommt 0 bis 100 Punkte und eine Schätzung von Grösse, Investition und Contracting-Preis. Pro Woche kommen die besten zehn in die Liste. Alles bleibt in Dimension Work, keine Mail.
 
 ## Wer arbeitet hier {#wer}
 

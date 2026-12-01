@@ -15,10 +15,10 @@ Texte entwerfen, Mails lesen, dein Tag auf einen Blick und die Kosten im Griff. 
 
 ## So geht's {#so}
 
-### Fragen ans CRM stellen
+### Fragen an Dimension Work stellen
 
 1. Reiter **Fragen** (oder überall **Ctrl J**) und die Frage in eigenen Worten eintippen, z. B. «Sortier meinen Posteingang nach Dringlichkeit» oder «Welche Bestellungen sind überfällig?».
-2. Die Antwort kommt mit einer Tabelle aus dem CRM. Nummer, Betreff, Kunde oder Projekt in der Tabelle anklicken öffnet den Datensatz.
+2. Die Antwort kommt mit einer Tabelle aus Dimension Work. Nummer, Betreff, Kunde oder Projekt in der Tabelle anklicken öffnet den Datensatz.
 3. Darunter stehen Vorschläge (**Aufgabe anlegen**, **Mail entwerfen**, **Öffnen**). Gespeichert wird erst nach deinem Klick.
 4. Der Assistent kennt: Kunden, Leads, Offerten, Projekte, Service-Fälle, Anlagen, Rechnungen, Wartungsverträge, Aufgaben, Verlauf, **Posteingang**, **Ausgangskorb**, Bestellungen, Lieferantenrechnungen, Spesen, Grossprojekte, Ausschreibungen, Einsätze, Fristen, Lager, Fahrzeuge, Geräte, Kampagnen und Nachträge.
 5. Posteingang nach Dringlichkeit: Ganz oben stehen Mails mit abgelaufener Antwortfrist, Störungen, als dringend erkannte Mails und Kunden, die nicht geantwortet haben. Zurückgestellte und wartende Mails stehen weiter unten. Pro Mail steht der Grund.
@@ -34,7 +34,7 @@ Texte entwerfen, Mails lesen, dein Tag auf einen Blick und die Kosten im Griff. 
 ### Eine eingegangene Mail lesen lassen
 
 1. Reiter **Assistent**, **Eingegangene Mail lesen**, Text einfügen oder **.eml-Datei wählen**.
-2. **Mit KI lesen**: Die KI erkennt Anliegen, Name, Adresse, Interesse und zeigt **Passende Kunden im CRM**.
+2. **Mit KI lesen**: Die KI erkennt Anliegen, Name, Adresse, Interesse und zeigt **Passende Kunden in Dimension Work**.
 3. **Als Lead erfassen** oder **Antwort schreiben**. Mails aus Outlook ordnet der [Posteingang](kapitel:inbox) schon selbst ein.
 
 ### Notizen diktieren und ordnen
@@ -80,7 +80,7 @@ Nein. Er liest mit deinem Login und sieht genau das, was du im [Posteingang](kap
 
 ### Darf ich Kundendaten in die KI geben?
 
-Ja, über die KI-Knöpfe im CRM. Der Aufruf läuft über unseren Server mit dem Firmenschlüssel; im Protokoll steht nur, dass ein Aufruf stattfand, nicht der Inhalt. Keine Kundendaten in fremde KI-Seiten kopieren.
+Ja, über die KI-Knöpfe in Dimension Work. Der Aufruf läuft über unseren Server mit dem Firmenschlüssel; im Protokoll steht nur, dass ein Aufruf stattfand, nicht der Inhalt. Keine Kundendaten in fremde KI-Seiten kopieren.
 
 ## Neu {#neu}
 

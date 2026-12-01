@@ -27,7 +27,7 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 ### Importer des prix depuis Excel
 
 1. **Importer Excel**, choisir le fichier Excel.
-2. Le CRM montre ce qui est nouveau et ce qui change. Vérifier et reprendre.
+2. Dimension Work montre ce qui est nouveau et ce qui change. Vérifier et reprendre.
 
 ### Calculer une installation
 

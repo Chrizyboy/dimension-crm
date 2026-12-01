@@ -26,14 +26,14 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 
 1. Dans le dossier, **Modifier** les données clés : puissance, estimation, délais et critères d’adjudication (100 % au total).
 2. **Ouvrir l’offre** et calculer, voir [Offres](kapitel:quotes).
-3. Cocher la liste de contrôle. « Attestations » et « Contrôle » sont gérés par le CRM.
+3. Cocher la liste de contrôle. « Attestations » et « Contrôle » sont gérés par Dimension Work.
 4. Dès CHF 100'000, une deuxième personne confirme avec **Confirmer le contrôle**.
 5. **Déposé** avec date, forme et montant hors TVA.
 
 ### Ouverture et adjudication
 
 1. Dans le bloc **Procès-verbal d’ouverture**, **Saisir** : toutes les offres avec montant, la nôtre marquée « nous ».
-2. **Adjugé** : le CRM crée le projet. Ou **Refusé** avec le gagnant ; le délai de recours apparaît alors dans les délais.
+2. **Adjugé** : Dimension Work crée le projet. Ou **Refusé** avec le gagnant ; le délai de recours apparaît alors dans les délais.
 
 ### Écrire à une entreprise (voie Acquisition)
 
@@ -79,7 +79,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 
 Le moniteur n’envoie pas d’e-mails. Les nouveaux résultats sont dans le tableau de bord et sur Ma journée.
 
-### Le CRM calcule-t-il la capacité de montage ?
+### Dimension Work calcule-t-il la capacité de montage ?
 
 Non. Le dossier rappelle de la vérifier soi-même pour la période d’exécution.
 

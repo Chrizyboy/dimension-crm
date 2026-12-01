@@ -5,7 +5,7 @@ rollen: administration
 
 # Einstellungen
 
-Alles, was man im CRM einstellt, steht hier an einem Ort, in vier Gruppen: **Firma** (Personen, Rollen, Zuständigkeiten, Standorte & Regionen, Firmen & Bank), **Abläufe & Listen** (Auswahllisten, Posteingang, Automationen, Spesen-Kategorien), **System** (Verbindungen, Dateiablage, Assistent, Helpdesk, Datensicherung, Betrieb, Änderungsprotokoll, Papierkorb). Oben links sucht **Einstellungen durchsuchen** (Taste «/») über alle Bereiche, z. B. «IBAN» oder «Mahnfrist». Das eigene Konto (Angaben, Microsoft, Unterschrift) hat jede Person unter [Mein Konto](/konto).
+Alles, was man in Dimension Work einstellt, steht hier an einem Ort, in vier Gruppen: **Firma** (Personen, Rollen, Zuständigkeiten, Standorte & Regionen, Firmen & Bank), **Abläufe & Listen** (Auswahllisten, Posteingang, Automationen, Spesen-Kategorien), **System** (Verbindungen, Dateiablage, Assistent, Helpdesk, Datensicherung, Betrieb, Änderungsprotokoll, Papierkorb). Oben links sucht **Einstellungen durchsuchen** (Taste «/») über alle Bereiche, z. B. «IBAN» oder «Mahnfrist». Das eigene Konto (Angaben, Microsoft, Unterschrift) hat jede Person unter [Mein Konto](/konto).
 
 ## Wer arbeitet hier {#wer}
 
@@ -38,7 +38,7 @@ Alles, was man im CRM einstellt, steht hier an einem Ort, in vier Gruppen: **Fir
 
 1. Bereich **Personen**, Person öffnen, **Kündigung erfassen** (nur Administration).
 2. **Letzter Arbeitstag** eintragen und bei Bedarf die **Nachfolge** wählen, dann **Speichern**. In der Liste steht danach «Austritt» mit Datum.
-3. Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Ab dem Tag danach kann sie sich nicht mehr anmelden; ihre Daten bleiben im CRM. Ein Irrtum? **Kündigung zurücknehmen**.
+3. Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Ab dem Tag danach kann sie sich nicht mehr anmelden; ihre Daten bleiben in Dimension Work. Ein Irrtum? **Kündigung zurücknehmen**.
 
 ### Rechte und sichtbare Bereiche festlegen
 
@@ -89,7 +89,7 @@ Alles, was man im CRM einstellt, steht hier an einem Ort, in vier Gruppen: **Fir
 
 1. Bereich **Datensicherung**: automatisch um 12:00 und 16:00, zusätzlich **Jetzt sichern**.
 2. **Herunterladen** gibt die Sicherung als Datei.
-3. **Wiederherstellen** setzt auf diesen Stand zurück. Vorher sichert das CRM den heutigen Stand; was seither neu ist, kommt in den Papierkorb.
+3. **Wiederherstellen** setzt auf diesen Stand zurück. Vorher sichert Dimension Work den heutigen Stand; was seither neu ist, kommt in den Papierkorb.
 
 ### Prüfen, ob alles bereit ist
 
@@ -120,9 +120,9 @@ Alles, was man im CRM einstellt, steht hier an einem Ort, in vier Gruppen: **Fir
 
 - Einstellungen der Firma ändert nur die Administration, auch in den einzelnen Bereichen (z. B. Firmen, Spesen-Kategorien, Marketing-Vorlagen, Kosten pro Lead). Alle anderen sehen sie nur zum Lesen. Das prüft auch die Datenbank.
 - Was nur einen selbst betrifft (Profil, Sprache, Signatur, Schreibstil, eigene Ansichten), stellt jede Person selbst ein.
-- Im CRM wird nichts endgültig gelöscht; Gelöschtes liegt im Papierkorb.
+- In Dimension Work wird nichts endgültig gelöscht; Gelöschtes liegt im Papierkorb.
 - Einträge von Auswahllisten werden nie gelöscht, nur ausgeblendet, weil Daten auf sie zeigen.
-- API-Schlüssel stehen nie im CRM, sondern als Geheimnis auf dem Server.
+- API-Schlüssel stehen nie in Dimension Work, sondern als Geheimnis auf dem Server.
 - Anmelden kann sich nur, wer als Person erfasst ist.
 - Personen werden nicht gelöscht, sondern deaktiviert.
 
@@ -142,7 +142,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 - 27.11.2026: Alles sieht nur noch die Administration (Chris und Loris). Alle anderen, auch die Geschäftsleitung, sehen nur die Bereiche, die unter **Personen › Bereiche je Person** freigegeben sind; ohne Freigabe nur Mein Tag. Rollen vom 2.11. eingetragen (Andy und José Projektleitung, Filipe Verkauf, Erich Buchhaltung, Davis Innendienst).
 - 19.11.2026: Zuteilung wieder wie im alten CRM (Leads nach Standort der PLZ, Offerten an wer vor Ort war, Richtofferten an Andy); neu **Service-Fälle zuteilen**; falsch zugeteilte Datensätze korrigiert, mit **Korrektur rückgängig machen**.
 - 19.11.2026: **Personen › Bereiche je Person**: alle Personen und Bereiche auf einen Blick, mit Häkchen wie in der Nutzerverwaltung des alten CRM. Zurück auf die Rolle mit einem Klick.
-- 05.11.2026: Lehnt ASPSMS die Zugangsdaten ab, prüft das CRM die SMS-Verbindung nur noch einmal am Tag statt stündlich, bis **Jetzt testen** wieder klappt.
+- 05.11.2026: Lehnt ASPSMS die Zugangsdaten ab, prüft Dimension Work die SMS-Verbindung nur noch einmal am Tag statt stündlich, bis **Jetzt testen** wieder klappt.
 - 04.11.2026: Ändert sich bei einem gestörten Dienst der Grund, kommt eine neue Glocke mit dem neuen Grund. SMS: abgelehnte Zugangsdaten werden als solche gemeldet.
 - 03.11.2026: Zusätze Geschäftsleitung und Administration, Link fürs Handy für Personen ohne Firmen-Mail.
 - 03.11.2026: Alle Einstellungen an einem Ort mit Suche; neu Auswahllisten, Standorte & Regionen (PLZ-Regeln), Änderungsprotokoll und Papierkorb; Firmen-Einstellungen ändert nur noch die Administration; Einstellungen von Rechnungen, Posteingang, Automationen, Spesen, Assistent und Helpdesk auch hier.

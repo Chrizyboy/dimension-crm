@@ -40,7 +40,7 @@ Alle Geschäftspartner an einem Ort: Netzbetreiber, Lieferanten, Hersteller, Sub
 ### Ansprechpersonen pflegen
 
 1. In der Box **Ansprechpersonen** auf **Person hinzufügen**.
-2. Gibt es die Person schon, schlägt das CRM sie vor: verknüpfen statt neu erfassen, sonst **Doch neu erfassen**.
+2. Gibt es die Person schon, schlägt Dimension Work sie vor: verknüpfen statt neu erfassen, sonst **Doch neu erfassen**.
 3. Funktion und **Zuständig für** setzen (Hauptkontakt, unterschreibt, Rechnungen, vor Ort). Wer die Firma verlässt: **Aus Firma entfernen**.
 
 ### Nachweise eines Subunternehmers hinterlegen
@@ -56,7 +56,7 @@ Alle Geschäftspartner an einem Ort: Netzbetreiber, Lieferanten, Hersteller, Sub
 ### Das Netzbetreiber-Verzeichnis einlesen
 
 1. Nur Administration: in der Liste **Netzbetreiber-Verzeichnis**, dann **Jetzt einlesen**.
-2. Das CRM holt das Verzeichnis der ElCom, ordnet jeder PLZ ihre Gemeinde zu und trägt bei allen Gebäuden ohne Netzbetreiber den richtigen ein.
+2. Dimension Work holt das Verzeichnis der ElCom, ordnet jeder PLZ ihre Gemeinde zu und trägt bei allen Gebäuden ohne Netzbetreiber den richtigen ein.
 
 ### Einen gelöschten Eintrag zurückholen
 
@@ -67,7 +67,7 @@ Alle Geschäftspartner an einem Ort: Netzbetreiber, Lieferanten, Hersteller, Sub
 
 - Ein neues Gebäude bekommt seinen Netzbetreiber aus dem Verzeichnis, wenn in der Gemeinde nur einer zuständig ist. Von Hand Eingetragenes bleibt.
 - Läuft ein Nachweis in den nächsten 30 Tagen ab, gibt es einmal eine Aufgabe und eine Glocke.
-- Ist die Schlussrechnung eines vermittelten Auftrags bezahlt, rechnet das CRM die Provision (Prozent vom Auftrag exkl. MWST) und gibt der Buchhaltung die Aufgabe «Provision auszahlen».
+- Ist die Schlussrechnung eines vermittelten Auftrags bezahlt, rechnet Dimension Work die Provision (Prozent vom Auftrag exkl. MWST) und gibt der Buchhaltung die Aufgabe «Provision auszahlen».
 - Aufträge an Subunternehmer, Bestellungen und Netzgesuche kommen aus Projekten und Einkauf und erscheinen von selbst auf der Seite des Partners.
 
 ## Regeln {#regeln}
@@ -88,7 +88,7 @@ Vereine, Einzelfirmen ohne Eintrag oder ausländische Lieferanten stehen oft nic
 
 ### Warum hat ein Gebäude keinen Netzbetreiber bekommen?
 
-In manchen Gemeinden versorgen mehrere Netzbetreiber je einen Teil. Dann wählt das CRM keinen aus, und man trägt ihn beim Gebäude von Hand ein.
+In manchen Gemeinden versorgen mehrere Netzbetreiber je einen Teil. Dann wählt Dimension Work keinen aus, und man trägt ihn beim Gebäude von Hand ein.
 
 ## Neu {#neu}
 

@@ -52,7 +52,7 @@ Tous les ménages et entreprises avec statut, dernier contact et toutes les affa
 
 ### Créer un nouveau client
 
-1. **Nouveau client**. Si le nom ou l’adresse existe déjà, le CRM indique un **doublon possible** : mieux vaut ouvrir l’existant.
+1. **Nouveau client**. Si le nom ou l’adresse existe déjà, Dimension Work indique un **doublon possible** : mieux vaut ouvrir l’existant.
 2. Le plus souvent, un client naît tout seul d’un lead.
 
 ## Automatique {#automatisch}

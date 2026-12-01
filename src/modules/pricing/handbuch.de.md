@@ -27,7 +27,7 @@ Die Preisliste der Firma mit Einkauf, Marge, Skonto, Lieferanten und Datenblätt
 ### Preise aus Excel einlesen
 
 1. **Excel importieren**, **Excel-Datei wählen**.
-2. Das CRM zeigt, was neu ist und was sich ändert. Prüfen und **Übernehmen**.
+2. Dimension Work zeigt, was neu ist und was sich ändert. Prüfen und **Übernehmen**.
 
 ### Eine Anlage kalkulieren
 

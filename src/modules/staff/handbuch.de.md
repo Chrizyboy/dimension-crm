@@ -31,7 +31,7 @@ Wer ist heute wo und wer darf was: das Team mit Telefon und «Heute», Kurse und
 ### Einen Ausweis von Hand erfassen
 
 1. Person öffnen, Reiter **Ausweise**, **Kurs oder Ausweis erfassen**.
-2. **Art** wählen, **Erworben am** eintragen; **Gültig bis** schlägt das CRM vor.
+2. **Art** wählen, **Erworben am** eintragen; **Gültig bis** schlägt Dimension Work vor.
 3. **Bestätigung (Foto oder PDF)** anhängen, **Speichern**.
 
 ### Pflicht je Rolle und je Tätigkeit festlegen

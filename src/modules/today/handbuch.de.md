@@ -16,7 +16,7 @@ Die Startseite für alle. Sie zeigt beim Öffnen, was heute ansteht: Termine, Au
 
 ### Den Tag beginnen
 
-1. CRM öffnen. Mein Tag ist immer die erste Seite (auch mit **G** dann **T**).
+1. Dimension Work öffnen. Mein Tag ist immer die erste Seite (auch mit **G** dann **T**).
 2. Oben steht, wie viele Punkte heute anstehen. Überfälliges ist rot markiert.
 3. Karte für Karte abarbeiten: ein Klick auf eine Zeile öffnet den Datensatz (Lead, Offerte, Projekt, Fall).
 4. Zurück mit der Zurück-Taste oder **G** dann **T**.

@@ -5,7 +5,7 @@ rollen: administration
 
 # Automationen
 
-Wenn etwas passiert, erledigt das CRM die nächsten Schritte: Aufgaben, Meldungen, Entwürfe. Jede Automation folgt dem Muster **Wenn** (Auslöser) → **Nur wenn** (Bedingungen) → **Dann** (Aktionen der Reihe nach). Im **Protokoll** steht jeder Lauf mit allen Schritten.
+Wenn etwas passiert, erledigt Dimension Work die nächsten Schritte: Aufgaben, Meldungen, Entwürfe. Jede Automation folgt dem Muster **Wenn** (Auslöser) → **Nur wenn** (Bedingungen) → **Dann** (Aktionen der Reihe nach). Im **Protokoll** steht jeder Lauf mit allen Schritten.
 
 ## Wer arbeitet hier {#wer}
 
@@ -44,7 +44,7 @@ Wenn etwas passiert, erledigt das CRM die nächsten Schritte: Aufgaben, Meldunge
 
 ## Läuft automatisch {#automatisch}
 
-- Der Motor läuft auf dem Server jede Minute, auch wenn niemand das CRM offen hat.
+- Der Motor läuft auf dem Server jede Minute, auch wenn niemand Dimension Work offen hat.
 - Nur Neues löst aus: was vor dem Einschalten passiert ist oder aus der Übernahme stammt, zählt nicht.
 - Aufgaben erscheinen unter [Aufgaben](kapitel:tasks) und auf [Mein Tag](kapitel:today).
 

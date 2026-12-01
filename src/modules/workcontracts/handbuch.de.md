@@ -24,11 +24,11 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
    - **Positionen der Offerte**: kommen 1:1 aus der Offerte. Bei Optionen ankreuzen, was der Kunde bestellt hat; die anderen stehen im Dokument als «nicht bestellt».
    - **Montagetermin**, **Kundenziele / vereinbarte Funktionen** (per Klick oder eigener Text) und **Bemerkungen des Kunden**.
    - **Zusätzlich vereinbart**: Monitoring, Wartungsvertrag, Diverses.
-4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet das CRM auf ganze Franken.
+4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Dimension Work auf ganze Franken.
 
 ### Vertrag und Anzahlungsrechnung senden
 
-1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt das CRM beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
+1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Dimension Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
 2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
 

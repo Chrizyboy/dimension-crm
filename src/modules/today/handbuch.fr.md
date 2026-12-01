@@ -16,7 +16,7 @@ La page d’accueil de tous. À l’ouverture, elle montre ce qui est prévu auj
 
 ### Commencer la journée
 
-1. Ouvrir le CRM. Ma journée est toujours la première page (aussi avec **G** puis **T**).
+1. Ouvrir Dimension Work. Ma journée est toujours la première page (aussi avec **G** puis **T**).
 2. En haut, le nombre de points du jour. Ce qui est en retard est en rouge.
 3. Traiter carte par carte : un clic sur une ligne ouvre l’enregistrement (lead, offre, projet, cas).
 4. Revenir avec la touche retour ou **G** puis **T**.

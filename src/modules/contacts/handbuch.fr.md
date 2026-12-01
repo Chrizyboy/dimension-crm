@@ -40,7 +40,7 @@ Tous les partenaires commerciaux au même endroit : gestionnaires de réseau, fo
 ### Gérer les interlocuteurs
 
 1. Dans la case **Interlocuteurs**, cliquer **Ajouter une personne**.
-2. Si la personne existe déjà, le CRM la propose : la lier au lieu de la ressaisir, sinon **Saisir quand même**.
+2. Si la personne existe déjà, Dimension Work la propose : la lier au lieu de la ressaisir, sinon **Saisir quand même**.
 3. Définir la fonction et **Responsable de** (contact principal, signe, factures, sur place). Quelqu’un quitte l’entreprise : **Retirer de l’entreprise**.
 
 ### Déposer les attestations d’un sous-traitant
@@ -56,7 +56,7 @@ Tous les partenaires commerciaux au même endroit : gestionnaires de réseau, fo
 ### Importer le répertoire des gestionnaires de réseau
 
 1. Administration seulement : dans la liste **Répertoire des gestionnaires**, puis **Importer maintenant**.
-2. Le CRM récupère le répertoire de l’ElCom, attribue sa commune à chaque NPA et inscrit le bon gestionnaire sur tous les bâtiments qui n’en ont pas.
+2. Dimension Work récupère le répertoire de l’ElCom, attribue sa commune à chaque NPA et inscrit le bon gestionnaire sur tous les bâtiments qui n’en ont pas.
 
 ### Récupérer une entrée supprimée
 
@@ -67,7 +67,7 @@ Tous les partenaires commerciaux au même endroit : gestionnaires de réseau, fo
 
 - Un nouveau bâtiment reçoit son gestionnaire de réseau depuis le répertoire si un seul dessert la commune. Ce qui a été saisi à la main reste.
 - Si une attestation expire dans les 30 prochains jours, il y a une tâche et une cloche, une seule fois.
-- Quand la facture finale d’un mandat apporté est payée, le CRM calcule la commission (pourcentage du mandat hors TVA) et donne à la comptabilité la tâche « Provision auszahlen » (verser la commission).
+- Quand la facture finale d’un mandat apporté est payée, Dimension Work calcule la commission (pourcentage du mandat hors TVA) et donne à la comptabilité la tâche « Provision auszahlen » (verser la commission).
 - Les mandats aux sous-traitants, les commandes et les demandes réseau viennent des projets et des achats et apparaissent d’eux-mêmes sur la page du partenaire.
 
 ## Règles {#regeln}
@@ -88,7 +88,7 @@ Les associations, raisons individuelles sans inscription ou fournisseurs étrang
 
 ### Pourquoi un bâtiment n’a-t-il pas reçu de gestionnaire de réseau ?
 
-Dans certaines communes, plusieurs gestionnaires desservent chacun une partie. Le CRM n’en choisit alors aucun, et on l’inscrit à la main sur le bâtiment.
+Dans certaines communes, plusieurs gestionnaires desservent chacun une partie. Dimension Work n’en choisit alors aucun, et on l’inscrit à la main sur le bâtiment.
 
 ## Nouveautés {#neu}
 

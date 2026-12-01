@@ -52,7 +52,7 @@ Alle Haushalte und Firmen mit Stand, letztem Kontakt und allen Geschäften. Die 
 
 ### Neuen Kunden anlegen
 
-1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt das CRM **Mögliche Dublette**: lieber den bestehenden öffnen.
+1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt Dimension Work **Mögliche Dublette**: lieber den bestehenden öffnen.
 2. Meist entsteht ein Kunde aber von selbst aus einem Lead.
 
 ## Läuft automatisch {#automatisch}

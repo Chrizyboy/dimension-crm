@@ -5,7 +5,7 @@ rollen: innendienst, verkauf, geschaeftsleitung
 
 # Offerten
 
-Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aussendienst prüft, der Kunde erhält sie, und danach wird nachgefasst, bis er zu- oder absagt. Bei Zusage geht es mit **Auftrag erstellen** zum Werkvertrag. Geplant wird in Eturnity, die Werte kommen per PDF ins CRM.
+Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aussendienst prüft, der Kunde erhält sie, und danach wird nachgefasst, bis er zu- oder absagt. Bei Zusage geht es mit **Auftrag erstellen** zum Werkvertrag. Geplant wird in Eturnity, die Werte kommen per PDF in Dimension Work.
 
 ## Wer arbeitet hier {#wer}
 
@@ -39,7 +39,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 1. Reiter **Nachfassen** oder Karte mit «Nachfassen fällig»: oben steht, was heute fällig ist.
 2. Kunde anrufen. Nicht erreicht: **Nicht erreicht**, in 2 Arbeitstagen kommt die Offerte wieder.
-3. Erreicht: **Ergebnis** wählen (vergleicht, interessiert, neue Version, später, Ja, Nein). Das nächste Nachfassen setzt das CRM nach Plan (Tag 3, 10, 21, 30 nach dem Senden). Bei **Ja** geht es direkt zum Werkvertrag.
+3. Erreicht: **Ergebnis** wählen (vergleicht, interessiert, neue Version, später, Ja, Nein). Das nächste Nachfassen setzt Dimension Work nach Plan (Tag 3, 10, 21, 30 nach dem Senden). Bei **Ja** geht es direkt zum Werkvertrag.
 4. Mit **Mit KI schreiben** entsteht bei Bedarf eine Nachfass-Mail, die du prüfst und freigibst.
 
 ### Die Nachfass-Liste filtern

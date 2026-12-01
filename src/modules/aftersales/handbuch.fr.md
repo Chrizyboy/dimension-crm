@@ -19,9 +19,9 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 ### Saisir un nouveau cas
 
 1. **Nouveau cas**, choisir la source sous **Provenance ?** (appel, mail …).
-2. Choisir client et installation. Le CRM indique tout de suite si une **Garantie** court encore.
+2. Choisir client et installation. Dimension Work indique tout de suite si une **Garantie** court encore.
 3. Fixer **Gravité ?** (par exemple « Installation à l’arrêt »), puis **Composant**, **Code d’erreur**, **Sur place**, **Accès** et photos.
-4. **Enregistrer**. Numéro (S001 …), priorité, délai de réaction et liste de contrôle sont fixés par le CRM. Le cas va d’abord à Andy pour attribution.
+4. **Enregistrer**. Numéro (S001 …), priorité, délai de réaction et liste de contrôle sont fixés par Dimension Work. Le cas va d’abord à Andy pour attribution.
 
 ### Attribuer un cas
 
@@ -50,7 +50,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 
 ### Traiter une annonce du site web
 
-1. Filtre rapide **Site web**. Le CRM a cherché client et installation via numéro de projet, adresse, mail ou téléphone.
+1. Filtre rapide **Site web**. Dimension Work a cherché client et installation via numéro de projet, adresse, mail ou téléphone.
 2. Pas trouvé : filtre **Sans client**, ouvrir le cas et choisir le client ou **Créer comme nouveau client**.
 
 ### Gérer les installations
@@ -70,7 +70,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 ## Automatique {#automatisch}
 
 - Chaque nouveau cas, aussi du site ou d’un mail, va d’abord à Andy (en cas d’absence au remplaçant). Il reçoit une cloche.
-- Le CRM complète projet, lieu, priorité, délai de réaction, liste de contrôle et garantie à l’enregistrement.
+- Dimension Work complète projet, lieu, priorité, délai de réaction, liste de contrôle et garantie à l’enregistrement.
 - Les annonces du formulaire de panne du site deviennent des cas ; le client reçoit une confirmation via la [Boîte d’envoi](kapitel:outbox), les responsables une notification.
 - Un cas peut naître directement d’un mail dans la [Boîte de réception](kapitel:inbox).
 - Les installations sont créées avec la mise en service dans le [Projet](kapitel:projects).

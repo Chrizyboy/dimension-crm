@@ -25,7 +25,7 @@ Tout sur les véhicules et appareils au même endroit : ce qui est en attente, l
 1. Ouvrir le véhicule ou l’appareil, **Saisir une entrée**.
 2. Choisir le type (kilomètres, plein, service, expertise, pneus, vignette, coûts, contrôle, dégât), date, kilomètres, montant.
 3. Payé avec la carte d’entreprise : sous **Justificatif (photo ou PDF)** photographier la quittance. Pour un dégât, les photos vont ici.
-4. **Enregistrer**. Le CRM fixe la prochaine échéance à partir de l’entrée.
+4. **Enregistrer**. Dimension Work fixe la prochaine échéance à partir de l’entrée.
 
 ### Réserver un véhicule ou un appareil
 

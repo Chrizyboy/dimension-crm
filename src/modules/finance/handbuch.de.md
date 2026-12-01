@@ -34,7 +34,7 @@ Finanzen für Geschäftsleitung und Buchhaltung: was auf den Konten ist, wer uns
 
 - Neue Lieferantenrechnungen aus AbaNinja kommen mit Gesellschaft (aus dem Projekt) und passender Bestellung herein.
 - Ist eine Eingangsrechnung visiert, wird die Zahlung hier zahlbereit.
-- Marge je Produkt und angefangene Arbeiten rechnet das CRM aus allen Projekten.
+- Marge je Produkt und angefangene Arbeiten rechnet Dimension Work aus allen Projekten.
 
 ## Regeln {#regeln}
 

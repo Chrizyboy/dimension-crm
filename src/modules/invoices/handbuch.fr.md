@@ -62,7 +62,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 ### Valider les relances (le lundi)
 
-1. Chaque lundi, le CRM prépare l’onglet **Relances** : rappel, 1re à 3e relance ou sautée avec motif (blocage, promesse, déjà dans la boîte d’envoi, réclamation).
+1. Chaque lundi, Dimension Work prépare l’onglet **Relances** : rappel, 1re à 3e relance ou sautée avec motif (blocage, promesse, déjà dans la boîte d’envoi, réclamation).
 2. La personne qui valide choisit les lignes (**Tout choisir**) et clique **Valider …**.
 3. Les e-mails passent par la boîte d’envoi ; pour la poste, le PDF s’ouvre pour l’impression.
 
@@ -75,7 +75,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 ### Déposer une facture fournisseur (tous)
 
 1. Onglet **Factures fournisseurs**. Glisser le PDF (scan de la lettre ou reçu par mail) ou une photo dans le champ **Glisser la facture ici ou la choisir**. Plusieurs fichiers passent l’un après l’autre.
-2. Le CRM lit la facture : émetteur, n° de facture, date, objet, montant, TVA, échéance, escompte, IBAN, référence et période de prestation. Tout vérifier, corriger si besoin, **Voir le PDF** pour comparer.
+2. Dimension Work lit la facture : émetteur, n° de facture, date, objet, montant, TVA, échéance, escompte, IBAN, référence et période de prestation. Tout vérifier, corriger si besoin, **Voir le PDF** pour comparer.
 3. En bas figurent le nom du fichier (p. ex. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), le classement dans Compta et, si nécessaire, la **Régularisation** avec le montant par année.
 4. **En validation**. Erich et Chris reçoivent une cloche.
 
@@ -112,19 +112,19 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 ## Automatique {#automatisch}
 
-- Avec le paiement, le CRM met à jour le plan de paiement et la feuille de route du [Projet](kapitel:projects).
+- Avec le paiement, Dimension Work met à jour le plan de paiement et la feuille de route du [Projet](kapitel:projects).
 - Les factures annuelles des [Contrats d’entretien](kapitel:contracts) sont créées 30 jours avant en brouillon.
 - La facture d’acompte peut être créée directement depuis le [Contrat d’entreprise](kapitel:workcontracts).
 
-- Chaque lundi, le CRM prépare les relances ; elles ne partent qu’après validation.
+- Chaque lundi, Dimension Work prépare les relances ; elles ne partent qu’après validation.
 - Les nouvelles factures reprennent l’adresse de facturation, l’e-mail de facturation et le délai de paiement du client.
-- Le CRM classe les factures déposées en quelques minutes dans SharePoint : **Administration › Compta › factures <année>**, année de la période de prestation (l’impôt sur les véhicules 2027 va dans 2027, même si la facture date de 2026). Si le nom ou l’année est corrigé plus tard, il renomme ou déplace le fichier.
-- Après la validation, le PDF part vers AbaNinja dès qu’une adresse pour les justificatifs (p. ex. DeepBox) est saisie dans les réglages financiers. Quand la facture revient avec la synchronisation, le CRM la relie par numéro et montant au lieu de la créer deux fois.
+- Dimension Work classe les factures déposées en quelques minutes dans SharePoint : **Administration › Compta › factures <année>**, année de la période de prestation (l’impôt sur les véhicules 2027 va dans 2027, même si la facture date de 2026). Si le nom ou l’année est corrigé plus tard, il renomme ou déplace le fichier.
+- Après la validation, le PDF part vers AbaNinja dès qu’une adresse pour les justificatifs (p. ex. DeepBox) est saisie dans les réglages financiers. Quand la facture revient avec la synchronisation, Dimension Work la relie par numéro et montant au lieu de la créer deux fois.
 - **Synchroniser AbaNinja** (chaque nuit et sur clic) reprend aussi les factures émises directement dans AbaNinja, avec numéro, montant et état de paiement. Le client est trouvé par le lien avec AbaNinja ou le même numéro client, le projet par le numéro de projet dans le titre. Les brouillons d’AbaNinja ne sont pas repris. Aucune automatisation ne démarre pour ces factures ; les rappels restent dans AbaNinja.
 
 ## Règles {#regeln}
 
-- Numéro, échéance, état de paiement, niveaux de rappel et annulation sont fixés uniquement par le CRM.
+- Numéro, échéance, état de paiement, niveaux de rappel et annulation sont fixés uniquement par Dimension Work.
 - Une facture émise n’est pas modifiée, mais annulée puis recréée.
 - L’envoi se fait uniquement via AbaNinja ou la boîte d’envoi avec validation.
 - Seule l’administration modifie les données des sociétés et les réglages, aussi sous Réglages › **Sociétés et banque**. La comptabilité les voit en lecture seule.
@@ -153,7 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
-- 27.11.2026: glisser les factures fournisseurs en PDF : le CRM les lit, nomme le fichier, le classe dans Compta, signale les régularisations et les envoie en validation à Erich ou Chris.
+- 27.11.2026: glisser les factures fournisseurs en PDF : Dimension Work les lit, nomme le fichier, le classe dans Compta, signale les régularisations et les envoie en validation à Erich ou Chris.
 - 04.11.2026: **Synchroniser AbaNinja** reprend aussi les factures émises directement dans AbaNinja ; le message indique combien ont été lues et reprises et lesquelles n’ont pas de client.
 - 03.11.2026: L’adresse de facturation, l’e-mail de facturation et le délai de paiement de la fiche client valent pour les nouvelles factures.
 - 03.11.2026: Aperçu, relances avec validation, Mes projets avec Lancer la facturation, factures fournisseurs avec visa, blocage, promesse et passage en perte.

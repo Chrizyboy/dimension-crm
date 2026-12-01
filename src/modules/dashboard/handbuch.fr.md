@@ -29,7 +29,7 @@ Où en sommes-nous ? Vente, pipeline ouvert par région, carnet de commandes, ch
 ### Sources de leads et coût par lead
 
 1. Section **Sources de leads** : jusqu’où sont allés les leads de chaque source (rendez-vous, offres, commandes).
-2. Cliquer **Coût/lead** et saisir le montant (administration seulement) ; le CRM en calcule le **coût/commande**.
+2. Cliquer **Coût/lead** et saisir le montant (administration seulement) ; Dimension Work en calcule le **coût/commande**.
 
 ### Pipeline par région
 

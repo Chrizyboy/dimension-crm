@@ -75,7 +75,7 @@ Tu gardes la vue d’ensemble et tu décides.
 
 ## Administration {#administration}
 
-Tu configures le CRM et le fais tourner.
+Tu configures Dimension Work et le fais tourner.
 
 1. **Personnes** : inviter les nouveaux collaborateurs, fixer rôle et droits. [Chapitre](kapitel:settings)
 2. **Responsabilités** : qui reçoit leads et offres, qui remplace. [Chapitre](kapitel:settings)

@@ -5,7 +5,7 @@ rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 
 # Boîte d’envoi
 
-Tout ce que le CRM veut envoyer par e-mail, SMS ou courrier attend ici : offres, contrats d’entreprise, commandes, rappels, e-mails en série, réponses de la boîte de réception. Rien ne part sans ton approbation. Ainsi, rien ne quitte l’entreprise sans qu’une personne l’ait vu.
+Tout ce que Dimension Work veut envoyer par e-mail, SMS ou courrier attend ici : offres, contrats d’entreprise, commandes, rappels, e-mails en série, réponses de la boîte de réception. Rien ne part sans ton approbation. Ainsi, rien ne quitte l’entreprise sans qu’une personne l’ait vu.
 
 ## Qui travaille ici {#wer}
 

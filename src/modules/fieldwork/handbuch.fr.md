@@ -43,7 +43,7 @@ La vue mobile pour le montage et la vue bureau correspondante : planning du jour
 
 1. L’inspection planifiée figure dans «Ma journée» avec plage horaire et formule. **Commencer la maintenance**.
 2. Cocher les points de contrôle et saisir les mesures. À côté figure la valeur de la dernière fois ; un écart de plus de 10 % est signalé. Les mesures ne concernent que la formule Premium.
-3. Comme tout rapport, **Clôturer**. Le CRM calcule la prochaine inspection, le PDF montre les deux valeurs.
+3. Comme tout rapport, **Clôturer**. Dimension Work calcule la prochaine inspection, le PDF montre les deux valeurs.
 
 ### Saisir un supplément (régie)
 

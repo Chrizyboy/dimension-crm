@@ -5,7 +5,7 @@ rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsle
 
 # Manuel
 
-Ici, on apprend comment fonctionne le CRM : un chapitre par domaine, pour chaque rôle un parcours de la journée, les termes de A à Z, les processus en PDF et de courtes vidéos. Et ici, tu signales ce qui ne joue pas.
+Ici, on apprend comment fonctionne Dimension Work : un chapitre par domaine, pour chaque rôle un parcours de la journée, les termes de A à Z, les processus en PDF et de courtes vidéos. Et ici, tu signales ce qui ne joue pas.
 
 ## Qui travaille ici {#wer}
 
@@ -61,14 +61,14 @@ Ici, on apprend comment fonctionne le CRM : un chapitre par domaine, pour chaque
 
 - Les nouveaux signalements sont examinés chaque heure de 7 h à 19 h ; la personne qui décide reçoit notification et SMS, dans l’app Windows un pop-up.
 - Sans décision, rien ne se passe ; le signalement attend.
-- Les chapitres arrivent avec chaque nouvelle version du CRM. Qui modifie un domaine met à jour le chapitre dans la même étape ; la date « État au » montre la dernière mise à jour.
+- Les chapitres arrivent avec chaque nouvelle version de Dimension Work. Qui modifie un domaine met à jour le chapitre dans la même étape ; la date « État au » montre la dernière mise à jour.
 
 ## Règles {#regeln}
 
 - Seule l’administration dépose processus et vidéos ; rien n’est supprimé définitivement.
 - Les signalements ne sont jamais publics (pas de ticket GitHub), car ils peuvent contenir des données clients.
 - On ne modifie qu’après **Règle-le**.
-- L’examen voit le texte et les captures d’écran du signalement ; les images restent dans le CRM et ne sont enregistrées nulle part ailleurs.
+- L’examen voit le texte et les captures d’écran du signalement ; les images restent dans Dimension Work et ne sont enregistrées nulle part ailleurs.
 
 ## Questions fréquentes {#fragen}
 

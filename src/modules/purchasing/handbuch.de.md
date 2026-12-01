@@ -23,7 +23,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 1. Reiter **Materialplan**, Projekt wählen. Der Materialplan zeigt je Baustelle die Deckung in Prozent und «bestellen bis».
 2. **Vorschlagen** übernimmt die Liste aus der Kalkulation oder der Offerte. Zeilen anpassen oder ergänzen.
-3. Je Zeile zeigt das CRM, was **Da**, **Unterwegs** oder **Fehlt** ist.
+3. Je Zeile zeigt Dimension Work, was **Da**, **Unterwegs** oder **Fehlt** ist.
 
 ### Bestellen
 
@@ -48,13 +48,13 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Lieferantenrechnung prüfen
 
-1. Nach der Lieferung in der Bestellung, Abschnitt **Lieferantenrechnung**: das CRM schlägt passende Rechnungen aus AbaNinja vor, mit dem erwarteten Betrag.
+1. Nach der Lieferung in der Bestellung, Abschnitt **Lieferantenrechnung**: Dimension Work schlägt passende Rechnungen aus AbaNinja vor, mit dem erwarteten Betrag.
 2. Rechnung wählen, **Als geprüft markieren**. Weicht sie deutlich ab (mehr als CHF 50 oder 1 %), braucht es eine Notiz (z. B. Fracht). Die Rechnung gilt dann auch in den Finanzen als geprüft.
 
 ### Material für einen Auftrag reservieren
 
 1. In der Materialliste des Auftrags **Zeile**, Artikel suchen und wählen.
-2. Das CRM zeigt, was im Lager frei ist, mit Lagerplatz und EKP.
+2. Dimension Work zeigt, was im Lager frei ist, mit Lagerplatz und EKP.
 3. Bei **Aus dem Lager reservieren** die Menge eintragen (vorgeschlagen ist, was frei ist), **Speichern**. Reserviert wird im Lager Bulle. Fällt das Lager danach unter den Mindestbestand, steht eine Warnung.
 4. Bei bestehenden Zeilen geht es über das Menü der Zeile: **… aus dem Lager reservieren** oder **Reservierung aufheben**.
 
@@ -63,7 +63,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 1. In der Materialliste **Ausbuchen**: Liste nach Lagerplatz mit Artikelnummer, **Lagerbestand** und Menge je Position (vorgeschlagen). Die Spalte **Im Lager frei** in der Materialliste zeigt schon vorher, was da ist.
 2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**: die Stückliste zeigt Lagerbestand, Entnahme, was danach bleiben muss, und ein Feld «Gezählt».
 3. Stimmt der Bestand nicht: Symbol **Bestand anpassen** neben der Zeile, gezählte Menge eintragen, **Speichern** (gebucht wird nur die Abweichung).
-4. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, das CRM bucht die Entnahme (Minus).
+4. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, Dimension Work bucht die Entnahme (Minus).
 
 ### Artikel einräumen
 
@@ -79,8 +79,8 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 ### Lagertabelle importieren
 
 1. Reiter **Lager**, **Import**.
-2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest das CRM auch.
-3. Das CRM zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
+2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest Dimension Work auch.
+3. Dimension Work zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
 
 ### Ohne Auftrag buchen
 
@@ -107,14 +107,14 @@ Reiter **Lager**, **Lager buchen** mit Eingang, Entnahme, Korrektur oder Inventu
 
 ## Läuft automatisch {#automatisch}
 
-- Mit «Bestellt» und dem Wareneingang setzt das CRM den Material-Stand im Projekt-Fahrplan.
+- Mit «Bestellt» und dem Wareneingang setzt Dimension Work den Material-Stand im Projekt-Fahrplan.
 - Der Bestand ändert sich nur über Wareneingang und Lagerbuchungen, nie direkt.
 - Stündlich eine Glocke, wenn eine Auftragsbestätigung ausbleibt, eine Montage in Gefahr ist oder «bestellen bis» erreicht ist.
 
 ## Regeln {#regeln}
 
 - Bestellungen, Einkaufspreise, EKP, Lagerwert und der Import nur mit Recht **Preise**.
-- Berechnet wird immer im CRM: Bestand = Inventur + Bewegungen, Frei = Bestand − Reserviert, Lagerwert = Bestand × EKP.
+- Berechnet wird immer in Dimension Work: Bestand = Inventur + Bewegungen, Frei = Bestand − Reserviert, Lagerwert = Bestand × EKP.
 - Die Bestell-Mail geht nur für freigegebene Bestellungen.
 - Über der Freigabegrenze (Standard CHF 5'000) geben nur die eingestellten Personen frei. Grenze und Personen ändert nur die Administration.
 
@@ -130,11 +130,11 @@ Reiter **Lager**, Artikel anklicken, **Lager buchen** mit Art Inventur und dem g
 
 ### Ich importiere die Lagertabelle ein zweites Mal.
 
-Das geht. Artikel, Bereich und Platz werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** im CRM.
+Das geht. Artikel, Bereich und Platz werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** in Dimension Work.
 
 ### Wo steht der Auftrag in der Tabelle?
 
-Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM. Ohne passendes Projekt wird die Reservierung übersprungen.
+Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dimension Work. Ohne passendes Projekt wird die Reservierung übersprungen.
 
 ## Neu {#neu}
 

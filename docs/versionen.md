@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.22
+
+- Die App nennt sich in allen Texten und im Handbuch «Dimension Work» statt «das CRM» (DE/FR).
+- Hinweise auf das «alte CRM» bleiben so stehen.
+
 ## 1.3.21
 
 - Zeiterfassung oben in der Leiste zwischen Glocke und Kurzzeichen, für alle: Start/Stopp mit einem Klick, laufende Zeit im Knopf.
