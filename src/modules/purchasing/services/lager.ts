@@ -126,6 +126,12 @@ export async function ekpSetzen(artikelId: string, rappen: number | null): Promi
   if (error) throw error
 }
 
+/** Artikelnummer eines Artikels setzen (Recht «preise», wie alle Artikel-Stammdaten), leer = keine. */
+export async function artikelnummerSetzen(artikelId: string, nummer: string | null): Promise<void> {
+  const { error } = await db().from('artikel').update({ artikelnummer: nummer }).eq('id', artikelId)
+  if (error) throw error
+}
+
 /** Bemerkung zu einem Artikel im Lager setzen. */
 export async function lagerNotizSetzen(id: string, notiz: string | null): Promise<void> {
   const { error } = await db().from('lagerbestand').update({ notiz }).eq('id', id)

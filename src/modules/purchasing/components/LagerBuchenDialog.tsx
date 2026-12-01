@@ -12,6 +12,7 @@ import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
 import { alsZahl, formatMenge } from '../lib/anzeige'
 import {
+  artikelnummerSetzen,
   ekpSetzen,
   lagerBereichSetzen,
   lagerBuchen,
@@ -22,6 +23,7 @@ import {
 } from '../services/lager'
 import type { ArtikelTreffer, LagerZeile } from '../types'
 import { ArtikelWahl } from './ArtikelWahl'
+import { LagerEtikettKnopf } from './LagerEtikett'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
 
 const ARTEN = ['eingang', 'entnahme', 'korrektur', 'inventur'] as const
@@ -43,11 +45,14 @@ export function LagerBuchenDialog({
   zeile,
   onSchliessen,
   einfach = false,
+  startArt = 'eingang',
 }: {
   lagerortId: string
   zeile: LagerZeile | null
   onSchliessen: () => void
   einfach?: boolean
+  /** Vorgewählte Buchung, z. B. «inventur» für «Bestand anpassen» aus der Stückliste. */
+  startArt?: Art
 }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
@@ -57,7 +62,8 @@ export function LagerBuchenDialog({
   const [artikel, setArtikel] = useState<ArtikelTreffer | null>(null)
   const [neuName, setNeuName] = useState<string | null>(null)
   const [einheit, setEinheit] = useState('Stk')
-  const [art, setArt] = useState<Art>('eingang')
+  const [art, setArt] = useState<Art>(startArt)
+  const [nummer, setNummer] = useState(zeile?.artikelnummer ?? '')
   const [menge, setMenge] = useState('')
   const [notiz, setNotiz] = useState('')
   const [mindest, setMindest] = useState(zeile?.mindestmenge === null || !zeile ? '' : formatMenge(zeile.mindestmenge))
@@ -73,6 +79,7 @@ export function LagerBuchenDialog({
   const artikelId = zeile?.artikel_id ?? artikel?.id ?? null
   const platzNeu = platz.trim() !== (zeile?.lagerplatz ?? '')
   const bereichNeu = bereich !== (zeile?.bereich ?? '')
+  const nummerNeu = zeile !== null && preise && nummer.trim() !== (zeile.artikelnummer ?? '')
   const n = alsZahl(menge)
   const m = alsZahl(mindest)
   const mindestNeu = zeile && m !== zeile.mindestmenge && (mindest.trim() === '' || (m !== null && m >= 0))
@@ -80,7 +87,8 @@ export function LagerBuchenDialog({
   const neu = neuName !== null
   const bereit = neu
     ? neuName.trim() !== '' && n !== null && n >= 0 && ekpGueltig
-    : !!artikelId && (buchungGueltig || !!mindestNeu || (!!zeile && (platzNeu || bereichNeu)) || ekpNeu || notizNeu)
+    : !!artikelId &&
+      (buchungGueltig || !!mindestNeu || (!!zeile && (platzNeu || bereichNeu)) || ekpNeu || notizNeu || nummerNeu)
 
   async function speichern() {
     const ok = await aus(
@@ -92,7 +100,7 @@ export function LagerBuchenDialog({
             {
               artikel: [
                 {
-                  artikelnummer: '',
+                  artikelnummer: nummer.trim(),
                   name: neuName.trim(),
                   bereich,
                   lagerplatz: platz.trim(),
@@ -120,6 +128,7 @@ export function LagerBuchenDialog({
         if (bereichNeu) await lagerBereichSetzen(lagerortId, artikelId, bereich || null)
         if (zeile && mindestNeu) await mindestmengeSetzen(zeile.id, mindest.trim() === '' ? null : m)
         if (zeile && ekpNeu) await ekpSetzen(zeile.artikel_id, e)
+        if (zeile && nummerNeu) await artikelnummerSetzen(zeile.artikel_id, nummer.trim() || null)
         if (zeile && notizNeu) await lagerNotizSetzen(zeile.id, bemerkung.trim() || null)
       },
       { de: 'Gebucht', fr: 'Enregistré' },
@@ -143,13 +152,24 @@ export function LagerBuchenDialog({
         />
       </Feld>
       <Feld id="lb-platz" label={t('einkauf.lager.platz')} hinweis={t('einkauf.lager.platzHinweis')}>
-        <Input
-          id="lb-platz"
-          value={platz}
-          onChange={(ev) => {
-            setPlatz(ev.target.value)
-          }}
-        />
+        <div className="flex items-center gap-1">
+          <Input
+            id="lb-platz"
+            value={platz}
+            onChange={(ev) => {
+              setPlatz(ev.target.value)
+            }}
+          />
+          <LagerEtikettKnopf
+            deaktiviert={!platz.trim() || (neu ? !neuName.trim() : !zeile && !artikel)}
+            inhalt={{
+              platz: platz.trim(),
+              bereich: bereich ? bereiche.text(bereich) : null,
+              artikel: zeile?.artikel ?? artikel?.name ?? neuName ?? '',
+              artikelnummer: nummer.trim() || (zeile?.artikelnummer ?? artikel?.artikelnummer ?? null),
+            }}
+          />
+        </div>
       </Feld>
     </div>
   )
@@ -263,6 +283,21 @@ export function LagerBuchenDialog({
                 />
               </Feld>
             </div>
+            {(neu || (zeile && preise)) && (
+              <Feld
+                id="lb-nummer"
+                label={t('einkauf.lager.artikelnummer')}
+                hinweis={t('einkauf.lager.artikelnummerHinweis')}
+              >
+                <Input
+                  id="lb-nummer"
+                  value={nummer}
+                  onChange={(ev) => {
+                    setNummer(ev.target.value)
+                  }}
+                />
+              </Feld>
+            )}
             {ortFelder}
             {neu && ekpFeld}
             {!neu && !einfach && (

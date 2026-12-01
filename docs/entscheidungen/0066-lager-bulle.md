@@ -49,3 +49,11 @@ Der Dialog «Lager buchen» zeigt daneben das Lager Bulle in 3D (three.js, erst 
 freier Text: beginnt er mit einem Code vom Schild (K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), leuchtet genau diese
 Zone, sonst der ganze Bereich. Masse aus der Übergabe vom 30.11.2026, teils geschätzt (`lib/lagerRaum.ts`). Keine
 Datenbank-Änderung.
+
+## Nachtrag 01.12.2026 (2): Artikelnummer, Stückliste, Etikett
+
+Chris: Artikelnummer beim Lager, Stückliste beim Auftrag mit Lagerbestand und Entnahme zum Kontrollieren, Bestand
+anpassen, wenn es nicht stimmt, und ein Drucksymbol für die Beschriftung des Lagerplatzes. Umsetzung ohne
+Datenbank-Änderung: Artikelnummer über `artikel.artikelnummer` (neu im Dialog, bestehend mit Recht «preise»), Stückliste
+ist die bisherige Rüstliste («Ausbuchen») mit Lagerbestand aus `lager_uebersicht`, «Bestand anpassen» bucht eine
+Inventur (nur die Abweichung), Etikett 90 × 50 mm über den Druckbereich der App.

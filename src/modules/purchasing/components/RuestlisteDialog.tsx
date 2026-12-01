@@ -1,4 +1,4 @@
-import { Printer, Truck } from 'lucide-react'
+import { ClipboardCheck, Printer, Truck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Leerzustand } from '@/components/shared/Zustaende'
@@ -10,15 +10,18 @@ import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zeile, Zelle } from '@
 import { useDrucken } from '@/hooks/useDrucken'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
-import { useRuestliste } from '../hooks/useEinkauf'
+import { useLager, useRuestliste } from '../hooks/useEinkauf'
 import { alsZahl, formatMenge } from '../lib/anzeige'
 import { ruestVorschlag } from '../lib/lagerTypen'
 import { ruesten } from '../services/lager'
+import type { LagerZeile } from '../types'
+import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { RuestlisteDruck } from './RuestlisteDruck'
 
 /**
- * Rüstliste: was für das Projekt noch aus dem Lager an die Baustelle geht, nach Lagerplatz sortiert. Menge
- * vorgeschlagen (offen, höchstens reserviert + frei), drucken zum Abhaken, «Ausgeben» bucht die Entnahmen.
+ * Rüstliste (Stückliste des Auftrags): was für das Projekt noch aus dem Lager an die Baustelle geht, nach Lagerplatz
+ * sortiert, mit Lagerbestand und Entnahme (Chris 01.12.2026: «so hat man einen Überblick, ob das stimmt»). Stimmt der
+ * Bestand nicht, zählt man nach und passt ihn an (Inventur-Buchung). Drucken zum Abhaken, «Ausgeben» bucht die Entnahmen.
  */
 export function RuestlisteDialog({
   projektId,
@@ -34,7 +37,13 @@ export function RuestlisteDialog({
   const druck = useDrucken()
   const { laeuft, aus } = useAktion()
   const [eingabe, setEingabe] = useState<Record<string, string>>({})
+  const [anpassen, setAnpassen] = useState<LagerZeile | null>(null)
   const zeilen = liste.data ?? []
+  const lager = useLager().data ?? []
+  const imLager = zeilen.map(
+    (z) =>
+      lager.find((l) => l.artikel_id === z.artikel_id && (!z.lagerort_id || l.lagerort_id === z.lagerort_id)) ?? null,
+  )
   const mengen = zeilen.map((z) => {
     const e = eingabe[z.material_id]
     return e === undefined ? ruestVorschlag(z) : (alsZahl(e) ?? 0)
@@ -60,7 +69,7 @@ export function RuestlisteDialog({
       }}
     >
       <DialogInhalt
-        className="sm:max-w-3xl"
+        className="sm:max-w-4xl"
         titel={t('einkauf.ruest.titel')}
         beschreibung={t('einkauf.ruest.text')}
         fuss={
@@ -89,7 +98,10 @@ export function RuestlisteDialog({
               <tr>
                 <Kopfzelle>{t('einkauf.lager.platz')}</Kopfzelle>
                 <Kopfzelle>{t('einkauf.lager.artikel')}</Kopfzelle>
-                <Kopfzelle zahl>{t('einkauf.ruest.offen')}</Kopfzelle>
+                <Kopfzelle zahl>{t('einkauf.ruest.bestand')}</Kopfzelle>
+                <Kopfzelle zahl className="hidden sm:table-cell">
+                  {t('einkauf.ruest.offen')}
+                </Kopfzelle>
                 <Kopfzelle zahl className="hidden sm:table-cell">
                   {t('einkauf.lager.reserviert')}
                 </Kopfzelle>
@@ -97,6 +109,9 @@ export function RuestlisteDialog({
                   {t('einkauf.lager.frei')}
                 </Kopfzelle>
                 <Kopfzelle zahl>{t('einkauf.ruest.menge')}</Kopfzelle>
+                <Kopfzelle className="w-8">
+                  <span className="sr-only">{t('einkauf.ruest.anpassen')}</span>
+                </Kopfzelle>
               </tr>
             </TabelleKopf>
             <TabelleKoerper>
@@ -108,7 +123,11 @@ export function RuestlisteDialog({
                     {z.artikelnummer && <span className="text-muted-foreground block text-xs">{z.artikelnummer}</span>}
                   </Zelle>
                   <Zelle zahl>
-                    {formatMenge(z.offen)} <span className="text-muted-foreground text-xs">{z.einheit}</span>
+                    {imLager[i] ? formatMenge(imLager[i].menge) : '–'}{' '}
+                    <span className="text-muted-foreground text-xs">{z.einheit}</span>
+                  </Zelle>
+                  <Zelle zahl className="hidden sm:table-cell">
+                    {formatMenge(z.offen)}
                   </Zelle>
                   <Zelle zahl className="hidden sm:table-cell">
                     {formatMenge(z.reserviert)}
@@ -127,12 +146,44 @@ export function RuestlisteDialog({
                       }}
                     />
                   </Zelle>
+                  <Zelle className="px-1">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      disabled={!imLager[i]}
+                      aria-label={t('einkauf.ruest.anpassenFuer', { name: z.bezeichnung })}
+                      title={t('einkauf.ruest.anpassen')}
+                      onClick={() => {
+                        setAnpassen(imLager[i] ?? null)
+                      }}
+                    >
+                      <ClipboardCheck />
+                    </Button>
+                  </Zelle>
                 </Zeile>
               ))}
             </TabelleKoerper>
           </Tabelle>
         )}
-        {druck.aktiv && <RuestlisteDruck titel={titel} zeilen={zeilen} mengen={mengen} />}
+        {druck.aktiv && (
+          <RuestlisteDruck
+            titel={titel}
+            zeilen={zeilen}
+            mengen={mengen}
+            bestaende={imLager.map((l) => l?.menge ?? null)}
+          />
+        )}
+        {anpassen && (
+          <LagerBuchenDialog
+            einfach
+            startArt="inventur"
+            lagerortId={anpassen.lagerort_id}
+            zeile={anpassen}
+            onSchliessen={() => {
+              setAnpassen(null)
+            }}
+          />
+        )}
       </DialogInhalt>
     </Dialog>
   )

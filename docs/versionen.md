@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.19
+
+- Lager: Artikelnummer beim Einbuchen und in der Liste; Drucksymbol beim Lagerplatz druckt das Etikett.
+- Stückliste beim Auftrag («Ausbuchen») mit Lagerbestand, Entnahme und «Gezählt»; stimmt der Bestand nicht, direkt «Bestand anpassen».
+
 ## 1.3.18
 
 - **Lager** hat einen eigenen Eintrag in der Seitenleiste: Artikel suchen, «Lager buchen», Liste nach Bereich.
