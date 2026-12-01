@@ -6,10 +6,14 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.20
+## 1.3.21
 
 - Finanzen › Fixkosten: jede Position hat jetzt ein **Konto (AbaNinja)** aus dem Kontenplan von AbaNinja; der Finanzplan vom 19.11. ist übernommen.
 - Spesen buchen auf die Konten, die es in AbaNinja gibt (Treibstoff 4691, Parkieren 5820, Sonstiges 6740).
+
+## 1.3.20
+
+- Zeiterfassung: Der Kalender zeigt die gesetzlichen Feiertage je Standort (grün «FT») in jedem Monat und Jahr, getrennt von Ferien (blau); Abwesenheiten des nächsten Jahres erscheinen direkt im Kalender.
 
 ## 1.3.19
 
