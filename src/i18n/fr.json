@@ -7537,7 +7537,10 @@
       "bisFeld": "Jusqu’au",
       "detail": "Détail",
       "standort": "Site",
-      "aktiv": "Actif"
+      "aktiv": "Actif",
+      "konto": "Compte (AbaNinja)",
+      "ohneKonto": "Aucun compte",
+      "kontoKurz": "Compte {{konto}}"
     },
     "eingang": {
       "text": "Les factures et tranches ouvertes viennent du CRM. « Adapter » ne change que la prévision.",

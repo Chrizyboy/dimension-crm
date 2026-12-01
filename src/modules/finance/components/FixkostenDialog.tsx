@@ -1,20 +1,26 @@
 import { useTranslation } from 'react-i18next'
+import { useFinanzEinstellungen } from '@/hooks/useFinanzEinstellungen'
 import { formatChf, parseChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
 import { fixkostenSpeichern, inPapierkorb } from '../services/finanzen'
 import { FIX_GRUPPEN, type Fixkosten } from '../types'
 import { EintragDialog } from './EintragDialog'
 
-/** Fixkosten anlegen oder ändern; «nicht mehr aktiv» statt löschen, wenn sie aufhören (oder «bis»). */
+/**
+ * Fixkosten anlegen oder ändern; «nicht mehr aktiv» statt löschen, wenn sie aufhören (oder «bis»). Das Konto kommt
+ * aus dem Kontenplan von AbaNinja, damit Plan und Buchhaltung dieselben Nummern haben.
+ */
 export function FixkostenDialog({ fix: f, onSchliessen }: { fix: Fixkosten | null; onSchliessen: () => void }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
+  const kontenplan = useFinanzEinstellungen().kontenplan ?? []
   const speichern = async (w: Record<string, string>) => {
     const ok = await aus(
       () =>
         fixkostenSpeichern(f?.id ?? null, {
           bezeichnung: w.bezeichnung?.trim() ?? '',
           gruppe: w.gruppe || null,
+          konto: w.konto && w.konto !== 'ohne' ? w.konto : null,
           detail: w.detail?.trim() || null,
           betrag_rappen: parseChf(w.betrag ?? '') ?? 0,
           rhythmus: w.rhythmus || 'monat',
@@ -47,6 +53,7 @@ export function FixkostenDialog({ fix: f, onSchliessen }: { fix: Fixkosten | nul
       start={{
         bezeichnung: f?.bezeichnung ?? '',
         gruppe: f?.gruppe ?? 'Sonstiges',
+        konto: f?.konto ?? 'ohne',
         detail: f?.detail ?? '',
         betrag: f?.betrag_rappen ? formatChf(f.betrag_rappen) : '',
         rhythmus: f?.rhythmus ?? 'monat',
@@ -65,6 +72,15 @@ export function FixkostenDialog({ fix: f, onSchliessen }: { fix: Fixkosten | nul
           label: t('finanzen.fix.gruppe'),
           art: 'auswahl',
           optionen: FIX_GRUPPEN.map((g) => ({ wert: g, text: g })),
+        },
+        {
+          name: 'konto',
+          label: t('finanzen.fix.konto'),
+          art: 'auswahl',
+          optionen: [
+            { wert: 'ohne', text: t('finanzen.fix.ohneKonto') },
+            ...kontenplan.map((k) => ({ wert: k.nr, text: `${k.nr} ${k.name}` })),
+          ],
         },
         { name: 'betrag', label: t('finanzen.betrag'), art: 'chf', pflicht: true },
         {

@@ -69,7 +69,12 @@ export function Fixkosten({
                       {f.bezeichnung ?? '–'}
                     </span>
                     <span className="text-muted-foreground line-clamp-2 text-xs">
-                      {[f.detail, f.standort, f.bis ? t('finanzen.fix.bis', { datum: formatDatum(f.bis) }) : null]
+                      {[
+                        f.konto ? t('finanzen.fix.kontoKurz', { konto: f.konto }) : null,
+                        f.detail,
+                        f.standort,
+                        f.bis ? t('finanzen.fix.bis', { datum: formatDatum(f.bis) }) : null,
+                      ]
                         .filter(Boolean)
                         .join(' · ')}
                     </span>
