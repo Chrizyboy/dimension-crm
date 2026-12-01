@@ -26,5 +26,7 @@ export function darfModul(modul: ModulMeta, anmeldung: MeineAnmeldung | null): b
   // Übergang: Bis die Migration `bereiche_pro_person` in der Cloud ist, liefert die Anmeldung für «gl» noch eine leere
   // Liste (früher = alle). Sonst sähen Andy und Erich bis zum Cloud-Update nur Mein Tag.
   if (anmeldung.bereiche.length === 0 && hatRecht(anmeldung, 'gl')) return true
-  return anmeldung.bereiche.includes(modul.id)
+  return (
+    anmeldung.bereiche.includes(modul.id) || (!!modul.sichtbarWie && anmeldung.bereiche.includes(modul.sichtbarWie))
+  )
 }

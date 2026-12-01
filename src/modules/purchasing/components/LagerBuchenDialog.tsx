@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
@@ -25,22 +25,29 @@ import { ArtikelWahl } from './ArtikelWahl'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
 
 const ARTEN = ['eingang', 'entnahme', 'korrektur', 'inventur'] as const
+/** Auf der Seite «Lager» nur, was man beim Einräumen und Holen braucht (Chris 01.12.2026: «zu kompliziert»). */
+const ARTEN_EINFACH = ['eingang', 'entnahme', 'inventur'] as const
+const Lager3d = lazy(() => import('./Lager3d'))
 type Art = (typeof ARTEN)[number]
 const KEIN = '–'
 
 /**
  * Lager buchen ohne Bestellung: Eingang, Entnahme, Korrektur (+/−) oder Inventur (gezählter Bestand).
  * Wer einräumt, wählt den Bereich und schreibt den Platz frei dazu (Chris 30.11.2026: Plätze sind nicht fest).
- * Gibt es den Artikel noch nicht, wird er hier erfasst (mit Recht «preise», wie alle Artikel).
+ * Gibt es den Artikel noch nicht, wird er hier erfasst (mit Recht «preise», wie alle Artikel). Daneben zeigt die
+ * 3D-Vorschau, wohin er im Lager Bulle kommt (Chris 01.12.2026). `einfach` blendet Mindestmenge, Notizen und EKP
+ * bestehender Artikel aus (Seite «Lager»); im Einkauf bleibt alles.
  */
 export function LagerBuchenDialog({
   lagerortId,
   zeile,
   onSchliessen,
+  einfach = false,
 }: {
   lagerortId: string
   zeile: LagerZeile | null
   onSchliessen: () => void
+  einfach?: boolean
 }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
@@ -167,6 +174,7 @@ export function LagerBuchenDialog({
       }}
     >
       <DialogInhalt
+        className="md:max-w-4xl"
         titel={zeile ? zeile.artikel : t('einkauf.lager.buchen')}
         beschreibung={
           zeile
@@ -188,105 +196,115 @@ export function LagerBuchenDialog({
           </>
         }
       >
-        <div className="flex flex-col gap-3">
-          {!zeile && (
-            <Feld id="lb-artikel" label={neu ? t('einkauf.lager.neu') : t('einkauf.zeile.artikel')} pflicht>
-              {neu ? (
-                <Input
-                  id="lb-artikel"
-                  value={neuName}
-                  onChange={(ev) => {
-                    setNeuName(ev.target.value)
-                  }}
-                />
-              ) : artikel ? (
-                <p className="bg-muted/50 rounded-md border px-2.5 py-1.5 text-sm">{artikel.name}</p>
-              ) : (
-                <ArtikelWahl
-                  id="lb-artikel"
-                  onWahl={setArtikel}
-                  onFrei={(text) => {
-                    if (preise) setNeuName(text)
-                  }}
-                  {...(preise ? { freiText: t('einkauf.lager.neuerArtikel') } : {})}
-                />
-              )}
-            </Feld>
-          )}
-          <div className="grid grid-cols-2 gap-3">
-            {neu ? (
-              <Feld id="lb-einheit" label={t('einkauf.zeile.einheit')}>
-                <Input
-                  id="lb-einheit"
-                  value={einheit}
-                  onChange={(ev) => {
-                    setEinheit(ev.target.value)
-                  }}
-                />
-              </Feld>
-            ) : (
-              <Feld id="lb-art" label={t('einkauf.lager.art')}>
-                <Auswahl
-                  id="lb-art"
-                  value={art}
-                  onValueChange={(w) => {
-                    setArt(w as Art)
-                  }}
-                  optionen={ARTEN.map((a) => ({ wert: a, text: t(`einkauf.lager.arten.${a}`) }))}
-                />
+        <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <div className="flex flex-col gap-3">
+            {!zeile && (
+              <Feld id="lb-artikel" label={neu ? t('einkauf.lager.neu') : t('einkauf.zeile.artikel')} pflicht>
+                {neu ? (
+                  <Input
+                    id="lb-artikel"
+                    value={neuName}
+                    onChange={(ev) => {
+                      setNeuName(ev.target.value)
+                    }}
+                  />
+                ) : artikel ? (
+                  <p className="bg-muted/50 rounded-md border px-2.5 py-1.5 text-sm">{artikel.name}</p>
+                ) : (
+                  <ArtikelWahl
+                    id="lb-artikel"
+                    onWahl={setArtikel}
+                    onFrei={(text) => {
+                      if (preise) setNeuName(text)
+                    }}
+                    {...(preise ? { freiText: t('einkauf.lager.neuerArtikel') } : {})}
+                  />
+                )}
               </Feld>
             )}
-            <Feld
-              id="lb-menge"
-              label={art === 'inventur' || neu ? t('einkauf.lager.gezaehlt') : t('einkauf.zeile.menge')}
-              {...(art === 'korrektur' && !neu ? { hinweis: t('einkauf.lager.korrekturHinweis') } : {})}
-            >
-              <Input
-                id="lb-menge"
-                inputMode="decimal"
-                value={menge}
-                onChange={(ev) => {
-                  setMenge(ev.target.value)
-                }}
-              />
-            </Feld>
-          </div>
-          {ortFelder}
-          {neu && ekpFeld}
-          {!neu && (
-            <Feld id="lb-notiz" label={t('einkauf.feld.notiz')}>
-              <Input
-                id="lb-notiz"
-                value={notiz}
-                onChange={(ev) => {
-                  setNotiz(ev.target.value)
-                }}
-              />
-            </Feld>
-          )}
-          {zeile && (
             <div className="grid grid-cols-2 gap-3">
-              <Feld id="lb-mindest" label={t('einkauf.lager.mindest')} hinweis={t('einkauf.lager.mindestHinweis')}>
+              {neu ? (
+                <Feld id="lb-einheit" label={t('einkauf.zeile.einheit')}>
+                  <Input
+                    id="lb-einheit"
+                    value={einheit}
+                    onChange={(ev) => {
+                      setEinheit(ev.target.value)
+                    }}
+                  />
+                </Feld>
+              ) : (
+                <Feld id="lb-art" label={t('einkauf.lager.art')}>
+                  <Auswahl
+                    id="lb-art"
+                    value={art}
+                    onValueChange={(w) => {
+                      setArt(w as Art)
+                    }}
+                    optionen={(einfach ? ARTEN_EINFACH : ARTEN).map((a) => ({
+                      wert: a,
+                      text: t(`einkauf.lager.arten.${a}`),
+                    }))}
+                  />
+                </Feld>
+              )}
+              <Feld
+                id="lb-menge"
+                label={art === 'inventur' || neu ? t('einkauf.lager.gezaehlt') : t('einkauf.zeile.menge')}
+                {...(art === 'korrektur' && !neu ? { hinweis: t('einkauf.lager.korrekturHinweis') } : {})}
+              >
                 <Input
-                  id="lb-mindest"
+                  id="lb-menge"
                   inputMode="decimal"
-                  value={mindest}
+                  value={menge}
                   onChange={(ev) => {
-                    setMindest(ev.target.value)
-                  }}
-                />
-              </Feld>
-              {ekpFeld}
-              <Feld id="lb-bemerkung" label={t('einkauf.lager.bemerkung')}>
-                <Input
-                  id="lb-bemerkung"
-                  value={bemerkung}
-                  onChange={(ev) => {
-                    setBemerkung(ev.target.value)
+                    setMenge(ev.target.value)
                   }}
                 />
               </Feld>
             </div>
+            {ortFelder}
+            {neu && ekpFeld}
+            {!neu && !einfach && (
+              <Feld id="lb-notiz" label={t('einkauf.feld.notiz')}>
+                <Input
+                  id="lb-notiz"
+                  value={notiz}
+                  onChange={(ev) => {
+                    setNotiz(ev.target.value)
+                  }}
+                />
+              </Feld>
+            )}
+            {zeile && !einfach && (
+              <div className="grid grid-cols-2 gap-3">
+                <Feld id="lb-mindest" label={t('einkauf.lager.mindest')} hinweis={t('einkauf.lager.mindestHinweis')}>
+                  <Input
+                    id="lb-mindest"
+                    inputMode="decimal"
+                    value={mindest}
+                    onChange={(ev) => {
+                      setMindest(ev.target.value)
+                    }}
+                  />
+                </Feld>
+                {ekpFeld}
+                <Feld id="lb-bemerkung" label={t('einkauf.lager.bemerkung')}>
+                  <Input
+                    id="lb-bemerkung"
+                    value={bemerkung}
+                    onChange={(ev) => {
+                      setBemerkung(ev.target.value)
+                    }}
+                  />
+                </Feld>
+              </div>
+            )}
+          </div>
+          {LAGER_PLANUNG && (
+            <Suspense fallback={<div className="bg-surface-2 h-56 rounded-xl border md:h-full" />}>
+              <Lager3d bereich={bereich} platz={platz} />
+            </Suspense>
           )}
         </div>
       </DialogInhalt>

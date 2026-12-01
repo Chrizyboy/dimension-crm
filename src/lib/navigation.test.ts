@@ -39,6 +39,7 @@ it('Seitenleiste wie V234: nur Übersicht, Verkauf, Abwicklung und Team haben Ei
     'pricing',
     'customers',
     'projects',
+    'stock',
     'workcontracts',
     'invoices',
     'aftersales',

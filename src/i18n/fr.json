@@ -5534,7 +5534,7 @@
         "reserviert": "Réservés"
       },
       "platz": "Emplacement",
-      "platzHinweis": "Texte libre, p. ex. « étagère 2 en haut ». La liste de préparation et l’inventaire sont triés ainsi.",
+      "platzHinweis": "Texte libre. Avec le code de l’étiquette (p. ex. «U3»), l’aperçu 3D montre le niveau exact.",
       "ort": "Stock",
       "ekp": "PA",
       "lagerwert": "Valeur du stock",
@@ -5544,7 +5544,10 @@
       "bereich": "Zone",
       "keinBereich": "Aucune zone",
       "neuerArtikel": "Saisir un nouvel article",
-      "neu": "Nouvel article"
+      "neu": "Nouvel article",
+      "vorschau3dHilfe": "Glisser = tourner · molette ou deux doigts = zoomer",
+      "vorschau3dBereich": "Toute la zone s’allume. Avec un emplacement comme «U3», l’aperçu montre le niveau exact.",
+      "vorschau3dLeer": "Choisir une zone ou saisir un emplacement comme «U3» pour voir où l’article va."
     },
     "lieferant": {
       "name": "Nom",
@@ -13138,5 +13141,14 @@
     "zip_one": "En ZIP",
     "zip_other": "Les {{count}} en ZIP",
     "mailText": "Bonjour,\n\nVous trouverez ci-joint les documents souhaités.\n\nMeilleures salutations"
+  },
+  "lagerSeite": {
+    "titel": "Stock",
+    "beschreibung": "Chercher, ranger ou prendre un article. Réassort, inventaire et quantités minimales se trouvent sous Achats & matériel › Stock.",
+    "leerText": "Ranger le premier article avec «Mouvement de stock» : choisir la zone, saisir l’emplacement, compter la quantité.",
+    "zaehlliste": "Importer la liste de comptage",
+    "keinTreffer": "Aucun article trouvé.",
+    "reserviert": "{{menge}} {{einheit}} réservé(s) pour des projets",
+    "laedt": "Chargement du stock …"
   }
 }

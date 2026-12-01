@@ -38,3 +38,14 @@ Rüstliste gab es im Einkauf schon (Entscheid 0019, 0041).
 
 Raumplanung, Regalmasse und die offenen Punkte zu Traversen, Schienenarmen und Deckenhöhe. Seriennummern der Module
 und Wechselrichter laufen weiter über den Wareneingang.
+
+## Nachtrag 01.12.2026: eigene Seite und 3D-Vorschau
+
+Chris nach dem Update: «das ist zu kompliziert und zu versteckt» und «beim Einbuchen ins Lagersystem direkt eine
+3D-Vorschau». Darum hat **Lager** einen eigenen Eintrag in der Seitenleiste (`#/stock`, `lagerMeta` im Modul
+`purchasing`, sichtbar für alle mit Einkauf & Material über `sichtbarWie`). Die Seite zeigt nur Suche, «Lager buchen»
+und die Liste nach Bereich; Nachbestellen, Inventur, Mindestmengen und EKP bleiben im Reiter «Lager» des Einkaufs.
+Der Dialog «Lager buchen» zeigt daneben das Lager Bulle in 3D (three.js, erst beim Öffnen geladen). Der Platz bleibt
+freier Text: beginnt er mit einem Code vom Schild (K1–K5, S1–S7, M1–M2, E1–E2, U1–U5, T1–T4), leuchtet genau diese
+Zone, sonst der ganze Bereich. Masse aus der Übergabe vom 30.11.2026, teils geschätzt (`lib/lagerRaum.ts`). Keine
+Datenbank-Änderung.

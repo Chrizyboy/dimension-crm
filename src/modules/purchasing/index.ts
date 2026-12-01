@@ -20,6 +20,29 @@ export const meta: ModulMeta = {
   phase: '9a',
 }
 
+/**
+ * Lager als eigener Eintrag in der Seitenleiste (Chris 01.12.2026: «zu kompliziert und zu versteckt»). Gleiche Daten
+ * wie der Reiter «Lager», aber nur Suchen, «Lager buchen» mit 3D-Vorschau und die Liste nach Bereich. Sichtbar für
+ * alle, die Einkauf & Material sehen, oder mit eigenem Häkchen «Lager».
+ */
+export const lagerMeta: ModulMeta = {
+  id: 'stock',
+  titel: { de: 'Lager', fr: 'Stock' },
+  untertitel: {
+    de: 'Artikel im Lager Bulle suchen, einräumen und holen, mit 3D-Vorschau des Platzes',
+    fr: 'Chercher, ranger et prendre des articles au dépôt de Bulle, avec aperçu 3D de l’emplacement',
+  },
+  pfad: '/stock',
+  icon: 'warehouse',
+  gruppe: 'verkauf',
+  phase: '9a',
+  sichtbarWie: 'purchasing',
+  auchGenannt: ['Lager Bulle', 'Einlagern', 'Inventar'],
+}
+
+/** Die Seite «Lager»: suchen, buchen, Liste nach Bereich. */
+export const LagerSeite = lazy(() => import('./components/LagerSeite'))
+
 /** Die Seite: Bestellungen, Material je Projekt, Lager, Lieferanten. */
 export const Einkauf = lazy(() => import('./components/Einkauf'))
 

@@ -5534,7 +5534,7 @@
         "reserviert": "Reserviert"
       },
       "platz": "Lagerplatz",
-      "platzHinweis": "Frei eintragen, z. B. «Regal 2 oben». Rüstliste und Inventur sind danach sortiert.",
+      "platzHinweis": "Frei eintragen. Mit dem Code vom Schild (z. B. «U3») zeigt die 3D-Vorschau die genaue Ebene.",
       "ort": "Lager",
       "ekp": "EKP",
       "lagerwert": "Lagerwert",
@@ -5544,7 +5544,10 @@
       "bereich": "Bereich",
       "keinBereich": "Kein Bereich",
       "neuerArtikel": "Neuen Artikel erfassen",
-      "neu": "Neuer Artikel"
+      "neu": "Neuer Artikel",
+      "vorschau3dHilfe": "Ziehen = drehen · Rad oder zwei Finger = zoomen",
+      "vorschau3dBereich": "Der ganze Bereich leuchtet. Mit einem Platz wie «U3» zeigt die Vorschau die genaue Ebene.",
+      "vorschau3dLeer": "Bereich wählen oder Platz wie «U3» eintragen, dann zeigt die Vorschau, wohin der Artikel kommt."
     },
     "lieferant": {
       "name": "Name",
@@ -13138,5 +13141,14 @@
     "zip_one": "Als ZIP",
     "zip_other": "Alle {{count}} als ZIP",
     "mailText": "Guten Tag\n\nIm Anhang erhalten Sie die gewünschten Unterlagen.\n\nFreundliche Grüsse"
+  },
+  "lagerSeite": {
+    "titel": "Lager",
+    "beschreibung": "Artikel suchen, einräumen oder holen. Nachbestellen, Inventur und Mindestmengen stehen unter Einkauf & Material › Lager.",
+    "leerText": "Mit «Lager buchen» den ersten Artikel einräumen: Bereich wählen, Platz eintragen, Menge zählen.",
+    "zaehlliste": "Zählliste importieren",
+    "keinTreffer": "Kein Artikel gefunden.",
+    "reserviert": "{{menge}} {{einheit}} für Projekte reserviert",
+    "laedt": "Lager wird geladen …"
   }
 }
