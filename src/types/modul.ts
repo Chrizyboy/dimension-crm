@@ -45,6 +45,11 @@ export interface ModulMeta {
    * Konto-Menü oder Ctrl K, z. B. Handbuch, Assistent, Ausgangskorb; Einstellungen stehen unten in der Leiste.
    */
   ohneEintrag?: boolean
+  /**
+   * Auch sichtbar für alle, die diesen Bereich (id) sehen, z. B. «Lager» für alle mit Einkauf & Material. So braucht
+   * ein neuer Eintrag keine neuen Häkchen in der Datenbank.
+   */
+  sichtbarWie?: string
   /** Name des Eintrags in der Seitenleiste, wenn andere Bereiche `teilVon` hierher zeigen (z. B. «Verträge»). */
   sammeltitel?: Zweisprachig
 }

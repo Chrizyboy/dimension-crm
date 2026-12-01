@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-30
+stand: 2026-12-01
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -66,10 +66,13 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Artikel einräumen
 
-1. Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
-2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (z. B. «Regal 2 oben»), mit Recht «Preise» auch den EKP. **Speichern**.
+**Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen** und die Liste nach Bereich. Nachbestellen, Inventur und Mindestmengen stehen weiter im Reiter **Lager** unter Einkauf & Material.
+
+1. **Lager** (Seitenleiste) oder Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
+2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild, z. B. «U3»), mit Recht «Preise» auch den EKP. **Speichern**.
 3. Die Liste zeigt je Artikel Platz und Bereich, Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total. Artikel anklicken, um zu buchen oder Platz, Bereich, Mindestmenge, EKP und Bemerkung zu ändern.
-4. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
+4. Rechts zeigt die **3D-Vorschau** des Lagers Bulle, wohin der Artikel kommt: mit Code wie «U3» die genaue Ebene, sonst leuchtet der ganze Bereich. Ziehen dreht, Rad oder zwei Finger zoomen.
+5. **Inventur**: gezählten Bestand eintragen, gebucht werden nur Abweichungen.
 
 ### Lagertabelle importieren
 
@@ -133,6 +136,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer im CRM
 
 ## Neu {#neu}
 
+- 01.12.2026: **Lager** mit eigenem Eintrag in der Seitenleiste: suchen, **Lager buchen**, Liste nach Bereich. Beim Buchen zeigt eine 3D-Vorschau, wohin der Artikel kommt.
 - 30.11.2026: Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert, Import der Lagertabelle und der Inventur-Zählliste. Beim Erfassen einer Materialzeile siehst du, was frei ist, und reservierst gleich; **Ausbuchen** beim Abschluss. Lagerplatz und Inventur sind wieder sichtbar.
 
 - 27.11.2026: Einkauf & Material steht unter **Bauplanung** (oben umschalten).

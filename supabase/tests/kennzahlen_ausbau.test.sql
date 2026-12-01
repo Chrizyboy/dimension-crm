@@ -136,7 +136,9 @@ select is((select wert #>> '{ziele,2026,personen,00000000-0000-0000-0000-0000000
             where schluessel = 'kennzahlen'), '70000000', 'Ziel je Person gespeichert');
 
 -- Monatsbericht: nur am 1. (Rückgabe 0 an anderen Tagen), sonst eine Glocke je Finanz-Person.
-select is(public.kennzahlen_monatsbericht_melden(),
+-- Erst melden, dann zählen: in derselben Anweisung sähe die Zählung die neuen Glocken nicht (am 1. schlug der Test fehl).
+create temp table monatsbericht_lauf as select public.kennzahlen_monatsbericht_melden() as n;
+select is((select n from monatsbericht_lauf),
   case when extract(day from (now() at time zone 'Europe/Zurich')) = 1
        then (select count(*)::int from public.benachrichtigungen where titel_de like 'Monatsbericht%'
                and erstellt_am >= now() - interval '1 minute')

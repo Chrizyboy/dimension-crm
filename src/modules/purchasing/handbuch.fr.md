@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-30
+stand: 2026-12-01
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -66,10 +66,13 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 ### Ranger un article
 
-1. Onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
-2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (p. ex. « étagère 2 en haut »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
+**Stock** a sa propre entrée dans la barre latérale (sous Planification) : chercher un article, **Mouvement de stock** et la liste par zone. Réassort, inventaire et quantités minimales restent dans l’onglet **Stock** sous Achats & matériel.
+
+1. **Stock** (barre latérale) ou onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
+2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (de préférence le code de l’étiquette, p. ex. « U3 »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
 3. La liste montre par article emplacement et zone, stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale. Cliquer l’article pour comptabiliser ou modifier emplacement, zone, minimum, prix d’achat et remarque.
-4. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
+4. À droite, l’**aperçu 3D** du dépôt de Bulle montre où va l’article : avec un code comme « U3 » le niveau exact, sinon toute la zone s’allume. Glisser pour tourner, molette ou deux doigts pour zoomer.
+5. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
 
 ### Importer le tableau du stock
 
@@ -133,6 +136,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : **Stock** a sa propre entrée dans la barre latérale : chercher, **Mouvement de stock**, liste par zone. Un aperçu 3D montre où va l’article.
 - 30.11.2026 : Stock Bulle : en rangeant, choisir la zone et saisir l’emplacement librement, saisir les nouveaux articles directement, prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.
 
 - 27.11.2026: Achats & matériel se trouve sous **Planification** (bascule en haut).

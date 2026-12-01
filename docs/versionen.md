@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.18
+
+- **Lager** hat einen eigenen Eintrag in der Seitenleiste: Artikel suchen, «Lager buchen», Liste nach Bereich.
+- Beim Buchen zeigt eine 3D-Vorschau des Lagers Bulle, wohin der Artikel kommt (mit Code wie «U3» die genaue Ebene).
+
 ## 1.3.17
 
 - Lager Bulle: beim Einräumen Bereich wählen und Platz frei eintragen, neue Artikel direkt erfassen, EKP und Lagerwert.

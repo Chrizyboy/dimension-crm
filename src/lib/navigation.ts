@@ -17,7 +17,7 @@ import { meta as marketing } from '@/modules/marketing'
 import { meta as outbox } from '@/modules/outbox'
 import { meta as pricing } from '@/modules/pricing'
 import { meta as projects } from '@/modules/projects'
-import { meta as purchasing } from '@/modules/purchasing'
+import { lagerMeta as stock, meta as purchasing } from '@/modules/purchasing'
 import { meta as quotes } from '@/modules/quotes'
 import { meta as sales } from '@/modules/sales'
 import { meta as settings } from '@/modules/settings'
@@ -49,6 +49,7 @@ export const MODULE: readonly ModulMeta[] = [
   projects,
   fieldwork,
   purchasing,
+  stock,
   // Abwicklung (wie V234)
   workcontracts,
   contracts,

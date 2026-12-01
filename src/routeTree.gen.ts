@@ -39,6 +39,7 @@ import { Route as QuotesRouteImport } from './app/quotes'
 import { Route as SalesRouteImport } from './app/sales'
 import { Route as SettingsRouteImport } from './app/settings'
 import { Route as StaffRouteImport } from './app/staff'
+import { Route as StockRouteImport } from './app/stock'
 import { Route as TasksRouteImport } from './app/tasks'
 import { Route as TendersRouteImport } from './app/tenders'
 import { Route as TimeRouteImport } from './app/time'
@@ -195,6 +196,11 @@ const StaffRoute = StaffRouteImport.update({
   path: '/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StockRoute = StockRouteImport.update({
+  id: '/stock',
+  path: '/stock',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TasksRoute = TasksRouteImport.update({
   id: '/tasks',
   path: '/tasks',
@@ -252,6 +258,7 @@ export interface FileRoutesByFullPath {
   '/sales': typeof SalesRoute
   '/settings': typeof SettingsRoute
   '/staff': typeof StaffRoute
+  '/stock': typeof StockRoute
   '/tasks': typeof TasksRoute
   '/tenders': typeof TendersRoute
   '/time': typeof TimeRoute
@@ -289,6 +296,7 @@ export interface FileRoutesByTo {
   '/sales': typeof SalesRoute
   '/settings': typeof SettingsRoute
   '/staff': typeof StaffRoute
+  '/stock': typeof StockRoute
   '/tasks': typeof TasksRoute
   '/tenders': typeof TendersRoute
   '/time': typeof TimeRoute
@@ -327,6 +335,7 @@ export interface FileRoutesById {
   '/sales': typeof SalesRoute
   '/settings': typeof SettingsRoute
   '/staff': typeof StaffRoute
+  '/stock': typeof StockRoute
   '/tasks': typeof TasksRoute
   '/tenders': typeof TendersRoute
   '/time': typeof TimeRoute
@@ -366,6 +375,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/staff'
+    | '/stock'
     | '/tasks'
     | '/tenders'
     | '/time'
@@ -403,6 +413,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/staff'
+    | '/stock'
     | '/tasks'
     | '/tenders'
     | '/time'
@@ -440,6 +451,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/settings'
     | '/staff'
+    | '/stock'
     | '/tasks'
     | '/tenders'
     | '/time'
@@ -478,6 +490,7 @@ export interface RootRouteChildren {
   SalesRoute: typeof SalesRoute
   SettingsRoute: typeof SettingsRoute
   StaffRoute: typeof StaffRoute
+  StockRoute: typeof StockRoute
   TasksRoute: typeof TasksRoute
   TendersRoute: typeof TendersRoute
   TimeRoute: typeof TimeRoute
@@ -697,6 +710,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StaffRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/stock': {
+      id: '/stock'
+      path: '/stock'
+      fullPath: '/stock'
+      preLoaderRoute: typeof StockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/tasks': {
       id: '/tasks'
       path: '/tasks'
@@ -766,6 +786,7 @@ const rootRouteChildren: RootRouteChildren = {
   SalesRoute: SalesRoute,
   SettingsRoute: SettingsRoute,
   StaffRoute: StaffRoute,
+  StockRoute: StockRoute,
   TasksRoute: TasksRoute,
   TendersRoute: TendersRoute,
   TimeRoute: TimeRoute,
