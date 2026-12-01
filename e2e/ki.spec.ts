@@ -168,7 +168,7 @@ test('KI-Seite: Briefing, Reiter ohne Verstösse', async ({ page }) => {
     'Aufträge',
     'Dokument lesen',
     'Verlauf',
-    'Im CRM',
+    'In Dimension Work',
     'Kosten',
     'Mein Schreibstil',
     'Einstellungen',
