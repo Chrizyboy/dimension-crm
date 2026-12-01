@@ -25,7 +25,7 @@ Alles zu Fahrzeugen und Geräten an einem Ort: was ansteht, die Akte jedes Fahrz
 1. Fahrzeug oder Gerät öffnen, **Eintrag erfassen**.
 2. Art wählen (Kilometer, Tanken, Service, MFK, Reifenwechsel, Vignette, Kosten, Prüfung, Schaden), Datum, Kilometer, Betrag.
 3. Mit der Firmenkarte bezahlt: unter **Beleg (Foto oder PDF)** die Quittung fotografieren. Beim Schaden kommen hier die Fotos hin.
-4. **Speichern**. Die nächste Frist setzt das CRM aus dem Eintrag.
+4. **Speichern**. Die nächste Frist setzt Dimension Work aus dem Eintrag.
 
 ### Fahrzeug oder Gerät reservieren
 

@@ -31,7 +31,7 @@ Qui est où aujourd’hui et qui peut faire quoi : l’équipe avec téléphone 
 ### Saisir un permis à la main
 
 1. Ouvrir la personne, onglet **Permis**, **Saisir un cours ou permis**.
-2. Choisir le **type**, saisir **Obtenu le** ; le CRM propose **Valable jusqu’au**.
+2. Choisir le **type**, saisir **Obtenu le** ; Dimension Work propose **Valable jusqu’au**.
 3. Joindre l’**attestation (photo ou PDF)**, **Enregistrer**.
 
 ### Définir les obligations par rôle et par activité

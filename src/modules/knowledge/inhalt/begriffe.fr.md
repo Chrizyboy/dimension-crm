@@ -1,6 +1,6 @@
 # Termes A–Z
 
-Les mots qui reviennent sans cesse dans le CRM et au quotidien.
+Les mots qui reviennent sans cesse dans Dimension Work et au quotidien.
 
 ## AbaNinja {#abaninja}
 
@@ -24,11 +24,11 @@ Nous construisons et exploitons l’installation sur un toit tiers et vendons le
 
 ## Eturnity {#eturnity}
 
-Logiciel de planification de l’installation. Le PDF d’offre d’Eturnity est glissé dans l’offre ; les annonces d’Eturnity arrivent toutes seules dans le CRM. [Offres](kapitel:quotes)
+Logiciel de planification de l’installation. Le PDF d’offre d’Eturnity est glissé dans l’offre ; les annonces d’Eturnity arrivent toutes seules dans Dimension Work. [Offres](kapitel:quotes)
 
 ## Feuille de route {#fahrplan}
 
-Toutes les étapes d’un projet du contrat au paiement final, avec état et date. Le CRM fixe lui-même les étapes automatiques. [Projets](kapitel:projects)
+Toutes les étapes d’un projet du contrat au paiement final, avec état et date. Dimension Work fixe lui-même les étapes automatiques. [Projets](kapitel:projects)
 
 ## Installation tierce {#fremdanlage}
 
@@ -36,7 +36,7 @@ Une installation que nous n’avons pas construite. Pour l’entretien et le ser
 
 ## Validation {#freigabe}
 
-Un clic d’une personne avant que quelque chose parte à l’extérieur ou soit supprimé. Sans validation, rien ne quitte le CRM. [Boîte d’envoi](kapitel:outbox)
+Un clic d’une personne avant que quelque chose parte à l’extérieur ou soit supprimé. Sans validation, rien ne quitte Dimension Work. [Boîte d’envoi](kapitel:outbox)
 
 ## Cloche {#glocke}
 
@@ -88,7 +88,7 @@ Travail ou matériel supplémentaire qui ne figurait pas dans le contrat d’ent
 
 ## Corbeille {#papierkorb}
 
-Dans le CRM, rien n’est supprimé définitivement. Dans chaque domaine, «Mettre à la corbeille» retire un élément (avec confirmation et «Annuler»); la corbeille dans le menu en haut à droite montre ce que tu as retiré (l’administration voit tout) et le récupère avec «Restaurer». Les factures émises, les frais, les paiements et les mouvements de stock sont annulés au lieu d’être supprimés.
+Dans Dimension Work, rien n’est supprimé définitivement. Dans chaque domaine, «Mettre à la corbeille» retire un élément (avec confirmation et «Annuler»); la corbeille dans le menu en haut à droite montre ce que tu as retiré (l’administration voit tout) et le récupère avec «Restaurer». Les factures émises, les frais, les paiements et les mouvements de stock sont annulés au lieu d’être supprimés.
 
 ## Boîte de réception {#posteingang}
 
@@ -96,7 +96,7 @@ Les e-mails d’Outlook, personnels et des boîtes d’équipe, avec responsable
 
 ## Facture QR {#qr-rechnung}
 
-Facture avec section paiement et code QR selon la norme suisse. Normalement créée par AbaNinja, par le CRM seulement en solution de repli. [Factures](kapitel:invoices)
+Facture avec section paiement et code QR selon la norme suisse. Normalement créée par AbaNinja, par Dimension Work seulement en solution de repli. [Factures](kapitel:invoices)
 
 ## Rapport {#rapport}
 
@@ -108,7 +108,7 @@ Numéro de retour du fabricant pour une pièce défectueuse en cas de garantie. 
 
 ## État {#stand}
 
-Où en est une fiche, par exemple « Offerte » ou « Payée ». La plupart des états sont fixés par le CRM lui-même. [Leads](kapitel:sales)
+Où en est une fiche, par exemple « Offerte » ou « Payée ». La plupart des états sont fixés par Dimension Work lui-même. [Leads](kapitel:sales)
 
 ## Tranche {#tranche}
 

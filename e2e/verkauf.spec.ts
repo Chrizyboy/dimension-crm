@@ -103,7 +103,7 @@ test('Zu tun, Pipeline, Liste, Tagesroute, Monatsbericht und Steuerung ohne Vers
     ['steuerung', 'Pro Verkäufer', 'dark'],
     ['liste', 'Nach Stand', 'dark'],
     ['tagesroute', 'Leads in der Nähe ergänzen', 'light'],
-    ['bericht', 'Leads im CRM', 'light'],
+    ['bericht', 'Leads in Dimension Work', 'light'],
     ['kalender', 'Kalender laden', 'dark'],
   ] as const) {
     await page.emulateMedia({ colorScheme: schema })

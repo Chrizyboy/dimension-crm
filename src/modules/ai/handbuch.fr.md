@@ -15,10 +15,10 @@ Rédiger, lire les e-mails, ta journée en un coup d’œil et les coûts sous c
 
 ## Comment faire {#so}
 
-### Poser des questions au CRM
+### Poser des questions à Dimension Work
 
 1. Onglet **Questions** (ou partout **Ctrl J**) et taper la question avec tes mots, p. ex. « Trie ma boîte de réception par urgence » ou « Quelles commandes sont en retard ? ».
-2. La réponse arrive avec un tableau tiré du CRM. Cliquer sur le numéro, l’objet, le client ou le projet ouvre la fiche.
+2. La réponse arrive avec un tableau tiré de Dimension Work. Cliquer sur le numéro, l’objet, le client ou le projet ouvre la fiche.
 3. En dessous, des propositions (**Créer une tâche**, **Rédiger un e-mail**, **Ouvrir**). Rien n’est enregistré avant ton clic.
 4. L’assistant connaît : clients, leads, offres, projets, cas de service, installations, factures, contrats de maintenance, tâches, historique, **boîte de réception**, **boîte d’envoi**, commandes, factures fournisseurs, frais, grands projets, appels d’offres, interventions, échéances, stock, véhicules, appareils, campagnes et avenants.
 5. Boîte de réception par urgence : en haut les mails dont le délai de réponse est dépassé, les pannes, les mails reconnus urgents et les clients qui n’ont pas répondu. Les mails reportés ou en attente sont plus bas. Le motif est indiqué pour chaque mail.
@@ -34,7 +34,7 @@ Rédiger, lire les e-mails, ta journée en un coup d’œil et les coûts sous c
 ### Faire lire un e-mail reçu
 
 1. Onglet **Assistant**, **Lire un e-mail reçu**, coller le texte ou **Choisir un fichier .eml**.
-2. **Lire avec l’IA** : l’IA reconnaît la requête, le nom, l’adresse, l’intérêt et montre les **Clients correspondants dans le CRM**.
+2. **Lire avec l’IA** : l’IA reconnaît la requête, le nom, l’adresse, l’intérêt et montre les **Clients correspondants dans Dimension Work**.
 3. **Saisir comme lead** ou **Rédiger une réponse**. Les mails d’Outlook sont déjà classés par la [Boîte de réception](kapitel:inbox).
 
 ### Dicter et mettre en forme des notes
@@ -80,7 +80,7 @@ Non. Il lit avec ton identifiant et voit exactement ce que tu vois dans la [Boî
 
 ### Puis-je donner des données clients à l’IA ?
 
-Oui, via les boutons IA du CRM. L’appel passe par notre serveur avec la clé de l’entreprise ; le journal note seulement qu’un appel a eu lieu, pas le contenu. Ne pas copier de données clients dans des sites IA externes.
+Oui, via les boutons IA de Dimension Work. L’appel passe par notre serveur avec la clé de l’entreprise ; le journal note seulement qu’un appel a eu lieu, pas le contenu. Ne pas copier de données clients dans des sites IA externes.
 
 ## Nouveautés {#neu}
 

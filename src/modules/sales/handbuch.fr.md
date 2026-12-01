@@ -24,15 +24,15 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 ### Saisir un nouveau lead
 
 1. **Nouveau** (ou touche **N**), saisir nom, téléphone, adresse avec NPA, langue et source.
-2. Si la personne existe déjà, le CRM propose le contact existant : le prendre, pour éviter les doublons.
+2. Si la personne existe déjà, Dimension Work propose le contact existant : le prendre, pour éviter les doublons.
 3. **Enregistrer**. Localité, région et situation viennent du NPA ; la base de données attribue la personne responsable.
 
 ### Appeler un lead et saisir le contact
 
 1. Ouvrir le lead, **Saisir un contact**.
 2. Choisir le résultat : atteint, pas joint, rappel convenu, veut d’abord un prix, pas intéressé ou invalide (avec motif).
-3. Pour « pas joint », le CRM fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
-4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », le CRM propose **Reprendre dans 12 mois**.
+3. Pour « pas joint », Dimension Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
+4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Dimension Work propose **Reprendre dans 12 mois**.
 5. Pour « plus tard », fixer une date sous **Quand recontacter**. Le lead revient alors comme rappel sur [Ma journée](kapitel:today).
 
 ### Fixer un rendez-vous
@@ -58,8 +58,8 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 Tout se trouve sous l’onglet **Planification**, en haut on passe entre **Calendrier**, **Tournée du jour** et **Planifier une tournée**.
 
-1. **Tournée du jour** : choisir le jour et le départ (domicile ou autre adresse). Le CRM ordonne les rendez-vous et montre les trajets.
-2. **Planifier une tournée** : choisir des leads sans rendez-vous dans une région ou coller des adresses, le CRM propose l’ordre.
+1. **Tournée du jour** : choisir le jour et le départ (domicile ou autre adresse). Dimension Work ordonne les rendez-vous et montre les trajets.
+2. **Planifier une tournée** : choisir des leads sans rendez-vous dans une région ou coller des adresses, Dimension Work propose l’ordre.
 3. **Calendrier** : les plages libres sont vertes, un clic planifie un lead ; les rendez-vous se déplacent par glisser.
 
 ### SMS de rappel pour demain
@@ -91,7 +91,7 @@ Tout se trouve sous l’onglet **Planification**, en haut on passe entre **Calen
 - Nouvelles demandes du site web : après 15 minutes de travail sans appel, une notification à la personne responsable, après 2 heures à Chris.
 - Si un client réserve par le lien de rendez-vous, le lead passe à « Rendez-vous fixé » et tu reçois une notification. Le site ne propose pas les heures occupées dans Outlook, les absences et les jours fériés.
 - Après l’envoi d’une offre, des e-mails de relance attendent comme brouillon au jour 3, 10 et 21 dans la [Boîte d’envoi](kapitel:outbox).
-- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par le CRM. Pas à la main.
+- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par Dimension Work. Pas à la main.
 
 ## Règles {#regeln}
 
@@ -103,7 +103,7 @@ Tout se trouve sous l’onglet **Planification**, en haut on passe entre **Calen
 
 ### Pourquoi ne puis-je pas tirer le statut sur « Offre envoyée » ?
 
-Le CRM pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
+Dimension Work pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
 
 ### La carte est grise.
 
@@ -111,7 +111,7 @@ La carte vient de swisstopo. Si elle est bloquée ou hors ligne, elle reste gris
 
 ### Comment enregistrer mes filtres ?
 
-Le CRM mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
+Dimension Work mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
 
 ## Nouveautés {#neu}
 
@@ -128,4 +128,4 @@ Le CRM mémorise tout seul personne, source, région et colonnes. Pour plusieurs
 - 03.11.2026: Planification dans un onglet (calendrier, tournée du jour, tournée) ; visite avec check-list, appareil photo et « Terminer · Commander l’offre ».
 - 02.11.2026: Vue de départ « À faire » avec chrono de 15 minutes, fiche du lead en pleine page, résultat d’appel avec rappel et brouillon de SMS, pipeline en six étapes, pilotage pour la direction, demandes du site web en direct.
 - 01.11.2026: Créer un lead directement depuis un e-mail de la boîte de réception.
-- 31.10.2026: Le CRM répartit les nouveaux leads et offres selon Paramètres › Responsabilités.
+- 31.10.2026: Dimension Work répartit les nouveaux leads et offres selon Paramètres › Responsabilités.

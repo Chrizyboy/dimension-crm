@@ -29,7 +29,7 @@ Wie läuft es? Verkauf, offene Pipeline pro Region, Auftragsbestand, Auslastung 
 ### Lead-Quellen und Kosten pro Lead
 
 1. Abschnitt **Lead-Quellen**: wie weit kamen die Leads jeder Quelle (Termine, Offerten, Aufträge).
-2. **Kosten/Lead** anklicken und den Betrag eintragen (nur Administration); daraus rechnet das CRM die **Kosten/Auftrag**.
+2. **Kosten/Lead** anklicken und den Betrag eintragen (nur Administration); daraus rechnet Dimension Work die **Kosten/Auftrag**.
 
 ### Pipeline pro Region
 

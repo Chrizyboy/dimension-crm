@@ -5,7 +5,7 @@ rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 
 # Ausgangskorb
 
-Alles, was das CRM per Mail, SMS oder Brief nach aussen schicken will, wartet hier: Offerten, Werkverträge, Bestellungen, Mahnungen, Serien-Mails, Antworten aus dem Posteingang. Erst nach deiner Freigabe geht es raus. So verlässt nichts die Firma, das kein Mensch gesehen hat.
+Alles, was Dimension Work per Mail, SMS oder Brief nach aussen schicken will, wartet hier: Offerten, Werkverträge, Bestellungen, Mahnungen, Serien-Mails, Antworten aus dem Posteingang. Erst nach deiner Freigabe geht es raus. So verlässt nichts die Firma, das kein Mensch gesehen hat.
 
 ## Wer arbeitet hier {#wer}
 

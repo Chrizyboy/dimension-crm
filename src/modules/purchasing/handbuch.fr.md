@@ -23,7 +23,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 1. Onglet **Plan matériel**, choisir le projet. Le plan matériel montre par chantier la couverture en pour cent et la date « commander d’ici ».
 2. **Proposer** reprend la liste du calcul ou de l’offre. Adapter ou compléter les lignes.
-3. Pour chaque ligne, le CRM montre ce qui est **Là**, **En route** ou **Manque**.
+3. Pour chaque ligne, Dimension Work montre ce qui est **Là**, **En route** ou **Manque**.
 
 ### Commander
 
@@ -48,13 +48,13 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 ### Contrôler la facture fournisseur
 
-1. Après la livraison, dans la commande, section **Facture fournisseur** : le CRM propose les factures correspondantes d’AbaNinja, avec le montant attendu.
+1. Après la livraison, dans la commande, section **Facture fournisseur** : Dimension Work propose les factures correspondantes d’AbaNinja, avec le montant attendu.
 2. Choisir la facture, **Marquer comme contrôlée**. Si elle diffère nettement (plus de CHF 50 ou 1 %), une note est nécessaire (p. ex. port). La facture est alors aussi contrôlée dans les finances.
 
 ### Réserver du matériel pour une commande
 
 1. Dans la liste de matériel de la commande, **Ligne**, chercher et choisir l’article.
-2. Le CRM montre ce qui est libre au stock, avec emplacement et prix d’achat.
+2. Dimension Work montre ce qui est libre au stock, avec emplacement et prix d’achat.
 3. Sous **Réserver au stock**, saisir la quantité (proposée : ce qui est libre), **Enregistrer**. La réservation se fait dans le stock du site du projet. Si le stock passe ensuite sous le minimum, un avertissement s’affiche.
 4. Pour une ligne existante, passer par le menu de la ligne : **réserver … du stock** ou **Libérer la réservation**.
 
@@ -63,7 +63,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 1. Dans la liste de matériel, **Sortir du stock** : liste par emplacement avec numéro d’article, **stock** et quantité par position (proposée). La colonne **Libre en stock** de la liste de matériel montre déjà avant ce qui est là.
 2. Adapter la quantité si moins a été utilisé (le reste reste en stock), au besoin **Imprimer** : la liste de matériel montre le stock, la sortie, ce qui doit rester et un champ « Compté ».
 3. Si le stock est faux : symbole **Corriger le stock** à côté de la ligne, saisir la quantité comptée, **Enregistrer** (seule la différence est comptabilisée).
-4. **Sortir … positions** : la réservation est livrée, le CRM comptabilise la sortie (moins).
+4. **Sortir … positions** : la réservation est livrée, Dimension Work comptabilise la sortie (moins).
 
 ### Ranger un article
 
@@ -80,7 +80,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 1. Onglet **Stock**, **Import**.
 2. Choisir l’Excel avec la feuille **Articles** (zone, article, emplacement, quantité, unité, prix d’achat), p. ex. la liste d’inventaire remplie. Les feuilles **Mouvements** et **Réservations** sont aussi lues.
-3. Le CRM montre d’abord ce qui est nouveau, ce qui sera comptabilisé et quelles lignes ne conviennent pas (p. ex. commande inconnue). **Reprendre**.
+3. Dimension Work montre d’abord ce qui est nouveau, ce qui sera comptabilisé et quelles lignes ne conviennent pas (p. ex. commande inconnue). **Reprendre**.
 
 ### Comptabiliser sans commande
 
@@ -107,14 +107,14 @@ Onglet **Stock**, **Mouvement de stock** avec entrée, sortie, correction ou inv
 
 ## Automatique {#automatisch}
 
-- Avec « Commandée » et l’entrée de marchandise, le CRM pose le statut du matériel dans la feuille de route du projet.
+- Avec « Commandée » et l’entrée de marchandise, Dimension Work pose le statut du matériel dans la feuille de route du projet.
 - Le stock ne change que par les entrées et écritures de stock, jamais directement.
 - Chaque heure une notification si une confirmation manque, si un montage est en danger ou si la date « commander d’ici » est atteinte.
 
 ## Règles {#regeln}
 
 - Commandes, prix d’achat, valeur du stock et import seulement avec le droit **Prix**.
-- Le CRM calcule toujours : stock = inventaire + mouvements, libre = stock − réservé, valeur = stock × prix d’achat.
+- Dimension Work calcule toujours : stock = inventaire + mouvements, libre = stock − réservé, valeur = stock × prix d’achat.
 - L’e-mail de commande ne part que pour les commandes approuvées.
 - Au-dessus de la limite de validation (par défaut CHF 5'000), seules les personnes définies valident. Limite et personnes : seulement l’administration.
 
@@ -130,11 +130,11 @@ Onglet **Stock**, cliquer l’article, **Comptabiliser le stock** avec le type i
 
 ### J’importe le tableau du stock une deuxième fois.
 
-C’est possible. Articles, zone et emplacement sont mis à jour, mouvements et réservations ne sont pas comptés deux fois. La quantité d’inventaire ne compte que la première fois ; ensuite, c’est l’**inventaire** du CRM qui compte.
+C’est possible. Articles, zone et emplacement sont mis à jour, mouvements et réservations ne sont pas comptés deux fois. La quantité d’inventaire ne compte que la première fois ; ensuite, c’est l’**inventaire** de Dimension Work qui compte.
 
 ### Où se trouve la commande dans le tableau ?
 
-La colonne **Commande** des mouvements et réservations est le numéro de projet dans le CRM. Sans projet correspondant, la réservation est ignorée.
+La colonne **Commande** des mouvements et réservations est le numéro de projet dans Dimension Work. Sans projet correspondant, la réservation est ignorée.
 
 ## Nouveautés {#neu}
 

@@ -19,9 +19,9 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 ### Einen neuen Fall erfassen
 
 1. **Neuer Fall**, bei **Woher?** die Quelle wählen (Anruf, Mail …).
-2. Kunde und Anlage wählen. Das CRM zeigt sofort, ob noch **Garantie** läuft.
+2. Kunde und Anlage wählen. Dimension Work zeigt sofort, ob noch **Garantie** läuft.
 3. **Wie schlimm?** setzen (zum Beispiel «Anlage steht»), dazu **Komponente**, **Fehlercode**, **Vor Ort**, **Zugang** und Fotos.
-4. **Speichern**. Nummer (S001 …), Priorität, Reaktionszeit und Checkliste setzt das CRM. Der Fall geht zuerst an Andy zum Zuteilen.
+4. **Speichern**. Nummer (S001 …), Priorität, Reaktionszeit und Checkliste setzt Dimension Work. Der Fall geht zuerst an Andy zum Zuteilen.
 
 ### Einen Fall zuteilen
 
@@ -50,7 +50,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 
 ### Eine Meldung von der Website bearbeiten
 
-1. Schnellfilter **Website**. Das CRM hat Kunde und Anlage über Projektnummer, Adresse, Mail oder Telefon gesucht.
+1. Schnellfilter **Website**. Dimension Work hat Kunde und Anlage über Projektnummer, Adresse, Mail oder Telefon gesucht.
 2. Nicht gefunden: Filter **Ohne Kunde**, Fall öffnen und Kunde wählen oder **Als neuen Kunden anlegen**.
 
 ### Anlagen pflegen
@@ -70,7 +70,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 ## Läuft automatisch {#automatisch}
 
 - Jeder neue Fall, auch von der Website oder aus einer Mail, geht zuerst an Andy (bei Abwesenheit an die Stellvertretung). Er bekommt eine Glocke.
-- Projekt, Ort, Priorität, Reaktionszeit, Checkliste und Garantie ergänzt das CRM beim Speichern.
+- Projekt, Ort, Priorität, Reaktionszeit, Checkliste und Garantie ergänzt Dimension Work beim Speichern.
 - Meldungen aus dem Störungsformular der Website werden zum Fall; der Kunde bekommt eine Bestätigung über den [Ausgangskorb](kapitel:outbox), Zuständige eine Glocke.
 - Ein Fall kann direkt aus einer Mail im [Posteingang](kapitel:inbox) entstehen.
 - Anlagen entstehen mit der Inbetriebnahme im [Projekt](kapitel:projects).

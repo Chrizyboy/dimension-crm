@@ -1,6 +1,6 @@
 # Begriffe A–Z
 
-Wörter, die im CRM und im Alltag immer wieder vorkommen.
+Wörter, die in Dimension Work und im Alltag immer wieder vorkommen.
 
 ## AbaNinja {#abaninja}
 
@@ -24,11 +24,11 @@ Wir bauen und betreiben die Anlage auf fremdem Dach und verkaufen den Strom. Pas
 
 ## Eturnity {#eturnity}
 
-Planungsprogramm für die Anlage. Das Offerten-PDF aus Eturnity wird in die Offerte gezogen; Meldungen von Eturnity kommen selbst ins CRM. [Offerten](kapitel:quotes)
+Planungsprogramm für die Anlage. Das Offerten-PDF aus Eturnity wird in die Offerte gezogen; Meldungen von Eturnity kommen selbst in Dimension Work. [Offerten](kapitel:quotes)
 
 ## Fahrplan {#fahrplan}
 
-Alle Schritte eines Projekts vom Vertrag bis zur Schlusszahlung, mit Stand und Datum. Automatische Schritte setzt das CRM selbst. [Projekte](kapitel:projects)
+Alle Schritte eines Projekts vom Vertrag bis zur Schlusszahlung, mit Stand und Datum. Automatische Schritte setzt Dimension Work selbst. [Projekte](kapitel:projects)
 
 ## Fremdanlage {#fremdanlage}
 
@@ -36,7 +36,7 @@ Eine Anlage, die nicht wir gebaut haben. Für Wartung und Service gilt sie gleic
 
 ## Freigabe {#freigabe}
 
-Ein Klick einer Person, bevor etwas nach aussen geht oder gelöscht wird. Ohne Freigabe verlässt nichts das CRM. [Ausgangskorb](kapitel:outbox)
+Ein Klick einer Person, bevor etwas nach aussen geht oder gelöscht wird. Ohne Freigabe verlässt nichts Dimension Work. [Ausgangskorb](kapitel:outbox)
 
 ## Glocke {#glocke}
 
@@ -88,7 +88,7 @@ Zusätzliche Arbeit oder Material, das nicht im Werkvertrag stand. Wird auf der 
 
 ## Papierkorb {#papierkorb}
 
-Im CRM wird nichts endgültig gelöscht. In jedem Bereich legt «In den Papierkorb» einen Eintrag weg (mit Rückfrage und «Rückgängig»); der Papierkorb im Menü oben rechts zeigt, was du weggelegt hast (die Administration sieht alles), und holt es mit «Wiederherstellen» zurück. Gestellte Rechnungen, Spesen, Zahlungen und Lagerbuchungen werden storniert statt gelöscht.
+In Dimension Work wird nichts endgültig gelöscht. In jedem Bereich legt «In den Papierkorb» einen Eintrag weg (mit Rückfrage und «Rückgängig»); der Papierkorb im Menü oben rechts zeigt, was du weggelegt hast (die Administration sieht alles), und holt es mit «Wiederherstellen» zurück. Gestellte Rechnungen, Spesen, Zahlungen und Lagerbuchungen werden storniert statt gelöscht.
 
 ## Posteingang {#posteingang}
 
@@ -96,7 +96,7 @@ Mails aus Outlook, persönlich und aus Team-Postfächern, mit Zuständigen und A
 
 ## QR-Rechnung {#qr-rechnung}
 
-Rechnung mit Zahlteil und QR-Code nach Schweizer Standard. Normal erstellt sie AbaNinja, das CRM nur als Rückfall. [Rechnungen](kapitel:invoices)
+Rechnung mit Zahlteil und QR-Code nach Schweizer Standard. Normal erstellt sie AbaNinja, Dimension Work nur als Rückfall. [Rechnungen](kapitel:invoices)
 
 ## Rapport {#rapport}
 
@@ -108,7 +108,7 @@ Rücksendenummer des Herstellers für ein defektes Teil im Garantiefall. [Afters
 
 ## Stand {#stand}
 
-Wo ein Datensatz gerade steht, zum Beispiel «Offeriert» oder «Bezahlt». Die meisten Stände setzt das CRM selbst. [Leads](kapitel:sales)
+Wo ein Datensatz gerade steht, zum Beispiel «Offeriert» oder «Bezahlt». Die meisten Stände setzt Dimension Work selbst. [Leads](kapitel:sales)
 
 ## Tranche {#tranche}
 

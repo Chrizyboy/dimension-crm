@@ -5,7 +5,7 @@ rollen: geschaeftsleitung, verkauf
 
 # Grands projets
 
-Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la peine : grands toits, artisanat, industrie, communes, lotissements, anciens chauffages au mazout ou au gaz. Chaque résultat reçoit 0 à 100 points et une estimation de taille, d’investissement et de prix de contracting. Chaque semaine, les dix meilleurs entrent dans la liste. Tout reste dans le CRM, aucun e-mail.
+Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la peine : grands toits, artisanat, industrie, communes, lotissements, anciens chauffages au mazout ou au gaz. Chaque résultat reçoit 0 à 100 points et une estimation de taille, d’investissement et de prix de contracting. Chaque semaine, les dix meilleurs entrent dans la liste. Tout reste dans Dimension Work, aucun e-mail.
 
 ## Qui travaille ici {#wer}
 

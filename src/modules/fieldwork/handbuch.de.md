@@ -43,7 +43,7 @@ Die Handy-Ansicht für die Montage und die Büro-Sicht dazu: Tagesplan, ein Rapp
 
 1. Die geplante Inspektion steht in «Mein Tag» mit Zeitfenster und Paket. **Wartung beginnen**.
 2. Prüfpunkte abhaken und Messwerte eintragen. Daneben steht der Wert vom letzten Mal; weicht er mehr als 10 % ab, ist er markiert. Messungen gibt es nur beim Paket Premium.
-3. Wie jeder Rapport **Abschliessen**. Die nächste Inspektion rechnet das CRM, das PDF zeigt beide Werte.
+3. Wie jeder Rapport **Abschliessen**. Die nächste Inspektion rechnet Dimension Work, das PDF zeigt beide Werte.
 
 ### Einen Nachtrag (Regie) erfassen
 

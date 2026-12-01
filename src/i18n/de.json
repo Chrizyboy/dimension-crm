@@ -28,7 +28,7 @@
     "gruppeZu": "{{gruppe}} zuklappen"
   },
   "start": {
-    "titel": "Willkommen im neuen CRM",
+    "titel": "Willkommen bei Dimension Work",
     "lead": "Phase 4: Anmeldung, Benutzer und Rollen. Die Fachbereiche werden ab Phase 5 nacheinander gebaut.",
     "status": "Systemstatus",
     "datenbank": "Datenbank",
@@ -61,7 +61,7 @@
     "dunkel": "Dunkel",
     "system": "System",
     "titel": "Einstellungen",
-    "beschreibung": "Alles, was man im CRM einstellt, an einem Ort. Suchen mit «/».",
+    "beschreibung": "Alles, was man in Dimension Work einstellt, an einem Ort. Suchen mit «/».",
     "suche": "Einstellungen durchsuchen",
     "suchePlatzhalter": "Suchen, z. B. IBAN oder Mahnfrist",
     "sucheKuerzel": "Einstellungen durchsuchen",
@@ -170,7 +170,7 @@
       "titel": "Microsoft 365",
       "verbunden": "Verbunden",
       "neuVerbinden": "Neu verbinden",
-      "erklaerung": "Verbinde dein Microsoft-Konto, damit das CRM Mails aus deinem Postfach sendet, Termine in deinen Kalender einträgt und deinen Kalender und Mail-Verlauf mit Kunden zeigt. Dein Passwort gibst du nur bei Microsoft ein.",
+      "erklaerung": "Verbinde dein Microsoft-Konto, damit Dimension Work Mails aus deinem Postfach sendet, Termine in deinen Kalender einträgt und deinen Kalender und Mail-Verlauf mit Kunden zeigt. Dein Passwort gibst du nur bei Microsoft ein.",
       "seit": "Verbunden seit {{datum}}",
       "genutzt": "zuletzt genutzt {{datum}}",
       "verbinden": "Mit Microsoft verbinden",
@@ -179,7 +179,7 @@
     },
     "unterschrift": {
       "titel": "Meine Unterschrift",
-      "text": "Für Dokumente, die du aus dem CRM unterschreibst (z. B. Werkverträge). Nur du siehst und verwendest sie.",
+      "text": "Für Dokumente, die du aus Dimension Work unterschreibst (z. B. Werkverträge). Nur du siehst und verwendest sie.",
       "bild": "Deine Unterschrift",
       "keine": "Noch keine Unterschrift hinterlegt.",
       "zeichnen": "Zeichnen",
@@ -205,7 +205,7 @@
   "design": {
     "ueber": "Phase 2",
     "titel": "Design-System",
-    "beschreibung": "Alle Bausteine des CRM an einem Ort. Wechsle oben Sprache und Darstellung, um jede Variante zu sehen. Alle Namen und Beträge sind Beispiele.",
+    "beschreibung": "Alle Bausteine von Dimension Work an einem Ort. Wechsle oben Sprache und Darstellung, um jede Variante zu sehen. Alle Namen und Beträge sind Beispiele.",
     "inhalt": "Inhalt",
     "farben": "Farben",
     "farbenText": "Orange und Marineblau aus dem Logo. Grün, Gelb, Rot und Blau zeigen nur Zustände, nie Dekoration.",
@@ -326,18 +326,18 @@
     "abmelden": "Abmelden",
     "laden": "Anmeldung wird geprüft …",
     "fuss": "Dimension Solaire · Muri AG und Bulle FR",
-    "keinZugangTitel": "Kein Zugang zum CRM",
-    "keinZugangText": "Das Login {{email}} gehört zu keiner aktiven Person im CRM. Bitte melde dich bei der Administration.",
+    "keinZugangTitel": "Kein Zugang zu Dimension Work",
+    "keinZugangText": "Das Login {{email}} gehört zu keiner aktiven Person in Dimension Work. Bitte melde dich bei der Administration.",
     "keinZugriffTitel": "Dieser Bereich ist für dich nicht freigegeben",
     "keinZugriffText": "Die Administration kann ihn in den Einstellungen für deine Rolle freischalten.",
     "fehler": {
-      "nicht_freigeschaltet": "Diese Adresse ist im CRM nicht freigeschaltet. Bitte bei der Administration melden.",
+      "nicht_freigeschaltet": "Diese Adresse ist in Dimension Work nicht freigeschaltet. Bitte bei der Administration melden.",
       "code_falsch": "Der Code stimmt nicht oder ist abgelaufen. Lass dir einen neuen schicken.",
       "zu_oft": "Zu viele Versuche. Bitte in einer Minute nochmals.",
       "netzwerk": "Keine Verbindung zum Server. Bitte Internet prüfen.",
       "unbekannt": "Anmeldung hat nicht geklappt. Bitte nochmals versuchen.",
       "link_ungueltig": "Dieser Link gilt nicht mehr. Bitte um einen neuen.",
-      "email_vergeben": "Diese Adresse gehört schon einer anderen Person im CRM.",
+      "email_vergeben": "Diese Adresse gehört schon einer anderen Person in Dimension Work.",
       "email_ungueltig": "Bitte eine gültige Mailadresse eingeben."
     },
     "registrieren": {
@@ -350,7 +350,7 @@
   },
   "benutzer": {
     "titel": "Benutzer und Rollen",
-    "beschreibung": "Wer Zugang zum CRM hat, mit welcher Rolle und welchen Rechten. Nur hier erfasste Personen können sich anmelden.",
+    "beschreibung": "Wer Zugang zu Dimension Work hat, mit welcher Rolle und welchen Rechten. Nur hier erfasste Personen können sich anmelden.",
     "einladen": "Person einladen",
     "einladenTitel": "Person einladen",
     "einladenText": "Die Person bekommt eine Mail und meldet sich danach mit Microsoft oder einem Code an.",
@@ -369,7 +369,7 @@
     "aktivText": "Ausgeschaltet kann sich die Person nicht mehr anmelden. Ihre Daten bleiben erhalten.",
     "kuendigung": {
       "titel": "Kündigung",
-      "text": "Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Danach erlischt ihr Zugang automatisch, ihre Daten bleiben im CRM.",
+      "text": "Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Danach erlischt ihr Zugang automatisch, ihre Daten bleiben in Dimension Work.",
       "erfassen": "Kündigung erfassen",
       "zuruecknehmen": "Kündigung zurücknehmen",
       "austritt": "Letzter Arbeitstag",
@@ -651,7 +651,7 @@
       "arbeitetBei": "Arbeitet bei"
     },
     "neuDialog": {
-      "text": "Zuerst den Namen eingeben: Das CRM schlägt die Firma aus dem UID-Register vor und warnt vor Doppelten.",
+      "text": "Zuerst den Namen eingeben: Dimension Work schlägt die Firma aus dem UID-Register vor und warnt vor Doppelten.",
       "art": "Firma oder Person",
       "firma": "Firma",
       "person": "Person",
@@ -1061,8 +1061,8 @@
       "social": "Social Media",
       "andere": "Andere"
     },
-    "nichtInSharepoint_one": "{{count}} Datei liegt nur im CRM.",
-    "nichtInSharepoint_other": "{{count}} Dateien liegen nur im CRM.",
+    "nichtInSharepoint_one": "{{count}} Datei liegt nur in Dimension Work.",
+    "nichtInSharepoint_other": "{{count}} Dateien liegen nur in Dimension Work.",
     "inSharepoint": "In SharePoint sichern",
     "zipName": "Dokumente"
   },
@@ -1385,7 +1385,7 @@
       "titelTag": "Ablauf am {{datum}}",
       "startFehlt": "Start ohne Lage: bitte eine Adresse mit PLZ angeben.",
       "keineTermine": "Keine Termine an diesem Tag",
-      "keineTermineText": "Termine aus dem CRM und aus dem Kalender erscheinen hier. Unten lassen sich Leads in der Nähe ergänzen.",
+      "keineTermineText": "Termine aus Dimension Work und aus dem Kalender erscheinen hier. Unten lassen sich Leads in der Nähe ergänzen.",
       "passtNicht": "Passt nicht mehr hinein: {{namen}}",
       "ergaenzen": "Leads in der Nähe ergänzen",
       "ergaenzenText": "Offene Leads ohne Termin, die nächsten zuerst. Ein Häkchen plant sie zwischen die festen Termine.",
@@ -1438,7 +1438,7 @@
       "heute": "Heute",
       "woche": "{{von}} – {{bis}}",
       "laden": "Kalender laden",
-      "hinweis": "Dunkel: Termine im CRM (ziehen zum Verschieben) · Blau: aus dem Kalender · Grün: frei, Klick plant einen Lead ein.",
+      "hinweis": "Dunkel: Termine in Dimension Work (ziehen zum Verschieben) · Blau: aus dem Kalender · Grün: frei, Klick plant einen Lead ein.",
       "frei": "frei {{von}}–{{bis}}",
       "ladenText": ".ics aus Outlook oder Google, .csv oder eine aus Outlook kopierte Liste. Ersetzt die geladenen Termine im selben Zeitraum.",
       "datei": "Datei wählen (.ics oder .csv)",
@@ -1494,7 +1494,7 @@
       "mehrKurz_one": "{{count}} mehr",
       "mehrKurz_other": "{{count}} mehr",
       "erhaltenKlein": "erhalten",
-      "vonGekauft": "{{erhalten}} von {{gekauft}} gekauften Leads im CRM",
+      "vonGekauft": "{{erhalten}} von {{gekauft}} gekauften Leads in Dimension Work",
       "leadsAuf_one": "Lead ({{count}})",
       "leadsAuf_other": "Leads ({{count}})",
       "leadsZu": "Leads ausblenden",
@@ -1503,7 +1503,7 @@
       "reklamieren": "Welche Leads sollen reklamiert werden (Gutschrift)? Die übrigen stehen «zur Information» im Bericht.",
       "an": "An (E-Mail des Anbieters)",
       "betreff": "Betreff",
-      "kLeads": "Leads im CRM",
+      "kLeads": "Leads in Dimension Work",
       "kLeadsTeil": "{{gekauft}} gekauft · {{eigene}} eigene",
       "kQuellen_one": "{{count}} Quelle",
       "kQuellen_other": "{{count}} Quellen",
@@ -1528,11 +1528,11 @@
     "excel": {
       "knopf": "Excel laden",
       "titel": "Planungstool-Excel laden",
-      "text": "Übernimmt nur Leads, die noch nicht im CRM sind. Bestehende bleiben unverändert.",
+      "text": "Übernimmt nur Leads, die noch nicht in Dimension Work sind. Bestehende bleiben unverändert.",
       "waehlen": "Planungstool…xlsx wählen",
       "falsch": "Kein Blatt mit den Spalten «Name» und «Lead-ID» gefunden. Ist es das Planungstool-Excel?",
       "unlesbar": "Die Datei liess sich nicht lesen.",
-      "ergebnis": "{{gesamt}} Leads in der Datei: {{neu}} neu, {{bestehend}} schon im CRM.",
+      "ergebnis": "{{gesamt}} Leads in der Datei: {{neu}} neu, {{bestehend}} schon in Dimension Work.",
       "schonDa": "schon da ({{nummer}})",
       "neu": "neu",
       "uebernehmen_one": "{{count}} Lead übernehmen",
@@ -2337,7 +2337,7 @@
       "rechnung": "Anzahlungsrechnung {{betrag}} mit QR-Zahlteil",
       "grund": {
         "neu": "Wird beim Vorbereiten gestellt (Nummer, Fälligkeit). Gesendet wird erst im nächsten Schritt.",
-        "vorhanden": "Die Rechnung gibt es schon im CRM, sie wird beigelegt.",
+        "vorhanden": "Die Rechnung gibt es schon in Dimension Work, sie wird beigelegt.",
         "keinRecht": "Rechnungen stellen braucht das Recht «Finanzen».",
         "schonVerrechnet": "Schon verrechnet (z. B. in AbaNinja) {{nummer}}: bitte jene Rechnung von Hand anhängen.",
         "keinPlan": "Noch kein Zahlungsplan."
@@ -2832,7 +2832,7 @@
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",
     "recht_fehlt": "Dafür fehlt dir das Recht.",
     "stand_unbekannt": "Diesen Eintrag gibt es nicht mehr.",
-    "stand_automatisch": "«Nach Termin» setzt das CRM von selbst, sobald der Termin vorbei ist.",
+    "stand_automatisch": "«Nach Termin» setzt Dimension Work von selbst, sobald der Termin vorbei ist.",
     "stand_projekt": "Projekte steuert die Bauplanung.",
     "stand_hat_offerte": "Dieser Lead hat schon eine Offerte; bitte den Stand der Offerte ändern.",
     "stand_datum_fehlt": "Bitte ein Datum angeben.",
@@ -2962,7 +2962,7 @@
     "finanzen_schon_bezahlt": "Auf diese Rechnung ist schon bezahlt worden; stornieren geht nicht mehr.",
     "finanzen_grund_fehlt": "Bitte einen Grund angeben.",
     "finanzen_nicht_ueberfaellig": "Diese Rechnung ist nicht überfällig.",
-    "finanzen_mahnstufe_max": "Die 3. Mahnung ist die letzte. Weiter geht es mit der Betreibung (ausserhalb des CRM).",
+    "finanzen_mahnstufe_max": "Die 3. Mahnung ist die letzte. Weiter geht es mit der Betreibung (ausserhalb von Dimension Work).",
     "marketing_kontakt_fehlt": "Kontakt nicht gefunden.",
     "marketing_einwilligung_unvollstaendig": "Für die Einwilligung braucht es Datum und Nachweis.",
     "marketing_art": "Unbekannte Art.",
@@ -3059,7 +3059,7 @@
     "ausschreibung_pruefung_selbst": "Wer verantwortlich ist, kann nicht selbst prüfen.",
     "ausschreibung_protokoll_fehlt": "Zuerst das Öffnungsprotokoll erfassen oder angeben, warum es keines gibt.",
     "ausschreibung_protokoll_wir": "Im Protokoll muss genau ein Angebot unseres sein.",
-    "ausschreibung_punkt_auto": "Diesen Punkt setzt das CRM selbst.",
+    "ausschreibung_punkt_auto": "Diesen Punkt setzt Dimension Work selbst.",
     "ausschreibung_kriterien": "Die Kriterien sind ungültig.",
     "ausschreibung_kriterien_summe": "Die Gewichte der Kriterien müssen zusammen 100 % ergeben.",
     "ausschreibung_art_fehlt": "Bitte eine Art aus der Liste wählen.",
@@ -3194,7 +3194,7 @@
       "mitZahl_other": "Ausgangskorb, {{count}} warten auf dich"
     },
     "titel": "Ausgangskorb",
-    "beschreibung": "Alles, was das CRM per Mail, SMS oder Brief verschicken will, wartet hier. Erst nach deiner Freigabe geht es raus.",
+    "beschreibung": "Alles, was Dimension Work per Mail, SMS oder Brief verschicken will, wartet hier. Erst nach deiner Freigabe geht es raus.",
     "ohneDatenbank": "Der Ausgangskorb braucht die Datenbank. In der Vorschau ohne Datenbank ist er leer.",
     "filter": "Anzeigen",
     "filterwert": {
@@ -3204,7 +3204,7 @@
       "alle": "Alle"
     },
     "leer": "Nichts im Ausgangskorb",
-    "leerText": "Sobald das CRM eine Mail oder SMS senden möchte, erscheint sie hier zur Freigabe.",
+    "leerText": "Sobald Dimension Work eine Mail oder SMS senden möchte, erscheint sie hier zur Freigabe.",
     "spalte": {
       "kanal": "Art",
       "an": "An",
@@ -3276,7 +3276,7 @@
     "ablauf": "Ablauf",
     "erstellt": "Erstellt",
     "absender": "Absender",
-    "system": "CRM (automatisch)",
+    "system": "Dimension Work (automatisch)",
     "freigegeben": "Freigegeben",
     "gesendet": "Gesendet",
     "grund": "Grund",
@@ -3533,7 +3533,7 @@
       "datei_zu_gross": "Die Datei ist zu gross (höchstens 5 MB).",
       "sicherung_laeuft": "Eine Sicherung läuft gerade. Bitte in einer Minute nochmals versuchen.",
       "sicherung_fehlt": "Diese Sicherung ist nicht mehr vorhanden.",
-      "sicherung_format": "Die Datei ist keine Sicherung dieses CRM.",
+      "sicherung_format": "Die Datei ist keine Sicherung von Dimension Work.",
       "uid_register": "Das UID-Register antwortet gerade nicht. Später nochmals versuchen oder von Hand erfassen.",
       "elcom": "Die ElCom-Daten (LINDAS) sind gerade nicht erreichbar.",
       "elcom_leer": "Die ElCom hat für dieses Jahr noch keine Daten veröffentlicht.",
@@ -3718,7 +3718,7 @@
       "kontakte": "Kontakte",
       "keineKontakte": "Noch keine Kontakte. Ohne Kontakt kann niemand angeschrieben werden.",
       "ohneAdresse": "ohne Adresse",
-      "imCrm": "im CRM",
+      "imCrm": "in Dimension Work",
       "entwerfen": "Entwurf",
       "anschreiben": "Anschreiben",
       "doppelte": "Gleiche Meldung aus anderen Quellen",
@@ -4104,7 +4104,7 @@
     },
     "gng": {
       "titel": "Go/No-Go",
-      "hinweis": "Vorschlag des CRM",
+      "hinweis": "Vorschlag von Dimension Work",
       "empfehlung": {
         "go": "Empfehlung: teilnehmen",
         "pruefen": "Genau ansehen",
@@ -4144,7 +4144,7 @@
       "andere": "Anderer Grund"
     },
     "entscheidHilfe": {
-      "zuschlag": "Das CRM legt das Projekt an (Vertragswert inkl. MWST, ohne eigenen Werkvertrag) und hebt die Sperre der Vergabestelle auf."
+      "zuschlag": "Dimension Work legt das Projekt an (Vertragswert inkl. MWST, ohne eigenen Werkvertrag) und hebt die Sperre der Vergabestelle auf."
     },
     "eckdaten": {
       "titel": "Eckdaten der Submission",
@@ -4187,7 +4187,7 @@
       "art": "Nachweis",
       "ausgestellt": "Ausgestellt am",
       "gueltigBis": "Gültig bis",
-      "gueltigHinweis": "Leer lassen: rechnet das CRM aus der Art",
+      "gueltigHinweis": "Leer lassen: rechnet Dimension Work aus der Art",
       "datei": "Datei (PDF oder Bild)",
       "notiz": "Notiz",
       "bis": "bis {{datum}}",
@@ -5136,7 +5136,7 @@
       "zuruecknehmen": "Kündigung zurücknehmen",
       "rechnung": "Jahresrechnung erstellen",
       "rechnungen": "Rechnungen",
-      "keineRechnung": "Noch keine Rechnung. Das CRM legt sie {{tage}} Tage vor dem Vertragsjahr als Entwurf an.",
+      "keineRechnung": "Noch keine Rechnung. Dimension Work legt sie {{tage}} Tage vor dem Vertragsjahr als Entwurf an.",
       "anlage": "Anlage",
       "kleinreparatur": "Kleinreparaturen bis {{betrag}} pro Jahr inbegriffen",
       "rabattZusatz": "{{prozent}} % Rabatt auf Regiearbeiten, Reinigung und Thermografie",
@@ -5210,7 +5210,7 @@
       "abweichung": "{{prozent}} % Rabatt"
     },
     "bedingungen": {
-      "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Das CRM legt sie {{vorlauf}} Tage vorher als Entwurf an."
+      "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Dimension Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
     },
     "bestand": {
       "titel": "Bestandsaufnahme nötig",
@@ -5253,7 +5253,7 @@
       "personWaehlen": "Person wählen",
       "entfernen": "Termin entfernen",
       "ankuendigen": "Jetzt ankündigen",
-      "hinweis": "Die Ankündigung an den Kunden legt das CRM 14 Tage vorher im Ausgangskorb an; dort gibst du sie mit einem Klick frei.",
+      "hinweis": "Die Ankündigung an den Kunden legt Dimension Work 14 Tage vorher im Ausgangskorb an; dort gibst du sie mit einem Klick frei.",
       "angekuendigt": "Angekündigt am {{datum}} (Ausgangskorb)."
     },
     "insp": {
@@ -6463,12 +6463,12 @@
     "beschreibung": "Rechnungen aus dem Zahlungsplan, Schlussrechnungen mit Nachträgen und Service-Rechnungen. QR-Rechnung und Versand normalerweise über AbaNinja.",
     "neu": "Neue Rechnung",
     "neuTitel": "Neuer Rechnungsentwurf",
-    "neuText": "Die Positionen schlägt das CRM vor; im Entwurf lässt sich alles ändern.",
+    "neuText": "Die Positionen schlägt Dimension Work vor; im Entwurf lässt sich alles ändern.",
     "entwurfAnlegen": "Entwurf anlegen",
     "entwurf": "Entwurf",
     "abgleich": "Abgleich AbaNinja",
     "abgleichFertig": "Abgleich fertig: {{gelesen}} Rechnungen in AbaNinja gelesen, {{rechnungen_neu}} neu übernommen, {{zahlungen}} neue Zahlungen, {{belege_neu}} neue Lieferantenrechnungen ({{belege_zugeordnet}} einem Projekt zugeordnet).",
-    "abgleichOhneKunde": "{{ohne_kunde}} Rechnungen aus AbaNinja haben keinen passenden Kunden im CRM. In der Kundenakte «In AbaNinja suchen» wählen und verknüpfen, dann erneut abgleichen.",
+    "abgleichOhneKunde": "{{ohne_kunde}} Rechnungen aus AbaNinja haben keinen passenden Kunden in Dimension Work. In der Kundenakte «In AbaNinja suchen» wählen und verknüpfen, dann erneut abgleichen.",
     "reiter": {
       "rechnungen": "Rechnungen",
       "verrechnen": "Zu verrechnen",
@@ -6761,7 +6761,7 @@
     },
     "heute": {
       "leer": "Heute ist nichts zu prüfen",
-      "leerText": "Entwürfe, Mahnungen und neue Zahlungen erscheinen hier, sobald das CRM sie vorbereitet hat.",
+      "leerText": "Entwürfe, Mahnungen und neue Zahlungen erscheinen hier, sobald Dimension Work sie vorbereitet hat.",
       "zahlEntwuerfe_one": "{{count}} Entwurf bereit",
       "zahlEntwuerfe_other": "{{count}} Entwürfe bereit",
       "zahlMahnungen_one": "{{count}} Mahnung wartet",
@@ -7011,7 +7011,7 @@
         "ziehen": "Rechnung hierher ziehen oder auswählen",
         "liest": "Rechnung wird gelesen …",
         "warten": "noch {{n}} in der Schlange",
-        "hinweis": "PDF (Scan oder aus der Mail) oder Foto. Das CRM liest die Angaben, benennt die Datei und legt sie in Compta ab."
+        "hinweis": "PDF (Scan oder aus der Mail) oder Foto. Dimension Work liest die Angaben, benennt die Datei und legt sie in Compta ab."
       },
       "upload": {
         "titel": "Rechnung prüfen",
@@ -7543,7 +7543,7 @@
       "kontoKurz": "Konto {{konto}}"
     },
     "eingang": {
-      "text": "Offene Rechnungen und Tranchen kommen aus dem CRM. «Anpassen» ändert nur die Vorschau.",
+      "text": "Offene Rechnungen und Tranchen kommen aus Dimension Work. «Anpassen» ändert nur die Vorschau.",
       "neu": "Eingang",
       "bearbeiten": "Eingang bearbeiten",
       "rechnungen": "Offene Rechnungen",
@@ -8053,7 +8053,7 @@
       "wozu": {
         "meta": "Posts auf die deutsche und die französische Facebook-Seite und ihre Instagram-Konten.",
         "linkedin": "Posts auf die deutsche und die französische LinkedIn-Firmenseite.",
-        "canva": "Bilder mit dem Markenkit gestalten und ins CRM holen."
+        "canva": "Bilder mit dem Markenkit gestalten und in Dimension Work holen."
       },
       "verbundenKurz": "Verbunden",
       "nicht": "Nicht verbunden",
@@ -8198,7 +8198,7 @@
   },
   "automationen": {
     "titel": "Automationen",
-    "beschreibung": "Wenn etwas passiert, erledigt das CRM die nächsten Schritte: Aufgaben, Meldungen, Entwürfe.",
+    "beschreibung": "Wenn etwas passiert, erledigt Dimension Work die nächsten Schritte: Aufgaben, Meldungen, Entwürfe.",
     "regel": "Mails, SMS und Mahnungen gehen nie von selbst hinaus: Sie landen als Entwurf im Ausgangskorb und warten auf einen Klick. Nur wer eine Automation ausdrücklich auf «automatisch» stellt, verzichtet darauf.",
     "neu": "Neue Automation",
     "leerTitel": "Noch keine Automation",
@@ -9016,7 +9016,7 @@
     "mail": {
       "menue": "Mail mit KI lesen",
       "titel": "Mail mit KI lesen",
-      "beschreibung": "Text einfügen oder Mail-Datei (.msg oder .eml) wählen. Die KI erkennt Lead oder Anliegen; passende Kunden sucht das CRM.",
+      "beschreibung": "Text einfügen oder Mail-Datei (.msg oder .eml) wählen. Die KI erkennt Lead oder Anliegen; passende Kunden sucht Dimension Work.",
       "text": "Mail-Text",
       "textHilfe": "Am besten mit Absender und Betreff kopieren.",
       "datei": "Datei «{{name}}»",
@@ -9030,7 +9030,7 @@
       "interesse": "Interesse",
       "kommentar": "Wunsch",
       "thema": "Anliegen",
-      "kandidaten": "Passende Kunden im CRM",
+      "kandidaten": "Passende Kunden in Dimension Work",
       "keinKunde": "Kein passender Kunde gefunden (E-Mail, Telefon, Name und PLZ geprüft).",
       "typ": {
         "lead": "Neue Anfrage",
@@ -9818,11 +9818,11 @@
       "beschreibungBeispiel": "z. B. Vom Leadeingang bis zum Beratungstermin vor Ort"
     },
     "videos": {
-      "intro": "Kurze Erklärvideos zum CRM. Ein Klick spielt sie ab.",
+      "intro": "Kurze Erklärvideos zu Dimension Work. Ein Klick spielt sie ab.",
       "suche": "Video suchen",
       "neu": "Video hinzufügen",
       "bearbeiten": "Video bearbeiten",
-      "dialogText": "Dauer und Vorschaubild liest das CRM selbst aus der Datei.",
+      "dialogText": "Dauer und Vorschaubild liest Dimension Work selbst aus der Datei.",
       "leer": "Noch keine Videos abgelegt",
       "leerAdmin": "Mit «Video hinzufügen» das erste hochladen.",
       "abspielen": "Abspielen: {{titel}}",
@@ -9836,12 +9836,12 @@
       },
       "reihenfolge": "Reihenfolge",
       "reihenfolgeHinweis": "1 steht zuerst",
-      "titelBeispiel": "z. B. Leadbearbeitung im CRM",
+      "titelBeispiel": "z. B. Leadbearbeitung in Dimension Work",
       "beschreibungBeispiel": "z. B. Vom neuen Lead bis zur Offerte"
     },
     "meldungen": {
       "melden": "Fehler melden",
-      "meldenText": "Was ist passiert? Browser, Fenstergrösse und Sprache schickt das CRM automatisch mit.",
+      "meldenText": "Was ist passiert? Browser, Fenstergrösse und Sprache schickt Dimension Work automatisch mit.",
       "senden": "Meldung senden",
       "titel": "Worum geht es?",
       "titelBeispiel": "z. B. Offerte lässt sich nicht speichern",
@@ -9860,7 +9860,7 @@
       "dateien": "Bildschirmfotos und Fotos",
       "dateienHinweis": "Ein Bildschirmfoto hilft am meisten.",
       "intro": "Deine Meldungen und die Antworten der Administration.",
-      "introAdmin": "Alle Meldungen der Mitarbeitenden. Das CRM prüft jede Meldung und schreibt eine Einschätzung; entschieden wird mit «Erledige es» oder «Nicht». Die meldende Person sieht die Antwort hier, in der Glocke und per Mail.",
+      "introAdmin": "Alle Meldungen der Mitarbeitenden. Dimension Work prüft jede Meldung und schreibt eine Einschätzung; entschieden wird mit «Erledige es» oder «Nicht». Die meldende Person sieht die Antwort hier, in der Glocke und per Mail.",
       "filter": "Meldungen filtern",
       "filterWert": {
         "offen": "Offen",
@@ -9933,7 +9933,7 @@
       "tippFilter": "In Listen ins Suchfeld",
       "alleKuerzel": "Alle Tastenkürzel anzeigen (?)",
       "tippHilfe": "Hilfe zum Bereich, in dem du gerade bist",
-      "intro": "Alles, was du für die Arbeit mit dem CRM wissen musst. Du siehst nur die Bereiche, die du nutzen darfst.",
+      "intro": "Alles, was du für die Arbeit mit Dimension Work wissen musst. Du siehst nur die Bereiche, die du nutzen darfst.",
       "suche": "In der Anleitung suchen"
     },
     "fehler": {
@@ -10029,7 +10029,7 @@
       "hilfeText2": "oder das Fragezeichen oben rechts das passende Kapitel daneben, ohne die Arbeit zu verlassen."
     },
     "begriffe": {
-      "intro": "Was die Wörter im CRM bedeuten, von A bis Z.",
+      "intro": "Was die Wörter in Dimension Work bedeuten, von A bis Z.",
       "suche": "Begriff suchen"
     },
     "neu": {
@@ -10068,7 +10068,7 @@
     "fehler": "Keine Verbindung zum Update-Dienst. Später nochmals versuchen.",
     "testversion": "Testversion: Updates kommen hier nicht automatisch. Installiere die Version von der Download-Seite.",
     "autostart": "Mit Windows starten",
-    "autostartText": "Das CRM öffnet sich nach dem Anmelden bei Windows. Gilt nur für diesen PC.",
+    "autostartText": "Dimension Work öffnet sich nach dem Anmelden bei Windows. Gilt nur für diesen PC.",
     "downloadText": "Für den PC gibt es die Desktop-App mit Benachrichtigungen und automatischen Updates:",
     "download": "Desktop-App herunterladen"
   },
@@ -10080,7 +10080,7 @@
     "naechsteHeute": "nächste heute {{zeit}}",
     "naechsteMorgen": "nächste morgen {{zeit}}",
     "letzte": "letzte {{zeit}}",
-    "aufbewahren": "Automatische Sicherungen bleiben 14 Tage, alle anderen 90 Tage. Jede Sicherung enthält alle Daten des CRM und kommt zusätzlich nach SharePoint (Direction Interne › CRM Backups).",
+    "aufbewahren": "Automatische Sicherungen bleiben 14 Tage, alle anderen 90 Tage. Jede Sicherung enthält alle Daten von Dimension Work und kommt zusätzlich nach SharePoint (Direction Interne › CRM Backups).",
     "jetzt": "Jetzt sichern",
     "leerTitel": "Noch keine Sicherung",
     "leerText": "Die erste automatische Sicherung kommt beim nächsten Termin. Oder jetzt von Hand sichern.",
@@ -10104,7 +10104,7 @@
     },
     "dialogTitel": "Stand vom {{zeit}} wiederherstellen?",
     "dialogText": "Das betrifft alle im Team. Am besten, wenn niemand gerade arbeitet.",
-    "punktVorher": "Zuerst sichert das CRM den jetzigen Stand. So lässt sich auch das Wiederherstellen rückgängig machen.",
+    "punktVorher": "Zuerst sichert Dimension Work den jetzigen Stand. So lässt sich auch das Wiederherstellen rückgängig machen.",
     "punktZurueck": "Alles, was seit {{zeit}} geändert wurde, bekommt wieder die Werte von damals.",
     "punktNeu": "Was seither neu erfasst wurde, kommt in den Papierkorb (nicht gelöscht).",
     "punktBleibt": "Gesendete Mails, SMS und Posts, Personen und Rollen bleiben, wie sie sind.",
@@ -10165,7 +10165,7 @@
       "microsoft": {
         "titel": "Microsoft 365 (Mails, Kalender, SharePoint)",
         "ok": "Eingerichtet, {{anzahl}} Personen verbunden.",
-        "offen": "Noch nicht eingerichtet (docs/integrationen.md). Ohne das gehen keine Mails aus dem CRM und keine Kopie nach SharePoint."
+        "offen": "Noch nicht eingerichtet (docs/integrationen.md). Ohne das gehen keine Mails aus Dimension Work und keine Kopie nach SharePoint."
       },
       "abaninja": {
         "titel": "AbaNinja",
@@ -10420,7 +10420,7 @@
         "vignette": "Vignette gültig bis"
       },
       "mfkHinweis": "Steht auf dem Fahrzeugausweis.",
-      "automatisch": "Leer lassen: das CRM rechnet sie aus dem Intervall.",
+      "automatisch": "Leer lassen: Dimension Work rechnet sie aus dem Intervall.",
       "kosten": "Kosten (CHF)",
       "bemerkung": "Bemerkung",
       "schadenBeispiel": "Was ist passiert? z. B. Naht am Gurt offen",
@@ -10613,7 +10613,7 @@
   },
   "grossprojekte": {
     "titel": "Grossprojekte",
-    "beschreibung": "Grosse Dächer, Gewerbe, Gemeinden und Überbauungen, bei denen sich PV- oder Wärme-Contracting lohnen kann. Punkte und Schätzung rechnet das CRM, Andy entscheidet.",
+    "beschreibung": "Grosse Dächer, Gewerbe, Gemeinden und Überbauungen, bei denen sich PV- oder Wärme-Contracting lohnen kann. Punkte und Schätzung rechnet Dimension Work, Andy entscheidet.",
     "erfassen": "Grossprojekt erfassen",
     "punkte": "{{n}} Punkte",
     "fahrzeit": "{{min}} Min.",
@@ -10764,7 +10764,7 @@
       "bis": "bis {{datum}}",
       "angereichert": "Gebäudedaten vom {{datum}}: {{text}}",
       "anreichernBald": "Gebäudedaten werden innert einer Stunde geholt.",
-      "ohneAdresse": "Ohne Adresse oder Parzelle kann das CRM Dach und Heizung nicht nachschlagen.",
+      "ohneAdresse": "Ohne Adresse oder Parzelle kann Dimension Work Dach und Heizung nicht nachschlagen.",
       "anreichern": "Gebäudedaten holen",
       "karte": "Auf der Solardach-Karte",
       "dossier": "Dossier öffnen",
@@ -10773,9 +10773,9 @@
       "zumLead": "Zum Lead",
       "bewilligtAndy": "Bewilligen darf Andy (Vertretung Chris).",
       "keineSchaetzung": "Noch keine Schätzung: Es fehlen Dachfläche oder Heizung.",
-      "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt das CRM Dach und Heizung beim Bund.",
+      "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Dimension Work Dach und Heizung beim Bund.",
       "geholt": "Gebäudedaten geholt: {{text}}",
-      "spaeter": "Der Bund ist gerade nicht erreichbar. Das CRM holt die Gebäudedaten innert einer Stunde."
+      "spaeter": "Der Bund ist gerade nicht erreichbar. Dimension Work holt die Gebäudedaten innert einer Stunde."
     },
     "schaetzung": {
       "pv": "Photovoltaik",
@@ -10802,7 +10802,7 @@
     "formular": {
       "neu": "Grossprojekt erfassen",
       "aendern": "Angaben ändern",
-      "beschreibung": "Mit Adresse oder Parzelle holt das CRM Dach und Heizung beim Bund. Was du hier einträgst, bleibt stehen.",
+      "beschreibung": "Mit Adresse oder Parzelle holt Dimension Work Dach und Heizung beim Bund. Was du hier einträgst, bleibt stehen.",
       "titel": "Titel",
       "quell_url": "Quelle (Link oder Fundort)",
       "strasse": "Strasse und Nummer",
@@ -10850,7 +10850,7 @@
       "staffel": "Preis pro kWp",
       "staffelBis": "bis {{bis}} kWp: CHF {{chf}}",
       "staffelRest": "darüber: CHF {{chf}}",
-      "neuRechnen": "Nach dem Speichern rechnet das CRM alle offenen Grossprojekte neu.",
+      "neuRechnen": "Nach dem Speichern rechnet Dimension Work alle offenen Grossprojekte neu.",
       "youdera_mail": "Mail Youdera (Dossier)",
       "eignungTitel": "Youdera-Prüfung",
       "eignungText": "Youdera kauft Strom-Contracting von 30 kWp bis 4 MWp, wenn der Eigentümer mindestens 70 % des Stroms selbst braucht. Die Anlage wird auf den Verbrauch ausgelegt.",
@@ -10875,15 +10875,15 @@
       "an": "Läuft",
       "aus": "Angehalten",
       "fortschritt": "Fortschritt der Dachsuche",
-      "text": "Das CRM sucht selbst nach grossen Dächern mit viel Stromverbrauch: Es geht alle Regionen von Muri und Bulle stündlich ein Stück weiter durch (die nächsten Gebiete zuerst), holt grosse Industrie-, Gewerbe-, Spital-, Heim-, Schul- und Sportbauten aus dem Gebäuderegister und prüft das Dach bei sonnendach.ch. Was interessant ist, kommt in den Vorrat; pro Woche gibt das CRM die besten in die Liste und recherchiert dazu Eigentümer und Ansprechperson.",
+      "text": "Dimension Work sucht selbst nach grossen Dächern mit viel Stromverbrauch: Es geht alle Regionen von Muri und Bulle stündlich ein Stück weiter durch (die nächsten Gebiete zuerst), holt grosse Industrie-, Gewerbe-, Spital-, Heim-, Schul- und Sportbauten aus dem Gebäuderegister und prüft das Dach bei sonnendach.ch. Was interessant ist, kommt in den Vorrat; pro Woche gibt Dimension Work die besten in die Liste und recherchiert dazu Eigentümer und Ansprechperson.",
       "stand": "{{durchsucht}} von {{gebiete}} Gebieten durchsucht, {{gebaeude}} Gebäude angeschaut, {{treffer}} Treffer in der Liste.",
       "zuletzt": "Zuletzt gesucht: {{zeit}}",
       "woche": "Diese Woche {{diese}} von {{pro}} neuen Grossprojekten, {{vorrat}} gute Treffer warten im Vorrat (pro Woche kommen nur die besten in die Liste)."
     },
     "recherche": {
       "titel": "Eigentümer und Ansprechperson",
-      "wartet": "Die Recherche folgt innert einer halben Stunde: Das CRM sucht im Web (Handelsregister, Firmenwebsite, Gemeinde) nach Eigentümer und Ansprechperson.",
-      "laeuft": "Das CRM recherchiert gerade …",
+      "wartet": "Die Recherche folgt innert einer halben Stunde: Dimension Work sucht im Web (Handelsregister, Firmenwebsite, Gemeinde) nach Eigentümer und Ansprechperson.",
+      "laeuft": "Dimension Work recherchiert gerade …",
       "fehler": "Die Recherche hat nicht geklappt. Du kannst sie nochmals anstossen.",
       "keine": "Noch keine Recherche.",
       "starten": "Recherchieren",
@@ -11560,7 +11560,7 @@
       "werDabei": "Wer war dabei? Sie bekommen den Ausweis eingetragen.",
       "besucht": "Als besucht abschliessen",
       "art": "Ergibt den Ausweis",
-      "artHinweis": "Nach dem Kurs trägt das CRM den Ausweis mit «gültig bis» ein.",
+      "artHinweis": "Nach dem Kurs trägt Dimension Work den Ausweis mit «gültig bis» ein.",
       "von": "Datum (erster Tag)",
       "vonHinweis": "Mit Datum: angemeldet",
       "bis": "Bis (letzter Tag)",
@@ -11859,7 +11859,7 @@
       "leadText": "Daraus einen Lead machen, Angaben aus der Mail sind schon ausgefüllt.",
       "leadKnopf": "Lead anlegen",
       "fall": "Störung",
-      "fallText": "Service-Fall eröffnen, Anlage und Garantie sucht das CRM.",
+      "fallText": "Service-Fall eröffnen, Anlage und Garantie sucht Dimension Work.",
       "fallKnopf": "Service-Fall eröffnen",
       "fallOeffnen": "Service-Fall läuft",
       "fallOeffnenText": "Zu dieser Störung gibt es schon einen Fall.",
@@ -11995,7 +11995,7 @@
   },
   "ablage": {
     "titel": "Dateiablage in SharePoint",
-    "zweck": "Dimension Work legt den Ordner jeder neuen Offerte selbst an (mit den Unterordnern), verschiebt ihn bei Annahme zu den Aufträgen und bei Verlust ins Archiv und legt Dateien aus dem CRM in den passenden Unterordner. Ältere Ordner bleiben, wie sie sind.",
+    "zweck": "Dimension Work legt den Ordner jeder neuen Offerte selbst an (mit den Unterordnern), verschiebt ihn bei Annahme zu den Aufträgen und bei Verlust ins Archiv und legt Dateien aus Dimension Work in den passenden Unterordner. Ältere Ordner bleiben, wie sie sind.",
     "aktiv": "Automatische Ablage eingeschaltet",
     "seit": "für Offerten ab {{datum}}",
     "fertig_one": "{{count}} Ordner am Platz",
@@ -12066,7 +12066,7 @@
   },
   "assistent": {
     "titel": "Assistent",
-    "beschreibung": "Fragen ans CRM, fertige Aufträge, Dokumente lesen und Texte entwerfen. Der Assistent schlägt vor, du entscheidest.",
+    "beschreibung": "Fragen an Dimension Work, fertige Aufträge, Dokumente lesen und Texte entwerfen. Der Assistent schlägt vor, du entscheidest.",
     "ueberall": "Überall mit",
     "textSchreiben": "Text schreiben",
     "mailLesen": "Mail lesen",
@@ -12075,7 +12075,7 @@
       "auftraege": "Aufträge",
       "dokument": "Dokument lesen",
       "verlauf": "Verlauf",
-      "im_crm": "Im CRM",
+      "im_crm": "In Dimension Work",
       "kosten": "Kosten",
       "stil": "Mein Schreibstil",
       "einstellungen": "Einstellungen",
@@ -12098,7 +12098,7 @@
     "oeffnen": "Öffnen",
     "uebernommen": "Übernommen",
     "mitBezug": "Der Assistent kennt den offenen Datensatz.",
-    "fensterText": "Frag etwas zum CRM, die Antwort kommt mit Links und Vorschlägen.",
+    "fensterText": "Frag etwas zu Dimension Work, die Antwort kommt mit Links und Vorschlägen.",
     "auftraegeText": "Fertige Aufträge mit einem Klick. Deine Rolle steht oben. Eigene Aufträge siehst nur du.",
     "auftragNeu": "Eigener Auftrag",
     "auftragNeuText": "Eine Frage oder ein Text, den du oft brauchst.",
@@ -12153,7 +12153,7 @@
     "verlaufText": "Nur für dich sichtbar. Nach 90 Tagen kommt ein Gespräch in den Papierkorb.",
     "verlaufLeer": "Noch kein Verlauf",
     "verlaufLeerText": "Stell unter «Fragen» deine erste Frage oder lies ein Dokument.",
-    "imCrmTitel": "Der Assistent im CRM",
+    "imCrmTitel": "Der Assistent in Dimension Work",
     "imCrmText": "Wo der Assistent mitarbeitet. Aufrufe und Kosten sind deine eigenen in diesem Monat.",
     "imCrmTextAdmin": "Wo der Assistent mitarbeitet, mit Aufrufen und Kosten aller in diesem Monat. Jede Funktion lässt sich einzeln ausschalten.",
     "schalter": "{{name}} ein oder aus",
@@ -12171,7 +12171,7 @@
       "runden": "Fragen"
     },
     "funktion": {
-      "frage": "Fragen ans CRM",
+      "frage": "Fragen an Dimension Work",
       "dokument": "Dokumente lesen",
       "posteingang": "Posteingang einordnen",
       "grossprojekt_recherche": "Grossprojekte recherchieren"
@@ -12318,7 +12318,7 @@
     "titel": "Automatisch geplant",
     "anzahl_one": "{{count}} Schritt",
     "anzahl_other": "{{count}} Schritte",
-    "hinweis": "Kommt das CRM dem Kunden zuvor, weil er schon angerufen hat? Hier für diesen Fall stoppen oder verschieben.",
+    "hinweis": "Kommt Dimension Work dem Kunden zuvor, weil er schon angerufen hat? Hier für diesen Fall stoppen oder verschieben.",
     "schrittVon": "Schritt {{schritt}} von {{schritte}}",
     "gestopptAm": "Angehalten",
     "grundIst": "Grund: {{grund}}",
@@ -12697,7 +12697,7 @@
       "keine": "Keine Kampagne",
       "gehoertZu": "Gehört zur Kampagne",
       "kennzeichen": "Kennzeichen:",
-      "kennzeichenHinweis": "Im Website-Formular als «Kampagne» oder im Inserat als «Kampagne: …» angeben, dann ordnet das CRM jede Anfrage dieser Kampagne zu.",
+      "kennzeichenHinweis": "Im Website-Formular als «Kampagne» oder im Inserat als «Kampagne: …» angeben, dann ordnet Dimension Work jede Anfrage dieser Kampagne zu.",
       "leer": "Keine Kampagnen",
       "leerText": "Eine Kampagne hat ein Ziel, einen Zeitraum und zeigt, wie viele Leads und Aufträge sie bringt."
     },
@@ -13037,7 +13037,7 @@
     },
     "uebertrag": {
       "titel": "Übertrag",
-      "text": "{{name}}, ins Jahr {{jahr}}: Restferien und Überstunden vom Vorjahr bzw. aus der Zeit vor dem CRM.",
+      "text": "{{name}}, ins Jahr {{jahr}}: Restferien und Überstunden vom Vorjahr bzw. aus der Zeit vor Dimension Work.",
       "ferien": "Ferientage",
       "saldo": "Saldo in Stunden (minus = Minusstunden)"
     },

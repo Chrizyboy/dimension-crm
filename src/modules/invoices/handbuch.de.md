@@ -62,7 +62,7 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 
 ### Den Mahnlauf freigeben (montags)
 
-1. Jeden Montag bereitet das CRM den Reiter **Mahnlauf** vor: Erinnerung, 1. bis 3. Mahnung oder übersprungen mit Grund (Mahnsperre, Zusage, schon im Ausgangskorb, Reklamation).
+1. Jeden Montag bereitet Dimension Work den Reiter **Mahnlauf** vor: Erinnerung, 1. bis 3. Mahnung oder übersprungen mit Grund (Mahnsperre, Zusage, schon im Ausgangskorb, Reklamation).
 2. Die Freigabe-Person wählt die Zeilen (**Alle wählen**) und klickt **… freigeben**.
 3. Mails gehen über den Ausgangskorb, für die Post öffnet sich das PDF zum Drucken.
 
@@ -75,7 +75,7 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 ### Eine Lieferantenrechnung hochladen (alle)
 
 1. Reiter **Eingangsrechnungen**. Das PDF (Scan vom Brief oder aus der Mail) oder ein Foto in das Feld **Rechnung hierher ziehen oder auswählen** ziehen. Mehrere gehen nacheinander.
-2. Das CRM liest die Rechnung: Rechnungssteller, Rechnungsnummer, Datum, Grund, Betrag, MWST, Fälligkeit, Skonto, IBAN, Referenz und die Leistungsperiode. Alles prüfen, bei Bedarf korrigieren, **PDF ansehen** zum Vergleichen.
+2. Dimension Work liest die Rechnung: Rechnungssteller, Rechnungsnummer, Datum, Grund, Betrag, MWST, Fälligkeit, Skonto, IBAN, Referenz und die Leistungsperiode. Alles prüfen, bei Bedarf korrigieren, **PDF ansehen** zum Vergleichen.
 3. Unten stehen der Dateiname (z. B. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), der Ablageort in Compta und, falls nötig, der Hinweis **Abgrenzung** mit dem Betrag je Jahr.
 4. **Zur Freigabe**. Erich und Chris bekommen eine Glocke.
 
@@ -112,19 +112,19 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 
 ## Läuft automatisch {#automatisch}
 
-- Mit der Zahlung setzt das CRM den Zahlungsplan und den Fahrplan im [Projekt](kapitel:projects).
+- Mit der Zahlung setzt Dimension Work den Zahlungsplan und den Fahrplan im [Projekt](kapitel:projects).
 - Jahresrechnungen der [Wartungsverträge](kapitel:contracts) entstehen 30 Tage vorher als Entwurf.
 - Die Anzahlungsrechnung kann direkt am [Werkvertrag](kapitel:workcontracts) entstehen.
 
-- Jeden Montag bereitet das CRM den Mahnlauf vor; hinaus geht er erst nach der Freigabe.
+- Jeden Montag bereitet Dimension Work den Mahnlauf vor; hinaus geht er erst nach der Freigabe.
 - Neue Rechnungen übernehmen Rechnungsadresse, Rechnungs-Mail und Zahlungsfrist des Kunden.
-- Hochgeladene Rechnungen legt das CRM innert Minuten in SharePoint ab: **Administration › Compta › factures <Jahr>**, Jahr der Leistungsperiode (Verkehrssteuer 2027 kommt zu 2027, auch wenn die Rechnung von 2026 ist). Wird der Name oder das Jahr später korrigiert, benennt es die Datei um oder verschiebt sie.
-- Nach der Freigabe geht das PDF an AbaNinja, sobald unter den Finanz-Einstellungen eine Beleg-Adresse (z. B. DeepBox) eingetragen ist. Kommt die Rechnung mit dem Abgleich zurück, verknüpft das CRM sie über Nummer und Betrag statt sie doppelt anzulegen.
+- Hochgeladene Rechnungen legt Dimension Work innert Minuten in SharePoint ab: **Administration › Compta › factures <Jahr>**, Jahr der Leistungsperiode (Verkehrssteuer 2027 kommt zu 2027, auch wenn die Rechnung von 2026 ist). Wird der Name oder das Jahr später korrigiert, benennt es die Datei um oder verschiebt sie.
+- Nach der Freigabe geht das PDF an AbaNinja, sobald unter den Finanz-Einstellungen eine Beleg-Adresse (z. B. DeepBox) eingetragen ist. Kommt die Rechnung mit dem Abgleich zurück, verknüpft Dimension Work sie über Nummer und Betrag statt sie doppelt anzulegen.
 - **Abgleich AbaNinja** (jede Nacht und auf Klick) übernimmt auch Rechnungen, die direkt in AbaNinja gestellt wurden, mit Nummer, Betrag und Zahlungsstand von dort. Der Kunde wird über die Verknüpfung mit AbaNinja oder die gleiche Kundennummer gefunden, das Projekt über die Projektnummer im Titel. Entwürfe aus AbaNinja kommen nicht. Für diese Rechnungen startet keine Automation; gemahnt wird weiter in AbaNinja.
 
 ## Regeln {#regeln}
 
-- Nummer, Fälligkeit, Zahlungsstand, Mahnstufen und Storno setzt nur das CRM, nie von Hand.
+- Nummer, Fälligkeit, Zahlungsstand, Mahnstufen und Storno setzt nur Dimension Work, nie von Hand.
 - Eine gestellte Rechnung wird nicht geändert, sondern storniert und neu erstellt.
 - Gesendet wird nur über AbaNinja oder den Ausgangskorb mit Freigabe.
 - Firmenangaben und Einstellungen ändert nur die Administration, auch unter Einstellungen › **Firmen & Bank**. Die Buchhaltung sieht sie zum Lesen.
@@ -153,7 +153,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
-- 27.11.2026: Lieferantenrechnungen als PDF hineinziehen: das CRM liest sie, benennt die Datei, legt sie in Compta ab, zeigt Abgrenzungen und schickt sie zur Freigabe an Erich oder Chris.
+- 27.11.2026: Lieferantenrechnungen als PDF hineinziehen: Dimension Work liest sie, benennt die Datei, legt sie in Compta ab, zeigt Abgrenzungen und schickt sie zur Freigabe an Erich oder Chris.
 - 04.11.2026: **Abgleich AbaNinja** übernimmt auch Rechnungen, die direkt in AbaNinja gestellt wurden; die Meldung zeigt, wie viele gelesen und übernommen wurden und welche keinen Kunden haben.
 - 03.11.2026: Rechnungsadresse, Rechnungs-Mail und Zahlungsfrist aus der Kundenakte gelten für neue Rechnungen.
 - 03.11.2026: Übersicht, Mahnlauf mit Freigabe, Meine Projekte mit Verrechnen auslösen, Eingangsrechnungen mit Visum, Mahnsperre, Zusage und Ausbuchen.

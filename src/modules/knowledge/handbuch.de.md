@@ -5,7 +5,7 @@ rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsle
 
 # Handbuch
 
-Hier steht, wie das CRM funktioniert: zu jedem Bereich ein Kapitel, für jede Rolle ein Weg durch den Tag, die Begriffe von A bis Z, die Prozesse als PDF und kurze Videos. Und hier meldest du, wenn etwas nicht stimmt.
+Hier steht, wie Dimension Work funktioniert: zu jedem Bereich ein Kapitel, für jede Rolle ein Weg durch den Tag, die Begriffe von A bis Z, die Prozesse als PDF und kurze Videos. Und hier meldest du, wenn etwas nicht stimmt.
 
 ## Wer arbeitet hier {#wer}
 
@@ -61,14 +61,14 @@ Hier steht, wie das CRM funktioniert: zu jedem Bereich ein Kapitel, für jede Ro
 
 - Neue Meldungen werden stündlich von 7 bis 19 Uhr geprüft; wer entscheidet, bekommt Glocke und SMS, in der Windows-App ein Pop-up.
 - Ohne Entscheid passiert nichts; die Meldung wartet.
-- Die Kapitel kommen mit jeder neuen Version des CRM mit. Wer einen Bereich ändert, führt das Kapitel im selben Schritt nach; das Datum «Stand» zeigt den letzten Abgleich.
+- Die Kapitel kommen mit jeder neuen Version von Dimension Work mit. Wer einen Bereich ändert, führt das Kapitel im selben Schritt nach; das Datum «Stand» zeigt den letzten Abgleich.
 
 ## Regeln {#regeln}
 
 - Prozesse und Videos legt nur die Administration ab; nichts wird hart gelöscht.
 - Meldungen werden nie öffentlich (kein GitHub-Issue), weil sie Kundendaten enthalten können.
 - Geändert wird erst nach **Erledige es**.
-- Die Prüfung sieht Text und Bildschirmfotos der Meldung; die Bilder bleiben im CRM und werden nirgends sonst gespeichert.
+- Die Prüfung sieht Text und Bildschirmfotos der Meldung; die Bilder bleiben in Dimension Work und werden nirgends sonst gespeichert.
 
 ## Häufige Fragen {#fragen}
 

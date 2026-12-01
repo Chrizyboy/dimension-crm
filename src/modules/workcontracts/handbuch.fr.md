@@ -24,11 +24,11 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
    - **Positions de l’offre** : reprises 1:1 de l’offre. Pour les options, cocher ce que le client a commandé ; les autres figurent dans le document comme « non commandées ».
    - **Date de montage**, **Objectifs du client / fonctionnalités convenues** (d’un clic ou texte libre) et **Remarques du client**.
    - **Convenu en plus** : monitoring, contrat d’entretien, divers.
-4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Le CRM arrondit les tranches au franc.
+4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Dimension Work arrondit les tranches au franc.
 
 ### Envoyer contrat et facture d’acompte
 
-1. Ouvrir le contrat. Le CRM crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
+1. Ouvrir le contrat. Dimension Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
 

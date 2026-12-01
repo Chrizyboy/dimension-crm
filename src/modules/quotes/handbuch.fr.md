@@ -5,7 +5,7 @@ rollen: innendienst, verkauf, geschaeftsleitung
 
 # Offres
 
-Ici, un lead devient une offre : le service interne la prépare, le service externe la vérifie, le client la reçoit, puis on relance jusqu’à l’accord ou au refus. En cas d’accord, **Créer la commande** mène au contrat d’entreprise. La planification se fait dans Eturnity, les valeurs arrivent dans le CRM par PDF.
+Ici, un lead devient une offre : le service interne la prépare, le service externe la vérifie, le client la reçoit, puis on relance jusqu’à l’accord ou au refus. En cas d’accord, **Créer la commande** mène au contrat d’entreprise. La planification se fait dans Eturnity, les valeurs arrivent dans Dimension Work par PDF.
 
 ## Qui travaille ici {#wer}
 
@@ -39,7 +39,7 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 1. Onglet **Relances** ou carte « relance due » : en haut, ce qui est dû aujourd’hui.
 2. Appeler le client. Pas atteint : **Pas atteint**, l’offre revient dans 2 jours ouvrables.
-3. Atteint : choisir le **Résultat** (compare, intéressé, nouvelle version, plus tard, oui, non). Le CRM fixe la prochaine relance selon le plan (jours 3, 10, 21, 30 après l’envoi). Avec **Oui**, on passe directement au contrat d’entreprise.
+3. Atteint : choisir le **Résultat** (compare, intéressé, nouvelle version, plus tard, oui, non). Dimension Work fixe la prochaine relance selon le plan (jours 3, 10, 21, 30 après l’envoi). Avec **Oui**, on passe directement au contrat d’entreprise.
 4. **Écrire avec l’IA** crée au besoin un e-mail de relance, que tu vérifies et approuves.
 
 ### Filtrer la liste de relance

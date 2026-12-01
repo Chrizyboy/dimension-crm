@@ -75,7 +75,7 @@ Du behältst den Überblick und entscheidest.
 
 ## Administration {#administration}
 
-Du richtest das CRM ein und hältst es am Laufen.
+Du richtest Dimension Work ein und hältst es am Laufen.
 
 1. **Personen**: Neue Mitarbeitende einladen, Rolle und Rechte setzen. [Kapitel](kapitel:settings)
 2. **Zuständigkeiten**: Wer Leads und Offerten bekommt, wer vertritt. [Kapitel](kapitel:settings)
