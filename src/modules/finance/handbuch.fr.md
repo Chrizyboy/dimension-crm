@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -40,6 +40,8 @@ Les finances pour la direction et la comptabilité : l’argent sur les comptes,
 
 - L’application ne déclenche aucun paiement ; on paie dans AbaNinja ou l’e-banking.
 - Comptabilité, salaires et décompte TVA restent dans AbaNinja. Rien n’est supprimé.
+- Chaque frais fixe a un **Compte (AbaNinja)** du plan comptable d’AbaNinja (p. ex. 4692 Frais leasing véhicules), pour que plan et comptabilité utilisent les mêmes numéros.
+- Seuls Chris, Erich, Andy et Loris voient les finances.
 
 ## Questions fréquentes {#fragen}
 
@@ -53,6 +55,7 @@ En haut **Masquer les salaires**. La somme reste dans le calcul, seules les lign
 
 ## Nouveautés {#neu}
 
+- 01.12.2026 : Frais fixes repris du plan financier (état au 19.11.2026), chacun avec son **Compte (AbaNinja)**. Les catégories de frais utilisent les comptes d’AbaNinja.
 - 27.11.2026: Les finances n’ont plus d’entrée propre : ouvrir **Factures**, puis **Finances** en haut.
 - 27.11.2026 : Ordre de paiement, import du relevé, estimation TVA et clôture mensuelle masqués (jamais convenus ; la TVA se fait dans AbaNinja). Les soldes des comptes sont maintenant sous **Liquidités**.
 - 20.11.2026 : Liquidités : graphique avec axe, ligne zéro nette et solde le plus bas ; la société est à côté des onglets.

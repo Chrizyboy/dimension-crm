@@ -33,6 +33,10 @@ export const FIX_GRUPPEN = [
   'Versicherung',
   'Telecom',
   'Software',
+  'Verwaltung',
+  'Werbung',
+  'Bank & Zinsen',
+  'Sanierung',
   'Sonstiges',
 ] as const
 export const MATERIAL_POSITIONEN = [
@@ -117,6 +121,8 @@ export interface Fixkosten {
   firma_id: string | null
   bezeichnung: string | null
   gruppe: string | null
+  /** Konto im Kontenplan von AbaNinja (einstellungen.finanzen.kontenplan). */
+  konto: string | null
   detail: string | null
   betrag_rappen: number | null
   rhythmus: string | null
