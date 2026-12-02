@@ -10,7 +10,6 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Glocken und Aufgaben zu Bestellungen, Rapporten, Grossprojekten, Anlagen und Werkverträgen öffnen jetzt den Eintrag.
 - Offerte: Bei unterschriebenen Offerten ohne Termin steht «Termin» nicht mehr als offen da.
-- Projekt: Der Link zum Kunden zeigt kein «neues Fenster»-Zeichen mehr (er bleibt in Dimension Work).
 
 ## 1.3.25
 

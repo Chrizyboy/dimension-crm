@@ -1,3 +1,4 @@
+import { ExternalLink } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Angabe } from '@/components/shared/AkteAbschnitt'
@@ -50,8 +51,12 @@ export function AkteUebersicht({ projekt: p }: { projekt: Projekt }) {
       <Box titel={t('projekte.akte.kunde')}>
         <dl>
           <Angabe label={t('projekte.spalte.kunde')}>
-            <a href={`#/customers?kunde=${p.kontakt_id}`} className="text-accent-ink underline">
+            <a
+              href={`#/customers?kunde=${p.kontakt_id}`}
+              className="text-accent-ink inline-flex items-center gap-1 underline"
+            >
               {p.kunde}
+              <ExternalLink className="size-3.5" aria-hidden="true" />
             </a>
           </Angabe>
           <Angabe label={t('projekte.feld.baustelle')}>
