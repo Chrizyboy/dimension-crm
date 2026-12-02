@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-02
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -70,6 +70,7 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 - Quelle absence demande une validation ou compte comme vacances figure dans la liste « Absence ».
 - Ses propres absences se modifient ou se retirent tant qu’elles n’ont pas commencé ; une absence validée modifiée redevient « demandée ».
 - Absences retirées et temps supprimés vont à la corbeille et peuvent être restaurés.
+- Le solde ne compte qu’à partir du début de la saisie (1.11.2026). Les temps saisis avant restent visibles dans la semaine et le calendrier ; les heures supplémentaires d’avant vont dans le **Report**.
 
 ## Questions fréquentes {#fragen}
 
@@ -87,6 +88,7 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : le solde ne compte les heures pointées qu’à partir du début de la saisie, comme le prévu. Les temps antérieurs restent visibles, leurs heures supplémentaires figurent dans le **Report**.
 - 01.12.2026: En haut dans la barre, entre la cloche et les initiales, la **Saisie du temps** : un clic ouvre la pointeuse (**Démarrer**/**Arrêter**) ; si un temps court, il s’affiche dans le bouton.
 - 01.12.2026 : le calendrier montre les jours fériés par site en vert avec « JF » et les liste par mois, aussi pour l’année suivante ; vacances (bleu) et jours fériés sont bien distincts.
 - 12.11.2026 : la norme est maintenant la semaine de 40 heures (8 heures par jour à 100 %) et 5 semaines de vacances.
