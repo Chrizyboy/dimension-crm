@@ -54,12 +54,24 @@ alles Weitere als Zeilen in der internen Notiz. Herkunft (Seite, Kampagne, Konta
 
 ## Einrichten
 
-1. Schlüssel erzeugen (`openssl rand -hex 32`) und als Secret setzen: `npx supabase secrets set ANFRAGE_SCHLUESSEL=…`
-2. `npx supabase functions deploy anfrage --no-verify-jwt` und `npx supabase functions deploy zeitplan`.
-3. Auf dem Webserver (Infomaniak-Panel oder `.env` neben `server.mjs`) `ANFRAGE_URL` und `ANFRAGE_SCHLUESSEL` setzen
-   und die Website neu starten. Die Weiterleitung steckt im Repository `dimension-solaire-website` (`anfrageAnCrm` im
-   Lead-Handler); Mails an info@ laufen unverändert weiter.
-4. Probe: Rückruf-Formular mit eigener Nummer senden → Lead unter «Zu tun», Glocke nach 15 Minuten.
+Ohne neues Secret (2.12.2026): Fehlt `ANFRAGE_SCHLUESSEL` in Supabase, prüfen `anfrage` und `termin` gegen
+`STOERUNG_SCHLUESSEL`, der schon gesetzt ist (`websiteSchluessel()` in `_shared/umgebung.ts`). Beide Aufrufe kommen vom
+selben Website-Server. Darum reicht:
+
+1. `npx supabase functions deploy anfrage --no-verify-jwt` und `npx supabase functions deploy termin --no-verify-jwt`
+   (oder Doppelklick «Dimension Work aktualisieren»).
+2. Im Web-SSH von Infomaniak (der Schlüssel wird dabei nie angezeigt, nur aus der Störungs-Zeile übernommen):
+
+   ```
+   cd /sites/neu.dimension-solaire.ch && git pull --ff-only origin main && sed -i '/^ANFRAGE_/d' .env && echo "ANFRAGE_URL=https://iklwyrbktotucwewkxlj.supabase.co/functions/v1/anfrage" >> .env && grep '^STOERUNG_SCHLUESSEL=' .env | sed 's/^STOERUNG_/ANFRAGE_/' >> .env && grep -c '^ANFRAGE_' .env
+   ```
+
+   Es muss `2` erscheinen. Danach Dashboard → Konsolen → «Neu starten». Mails an info@ laufen unverändert weiter.
+
+3. Probe: Rückruf-Formular mit eigener Nummer senden → Lead unter «Zu tun», Glocke nach 15 Minuten.
+
+Eigener Schlüssel (hat Vorrang, braucht ein Supabase-Konto mit Recht auf Secrets):
+`irm https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/scripts/windows/website-anfragen-einrichten.ps1 | iex`.
 
 ## Termin-Link (Kunde bucht die Besichtigung selbst, Entscheid 0052)
 
