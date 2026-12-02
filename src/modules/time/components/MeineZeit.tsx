@@ -90,7 +90,7 @@ export function MeineZeit({
       <div className={cn('order-1 lg:order-2', eigene ? 'grid gap-4 lg:grid-cols-[20rem_1fr]' : 'flex flex-col gap-4')}>
         {eigene && (
           <div className="flex flex-col gap-4">
-            <StempelKarte laeuft={person.laeuft} posten={daten.posten} />
+            <StempelKarte personId={person.id} laeuft={person.laeuft} posten={daten.posten} />
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-4">

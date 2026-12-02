@@ -120,6 +120,10 @@ export interface Zeit {
   start: string
   stopp: string | null
   pause_min: number
+  /** Laufende Pause seit (nur bei laufender Zeit). */
+  pause_seit: string | null
+  /** Gestempelte Pausen mit von/bis; die Summe steht in pause_min. */
+  pausen: { von: string; bis: string }[]
   art: 'arbeit' | 'reise'
   intern: string | null
   projekt_id: string | null

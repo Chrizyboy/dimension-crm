@@ -58,7 +58,12 @@ export function ZeitenListe({
               <span className="text-muted-foreground min-w-0 flex-1 truncate">
                 {ziel(z)}
                 {z.art === 'reise' ? ` · ${t('zeit.liste.reise')}` : ''}
-                {z.pause_min ? ` · ${t('zeit.liste.pause', { min: z.pause_min })}` : ''}
+                {z.pausen.length > 0
+                  ? ` · ${t('zeit.liste.pausen', { zeiten: z.pausen.map((p) => `${zuerich(p.von).zeit}–${zuerich(p.bis).zeit}`).join(', ') })}`
+                  : z.pause_min
+                    ? ` · ${t('zeit.liste.pause', { min: z.pause_min })}`
+                    : ''}
+                {z.pause_seit ? ` · ${t('zeit.liste.inPause')}` : ''}
               </span>
               <span className="zahlen font-medium">{stundenText(minuten(z.start, z.stopp, z.pause_min) / 60)}</span>
               {!z.stopp ? (

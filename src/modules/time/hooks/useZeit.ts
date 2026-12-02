@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
+import { heute, plusTage } from '../lib/zeit'
 import { ladeKalender, ladeTage, ladeZeiten, ladeZeiterfassung } from '../services/zeit'
 
 const mitDb = supabase !== null
@@ -46,4 +47,14 @@ export function useNeuLaden() {
       qc.invalidateQueries({ queryKey: ['baustelle'] }),
       qc.invalidateQueries({ queryKey: ['projekte'] }),
     ])
+}
+
+/**
+ * Die laufende Zeit mit Pause (pause_seit, pausen) für Stempeluhr und Knopf oben. Gesucht ab gestern, damit auch
+ * eine über Mitternacht laufende Zeit gefunden wird.
+ */
+export function useLaufend(personId: string | null, laufId: string | null) {
+  const tag = heute()
+  const zeiten = useZeiten(laufId ? personId : null, plusTage(tag, -1), tag)
+  return zeiten.data?.find((z) => z.id === laufId) ?? null
 }

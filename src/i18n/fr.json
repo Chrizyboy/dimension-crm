@@ -12927,7 +12927,9 @@
       "ist": "Travaillé",
       "vermerk": "Absence / jour férié",
       "differenz": "Différence",
-      "summe": "Semaine"
+      "summe": "Semaine",
+      "pauseFehlt": "Pause manquante (min. {{min}} min)",
+      "pauseFehltTitel": "Loi sur le travail : dès 5h30 15 min, dès 7 h 30 min, dès 9 h 60 min de pause. Simple indication, rien n’est déduit."
     },
     "wochentag": {
       "0": "di",
@@ -12949,11 +12951,18 @@
     },
     "stempel": {
       "titel": "Pointeuse",
-      "start": "Démarrer",
-      "stopp": "Arrêter",
+      "start": "Arrivée",
+      "stopp": "Départ",
       "seit": "depuis {{zeit}}",
       "baustelle": "Chantier / service",
-      "hinweis": "Le temps sur un chantier ou un cas de service se pointe dans « Chantier & rapports »."
+      "hinweis": "Le temps sur un chantier ou un cas de service se pointe dans « Chantier & rapports ».",
+      "gehen": "Départ",
+      "pause": "Pause",
+      "weiter": "Reprendre le travail",
+      "kommen": "Arrivée {{zeit}}",
+      "pauseVonBis": "Pause {{von}}–{{bis}} ({{min}} min)",
+      "pauseSeit": "Pause depuis {{zeit}} ({{min}} min)",
+      "inPause": "en pause depuis {{zeit}}"
     },
     "feld": {
       "tag": "Jour",
@@ -12987,7 +12996,9 @@
       "zurueckziehen": "Retirer",
       "abwesenheiten": "Absences {{jahr}}",
       "keineAbwesenheit": "Aucune absence",
-      "keineAbwesenheitText": "Saisir vacances et absences avec « Demander une absence »."
+      "keineAbwesenheitText": "Saisir vacances et absences avec « Demander une absence ».",
+      "pausen": "Pause {{zeiten}}",
+      "inPause": "en pause"
     },
     "abwesenheit": {
       "beantragen": "Demander une absence",
@@ -13085,7 +13096,9 @@
       "titel": "Saisie du temps",
       "laeuft": "Saisie du temps, en cours depuis {{dauer}}",
       "oeffnen": "Vers la saisie du temps",
-      "laedt": "Chargement du temps …"
+      "laedt": "Chargement du temps …",
+      "pause": "Saisie du temps, pause depuis {{dauer}}",
+      "pauseKurz": "Pause {{dauer}}"
     }
   },
   "kontextmenue": {

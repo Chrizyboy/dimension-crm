@@ -6,8 +6,9 @@ import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zelle, Zeile } from '@
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
-import { useTage } from '../hooks/useZeit'
-import { heute, plusTage, stundenText } from '../lib/zeit'
+import { useTage, useZeiten } from '../hooks/useZeit'
+import { pauseFehlt, proTag } from '../lib/pause'
+import { heute, plusTage, stundenText, zuerich } from '../lib/zeit'
 
 /**
  * Die Woche Tag für Tag: Soll, gearbeitet, Abwesenheit oder Feiertag und die Differenz. Abwesenheiten, die als
@@ -17,7 +18,16 @@ export function WocheTabelle({ personId, montag }: { personId: string; montag: s
   const { t } = useTranslation()
   const arten = useAuswahl('abwesenheit')
   const tage = useTage(personId, montag, plusTage(montag, 6))
+  const zeiten = useZeiten(personId, montag, plusTage(montag, 6))
   const jetzt = heute()
+  // Hinweis nach Arbeitsgesetz (Chris 2.12.2026): nur anzeigen, nichts abziehen; heute erst, wenn gegangen.
+  const proTagMin = proTag(zeiten.data ?? [], (z) => zuerich(z.start).datum)
+  const laeuftHeute = (zeiten.data ?? []).some((z) => !z.stopp)
+  const fehlt = (tag: string) => {
+    const d = proTagMin.get(tag)
+    if (!d || (tag === jetzt && laeuftHeute)) return 0
+    return pauseFehlt(d.arbeit, d.pause)
+  }
 
   if (tage.error) return <Fehlerzustand details={String(tage.error)} onNochmal={() => void tage.refetch()} />
   if (!tage.data) return <Skelett className="h-64" />
@@ -51,13 +61,20 @@ export function WocheTabelle({ personId, montag }: { personId: string; montag: s
                 <Zelle className="zahlen text-right">{d.soll_h ? stundenText(d.soll_h) : '–'}</Zelle>
                 <Zelle className="zahlen text-right">{d.ist_h ? stundenText(d.ist_h) : '–'}</Zelle>
                 <Zelle>
-                  {d.feiertag ? (
-                    <Badge ton="info">{d.feiertag}</Badge>
-                  ) : d.art ? (
-                    <Badge ton={d.art === 'krank' || d.art === 'unfall' ? 'warnung' : 'marke'}>
-                      {arten.text(d.art)}
-                    </Badge>
-                  ) : null}
+                  <div className="flex flex-wrap gap-1">
+                    {fehlt(d.tag) > 0 && (
+                      <Badge ton="warnung" title={t('zeit.woche.pauseFehltTitel')}>
+                        {t('zeit.woche.pauseFehlt', { min: fehlt(d.tag) })}
+                      </Badge>
+                    )}
+                    {d.feiertag ? (
+                      <Badge ton="info">{d.feiertag}</Badge>
+                    ) : d.art ? (
+                      <Badge ton={d.art === 'krank' || d.art === 'unfall' ? 'warnung' : 'marke'}>
+                        {arten.text(d.art)}
+                      </Badge>
+                    ) : null}
+                  </div>
                 </Zelle>
                 <Zelle
                   className={cn(

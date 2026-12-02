@@ -12927,7 +12927,9 @@
       "ist": "Gearbeitet",
       "vermerk": "Abwesenheit / Feiertag",
       "differenz": "Differenz",
-      "summe": "Woche"
+      "summe": "Woche",
+      "pauseFehlt": "Pause fehlt (mind. {{min}} Min.)",
+      "pauseFehltTitel": "Arbeitsgesetz: ab 5½ Std. 15 Min., ab 7 Std. 30 Min., ab 9 Std. 60 Min. Pause. Nur ein Hinweis, abgezogen wird nichts."
     },
     "wochentag": {
       "0": "So",
@@ -12949,11 +12951,18 @@
     },
     "stempel": {
       "titel": "Stempeluhr",
-      "start": "Start",
-      "stopp": "Stopp",
+      "start": "Kommen",
+      "stopp": "Gehen",
       "seit": "seit {{zeit}}",
       "baustelle": "Baustelle / Service",
-      "hinweis": "Zeit auf eine Baustelle oder einen Service-Fall stempelt man in «Baustelle & Rapporte»."
+      "hinweis": "Zeit auf eine Baustelle oder einen Service-Fall stempelt man in «Baustelle & Rapporte».",
+      "gehen": "Gehen",
+      "pause": "Pause",
+      "weiter": "Weiter arbeiten",
+      "kommen": "Kommen {{zeit}}",
+      "pauseVonBis": "Pause {{von}}–{{bis}} ({{min}} Min.)",
+      "pauseSeit": "Pause seit {{zeit}} ({{min}} Min.)",
+      "inPause": "in Pause seit {{zeit}}"
     },
     "feld": {
       "tag": "Tag",
@@ -12987,7 +12996,9 @@
       "zurueckziehen": "Zurückziehen",
       "abwesenheiten": "Abwesenheiten {{jahr}}",
       "keineAbwesenheit": "Keine Abwesenheiten",
-      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit «Abwesenheit beantragen» erfassen."
+      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit «Abwesenheit beantragen» erfassen.",
+      "pausen": "Pause {{zeiten}}",
+      "inPause": "in Pause"
     },
     "abwesenheit": {
       "beantragen": "Abwesenheit beantragen",
@@ -13085,7 +13096,9 @@
       "titel": "Zeiterfassung",
       "laeuft": "Zeiterfassung, Zeit läuft seit {{dauer}}",
       "oeffnen": "Zur Zeiterfassung",
-      "laedt": "Zeit wird geladen …"
+      "laedt": "Zeit wird geladen …",
+      "pause": "Zeiterfassung, Pause seit {{dauer}}",
+      "pauseKurz": "Pause {{dauer}}"
     }
   },
   "kontextmenue": {
