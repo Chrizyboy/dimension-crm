@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { AblageLink } from '@/components/shared/AblageLink'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
@@ -72,6 +73,7 @@ export function OffertKopf({
         <ArrowLeft className="size-4" aria-hidden="true" />
         {t('offerten.seite.zurueck')}
       </button>
+      <Auftragskette art="offerte" id={o.id} />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-xl font-semibold text-balance">
           <span className="zahlen text-muted-foreground mr-2 font-mono text-base">{o.nummer}</span>

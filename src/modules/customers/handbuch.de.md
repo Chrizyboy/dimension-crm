@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-19
+stand: 2026-12-02
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -78,6 +78,7 @@ Rechnungen sieht nur, wer das Recht Finanzen hat.
 
 ## Neu {#neu}
 
+- 02.12.2026: Unter **Geschäfte** stehen jetzt auch die Werkverträge, «Aufträge total» zählt den unterschriebenen Werkvertrag, wenn am Projekt kein Wert steht.
 - 19.11.2026: Reiter **Dokumente**: Klick auf eine Datei zeigt sie direkt in der App (Bilder mit Vergrössern und **Bild kopieren**, PDF eingebettet, mit ← → zur nächsten). Der Brief-Knopf ✉ schickt eine Datei per Mail an den Kunden, **Alle als ZIP** lädt alle auf einmal. **Mails aus Outlook laden** holt jetzt den ganzen Mailverlauf mit diesem Kunden, nicht nur die letzten Tage.
 - 19.11.2026: **Rechtsklick** auf einen Kunden (am Handy lange drücken): Öffnen, In Google Maps öffnen, Anrufen, E-Mail schreiben. Das Menü gibt es in allen Listen mit **Öffnen**.
 - 05.11.2026: Anhänge aus dem alten CRM stehen nur noch einmal beim Kunden, Links nach SharePoint öffnen wieder, neu **Ordner im alten CRM-Backup**.

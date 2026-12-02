@@ -40,6 +40,17 @@ describe('akteZahlen', () => {
     )
     expect(z.auftraegeRappen).toBe(4_486_000)
   })
+  it('nimmt den Werkvertrag, wenn am Projekt kein Vertragswert steht', () => {
+    const z = akteZahlen(
+      akte({
+        projekte: [{ id: 'p1', vertragswert_rappen: null }],
+        werkvertraege: [{ projekt_id: 'p1', unterschrieben_am: '2026-09-29', betrag_rappen: 4_091_066 }],
+      }),
+      nach({}),
+      '2026-11-02',
+    )
+    expect(z.auftraegeRappen).toBe(4_091_066)
+  })
 
   it('rechnet offene Beträge nur aus gestellten Rechnungen und zählt überfällige', () => {
     const z = akteZahlen(

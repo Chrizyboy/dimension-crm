@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-02
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -112,6 +112,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: L’entrée de la barre latérale s’appelle **Planification**. En haut, on passe à Chantier & rapports et Achats & matériel.
 - 20.11.2026 : Dans le poste de pilotage, les tuiles du haut filtrent ; les filtres rapides à combiner se trouvent sous **Filtres**. Dans le **Planning**, l’état du chantier est sous **Filtres**, les conflits à côté du site.
 - 19.11.2026 : Dans le menu **⋯** du dossier projet : **+ Tâche** (liée au projet) et **Historique des modifications** (qui a modifié quoi et quand).

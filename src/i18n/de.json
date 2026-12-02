@@ -13185,5 +13185,15 @@
     "keinTreffer": "Kein Artikel gefunden.",
     "reserviert": "{{menge}} {{einheit}} für Projekte reserviert",
     "laedt": "Lager wird geladen …"
+  },
+  "kette": {
+    "titel": "Zusammenhang des Auftrags",
+    "kunde": "Kunde",
+    "lead": "Lead",
+    "offerte": "Offerte",
+    "werkvertrag": "Werkvertrag",
+    "projekt": "Projekt",
+    "rechnung": "Rechnung",
+    "service": "Service"
   }
 }

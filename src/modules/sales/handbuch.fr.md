@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-02
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -115,6 +115,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Demandes & leads » s’appelle de nouveau **Leads** dans la barre latérale, comme dans l’ancien CRM.
 - 20.11.2026 : Au-dessus des listes, la recherche, le site et la personne restent visibles ; **Source** et **Région** se trouvent sous **Filtres** (le chiffre sur le bouton indique combien sont actifs). **Réinitialiser** remet tout sur « tous ».
 - 19.11.2026 : Dans le dossier du lead, sous **Historique des contacts**, nouveau **Charger les e-mails d'Outlook** : récupère tous les e-mails avec le client dans ta boîte et les boîtes d’équipe. Sous **Fichiers**, un clic affiche le fichier dans l’app, ✉ l’envoie au client, **Les … en ZIP** les télécharge tous.

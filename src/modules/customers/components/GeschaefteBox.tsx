@@ -49,6 +49,25 @@ export function GeschaefteBox({ akte }: { akte: Kundenakte }) {
         </Posten>
       ),
     })),
+    ...akte.werkvertraege.map((w) => ({
+      fertig: w.status === 'unterschrieben' || w.status === 'storniert',
+      el: (
+        <Posten
+          key={w.id}
+          titel={`${t('kette.werkvertrag')} ${w.nummer}`}
+          href={`#/workcontracts?vertrag=${w.id}`}
+          status={
+            <Badge ton={w.status === 'unterschrieben' ? 'ok' : 'neutral'}>
+              {t(`werkvertraege.status.${w.status}`)}
+            </Badge>
+          }
+        >
+          {[chfOderLeer(w.betrag_rappen), w.unterschrieben_am ? datumOderLeer(w.unterschrieben_am) : '']
+            .filter(Boolean)
+            .join(' · ')}
+        </Posten>
+      ),
+    })),
     ...akte.offerten.map((o) => ({
       // «Vertagt» heisst: später wieder nachfassen, das Geschäft läuft also noch.
       fertig: (Boolean(o.entscheid) && o.entscheid !== 'vertagt') || OFFERTE_FERTIG.has(o.status),

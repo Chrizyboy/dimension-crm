@@ -1,6 +1,7 @@
 import { ArrowLeft, CalendarPlus, FileText, History, MoreHorizontal, Plus, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { PapierkorbMenueEintrag } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { usePapierkorb } from '@/components/shared/papierkorb/usePapierkorb'
 import { AblageLink } from '@/components/shared/AblageLink'
@@ -83,6 +84,7 @@ export function SeiteKopf({
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           {t('projekte.titel')} · <span className="zahlen font-mono">{p.nummer}</span>
         </button>
+        <Auftragskette art="projekt" id={p.id} className="py-1" />
         <h1 className="text-xl font-semibold text-balance">
           {p.kunde}
           {p.ort ? `, ${p.ort}` : ''}

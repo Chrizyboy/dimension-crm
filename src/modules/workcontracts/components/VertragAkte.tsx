@@ -2,6 +2,7 @@ import { useNavigate } from '@tanstack/react-router'
 import { Ban, FileText, Mail, Pencil, Printer, Send, Signature, Undo2 } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
@@ -108,6 +109,7 @@ export default function VertragAkte({
           <p className="text-muted-foreground text-sm">{t('werkvertraege.akte.nichtMehr')}</p>
         ) : (
           <div className="flex flex-col">
+            <Auftragskette art="werkvertrag" id={w.id} className="pb-3" />
             <div className="flex flex-wrap items-center gap-1.5 pb-3">
               <Badge ton={VERTRAG_TON[w.status]} punkt>
                 {t(`werkvertraege.status.${w.status}`)}

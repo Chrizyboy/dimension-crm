@@ -1,5 +1,6 @@
 import { ArrowLeft, CheckCircle2, Globe, ListTodo, Phone, RotateCcw, ShieldCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Badge } from '@/components/ui/badge'
@@ -29,6 +30,7 @@ export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | 
         <ArrowLeft className="size-4" aria-hidden="true" />
         {t('service.akte.zurueck')}
       </button>
+      <Auftragskette art="service" id={f.id} />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1.5">
           <h1 className="text-xl font-semibold text-balance">
