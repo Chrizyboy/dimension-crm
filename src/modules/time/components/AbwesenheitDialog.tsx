@@ -21,11 +21,14 @@ export function AbwesenheitDialog({
   daten,
   abwesenheit,
   vorgabePerson,
+  vorgabeTag,
   onSchliessen,
 }: {
   daten: Zeiterfassung
   abwesenheit: Abwesenheit | null
   vorgabePerson: string
+  /** Aus dem Plan: Von/Bis vorbelegt. */
+  vorgabeTag?: string | undefined
   onSchliessen: () => void
 }) {
   const { t } = useTranslation()
@@ -34,8 +37,8 @@ export function AbwesenheitDialog({
   const [w, setW] = useState({
     person_id: abwesenheit?.person_id ?? (daten.leitung ? vorgabePerson : daten.ich),
     art: abwesenheit?.art ?? 'ferien',
-    von: abwesenheit?.von ?? '',
-    bis: abwesenheit?.bis ?? '',
+    von: abwesenheit?.von ?? vorgabeTag ?? '',
+    bis: abwesenheit?.bis ?? vorgabeTag ?? '',
     halbtag: abwesenheit?.halbtag ?? false,
     bemerkung: abwesenheit?.bemerkung ?? '',
   })

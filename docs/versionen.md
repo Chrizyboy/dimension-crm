@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.29
+
+- Zeiterfassung: Stempeluhr mit «Kommen», «Pause», «Weiter arbeiten» und «Gehen». Pausen rechnet Dimension Work selbst und zeigt sie mit Uhrzeit; oben steht in der Pause «Pause 0:12» in Orange.
+- Fehlt an einem Tag die Pause nach Arbeitsgesetz, steht in der Woche «Pause fehlt» (nur Hinweis, nichts wird abgezogen).
+- Neuer Reiter «Plan»: die Woche fürs ganze Team mit Projekten, Service, Büro/Lager, Abwesenheiten und Feiertagen. Zeit-Leitung und Projektleitung teilen per Klick ein; es landet direkt im Projekt bzw. im Service-Fall.
+
 ## 1.3.28
 
 - Lager: neuer Reiter «Altes Lager» mit der gezählten Liste des alten Lagers (Typ, Hersteller, Nummer, Zustand, Menge). Sie ist bewusst nicht im neuen Lager gebucht; Zeilen ändern oder Gezähltes ergänzen geht direkt dort.

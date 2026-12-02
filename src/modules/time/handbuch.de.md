@@ -5,11 +5,12 @@ rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsle
 
 # Zeiterfassung
 
-Hier stempelt jede Person ihre Arbeitszeit, sieht Soll, Saldo und Ferienkonto und beantragt Ferien und andere Abwesenheiten. Die Zeit-Leitung (Chris und Loris) sieht alle Mitarbeitenden und bewilligt die Anträge.
+Hier stempelt jede Person Kommen, Pausen und Gehen, sieht Soll, Saldo und Ferienkonto und beantragt Ferien und andere Abwesenheiten. Die Zeit-Leitung (Chris und Loris) sieht alle Mitarbeitenden und bewilligt die Anträge.
 
 ## Wer arbeitet hier {#wer}
 
-- **Alle**: stempeln die eigene Zeit, tragen vergessene Zeiten nach, beantragen Ferien und melden Krankheit. Sie sehen nur sich selbst.
+- **Alle**: stempeln die eigene Zeit, tragen vergessene Zeiten nach, beantragen Ferien und melden Krankheit. Sie sehen nur sich selbst, im Reiter **Plan** aber das ganze Team (fremde Abwesenheiten nur als «abwesend»).
+- **Einteilen im Plan**: die Zeit-Leitung und alle mit dem Recht «Planung» (z. B. Andy für den Service).
 - **Zeit-Leitung (Chris, Loris)**: sieht im Reiter **Team** alle Mitarbeitenden, bewilligt oder lehnt Anträge ab, trägt Abwesenheiten für andere ein und setzt den Übertrag aus dem Vorjahr.
 - **Geschäftsleitung und Buchhaltung**: sehen die Zeiten aller wie bisher, prüfen sie und machen den Lohn-Export in «Baustelle & Rapporte».
 
@@ -18,14 +19,23 @@ Hier stempelt jede Person ihre Arbeitszeit, sieht Soll, Saldo und Ferienkonto un
 ### Arbeitszeit stempeln
 
 1. Reiter **Meine Zeit** öffnen.
-2. In der **Stempeluhr** wählen, wofür (Standard **Büro**), und **Start** klicken.
-3. Am Abend die Pause in Minuten eintragen und **Stopp** klicken.
-4. Montage stempelt Baustelle und Service wie bisher in «Baustelle & Rapporte»; die Zeit erscheint auch hier.
+2. In der **Stempeluhr** (auch oben neben der Glocke) wählen, wofür (Standard **Büro**), und **Kommen** klicken.
+3. Für die Pause **Pause** klicken, danach **Weiter arbeiten**. Oben steht während der Pause «Pause 0:12» in Orange.
+4. Am Abend **Gehen** klicken. Die Pausen rechnet Dimension Work selbst, sie stehen mit Uhrzeit in der Liste.
+5. Montage stempelt Baustelle und Service wie bisher in «Baustelle & Rapporte»; die Zeit erscheint auch hier.
 
 ### Vergessene Zeit nachtragen
 
 1. **Zeit nachtragen** klicken, Tag, von–bis, Pause und wofür eintragen, **Speichern**.
 2. Eine eigene Zeit lässt sich mit dem Stift korrigieren, bis das Büro sie geprüft hat.
+
+### Team einteilen (Plan)
+
+1. Reiter **Plan**: die Woche Montag bis Freitag fürs ganze Team, nach Muri und Bulle.
+2. Klick in ein Feld: **Auf Projekt …**, **Auf Service-Fall …**, **Büro**, **Lager** oder **Abwesenheit eintragen …**.
+3. Projekt oder Service-Fall suchen und anklicken; beim Service die Uhrzeit wählen.
+4. Einen Eintrag wieder wegnehmen: Feld anklicken, **Entfernen: …**.
+5. Rechts steht je Person, wie viele Arbeitstage schon eingeteilt sind (orange, wenn noch Tage fehlen).
 
 ### Ferien beantragen
 
@@ -63,6 +73,9 @@ Hier stempelt jede Person ihre Arbeitszeit, sieht Soll, Saldo und Ferienkonto un
 - Ferien, Krank, Unfall, Militär und Weiterbildung zählen als gearbeitet; Kompensation und unbezahlter Urlaub nicht.
 - Der Ferienanspruch kommt aus der Personal-Akte (sonst 25 Tage = 5 Wochen), anteilig ab Eintritt.
 - Kurstage aus «Team & Ausweise» werden von selbst als Weiterbildung eingetragen.
+- Offene Pausen enden beim **Gehen** (auch wenn man eine neue Zeit startet).
+- Fehlt an einem Tag die Pause nach Arbeitsgesetz (ab 5½ Std. 15 Min., ab 7 Std. 30 Min., ab 9 Std. 60 Min.), steht in der Woche **Pause fehlt** in Orange. Das ist nur ein Hinweis, abgezogen wird nichts.
+- Einteilen auf Projekt landet als Einsatz im Projekt (Bauplanung), Einteilen auf Service als Termin im Service-Fall (Aftersales); dort sieht man dasselbe.
 
 ## Regeln {#regeln}
 
@@ -88,6 +101,7 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 02.12.2026: Stempeluhr mit **Kommen**, **Pause**, **Weiter arbeiten** und **Gehen**; Pausen mit Uhrzeit, Hinweis **Pause fehlt** nach Arbeitsgesetz. Neuer Reiter **Plan**: Team-Woche mit Projekten, Service, Büro/Lager, Abwesenheiten und Feiertagen, einteilen per Klick.
 - 02.12.2026: Saldo zählt gestempelte Stunden erst ab Start der Zeiterfassung, wie das Soll. Früher nachgetragene Zeiten bleiben sichtbar, ihre Überstunden stehen im **Übertrag**.
 - 01.12.2026: Oben in der Leiste zwischen Glocke und Kurzzeichen steht die **Zeiterfassung**: Klick öffnet die Stempeluhr (**Start**/**Stopp**), läuft eine Zeit, steht sie im Knopf.
 - 01.12.2026: Kalender zeigt die Feiertage je Standort grün mit «FT» und listet sie pro Monat auf, auch im nächsten Jahr; Ferien (blau) und Feiertage sind klar getrennt.

@@ -21197,6 +21197,10 @@ export type Database = {
       zeit_starten: { Args: { p: Json }; Returns: string }
       zeit_stoppen: { Args: { p: Json }; Returns: undefined }
       zeit_pause: { Args: { p: Json }; Returns: undefined }
+      zeit_plan: { Args: { p_bis: string; p_von: string }; Returns: Json }
+      plan_auswahl: { Args: Record<PropertyKey, never>; Returns: Json }
+      plan_einteilen: { Args: { p: Json }; Returns: undefined }
+      plan_entfernen: { Args: { p: Json }; Returns: undefined }
       zeit_weiter: { Args: { p: Json }; Returns: undefined }
       zeit_kalender: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zeit_tage: { Args: { p_bis: string; p_person: string; p_von: string }; Returns: Json }

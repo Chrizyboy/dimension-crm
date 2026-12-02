@@ -3185,7 +3185,9 @@
     "zeit_grund_fehlt": "Veuillez indiquer un motif.",
     "zeit_kurs": "Les jours de cours se modifient dans le cours sous « Équipe & certificats ».",
     "zeit_schon_begonnen": "L’absence a déjà commencé ; veuillez demander à la direction du temps.",
-    "zeit_woche_montag": "La semaine commence le lundi."
+    "zeit_woche_montag": "La semaine commence le lundi.",
+    "zeit_plan_kein_recht": "Seuls la direction du temps et les personnes avec le droit « Planification » peuvent planifier.",
+    "zeit_plan_angaben": "Veuillez choisir la personne, le jour et la cible."
   },
   "ausgang": {
     "knopf": {
@@ -12912,6 +12914,7 @@
     "beschreibung": "Pointer le temps de travail, suivre solde et vacances, demander et valider les absences.",
     "reiter": {
       "meine": "Mon temps",
+      "plan": "Planning",
       "abwesenheiten": "Absences",
       "team": "Équipe"
     },
@@ -13099,6 +13102,44 @@
       "laedt": "Chargement du temps …",
       "pause": "Saisie du temps, pause depuis {{dauer}}",
       "pauseKurz": "Pause {{dauer}}"
+    },
+    "plan": {
+      "woche": "Semaine {{nr}}",
+      "dieseWoche": "Cette semaine",
+      "hinweis": "Clic sur une case = planifier",
+      "person": "Personne",
+      "eingeteilt": "Planifié",
+      "leer": "Personne dans le plan",
+      "leerText": "Aucune personne active saisie.",
+      "ohneStandort": "Sans site",
+      "standort": {
+        "muri": "Muri",
+        "bulle": "Bulle"
+      },
+      "einteilen": "+ planifier",
+      "feld": "{{name}}, {{tag}} : planifier",
+      "entfernen": "Retirer : {{text}}",
+      "aufProjekt": "Sur un projet …",
+      "aufService": "Sur un cas de service …",
+      "abwesenheit": "Saisir une absence …",
+      "abwesend": "absent",
+      "beantragt": "demandée",
+      "suchen": "Numéro, client ou lieu",
+      "uhrzeit": "Heure",
+      "nichtsGefunden": "Rien trouvé",
+      "terminVerschieben": "Le rendez-vous du {{datum}} sera déplacé",
+      "art": {
+        "projekt": "Projet",
+        "service": "Service"
+      },
+      "legende": {
+        "projekt": "Projet",
+        "service": "Service",
+        "posten": "Bureau / dépôt",
+        "abwesend": "Absent / vacances",
+        "krank": "Maladie / accident",
+        "feiertag": "Jour férié"
+      }
     }
   },
   "kontextmenue": {
