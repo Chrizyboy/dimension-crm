@@ -54,6 +54,11 @@ alles Weitere als Zeilen in der internen Notiz. Herkunft (Seite, Kampagne, Konta
 
 ## Einrichten
 
+Am einfachsten auf dem PC mit Supabase-Anmeldung, in PowerShell:
+`irm https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/scripts/windows/website-anfragen-einrichten.ps1 | iex`.
+Das Skript macht Schritt 1, prüft den Schlüssel gegen die Cloud und legt für Schritt 3 einen fertigen Befehl in die
+Zwischenablage (im Web-SSH einfügen, dann «Neu starten»). Von Hand:
+
 1. Schlüssel erzeugen (`openssl rand -hex 32`) und als Secret setzen: `npx supabase secrets set ANFRAGE_SCHLUESSEL=…`
 2. `npx supabase functions deploy anfrage --no-verify-jwt` und `npx supabase functions deploy zeitplan`.
 3. Auf dem Webserver (Infomaniak-Panel oder `.env` neben `server.mjs`) `ANFRAGE_URL` und `ANFRAGE_SCHLUESSEL` setzen
