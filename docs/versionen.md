@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.26
+
+- Glocken und Aufgaben zu Bestellungen, Rapporten, Grossprojekten, Anlagen und Werkverträgen öffnen jetzt den Eintrag.
+- Offerte: Bei unterschriebenen Offerten ohne Termin steht «Termin» nicht mehr als offen da.
+
 ## 1.3.25
 
 - Datensicherung repariert: grosse Tabellen werden in Teilen gelesen, die Meldung «statement timeout» ist weg.

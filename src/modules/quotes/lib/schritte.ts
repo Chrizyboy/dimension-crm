@@ -7,8 +7,18 @@ export interface Schritt {
   am: string | null
 }
 
-/** Schritte einer Offerte vom Termin bis zum Werkvertrag, aus den Daten abgeleitet (nichts von Hand). */
+/**
+ * Schritte einer Offerte vom Termin bis zum Werkvertrag, aus den Daten abgeleitet (nichts von Hand).
+ * Ist ein späterer Schritt erledigt, gelten alle davor als erledigt: Richtofferten und übernommene Offerten haben
+ * oft keinen Termin, sonst bliebe «Termin» bei einer unterschriebenen Offerte als offen markiert.
+ */
 export function offertSchritte(o: Offerte): Schritt[] {
+  const schritte = roheSchritte(o)
+  const letzter = schritte.map((s) => s.fertig).lastIndexOf(true)
+  return schritte.map((s, i) => (i < letzter && !s.fertig ? { ...s, fertig: true } : s))
+}
+
+function roheSchritte(o: Offerte): Schritt[] {
   const versendet = !!o.angebotAm && o.status !== 'in_arbeit'
   const entschieden = o.status === 'angenommen' || o.status === 'verloren'
   return [

@@ -18,6 +18,14 @@ export function zielVon(tabelle: string | null | undefined, id: string | null | 
     geraete: `/fleet?ansicht=geraete&geraet=${id}`,
     qualifikationen: '/staff',
     personen: `/staff?person=${id}`,
+    // Bezüge, die Aufgaben und Glocken aus Einkauf, Baustelle, Grossprojekten, Aftersales und Marketing tragen.
+    werkvertraege: `/workcontracts?vertrag=${id}`,
+    bestellungen: `/purchasing?bestellung=${id}`,
+    rapporte: `/fieldwork?reiter=rapporte&rapport=${id}`,
+    grossprojekte: `/contracting?projekt=${id}`,
+    anlagen: `/aftersales?anlage=${id}`,
+    aufgaben: `/tasks?aufgabe=${id}`,
+    kampagnen: `/marketing?kampagne=${id}`,
   }
   return pfad[tabelle] ?? null
 }

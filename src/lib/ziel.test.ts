@@ -5,6 +5,9 @@ describe('zielVon', () => {
   it('kennt die Tabellen der Automationen', () => {
     expect(zielVon('verkaufschancen', 'a1')).toBe('/sales?lead=a1')
     expect(zielVon('ausschreibungen', 'd1')).toBe('/tenders?dossier=d1')
+    expect(zielVon('bestellungen', 'b1')).toBe('/purchasing?bestellung=b1')
+    expect(zielVon('werkvertraege', 'w1')).toBe('/workcontracts?vertrag=w1')
+    expect(zielVon('anlagen', 'a1')).toBe('/aftersales?anlage=a1')
     expect(zielVon('unbekannt', 'x')).toBeNull()
     expect(zielVon('offerten', null)).toBeNull()
   })
