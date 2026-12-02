@@ -12,6 +12,15 @@ export function env(name: string): string | undefined {
   return wert && wert.trim() ? wert.trim() : undefined
 }
 
+/**
+ * Schlüssel für Aufrufe der Website (Anfrage → Lead, Termin-Link). Fehlt ANFRAGE_SCHLUESSEL, gilt der Schlüssel der
+ * Störungsmeldungen: Beide kommen vom selben Website-Server, und STOERUNG_SCHLUESSEL ist dort schon eingetragen. So
+ * braucht das Einrichten kein neues Secret (Chris 2.12.2026). Ein eigener ANFRAGE_SCHLUESSEL hat Vorrang.
+ */
+export function websiteSchluessel(): string | undefined {
+  return env('ANFRAGE_SCHLUESSEL') ?? env('STOERUNG_SCHLUESSEL')
+}
+
 /** Wert, der für die Funktion zwingend ist; sonst Fehler «konfiguration» (ohne den Wert zu nennen). */
 export function brauche(name: string): string {
   const wert = env(name)
