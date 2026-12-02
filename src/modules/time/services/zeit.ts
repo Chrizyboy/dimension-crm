@@ -39,7 +39,7 @@ export async function ladeZeiten(person: string, von: string, bis: string): Prom
   const { data, error } = await db()
     .from('zeiten')
     .select(
-      'id, person_id, start, stopp, pause_min, art, intern, projekt_id, service_fall_id, notiz, freigegeben_am, exportiert_am, projekte(nummer)',
+      'id, person_id, start, stopp, pause_min, pause_seit, pausen, art, intern, projekt_id, service_fall_id, notiz, freigegeben_am, exportiert_am, projekte(nummer)',
     )
     .eq('person_id', person)
     .is('geloescht_am', null)
@@ -56,11 +56,21 @@ export async function zeitStarten(intern: string): Promise<void> {
   if (error) throw error
 }
 
-/** Laufende Zeit stoppen, mit Pause in Minuten. */
-export async function zeitStoppen(id: string, pauseMin: number): Promise<void> {
-  const { error } = await db().rpc('zeit_stoppen', {
-    p: { id, stopp: new Date().toISOString(), ...(pauseMin > 0 ? { pause_min: pauseMin } : {}) },
-  })
+/** «Gehen»: laufende Zeit stoppen; eine offene Pause endet dabei (die Datenbank rechnet die Minuten). */
+export async function zeitStoppen(id: string): Promise<void> {
+  const { error } = await db().rpc('zeit_stoppen', { p: { id, stopp: new Date().toISOString() } })
+  if (error) throw error
+}
+
+/** «Pause»: die laufende Zeit geht in Pause (zweimal drücken schadet nicht). */
+export async function zeitPause(id: string): Promise<void> {
+  const { error } = await db().rpc('zeit_pause', { p: { id } })
+  if (error) throw error
+}
+
+/** «Weiter arbeiten»: Pause beenden, die Minuten zählen in die Pause dieser Zeit. */
+export async function zeitWeiter(id: string): Promise<void> {
+  const { error } = await db().rpc('zeit_weiter', { p: { id } })
   if (error) throw error
 }
 

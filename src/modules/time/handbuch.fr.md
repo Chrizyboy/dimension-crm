@@ -9,7 +9,8 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 
 ## Qui travaille ici {#wer}
 
-- **Tout le monde** : pointe son propre temps, ajoute les temps oubliés, demande des vacances et annonce une maladie. Chacun ne voit que soi-même.
+- **Tout le monde** : pointe son propre temps, ajoute les temps oubliés, demande des vacances et annonce une maladie. Chacun ne voit que soi-même, mais dans l’onglet **Planning** toute l’équipe (absences des autres seulement comme « absent »).
+- **Planifier** : la direction du temps et toute personne avec le droit « Planification » (p. ex. Andy pour le service).
 - **Direction du temps (Chris, Loris)** : voit tous les collaborateurs dans l’onglet **Équipe**, valide ou refuse les demandes, saisit des absences pour d’autres et fixe le report de l’année précédente.
 - **Direction et comptabilité** : voient comme avant les temps de tous, les contrôlent et font l’export salaires dans « Chantier & rapports ».
 
@@ -18,14 +19,23 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 ### Pointer le temps de travail
 
 1. Ouvrir l’onglet **Mon temps**.
-2. Dans la **Pointeuse**, choisir pour quoi (par défaut **Bureau**) et cliquer **Démarrer**.
-3. Le soir, saisir la pause en minutes et cliquer **Arrêter**.
-4. Le montage pointe chantier et service comme avant dans « Chantier & rapports » ; le temps apparaît aussi ici.
+2. Dans la **Pointeuse** (aussi en haut à côté de la cloche), choisir pour quoi (par défaut **Bureau**) et cliquer **Arrivée**.
+3. Pour la pause, cliquer **Pause**, puis **Reprendre le travail**. Pendant la pause, « Pause 0:12 » s’affiche en orange en haut.
+4. Le soir, cliquer **Départ**. Dimension Work calcule les pauses lui-même, elles figurent avec l’heure dans la liste.
+5. Le montage pointe chantier et service comme avant dans « Chantier & rapports » ; le temps apparaît aussi ici.
 
 ### Ajouter un temps oublié
 
 1. Cliquer **Ajouter un temps**, saisir jour, de–à, pause et pour quoi, **Enregistrer**.
 2. Un temps se corrige avec le crayon tant que le bureau ne l’a pas contrôlé.
+
+### Planifier l’équipe (Planning)
+
+1. Onglet **Planning** : la semaine du lundi au vendredi pour toute l’équipe, par Muri et Bulle.
+2. Clic sur une case : **Sur un projet …**, **Sur un cas de service …**, **Bureau**, **Dépôt** ou **Saisir une absence …**.
+3. Chercher le projet ou le cas de service et cliquer dessus ; pour le service, choisir l’heure.
+4. Retirer une entrée : cliquer sur la case, **Retirer : …**.
+5. À droite, pour chaque personne, combien de jours de travail sont déjà planifiés (orange s’il en manque).
 
 ### Demander des vacances
 
@@ -63,6 +73,9 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 - Vacances, maladie, accident, armée et formation comptent comme travaillé ; compensation et congé non payé non.
 - Le droit aux vacances vient du dossier personnel (sinon 25 jours = 5 semaines), au prorata dès l’entrée.
 - Les jours de cours de « Équipe & certificats » sont inscrits d’eux-mêmes comme formation.
+- Une pause ouverte se termine au **Départ** (aussi quand on démarre un nouveau temps).
+- S’il manque la pause selon la loi sur le travail (dès 5h30 15 min, dès 7 h 30 min, dès 9 h 60 min), la semaine affiche **Pause manquante** en orange. Simple indication, rien n’est déduit.
+- Planifier sur un projet crée une intervention dans le projet (planification des travaux), sur un service un rendez-vous dans le cas de service (Aftersales) ; on y voit la même chose.
 
 ## Règles {#regeln}
 
@@ -88,6 +101,7 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : pointeuse avec **Arrivée**, **Pause**, **Reprendre le travail** et **Départ** ; pauses avec l’heure, indication **Pause manquante** selon la loi sur le travail. Nouvel onglet **Planning** : semaine de l’équipe avec projets, service, bureau/dépôt, absences et jours fériés, planifier d’un clic.
 - 02.12.2026 : le solde ne compte les heures pointées qu’à partir du début de la saisie, comme le prévu. Les temps antérieurs restent visibles, leurs heures supplémentaires figurent dans le **Report**.
 - 01.12.2026: En haut dans la barre, entre la cloche et les initiales, la **Saisie du temps** : un clic ouvre la pointeuse (**Démarrer**/**Arrêter**) ; si un temps court, il s’affiche dans le bouton.
 - 01.12.2026 : le calendrier montre les jours fériés par site en vert avec « JF » et les liste par mois, aussi pour l’année suivante ; vacances (bleu) et jours fériés sont bien distincts.

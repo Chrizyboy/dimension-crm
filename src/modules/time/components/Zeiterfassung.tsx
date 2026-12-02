@@ -13,6 +13,7 @@ import { REITER, type Abwesenheit, type ZeitReiter } from '../types'
 import { AbwesenheitDialog } from './AbwesenheitDialog'
 import { AbwesenheitenReiter } from './AbwesenheitenReiter'
 import { MeineZeit } from './MeineZeit'
+import { PlanReiter } from './PlanReiter'
 import { TeamReiter } from './TeamReiter'
 
 /** Wohin die Seite springt: Reiter und (für die Zeit-Leitung) die gezeigte Person stehen in der Adresse. */
@@ -22,7 +23,7 @@ export interface ZeitZiel {
 }
 
 /**
- * Zeiterfassung: «Meine Zeit» (stempeln, Woche, Saldo, Ferienkonto), «Abwesenheiten» (beantragen, bewilligen,
+ * Zeiterfassung: «Meine Zeit» (stempeln, Woche, Saldo, Ferienkonto), «Plan» (Team-Woche, einteilen), «Abwesenheiten» (beantragen, bewilligen,
  * Kalender) und für die Zeit-Leitung «Team» mit allen Mitarbeitenden. Wer was sieht, entscheidet die Datenbank:
  * die Zeit-Leitung (Chris, Loris) alle, alle anderen nur sich selbst. Adresse: #/time?reiter=…&person=…
  */
@@ -40,6 +41,8 @@ export default function Zeiterfassung({
   const jahr = Number(montag.slice(0, 4))
   const daten = useZeiterfassung(jahr, montag)
   const [neu, setNeu] = useState<Abwesenheit | 'neu' | null>(null)
+  // Aus dem Plan: Abwesenheit für Person und Tag vorbelegt.
+  const [vorgabe, setVorgabe] = useState<{ person: string; tag: string } | null>(null)
 
   if (!supabase) {
     return (
@@ -103,6 +106,14 @@ export default function Zeiterfassung({
               }}
             />
           </ReiterInhalt>
+          <ReiterInhalt value="plan">
+            <PlanReiter
+              onAbwesenheit={(p, tag) => {
+                setVorgabe({ person: p, tag })
+                setNeu('neu')
+              }}
+            />
+          </ReiterInhalt>
           <ReiterInhalt value="abwesenheiten">
             <AbwesenheitenReiter daten={d} onBearbeiten={setNeu} />
           </ReiterInhalt>
@@ -122,9 +133,11 @@ export default function Zeiterfassung({
         <AbwesenheitDialog
           daten={d}
           abwesenheit={neu === 'neu' ? null : neu}
-          vorgabePerson={person ?? d.ich}
+          vorgabePerson={vorgabe?.person ?? person ?? d.ich}
+          vorgabeTag={vorgabe?.tag}
           onSchliessen={() => {
             setNeu(null)
+            setVorgabe(null)
           }}
         />
       )}

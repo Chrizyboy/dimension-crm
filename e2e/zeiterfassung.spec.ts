@@ -28,17 +28,25 @@ test('Mitarbeiterin stempelt und beantragt Ferien', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Zeiterfassung', level: 1 })).toBeVisible()
   await expect(page.getByRole('tab', { name: 'Team' })).toHaveCount(0)
 
-  // Stempeln und wieder stoppen.
+  // Kommen, Pause, Weiter arbeiten, Gehen.
   const uhr = page
     .getByRole('heading', { name: 'Stempeluhr' })
     .locator('xpath=ancestor::div[contains(@class,"rounded")][1]')
   await expect(uhr).toBeVisible()
-  const stopp = page.getByRole('button', { name: 'Stopp' })
-  if (await stopp.isVisible()) await stopp.click()
-  await page.getByRole('button', { name: 'Start' }).click()
-  await expect(stopp).toBeVisible()
-  await stopp.click()
-  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  const gehen = page.getByRole('button', { name: 'Gehen' })
+  if (await gehen.isVisible()) await gehen.click()
+  await page.getByRole('button', { name: 'Kommen' }).click()
+  await page.getByRole('button', { name: 'Pause', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Weiter arbeiten' })).toBeVisible()
+  await page.getByRole('button', { name: 'Weiter arbeiten' }).click()
+  await expect(page.getByText(/^Pause \d\d:\d\d–\d\d:\d\d/)).toBeVisible()
+  await gehen.click()
+  await expect(page.getByRole('button', { name: 'Kommen' })).toBeVisible()
+  // Plan: alle sehen die Team-Woche, Verkauf ohne Recht «planung» teilt nicht ein.
+  await page.getByRole('tab', { name: 'Plan' }).click()
+  await expect(page.getByRole('columnheader', { name: 'Person' })).toBeVisible()
+  await expect(page.getByText('Klick auf ein Feld = einteilen')).toHaveCount(0)
+  await page.getByRole('tab', { name: 'Meine Zeit' }).click()
   expect(await verstoesse(page)).toEqual([])
 
   // Ferien beantragen.

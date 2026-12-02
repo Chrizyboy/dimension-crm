@@ -1,7 +1,7 @@
 /** Fachliche Typen des Moduls «Zeiterfassung» (Entscheid 0059). */
 
-/** Reiter des Bereichs; «team» sieht nur die Zeit-Leitung. */
-export const REITER = ['meine', 'abwesenheiten', 'team'] as const
+/** Reiter des Bereichs; «plan» sehen alle (Chris 2.12.2026), «team» nur die Zeit-Leitung. */
+export const REITER = ['meine', 'plan', 'abwesenheiten', 'team'] as const
 export type ZeitReiter = (typeof REITER)[number]
 
 /** Stand einer Abwesenheit: Antrag, bewilligt (gilt), abgelehnt (zählt nirgends). */
@@ -120,6 +120,10 @@ export interface Zeit {
   start: string
   stopp: string | null
   pause_min: number
+  /** Laufende Pause seit (nur bei laufender Zeit). */
+  pause_seit: string | null
+  /** Gestempelte Pausen mit von/bis; die Summe steht in pause_min. */
+  pausen: { von: string; bis: string }[]
   art: 'arbeit' | 'reise'
   intern: string | null
   projekt_id: string | null
@@ -139,4 +143,59 @@ export interface AbwesenheitEingabe {
   bis: string
   halbtag: boolean
   bemerkung: string
+}
+
+/** Art eines Eintrags im Plan. */
+export type PlanArt = 'projekt' | 'service' | 'posten'
+
+/** Ein Eintrag im Plan: Person an einem Tag auf Projekt, Service-Fall oder internem Posten (`zeit_plan()`). */
+export interface PlanEintrag {
+  art: PlanArt
+  person_id: string
+  tag: string
+  /** Projekt-ID, Service-Fall-ID oder Posten-Schlüssel. */
+  ziel: string
+  nummer?: string | null
+  kunde?: string | null
+  ort?: string | null
+  zeit?: string | null
+  notiz?: string | null
+}
+
+/** Abwesenheit im Plan; fremde ohne Grund («abwesend») und ohne ID. */
+export interface PlanAbwesenheit {
+  id: string | null
+  person_id: string
+  art: string
+  von: string
+  bis: string
+  halbtag: boolean
+  status: AbwesenheitStatus
+}
+
+/** Person im Plan mit Soll und Feiertag je Tag. */
+export interface PlanPerson {
+  id: string
+  name: string
+  kurzzeichen: string | null
+  standort: string | null
+  tage: { tag: string; soll_h: number; feiertag: string | null; frei_h: number }[]
+}
+
+/** Alles, was der Reiter «Plan» für einen Zeitraum lädt. */
+export interface PlanDaten {
+  ich: string
+  /** Darf andere einteilen (Zeit-Leitung oder Recht «planung»). */
+  darf: boolean
+  leitung: boolean
+  personen: PlanPerson[]
+  abwesenheiten: PlanAbwesenheit[]
+  eintraege: PlanEintrag[]
+  posten: Posten[]
+}
+
+/** Auswahl zum Einteilen: laufende Projekte und offene Service-Fälle. */
+export interface PlanAuswahl {
+  projekte: { id: string; nummer: string | null; kunde: string | null; ort: string | null }[]
+  service: { id: string; nummer: string | null; titel: string | null; termin_am: string | null; kunde: string | null }[]
 }
