@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-01
 rollen: administration
 ---
 
@@ -114,6 +114,7 @@ Alles, was man in Dimension Work einstellt, steht hier an einem Ort, in vier Gru
 - Nach dem letzten Arbeitstag schaltet der Server die Person aus und beendet ihre Anmeldung. Die Nachfolge übernimmt offene Offerten, laufende Projekte, offene Service-Fälle, Aufgaben, Mails, Kunden und die Zuständigkeiten; Erledigtes bleibt bei der Person.
 - Neue Leads, Offerten und Service-Fälle teilt die Datenbank nach den Zuständigkeiten zu, nicht die App.
 - Die Datensicherung läuft auf dem Server, auch wenn niemand angemeldet ist, und legt eine Kopie in SharePoint.
+- Klappt eine Sicherung nicht, versucht der Server es nach 30 Minuten von selbst wieder. Die Administration bekommt dazu eine einzige Glocke; erst ein neuer Grund oder ein neuer Ausfall nach einer erfolgreichen Sicherung läutet wieder.
 - Updates der Windows-App kommen von selbst; die Version steht in Mein Konto unter «Diese App».
 
 ## Regeln {#regeln}
@@ -138,6 +139,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 01.12.2026: Die Datensicherung liest grosse Tabellen in Teilen und klappt wieder. Schlägt sie fehl, kommt nur noch eine Glocke statt alle 5 Minuten eine neue; neuer Versuch nach 30 Minuten.
 - 27.11.2026: **Kündigung erfassen** bei der Person: letzter Arbeitstag und Nachfolge. Danach erlischt der Zugang von selbst, die Daten bleiben.
 - 27.11.2026: Alles sieht nur noch die Administration (Chris und Loris). Alle anderen, auch die Geschäftsleitung, sehen nur die Bereiche, die unter **Personen › Bereiche je Person** freigegeben sind; ohne Freigabe nur Mein Tag. Rollen vom 2.11. eingetragen (Andy und José Projektleitung, Filipe Verkauf, Erich Buchhaltung, Davis Innendienst).
 - 19.11.2026: Zuteilung wieder wie im alten CRM (Leads nach Standort der PLZ, Offerten an wer vor Ort war, Richtofferten an Andy); neu **Service-Fälle zuteilen**; falsch zugeteilte Datensätze korrigiert, mit **Korrektur rückgängig machen**.

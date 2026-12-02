@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.25
+
+- Datensicherung repariert: grosse Tabellen werden in Teilen gelesen, die Meldung «statement timeout» ist weg.
+- Schlägt eine Sicherung fehl, kommt nur noch eine Glocke statt alle 5 Minuten; neuer Versuch nach 30 Minuten.
+
 ## 1.3.24
 
 - Fahrzeuge: oben in der Akte «Fahrer zuteilen», «Angaben ändern» und «Archivieren»; unter dem Namen steht, wer fährt.

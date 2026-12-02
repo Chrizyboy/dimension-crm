@@ -20891,13 +20891,20 @@ export type Database = {
         Returns: undefined
       }
       sicherung_sharepoint: { Args: { p_id: string; p_stand: Json }; Returns: undefined }
-      sicherung_tabelle: { Args: { p_tabelle: string }; Returns: Json }
+      sicherung_tabelle: {
+        Args: { p_ab?: number; p_anzahl?: number; p_tabelle: string }
+        Returns: Json
+      }
       sicherung_tabellen: {
         Args: Record<PropertyKey, never>
         Returns: {
           stufe: number
           tabelle: string
         }[]
+      }
+      sicherung_teil: {
+        Args: { p_ab: number; p_anzahl: number; p_tabelle: string }
+        Returns: string
       }
       sicherung_wiederhergestellt: { Args: { p_anzahl: Json; p_id: string; p_person: string }; Returns: undefined }
       sms_anfrage: { Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }; Returns: number }
