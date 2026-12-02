@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
 import * as b from '../services/bestellungen'
+import * as a from '../services/altlager'
 import * as e from '../services/einkauf'
 import * as l from '../services/lager'
 import * as m from '../services/material'
@@ -41,6 +42,10 @@ export const useMaterial = (projektId: string) =>
   useQuery({ queryKey: ['einkauf', 'material', projektId], enabled: an, queryFn: () => m.ladeMaterial(projektId) })
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
+
+/** Gezählte Liste im alten Lager (nicht im neuen Lager gebucht). */
+export const useAltbestand = () =>
+  useQuery({ queryKey: ['einkauf', 'altbestand'], enabled: an, queryFn: a.ladeAltbestand })
 
 export const useLagerorte = () =>
   useQuery({ queryKey: ['einkauf', 'lagerorte'], enabled: an, queryFn: l.ladeLagerorte, staleTime: 30 * 60_000 })

@@ -13195,5 +13195,33 @@
     "projekt": "Projekt",
     "rechnung": "Rechnung",
     "service": "Service"
+  },
+  "altesLager": {
+    "reiterNeu": "Neues Lager",
+    "reiter": "Altes Lager",
+    "hinweis": "Was im alten Lager gezählt wurde. Diese Liste ist nicht im neuen Lager gebucht; was dorthin kommt, wird im Reiter «Neues Lager» mit «Lager buchen» eingeräumt.",
+    "neu": "Gezähltes erfassen",
+    "suche": "Im alten Lager suchen",
+    "leer": "Noch nichts gezählt",
+    "leerText": "Hier steht, was im alten Lager gezählt wurde, getrennt vom neuen Lager.",
+    "ohneTyp": "Ohne Typ",
+    "verkauf": "Verkaufen",
+    "stk": "Stk",
+    "dialogText": "Nur die Liste des alten Lagers. Im neuen Lager ändert sich nichts.",
+    "feld": {
+      "bezeichnung": "Artikel",
+      "hersteller": "Hersteller",
+      "nummer": "Nummer",
+      "typ": "Typ",
+      "menge": "Menge (leer = unklar)",
+      "zustand": "Zustand / Kommentar",
+      "verkauf": "Verkaufen?",
+      "notiz": "Notiz"
+    },
+    "verkaufWahl": {
+      "offen": "Noch offen",
+      "ja": "Ja",
+      "nein": "Nein"
+    }
   }
 }

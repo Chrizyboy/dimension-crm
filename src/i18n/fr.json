@@ -13195,5 +13195,33 @@
     "projekt": "Projet",
     "rechnung": "Facture",
     "service": "Service"
+  },
+  "altesLager": {
+    "reiterNeu": "Nouveau stock",
+    "reiter": "Ancien stock",
+    "hinweis": "Ce qui a été compté dans l'ancien stock. Cette liste n'est pas enregistrée dans le nouveau stock ; ce qui y entre est rangé dans l'onglet «Nouveau stock» avec «Mouvement de stock».",
+    "neu": "Saisir un comptage",
+    "suche": "Chercher dans l'ancien stock",
+    "leer": "Rien compté pour l'instant",
+    "leerText": "Ici figure ce qui a été compté dans l'ancien stock, séparé du nouveau stock.",
+    "ohneTyp": "Sans type",
+    "verkauf": "À vendre",
+    "stk": "pce",
+    "dialogText": "Seulement la liste de l'ancien stock. Rien ne change dans le nouveau stock.",
+    "feld": {
+      "bezeichnung": "Article",
+      "hersteller": "Fabricant",
+      "nummer": "Numéro",
+      "typ": "Type",
+      "menge": "Quantité (vide = incertain)",
+      "zustand": "État / commentaire",
+      "verkauf": "À vendre ?",
+      "notiz": "Note"
+    },
+    "verkaufWahl": {
+      "offen": "Pas encore décidé",
+      "ja": "Oui",
+      "nein": "Non"
+    }
   }
 }

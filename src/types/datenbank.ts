@@ -7475,6 +7475,60 @@ export type Database = {
           },
         ]
       }
+      lager_altbestand: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bezeichnung: string
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          hersteller: string | null
+          id: string
+          menge: number | null
+          notiz: string | null
+          nummer: string | null
+          typ: string | null
+          verkauf: boolean | null
+          zustand: string | null
+        }
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bezeichnung: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          hersteller?: string | null
+          id?: string
+          menge?: number | null
+          notiz?: string | null
+          nummer?: string | null
+          typ?: string | null
+          verkauf?: boolean | null
+          zustand?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bezeichnung?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          hersteller?: string | null
+          id?: string
+          menge?: number | null
+          notiz?: string | null
+          nummer?: string | null
+          typ?: string | null
+          verkauf?: boolean | null
+          zustand?: string | null
+        }
+        Relationships: []
+      }
       lagerbestand: {
         Row: {
           alt_daten: Json | null

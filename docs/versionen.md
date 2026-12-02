@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.28
+
+- Lager: neuer Reiter «Altes Lager» mit der gezählten Liste des alten Lagers (Typ, Hersteller, Nummer, Zustand, Menge). Sie ist bewusst nicht im neuen Lager gebucht; Zeilen ändern oder Gezähltes ergänzen geht direkt dort.
+
 ## 1.3.27
 
 - Oben in Lead, Offerte, Werkvertrag, Projekt, Rechnung und Service-Fall steht die Kette Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service. Jeder Teil öffnet seine Akte mit einem Klick.
