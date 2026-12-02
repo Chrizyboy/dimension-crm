@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
 import { AufgabeKnopf } from '@/components/shared/AufgabeKnopf'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
@@ -120,6 +121,7 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
     <div className="flex flex-col gap-4">
       <header className="flex flex-col gap-3">
         {zurueck}
+        <Auftragskette art="lead" id={g.id} />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1.5">
             <h1 className="text-xl font-semibold text-balance">

@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-02
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : Variantes, validation rabais/marge et chance automatique sont masquées (jamais convenues). La chance se saisit à la main.
 - 20.11.2026 : Relances : filtres moins utilisés (Échue depuis, Montant, Personne) sous **Filtres**, les tuiles à 0 disparaissent. Les documents de l’offre s’ouvrent dans l’aperçu avec ← → et **Envoyer par e-mail**.
 - 19.11.2026 : Relance comme V234 et mieux : personnes avec nombre, montant dès 10'000/25'000/50'000, indicateurs **Échue depuis (Ø)** et **Plus de 180 jours**, par ligne **E-mail de relance** et **Retour à l'offre**. **Clic droit** sur une offre envoyée : **Résultat**, **Acceptée**, **Refusée**, **Reportée**, **Déjà construite**, **E-mail de relance**. Dans le dossier de l’offre **+ Tâche** et **Historique des modifications** (qui a modifié quoi et quand, aussi sur le lead).

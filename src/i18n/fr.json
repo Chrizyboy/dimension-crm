@@ -13185,5 +13185,15 @@
     "keinTreffer": "Aucun article trouvé.",
     "reserviert": "{{menge}} {{einheit}} réservé(s) pour des projets",
     "laedt": "Chargement du stock …"
+  },
+  "kette": {
+    "titel": "Lien de la commande",
+    "kunde": "Client",
+    "lead": "Lead",
+    "offerte": "Offre",
+    "werkvertrag": "Contrat",
+    "projekt": "Projet",
+    "rechnung": "Facture",
+    "service": "Service"
   }
 }

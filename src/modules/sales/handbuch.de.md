@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-02
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -115,6 +115,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: «Anfragen & Leads» heisst in der Seitenleiste wieder **Leads**, wie im alten CRM.
 - 20.11.2026: Über den Listen bleiben Suche, Standort und Person sichtbar; **Quelle** und **Region** liegen hinter **Filter** (die Zahl am Knopf zeigt, wie viele gesetzt sind). **Zurücksetzen** stellt alles auf «alle».
 - 19.11.2026: In der Lead-Akte unter **Kontaktverlauf** neu **Mails aus Outlook laden**: holt alle Mails mit dem Kunden aus deinem Postfach und den Team-Postfächern. Unter **Dateien** zeigt ein Klick die Datei in der App, ✉ schickt sie dem Kunden, **Alle als ZIP** lädt alle.

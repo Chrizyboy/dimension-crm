@@ -34,7 +34,11 @@ export function erstesDatum(akte: Kundenakte): string {
  */
 export function akteZahlen(akte: Kundenakte, nach: Nachverkauf, heute: string): AkteZahlen {
   const mitProjekt = new Set(akte.projekte.map((p) => p.id))
-  const projekte = akte.projekte.reduce((s, p) => s + (p.vertragswert_rappen ?? 0), 0)
+  // Fehlt am Projekt der Vertragswert (z. B. übernommene Daten), zählt der unterschriebene Werkvertrag dazu.
+  const wertAusVertrag = new Map(
+    akte.werkvertraege.filter((w) => w.unterschrieben_am && w.projekt_id).map((w) => [w.projekt_id, w.betrag_rappen]),
+  )
+  const projekte = akte.projekte.reduce((s, p) => s + (p.vertragswert_rappen ?? wertAusVertrag.get(p.id) ?? 0), 0)
   const vertraege = akte.werkvertraege
     .filter((w) => w.unterschrieben_am && !(w.projekt_id && mitProjekt.has(w.projekt_id)))
     .reduce((s, w) => s + (w.betrag_rappen ?? 0), 0)

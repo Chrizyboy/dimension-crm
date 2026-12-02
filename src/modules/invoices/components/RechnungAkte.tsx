@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
@@ -230,6 +231,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
           <Skelett className="h-80" />
         ) : (
           <div className="flex flex-col">
+            <Auftragskette art="rechnung" id={r.id} className="pb-3" />
             <div className="flex flex-wrap items-center gap-1.5 pb-3">
               <Badge ton={statusTon(r)} punkt>
                 {r.ueberfaellig ? t('rechnungen.ueberfaellig') : t(`rechnungen.status.${r.status}`)}

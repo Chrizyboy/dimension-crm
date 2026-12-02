@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-02
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Varianten, Rabatt-/Marge-Freigabe und die automatische Chance sind ausgeblendet (nie so besprochen). Die Chance trägst du von Hand ein.
 - 20.11.2026: Nachfassen: seltene Filter (Fällig seit, Betrag, Person) unter **Filter**, Kacheln mit 0 bleiben weg. Dokumente der Offerte öffnen in der Vorschau mit ← → und **Per Mail senden**.
 - 19.11.2026: Nachfassen wie V234 und besser: Personen mit Anzahl, Betrag ab 10'000/25'000/50'000, Kennzahlen **Ø fällig seit** und **Über 180 Tage**, je Zeile **Nachfass-Mail** und **Zurück zur Offerte**. **Rechtsklick** auf eine versendete Offerte: **Ergebnis**, **Angenommen**, **Abgelehnt**, **Vertagt**, **Bereits verbaut**, **Nachfass-Mail**. In der Offert-Akte **+ Aufgabe** und **Änderungsverlauf** (wer hat wann was geändert, auch am Lead).
