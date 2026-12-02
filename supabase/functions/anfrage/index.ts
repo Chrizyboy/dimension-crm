@@ -1,14 +1,14 @@
 // Edge Function «anfrage»: nimmt Anfragen aus den Formularen der Website entgegen (Offerten-Assistent, Rückruf,
 // Kontakt mit Rückrufwunsch, Rechner-Ergebnis mit Kontaktwunsch) und legt daraus sofort einen Lead an
 // (lead_aus_website: Dubletten, Zuteilung nach Sprache und Region, Herkunft, Dach und Verbrauch). Aufruf von Server zu
-// Server durch die Website nach dem Speichern, ohne Supabase-Login, geschützt durch ANFRAGE_SCHLUESSEL im Kopf
-// «x-anfrage-schluessel». Die Eingangsbestätigung an den Kunden schickt die Website selbst. Vertrag:
+// Server durch die Website nach dem Speichern, ohne Supabase-Login, geschützt durch websiteSchluessel()
+// (ANFRAGE_SCHLUESSEL, sonst STOERUNG_SCHLUESSEL) im Kopf «x-anfrage-schluessel». Die Eingangsbestätigung an den Kunden schickt die Website selbst. Vertrag:
 // docs/website-anfrage.md.
 
 import { antwort, CORS, fehlerAntwort } from '../_shared/antwort.ts'
 import { dienst } from '../_shared/datenbank.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
-import { env } from '../_shared/umgebung.ts'
+import { websiteSchluessel } from '../_shared/umgebung.ts'
 import { webAnfrage } from '../_shared/webanfrage.ts'
 
 declare const Deno: { serve(h: (req: Request) => Promise<Response>): unknown }
@@ -26,7 +26,7 @@ function gleich(a: string, b: string): boolean {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (req.method !== 'POST') return antwort(405, { ok: false, fehler: 'methode' })
-  const schluessel = env('ANFRAGE_SCHLUESSEL')
+  const schluessel = websiteSchluessel()
   if (!schluessel) return antwort(503, { ok: false, fehler: 'nicht_eingerichtet' })
   if (!gleich(req.headers.get('x-anfrage-schluessel') ?? '', schluessel)) {
     return antwort(401, { ok: false, fehler: 'schluessel' })
