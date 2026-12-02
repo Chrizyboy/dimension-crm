@@ -40,6 +40,7 @@ export function PlanZelle({
       ? postenName(e.ziel)
       : [e.zeit, e.nummer, e.kunde, e.ort].filter(Boolean).join(' · ') || t(`zeit.plan.art.${e.art}`)
   const a = feld.abwesenheit
+  const fest = feld.eintraege.filter((e) => !e.vorlaeufig)
   const inhalt = (
     <span className="flex min-h-9 w-full flex-col gap-0.5 text-left">
       {feld.feiertag && <span className={cn('rounded px-1.5 py-1', PLAN_FARBE.feiertag)}>{feld.feiertag}</span>}
@@ -57,8 +58,16 @@ export function PlanZelle({
         </span>
       )}
       {feld.eintraege.map((e) => (
-        <span key={`${e.art}-${e.ziel}`} className={cn('line-clamp-2 rounded px-1.5 py-1', PLAN_FARBE[e.art])}>
+        <span
+          key={`${e.art}-${e.ziel}`}
+          className={cn(
+            'line-clamp-2 rounded px-1.5 py-1',
+            PLAN_FARBE[e.art],
+            e.vorlaeufig && 'border border-dashed border-current',
+          )}
+        >
           {text(e)}
+          {e.vorlaeufig ? ` · ${t('zeit.plan.vorlaeufig')}` : ''}
         </span>
       ))}
       {darf && feld.frei && feld.eintraege.length === 0 && (
@@ -82,7 +91,8 @@ export function PlanZelle({
         <MenueTitel>
           {person.name} · {formatDatum(tag)}
         </MenueTitel>
-        {feld.eintraege.map((e) => (
+        {/* Vorläufige Einsätze ändert die Bauplanung selbst, nicht der Plan. */}
+        {fest.map((e) => (
           <MenueEintrag
             gefahr
             key={`weg-${e.art}-${e.ziel}`}
@@ -94,7 +104,7 @@ export function PlanZelle({
             {t('zeit.plan.entfernen', { text: text(e) })}
           </MenueEintrag>
         ))}
-        {feld.eintraege.length > 0 && <MenueTrenner />}
+        {fest.length > 0 && <MenueTrenner />}
         <MenueEintrag
           onSelect={() => {
             onWahl({ art: 'projekt' })

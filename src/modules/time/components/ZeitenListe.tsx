@@ -7,6 +7,7 @@ import { Skelett } from '@/components/ui/diverses'
 import { formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import { useZeiten } from '../hooks/useZeit'
+import { zeitVermerk } from '../lib/aenderung'
 import { minuten, plusTage, stundenText, zuerich } from '../lib/zeit'
 import type { Posten, Zeit } from '../types'
 
@@ -49,6 +50,7 @@ export function ZeitenListe({
         {zeiten.data.map((z) => {
           const von = zuerich(z.start)
           const fest = Boolean(z.freigegeben_am || z.exportiert_am)
+          const v = zeitVermerk(z)
           return (
             <li key={z.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 text-sm">
               <span className="zahlen w-24 whitespace-nowrap">{formatDatum(von.datum)}</span>
@@ -82,6 +84,20 @@ export function ZeitenListe({
                 >
                   <Pencil />
                 </Button>
+              )}
+              {(v.nachgetragen || v.geaendert) && (
+                <ul className="text-warn basis-full pl-24 text-xs">
+                  {v.nachgetragen && z.nachgetragen_am && (
+                    <li>
+                      {t('zeit.liste.nachgetragen', {
+                        am: `${formatDatum(zuerich(z.nachgetragen_am).datum)} ${zuerich(z.nachgetragen_am).zeit}`,
+                      })}
+                    </li>
+                  )}
+                  {v.verlauf.map((x, i) => (
+                    <li key={i}>{t(`zeit.liste.${x.was}`, { am: x.am, wer: x.wer, vorher: x.vorher })}</li>
+                  ))}
+                </ul>
               )}
             </li>
           )

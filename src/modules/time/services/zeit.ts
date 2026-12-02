@@ -39,7 +39,7 @@ export async function ladeZeiten(person: string, von: string, bis: string): Prom
   const { data, error } = await db()
     .from('zeiten')
     .select(
-      'id, person_id, start, stopp, pause_min, pause_seit, pausen, art, intern, projekt_id, service_fall_id, notiz, freigegeben_am, exportiert_am, projekte(nummer)',
+      'id, person_id, start, stopp, pause_min, pause_seit, pausen, art, intern, projekt_id, service_fall_id, notiz, freigegeben_am, exportiert_am, nachgetragen_am, aenderungen, projekte(nummer)',
     )
     .eq('person_id', person)
     .is('geloescht_am', null)
