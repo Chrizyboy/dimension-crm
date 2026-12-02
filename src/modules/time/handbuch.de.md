@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-02
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -70,6 +70,7 @@ Hier stempelt jede Person ihre Arbeitszeit, sieht Soll, Saldo und Ferienkonto un
 - Welche Abwesenheit eine Bewilligung braucht oder als Ferien zählt, steht in der Auswahlliste «Abwesenheit».
 - Eigene Abwesenheiten lassen sich ändern oder zurückziehen, solange sie nicht begonnen haben; eine geänderte bewilligte wird wieder «beantragt».
 - Zurückgezogene Abwesenheiten und gelöschte Zeiten liegen im Papierkorb und lassen sich wiederherstellen.
+- Der Saldo zählt erst ab Start der Zeiterfassung (1.11.2026). Früher nachgetragene Zeiten stehen in Woche und Kalender; Überstunden davor gehören in den **Übertrag**.
 
 ## Häufige Fragen {#fragen}
 
@@ -87,6 +88,7 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 02.12.2026: Saldo zählt gestempelte Stunden erst ab Start der Zeiterfassung, wie das Soll. Früher nachgetragene Zeiten bleiben sichtbar, ihre Überstunden stehen im **Übertrag**.
 - 01.12.2026: Oben in der Leiste zwischen Glocke und Kurzzeichen steht die **Zeiterfassung**: Klick öffnet die Stempeluhr (**Start**/**Stopp**), läuft eine Zeit, steht sie im Knopf.
 - 01.12.2026: Kalender zeigt die Feiertage je Standort grün mit «FT» und listet sie pro Monat auf, auch im nächsten Jahr; Ferien (blau) und Feiertage sind klar getrennt.
 - 12.11.2026: Standard ist jetzt die 40-Stunden-Woche (8 Stunden pro Tag bei 100 %) und 5 Wochen Ferien.
