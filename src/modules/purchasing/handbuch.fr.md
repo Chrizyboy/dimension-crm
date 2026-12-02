@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-02
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -76,6 +76,14 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 5. À droite, l’**aperçu 3D** du dépôt de Bulle montre où va l’article : avec un code comme « U3 » le niveau exact, sinon toute la zone s’allume. Glisser pour tourner, molette ou deux doigts pour zoomer.
 6. **Inventaire** : saisir le stock compté, seules les différences sont comptabilisées.
 
+### Ancien stock
+
+Ce qui a été compté dans l’ancien stock figure dans l’onglet **Ancien stock** de la page **Stock**, séparé du nouveau stock : sans emplacement ni réservation ; la proposition de commande et le stock du nouveau stock n’en tiennent pas compte.
+
+1. **Stock** (barre latérale), onglet **Ancien stock** : liste par type avec fabricant, numéro, état et quantité (« ? » = quantité encore incertaine).
+2. Cliquer une ligne pour modifier la quantité, l’état, **À vendre ?** ou la note ; **Saisir un comptage** pour ajouter ce qui reste dans l’ancien stock.
+3. Quand un article entre dans le nouveau stock : le ranger dans l’onglet **Nouveau stock** avec **Mouvement de stock**, puis adapter la ligne de l’ancien stock ou **Mettre à la corbeille**.
+
 ### Importer le tableau du stock
 
 1. Onglet **Stock**, **Import**.
@@ -138,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : onglet **Ancien stock** sur la page Stock : la liste comptée de l’ancien stock, séparée du nouveau stock.
 - 01.12.2026 : numéro d’article en rangeant et dans la liste, **symbole d’impression** pour l’étiquette de l’emplacement, liste de matériel de la commande avec stock et sortie, **Corriger le stock** directement là.
 - 01.12.2026 : **Stock** a sa propre entrée dans la barre latérale : chercher, **Mouvement de stock**, liste par zone. Un aperçu 3D montre où va l’article.
 - 30.11.2026 : Stock Bulle : en rangeant, choisir la zone et saisir l’emplacement librement, saisir les nouveaux articles directement, prix d’achat et valeur du stock, import du tableau du stock et de la liste d’inventaire. En saisissant une ligne de matériel, vous voyez ce qui est libre et réservez directement ; **Sortir du stock** à la fin. Emplacement et inventaire sont de nouveau visibles.

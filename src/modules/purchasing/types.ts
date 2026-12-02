@@ -287,3 +287,18 @@ export interface ArtikelTreffer {
 }
 
 export type LagerArt = 'eingang' | 'korrektur' | 'inventur' | 'reservierung' | 'freigabe' | 'entnahme' | 'rueckgabe'
+
+/** Zeile der gezählten Liste im alten Lager (Tabelle «lager_altbestand»), getrennt vom neuen Lager. */
+export interface Altbestand {
+  id: string
+  bezeichnung: string
+  nummer: string | null
+  typ: string | null
+  hersteller: string | null
+  /** leer = Menge noch unklar */
+  menge: number | null
+  zustand: string | null
+  /** leer = noch nicht entschieden */
+  verkauf: boolean | null
+  notiz: string | null
+}
