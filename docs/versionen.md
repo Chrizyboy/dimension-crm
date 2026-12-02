@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.27
+
+- Oben in Lead, Offerte, Werkvertrag, Projekt, Rechnung und Service-Fall steht die Kette Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service. Jeder Teil öffnet seine Akte mit einem Klick.
+- Kundenakte: Werkverträge stehen unter «Geschäfte», «Aufträge total» zählt den unterschriebenen Werkvertrag.
+- Lager hat dieselbe Seitenbreite wie die übrigen Bereiche.
+
 ## 1.3.26
 
 - Glocken und Aufgaben zu Bestellungen, Rapporten, Grossprojekten, Anlagen und Werkverträgen öffnen jetzt den Eintrag.
