@@ -41,8 +41,8 @@ export interface PreiseProps {
 }
 
 /**
- * «Preise» (V59, V61, V80, V89, V226): Preisliste und Archiv mit Einkauf und Marge, Kundenansicht für alle
- * und die Kalkulation. Ohne Recht «preise» ist nur die Kundenansicht da (aus Marge und VK liesse sich der
+ * «Preise» (V59, V61, V80, V89, V226): Kundenansicht für alle (Startansicht, damit vor dem Kunden nichts
+ * Internes erscheint), Preisliste und Archiv mit Einkauf und Marge und die Kalkulation. Ohne Recht «preise» ist nur die Kundenansicht da (aus Marge und VK liesse sich der
  * Einkauf zurückrechnen); die Datenbank liefert dann auch keine Einkaufspreise.
  */
 export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, onAdresse }: PreiseProps) {
@@ -92,7 +92,7 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
     <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('preise.titel')}
-        beschreibung={t(darf ? 'preise.beschreibung' : 'preise.beschreibungKunden')}
+        beschreibung={t(darf && ziel !== 'kunden' ? 'preise.beschreibung' : 'preise.beschreibungKunden')}
         {...(darf && (ziel === 'liste' || ziel === 'aenderungen')
           ? {
               aktionen: (

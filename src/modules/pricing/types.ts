@@ -2,13 +2,17 @@
 
 export type PreisAnsicht = 'liste' | 'aenderungen' | 'kalkulation' | 'regeln' | 'kunden' | 'archiv'
 
-/** Reiter in der Reihenfolge der Oberfläche. Nur «kunden» ist ohne das Recht «preise» sichtbar. */
+/**
+ * Reiter in der Reihenfolge der Oberfläche. «kunden» steht vorne und ist die Startansicht, weil die Preise oft
+ * vor dem Kunden geöffnet werden (Chris 2.12.2026); Einkauf und Marge erst auf Klick. Nur «kunden» ist ohne
+ * das Recht «preise» sichtbar.
+ */
 export const PREIS_ANSICHTEN: readonly PreisAnsicht[] = [
+  'kunden',
   'liste',
   'aenderungen',
   'kalkulation',
   'regeln',
-  'kunden',
   'archiv',
 ]
 
