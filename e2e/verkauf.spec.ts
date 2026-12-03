@@ -118,5 +118,5 @@ test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verst√
   await reiter.filter({ hasText: 'Leads' }).click()
   await expect(page.getByText('Nach Stand').first()).toBeVisible()
   // Gekauft und gefunden als Kn√∂pfe mit Zahl.
-  await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /Gekauft/ })).toBeVisible()
+  await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /^Gekauft \d/ })).toBeVisible()
 })
