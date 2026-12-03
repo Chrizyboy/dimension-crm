@@ -6,10 +6,17 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.31
+## 1.3.32
 
 - Leads: Reiter wieder wie im alten CRM: Leads, Route, Kalender, Monatsbericht.
 - Über der Liste Knöpfe mit Anzahl: Muri/Bulle, Gekauft/Gefunden und jede Person. Ein Klick filtert.
+
+## 1.3.31
+
+- Zeiterfassung: Start je Person (**Zeiterfassung ab** in der Personal-Akte), Abwesenheit **Berufsschule** (zählt als gearbeitet).
+- Plan zeigt auch vorläufig geplante Einsätze der Bauplanung (gestrichelt).
+- **Zeit nachtragen** mit Knöpfen (Heute/Gestern, Pause, Wofür); nachgetragene und später geänderte Zeiten stehen mit alter Zeit, wann und wer in der Woche.
+- Woche zeigt je Tag Kommen – Gehen und Pause.
 
 ## 1.3.30
 

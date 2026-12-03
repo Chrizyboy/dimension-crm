@@ -9520,6 +9520,7 @@ export type Database = {
           erstellt_am: string
           erstellt_von: string | null
           ferientage: number | null
+          zeit_ab: string | null
           funktion: string | null
           geaendert_am: string
           geburtsdatum: string | null
@@ -9564,6 +9565,7 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           ferientage?: number | null
+          zeit_ab?: string | null
           funktion?: string | null
           geaendert_am?: string
           geburtsdatum?: string | null
@@ -9607,6 +9609,7 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           ferientage?: number | null
+          zeit_ab?: string | null
           funktion?: string | null
           geaendert_am?: string
           geburtsdatum?: string | null
@@ -15751,6 +15754,9 @@ export type Database = {
           notiz: string | null
           pause_min: number
           pause_seit: string | null
+          nachgetragen_am: string | null
+          nachgetragen_von: string | null
+          aenderungen: Json
           pausen: Json
           person_id: string
           projekt_id: string | null
@@ -15778,6 +15784,9 @@ export type Database = {
           notiz?: string | null
           pause_min?: number
           pause_seit?: string | null
+          nachgetragen_am?: string | null
+          nachgetragen_von?: string | null
+          aenderungen?: Json
           pausen?: Json
           person_id: string
           projekt_id?: string | null
@@ -15804,6 +15813,9 @@ export type Database = {
           notiz?: string | null
           pause_min?: number
           pause_seit?: string | null
+          nachgetragen_am?: string | null
+          nachgetragen_von?: string | null
+          aenderungen?: Json
           pausen?: Json
           person_id?: string
           projekt_id?: string | null

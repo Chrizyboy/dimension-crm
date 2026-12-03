@@ -31,7 +31,7 @@ export function MeineZeit({
   onPerson: (p: string) => void
 }) {
   const { t } = useTranslation()
-  const [dialog, setDialog] = useState<Zeit | 'neu' | null>(null)
+  const [dialog, setDialog] = useState<Zeit | { tag: string } | null>(null)
   const person = daten.personen.find((p) => p.id === personId) ?? daten.personen[0]
   if (!person) return null
   const eigene = person.id === daten.ich
@@ -76,7 +76,7 @@ export function MeineZeit({
         <Button
           variant="secondary"
           onClick={() => {
-            setDialog('neu')
+            setDialog({ tag: '' })
           }}
         >
           <Plus />
@@ -94,14 +94,22 @@ export function MeineZeit({
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-4">
-          <WocheTabelle personId={person.id} montag={montag} />
+          <WocheTabelle
+            personId={person.id}
+            montag={montag}
+            onBearbeiten={setDialog}
+            onNachtragen={(tag) => {
+              setDialog({ tag })
+            }}
+          />
           <ZeitenListe personId={person.id} montag={montag} posten={daten.posten} onBearbeiten={setDialog} />
         </div>
       </div>
       {dialog && (
         <ZeitDialog
           personId={person.id}
-          zeit={dialog === 'neu' ? null : dialog}
+          zeit={'id' in dialog ? dialog : null}
+          {...('id' in dialog || !dialog.tag ? {} : { tag: dialog.tag })}
           posten={daten.posten}
           onSchliessen={() => {
             setDialog(null)
