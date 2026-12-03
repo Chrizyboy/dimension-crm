@@ -92,14 +92,16 @@ function FirmaKarte({ firma }: { firma: Firma }) {
   )
 }
 
-/** Mahnfrist und Stundensatz für Service-Rechnungen (Einstellung «finanzen»). */
+/** Mahnfrist, Stundensatz für Service-Rechnungen und Beleg-Adresse von AbaNinja (Einstellung «finanzen»). */
 function RechnungsEinstellungen() {
   const { t } = useTranslation()
   const e = useFinanzEinstellungen()
   const { laeuft, aus } = useAktion()
   const [frist, setFrist] = useState(String(e.mahnfrist_tage))
   const [satz, setSatz] = useState(formatChf(e.service_stundensatz_rappen))
+  const [beleg, setBeleg] = useState(e.eingang?.abaninja_mail ?? '')
   const rappen = parseChf(satz)
+  const belegOk = !beleg.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(beleg.trim())
   return (
     <Karte>
       <KarteKopf>
@@ -136,10 +138,26 @@ function RechnungsEinstellungen() {
             }}
           />
         </Feld>
+        <Feld
+          id="einst-abaninja-mail"
+          label={t('rechnungen.einstellungen.abaninjaMail')}
+          hinweis={t('rechnungen.einstellungen.abaninjaMailHinweis')}
+          {...(belegOk ? {} : { fehler: t('rechnungen.einstellungen.abaninjaMailFalsch') })}
+          className="sm:col-span-2"
+        >
+          <Input
+            id="einst-abaninja-mail"
+            type="email"
+            value={beleg}
+            onChange={(x) => {
+              setBeleg(x.target.value)
+            }}
+          />
+        </Feld>
         <div className="flex justify-end sm:col-span-2">
           <Button
             laedt={laeuft}
-            disabled={!rappen || !(Number(frist) >= 1)}
+            disabled={!rappen || !(Number(frist) >= 1) || !belegOk}
             onClick={() =>
               void aus(
                 () =>
@@ -147,6 +165,7 @@ function RechnungsEinstellungen() {
                     ...e,
                     mahnfrist_tage: Number(frist),
                     service_stundensatz_rappen: rappen ?? e.service_stundensatz_rappen,
+                    eingang: { ...e.eingang, abaninja_mail: beleg.trim() || null },
                   }),
                 {
                   de: 'Gespeichert',
@@ -176,7 +195,9 @@ export function Firmen() {
         {firmen.data.map((f) => (
           <FirmaKarte key={`${f.id}${f.iban ?? ''}${f.name}`} firma={f} />
         ))}
-        <RechnungsEinstellungen key={`${String(e.mahnfrist_tage)}-${String(e.service_stundensatz_rappen)}`} />
+        <RechnungsEinstellungen
+          key={`${String(e.mahnfrist_tage)}-${String(e.service_stundensatz_rappen)}-${e.eingang?.abaninja_mail ?? ''}`}
+        />
       </div>
     </NurAdministration>
   )

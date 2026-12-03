@@ -119,7 +119,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 - Chaque lundi, Dimension Work prépare les relances ; elles ne partent qu’après validation.
 - Les nouvelles factures reprennent l’adresse de facturation, l’e-mail de facturation et le délai de paiement du client.
 - Dimension Work classe les factures déposées en quelques minutes dans SharePoint : **Administration › Compta › factures <année>**, année de la période de prestation (l’impôt sur les véhicules 2027 va dans 2027, même si la facture date de 2026). Si le nom ou l’année est corrigé plus tard, il renomme ou déplace le fichier.
-- Après la validation, le PDF part vers AbaNinja dès qu’une adresse pour les justificatifs (p. ex. DeepBox) est saisie dans les réglages financiers. Quand la facture revient avec la synchronisation, Dimension Work la relie par numéro et montant au lieu de la créer deux fois.
+- Après la validation, le PDF part vers AbaNinja dès qu’une adresse figure dans Réglages › **Sociétés et banque**, champ **Adresse justificatifs AbaNinja (DeepBox)**. Quand la facture revient avec la synchronisation, Dimension Work la relie par numéro et montant au lieu de la créer deux fois.
 - **Synchroniser AbaNinja** (chaque nuit et sur clic) reprend aussi les factures émises directement dans AbaNinja, avec numéro, montant et état de paiement. Le client est trouvé par le lien avec AbaNinja ou le même numéro client, le projet par le numéro de projet dans le titre. Les brouillons d’AbaNinja ne sont pas repris. Aucune automatisation ne démarre pour ces factures ; les rappels restent dans AbaNinja.
 
 ## Règles {#regeln}
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 03.12.2026 : nouveau champ **Adresse justificatifs AbaNinja (DeepBox)** dans Réglages › Sociétés et banque. Les factures fournisseurs validées y partent en PDF.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Filtres comme V234 : **Tous · Muri · Bulle** et **Planifiées · Émises · En retard · Payées** (cliquer à nouveau affiche tout). Finances est de nouveau une entrée propre, les frais sont sous Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: glisser les factures fournisseurs en PDF : Dimension Work les lit, nomme le fichier, le classe dans Compta, signale les régularisations et les envoie en validation à Erich ou Chris.
