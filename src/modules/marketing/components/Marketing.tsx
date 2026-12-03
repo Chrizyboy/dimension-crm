@@ -4,6 +4,7 @@ import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
+import { SOCIAL_BOARD } from '../lib/zusaetze'
 import { ANSICHTEN, REITER_V234, type Ansicht, type ZielFilter } from '../types'
 import { Anschreiben } from './Anschreiben'
 import { Kalender } from './Kalender'
@@ -12,7 +13,9 @@ import { KampagnenListe } from './KampagnenListe'
 import { Mediathek } from './Mediathek'
 import { Empfehlungen } from './Empfehlungen'
 import { NewsletterSeite } from './NewsletterSeite'
+import { NewsletterV234 } from './NewsletterV234'
 import { Social } from './Social'
+import { SocialV234 } from './SocialV234'
 import { Uebersicht } from './Uebersicht'
 import { Vorlagen } from './Vorlagen'
 
@@ -50,8 +53,8 @@ export default function Marketing({
     kampagnen: <KampagnenListe onOeffnen={onKampagne} />,
     messen: <KampagnenListe nurMessen onOeffnen={onKampagne} />,
     anschreiben: <Anschreiben {...(anlage ? { anlage } : {})} />,
-    social: <Social />,
-    newsletter: <NewsletterSeite />,
+    social: SOCIAL_BOARD ? <Social /> : <SocialV234 />,
+    newsletter: SOCIAL_BOARD ? <NewsletterSeite /> : <NewsletterV234 onAnsicht={onAnsicht} />,
     empfehlungen: <Empfehlungen />,
     mediathek: <Mediathek />,
     vorlagen: <Vorlagen />,

@@ -50,17 +50,17 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 
 ### Einen Social-Media-Post planen
 
-1. Reiter **Social Media**: **Idee festhalten** für später oder neuer Post mit Thema, Netzwerken und Sprache.
-2. Texte je Netzwerk prüfen, Bild aus der **Mediathek**, als eigenes Foto oder aus Canva.
+1. Reiter **Social Media**: links **Beitrag erstellen** mit Thema, Woher kommt die Idee (z. B. verbaute Anlage), Netzwerken und Sprache. Rechts stehen **Geplant**, **Entwürfe** und **Vergangene**; ein Klick lädt den Beitrag links, **Neuen Beitrag beginnen** leert das Formular.
+2. Texte mit **Mit KI schreiben** vorschlagen lassen und je Netzwerk prüfen, Bild als eigenes Foto oder aus Canva. Kundennamen und Adressen kommen nie in einen Post.
 3. **Zur Freigabe senden**. Die Administration setzt Datum und Zeit und gibt mit **Freigeben und planen** frei; **Jetzt veröffentlichen** sofort.
 4. Ohne Verbindung zum Netzwerk kommt zur geplanten Zeit die Glocke: von Hand posten und **Gepostet** klicken.
 
 ### Einen Newsletter senden
 
-1. Reiter **Newsletter**, neuer Newsletter: Thema, Kampagne, Zielgruppe, geplantes Datum, Text, Prüfung, Senden.
+1. Reiter **Newsletter**: oben Adressen, Versendbar, Ohne Versandgrund, Gesperrt und Letzter Versand, darunter **Zu erledigen** und die **Segmente** (Bestandskunden, Batteriekunden, Kunden ohne Batterie, Kunden ohne Wallbox, Interessenten, Deutschschweiz, Romandie). **Newsletter an dieses Segment** oder **Neuer Newsletter**: Thema, Kampagne, Zielgruppe, geplantes Datum, Text, Prüfung, Senden.
    Vorher **Testmail an mich**: je Sprache eine Mail an dich, so wie sie beim Kunden ankommt.
 2. Gesendet wird nur an Kunden oder an Personen mit Einwilligung. Danach siehst du Geöffnet, Geklickt und Abgemeldet.
-3. Einen guten Newsletter mit **Als Vorlage verwenden** wiederverwenden.
+3. Einen guten Newsletter mit **Als Vorlage verwenden** wiederverwenden. Einen Entwurf **Öffnen** oder mit dem Papierkorb-Knopf löschen.
 
 ### Werbe-Rechnungen einer Kampagne zuordnen
 
@@ -110,6 +110,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 ## Neu {#neu}
 
 - 03.12.2026: Reiter wie im alten CRM: **Kunden anschreiben**, **Social Media**, **Newsletter**. Die übrigen Ansichten sind ausgeblendet.
+- 03.12.2026: Social Media und Newsletter aufgebaut wie im alten CRM: Beitrag direkt auf der Seite erstellen mit Geplant/Entwürfe/Vergangene; Newsletter mit Kennzahlen, Zu erledigen und Segmenten.
 - 20.11.2026: In «Heute zu tun» springt der Pfeil bei Rechnungen, die nach Werbung aussehen, direkt zu **Kosten zuordnen**.
 - 19.11.2026: Newsletter: **Testmail an mich** schickt dir je Sprache eine Testmail (Anrede mit deinem Namen, Abmelde-Link ohne Wirkung).
 - 03.11.2026: Übersicht mit «Heute zu tun», Kalender, Kampagnen mit Ergebnis, Messen mit Lead-Erfassung am Handy, Social-Media-Board mit Freigabe, Mediathek, gespeicherte Zielgruppen, Werbe-Pause, Öffnungen und Klicks.

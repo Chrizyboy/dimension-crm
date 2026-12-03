@@ -62,8 +62,11 @@ export function PostEditor({
   post,
   vorlage,
   onSchliessen,
+  inline = false,
 }: {
   post: SocialPost | null
+  /** Wie V234: direkt auf der Seite statt als Seitenpanel. */
+  inline?: boolean
   /** Startwerte für einen neuen Post (z. B. Status «idee» oder Thema des Monats). */
   vorlage?: Partial<SocialPost>
   onSchliessen: () => void
@@ -105,6 +108,257 @@ export function PostEditor({
     if (id && (await aus(() => f(id).then(() => true), text))) onSchliessen()
   }
 
+  const fuss = (
+    <div className="flex w-full flex-wrap justify-end gap-2">
+      {p.id && ['idee', 'entwurf'].includes(p.status) && (
+        <Button
+          variant="ghost"
+          disabled={laeuft}
+          onClick={() => void status(postPapierkorb, { de: 'Im Papierkorb', fr: 'Dans la corbeille' })}
+        >
+          <Trash2 />
+          {t('marketing.post.papierkorb')}
+        </Button>
+      )}
+      {p.id && ['entwurf', 'fehler'].includes(p.status) && (
+        <Button
+          variant="ghost"
+          disabled={laeuft}
+          onClick={() => void status(erledigt, { de: 'Abgelegt', fr: 'Classé' })}
+        >
+          <CheckCheck />
+          {t('marketing.post.erledigt')}
+        </Button>
+      )}
+      {post && p.status === 'geplant' && p.details.von_hand && (
+        <Button
+          disabled={laeuft}
+          onClick={() => {
+            setVonHand(true)
+          }}
+        >
+          <CheckCheck />
+          {t('werbung.social.gepostet')}
+        </Button>
+      )}
+      {['geplant', 'fehler', 'zur_freigabe'].includes(p.status) && (
+        <Button
+          variant="secondary"
+          disabled={laeuft}
+          onClick={() => void status(zurueckziehen, { de: 'Zurückgezogen', fr: 'Retiré' })}
+        >
+          <Undo2 />
+          {t('marketing.post.zurueckziehen')}
+        </Button>
+      )}
+      {!fest && (
+        <>
+          <Button
+            variant="secondary"
+            disabled={laeuft}
+            onClick={() =>
+              void sichern().then((id) => {
+                if (id) onSchliessen()
+              })
+            }
+          >
+            <Save />
+            {t('marketing.post.speichern')}
+          </Button>
+          {admin ? (
+            <>
+              <Button variant="secondary" disabled={laeuft} onClick={() => void planen(true)}>
+                <Rocket />
+                {t('marketing.post.jetzt')}
+              </Button>
+              <Button laedt={laeuft} onClick={() => void planen(false)}>
+                {t('marketing.post.planen')}
+              </Button>
+            </>
+          ) : (
+            p.status !== 'zur_freigabe' && (
+              <Button
+                laedt={laeuft}
+                onClick={() =>
+                  void sichern().then((id) => {
+                    if (id) void status(zurFreigabe, { de: 'Zur Freigabe gesendet', fr: 'Envoyé pour validation' })
+                  })
+                }
+              >
+                <Send />
+                {t('werbung.social.zurFreigabe')}
+              </Button>
+            )
+          )}
+        </>
+      )}
+    </div>
+  )
+  const inhalt = (
+    <div className="flex flex-col gap-4">
+      {Object.entries(p.ergebnis).length > 0 && (
+        <ul className="flex flex-wrap gap-2">
+          {Object.entries(p.ergebnis).map(([n, e]) => (
+            <li key={n}>
+              {e.ok && e.url ? (
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-primary inline-flex items-center gap-1 text-sm underline"
+                >
+                  {t(`marketing.netzwerk.${n}`)} <ExternalLink className="size-3.5" />
+                </a>
+              ) : (
+                <span className={`text-sm ${e.ok ? 'text-ok' : 'text-bad'}`}>
+                  {t(`marketing.netzwerk.${n}`)}:{' '}
+                  {e.ok
+                    ? t('marketing.post.status.veroeffentlicht')
+                    : t(postFehlerSchluessel(e.fehler), { code: e.fehler ?? '' })}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Feld id="post-kampagne" label={t('werbung.kampagne.gehoertZu')}>
+          <KampagneWahl
+            id="post-kampagne"
+            wert={p.kampagne_id}
+            onWert={(k) => {
+              aendern({ kampagne_id: k })
+            }}
+          />
+        </Feld>
+        <Feld id="post-thema" label={t('marketing.post.thema')}>
+          <Input
+            id="post-thema"
+            list="post-themen"
+            readOnly={fest}
+            value={p.thema ?? ''}
+            onChange={(e) => {
+              aendern({ thema: e.target.value })
+            }}
+          />
+          <datalist id="post-themen">
+            {(vorlagen.data?.social.themen ?? []).map((th) => (
+              <option key={th} value={th} />
+            ))}
+          </datalist>
+        </Feld>
+        <Feld id="post-sprache" label={t('marketing.post.sprache')}>
+          <Auswahl
+            id="post-sprache"
+            value={p.sprache ?? 'de'}
+            disabled={fest}
+            onValueChange={(s) => {
+              aendern({ sprache: s as PostSprache })
+            }}
+            optionen={(['de', 'fr', 'de_fr'] as const).map((s) => ({
+              wert: s,
+              text: t(`marketing.post.spracheWert.${s}`),
+            }))}
+          />
+        </Feld>
+      </div>
+      <PostQuelle
+        details={p.details}
+        fest={fest}
+        sprache={sprache}
+        onWahl={(details, idee) => {
+          aendern({ details, ...(idee ? { idee } : {}) })
+        }}
+      />
+      <Feld id="post-idee" label={t('marketing.post.idee')}>
+        <Textarea
+          id="post-idee"
+          rows={2}
+          readOnly={fest}
+          value={p.idee ?? ''}
+          onChange={(e) => {
+            aendern({ idee: e.target.value })
+          }}
+        />
+      </Feld>
+      <Filterchips
+        beschriftung={t('marketing.post.netzwerke')}
+        optionen={NETZWERKE.map((n) => ({ wert: n, text: t(`marketing.netzwerk.${n}`) }))}
+        gewaehlt={p.netzwerke}
+        onChange={(n) => {
+          if (!fest) aendern({ netzwerke: n as Netzwerk[] })
+        }}
+      />
+      <PostBild
+        post={p}
+        fest={fest}
+        braucheId={() => (p.id ? Promise.resolve(p.id) : sichern())}
+        onAenderung={aendern}
+      />
+      <PostTexte
+        post={p}
+        regeln={vorlagen.data?.social.regeln ?? {}}
+        fest={fest}
+        onTexte={(texte) => {
+          aendern({ texte })
+        }}
+      />
+      {!fest && (
+        <div className="grid gap-3 sm:grid-cols-2">
+          <Feld id="post-datum" label={t('marketing.post.datum')}>
+            <Input
+              id="post-datum"
+              type="date"
+              value={plan.datum}
+              onChange={(e) => {
+                setPlan({ ...plan, datum: e.target.value })
+              }}
+            />
+          </Feld>
+          <Feld id="post-zeit" label={t('marketing.post.zeit')}>
+            <Input
+              id="post-zeit"
+              type="time"
+              value={plan.zeit}
+              onChange={(e) => {
+                setPlan({ ...plan, zeit: e.target.value })
+              }}
+            />
+          </Feld>
+        </div>
+      )}
+    </div>
+  )
+  const vonHandDialog = (
+    <>
+      {vonHand && post && (
+        <GepostetDialog
+          post={post}
+          onSchliessen={() => {
+            setVonHand(false)
+            onSchliessen()
+          }}
+        />
+      )}
+    </>
+  )
+  if (inline)
+    return (
+      <section className="glas flex flex-col gap-4 rounded-xl p-4" aria-label={t('werbung.social.v234.erstellen')}>
+        <h2 className="font-display text-base font-semibold">
+          {p.id ? t('marketing.post.bearbeiten') : t('werbung.social.v234.erstellen')}
+          {p.id && (
+            <span className="text-muted-foreground ml-2 text-xs font-normal">
+              {t(`marketing.post.status.${p.status}`)}
+            </span>
+          )}
+        </h2>
+        {inhalt}
+        {fuss}
+        {vonHandDialog}
+      </section>
+    )
+
   return (
     <Dialog
       open
@@ -117,237 +371,11 @@ export function PostEditor({
         breite="breit"
         titel={p.id ? t('marketing.post.bearbeiten') : t('marketing.post.neu')}
         beschreibung={t(`marketing.post.status.${p.status}`)}
-        fuss={
-          <div className="flex w-full flex-wrap justify-end gap-2">
-            {p.id && ['idee', 'entwurf'].includes(p.status) && (
-              <Button
-                variant="ghost"
-                disabled={laeuft}
-                onClick={() => void status(postPapierkorb, { de: 'Im Papierkorb', fr: 'Dans la corbeille' })}
-              >
-                <Trash2 />
-                {t('marketing.post.papierkorb')}
-              </Button>
-            )}
-            {p.id && ['entwurf', 'fehler'].includes(p.status) && (
-              <Button
-                variant="ghost"
-                disabled={laeuft}
-                onClick={() => void status(erledigt, { de: 'Abgelegt', fr: 'Classé' })}
-              >
-                <CheckCheck />
-                {t('marketing.post.erledigt')}
-              </Button>
-            )}
-            {post && p.status === 'geplant' && p.details.von_hand && (
-              <Button
-                disabled={laeuft}
-                onClick={() => {
-                  setVonHand(true)
-                }}
-              >
-                <CheckCheck />
-                {t('werbung.social.gepostet')}
-              </Button>
-            )}
-            {['geplant', 'fehler', 'zur_freigabe'].includes(p.status) && (
-              <Button
-                variant="secondary"
-                disabled={laeuft}
-                onClick={() => void status(zurueckziehen, { de: 'Zurückgezogen', fr: 'Retiré' })}
-              >
-                <Undo2 />
-                {t('marketing.post.zurueckziehen')}
-              </Button>
-            )}
-            {!fest && (
-              <>
-                <Button
-                  variant="secondary"
-                  disabled={laeuft}
-                  onClick={() =>
-                    void sichern().then((id) => {
-                      if (id) onSchliessen()
-                    })
-                  }
-                >
-                  <Save />
-                  {t('marketing.post.speichern')}
-                </Button>
-                {admin ? (
-                  <>
-                    <Button variant="secondary" disabled={laeuft} onClick={() => void planen(true)}>
-                      <Rocket />
-                      {t('marketing.post.jetzt')}
-                    </Button>
-                    <Button laedt={laeuft} onClick={() => void planen(false)}>
-                      {t('marketing.post.planen')}
-                    </Button>
-                  </>
-                ) : (
-                  p.status !== 'zur_freigabe' && (
-                    <Button
-                      laedt={laeuft}
-                      onClick={() =>
-                        void sichern().then((id) => {
-                          if (id)
-                            void status(zurFreigabe, { de: 'Zur Freigabe gesendet', fr: 'Envoyé pour validation' })
-                        })
-                      }
-                    >
-                      <Send />
-                      {t('werbung.social.zurFreigabe')}
-                    </Button>
-                  )
-                )}
-              </>
-            )}
-          </div>
-        }
+        fuss={fuss}
       >
-        <div className="flex flex-col gap-4">
-          {Object.entries(p.ergebnis).length > 0 && (
-            <ul className="flex flex-wrap gap-2">
-              {Object.entries(p.ergebnis).map(([n, e]) => (
-                <li key={n}>
-                  {e.ok && e.url ? (
-                    <a
-                      href={e.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-primary inline-flex items-center gap-1 text-sm underline"
-                    >
-                      {t(`marketing.netzwerk.${n}`)} <ExternalLink className="size-3.5" />
-                    </a>
-                  ) : (
-                    <span className={`text-sm ${e.ok ? 'text-ok' : 'text-bad'}`}>
-                      {t(`marketing.netzwerk.${n}`)}:{' '}
-                      {e.ok
-                        ? t('marketing.post.status.veroeffentlicht')
-                        : t(postFehlerSchluessel(e.fehler), { code: e.fehler ?? '' })}
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-          <div className="grid gap-3 sm:grid-cols-2">
-            <Feld id="post-kampagne" label={t('werbung.kampagne.gehoertZu')}>
-              <KampagneWahl
-                id="post-kampagne"
-                wert={p.kampagne_id}
-                onWert={(k) => {
-                  aendern({ kampagne_id: k })
-                }}
-              />
-            </Feld>
-            <Feld id="post-thema" label={t('marketing.post.thema')}>
-              <Input
-                id="post-thema"
-                list="post-themen"
-                readOnly={fest}
-                value={p.thema ?? ''}
-                onChange={(e) => {
-                  aendern({ thema: e.target.value })
-                }}
-              />
-              <datalist id="post-themen">
-                {(vorlagen.data?.social.themen ?? []).map((th) => (
-                  <option key={th} value={th} />
-                ))}
-              </datalist>
-            </Feld>
-            <Feld id="post-sprache" label={t('marketing.post.sprache')}>
-              <Auswahl
-                id="post-sprache"
-                value={p.sprache ?? 'de'}
-                disabled={fest}
-                onValueChange={(s) => {
-                  aendern({ sprache: s as PostSprache })
-                }}
-                optionen={(['de', 'fr', 'de_fr'] as const).map((s) => ({
-                  wert: s,
-                  text: t(`marketing.post.spracheWert.${s}`),
-                }))}
-              />
-            </Feld>
-          </div>
-          <PostQuelle
-            details={p.details}
-            fest={fest}
-            sprache={sprache}
-            onWahl={(details, idee) => {
-              aendern({ details, ...(idee ? { idee } : {}) })
-            }}
-          />
-          <Feld id="post-idee" label={t('marketing.post.idee')}>
-            <Textarea
-              id="post-idee"
-              rows={2}
-              readOnly={fest}
-              value={p.idee ?? ''}
-              onChange={(e) => {
-                aendern({ idee: e.target.value })
-              }}
-            />
-          </Feld>
-          <Filterchips
-            beschriftung={t('marketing.post.netzwerke')}
-            optionen={NETZWERKE.map((n) => ({ wert: n, text: t(`marketing.netzwerk.${n}`) }))}
-            gewaehlt={p.netzwerke}
-            onChange={(n) => {
-              if (!fest) aendern({ netzwerke: n as Netzwerk[] })
-            }}
-          />
-          <PostBild
-            post={p}
-            fest={fest}
-            braucheId={() => (p.id ? Promise.resolve(p.id) : sichern())}
-            onAenderung={aendern}
-          />
-          <PostTexte
-            post={p}
-            regeln={vorlagen.data?.social.regeln ?? {}}
-            fest={fest}
-            onTexte={(texte) => {
-              aendern({ texte })
-            }}
-          />
-          {!fest && (
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Feld id="post-datum" label={t('marketing.post.datum')}>
-                <Input
-                  id="post-datum"
-                  type="date"
-                  value={plan.datum}
-                  onChange={(e) => {
-                    setPlan({ ...plan, datum: e.target.value })
-                  }}
-                />
-              </Feld>
-              <Feld id="post-zeit" label={t('marketing.post.zeit')}>
-                <Input
-                  id="post-zeit"
-                  type="time"
-                  value={plan.zeit}
-                  onChange={(e) => {
-                    setPlan({ ...plan, zeit: e.target.value })
-                  }}
-                />
-              </Feld>
-            </div>
-          )}
-        </div>
+        {inhalt}
       </DialogInhalt>
-      {vonHand && post && (
-        <GepostetDialog
-          post={post}
-          onSchliessen={() => {
-            setVonHand(false)
-            onSchliessen()
-          }}
-        />
-      )}
+      {vonHandDialog}
     </Dialog>
   )
 }

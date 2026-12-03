@@ -12962,13 +12962,96 @@
       "gepostet": "Gepostet",
       "gepostetTitel": "Von Hand gepostet",
       "gepostetInfo": "Links zu den Beiträgen eintragen (freiwillig). Der Post gilt danach als veröffentlicht.",
-      "linkHinweis": "Link zum Beitrag"
+      "linkHinweis": "Link zum Beitrag",
+      "v234": {
+        "hinweis": "1. Thema wählen und Text schreiben lassen · 2. Bild in Canva gestalten · 3. einplanen. Kundennamen und Adressen kommen nie in einen Post.",
+        "erstellen": "Beitrag erstellen",
+        "neu": "Neuen Beitrag beginnen",
+        "aktualisieren": "Aktualisieren",
+        "geplant": "Geplant",
+        "entwuerfe": "Entwürfe",
+        "vergangen": "Vergangene",
+        "leer": {
+          "geplant": "Nichts geplant.",
+          "entwuerfe": "Keine Entwürfe.",
+          "vergangen": "Noch nichts veröffentlicht."
+        }
+      }
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} geöffnet · {{geklickt}} geklickt · {{abgemeldet}} abgemeldet · {{leads}} Leads",
       "geplant": "Geplant für {{wann}}",
       "geplantFeld": "Geplant für",
-      "geplantHinweis": "Erscheint im Kalender; gesendet wird erst mit Klick."
+      "geplantHinweis": "Erscheint im Kalender; gesendet wird erst mit Klick.",
+      "v234": {
+        "hinweis": "Zielgruppen, Versandgrund und Newsletter an einem Ort, zweisprachig für Muri und Bulle.",
+        "kachel": {
+          "adressen": "Adressen",
+          "versendbar": "Versendbar",
+          "ohne": "Ohne Versandgrund",
+          "gesperrt": "Gesperrt",
+          "letzter": "Letzter Versand"
+        },
+        "kachelText": {
+          "adressen": "mit gültiger E-Mail",
+          "ohne": "Einwilligung fehlt",
+          "gesperrt": "abgemeldet / keine Werbung"
+        },
+        "nochKeiner": "noch keiner",
+        "zuTun": "Zu erledigen",
+        "ohneVersandgrund": "{{anzahl}} Adressen ohne Versandgrund. Sie werden erst angeschrieben, wenn eine Einwilligung erfasst ist.",
+        "ansehen": "Ansehen",
+        "entwurfOffen": "Entwurf «{{thema}}» ist noch nicht versendet.",
+        "weiter": "Weiter bearbeiten",
+        "segmente": "Segmente",
+        "segmenteHinweis": "Gezählt werden nur Adressen mit Versandgrund; jede Adresse zählt einmal.",
+        "versendbar": "versendbar",
+        "plusOhne": "+{{anzahl}} ohne Versandgrund",
+        "anSegment": "Newsletter an dieses Segment",
+        "kontakte": "Kontakte ansehen",
+        "alle": "Alle",
+        "empfaenger": "{{anzahl}} Empfänger",
+        "oeffnen": "Öffnen",
+        "loeschen": "Entwurf «{{thema}}» löschen",
+        "leer": "Mit «Neuer Newsletter» oder direkt bei einem Segment starten.",
+        "versand": "Versand: jeder Newsletter geht einzeln mit persönlicher Anrede und Abmelde-Link über den Ausgangskorb, erst nach deiner Freigabe.",
+        "anlageWeg": "Segment entfernen",
+        "anlage": {
+          "batterie": "Nur Kunden mit Batteriespeicher",
+          "ohne_batterie": "Nur Kunden ohne Batterie",
+          "ohne_wallbox": "Nur Kunden ohne Wallbox"
+        },
+        "segment": {
+          "kunden": {
+            "titel": "Bestandskunden",
+            "text": "Mindestens ein Auftrag"
+          },
+          "batterie": {
+            "titel": "Batteriekunden",
+            "text": "Auftrag mit Batteriespeicher"
+          },
+          "ohneBatterie": {
+            "titel": "Kunden ohne Batterie",
+            "text": "Anlage gebaut, noch kein Speicher"
+          },
+          "ohneWallbox": {
+            "titel": "Kunden ohne Wallbox",
+            "text": "Anlage gebaut, noch keine Wallbox"
+          },
+          "interessenten": {
+            "titel": "Interessenten",
+            "text": "Lead oder offene Offerte, noch kein Auftrag"
+          },
+          "deutschschweiz": {
+            "titel": "Deutschschweiz",
+            "text": "Standort Muri"
+          },
+          "romandie": {
+            "titel": "Romandie",
+            "text": "Standort Bulle"
+          }
+        }
+      }
     },
     "pause": {
       "beachten": "Werbe-Pause {{tage}} Tage beachten ({{anzahl}} ruhen)"

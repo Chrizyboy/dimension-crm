@@ -12,6 +12,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Finanzen ist wieder ein eigener Punkt in der Leiste (Übersicht, Zahlungen, Material, Fixkosten, Eingänge, Bank), Spesen stehen bei Mein Tag.
 - Nichts gelöscht: übrige Ansichten sind nur ausgeblendet und öffnen sich weiter über Glocke und Kacheln.
 - Inhalt wie im alten CRM: Aftersales als Liste mit Filtern nach Stand, Kategorie und Person; Rechnungen mit Alle/Muri/Bulle und Geplant/Gestellt/Überfällig/Bezahlt; Spesen nur «Meine Spesen» und «Alle Spesen».
+- Ausschreibungen als Tagesliste des Monitors mit Offen/Ja/Entschieden/Alle; Social Media mit «Beitrag erstellen» direkt auf der Seite und Geplant/Entwürfe/Vergangene; Newsletter mit Kennzahlen, Zu erledigen und Segmenten (Batterie, ohne Batterie, ohne Wallbox …).
 
 ## 1.3.32
 

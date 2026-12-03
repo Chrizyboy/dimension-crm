@@ -164,8 +164,8 @@ test('Social Media: Post als Entwurf mit Prüfhinweisen, dann in den Papierkorb'
   await anmelden(page, 'verkauf@test.local')
   await page.goto('/#/marketing?ansicht=social')
   await expect(page.getByText('LinkedIn-Firmenseite')).toBeVisible()
-  await page.getByRole('button', { name: 'Neuer Post' }).click()
-  const d = page.getByRole('dialog', { name: 'Neuer Post' })
+  // Wie V234: Beitrag direkt auf der Seite erstellen, rechts Geplant/Entwürfe/Vergangene
+  const d = page.getByRole('region', { name: 'Beitrag erstellen' })
   await d.getByLabel('Thema', { exact: true }).fill(`E2E ${lauf}`)
   await d.getByLabel('Sprache').click()
   await page.getByRole('option', { name: 'Deutsch', exact: true }).click()
@@ -176,18 +176,23 @@ test('Social Media: Post als Entwurf mit Prüfhinweisen, dann in den Papierkorb'
   await expect(li.getByText('LinkedIn: besser ohne Emojis.')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   await d.getByRole('button', { name: 'Entwurf speichern' }).click()
-  await expect(page.getByText(`E2E ${lauf}`, { exact: false }).first()).toBeVisible()
+  const entwuerfe = page.getByRole('region', { name: 'Entwürfe' })
+  await expect(entwuerfe.getByText(`E2E ${lauf}`, { exact: false }).first()).toBeVisible()
 
-  await page.getByRole('button', { name: /Neue Anlage in Betrieb/ }).click()
-  const offen = page.getByRole('dialog', { name: 'Post bearbeiten' })
+  await entwuerfe.getByRole('button', { name: /Neue Anlage in Betrieb/ }).click()
+  const offen = page.getByRole('region', { name: 'Beitrag erstellen' })
+  await expect(offen.getByRole('heading', { name: /Post bearbeiten/ })).toBeVisible()
   await offen.getByRole('button', { name: 'In den Papierkorb' }).click()
-  await expect(offen).toBeHidden()
   await expect(page.getByText(`E2E ${lauf}`)).toHaveCount(0)
 })
 
 test('Newsletter: Entwurf mit Zielgruppe prüfen, dann in den Papierkorb', async ({ page }) => {
   await anmelden(page, 'verkauf@test.local')
   await page.goto('/#/marketing?ansicht=newsletter')
+  // Wie V234: Kennzahlen und Segmente
+  await expect(
+    page.getByRole('region', { name: 'Segmente' }).getByRole('article', { name: 'Bestandskunden' }),
+  ).toBeVisible()
   await page.getByRole('button', { name: 'Neuer Newsletter' }).click()
   const d = page.getByRole('dialog')
   await d.getByLabel('Thema', { exact: true }).fill(`Newsletter E2E ${lauf}`)

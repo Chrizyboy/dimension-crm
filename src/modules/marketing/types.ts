@@ -129,6 +129,8 @@ export interface NewsletterSegment {
   standort?: string
   kantone?: string[]
   einzelne?: boolean
+  /** Segment aus V234 nach Anlage: nur Kunden (mit/ohne Batterie, ohne Wallbox). */
+  anlage?: '' | 'batterie' | 'ohne_batterie' | 'ohne_wallbox'
 }
 
 /** Empfänger eines Newsletters (newsletter_empfaenger_fuer). */

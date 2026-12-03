@@ -12962,13 +12962,96 @@
       "gepostet": "Publié",
       "gepostetTitel": "Publié à la main",
       "gepostetInfo": "Saisir les liens vers les publications (facultatif). La publication est ensuite considérée comme publiée.",
-      "linkHinweis": "Lien vers la publication"
+      "linkHinweis": "Lien vers la publication",
+      "v234": {
+        "hinweis": "1. Choisir un thème et faire rédiger le texte · 2. Créer l'image dans Canva · 3. Planifier. Jamais de noms ni d'adresses de clients dans un post.",
+        "erstellen": "Créer une publication",
+        "neu": "Nouvelle publication",
+        "aktualisieren": "Actualiser",
+        "geplant": "Planifiées",
+        "entwuerfe": "Brouillons",
+        "vergangen": "Passées",
+        "leer": {
+          "geplant": "Rien de planifié.",
+          "entwuerfe": "Aucun brouillon.",
+          "vergangen": "Rien de publié pour l'instant."
+        }
+      }
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} ouverts · {{geklickt}} cliqués · {{abgemeldet}} désinscrits · {{leads}} leads",
       "geplant": "Prévu pour le {{wann}}",
       "geplantFeld": "Prévu pour",
-      "geplantHinweis": "Apparaît dans le calendrier ; l’envoi se fait seulement au clic."
+      "geplantHinweis": "Apparaît dans le calendrier ; l’envoi se fait seulement au clic.",
+      "v234": {
+        "hinweis": "Groupes cibles, motif d'envoi et newsletters au même endroit, en deux langues pour Muri et Bulle.",
+        "kachel": {
+          "adressen": "Adresses",
+          "versendbar": "Envoyables",
+          "ohne": "Sans motif d'envoi",
+          "gesperrt": "Bloquées",
+          "letzter": "Dernier envoi"
+        },
+        "kachelText": {
+          "adressen": "avec e-mail valide",
+          "ohne": "consentement manquant",
+          "gesperrt": "désinscrites / pas de publicité"
+        },
+        "nochKeiner": "aucun pour l'instant",
+        "zuTun": "À faire",
+        "ohneVersandgrund": "{{anzahl}} adresses sans motif d'envoi. Elles ne seront contactées qu'une fois un consentement saisi.",
+        "ansehen": "Voir",
+        "entwurfOffen": "Le brouillon «{{thema}}» n'est pas encore envoyé.",
+        "weiter": "Continuer",
+        "segmente": "Segments",
+        "segmenteHinweis": "Seules les adresses avec motif d'envoi sont comptées ; chaque adresse une seule fois.",
+        "versendbar": "envoyables",
+        "plusOhne": "+{{anzahl}} sans motif d'envoi",
+        "anSegment": "Newsletter à ce segment",
+        "kontakte": "Voir les contacts",
+        "alle": "Tous",
+        "empfaenger": "{{anzahl}} destinataires",
+        "oeffnen": "Ouvrir",
+        "loeschen": "Supprimer le brouillon «{{thema}}»",
+        "leer": "Commencer avec «Nouvelle newsletter» ou directement depuis un segment.",
+        "versand": "Envoi : chaque newsletter part individuellement, avec salutation personnelle et lien de désinscription, via la corbeille de sortie et seulement après ta validation.",
+        "anlageWeg": "Retirer le segment",
+        "anlage": {
+          "batterie": "Seulement clients avec batterie",
+          "ohne_batterie": "Seulement clients sans batterie",
+          "ohne_wallbox": "Seulement clients sans borne de recharge"
+        },
+        "segment": {
+          "kunden": {
+            "titel": "Clients existants",
+            "text": "Au moins une commande"
+          },
+          "batterie": {
+            "titel": "Clients avec batterie",
+            "text": "Commande avec batterie"
+          },
+          "ohneBatterie": {
+            "titel": "Clients sans batterie",
+            "text": "Installation construite, pas encore de batterie"
+          },
+          "ohneWallbox": {
+            "titel": "Clients sans borne",
+            "text": "Installation construite, pas encore de borne"
+          },
+          "interessenten": {
+            "titel": "Prospects",
+            "text": "Lead ou offre ouverte, pas encore de commande"
+          },
+          "deutschschweiz": {
+            "titel": "Suisse alémanique",
+            "text": "Site de Muri"
+          },
+          "romandie": {
+            "titel": "Romandie",
+            "text": "Site de Bulle"
+          }
+        }
+      }
     },
     "pause": {
       "beachten": "Respecter la pause de {{tage}} jours ({{anzahl}} au repos)"
