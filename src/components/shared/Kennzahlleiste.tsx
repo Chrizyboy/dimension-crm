@@ -44,7 +44,7 @@ export function Kennzahlleiste({ zahlen, beschriftung }: { zahlen: readonly Kenn
             <span className="text-muted-foreground text-xs">{z.text}</span>
           </>
         )
-        const klasse = 'bg-surface flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left'
+        const klasse = 'bg-surface flex flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-left'
         return z.onKlick ? (
           <button
             key={z.id}

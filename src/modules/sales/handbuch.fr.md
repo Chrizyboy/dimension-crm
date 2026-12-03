@@ -17,7 +17,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Répartir les leads : achetés, trouvés, site, personne
 
-1. Au-dessus de la liste, des boutons avec le nombre : **Muri** et **Bulle**, **Achetés** et **Trouvés**, et chaque personne (p. ex. **Loris 12**, **Filipe 10**).
+1. Au-dessus de la liste, **Muri** et **Bulle** avec le nombre. Un clic sur **Filtres** affiche en plus **Achetés** et **Trouvés** et chaque personne (p. ex. **Loris 12**, **Filipe 10**). Si l’un d’eux est choisi, la zone reste ouverte.
 2. **Achetés** sont les leads d’un fournisseur de leads (p. ex. solar-guide.ch), **Trouvés** tous les nôtres (salon, site web, recommandation, contact direct, moniteur grands projets …).
 3. Un clic filtre la liste, les nombres des autres boutons suivent. **Réinitialiser** affiche à nouveau tout.
 
@@ -112,6 +112,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.
 - 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Demandes & leads » s’appelle de nouveau **Leads** dans la barre latérale, comme dans l’ancien CRM.

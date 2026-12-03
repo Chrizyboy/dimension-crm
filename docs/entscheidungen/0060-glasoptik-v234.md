@@ -73,3 +73,19 @@ an `personen.bereiche`, sonst die Rolle, mit «gl» alles; `meine_anmeldung`), a
 **Einstellungen › Personen › Bereiche je Person** (`BereicheMatrix.tsx`), Zeile je aktive Person, Spalte je
 wählbarer Bereich, speichert sofort; blasse Häkchen = von der Rolle, «Wie Rolle» setzt zurück. Die Regel steht in
 `lib/sichtbareBereiche.ts` gleich wie in der Datenbank. Keine Migration nötig. Daten schützt weiter RLS.
+
+## Nachtrag 3.12.2026: ganzes CRM einheitlich, kinderleicht (Etappe 1)
+
+Chris: «das gesamte CRM im Glas-Design, so simpel wie möglich, kinderleicht und selbsterklärend». Reiter und
+Funktionen bleiben wie V234 (Entscheid 0067), geändert wird nur die Optik:
+
+- **Keine Tastenkürzel-Zeichen** auf Knöpfen und in Suchfeldern; die Kürzel gehen weiter und stehen beim
+  Darüberfahren und in der Übersicht «?».
+- **Tabellenköpfe** in normaler Schrift statt GROSSBUCHSTABEN (leichter lesbar).
+- **Selbst gebaute Kästen** (`bg-surface` + `border` + `rounded-lg/xl`) bekommen per CSS dieselbe Glaskante wie
+  Listen, ohne Unschärfe. Kennzahl-Kacheln runder.
+- **Darstellung umschalten** (Nach Stand · Tabelle, Muri · Bulle · Nach Phase · Liste …) nur noch mit
+  `Darstellungswahl` aus `src/components/shared/`, nicht mit Filterchips oder losen Knöpfen.
+- **Nur Hauptfilter offen** (Chris per Pop-up): Leads zeigen Suche und Muri/Bulle, Marketing Suche und Gruppe; der
+  Rest liegt in `FilterBereich` hinter «Filter» und klappt auf, solange etwas gesetzt ist.
+- Erklärung bleibt hinter dem «i» (Chris per Pop-up), die Texte sind auf einen einfachen Satz gekürzt.

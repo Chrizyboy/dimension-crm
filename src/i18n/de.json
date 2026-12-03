@@ -16,7 +16,7 @@
     "finanzen": "Finanzen",
     "betrieb": "Team",
     "hilfe": "Hilfe",
-    "suchen": "Suchen oder Befehl …",
+    "suchen": "Suchen: Kunde, Offerte, Bereich …",
     "haupt": "Hauptnavigation",
     "einklappen": "Einklappen",
     "ausklappen": "Seitenleiste ausklappen",
@@ -61,7 +61,7 @@
     "dunkel": "Dunkel",
     "system": "System",
     "titel": "Einstellungen",
-    "beschreibung": "Alles, was man in Dimension Work einstellt, an einem Ort. Suchen mit «/».",
+    "beschreibung": "Alles, was man in Dimension Work einstellt, an einem Ort.",
     "suche": "Einstellungen durchsuchen",
     "suchePlatzhalter": "Suchen, z. B. IBAN oder Mahnfrist",
     "sucheKuerzel": "Einstellungen durchsuchen",
@@ -148,7 +148,7 @@
   "konto": {
     "menue": "Konto und Einstellungen",
     "meinKonto": "Mein Konto",
-    "beschreibung": "Deine Angaben für Kolleginnen, Kollegen und die Tourenplanung. Rolle und Rechte vergibt die Administration.",
+    "beschreibung": "Deine Angaben, Sprache, Microsoft und Unterschrift.",
     "emailHinweis": "Die E-Mail ändert die Administration, weil sie dein Login ist.",
     "vorschau": "Vorschau ohne Anmeldung",
     "vorschauText": "In dieser Vorschau ist niemand angemeldet.",
@@ -481,7 +481,7 @@
   },
   "kunden": {
     "titel": "Kunden",
-    "beschreibung": "Haushalte und Firmen mit Stand, letztem Kontakt und allen Geschäften.",
+    "beschreibung": "Alle Kunden mit Stand und letztem Kontakt.",
     "neu": "Neuer Kunde",
     "suche": "Name, Ort, Mail, Telefon oder K0042 …",
     "anzahl_one": "{{count}} Kunde",
@@ -508,7 +508,7 @@
   },
   "adressbuch": {
     "titel": "Adressbuch",
-    "beschreibung": "Geschäftspartner: Netzbetreiber, Lieferanten, Hersteller, Subunternehmer, Gemeinden, Planer, Elektriker und Vermittler.",
+    "beschreibung": "Lieferanten, Netzbetreiber, Elektriker und andere Partner.",
     "neu": "Neuer Eintrag",
     "anzahl_one": "{{count}} Eintrag",
     "anzahl_other": "{{count}} Einträge",
@@ -1106,7 +1106,7 @@
   },
   "verkauf": {
     "titel": "Leads",
-    "beschreibung": "Vom ersten Kontakt bis zur Auftragszusage: Pipeline, Leads, Route und Kalender.",
+    "beschreibung": "Vom ersten Kontakt bis zum Auftrag.",
     "vorschau": "Vorschau ohne Datenbank",
     "vorschauText": "Leads und Pipeline erscheinen, sobald die App mit Supabase verbunden ist.",
     "neu": "Neuer Lead",
@@ -1749,7 +1749,7 @@
   },
   "offerten": {
     "titel": "Offerten",
-    "beschreibung": "Neue Offerten ausarbeiten, offerierte nachfassen und Eturnity-PDFs übernehmen.",
+    "beschreibung": "Offerten ausarbeiten, senden und nachfassen.",
     "vorschau": "Offerten brauchen die Datenbank",
     "vorschauText": "In der Vorschau ohne Datenbank gibt es noch keine Offerten.",
     "ansichten": "Ansichten der Offerten",
@@ -2235,7 +2235,7 @@
   },
   "werkvertraege": {
     "titel": "Werkverträge",
-    "beschreibung": "Aus der angenommenen Offerte den Auftrag mit Zahlungsplan und Werkvertrag erstellen, senden und unterschreiben lassen.",
+    "beschreibung": "Aus der angenommenen Offerte den Werkvertrag machen und unterschreiben lassen.",
     "vorschau": "Werkverträge brauchen die Datenbank",
     "vorschauText": "In der Vorschau ohne Datenbank gibt es noch keine Werkverträge.",
     "suche": "Werkverträge durchsuchen",
@@ -2425,7 +2425,7 @@
   },
   "preise": {
     "titel": "Preise",
-    "beschreibung": "Preisliste mit Einkauf, Marge, Lager und Handlungsbedarf, Preisänderungen aus Eturnity und Lieferanten, Kalkulation mit Varianten, Leistungen & Regeln.",
+    "beschreibung": "Preisliste mit Einkauf und Marge, Preisänderungen und Kalkulation.",
     "beschreibungKunden": "Verkaufspreise und Datenblätter für Kundengespräche.",
     "vorschau": "Preise brauchen die Datenbank",
     "vorschauText": "In der Vorschau ohne Datenbank gibt es noch keine Preisliste.",
@@ -3221,7 +3221,7 @@
       "mitZahl_other": "Ausgangskorb, {{count}} warten auf dich"
     },
     "titel": "Ausgangskorb",
-    "beschreibung": "Alles, was Dimension Work per Mail, SMS oder Brief verschicken will, wartet hier. Erst nach deiner Freigabe geht es raus.",
+    "beschreibung": "Alles, was rausgeht, wartet hier auf deine Freigabe.",
     "ohneDatenbank": "Der Ausgangskorb braucht die Datenbank. In der Vorschau ohne Datenbank ist er leer.",
     "filter": "Anzeigen",
     "filterwert": {
@@ -3659,7 +3659,7 @@
   },
   "ausschreibungen": {
     "titel": "Ausschreibungen",
-    "beschreibung": "Öffentliche Aufträge und Baugesuche: selbst offerieren, die richtige Firma anschreiben oder abwarten.",
+    "beschreibung": "Öffentliche Aufträge und Baugesuche: offerieren, weitergeben oder abwarten.",
     "ohneDatenbank": "Der Monitor braucht die Datenbank. In der Vorschau ohne Datenbank bleibt die Liste leer.",
     "filter": "Ansicht",
     "filterwert": {
@@ -4319,7 +4319,7 @@
   },
   "projekte": {
     "titel": "Projekte & Montage",
-    "beschreibung": "Vom unterschriebenen Auftrag über Bewilligungen und Montage bis zur Inbetriebnahme.",
+    "beschreibung": "Vom unterschriebenen Auftrag bis zur Inbetriebnahme.",
     "ohneDatenbank": "Ohne Datenbank gibt es hier noch nichts zu sehen.",
     "suche": "Kunde, Nummer oder Ort suchen",
     "leer": "Keine Projekte gefunden",
@@ -4813,7 +4813,7 @@
   },
   "service": {
     "titel": "Aftersales",
-    "beschreibung": "Störungen, Reklamationen, Garantiefälle und Nachkontrollen der gebauten Anlagen.",
+    "beschreibung": "Störungen, Reklamationen und Garantiefälle nach dem Bau.",
     "neu": "Neuer Fall",
     "filter": "Fälle",
     "suche": "Nummer, Fall, Kunde oder Ort suchen",
@@ -5129,7 +5129,7 @@
   },
   "wartung": {
     "titel": "Wartungsverträge",
-    "beschreibung": "Pakete Essentiel, Comfort und Premium wie auf der Website: Inspektionen, Jahresrechnungen und Laufzeit im Blick.",
+    "beschreibung": "Wartungsverträge mit Inspektionen und Jahresrechnung.",
     "neu": "Neuer Vertrag",
     "bearbeiten": "Vertrag {{nummer}} bearbeiten",
     "filter": "Verträge",
@@ -5382,7 +5382,7 @@
   },
   "einkauf": {
     "titel": "Einkauf & Material",
-    "beschreibung": "Was die Baustellen brauchen, rechtzeitig und gebündelt bestellen, Bestätigung, Lieferung und Rechnung prüfen. Lager Bulle.",
+    "beschreibung": "Material für die Baustellen rechtzeitig bestellen und prüfen.",
     "reiter": {
       "bestellungen": "Bestellungen",
       "zubestellen": "Zu bestellen",
@@ -5926,7 +5926,7 @@
   },
   "baustelle": {
     "titel": "Baustelle & Rapporte",
-    "beschreibung": "Einsätze des Tages, Rapport mit Fotos und Unterschrift, Zeiten und Nachträge. Funktioniert auch ohne Netz.",
+    "beschreibung": "Einsätze, Rapporte mit Fotos und Zeiten, auch ohne Netz.",
     "filter": "Rapporte",
     "suche": "Nummer, Kunde, Projekt, Ort oder Monteur",
     "leer": "Keine Rapporte",
@@ -6530,7 +6530,7 @@
   },
   "rechnungen": {
     "titel": "Rechnungen",
-    "beschreibung": "Rechnungen aus dem Zahlungsplan, Schlussrechnungen mit Nachträgen und Service-Rechnungen. QR-Rechnung und Versand normalerweise über AbaNinja.",
+    "beschreibung": "Rechnungen stellen, Zahlungen sehen, Eingangsrechnungen visieren.",
     "neu": "Neue Rechnung",
     "neuTitel": "Neuer Rechnungsentwurf",
     "neuText": "Die Positionen schlägt Dimension Work vor; im Entwurf lässt sich alles ändern.",
@@ -7155,7 +7155,7 @@
   },
   "spesen": {
     "titel": "Spesen",
-    "beschreibung": "Belege fotografieren oder Kilometer erfassen. Die Buchhaltung prüft und zahlt mit dem Lohn aus.",
+    "beschreibung": "Beleg fotografieren, Betrag eintragen, fertig.",
     "neu": "Spese erfassen",
     "filter": "Stand",
     "filterwert": {
@@ -7449,7 +7449,7 @@
   },
   "finanzen": {
     "titel": "Finanzen",
-    "beschreibung": "Liquidität Woche für Woche: was kommt, was geht, was zuerst bezahlt werden muss.",
+    "beschreibung": "Was kommt, was geht, was zuerst bezahlt werden muss.",
     "lohnZeigen": "Löhne zeigen",
     "lohnVerbergen": "Löhne verbergen",
     "reiter": {
@@ -7937,7 +7937,7 @@
   },
   "marketing": {
     "titel": "Marketing",
-    "beschreibung": "Kampagnen, Messen, Kunden anschreiben, Social Media und Newsletter mit Ergebnis. Was nach aussen geht, gibst du mit einem Klick frei.",
+    "beschreibung": "Kunden anschreiben, Social Media und Newsletter.",
     "ansicht": {
       "uebersicht": "Übersicht",
       "kalender": "Kalender",
@@ -8288,7 +8288,7 @@
   },
   "automationen": {
     "titel": "Automationen",
-    "beschreibung": "Wenn etwas passiert, erledigt Dimension Work die nächsten Schritte: Aufgaben, Meldungen, Entwürfe.",
+    "beschreibung": "Wenn etwas passiert, erledigt Dimension Work den nächsten Schritt.",
     "regel": "Mails, SMS und Mahnungen gehen nie von selbst hinaus: Sie landen als Entwurf im Ausgangskorb und warten auf einen Klick. Nur wer eine Automation ausdrücklich auf «automatisch» stellt, verzichtet darauf.",
     "neu": "Neue Automation",
     "leerTitel": "Noch keine Automation",
@@ -8878,7 +8878,7 @@
   },
   "aufgaben": {
     "titel": "Aufgaben",
-    "beschreibung": "Dein Arbeitsvorrat: was bis wann zu tun ist. Viele kommen aus Automationen; ein Klick öffnet die Aufgabe.",
+    "beschreibung": "Was du bis wann erledigen musst.",
     "neu": "Neue Aufgabe",
     "erledigt": "Erledigt",
     "erledigtSetzen": "«{{titel}}» erledigt",
@@ -9404,7 +9404,7 @@
   },
   "kz": {
     "titel": "Dashboard",
-    "beschreibung": "Wie läuft es? Jede Zahl lässt sich anklicken und zeigt, was dahinter steht.",
+    "beschreibung": "Wie läuft es? Jede Zahl lässt sich anklicken.",
     "reiter": {
       "start": "Start",
       "verkauf": "Verkauf",
@@ -9862,7 +9862,7 @@
   },
   "handbuch": {
     "titel": "Handbuch",
-    "beschreibung": "Wie alles funktioniert: ein Kapitel pro Bereich, Schritt für Schritt. Dazu unsere Prozesse, Videos und deine Meldungen.",
+    "beschreibung": "Wie alles funktioniert, Schritt für Schritt.",
     "reiter": {
       "prozesse": "Prozesse",
       "videos": "Videos",
@@ -10302,7 +10302,7 @@
   },
   "fuhrpark": {
     "titel": "Fahrzeuge & Geräte",
-    "beschreibung": "Fahrzeuge mit MFK und Service, Geräte mit Prüftermin und wer was hat.",
+    "beschreibung": "Fahrzeuge und Geräte mit ihren Fristen, und wer was hat.",
     "filter": "Filter",
     "filterwert": {
       "alle": "Alle",
@@ -10710,7 +10710,7 @@
   },
   "grossprojekte": {
     "titel": "Grossprojekte",
-    "beschreibung": "Grosse Dächer, Gewerbe, Gemeinden und Überbauungen, bei denen sich PV- oder Wärme-Contracting lohnen kann. Punkte und Schätzung rechnet Dimension Work, Andy entscheidet.",
+    "beschreibung": "Grosse Dächer, bei denen sich Contracting lohnen kann.",
     "erfassen": "Grossprojekt erfassen",
     "punkte": "{{n}} Punkte",
     "fahrzeit": "{{min}} Min.",
@@ -11367,7 +11367,7 @@
   },
   "team": {
     "titel": "Team & Ausweise",
-    "beschreibung": "Wer ist heute wo, wer darf was: Team, Kurse und Ausweise, dazu die Personal-Akte.",
+    "beschreibung": "Wer ist heute wo, und wer darf was.",
     "meineAkte": "Meine Akte",
     "filter": "Filter",
     "filterwert": {
@@ -11702,7 +11702,7 @@
   },
   "posteingang": {
     "titel": "Posteingang",
-    "beschreibung": "Alle Mails aus info@ und euren Postfächern, eingeordnet und der Akte zugeordnet. Wer wartet auf uns, und bis wann antworten wir?",
+    "beschreibung": "Mails aus euren Postfächern, der richtigen Akte zugeordnet.",
     "holen": "Jetzt abholen",
     "reiter": {
       "eingang": "Arbeitsplatz",
@@ -12164,7 +12164,7 @@
   },
   "assistent": {
     "titel": "Assistent",
-    "beschreibung": "Fragen an Dimension Work, fertige Aufträge, Dokumente lesen und Texte entwerfen. Der Assistent schlägt vor, du entscheidest.",
+    "beschreibung": "Frag Dimension Work etwas. Der Assistent schlägt vor, du entscheidest.",
     "ueberall": "Überall mit",
     "textSchreiben": "Text schreiben",
     "mailLesen": "Mail lesen",
@@ -12624,7 +12624,7 @@
   },
   "papierkorb": {
     "titel": "Papierkorb",
-    "beschreibung": "Was du in einem Bereich in den Papierkorb gelegt hast (die Administration sieht alles). «Wiederherstellen» holt es zurück, endgültig gelöscht wird nichts.",
+    "beschreibung": "Gelöschtes zurückholen. Endgültig gelöscht wird nichts.",
     "knopf": "In den Papierkorb",
     "frageTitel": "In den Papierkorb legen?",
     "frageText": "«{{name}}» verschwindet aus allen Listen. Im Papierkorb (Menü oben rechts) lässt es sich jederzeit wiederherstellen.",
@@ -13083,7 +13083,7 @@
   },
   "zeit": {
     "titel": "Zeiterfassung",
-    "beschreibung": "Arbeitszeit stempeln, Saldo und Ferien im Blick, Abwesenheiten beantragen und bewilligen.",
+    "beschreibung": "Zeit stempeln, Ferien und Abwesenheiten.",
     "reiter": {
       "meine": "Meine Zeit",
       "plan": "Plan",
@@ -13424,7 +13424,7 @@
   },
   "lagerSeite": {
     "titel": "Lager",
-    "beschreibung": "Artikel suchen, einräumen oder holen. Nachbestellen, Inventur und Mindestmengen stehen unter Einkauf & Material › Lager.",
+    "beschreibung": "Artikel suchen, einräumen oder holen.",
     "leerText": "Mit «Lager buchen» den ersten Artikel einräumen: Bereich wählen, Platz eintragen, Menge zählen.",
     "zaehlliste": "Zählliste importieren",
     "keinTreffer": "Kein Artikel gefunden.",

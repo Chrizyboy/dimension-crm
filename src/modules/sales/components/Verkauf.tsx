@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Kbd, Skelett } from '@/components/ui/diverses'
+import { Skelett } from '@/components/ui/diverses'
 import { useGemerkterFilter } from '@/hooks/useGemerkterFilter'
 import { useKuerzelAnzeige, useTaste } from '@/hooks/useTaste'
 import { ReiterMehr, reiterKnopfKlasse, reiterListeKlasse, teileReiter } from '@/components/ui/reiter'
@@ -186,7 +186,6 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
             >
               <Plus />
               {t('verkauf.neu')}
-              <Kbd className="bg-primary-foreground/15 text-primary-foreground ml-1 border-0">N</Kbd>
             </Button>
           </>
         }
