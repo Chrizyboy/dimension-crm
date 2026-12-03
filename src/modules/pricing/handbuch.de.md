@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-03
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -16,7 +16,7 @@ Die Preisliste der Firma mit Einkauf, Marge, Skonto, Lieferanten und Datenblätt
 
 ### Einen Artikel suchen
 
-1. Reiter **Preisliste**, ins Suchfeld tippen (Taste **/**).
+1. Reiter **Preisberechnung**, ins Suchfeld tippen (Taste **/**).
 2. Zeile öffnen: Verkaufspreis, Datenblatt und, mit Recht Preise, Einkauf, Lieferant und Marge.
 
 ### Einen Preis ändern
@@ -37,7 +37,7 @@ Die Preisliste der Firma mit Einkauf, Marge, Skonto, Lieferanten und Datenblätt
 
 ### Preisliste für Kunden drucken
 
-1. Reiter **Für Kunden**, Artikel wählen, **Drucken / PDF**.
+1. Reiter **Kundenansicht**, Artikel wählen, **Drucken / PDF**.
 
 ### Alte Artikel ablegen
 
@@ -61,5 +61,6 @@ Nein. Offerten behalten ihren Betrag; nur neue Kalkulationen nehmen den neuen Pr
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wie im alten CRM: **Kundenansicht** und **Preisberechnung** (darin **Aktuell** und **Archiv**). Preisänderungen, Kalkulation und Regeln sind ausgeblendet.
 - 01.12.2026: Die Administration (Chris, Loris) sieht wieder die Preisliste mit Einkauf und Marge, nicht nur **Für Kunden**.
 - 24.10.2026: Bessere Lesbarkeit der Listen in Hell und Dunkel.

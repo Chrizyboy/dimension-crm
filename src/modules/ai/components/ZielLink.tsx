@@ -80,7 +80,7 @@ export function ZielLink({ tabelle, id, children }: { tabelle: string; id: strin
       )
     case 'kreditor_zahlungen':
       return (
-        <Link to="/finance" search={{ reiter: 'lieferanten' }} className={K}>
+        <Link to="/finance" search={{ reiter: 'zahlungen' }} className={K}>
           {children}
         </Link>
       )

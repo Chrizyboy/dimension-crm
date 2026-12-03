@@ -60,7 +60,7 @@ test('Einstellungen: Suche findet Bereiche aus anderen Modulen, Bereich steht in
   test.skip(isMobile, 'Navigation am Handy als Auswahlliste')
   await page.goto('/#/settings')
   await expect(page.getByRole('heading', { name: 'Einstellungen', level: 1 })).toBeVisible()
-  const nav = page.getByRole('navigation', { name: 'Einstellungen' })
+  const nav = page.getByRole('navigation', { name: 'Einstellungen', exact: true })
   await nav.getByRole('textbox').fill('IBAN')
   await expect(nav.getByRole('button', { name: 'Firmen & Bank' })).toBeVisible()
   await expect(nav.getByRole('button', { name: 'Papierkorb' })).toHaveCount(0)

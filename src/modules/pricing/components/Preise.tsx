@@ -8,11 +8,11 @@ import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { useAuswahl } from '@/hooks/useAuswahl'
-import { reiterKnopfKlasse, reiterListeKlasse } from '@/components/ui/reiter'
+import { reiterKnopfKlasse, reiterListeKlasse, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
 import { useDarfPreise, useImporte, usePreisliste, usePreisRegeln } from '../hooks/usePreise'
 import { hinweise } from '../lib/hinweise'
-import { PREIS_ANSICHTEN, type PreisAnsicht, type PreisHinweis } from '../types'
+import { PREIS_REITER_V234, type PreisAnsicht, type PreisHinweis } from '../types'
 import { PreisKennzahlen } from './PreisKennzahlen'
 
 const PreisListe = lazy(() => import('./PreisListe'))
@@ -57,8 +57,11 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
   const regeln = usePreisRegeln()
   const importe = useImporte(darf)
   const s = useDeferredValue(suche)
-  const ziel: PreisAnsicht = darf ? (ansicht ?? 'liste') : 'kunden'
-  const sichtbar = darf ? PREIS_ANSICHTEN : (['kunden'] as const)
+  // Wie V234 und Chris 03.12.2026: zuerst «Kundenansicht», die Preisberechnung auf Klick.
+  const ziel: PreisAnsicht = darf ? (ansicht ?? 'kunden') : 'kunden'
+  // «Preisberechnung» umfasst Aktuell und Archiv (wie V234), darum zählt das Archiv als Preisberechnung.
+  const reiter: PreisAnsicht = ziel === 'archiv' ? 'liste' : ziel
+  const sichtbar = darf ? reiterWieAlt(PREIS_REITER_V234, reiter) : (['kunden'] as const)
 
   const imReiter = useMemo(
     () => (liste.data ?? []).filter((a) => (ziel === 'archiv' ? a.archiviertAm !== null : a.archiviertAm === null)),
@@ -117,21 +120,37 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
           : {})}
       />
 
-      <nav aria-label={t('preise.ansichten')} className={reiterListeKlasse}>
-        {sichtbar.map((a) => (
-          <button
-            key={a}
-            type="button"
-            aria-current={a === ziel ? 'page' : undefined}
-            onClick={() => {
-              onAdresse({ ansicht: a })
-            }}
-            className={reiterKnopfKlasse}
-          >
-            {t(`preise.ansicht.${a}`)}
-          </button>
-        ))}
-      </nav>
+      {sichtbar.length > 1 && (
+        <nav aria-label={t('preise.ansichten')} className={reiterListeKlasse}>
+          {sichtbar.map((a) => (
+            <button
+              key={a}
+              type="button"
+              aria-current={a === reiter ? 'page' : undefined}
+              onClick={() => {
+                onAdresse({ ansicht: a })
+              }}
+              className={reiterKnopfKlasse}
+            >
+              {a === 'kunden' || a === 'liste' ? t(`preise.reiterV234.${a}`) : t(`preise.ansicht.${a}`)}
+            </button>
+          ))}
+        </nav>
+      )}
+      {darf && (ziel === 'liste' || ziel === 'archiv') && (
+        <Filterchips
+          einzeln
+          beschriftung={t('preise.stand')}
+          optionen={[
+            { wert: 'liste', text: t('preise.aktuell') },
+            { wert: 'archiv', text: t('preise.ansicht.archiv') },
+          ]}
+          gewaehlt={[ziel]}
+          onChange={([a]) => {
+            if (a) onAdresse({ ansicht: a as PreisAnsicht })
+          }}
+        />
+      )}
       {darf && ziel === 'liste' && liste.data && (
         <PreisKennzahlen
           artikel={imReiter}

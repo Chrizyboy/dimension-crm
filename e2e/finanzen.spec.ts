@@ -34,7 +34,8 @@ test('Rechnungen: Reiter ohne Verstösse, freie Rechnung stellen und bezahlen', 
   await page.goto('/#/invoices')
   await expect(page.getByRole('heading', { name: 'Rechnungen', level: 1 })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
-  for (const reiter of ['Rechnungen', 'Zu verrechnen', 'Firmen & Einstellungen']) {
+  // Reiter wie V234 (03.12.2026): Aus dem CRM, AbaNinja, dahinter Eingangsrechnungen.
+  for (const reiter of ['AbaNinja', 'Eingangsrechnungen', 'Aus dem CRM']) {
     await waehleReiter(page, reiter)
     await expect(page.getByRole('tab', { name: reiter })).toHaveAttribute('aria-selected', 'true')
     expect(await verstoesse(page), reiter).toEqual([])
@@ -137,20 +138,15 @@ test('Finanzen: Reiter ohne Verstösse, Zahlung erfassen, einplanen und bezahlen
   // Zahllauf und Konten/MWST/Abschluss sind seit 27.11.2026 ausgeblendet (Entscheid 0061).
   await expect(page.getByRole('tab', { name: 'Zahllauf' })).toHaveCount(0)
   await expect(page.getByRole('tab', { name: 'Konten, MWST & Abschluss' })).toHaveCount(0)
-  for (const reiter of ['Lieferantenrechnungen', 'Liquidität', 'Projekte & Marge']) {
+  // Reiter wie V234 (03.12.2026), dahinter Projekte & Marge.
+  for (const reiter of ['Zahlungen', 'Material', 'Fixkosten', 'Eingänge', 'Bank', 'Projekte & Marge']) {
     await waehleReiter(page, reiter)
     await expect(page.getByRole('tab', { name: reiter })).toHaveAttribute('aria-selected', 'true')
     expect(await verstoesse(page), reiter).toEqual([])
   }
-  // Liquidität: die früheren Reiter sind Unterteile.
-  await waehleReiter(page, 'Liquidität')
-  for (const teil of ['Material je Baustelle', 'Fixkosten', 'Erwartete Eingänge', 'Woche für Woche']) {
-    await page.getByRole('button', { name: new RegExp(`^${teil}`) }).click()
-    expect(await verstoesse(page), teil).toEqual([])
-  }
   // Alte Adresse führt weiter.
-  await page.goto('/#/finance?reiter=zahlungen')
-  await expect(page.getByRole('tab', { name: 'Lieferantenrechnungen' })).toHaveAttribute('aria-selected', 'true')
+  await page.goto('/#/finance?reiter=lieferanten')
+  await expect(page.getByRole('tab', { name: 'Zahlungen' })).toHaveAttribute('aria-selected', 'true')
 
   await page.getByRole('button', { name: 'Zahlung', exact: true }).click()
   const d = page.getByRole('dialog')

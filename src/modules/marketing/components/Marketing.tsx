@@ -2,9 +2,9 @@ import { Megaphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
-import { ANSICHTEN, type Ansicht, type ZielFilter } from '../types'
+import { ANSICHTEN, REITER_V234, type Ansicht, type ZielFilter } from '../types'
 import { Anschreiben } from './Anschreiben'
 import { Kalender } from './Kalender'
 import { KampagneAkte } from './KampagneAkte'
@@ -17,7 +17,8 @@ import { Uebersicht } from './Uebersicht'
 import { Vorlagen } from './Vorlagen'
 
 /**
- * Marketing (Phase 11, vollständig Entscheid 0056): Übersicht je Rolle, Kalender, Kampagnen, Messen & Events,
+ * Marketing (Phase 11, vollständig Entscheid 0056). Reiter wie V234: Kunden anschreiben, Social Media, Newsletter;
+ * ausgeblendet, aber über Links erreichbar: Übersicht je Rolle, Kalender, Kampagnen, Messen & Events,
  * Kunden anschreiben, Social Media, Newsletter, Mediathek und Vorlagen. Alles, was nach aussen geht, braucht eine
  * Freigabe (Regel 6). #/marketing?ansicht=…&kampagne=…
  */
@@ -65,7 +66,7 @@ export default function Marketing({
         }}
       >
         <ReiterListe className="wischzeile max-w-full overflow-x-auto">
-          {ANSICHTEN.map((a) => (
+          {reiterWieAlt(REITER_V234, ansicht).map((a) => (
             <ReiterKnopf key={a} value={a}>
               {t(`marketing.ansicht.${a}`)}
             </ReiterKnopf>

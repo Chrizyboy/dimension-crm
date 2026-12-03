@@ -22,11 +22,14 @@ export function RechnungListe({
   onOeffnen,
   filter,
   onFilter: setFilter,
+  quelle,
 }: {
   aktiveId: string | null
   onOeffnen: (id: string) => void
   filter: RechnungFilter
   onFilter: (f: RechnungFilter) => void
+  /** Nur Rechnungen aus dem CRM oder nur die direkt in AbaNinja gestellten (Reiter wie V234); leer = alle. */
+  quelle?: 'crm' | 'abaninja'
 }) {
   const { t, i18n } = useTranslation()
   const [suche, setSuche] = useState('')
@@ -36,12 +39,13 @@ export function RechnungListe({
     const s = suche.trim().toLowerCase()
     return (liste.data ?? []).filter(
       (r) =>
-        !s ||
-        `${r.nummer ?? ''} ${r.kunde} ${r.kundennummer ?? ''} ${r.projekt_nummer ?? ''} ${r.titel}`
-          .toLowerCase()
-          .includes(s),
+        (!quelle || (r.quelle ?? 'crm') === quelle) &&
+        (!s ||
+          `${r.nummer ?? ''} ${r.kunde} ${r.kundennummer ?? ''} ${r.projekt_nummer ?? ''} ${r.titel}`
+            .toLowerCase()
+            .includes(s)),
     )
-  }, [liste.data, suche])
+  }, [liste.data, suche, quelle])
   const offen = daten
     .filter((r) => r.status === 'gestellt' || r.status === 'teilbezahlt')
     .reduce((s, r) => s + r.offen_rappen, 0)

@@ -12,6 +12,12 @@ export const PREIS_ANSICHTEN: readonly PreisAnsicht[] = [
   'archiv',
 ]
 
+/**
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026): «Kundenansicht» und «Preisberechnung» (Preisliste, darin Aktuell
+ * und Archiv). Preisänderungen, Kalkulation und Regeln sind ausgeblendet und nur über Links erreichbar.
+ */
+export const PREIS_REITER_V234: readonly PreisAnsicht[] = ['kunden', 'liste']
+
 /** Filter «Handlungsbedarf» über der Preisliste. */
 export type PreisHinweis = 'marge' | 'ekAlt' | 'ohneEk' | 'datenblatt' | 'lager'
 

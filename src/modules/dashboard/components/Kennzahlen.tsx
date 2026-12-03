@@ -9,7 +9,7 @@ import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useKzEinstellungen, usePersonenNamen, useZeilen } from '../hooks/useKennzahlen'
@@ -176,13 +176,18 @@ export default function Kennzahlen({
           onAuswahl({ reiter: r as KennzahlenReiter })
         }}
       >
-        <ReiterListe className="overflow-x-auto">
-          {KENNZAHLEN_REITER.filter((r) => r !== 'finanzen' || finanzen).map((r) => (
-            <ReiterKnopf key={r} value={r}>
-              {t(`kz.reiter.${r}`)}
-            </ReiterKnopf>
-          ))}
-        </ReiterListe>
+        {/* Wie V234 ohne Reiter (nur «Start»); die übrigen Auswertungen öffnen nur Links, dann stehen sie hinten dran. */}
+        {auswahl.reiter !== 'start' && (
+          <ReiterListe className="overflow-x-auto">
+            {reiterWieAlt<KennzahlenReiter>(['start'], auswahl.reiter)
+              .filter((r) => r !== 'finanzen' || finanzen)
+              .map((r) => (
+                <ReiterKnopf key={r} value={r}>
+                  {t(`kz.reiter.${r}`)}
+                </ReiterKnopf>
+              ))}
+          </ReiterListe>
+        )}
         {/* Start wie im alten CRM: Person, Firma und Zeitraum offen nebeneinander. */}
         {auswahl.reiter === 'start' && (
           <div className="flex flex-wrap items-end gap-x-6 gap-y-3 pt-4" data-testid="kz-start-filter">

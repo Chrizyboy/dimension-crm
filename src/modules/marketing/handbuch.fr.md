@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-20
+stand: 2026-12-03
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -109,6 +109,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Écrire aux clients**, **Réseaux sociaux**, **Newsletter**. Les autres vues sont masquées.
 - 20.11.2026 : Dans « À faire aujourd’hui », la flèche des factures qui ressemblent à de la publicité mène directement à **Attribuer les coûts**.
 - 19.11.2026 : Newsletter : **E-mail de test à moi** t’envoie un e-mail de test par langue (salutation à ton nom, lien de désinscription sans effet).
 - 03.11.2026: Aperçu avec « À faire aujourd’hui », calendrier, campagnes avec résultat, salons avec saisie des leads sur le portable, tableau des réseaux sociaux avec validation, médiathèque, groupes cibles enregistrés, pause publicitaire, ouvertures et clics.

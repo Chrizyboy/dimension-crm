@@ -10,13 +10,12 @@ export const meta: ModulMeta = {
   id: 'finance',
   titel: { de: 'Finanzen', fr: 'Finances' },
   untertitel: {
-    de: 'Cockpit, Lieferantenrechnungen, Zahllauf, Liquidität, Marge, MWST und Monatsabschluss',
-    fr: 'Cockpit, factures fournisseurs, ordre de paiement, liquidités, marge, TVA et clôture mensuelle',
+    de: 'Übersicht, Zahlungen, Material, Fixkosten, Eingänge und Bank',
+    fr: 'Aperçu, paiements, matériel, frais fixes, entrées et banque',
   },
   pfad: '/finance',
   icon: 'landmark',
   gruppe: 'abwicklung',
-  teilVon: 'invoices',
   phase: 10,
   recht: 'finanzen',
 }

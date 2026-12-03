@@ -75,7 +75,15 @@
       "ablaeufe": "Abläufe & Listen",
       "system": "System"
     },
-    "bereichWaehlen": "Bereich wählen"
+    "bereichWaehlen": "Bereich wählen",
+    "reiter": "Reiter der Einstellungen",
+    "reiterV234": {
+      "konto": "Mein Konto",
+      "protokoll": "Änderungsprotokoll",
+      "sicherung": "Backup",
+      "helpdesk": "Helpdesk",
+      "papierkorb": "Papierkorb"
+    }
   },
   "allgemein": {
     "schliessen": "Schliessen",
@@ -2212,7 +2220,8 @@
       "hinweis": "Hinweis: {{text}}",
       "pruefenKnopf": "Prüfen",
       "versendet": "Versendet"
-    }
+    },
+    "pdfEinlesen": "Offerten-PDFs einlesen"
   },
   "werkvertraege": {
     "titel": "Werkverträge",
@@ -2826,7 +2835,13 @@
         "angenommen": "Aus {{n}} angenommenen Offerten ähnlicher Grösse, inkl. MWST {{satz}} %",
         "alle": "Aus {{n}} Offerten ähnlicher Grösse, inkl. MWST {{satz}} %"
       }
-    }
+    },
+    "reiterV234": {
+      "kunden": "Kundenansicht",
+      "liste": "Preisberechnung"
+    },
+    "stand": "Stand der Preisliste",
+    "aktuell": "Aktuell"
   },
   "fachfehler": {
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",
@@ -4739,6 +4754,10 @@
       "leer": "Noch niemand erfasst (Elektriker, Gerüstbau, Netzbetreiber …).",
       "entfernen": "{{name}} entfernen",
       "rolle": "Rolle"
+    },
+    "reiterV234": {
+      "leitstand": "Bauplanung",
+      "zeitplan": "Zeitplanung"
     }
   },
   "kundeWahl": {
@@ -6479,7 +6498,9 @@
       "uebersicht": "Übersicht",
       "mahnlauf": "Mahnlauf",
       "eingang": "Eingangsrechnungen",
-      "projekte": "Meine Projekte"
+      "projekte": "Meine Projekte",
+      "crm": "Aus dem CRM",
+      "aba": "AbaNinja"
     },
     "filter": "Rechnungen filtern",
     "filterwert": {
@@ -7376,7 +7397,13 @@
       "zahllauf": "Zahllauf",
       "liquiditaet": "Liquidität",
       "marge": "Projekte & Marge",
-      "abschluss": "Konten, MWST & Abschluss"
+      "abschluss": "Konten, MWST & Abschluss",
+      "uebersicht": "Übersicht",
+      "zahlungen": "Zahlungen",
+      "material": "Material",
+      "fixkosten": "Fixkosten",
+      "eingaenge": "Eingänge",
+      "bank": "Bank"
     },
     "kennzahlen": "Kennzahlen",
     "kachel": {

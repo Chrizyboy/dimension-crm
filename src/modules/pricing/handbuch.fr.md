@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-03
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -16,7 +16,7 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 
 ### Chercher un article
 
-1. Onglet **Liste de prix**, taper dans la recherche (touche **/**).
+1. Onglet **Calcul des prix**, taper dans la recherche (touche **/**).
 2. Ouvrir la ligne : prix de vente, fiche technique et, avec le droit Prix, achat, fournisseur et marge.
 
 ### Modifier un prix
@@ -37,7 +37,7 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 
 ### Imprimer une liste de prix pour les clients
 
-1. Onglet **Pour les clients**, choisir les articles, **Imprimer / PDF**.
+1. Onglet **Vue client**, choisir les articles, **Imprimer / PDF**.
 
 ### Ranger d’anciens articles
 
@@ -61,5 +61,6 @@ Non. Les offres gardent leur montant ; seuls les nouveaux calculs prennent le no
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Vue client** et **Calcul des prix** (avec **Actuel** et **Archives**). Modifications, calcul et règles sont masqués.
 - 01.12.2026: L’administration (Chris, Loris) voit de nouveau la liste de prix avec achat et marge, pas seulement **Pour clients**.
 - 24.10.2026: Meilleure lisibilité des listes en clair et en sombre.

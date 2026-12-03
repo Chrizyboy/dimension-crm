@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2026-12-03
 rollen: innendienst, verkauf, geschaeftsleitung, buchhaltung
 ---
 
@@ -89,6 +89,7 @@ Im Reiter **Auswertung**, zusammen mit Quote, Mitbewerbern und No-Go-Gründen.
 
 ## Neu {#neu}
 
+- 03.12.2026: Wie im alten CRM ohne Reiter: nur der Leitstand. Bewilligen, Senden, Fristen und Nachweise öffnen die Kacheln oben.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.
 - 03.11.2026: «In den Papierkorb» für Ausschreibungen, Kontakte und Nachweise, mit Rückfrage und «Rückgängig». Zurückholen unter Papierkorb (Menü oben rechts).
 - 03.11.2026: Leitstand, Akte als ganze Seite, Go/No-Go, Checkliste, Vier-Augen-Prüfung, Öffnungsprotokoll, Zuschlag legt das Projekt an, Fristen, Nachweise, Referenzen, Auswertung, KI-Erfassung.

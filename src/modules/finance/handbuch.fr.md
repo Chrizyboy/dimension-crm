@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-03
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -16,13 +16,13 @@ Les finances pour la direction et la comptabilité : l’argent sur les comptes,
 
 ### Commencer la journée
 
-1. Onglet **Cockpit** : en haut l’argent sur les comptes, le point le plus bas, ce que les clients nous doivent et ce que nous devons aux fournisseurs.
+1. Onglet **Aperçu** : en haut l’argent sur les comptes, le point le plus bas, ce que les clients nous doivent et ce que nous devons aux fournisseurs.
 2. **À faire aujourd’hui** montre escomptes, poursuites menaçantes, validations et soldes anciens. **Ouvrir** mène au bon onglet.
 3. **Factures clients par ancienneté** montre ce qui est échu. Les relances se font sous [Factures](kapitel:invoices).
 
 ### Contrôler les factures fournisseurs
 
-1. Onglet **Factures fournisseurs**, filtre **À valider**.
+1. Onglet **Paiements**, filtre **À valider**.
 2. Cliquer sur le nom : le dossier montre montant, escompte, IBAN et la comparaison avec la commande.
 3. **Valider**, **À clarifier** ou **Retenir** (les deux derniers avec motif). Les factures visées dans les factures entrantes sont déjà **Prêt à payer**.
 
@@ -47,7 +47,7 @@ Les finances pour la direction et la comptabilité : l’argent sur les comptes,
 
 ### Le cockpit montre un solde bien trop bas.
 
-Souvent un solde est ancien. Onglet **Liquidités**, saisir le solde en bas sur le compte.
+Souvent un solde est ancien. Onglet **Banque**, saisir le solde sur le compte.
 
 ### Je ne veux pas montrer les salaires à l’écran.
 
@@ -55,6 +55,7 @@ En haut **Masquer les salaires**. La somme reste dans le calcul, seules les lign
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: De nouveau une entrée propre avec les onglets de l’ancien CRM : **Aperçu**, **Paiements**, **Matériel**, **Frais fixes**, **Entrées**, **Banque**, puis **Projets & marge**.
 - 01.12.2026 : Frais fixes repris du plan financier (état au 19.11.2026), chacun avec son **Compte (AbaNinja)**. Les catégories de frais utilisent les comptes d’AbaNinja.
 - 27.11.2026: Les finances n’ont plus d’entrée propre : ouvrir **Factures**, puis **Finances** en haut.
 - 27.11.2026 : Ordre de paiement, import du relevé, estimation TVA et clôture mensuelle masqués (jamais convenus ; la TVA se fait dans AbaNinja). Les soldes des comptes sont maintenant sous **Liquidités**.

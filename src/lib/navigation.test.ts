@@ -42,6 +42,8 @@ it('Seitenleiste wie V234: nur Übersicht, Verkauf, Abwicklung und Team haben Ei
     'workcontracts',
     'invoices',
     'aftersales',
+    // Wie V234: Finanzen wieder eigener Eintrag nach Aftersales (03.12.2026).
+    'finance',
     'time',
     'fleet',
     'staff',

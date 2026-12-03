@@ -35,22 +35,22 @@ test('Marketing: alle Reiter ohne Verstösse', async ({ page }) => {
   await anmelden(page, 'admin@test.local')
   await page.goto('/#/marketing')
   await expect(page.getByRole('heading', { name: 'Marketing', level: 1 })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Heute zu tun' })).toBeVisible()
+  // Reiter wie V234 (Entscheid 0067): Kunden anschreiben · Social Media · Newsletter.
+  await expect(page.getByRole('tab', { name: 'Kunden anschreiben' })).toHaveAttribute('aria-selected', 'true')
   expect(await verstoesse(page)).toEqual([])
-  for (const reiter of [
-    'Kalender',
-    'Kampagnen',
-    'Messen & Events',
-    'Kunden anschreiben',
-    'Social Media',
-    'Newsletter',
-    'Empfehlungen',
-    'Mediathek',
-    'Vorlagen',
-  ]) {
+  for (const reiter of ['Social Media', 'Newsletter', 'Kunden anschreiben']) {
     await waehleReiter(page, reiter)
     await expect(page.getByRole('tab', { name: reiter })).toHaveAttribute('aria-selected', 'true')
     expect(await verstoesse(page), reiter).toEqual([])
+  }
+  // Ausgeblendete Ansichten gehen weiter über die Adresse auf.
+  await page.goto('/#/marketing?ansicht=uebersicht')
+  await expect(page.getByRole('heading', { name: 'Heute zu tun' })).toBeVisible()
+  expect(await verstoesse(page)).toEqual([])
+  for (const ansicht of ['kalender', 'kampagnen', 'messen', 'empfehlungen', 'mediathek', 'vorlagen']) {
+    await page.goto(`/#/marketing?ansicht=${ansicht}`)
+    await expect(page.getByRole('tab', { selected: true })).toHaveCount(1)
+    expect(await verstoesse(page), ansicht).toEqual([])
   }
 
   // Vorschlag «Nachrüstung» aus der Glocke: Hinweis mit fertigem Mail-Entwurf (Modul-Prüfung 34B)

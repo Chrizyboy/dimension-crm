@@ -46,17 +46,22 @@ test('Projekte: Leitstand, Meine Woche, Zeitplan, Bewilligungen und Akte', async
   await page.getByRole('button', { name: 'Nach Phase' }).click()
   await expect(page.getByRole('region', { name: 'Bewilligungen' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
-  for (const reiter of [
-    'Meine Woche',
-    'Zeitplan',
-    'Bewilligungen',
-    'Subunternehmer',
-    'Abwesenheiten',
-    'Alle Projekte',
-  ]) {
+  // Reiter wie V234 (Entscheid 0067): Bauplanung · Zeitplanung · Bewilligungen.
+  for (const reiter of ['Zeitplanung', 'Bewilligungen', 'Bauplanung']) {
     await waehleReiter(page, reiter)
     await expect(page.getByRole('tab', { name: reiter })).toHaveAttribute('aria-selected', 'true')
     expect(await verstoesse(page), reiter).toEqual([])
+  }
+  // Ausgeblendete Ansichten gehen über die Adresse auf und stehen dann hinten in der Leiste.
+  for (const [wert, name] of [
+    ['woche', 'Meine Woche'],
+    ['subunternehmer', 'Subunternehmer'],
+    ['abwesenheiten', 'Abwesenheiten'],
+    ['alle', 'Alle Projekte'],
+  ] as const) {
+    await page.goto(`/#/projects?reiter=${wert}`)
+    await expect(page.getByRole('tab', { name })).toHaveAttribute('aria-selected', 'true')
+    expect(await verstoesse(page), name).toEqual([])
   }
   // Gibt es Projekte (aus dem Verkauf), geht die Akte als ganze Seite auf; Notiz im Verlauf, dann Fahrplan.
   const zeile = page.locator('table tbody tr').first()
@@ -103,7 +108,8 @@ test('Service-Fall erfassen, Notiz, erledigen', async ({ page }) => {
   await page.getByRole('button', { name: 'Zurück zum Leitstand' }).click()
   await expect(page.getByRole('region', { name: 'Board' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
-  await waehleReiter(page, 'Anlagen')
+  // Service-Fälle ohne Reiterleiste wie V234 (Entscheid 0067); Anlagen gehen über die Adresse auf.
+  await page.goto('/#/aftersales?reiter=anlagen')
   expect(await verstoesse(page)).toEqual([])
   // Anlage-Akte als ganze Seite (nur wenn die Testdatenbank schon eine Anlage hat, z. B. aus der IBN).
   const zeile = page.getByRole('row').nth(1)
@@ -150,10 +156,10 @@ test('Wartungsvertrag anlegen und Wartung eintragen', async ({ page }) => {
   await expect(page.getByRole('dialog').getByText('Nächste Wartung 01.10.2027')).toBeVisible()
   await page.keyboard.press('Escape')
 
-  // Wartung Teil 2: Reiter Inspektionen und Ohne Vertrag
-  await waehleReiter(page, /Inspektionen/)
+  // Wartung Teil 2: Knopf «Inspektionen» oben (wie V234, Entscheid 0067), «Ohne Vertrag» über die Adresse
+  await page.getByRole('button', { name: /^Inspektionen/ }).click()
   await expect(page.getByRole('button', { name: 'Ohne Termin' })).toBeVisible()
-  await waehleReiter(page, /Ohne Vertrag/)
+  await page.goto('/#/contracts?reiter=ohne')
   await expect(page.getByRole('button', { name: 'Noch nie angeboten' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 })

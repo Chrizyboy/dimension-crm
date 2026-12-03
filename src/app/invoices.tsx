@@ -15,7 +15,7 @@ const GUELTIG = new Set<string>(REITER)
 
 /**
  * Rechnungen: Reiter, offene Rechnung und Eingangsrechnung in der Adresse (#/invoices?reiter=eingang&eingang=…).
- * Erster Reiter: Buchhaltung «Übersicht», alle anderen «Meine Projekte».
+ * Erster Reiter: Buchhaltung «Aus dem CRM» (wie V234), alle anderen «Meine Projekte».
  */
 export const Route = createFileRoute('/invoices')({
   validateSearch: (s: Record<string, unknown>): Suche => ({
@@ -28,7 +28,7 @@ export const Route = createFileRoute('/invoices')({
     const navigate = Route.useNavigate()
     const ich = useAnmeldung((z) => z.ich)
     if (!darfModul(meta, ich)) return <KeinZugriff />
-    const standard: Reiter = !ich || hatRecht(ich, 'finanzen') ? 'heute' : 'projekte'
+    const standard: Reiter = !ich || hatRecht(ich, 'finanzen') ? 'crm' : 'projekte'
     const aktiv = reiter ?? (eingang ? 'eingang' : standard)
     return (
       <Suspense>

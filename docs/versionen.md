@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.31
+
+- Reiter auf allen Seiten wie im alten CRM: zum Beispiel Offerten «Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen», Rechnungen «Aus dem CRM · AbaNinja», Einstellungen «Mein Konto · Änderungsprotokoll · Backup · Helpdesk · Papierkorb».
+- Finanzen ist wieder ein eigener Punkt in der Leiste (Übersicht, Zahlungen, Material, Fixkosten, Eingänge, Bank), Spesen stehen bei Mein Tag.
+- Nichts gelöscht: übrige Ansichten sind nur ausgeblendet und öffnen sich weiter über Glocke und Kacheln.
+
 ## 1.3.29
 
 - Zeiterfassung: Stempeluhr mit «Kommen», «Pause», «Weiter arbeiten» und «Gehen». Pausen rechnet Dimension Work selbst und zeigt sie mit Uhrzeit; oben steht in der Pause «Pause 0:12» in Orange.

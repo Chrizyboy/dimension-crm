@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { anmelden, brauchtDatenbank, waehleReiter } from './hilfen'
+import { anmelden, brauchtDatenbank } from './hilfen'
 
 // Phase 8b: Ausschreibungs-Monitor. Ein Baugesuch von Hand erfassen, den Architekten als Kontakt
 // eintragen, Notiz in der Akte, den Entwurf bewilligen und in «Senden» wiederfinden; dazu Sperrliste, Quellen,
@@ -64,14 +64,15 @@ test('Baugesuch erfassen, Kontakt eintragen, Entwurf bewilligen', async ({ page 
   await expect(akte.getByText('Architekt am Telefon').first()).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   await akte.getByRole('button', { name: 'Zurück' }).click()
-  await expect(page.getByRole('tab', { name: /Leitstand/ })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Ausschreibungen/, level: 1 })).toBeVisible()
 
-  await waehleReiter(page, /Bewilligen/)
+  // Bewilligen und Senden sind seit Entscheid 0067 ohne Reiter in der Leiste, gehen aber über die Adresse auf.
+  await page.goto('/#/tenders?reiter=bewilligen')
   await page.getByRole('checkbox', { name: new RegExp(lauf) }).check()
   expect(await verstoesse(page)).toEqual([])
   await page.getByRole('button', { name: /^Bewilligen/ }).click()
 
-  await waehleReiter(page, /Senden/)
+  await page.goto('/#/tenders?reiter=senden')
   await expect(page.getByText(new RegExp(`AS-\\d{4}-\\d{4}.*${lauf}|${lauf}`)).first()).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 })
@@ -87,11 +88,11 @@ test('Sperrliste, Quellen, Fristen, Nachweise und Auswertung ohne Verstösse', a
   await expect(page.getByText('Regeln', { exact: true })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await waehleReiter(page, /Fristen/)
+  await page.goto('/#/tenders?reiter=fristen')
   await expect(page.getByText(/KW \d+|Keine offenen Fristen/).first()).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await waehleReiter(page, /Nachweise/)
+  await page.goto('/#/tenders?reiter=nachweise')
   await expect(page.getByText('Nachweise der Firmen')).toBeVisible()
   await expect(page.getByText('Referenzen für Eingaben')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
@@ -100,7 +101,7 @@ test('Sperrliste, Quellen, Fristen, Nachweise und Auswertung ohne Verstösse', a
   expect(await verstoesse(page)).toEqual([])
   await page.keyboard.press('Escape')
 
-  await waehleReiter(page, 'Auswertung')
+  await page.goto('/#/tenders?reiter=auswertung')
   await expect(page.getByText('Mitbewerber', { exact: true })).toBeVisible()
   await expect(page.getByText('Gefunden').first()).toBeVisible()
   expect(await verstoesse(page)).toEqual([])

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -112,6 +112,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wie im alten CRM: **Bauplanung**, **Zeitplanung**, **Bewilligungen**. Meine Woche und Alle Projekte sind ausgeblendet.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Der Eintrag in der Seitenleiste heisst wieder **Bauplanung**, wie im alten CRM. Oben wechselt man zu Baustelle & Rapporte und Einkauf & Material.
 - 20.11.2026: Im Leitstand filtern die Kacheln oben; die Schnellfilter zum Kombinieren liegen hinter **Filter**. Im **Zeitplan** liegt der Bau-Status hinter **Filter**, Konflikte stehen neben dem Standort.

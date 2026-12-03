@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { zweisprachig } from '@/services/fachfehler'
 import { useVerbindungsStatus } from '@/services/integrationen'
 import { melde } from '@/services/meldungen'
@@ -14,7 +14,13 @@ import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
 import { useEingang, useHeute, useMahnlauf, useZuVerrechnen } from '../hooks/useRechnungen'
 import { abgleichen } from '../services/rechnungen'
-import { sichtbareReiter, type EntwurfVorgabe, type RechnungFilter, type Reiter as ReiterTyp } from '../types'
+import {
+  erlaubteReiter,
+  sichtbareReiter,
+  type EntwurfVorgabe,
+  type RechnungFilter,
+  type Reiter as ReiterTyp,
+} from '../types'
 import { EingangListe } from './EingangListe'
 import { Firmen } from './Firmen'
 import { HeutePruefen } from './HeutePruefen'
@@ -53,7 +59,7 @@ export default function Rechnungen({
   const { t } = useTranslation()
   const ich = useAnmeldung((z) => z.ich)
   const finanzen = !ich || hatRecht(ich, 'finanzen')
-  const reiterListe = sichtbareReiter(finanzen)
+  const erlaubt = erlaubteReiter(finanzen)
   const zuVerrechnen = useZuVerrechnen(finanzen)
   const mahnlauf = useMahnlauf(finanzen)
   const visum = useEingang('meine')
@@ -79,7 +85,9 @@ export default function Rechnungen({
     eingang: visum.data?.length ?? 0,
     heute: (heute.data?.entwuerfe.length ?? 0) + (heute.data?.mahnungen.length ?? 0),
   }
-  const aktiv = reiterListe.includes(reiter) ? reiter : (reiterListe[0] ?? 'projekte')
+  const aktiv = erlaubt.includes(reiter) ? reiter : (erlaubt[0] ?? 'projekte')
+  // Leiste wie V234; eine über einen Link geöffnete, ausgeblendete Ansicht steht hinten dran.
+  const reiterListe = reiterWieAlt(sichtbareReiter(finanzen), aktiv)
   const oeffnen = (id: string | null) => {
     onNavigation({ rechnung: id })
   }
@@ -155,6 +163,19 @@ export default function Rechnungen({
             />
           </ReiterInhalt>
         )}
+        {/* Wie V234: «Aus dem CRM» (hier entstanden) und «AbaNinja» (direkt dort gestellt, vom Abgleich übernommen). */}
+        <ReiterInhalt value="crm" className="pt-4">
+          <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} quelle="crm" />
+        </ReiterInhalt>
+        <ReiterInhalt value="aba" className="pt-4">
+          <RechnungListe
+            aktiveId={rechnungId}
+            onOeffnen={oeffnen}
+            filter={filter}
+            onFilter={setFilter}
+            quelle="abaninja"
+          />
+        </ReiterInhalt>
         <ReiterInhalt value="rechnungen" className="pt-4">
           <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} />
         </ReiterInhalt>
@@ -176,7 +197,7 @@ export default function Rechnungen({
         <ReiterInhalt value="verrechnen" className="pt-4">
           <ZuVerrechnen
             onRechnung={(id) => {
-              onNavigation({ reiter: 'rechnungen', rechnung: id })
+              onNavigation({ reiter: 'crm', rechnung: id })
             }}
           />
         </ReiterInhalt>
@@ -191,7 +212,7 @@ export default function Rechnungen({
           }}
           onAngelegt={(id) => {
             setNeu(null)
-            onNavigation({ reiter: 'rechnungen', rechnung: id })
+            onNavigation({ reiter: 'crm', rechnung: id })
           }}
         />
       )}

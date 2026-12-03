@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: geschaeftsleitung, verkauf, buchhaltung
 ---
 
@@ -59,6 +59,7 @@ Offerten mit Entscheid «Gewonnen» im gewählten Zeitraum. Die Quote rechnet nu
 
 ## Neu {#neu}
 
+- 03.12.2026: Wie im alten CRM ohne Reiter: nur die Startansicht mit Person, Muri/Bulle und Zeitraum.
 - 27.11.2026: Neuer Reiter **Start** wie im alten CRM: Person, Muri/Bulle und Zeitraum oben, fünf Zahlen, gesendete Offerten pro Tag, Tabellen **Muri · Bulle** und **Pro Person**, Lead-Quellen. Die übrigen Reiter bleiben dahinter.
 - 27.11.2026: «Kennzahlen» heisst wieder **Dashboard** und steht unter Übersicht, wie im alten CRM.
 - 20.11.2026: Unter den Reitern steht der Zeitraum; Vergleich, Bereich und Person unter **Filter**.

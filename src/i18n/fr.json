@@ -75,7 +75,15 @@
       "ablaeufe": "Processus et listes",
       "system": "Système"
     },
-    "bereichWaehlen": "Choisir un domaine"
+    "bereichWaehlen": "Choisir un domaine",
+    "reiter": "Onglets des paramètres",
+    "reiterV234": {
+      "konto": "Mon compte",
+      "protokoll": "Journal des modifications",
+      "sicherung": "Sauvegarde",
+      "helpdesk": "Helpdesk",
+      "papierkorb": "Corbeille"
+    }
   },
   "allgemein": {
     "schliessen": "Fermer",
@@ -2212,7 +2220,8 @@
       "hinweis": "Remarque : {{text}}",
       "pruefenKnopf": "Vérifier",
       "versendet": "Envoyée"
-    }
+    },
+    "pdfEinlesen": "Importer des offres PDF"
   },
   "werkvertraege": {
     "titel": "Contrats d’entreprise",
@@ -2826,7 +2835,13 @@
         "angenommen": "Sur {{n}} offres acceptées de taille similaire, TVA {{satz}} % incl.",
         "alle": "Sur {{n}} offres de taille similaire, TVA {{satz}} % incl."
       }
-    }
+    },
+    "reiterV234": {
+      "kunden": "Vue client",
+      "liste": "Calcul des prix"
+    },
+    "stand": "État de la liste de prix",
+    "aktuell": "Actuel"
   },
   "fachfehler": {
     "allgemein": "Cela n’a pas fonctionné. Merci de réessayer.",
@@ -4739,6 +4754,10 @@
       "leer": "Personne n’est encore saisi (électricien, échafaudage, gestionnaire de réseau …).",
       "entfernen": "Retirer {{name}}",
       "rolle": "Rôle"
+    },
+    "reiterV234": {
+      "leitstand": "Planification",
+      "zeitplan": "Planning"
     }
   },
   "kundeWahl": {
@@ -6479,7 +6498,9 @@
       "uebersicht": "Aperçu",
       "mahnlauf": "Relances",
       "eingang": "Factures fournisseurs",
-      "projekte": "Mes projets"
+      "projekte": "Mes projets",
+      "crm": "Du CRM",
+      "aba": "AbaNinja"
     },
     "filter": "Filtrer les factures",
     "filterwert": {
@@ -7376,7 +7397,13 @@
       "zahllauf": "Ordre de paiement",
       "liquiditaet": "Liquidités",
       "marge": "Projets & marge",
-      "abschluss": "Comptes, TVA & clôture"
+      "abschluss": "Comptes, TVA & clôture",
+      "uebersicht": "Aperçu",
+      "zahlungen": "Paiements",
+      "material": "Matériel",
+      "fixkosten": "Frais fixes",
+      "eingaenge": "Entrées",
+      "bank": "Banque"
     },
     "kennzahlen": "Chiffres clés",
     "kachel": {

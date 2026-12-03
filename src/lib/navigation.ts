@@ -33,6 +33,7 @@ import type { ModulMeta, NavGruppe } from '@/types/modul'
 export const MODULE: readonly ModulMeta[] = [
   // Übersicht
   today,
+  expenses,
   tasks,
   inbox,
   outbox,
@@ -54,9 +55,8 @@ export const MODULE: readonly ModulMeta[] = [
   workcontracts,
   contracts,
   invoices,
-  expenses,
-  finance,
   aftersales,
+  finance,
   // Team (besprochene Zusätze)
   time,
   fleet,

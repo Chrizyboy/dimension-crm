@@ -28,5 +28,5 @@ export const NachfassKnoepfe = lazy(() => import('./components/NachfassKnoepfe')
 /** «Offerten prüfen & senden» für «Mein Tag»: zur Prüfung erhaltene Offerten und eigene Richtofferten. */
 export const PruefenHeute = lazy(() => import('./components/PruefenHeute'))
 
-export { OFFERT_ANSICHTEN } from './types'
+export { OFFERT_ANSICHTEN, OFFERT_REITER_V234 } from './types'
 export type * from './types'

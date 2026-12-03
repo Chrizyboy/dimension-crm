@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-03
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -10,19 +10,19 @@ Finanzen für Geschäftsleitung und Buchhaltung: was auf den Konten ist, wer uns
 ## Wer arbeitet hier {#wer}
 
 - **Buchhaltung**: Lieferantenrechnungen freigeben, Zahlungen planen, Kontostände nachführen.
-- **Geschäftsleitung**: Cockpit, Liquidität, Projekte & Marge.
+- **Geschäftsleitung**: Übersicht (mit den Wochen der Liquidität), Bank, Projekte & Marge.
 
 ## So geht's {#so}
 
 ### Den Tag beginnen
 
-1. Reiter **Cockpit**: oben Geld auf den Konten, tiefster Stand, was Kunden uns und was wir Lieferanten schulden.
+1. Reiter **Übersicht**: oben Geld auf den Konten, tiefster Stand, was Kunden uns und was wir Lieferanten schulden.
 2. **Heute zu tun** zeigt Skonto, drohende Betreibungen, Freigaben und alte Kontostände. **Öffnen** springt in den richtigen Reiter.
 3. **Kundenrechnungen nach Alter** zeigt, was überfällig ist. Gemahnt wird unter [Rechnungen](kapitel:invoices).
 
 ### Lieferantenrechnungen prüfen
 
-1. Reiter **Lieferantenrechnungen**, Filter **Zur Freigabe**.
+1. Reiter **Zahlungen**, Filter **Zur Freigabe**.
 2. Auf den Namen klicken: die Akte zeigt Betrag, Skonto, IBAN und den Vergleich mit der Bestellung.
 3. **Freigeben**, **Zu klären** oder **Zurückhalten** (die letzten beiden mit Grund). Rechnungen mit Visum aus den Eingangsrechnungen sind schon **Zahlbereit**.
 
@@ -47,7 +47,7 @@ Finanzen für Geschäftsleitung und Buchhaltung: was auf den Konten ist, wer uns
 
 ### Das Cockpit zeigt einen viel zu tiefen Stand.
 
-Meist ist ein Kontostand alt. Reiter **Liquidität**, unten beim Konto den Stand eintragen.
+Meist ist ein Kontostand alt. Reiter **Bank**, beim Konto den Stand eintragen.
 
 ### Ich will die Löhne nicht am Bildschirm zeigen.
 
@@ -55,6 +55,7 @@ Oben **Löhne verbergen**. Die Summe bleibt in der Rechnung, nur die Zeilen sind
 
 ## Neu {#neu}
 
+- 03.12.2026: Wieder eigener Punkt in der Leiste mit den Reitern wie im alten CRM: **Übersicht**, **Zahlungen**, **Material**, **Fixkosten**, **Eingänge**, **Bank**, dahinter **Projekte & Marge**.
 - 01.12.2026: Fixkosten aus dem Finanzplan (Stand 19.11.2026) übernommen, jede mit **Konto (AbaNinja)**. Spesen-Kategorien buchen auf die Konten von AbaNinja.
 - 27.11.2026: Finanzen hat keinen eigenen Eintrag mehr: **Rechnungen** öffnen, oben **Finanzen** wählen.
 - 27.11.2026: Zahllauf, Kontoauszug einlesen, MWST-Schätzung und Monatsabschluss ausgeblendet (nie so besprochen; MWST läuft in AbaNinja). Kontostände stehen jetzt unter **Liquidität**.

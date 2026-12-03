@@ -12,6 +12,9 @@ export const REITER = [
 ] as const
 export type Reiter = (typeof REITER)[number]
 
+/** Reiter wie im alten CRM V234 (Chris 03.12.2026): Bauplanung (Leitstand), Zeitplanung, Bewilligungen. */
+export const REITER_V234: readonly Reiter[] = ['leitstand', 'zeitplan', 'bewilligungen']
+
 /** Reiter der Projekt-Akte. */
 export const AKTE_REITER = ['uebersicht', 'fahrplan', 'zeitplan', 'subunternehmer'] as const
 export type AkteReiter = (typeof AKTE_REITER)[number]

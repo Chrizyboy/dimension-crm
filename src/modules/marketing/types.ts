@@ -14,6 +14,8 @@ export const ANSICHTEN = [
   'vorlagen',
 ] as const
 export type Ansicht = (typeof ANSICHTEN)[number]
+/** Reiter wie im alten CRM V234 (Chris 03.12.2026); die übrigen Ansichten öffnen nur Links (Mein Tag, Glocke). */
+export const REITER_V234: readonly Ansicht[] = ['anschreiben', 'social', 'newsletter']
 
 export type Sprache = 'de' | 'fr'
 

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { anmelden, brauchtDatenbank, waehleReiter } from './hilfen'
+import { anmelden, brauchtDatenbank } from './hilfen'
 
 // Phase 14: «Mein Tag» und Kennzahlen. Die Startseite ist «Mein Tag» mit eigener Aufgabe (anlegen, abhaken,
 // «Von mir vergeben»), die Übersicht per Mail zeigt den Text vor dem Senden; Kennzahlen mit sieben Reitern, Klick auf eine
@@ -96,12 +96,13 @@ test('Kennzahlen: Überblick, Klick auf eine Zahl, alle Reiter, Ziele', async ({
   await expect(page.getByTestId('kz-start-filter')).toBeVisible()
   await expect(page.getByTestId('kz-person')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
+  // Dashboard ohne Reiterleiste wie V234 (Entscheid 0067); die Ansichten gehen über die Adresse auf.
   await page.goto('/#/dashboard?zeitraum=alle&reiter=ueberblick')
   await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible()
   await expect(page.getByTestId('kz-ueberblick')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await waehleReiter(page, 'Verkauf')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=verkauf')
   await expect(page).toHaveURL(/reiter=verkauf/)
   await page
     .getByTestId('kz-kacheln')
@@ -116,11 +117,11 @@ test('Kennzahlen: Überblick, Klick auf eine Zahl, alle Reiter, Ziele', async ({
   await expect(page.getByTestId('kz-trichter')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await waehleReiter(page, 'Pipeline & Prognose')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=pipeline')
   await expect(page.getByTestId('kz-pipeline-kacheln')).toBeVisible()
   await expect(page.getByTestId('kz-pipeline')).toBeVisible()
 
-  await waehleReiter(page, 'Abwicklung')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=abwicklung')
   await expect(page.getByTestId('kz-abwicklung')).toBeVisible()
   await expect(page.getByTestId('kz-auftragsbestand')).toBeVisible()
   await expect(page.getByTestId('kz-auslastung')).toBeVisible()
@@ -132,11 +133,11 @@ test('Kennzahlen: Überblick, Klick auf eine Zahl, alle Reiter, Ziele', async ({
   await expect(tabelle.getByText('≤ 90 Tage')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await waehleReiter(page, 'Finanzen')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=finanzen')
   await expect(page.getByTestId('kz-finanzen')).toBeVisible()
-  await waehleReiter(page, 'Service & Wartung')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=service')
   await expect(page.getByTestId('kz-service')).toBeVisible()
-  await waehleReiter(page, 'Alle Zahlen')
+  await page.goto('/#/dashboard?zeitraum=alle&reiter=alle')
   await expect(page.getByTestId('kz-standort')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 

@@ -12,8 +12,9 @@ export const meta: ModulMeta = {
   untertitel: { de: 'Belege fotografieren und abrechnen', fr: 'Photographier et décompter les justificatifs' },
   pfad: '/expenses',
   icon: 'wallet',
-  gruppe: 'abwicklung',
-  teilVon: 'invoices',
+  gruppe: 'uebersicht',
+  // Wie V234: «Mein Tag | Spesen» (Chris 03.12.2026).
+  teilVon: 'today',
   phase: 10,
 }
 

@@ -13,7 +13,8 @@ export const meta: ModulMeta = {
   pfad: '/automations',
   icon: 'workflow',
   gruppe: 'betrieb',
-  teilVon: 'settings',
+  // Einstellungen haben wie V234 eigene Reiter; Automationen öffnet man dort über «Automationen» (Chris 03.12.2026).
+  ohneEintrag: true,
   phase: 12,
   // Automationen handeln im Namen der Firma; einrichten nur die Administration (RLS prüft zusätzlich).
   recht: 'admin',
