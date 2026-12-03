@@ -4794,7 +4794,9 @@
       "status": "État",
       "termin": "Rendez-vous",
       "zustaendig": "Responsable",
-      "offenSeit": "Ouvert depuis"
+      "offenSeit": "Ouvert depuis",
+      "kunde": "Client",
+      "thema": "Sujet"
     },
     "feld": {
       "kunde": "Client",
@@ -4986,7 +4988,8 @@
       "ohneKunde": "sans client",
       "standAendern": "Changer l’état",
       "suche": "Cas, client, adresse, téléphone ou code d’erreur",
-      "website": "Site web"
+      "website": "Site web",
+      "allePersonen": "Toutes les personnes"
     },
     "meldung": {
       "titel": "Annonce de panne du site web",
@@ -7090,6 +7093,18 @@
       "akteVisiert": "Premier visa de {{name}} le {{datum}}.",
       "akteKorrektur": "Correction de {{name}}: {{text}}",
       "akteOhne": "Pas encore de premier visa de la direction de projet."
+    },
+    "standort": "Site",
+    "standortwert": {
+      "alle": "Tous",
+      "muri": "Muri",
+      "bulle": "Bulle"
+    },
+    "filterV234": {
+      "entwuerfe": "Planifiées",
+      "offen": "Émises",
+      "ueberfaellig": "En retard",
+      "bezahlt": "Payées"
     }
   },
   "spesen": {

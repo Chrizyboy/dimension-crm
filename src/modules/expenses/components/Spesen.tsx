@@ -6,7 +6,7 @@ import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { useFinanzEinstellungen } from '@/hooks/useFinanzEinstellungen'
 import { herunterladen } from '@/lib/datei'
 import { formatChf } from '@/lib/format'
@@ -190,20 +190,20 @@ export default function Spesen({
             onAnsicht(a as Ansicht)
           }}
         >
+          {/* Wie V234 nur «Meine Spesen · Alle Spesen» (Entscheid 0067); Prüfen, Auszahlen, Firmenkarte, Auswertung
+              und Kategorien sind ausgeblendet und stehen hinten, wenn ein Link sie öffnet. */}
           <ReiterListe>
-            <ReiterKnopf value="meine">{t('spesen.ansicht.meine')}</ReiterKnopf>
-            <ReiterKnopf value="pruefen">
-              {t('spesen.ansicht.pruefen')}
-              {zuPruefen > 0 && <span className="bg-muted zahlen ml-1 rounded-full px-1.5 text-xs">{zuPruefen}</span>}
-            </ReiterKnopf>
-            <ReiterKnopf value="auszahlen">
-              {t('spesen.ansicht.auszahlen')}
-              {zuZahlen > 0 && <span className="bg-muted zahlen ml-1 rounded-full px-1.5 text-xs">{zuZahlen}</span>}
-            </ReiterKnopf>
-            <ReiterKnopf value="karte">{t('spesen.ansicht.karte')}</ReiterKnopf>
-            <ReiterKnopf value="alle">{t('spesen.ansicht.alle')}</ReiterKnopf>
-            <ReiterKnopf value="auswertung">{t('spesen.ansicht.auswertung')}</ReiterKnopf>
-            <ReiterKnopf value="kategorien">{t('spesen.ansicht.kategorien')}</ReiterKnopf>
+            {reiterWieAlt<Ansicht>(['meine', 'alle'], aktiv).map((a) => (
+              <ReiterKnopf key={a} value={a}>
+                {t(`spesen.ansicht.${a}`)}
+                {a === 'pruefen' && zuPruefen > 0 && (
+                  <span className="bg-muted zahlen ml-1 rounded-full px-1.5 text-xs">{zuPruefen}</span>
+                )}
+                {a === 'auszahlen' && zuZahlen > 0 && (
+                  <span className="bg-muted zahlen ml-1 rounded-full px-1.5 text-xs">{zuZahlen}</span>
+                )}
+              </ReiterKnopf>
+            ))}
           </ReiterListe>
           <ReiterInhalt value="meine" className="pt-4">
             {aktiv === 'meine' && <MeineSpesen personId={ich.id} />}

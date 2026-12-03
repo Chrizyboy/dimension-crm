@@ -93,7 +93,7 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
-- 03.12.2026: Wie im alten CRM ohne Reiter: nur der Leitstand. Anlagen öffnest du aus dem Fall oder von Mein Tag.
+- 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: «Service & Garantie» heisst wieder **Aftersales** und steht unter Abwicklung, wie im alten CRM.
 - 19.11.2026: **Anhänge** des Falls öffnen in der App (Foto mit Vergrössern und Kopieren, PDF), ✉ schickt eine Datei dem Kunden, **Alle als ZIP** z. B. für den Hersteller.

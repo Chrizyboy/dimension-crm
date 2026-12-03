@@ -93,7 +93,7 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 
 ## Nouveautés {#neu}
 
-- 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement le poste de pilotage. Les installations s’ouvrent depuis le cas ou Ma journée.
+- 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la liste des cas avec les colonnes N°, Client, Sujet, Catégorie, Priorité, Responsable, Rendez-vous, État. Filtrer par état, catégorie et personne (en haut à droite **Toutes les personnes**). Les installations s’ouvrent depuis le cas ou Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Service & garantie » s’appelle de nouveau **Après-vente**, sous Réalisation, comme dans l’ancien CRM.
 - 19.11.2026 : Les **pièces jointes** du cas s’ouvrent dans l’app (photo avec agrandissement et copie, PDF), ✉ envoie un fichier au client, **Les … en ZIP** par ex. pour le fabricant.

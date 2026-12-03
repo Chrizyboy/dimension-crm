@@ -4794,7 +4794,9 @@
       "status": "Stand",
       "termin": "Termin",
       "zustaendig": "Zuständig",
-      "offenSeit": "Offen seit"
+      "offenSeit": "Offen seit",
+      "kunde": "Kunde",
+      "thema": "Thema"
     },
     "feld": {
       "kunde": "Kunde",
@@ -4986,7 +4988,8 @@
       "ohneKunde": "ohne Kunde",
       "standAendern": "Stand ändern",
       "suche": "Fall, Kunde, Adresse, Telefon oder Fehlercode",
-      "website": "Website"
+      "website": "Website",
+      "allePersonen": "Alle Personen"
     },
     "meldung": {
       "titel": "Störungsmeldung von der Website",
@@ -7090,6 +7093,18 @@
       "akteVisiert": "Erstvisum von {{name}} am {{datum}}.",
       "akteKorrektur": "Korrektur von {{name}}: {{text}}",
       "akteOhne": "Noch ohne Erstvisum der Projektleitung."
+    },
+    "standort": "Standort",
+    "standortwert": {
+      "alle": "Alle",
+      "muri": "Muri",
+      "bulle": "Bulle"
+    },
+    "filterV234": {
+      "entwuerfe": "Geplant",
+      "offen": "Gestellt",
+      "ueberfaellig": "Überfällig",
+      "bezahlt": "Bezahlt"
     }
   },
   "spesen": {

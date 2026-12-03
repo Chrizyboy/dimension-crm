@@ -93,8 +93,8 @@ test('Spesen: mit Beleg erfassen, Buchhaltung zahlt aus', async ({ page }) => {
   await expect(zeile).toBeVisible()
   await expect(zeile.getByRole('button', { name: 'Ansehen' })).toBeVisible()
 
-  // Prüfen: Spese in der Liste wählen und als geprüft markieren.
-  await waehleReiter(page, /^Prüfen/)
+  // Prüfen: Spese in der Liste wählen und als geprüft markieren (Reiter wie V234 ausgeblendet, über die Adresse).
+  await page.goto('/#/expenses?ansicht=pruefen')
   expect(await verstoesse(page), 'Prüfen').toEqual([])
   await page
     .getByRole('list', { name: 'Prüfen' })
@@ -104,7 +104,7 @@ test('Spesen: mit Beleg erfassen, Buchhaltung zahlt aus', async ({ page }) => {
   await page.getByRole('button', { name: 'Geprüft', exact: true }).click()
 
   // Auszahlen als Lauf «mit dem Lohn».
-  await waehleReiter(page, /^Auszahlen/)
+  await page.goto('/#/expenses?ansicht=auszahlen')
   expect(await verstoesse(page), 'Auszahlen').toEqual([])
   await waehleReiter(page, 'Alle Spesen')
   expect(await verstoesse(page), 'Alle Spesen').toEqual([])
@@ -121,9 +121,10 @@ test('Spesen: mit Beleg erfassen, Buchhaltung zahlt aus', async ({ page }) => {
     page.getByRole('row', { name: new RegExp(`E2E Parkhaus ${lauf}`) }).getByText(/^Ausbezahlt/),
   ).toBeVisible()
 
-  for (const reiter of ['Firmenkarte', 'Auswertung', 'Regeln']) {
-    await waehleReiter(page, reiter)
-    expect(await verstoesse(page), reiter).toEqual([])
+  for (const ansicht of ['karte', 'auswertung', 'kategorien']) {
+    await page.goto(`/#/expenses?ansicht=${ansicht}`)
+    await expect(page.getByRole('tab', { selected: true })).toHaveCount(1)
+    expect(await verstoesse(page), ansicht).toEqual([])
   }
 })
 

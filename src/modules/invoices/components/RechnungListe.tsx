@@ -1,5 +1,5 @@
 import { Download, ReceiptText } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -9,7 +9,8 @@ import { herunterladen } from '@/lib/datei'
 import { formatChf } from '@/lib/format'
 import { useRechnungen } from '../hooks/useRechnungen'
 import { heuteZuerich, rechnungenCsv } from '../lib/rechnung'
-import { RECHNUNG_FILTER, type RechnungFilter } from '../types'
+import { RECHNUNG_FILTER_V234, type RechnungFilter } from '../types'
+import { useFirmen } from '../hooks/useRechnungen'
 import { rechnungSpalten } from './rechnungSpalten'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 
@@ -33,19 +34,27 @@ export function RechnungListe({
 }) {
   const { t, i18n } = useTranslation()
   const [suche, setSuche] = useState('')
+  const [standort, setStandort] = useState<'alle' | 'muri' | 'bulle'>('alle')
+  const firmen = useFirmen()
   const liste = useRechnungen(filter)
   const spalten = useMemo(() => rechnungSpalten(t), [t])
+  // Muri = deutschsprachige GmbH, Bulle = Sàrl (Sprache der Firma), wie die Standorte in V234.
+  const standortVon = useCallback(
+    (firmaId: string) => ((firmen.data ?? []).find((f) => f.id === firmaId)?.sprache === 'fr' ? 'bulle' : 'muri'),
+    [firmen.data],
+  )
   const daten = useMemo(() => {
     const s = suche.trim().toLowerCase()
     return (liste.data ?? []).filter(
       (r) =>
         (!quelle || (r.quelle ?? 'crm') === quelle) &&
+        (standort === 'alle' || standortVon(r.firma_id) === standort) &&
         (!s ||
           `${r.nummer ?? ''} ${r.kunde} ${r.kundennummer ?? ''} ${r.projekt_nummer ?? ''} ${r.titel}`
             .toLowerCase()
             .includes(s)),
     )
-  }, [liste.data, suche, quelle])
+  }, [liste.data, suche, quelle, standort, standortVon])
   const offen = daten
     .filter((r) => r.status === 'gestellt' || r.status === 'teilbezahlt')
     .reduce((s, r) => s + r.offen_rappen, 0)
@@ -83,15 +92,29 @@ export function RechnungListe({
           </>
         }
       >
-        <Filterchips
-          einzeln
-          beschriftung={t('rechnungen.filter')}
-          optionen={RECHNUNG_FILTER.map((f) => ({ wert: f, text: t(`rechnungen.filterwert.${f}`) }))}
-          gewaehlt={[filter]}
-          onChange={([f]) => {
-            if (f) setFilter(f as RechnungFilter)
-          }}
-        />
+        <div className="flex flex-col gap-2">
+          <Filterchips
+            einzeln
+            beschriftung={t('rechnungen.standort')}
+            optionen={(['alle', 'muri', 'bulle'] as const).map((w) => ({
+              wert: w,
+              text: t(`rechnungen.standortwert.${w}`),
+            }))}
+            gewaehlt={[standort]}
+            onChange={([w]) => {
+              if (w) setStandort(w as 'alle' | 'muri' | 'bulle')
+            }}
+          />
+          <Filterchips
+            beschriftung={t('rechnungen.filter')}
+            optionen={RECHNUNG_FILTER_V234.map((f) => ({ wert: f, text: t(`rechnungen.filterV234.${f}`) }))}
+            gewaehlt={filter === 'alle' ? [] : [filter]}
+            onChange={(w) => {
+              // Ein Filter zugleich; nochmals klicken hebt ihn auf (alle), wie V234.
+              setFilter((w.find((x) => x !== filter) ?? 'alle') as RechnungFilter)
+            }}
+          />
+        </div>
       </Werkzeugleiste>
       {offen > 0 && (
         <p className="text-muted-foreground text-sm">

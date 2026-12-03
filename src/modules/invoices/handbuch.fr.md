@@ -153,7 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
-- 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Finances est de nouveau une entrée propre, les frais sont sous Ma journée.
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Filtres comme V234 : **Tous · Muri · Bulle** et **Planifiées · Émises · En retard · Payées** (cliquer à nouveau affiche tout). Finances est de nouveau une entrée propre, les frais sont sous Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: glisser les factures fournisseurs en PDF : Dimension Work les lit, nomme le fichier, le classe dans Compta, signale les régularisations et les envoie en validation à Erich ou Chris.
 - 04.11.2026: **Synchroniser AbaNinja** reprend aussi les factures émises directement dans AbaNinja ; le message indique combien ont été lues et reprises et lesquelles n’ont pas de client.

@@ -106,7 +106,8 @@ test('Service-Fall erfassen, Notiz, erledigen', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Wieder öffnen' })).toBeVisible()
 
   await page.getByRole('button', { name: 'Zurück zum Leitstand' }).click()
-  await expect(page.getByRole('region', { name: 'Board' })).toBeVisible()
+  // Aftersales wie V234: Liste mit Filtern nach Stand und Kategorie (Entscheid 0067).
+  await expect(page.getByRole('group', { name: 'Kategorie' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   // Service-Fälle ohne Reiterleiste wie V234 (Entscheid 0067); Anlagen gehen über die Adresse auf.
   await page.goto('/#/aftersales?reiter=anlagen')

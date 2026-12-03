@@ -68,7 +68,7 @@ export default function Rechnungen({
   const verbindungen = useVerbindungsStatus()
   const { laeuft, aus } = useAktion()
   const [neu, setNeu] = useState<EntwurfVorgabe | null>(null)
-  const [filter, setFilter] = useState<RechnungFilter>('offen')
+  const [filter, setFilter] = useState<RechnungFilter>('alle')
 
   if (!supabase) {
     return (

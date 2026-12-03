@@ -27,6 +27,12 @@ export const RECHNUNG_FILTER = [
 export type RechnungFilter = (typeof RECHNUNG_FILTER)[number]
 
 /**
+ * Filter wie im alten CRM V234 (Entscheid 0067): Geplant (Entwürfe) · Gestellt (offen) · Überfällig · Bezahlt;
+ * nichts gewählt = alle. Gemahnt, nicht versendet und Mahnsperre sind nur ausgeblendet.
+ */
+export const RECHNUNG_FILTER_V234: readonly RechnungFilter[] = ['entwuerfe', 'offen', 'ueberfaellig', 'bezahlt']
+
+/**
  * Reiter der Seite. «crm» und «aba» sind die Reiter wie im alten CRM V234 («Aus dem CRM», «AbaNinja»); die übrigen
  * sind ausgeblendet und nur über Links erreichbar (Glocke, Übersicht). Ohne Recht «finanzen» nur «Meine Projekte» und
  * «Eingangsrechnungen» (Visum).

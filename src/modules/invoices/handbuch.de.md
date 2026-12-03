@@ -153,7 +153,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
-- 03.12.2026: Reiter wie im alten CRM: **Aus dem CRM** und **AbaNinja**, dahinter **Eingangsrechnungen**. Finanzen ist wieder ein eigener Punkt in der Leiste, Spesen stehen unter Mein Tag.
+- 03.12.2026: Reiter wie im alten CRM: **Aus dem CRM** und **AbaNinja**, dahinter **Eingangsrechnungen**. Filter wie V234: **Alle · Muri · Bulle** und **Geplant · Gestellt · Überfällig · Bezahlt** (nochmals klicken zeigt wieder alle). Finanzen ist wieder ein eigener Punkt in der Leiste, Spesen stehen unter Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Lieferantenrechnungen als PDF hineinziehen: Dimension Work liest sie, benennt die Datei, legt sie in Compta ab, zeigt Abgrenzungen und schickt sie zur Freigabe an Erich oder Chris.
 - 04.11.2026: **Abgleich AbaNinja** übernimmt auch Rechnungen, die direkt in AbaNinja gestellt wurden; die Meldung zeigt, wie viele gelesen und übernommen wurden und welche keinen Kunden haben.
