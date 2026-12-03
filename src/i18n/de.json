@@ -6788,7 +6788,10 @@
       "mahnfrist": "Mahnfrist (Tage)",
       "mahnfristHinweis": "Neue Frist ab dem Mahndatum, wie in V233.",
       "stundensatz": "Stundensatz Service (CHF, exkl. MWST)",
-      "stundensatzHinweis": "Für Service-Rechnungen aus dem Rapport."
+      "stundensatzHinweis": "Für Service-Rechnungen aus dem Rapport.",
+      "abaninjaMail": "Beleg-Adresse AbaNinja (DeepBox)",
+      "abaninjaMailHinweis": "Freigegebene Lieferantenrechnungen gehen als PDF an diese Adresse. Leer = es wird nichts verschickt.",
+      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben."
     },
     "pdf": {
       "titel": "Rechnung {{nummer}}",

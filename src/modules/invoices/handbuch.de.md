@@ -119,7 +119,7 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 - Jeden Montag bereitet Dimension Work den Mahnlauf vor; hinaus geht er erst nach der Freigabe.
 - Neue Rechnungen übernehmen Rechnungsadresse, Rechnungs-Mail und Zahlungsfrist des Kunden.
 - Hochgeladene Rechnungen legt Dimension Work innert Minuten in SharePoint ab: **Administration › Compta › factures <Jahr>**, Jahr der Leistungsperiode (Verkehrssteuer 2027 kommt zu 2027, auch wenn die Rechnung von 2026 ist). Wird der Name oder das Jahr später korrigiert, benennt es die Datei um oder verschiebt sie.
-- Nach der Freigabe geht das PDF an AbaNinja, sobald unter den Finanz-Einstellungen eine Beleg-Adresse (z. B. DeepBox) eingetragen ist. Kommt die Rechnung mit dem Abgleich zurück, verknüpft Dimension Work sie über Nummer und Betrag statt sie doppelt anzulegen.
+- Nach der Freigabe geht das PDF an AbaNinja, sobald unter Einstellungen › **Firmen & Bank** im Feld **Beleg-Adresse AbaNinja (DeepBox)** eine Adresse steht. Kommt die Rechnung mit dem Abgleich zurück, verknüpft Dimension Work sie über Nummer und Betrag statt sie doppelt anzulegen.
 - **Abgleich AbaNinja** (jede Nacht und auf Klick) übernimmt auch Rechnungen, die direkt in AbaNinja gestellt wurden, mit Nummer, Betrag und Zahlungsstand von dort. Der Kunde wird über die Verknüpfung mit AbaNinja oder die gleiche Kundennummer gefunden, das Projekt über die Projektnummer im Titel. Entwürfe aus AbaNinja kommen nicht. Für diese Rechnungen startet keine Automation; gemahnt wird weiter in AbaNinja.
 
 ## Regeln {#regeln}
@@ -153,6 +153,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
+- 03.12.2026: Neues Feld **Beleg-Adresse AbaNinja (DeepBox)** unter Einstellungen › Firmen & Bank. Freigegebene Lieferantenrechnungen gehen als PDF dorthin.
 - 03.12.2026: Reiter wie im alten CRM: **Aus dem CRM** und **AbaNinja**, dahinter **Eingangsrechnungen**. Filter wie V234: **Alle · Muri · Bulle** und **Geplant · Gestellt · Überfällig · Bezahlt** (nochmals klicken zeigt wieder alle). Finanzen ist wieder ein eigener Punkt in der Leiste, Spesen stehen unter Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Lieferantenrechnungen als PDF hineinziehen: Dimension Work liest sie, benennt die Datei, legt sie in Compta ab, zeigt Abgrenzungen und schickt sie zur Freigabe an Erich oder Chris.

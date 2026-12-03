@@ -6788,7 +6788,10 @@
       "mahnfrist": "Délai de rappel (jours)",
       "mahnfristHinweis": "Nouveau délai dès la date du rappel, comme dans V233.",
       "stundensatz": "Tarif horaire service (CHF, hors TVA)",
-      "stundensatzHinweis": "Pour les factures de service issues du rapport."
+      "stundensatzHinweis": "Pour les factures de service issues du rapport.",
+      "abaninjaMail": "Adresse justificatifs AbaNinja (DeepBox)",
+      "abaninjaMailHinweis": "Les factures fournisseurs validées sont envoyées en PDF à cette adresse. Vide = rien n'est envoyé.",
+      "abaninjaMailFalsch": "Veuillez saisir une adresse e-mail valide."
     },
     "pdf": {
       "titel": "Facture {{nummer}}",
