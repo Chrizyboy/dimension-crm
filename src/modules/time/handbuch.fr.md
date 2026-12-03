@@ -84,6 +84,9 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 - Ses propres absences se modifient ou se retirent tant qu’elles n’ont pas commencé ; une absence validée modifiée redevient « demandée ».
 - Absences retirées et temps supprimés vont à la corbeille et peuvent être restaurés.
 - Le solde ne compte qu’à partir du début de la saisie (1.11.2026). Les temps saisis avant restent visibles dans la semaine et le calendrier ; les heures supplémentaires d’avant vont dans le **Report**.
+- Qui commence plus tard a **Saisie du temps dès** dans le dossier du personnel (p. ex. 1.1.2027) ; prévu et solde comptent dès cette date, les vacances au prorata dès l’entrée.
+- Qui ajoute ou modifie un temps est noté (moment, personne, ancienne heure) ; personne ne peut retirer cette note.
+- L’école professionnelle est l’absence **École professionnelle** : compte comme travaillé, sans demande. Pendant les vacances scolaires, on travaille.
 
 ## Questions fréquentes {#fragen}
 
@@ -101,6 +104,8 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 02.12.2026 : **Ajouter un temps** se fait avec des boutons (Aujourd’hui/Hier, pause, pour quoi). La semaine montre par jour **Arrivée – Départ** et **Pause** ; les temps ajoutés après coup ou modifiés portent « ajouté après coup » ou « modifié », sous **Pointé** figurent quand, par qui et l’heure d’avant.
+- 02.12.2026 : le planning montre aussi les interventions provisoires de la planification des chantiers (traitillé, « provisoire »). Nouveau **Saisie du temps dès** par personne et absence **École professionnelle**.
 - 02.12.2026 : pointeuse avec **Arrivée**, **Pause**, **Reprendre le travail** et **Départ** ; pauses avec l’heure, indication **Pause manquante** selon la loi sur le travail. Nouvel onglet **Planning** : semaine de l’équipe avec projets, service, bureau/dépôt, absences et jours fériés, planifier d’un clic.
 - 02.12.2026 : le solde ne compte les heures pointées qu’à partir du début de la saisie, comme le prévu. Les temps antérieurs restent visibles, leurs heures supplémentaires figurent dans le **Report**.
 - 01.12.2026: En haut dans la barre, entre la cloche et les initiales, la **Saisie du temps** : un clic ouvre la pointeuse (**Démarrer**/**Arrêter**) ; si un temps court, il s’affiche dans le bouton.

@@ -132,6 +132,19 @@ export interface Zeit {
   freigegeben_am: string | null
   exportiert_am: string | null
   projekte: { nummer: string | null } | null
+  /** Von Hand nachgetragen statt gestempelt (setzt die Datenbank). */
+  nachgetragen_am: string | null
+  /** Spätere Änderungen mit alten Werten (setzt die Datenbank). */
+  aenderungen: ZeitAenderung[]
+}
+
+/** Eine spätere Änderung an einer Zeit: wann, wer, was und die Werte davor. */
+export interface ZeitAenderung {
+  am: string
+  von: string | null
+  wer: string | null
+  was: 'geaendert' | 'gehen_spaeter' | 'entfernt'
+  alt: { start: string | null; stopp: string | null; pause_min: number | null; intern: string | null }
 }
 
 /** Eingabe für Abwesenheit erfassen oder ändern. */
@@ -160,6 +173,8 @@ export interface PlanEintrag {
   ort?: string | null
   zeit?: string | null
   notiz?: string | null
+  /** Einsatz der Bauplanung, der erst vorläufig geplant ist. */
+  vorlaeufig?: boolean
 }
 
 /** Abwesenheit im Plan; fremde ohne Grund («abwesend») und ohne ID. */

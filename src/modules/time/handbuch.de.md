@@ -84,6 +84,9 @@ Hier stempelt jede Person Kommen, Pausen und Gehen, sieht Soll, Saldo und Ferien
 - Eigene Abwesenheiten lassen sich ändern oder zurückziehen, solange sie nicht begonnen haben; eine geänderte bewilligte wird wieder «beantragt».
 - Zurückgezogene Abwesenheiten und gelöschte Zeiten liegen im Papierkorb und lassen sich wiederherstellen.
 - Der Saldo zählt erst ab Start der Zeiterfassung (1.11.2026). Früher nachgetragene Zeiten stehen in Woche und Kalender; Überstunden davor gehören in den **Übertrag**.
+- Wer später startet, hat in der Personal-Akte **Zeiterfassung ab** (z. B. 1.1.2027); Soll und Saldo zählen erst ab dann, die Ferien anteilig ab Eintritt.
+- Wer eine Zeit nachträgt oder ändert, wird vermerkt (Zeitpunkt, Person, alte Zeit); den Vermerk kann niemand entfernen.
+- Berufsschule ist die Abwesenheit **Berufsschule**: zählt als gearbeitet, ohne Antrag. In den Schulferien wird gearbeitet.
 
 ## Häufige Fragen {#fragen}
 
@@ -101,6 +104,8 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 02.12.2026: **Zeit nachtragen** geht mit Knöpfen (Heute/Gestern, Pause, Wofür). Die Woche zeigt je Tag **Kommen – Gehen** und **Pause**; nachgetragene oder später geänderte Zeiten tragen «nachgetragen» bzw. «geändert», unter **Gestempelt** steht wann, von wem und die Zeit davor.
+- 02.12.2026: Plan zeigt auch vorläufig geplante Einsätze der Bauplanung (gestrichelt, «vorläufig»). Neu **Zeiterfassung ab** je Person und Abwesenheit **Berufsschule**.
 - 02.12.2026: Stempeluhr mit **Kommen**, **Pause**, **Weiter arbeiten** und **Gehen**; Pausen mit Uhrzeit, Hinweis **Pause fehlt** nach Arbeitsgesetz. Neuer Reiter **Plan**: Team-Woche mit Projekten, Service, Büro/Lager, Abwesenheiten und Feiertagen, einteilen per Klick.
 - 02.12.2026: Saldo zählt gestempelte Stunden erst ab Start der Zeiterfassung, wie das Soll. Früher nachgetragene Zeiten bleiben sichtbar, ihre Überstunden stehen im **Übertrag**.
 - 01.12.2026: Oben in der Leiste zwischen Glocke und Kurzzeichen steht die **Zeiterfassung**: Klick öffnet die Stempeluhr (**Start**/**Stopp**), läuft eine Zeit, steht sie im Knopf.

@@ -9,17 +9,10 @@ import { useGemerkterFilter } from '@/hooks/useGemerkterFilter'
 import { useKuerzelAnzeige, useTaste } from '@/hooks/useTaste'
 import { ReiterMehr, reiterKnopfKlasse, reiterListeKlasse, teileReiter } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
+import { useAnbieter } from '../hooks/useAnbieter'
 import { useGeschaefte } from '../hooks/useVerkauf'
-import { passtZuFilter } from '../lib/geschaeft'
-import {
-  ansichtVon,
-  LEERER_FILTER,
-  PLANUNG_ANSICHTEN,
-  reiterVon,
-  VERKAUF_REITER,
-  type VerkaufAnsicht,
-  type VerkaufFilter,
-} from '../types'
+import { istListenLead, passtZuFilter } from '../lib/geschaeft'
+import { LEERER_FILTER, SICHTBARE_ANSICHTEN, type VerkaufAnsicht, type VerkaufFilter } from '../types'
 import { AnfragenKnopf } from './AnfragenKnopf'
 import { FilterLeiste } from './FilterLeiste'
 import { OrdnerKnopf } from './OrdnerKnopf'
@@ -53,9 +46,10 @@ export interface VerkaufProps {
 const MIT_FILTER = new Set<VerkaufAnsicht>(['pipeline', 'liste', 'regionen'])
 
 /**
- * «Anfragen & Leads»: Zu tun (Start), Pipeline in sechs Schritten, Liste, Tagesroute, Tour, Kalender, Regionen,
- * Monatsbericht und Verkaufssteuerung (V233 und Neuentwurf 02.11.2026). Alle Ansichten arbeiten mit denselben
- * Geschäften; ein Klick öffnet überall die Lead-Akte als ganze Seite (?lead=…).
+ * «Leads» mit den Reitern wie im alten CRM V234: Leads, Route, Kalender, Monatsbericht (Chris 03.12.2026).
+ * Die Ansichten aus dem Neuentwurf vom 02.11.2026 (Zu tun, Pipeline, Tagesroute, Regionen, Steuerung) sind
+ * ausgeblendet (`VERKAUF_ZUSAETZE`). Alle Ansichten arbeiten mit denselben Geschäften; ein Klick öffnet die
+ * Lead-Akte als ganze Seite (?lead=…).
  */
 export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdresse }: VerkaufProps) {
   const { t } = useTranslation()
@@ -84,8 +78,8 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
     true,
     t('kuerzel.neuerLead'),
   )
-  useKuerzelAnzeige('1–7', t('kuerzel.ansicht'))
-  // Die Tasten 1 bis 7 wechseln die Ansicht, wie die Reiter von links nach rechts.
+  useKuerzelAnzeige(`1–${SICHTBARE_ANSICHTEN.length}`, t('kuerzel.ansicht'))
+  // Die Tasten 1 bis 4 wechseln die Ansicht, wie die Reiter von links nach rechts.
   const wechsle = useRef(onAdresse)
   useEffect(() => {
     wechsle.current = onAdresse
@@ -96,8 +90,8 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
       const ziel = e.target
       if (ziel instanceof HTMLElement && (ziel.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(ziel.tagName))) return
       if (document.querySelector('[role="dialog"]')) return
-      const r = VERKAUF_REITER[Number(e.key) - 1]
-      if (r) wechsle.current({ ansicht: ansichtVon(r) })
+      const r = SICHTBARE_ANSICHTEN[Number(e.key) - 1]
+      if (r) wechsle.current({ ansicht: r })
     }
     window.addEventListener('keydown', beiTaste)
     return () => {
@@ -105,9 +99,15 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
     }
   }, [])
 
+  const istAnbieter = useAnbieter()
   const gefiltert = useMemo(
-    () => (geschaefte.data ?? []).filter((g) => passtZuFilter(g, verzoegert)),
-    [geschaefte.data, verzoegert],
+    () => (geschaefte.data ?? []).filter((g) => passtZuFilter(g, verzoegert, istAnbieter)),
+    [geschaefte.data, verzoegert, istAnbieter],
+  )
+  // Die Zahlen an den Knöpfen zählen, was die Ansicht zeigt: in der Liste nur Leads, sonst alle Geschäfte.
+  const basis = useMemo(
+    () => (ansicht === 'liste' ? (geschaefte.data ?? []).filter(istListenLead) : (geschaefte.data ?? [])),
+    [geschaefte.data, ansicht],
   )
 
   if (!supabase) {
@@ -193,14 +193,14 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
       />
 
       <nav aria-label={t('verkauf.ansichten')} className={reiterListeKlasse}>
-        {teileReiter(VERKAUF_REITER, reiterVon(ansicht)).sichtbar.map((r) => (
+        {teileReiter(SICHTBARE_ANSICHTEN, ansicht).sichtbar.map((r) => (
           <button
             key={r}
             type="button"
-            aria-current={r === reiterVon(ansicht) ? 'page' : undefined}
-            title={String(VERKAUF_REITER.indexOf(r) + 1)}
+            aria-current={r === ansicht ? 'page' : undefined}
+            title={String(SICHTBARE_ANSICHTEN.indexOf(r) + 1)}
             onClick={() => {
-              if (r !== reiterVon(ansicht)) onAdresse({ ansicht: ansichtVon(r) })
+              if (r !== ansicht) onAdresse({ ansicht: r })
             }}
             className={reiterKnopfKlasse}
           >
@@ -208,40 +208,31 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
           </button>
         ))}
         <ReiterMehr
-          eintraege={teileReiter(VERKAUF_REITER, reiterVon(ansicht)).mehr.map((r) => ({
+          eintraege={teileReiter(SICHTBARE_ANSICHTEN, ansicht).mehr.map((r) => ({
             wert: r,
             inhalt: t(`verkauf.reiter.${r}`),
             onWahl: () => {
-              onAdresse({ ansicht: ansichtVon(r) })
+              onAdresse({ ansicht: r })
             },
           }))}
         />
       </nav>
 
-      {reiterVon(ansicht) === 'planung' && (
-        <div className="flex flex-wrap gap-1" role="group" aria-label={t('verkauf.reiter.planung')}>
-          {PLANUNG_ANSICHTEN.map((a) => (
-            <Button
-              key={a}
-              size="sm"
-              variant={a === ansicht ? 'secondary' : 'ghost'}
-              aria-pressed={a === ansicht}
-              onClick={() => {
-                onAdresse({ ansicht: a })
-              }}
-            >
-              {t(`verkauf.ansicht.${a}`)}
-            </Button>
-          ))}
-        </div>
-      )}
-
       {MIT_FILTER.has(ansicht) && (
         <FilterLeiste
           filter={filter}
           onChange={setFilter}
+          basis={basis}
+          istAnbieter={istAnbieter}
           zusatz={ansicht === 'pipeline' && <SpaltenWahl geschaefte={gefiltert} />}
-          {...(geschaefte.isSuccess ? { anzahl: t('verkauf.anzahl', { count: gefiltert.length }) } : {})}
+          {...(geschaefte.isSuccess
+            ? {
+                anzahl:
+                  ansicht === 'liste'
+                    ? t('verkauf.anzahlLeads', { count: gefiltert.filter(istListenLead).length })
+                    : t('verkauf.anzahl', { count: gefiltert.length }),
+              }
+            : {})}
         />
       )}
 

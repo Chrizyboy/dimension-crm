@@ -3,7 +3,7 @@ import { Suspense, useEffect } from 'react'
 import { KeinZugriff } from '@/layouts/KeinZugriff'
 import { useLetzteAnsicht } from '@/hooks/useLetzteAnsicht'
 import { darfModul } from '@/lib/rechte'
-import { meta, Verkauf, VERKAUF_ANSICHTEN, type VerkaufAnsicht } from '@/modules/sales'
+import { meta, SICHTBARE_ANSICHTEN, Verkauf, type VerkaufAnsicht } from '@/modules/sales'
 import { useAnmeldung } from '@/stores/anmeldung'
 
 interface VerkaufSuche {
@@ -14,10 +14,11 @@ interface VerkaufSuche {
   ausMail?: string
 }
 
-const ANSICHTEN = new Set<string>(VERKAUF_ANSICHTEN)
+// Nur sichtbare Ansichten; eine alte Adresse (z. B. ?ansicht=pipeline) öffnet die zuletzt benutzte.
+const ANSICHTEN = new Set<string>(SICHTBARE_ANSICHTEN)
 
 /**
- * Anfragen & Leads: Zu tun, Pipeline, Liste, Tagesroute, Tour, Kalender, Regionen, Monatsbericht und Verkaufssteuerung.
+ * Leads wie im alten CRM: Leads, Route, Kalender, Monatsbericht.
  * Ansicht und offener Lead stehen in der Adresse (#/sales?ansicht=liste&lead=…), «neu» öffnet das Formular,
  * «ausMail» liest eine Mail aus dem Posteingang mit der KI und legt daraus den Lead an.
  */
@@ -33,7 +34,7 @@ export const Route = createFileRoute('/sales')({
     const navigate = Route.useNavigate()
     const ich = useAnmeldung((z) => z.ich)
     // Ohne Ansicht in der Adresse: die zuletzt benutzte, beim ersten Mal die Liste wie in V234 (19.11.2026).
-    const [letzte, merke] = useLetzteAnsicht<VerkaufAnsicht>('sales', 'liste', VERKAUF_ANSICHTEN)
+    const [letzte, merke] = useLetzteAnsicht<VerkaufAnsicht>('sales', 'liste', SICHTBARE_ANSICHTEN)
     useEffect(() => {
       if (ansicht && ansicht !== letzte) merke(ansicht)
     }, [ansicht, letzte, merke])

@@ -1,25 +1,25 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: verkauf, geschaeftsleitung
 ---
 
 # Leads
 
-Du premier contact à l’accord : saisir et appeler les leads, fixer et planifier les rendez-vous, relancer et transmettre pour l’offre. À la première ouverture, la **Liste** s’affiche (comme dans l’ancien CRM), ensuite toujours la dernière vue utilisée. « À faire » montre qui appeler maintenant, ce qui est échu aujourd’hui et ce qui vient cette semaine. Avec la planification (calendrier, tournée du jour, tournée), les régions, le rapport mensuel pour les fournisseurs de leads et le pilotage pour la direction.
+Du premier contact à l’accord : saisir et appeler les leads, fixer et planifier les rendez-vous, relancer et transmettre pour l’offre. Les onglets sont comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda** et **Rapport mensuel**. À la première ouverture, **Leads** s’affiche, ensuite toujours le dernier onglet utilisé.
 
 ## Qui travaille ici {#wer}
 
 - **Vente** : Filipe tout ce qui est francophone, Loris tout ce qui est germanophone (par défaut selon Paramètres › Responsabilités, modifiable par lead).
 - **Service interne** : reprend les leads au statut « Offre en préparation » dans le chapitre [Offres](kapitel:quotes).
-- **Direction** : voit tous les leads et le pipeline.
+- **Direction** : voit tous les leads.
 
 ## Comment faire {#so}
 
-### Commencer la journée avec « À faire »
+### Répartir les leads : achetés, trouvés, site, personne
 
-1. **À faire** montre en haut qui **Appeler maintenant** : nouvelles demandes avec chrono depuis l’arrivée (objectif 15 minutes en heures de travail).
-2. En dessous **Aujourd’hui** (rappels, rendez-vous, après le RDV, relances) et **Cette semaine**.
-3. **Appeler** compose le numéro, **Saisir le résultat** ouvre directement la fenêtre du résultat d’appel.
+1. Au-dessus de la liste, des boutons avec le nombre : **Muri** et **Bulle**, **Achetés** et **Trouvés**, et chaque personne (p. ex. **Loris 12**, **Filipe 10**).
+2. **Achetés** sont les leads d’un fournisseur de leads (p. ex. solar-guide.ch), **Trouvés** tous les nôtres (salon, site web, recommandation, contact direct, moniteur grands projets …).
+3. Un clic filtre la liste, les nombres des autres boutons suivent. **Réinitialiser** affiche à nouveau tout.
 
 ### Saisir un nouveau lead
 
@@ -38,7 +38,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 ### Fixer un rendez-vous
 
 1. Ouvrir le lead, **Fixer un rendez-vous**, choisir date, heure, durée et personne.
-2. Le rendez-vous apparaît dans le calendrier, la tournée du jour et, avec la connexion Microsoft, dans Outlook.
+2. Le rendez-vous apparaît dans l’agenda, la tournée et, avec la connexion Microsoft, dans Outlook.
 3. **Fiche de rendez-vous** imprime toutes les données pour la route.
 4. Client injoignable ? **Envoyer le lien de rendez-vous** › **Par SMS** ou **Par e-mail**. Le message attend dans la [Boîte d’envoi](kapitel:outbox) et part après validation. Le client choisit sur dimension-solaire.ch une heure libre de ton calendrier Outlook.
 
@@ -54,13 +54,10 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 1. Dans **Leads**, cocher les lignes.
 2. En bas, fixer statut, personne ou région pour toutes les lignes choisies.
 
-### Planifier la journée ou une tournée
+### Planifier une tournée ou l’agenda
 
-Tout se trouve sous l’onglet **Planification**, en haut on passe entre **Calendrier**, **Tournée du jour** et **Planifier une tournée**.
-
-1. **Tournée du jour** : choisir le jour et le départ (domicile ou autre adresse). Dimension Work ordonne les rendez-vous et montre les trajets.
-2. **Planifier une tournée** : choisir des leads sans rendez-vous dans une région ou coller des adresses, Dimension Work propose l’ordre.
-3. **Calendrier** : les plages libres sont vertes, un clic planifie un lead ; les rendez-vous se déplacent par glisser.
+1. **Tournée** : choisir la personne, le jour et le départ (Muri, Bulle ou autre adresse), cocher des leads sans rendez-vous ou coller des adresses. Dimension Work propose l’ordre et montre les trajets.
+2. **Agenda** : les plages libres sont vertes, un clic planifie un lead ; les rendez-vous se déplacent par glisser.
 
 ### SMS de rappel pour demain
 
@@ -115,6 +112,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Demandes & leads » s’appelle de nouveau **Leads** dans la barre latérale, comme dans l’ancien CRM.
 - 20.11.2026 : Au-dessus des listes, la recherche, le site et la personne restent visibles ; **Source** et **Région** se trouvent sous **Filtres** (le chiffre sur le bouton indique combien sont actifs). **Réinitialiser** remet tout sur « tous ».

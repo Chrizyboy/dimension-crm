@@ -1,41 +1,50 @@
-import { Trash2 } from 'lucide-react'
+import { Eye, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Auswahl } from '@/components/ui/auswahl'
+import { Filterchips } from '@/components/shared/Filterchips'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
-import { Input, Textarea } from '@/components/ui/input'
+import { Input } from '@/components/ui/input'
+import { formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
-import { heute, zeitpunkt, zuerich } from '../lib/zeit'
+import { heute, plusTage, stundenText, zeitpunkt, zuerich } from '../lib/zeit'
 import { zeitSchema } from '../schema'
 import { zeitEntfernen, zeitSpeichern } from '../services/zeit'
 import type { Posten, Zeit } from '../types'
 
+const PAUSEN = [0, 15, 30, 45, 60] as const
+
 /**
- * Zeit nachtragen oder korrigieren (vergessen zu stempeln): Tag, von–bis, Pause und Posten. Zeiten auf Projekte
- * und Service-Fälle korrigiert man in «Baustelle & Rapporte», wo Rapport und Team dazugehören.
+ * Zeit nachtragen oder korrigieren, mit möglichst wenig Klicks: Tag (Heute/Gestern oder Datum), von–bis, Pause und
+ * Wofür als Knöpfe, Grund freiwillig. Nachgetragene und geänderte Zeiten vermerkt die Datenbank selbst (sichtbar für
+ * die Zeit-Leitung). Zeiten auf Projekte und Service-Fälle korrigiert man in «Baustelle & Rapporte».
  */
 export function ZeitDialog({
   personId,
   zeit,
+  tag,
   posten,
   onSchliessen,
 }: {
   personId: string
   zeit: Zeit | null
+  /** Vorgabe für den Tag beim Nachtragen (Klick auf einen Tag in der Woche). */
+  tag?: string
   posten: readonly Posten[]
   onSchliessen: () => void
 }) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
   const { laeuft, aus } = useAktion()
+  const jetzt = heute()
+  const gestern = plusTage(jetzt, -1)
   const [w, setW] = useState({
-    tag: zeit ? zuerich(zeit.start).datum : heute(),
+    tag: zeit ? zuerich(zeit.start).datum : (tag ?? jetzt),
     von: zeit ? zuerich(zeit.start).zeit : '07:30',
     bis: zeit?.stopp ? zuerich(zeit.stopp).zeit : '17:00',
-    pause_min: zeit?.pause_min ?? 60,
+    pause_min: zeit?.pause_min ?? 30,
     intern: zeit?.intern ?? (posten.some((p) => p.schluessel === 'buero') ? 'buero' : (posten[0]?.schluessel ?? '')),
     notiz: zeit?.notiz ?? '',
   })
@@ -43,6 +52,14 @@ export function ZeitDialog({
   const fehler = pruefung.success
     ? {}
     : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
+  const dauer = pruefung.success
+    ? (Number(w.bis.slice(0, 2)) * 60 +
+        Number(w.bis.slice(3)) -
+        Number(w.von.slice(0, 2)) * 60 -
+        Number(w.von.slice(3)) -
+        w.pause_min) /
+      60
+    : null
 
   async function speichern() {
     if (!pruefung.success) return
@@ -68,11 +85,12 @@ export function ZeitDialog({
     if (ok) onSchliessen()
   }
 
-  const feld = (f: 'tag' | 'von' | 'bis', typ: 'date' | 'time') => (
-    <Feld id={`zd-${f}`} label={t(`zeit.feld.${f}`)} pflicht {...(fehler[f] ? { fehler: fehler[f] } : {})}>
+  const uhr = (f: 'von' | 'bis') => (
+    <Feld id={`zd-${f}`} label={t(`zeit.feld.${f}`)} {...(fehler[f] ? { fehler: fehler[f] } : {})}>
       <Input
         id={`zd-${f}`}
-        type={typ}
+        type="time"
+        className="zahlen text-lg"
         value={w[f]}
         onChange={(e) => {
           setW({ ...w, [f]: e.target.value })
@@ -90,7 +108,6 @@ export function ZeitDialog({
     >
       <DialogInhalt
         titel={t(zeit ? 'zeit.dialog.bearbeiten' : 'zeit.dialog.neu')}
-        beschreibung={t('zeit.dialog.text')}
         fuss={
           <>
             {zeit && (
@@ -108,43 +125,90 @@ export function ZeitDialog({
           </>
         }
       >
-        <div className="grid gap-4 sm:grid-cols-3">
-          {feld('tag', 'date')}
-          {feld('von', 'time')}
-          {feld('bis', 'time')}
-          <Feld id="zd-pause" label={t('zeit.feld.pause')} {...(fehler.pause_min ? { fehler: fehler.pause_min } : {})}>
+        <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-medium">{t('zeit.feld.tag')}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <Filterchips
+                einzeln
+                beschriftung={t('zeit.feld.tag')}
+                gewaehlt={[w.tag]}
+                onChange={([v]) => {
+                  if (v) setW({ ...w, tag: v })
+                }}
+                optionen={[
+                  { wert: jetzt, text: t('zeit.dialog.heute') },
+                  { wert: gestern, text: t('zeit.dialog.gestern') },
+                ]}
+              />
+              <Input
+                aria-label={t('zeit.feld.tag')}
+                type="date"
+                className="h-8 w-40"
+                max={jetzt}
+                value={w.tag}
+                onChange={(e) => {
+                  setW({ ...w, tag: e.target.value })
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {uhr('von')}
+            {uhr('bis')}
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <span className="text-sm font-medium">{t('zeit.dialog.pause')}</span>
+            <Filterchips
+              einzeln
+              beschriftung={t('zeit.dialog.pause')}
+              gewaehlt={[String(w.pause_min)]}
+              onChange={([v]) => {
+                setW({ ...w, pause_min: Number(v ?? 0) })
+              }}
+              optionen={PAUSEN.map((m) => ({ wert: String(m), text: t('zeit.dialog.minuten', { min: m }) }))}
+            />
+          </div>
+
+          {posten.length > 1 && (
+            <div className="flex flex-col gap-2">
+              <span className="text-sm font-medium">{t('zeit.feld.posten')}</span>
+              <Filterchips
+                einzeln
+                beschriftung={t('zeit.feld.posten')}
+                gewaehlt={[w.intern]}
+                onChange={([v]) => {
+                  if (v) setW({ ...w, intern: v })
+                }}
+                optionen={posten.map((p) => ({ wert: p.schluessel, text: p[sprache] }))}
+              />
+            </div>
+          )}
+
+          <Feld id="zd-notiz" label={t('zeit.dialog.grund')}>
             <Input
-              id="zd-pause"
-              type="number"
-              inputMode="numeric"
-              min={0}
-              step={5}
-              value={w.pause_min}
-              onChange={(e) => {
-                setW({ ...w, pause_min: Number(e.target.value) })
-              }}
-            />
-          </Feld>
-          <Feld id="zd-posten" label={t('zeit.feld.posten')} pflicht className="sm:col-span-2">
-            <Auswahl
-              id="zd-posten"
-              value={w.intern}
-              onValueChange={(v) => {
-                setW({ ...w, intern: v })
-              }}
-              optionen={posten.map((p) => ({ wert: p.schluessel, text: p[sprache] }))}
-            />
-          </Feld>
-          <Feld id="zd-notiz" label={t('zeit.feld.notiz')} className="sm:col-span-3">
-            <Textarea
               id="zd-notiz"
-              rows={2}
+              placeholder={t('zeit.dialog.grundPlatzhalter')}
               value={w.notiz}
               onChange={(e) => {
                 setW({ ...w, notiz: e.target.value })
               }}
             />
           </Feld>
+
+          <div className="bg-muted/50 flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm">
+            <span className="text-muted-foreground flex items-center gap-2">
+              <Eye className="size-4 shrink-0" aria-hidden />
+              {t(zeit ? 'zeit.dialog.sichtbarAendern' : 'zeit.dialog.sichtbar')}
+            </span>
+            {dauer !== null && (
+              <span className="zahlen font-semibold whitespace-nowrap">
+                {formatDatum(w.tag).slice(0, 6)} · {stundenText(dauer)} h
+              </span>
+            )}
+          </div>
         </div>
       </DialogInhalt>
     </Dialog>

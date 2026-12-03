@@ -1131,6 +1131,14 @@
     "alleQuellen": "Toutes les sources",
     "region": "Région",
     "alleRegionen": "Toutes les régions",
+    "anzahlLeads_one": "{{count}} lead",
+    "anzahlLeads_other": "{{count}} leads",
+    "herkunftFilter": {
+      "titel": "Provenance",
+      "alle": "Achetés + trouvés",
+      "gekauft": "Achetés",
+      "gefunden": "Trouvés"
+    },
     "zuruecksetzen": "Réinitialiser les filtres",
     "anzahl_one": "{{count}} affaire",
     "anzahl_other": "{{count}} affaires",
@@ -1713,10 +1721,12 @@
       "std": "{{n}} h"
     },
     "reiter": {
+      "tour": "Tournée",
+      "kalender": "Agenda",
+      "tagesroute": "Tournée du jour",
       "zutun": "À faire",
       "pipeline": "Pipeline",
       "liste": "Leads",
-      "planung": "Planification",
       "regionen": "Régions",
       "bericht": "Rapport mensuel",
       "steuerung": "Pilotage"
@@ -11426,6 +11436,7 @@
       "ausruestung": "A avec soi",
       "ausFuhrpark": "de Véhicules & appareils",
       "eintritt": "Entrée",
+      "zeit_ab": "Saisie du temps dès",
       "austritt": "Sortie",
       "pensum": "Taux (%)",
       "bis": "jusqu’au {{datum}}",
@@ -12974,7 +12985,13 @@
       "differenz": "Différence",
       "summe": "Semaine",
       "pauseFehlt": "Pause manquante (min. {{min}} min)",
-      "pauseFehltTitel": "Loi sur le travail : dès 5h30 15 min, dès 7 h 30 min, dès 9 h 60 min de pause. Simple indication, rien n’est déduit."
+      "pauseFehltTitel": "Loi sur le travail : dès 5h30 15 min, dès 7 h 30 min, dès 9 h 60 min de pause. Simple indication, rien n’est déduit.",
+      "kommenGehen": "Arrivée – Départ",
+      "pause": "Pause",
+      "laeuft": "en cours",
+      "nachtragen": "ajouter",
+      "nachgetragen": "ajouté après coup",
+      "geaendert": "modifié"
     },
     "wochentag": {
       "0": "di",
@@ -13025,7 +13042,15 @@
     "dialog": {
       "neu": "Ajouter un temps",
       "bearbeiten": "Corriger un temps",
-      "text": "Pour un pointage oublié. Les temps sur projets se corrigent dans « Chantier & rapports »."
+      "text": "Pour un pointage oublié. Les temps sur projets se corrigent dans « Chantier & rapports ».",
+      "heute": "Aujourd’hui",
+      "gestern": "Hier",
+      "pause": "Pause",
+      "minuten": "{{min}} min",
+      "grund": "Motif (facultatif)",
+      "grundPlatzhalter": "p. ex. oublié de pointer",
+      "sichtbar": "Sera marqué « ajouté après coup », visible pour la direction du temps.",
+      "sichtbarAendern": "La modification est notée avec l’ancienne heure, visible pour la direction du temps."
     },
     "liste": {
       "titel": "Pointé",
@@ -13043,7 +13068,11 @@
       "keineAbwesenheit": "Aucune absence",
       "keineAbwesenheitText": "Saisir vacances et absences avec « Demander une absence ».",
       "pausen": "Pause {{zeiten}}",
-      "inPause": "en pause"
+      "inPause": "en pause",
+      "nachgetragen": "Ajouté à la main le {{am}} (pas pointé)",
+      "geaendert": "Modifié le {{am}} par {{wer}}, avant {{vorher}}",
+      "gehen_spaeter": "Départ pointé rétroactivement le {{am}} par {{wer}}, avant {{vorher}}",
+      "entfernt": "Supprimé le {{am}} par {{wer}}"
     },
     "abwesenheit": {
       "beantragen": "Demander une absence",
@@ -13166,6 +13195,7 @@
       "abwesenheit": "Saisir une absence …",
       "abwesend": "absent",
       "beantragt": "demandée",
+      "vorlaeufig": "provisoire",
       "suchen": "Numéro, client ou lieu",
       "uhrzeit": "Heure",
       "nichtsGefunden": "Rien trouvé",
