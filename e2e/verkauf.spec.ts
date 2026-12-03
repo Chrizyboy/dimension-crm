@@ -118,6 +118,6 @@ test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verst�
   await reiter.filter({ hasText: 'Leads' }).click()
   await expect(page.getByText('Nach Stand').first()).toBeVisible()
   // Gekauft und gefunden als Knöpfe mit Zahl, hinter «Filter» (Chris 3.12.2026: nur Hauptfilter offen).
-  await page.getByRole('button', { name: /^Filter/ }).click()
+  await page.getByRole('button', { name: /^Filter( \d+)?$/ }).click()
   await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /^Gekauft \d/ })).toBeVisible()
 })
