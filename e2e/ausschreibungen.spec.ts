@@ -65,6 +65,11 @@ test('Baugesuch erfassen, Kontakt eintragen, Entwurf bewilligen', async ({ page 
   expect(await verstoesse(page)).toEqual([])
   await akte.getByRole('button', { name: 'Zurück' }).click()
   await expect(page.getByRole('heading', { name: /Ausschreibungen/, level: 1 })).toBeVisible()
+  // Liste wie V234: das neue Dossier steht unter «Offen» (Entscheid 0067).
+  await expect(
+    page.getByRole('button', { name: new RegExp(`Mehrfamilienhaus mit Photovoltaik ${lauf}`) }),
+  ).toBeVisible()
+  expect(await verstoesse(page)).toEqual([])
 
   // Bewilligen und Senden sind seit Entscheid 0067 ohne Reiter in der Leiste, gehen aber über die Adresse auf.
   await page.goto('/#/tenders?reiter=bewilligen')

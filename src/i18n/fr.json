@@ -4279,6 +4279,42 @@
       "kantoneSpalte": "Cantons",
       "zuletzt": "Dernière fois",
       "trichter": "Entonnoir des sources"
+    },
+    "v234": {
+      "kachel": {
+        "offen": "Ouvert à décider",
+        "ja": "Oui – à approuver",
+        "umgesetzt": "Réalisé",
+        "heute": "Nouveau aujourd’hui"
+      },
+      "kachelText": {
+        "offen": "Faire + observer sans décision",
+        "ja": "Approuver et envoyer les courriers",
+        "umgesetzt": "Courrier envoyé / lead créé",
+        "heute": "du moniteur aujourd’hui"
+      },
+      "suche": "Projet, lieu, entreprise, n°",
+      "kanton": "Canton",
+      "alleKantone": "Tous les cantons",
+      "stand": "État",
+      "empfehlung": "Recommandation",
+      "status": {
+        "offen": "Ouvert",
+        "ja": "Oui",
+        "entschieden": "Décidé",
+        "alle": "Tous"
+      },
+      "empf": {
+        "alle": "Tous",
+        "machen": "Faire",
+        "beobachten": "Observer",
+        "nicht": "Ne pas faire"
+      },
+      "anzahl": "{{anzahl}} sur {{von}}",
+      "keineTreffer": "Aucun résultat pour ce filtre",
+      "leerText": "Le moniteur livre de nouveaux résultats chaque matin.",
+      "monitorVom": "Moniteur du {{datum}}",
+      "frist": "Délai {{datum}}"
     }
   },
   "projekte": {

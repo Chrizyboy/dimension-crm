@@ -4279,6 +4279,42 @@
       "kantoneSpalte": "Kantone",
       "zuletzt": "Zuletzt",
       "trichter": "Trichter der Quellen"
+    },
+    "v234": {
+      "kachel": {
+        "offen": "Offen zur Entscheidung",
+        "ja": "Ja – zu bewilligen",
+        "umgesetzt": "Umgesetzt",
+        "heute": "Heute neu"
+      },
+      "kachelText": {
+        "offen": "Machen + Beobachten ohne Entscheid",
+        "ja": "Anschreiben bewilligen und senden",
+        "umgesetzt": "Anschreiben gesendet / Lead angelegt",
+        "heute": "vom Monitor heute"
+      },
+      "suche": "Projekt, Ort, Firma, Nr.",
+      "kanton": "Kanton",
+      "alleKantone": "Alle Kantone",
+      "stand": "Stand",
+      "empfehlung": "Empfehlung",
+      "status": {
+        "offen": "Offen",
+        "ja": "Ja",
+        "entschieden": "Entschieden",
+        "alle": "Alle"
+      },
+      "empf": {
+        "alle": "Alle",
+        "machen": "Machen",
+        "beobachten": "Beobachten",
+        "nicht": "Nicht machen"
+      },
+      "anzahl": "{{anzahl}} von {{von}}",
+      "keineTreffer": "Keine Treffer für diesen Filter",
+      "leerText": "Der Monitor liefert jeden Morgen neue Treffer.",
+      "monitorVom": "Monitor vom {{datum}}",
+      "frist": "Frist {{datum}}"
     }
   },
   "projekte": {

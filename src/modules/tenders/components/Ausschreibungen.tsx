@@ -16,6 +16,8 @@ import { ErfassenDialog } from './ErfassenDialog'
 import { Freigabeliste } from './Freigabeliste'
 import { Fristen } from './Fristen'
 import { Leitstand } from './Leitstand'
+import { MonitorListe } from './MonitorListe'
+import { AUSSCHREIBUNGEN_LEITSTAND } from '../lib/zusaetze'
 import { Nachweise } from './Nachweise'
 import { Quellen } from './Quellen'
 
@@ -111,12 +113,21 @@ export default function Ausschreibungen({
             </ReiterListe>
           )}
           <ReiterInhalt value="leitstand" className="pt-4">
-            <Leitstand
-              onOeffnen={oeffnen}
-              onReiter={(r) => {
-                onNavigation({ dossier: null, reiter: r })
-              }}
-            />
+            {AUSSCHREIBUNGEN_LEITSTAND ? (
+              <Leitstand
+                onOeffnen={oeffnen}
+                onReiter={(r) => {
+                  onNavigation({ dossier: null, reiter: r })
+                }}
+              />
+            ) : (
+              <MonitorListe
+                onOeffnen={oeffnen}
+                onBewilligen={() => {
+                  onNavigation({ dossier: null, reiter: 'bewilligen' })
+                }}
+              />
+            )}
           </ReiterInhalt>
           <ReiterInhalt value="bewilligen" className="pt-4">
             <Freigabeliste modus="bewilligen" darf={bericht.data?.darf_bewilligen ?? false} onDossier={oeffnen} />

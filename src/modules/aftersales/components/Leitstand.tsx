@@ -69,7 +69,7 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
       (f) =>
         filter.every((x) => trifft(f, x, ich)) &&
         (staende.length === 0 || staende.includes(f.status)) &&
-        (kategorien.length === 0 || kategorien.includes(f.kategorie)) &&
+        (kategorien.length === 0 || (f.kategorie !== null && kategorien.includes(f.kategorie))) &&
         (!person || f.person === person) &&
         (!s ||
           [f.nummer, f.titel, f.kunde, f.adresse, f.fehlercode, f.vor_ort_telefon, f.meldung?.email, f.projekt]
