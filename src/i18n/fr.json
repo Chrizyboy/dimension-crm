@@ -1123,6 +1123,14 @@
     "alleQuellen": "Toutes les sources",
     "region": "Région",
     "alleRegionen": "Toutes les régions",
+    "anzahlLeads_one": "{{count}} lead",
+    "anzahlLeads_other": "{{count}} leads",
+    "herkunftFilter": {
+      "titel": "Provenance",
+      "alle": "Achetés + trouvés",
+      "gekauft": "Achetés",
+      "gefunden": "Trouvés"
+    },
     "zuruecksetzen": "Réinitialiser les filtres",
     "anzahl_one": "{{count}} affaire",
     "anzahl_other": "{{count}} affaires",
@@ -1705,10 +1713,12 @@
       "std": "{{n}} h"
     },
     "reiter": {
+      "tour": "Tournée",
+      "kalender": "Agenda",
+      "tagesroute": "Tournée du jour",
       "zutun": "À faire",
       "pipeline": "Pipeline",
       "liste": "Leads",
-      "planung": "Planification",
       "regionen": "Régions",
       "bericht": "Rapport mensuel",
       "steuerung": "Pilotage"

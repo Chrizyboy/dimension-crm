@@ -4,7 +4,7 @@
 export type VerkaufAnsicht =
   'zutun' | 'pipeline' | 'liste' | 'tagesroute' | 'tour' | 'kalender' | 'regionen' | 'bericht' | 'steuerung'
 
-/** Alle Ansichten (Adresse `?ansicht=`); die Reiter fassen Kalender, Tagesroute und Tour unter «Planung» zusammen. */
+/** Alle Ansichten, die es im Code gibt; sichtbar sind nur `SICHTBARE_ANSICHTEN`. */
 export const VERKAUF_ANSICHTEN: readonly VerkaufAnsicht[] = [
   'zutun',
   'pipeline',
@@ -17,32 +17,19 @@ export const VERKAUF_ANSICHTEN: readonly VerkaufAnsicht[] = [
   'steuerung',
 ]
 
-/** Die drei Teile der Planung (03.11.2026): Woche im Kalender, Route eines Tages, Tour über mehrere Tage. */
-export const PLANUNG_ANSICHTEN: readonly VerkaufAnsicht[] = ['kalender', 'tagesroute', 'tour']
+/**
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026: «die Register im alten CRM waren geprüft und haben Sinn
+ * gemacht»): Leads · Route · Kalender · Monatsbericht, Tasten 1–4. «Route» ist «Tour planen».
+ * Zu tun, Pipeline, Tagesroute, Regionen und Steuerung sind ausgeblendet, nicht gelöscht (`VERKAUF_ZUSAETZE`).
+ */
+export const VERKAUF_REITER: readonly VerkaufAnsicht[] = ['liste', 'tour', 'kalender', 'bericht']
 
-/** Ein Reiter oben: eine Ansicht oder «planung» für die drei Planungsansichten. */
-export type VerkaufReiter = Exclude<VerkaufAnsicht, 'tagesroute' | 'tour' | 'kalender'> | 'planung'
+/** Ausgeblendete Ansichten aus dem Neuentwurf vom 02.11.2026; mit `true` sind sie als Reiter wieder da. */
+export const VERKAUF_ZUSAETZE: boolean = false
 
-/** Reihenfolge der Reiter und der Tasten 1–7; «Zu tun» ist die Startansicht (02.11.2026). */
-export const VERKAUF_REITER: readonly VerkaufReiter[] = [
-  'zutun',
-  'pipeline',
-  'liste',
-  'planung',
-  'regionen',
-  'bericht',
-  'steuerung',
-]
-
-/** Zu welchem Reiter eine Ansicht gehört. */
-export function reiterVon(a: VerkaufAnsicht): VerkaufReiter {
-  return PLANUNG_ANSICHTEN.includes(a) ? 'planung' : (a as VerkaufReiter)
-}
-
-/** Welche Ansicht ein Reiter öffnet; «Planung» beginnt mit dem Kalender. */
-export function ansichtVon(r: VerkaufReiter): VerkaufAnsicht {
-  return r === 'planung' ? 'kalender' : r
-}
+/** Ansichten, die man über Reiter und Adresse erreicht. */
+// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- Schalter, bewusst fest auf false
+export const SICHTBARE_ANSICHTEN: readonly VerkaufAnsicht[] = VERKAUF_ZUSAETZE ? VERKAUF_ANSICHTEN : VERKAUF_REITER
 
 /**
  * Ein Geschäft der Pipeline: ein Lead mit seiner jüngsten Offerte und seinem Projekt,
@@ -164,9 +151,21 @@ export interface VerkaufFilter {
   personen: string[]
   quellen: string[]
   regionen: string[]
+  /** «gekauft» (Quelle ist ein Lead-Anbieter wie solar-guide.ch) oder «gefunden» (alles Eigene); leer = beide. */
+  herkunft?: Herkunft[]
 }
 
-export const LEERER_FILTER: VerkaufFilter = { suche: '', standorte: [], personen: [], quellen: [], regionen: [] }
+/** Gekaufte Leads (Anbieter) oder selbst gefundene (Messe, Website, Empfehlung, Monitor …). Chris 03.12.2026. */
+export type Herkunft = 'gekauft' | 'gefunden'
+
+export const LEERER_FILTER: VerkaufFilter = {
+  suche: '',
+  standorte: [],
+  personen: [],
+  quellen: [],
+  regionen: [],
+  herkunft: [],
+}
 
 /** Eine Person mit Kundenterminen (Aussendienst). */
 export interface Aussendienst {

@@ -1123,6 +1123,14 @@
     "alleQuellen": "Alle Quellen",
     "region": "Region",
     "alleRegionen": "Alle Regionen",
+    "anzahlLeads_one": "{{count}} Lead",
+    "anzahlLeads_other": "{{count}} Leads",
+    "herkunftFilter": {
+      "titel": "Herkunft",
+      "alle": "Gekauft + gefunden",
+      "gekauft": "Gekauft",
+      "gefunden": "Gefunden"
+    },
     "zuruecksetzen": "Filter zurücksetzen",
     "anzahl_one": "{{count}} Geschäft",
     "anzahl_other": "{{count}} Geschäfte",
@@ -1705,10 +1713,12 @@
       "std": "{{n}} Std."
     },
     "reiter": {
+      "tour": "Route",
+      "kalender": "Kalender",
+      "tagesroute": "Tagesroute",
       "zutun": "Zu tun",
       "pipeline": "Pipeline",
       "liste": "Leads",
-      "planung": "Planung",
       "regionen": "Regionen",
       "bericht": "Monatsbericht",
       "steuerung": "Steuerung"

@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from 'react'
+import { useMemo, useRef, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FilterBereich } from '@/components/shared/FilterBereich'
 import { Suchfeld } from '@/components/shared/Werkzeugleiste'
@@ -7,7 +7,8 @@ import { MehrfachFilter } from '@/components/shared/MehrfachFilter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { useTaste } from '@/hooks/useTaste'
 import { useAussendienst, useRegionen } from '../hooks/useVerkauf'
-import { LEERER_FILTER, type VerkaufFilter } from '../types'
+import { herkunftVon, passtZuFilter } from '../lib/geschaeft'
+import { LEERER_FILTER, type Geschaeft, type VerkaufFilter } from '../types'
 
 interface FilterLeisteProps {
   filter: VerkaufFilter
@@ -16,16 +17,26 @@ interface FilterLeisteProps {
   anzahl?: string
   /** Weiterer Knopf vor der Anzahl, z. B. «Spalten» in der Pipeline. */
   zusatz?: ReactNode
+  /** Alle Geschäfte der Ansicht (ungefiltert); daraus kommen die Zahlen an Standort, Herkunft und Person. */
+  basis?: readonly Geschaeft[]
+  /** Ist eine Quelle ein Lead-Anbieter (gekauft)? */
+  istAnbieter?: (quelle: string) => boolean
 }
+
+type Feld = 'standorte' | 'herkunft' | 'personen'
+
+/** Wer ein Geschäft hat: wer den Termin macht, sonst wer zuständig ist (wie in der Zeile). */
+const personVon = (g: Geschaeft) => g.terminPersonId ?? g.personId ?? ''
 
 const ALLE = '_alle'
 
 /**
  * Filter über Pipeline, Liste und Regionen (V233: Suche, Region Alle/Muri/Bulle, Person, Quelle, Tour).
- * Person, Quelle und Region mit Häkchen (mehrere oder «alle ausser»). Leer heisst «alle»;
- * «Zurücksetzen» erscheint erst, wenn etwas gefiltert ist. Quelle und Region liegen hinter «Filter».
+ * Sichtbar als Knöpfe mit Zahl: Standort, Herkunft (gekauft/gefunden) und Person, damit man die Aufteilung
+ * auf einen Blick sieht (Chris 03.12.2026 «wie im alten CRM»). Jede Zahl rechnet mit den übrigen Filtern.
+ * Quelle und Region (seltener) liegen hinter «Filter». Leer heisst «alle».
  */
-export function FilterLeiste({ filter, onChange, anzahl, zusatz }: FilterLeisteProps) {
+export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbieter }: FilterLeisteProps) {
   const { t } = useTranslation()
   const personen = useAussendienst()
   const regionen = useRegionen()
@@ -39,6 +50,34 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz }: FilterLeisteP
   }
 
   const versteckt = (filter.quellen.length > 0 ? 1 : 0) + (filter.regionen.length > 0 ? 1 : 0)
+
+  // Je Knopfreihe zählen, was die übrigen Filter durchlassen (die eigene Reihe auf «Alle» gestellt).
+  const zahlen = useMemo(() => {
+    const zaehle = (feld: Feld, schluessel: (g: Geschaeft) => string) => {
+      const m = new Map<string, number>()
+      for (const g of basis ?? []) {
+        if (!passtZuFilter(g, { ...filter, [feld]: [] }, istAnbieter)) continue
+        m.set(ALLE, (m.get(ALLE) ?? 0) + 1)
+        const k = schluessel(g)
+        m.set(k, (m.get(k) ?? 0) + 1)
+      }
+      return m
+    }
+    return {
+      standorte: zaehle('standorte', (g) => g.standort ?? ''),
+      herkunft: zaehle('herkunft', (g) => (istAnbieter ? herkunftVon(g, istAnbieter) : '')),
+      personen: zaehle('personen', personVon),
+    }
+  }, [basis, filter, istAnbieter])
+  const zahl = (feld: Feld, wert: string) => (basis ? (zahlen[feld].get(wert) ?? 0) : undefined)
+  const mitZahl = (feld: Feld, wert: string, text: string) => {
+    const n = zahl(feld, wert)
+    return n === undefined ? { wert, text } : { wert, text, anzahl: n }
+  }
+  // Personen als Knöpfe: nur wer gerade Leads hat (oder gewählt ist), sonst wird die Reihe lang.
+  const personKnoepfe = (personen.data ?? []).filter(
+    (p) => !basis || filter.personen.includes(p.id) || (zahl('personen', p.id) ?? 0) > 0,
+  )
 
   // Suche, Standort und Person bleiben sichtbar; Quelle und Region (seltener) hinter «Filter» (Chris 20.11.2026).
   return (
@@ -63,23 +102,54 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz }: FilterLeisteP
             beschriftung={t('verkauf.standort')}
             einzeln
             optionen={[
-              { wert: ALLE, text: t('verkauf.alle') },
-              { wert: 'muri', text: 'Muri' },
-              { wert: 'bulle', text: 'Bulle' },
+              mitZahl('standorte', ALLE, t('verkauf.alle')),
+              mitZahl('standorte', 'muri', 'Muri'),
+              mitZahl('standorte', 'bulle', 'Bulle'),
             ]}
             gewaehlt={[eins(filter.standorte)]}
             onChange={(w) => {
               setze('standorte')(w[0] === ALLE || !w[0] ? [] : w)
             }}
           />
-          <MehrfachFilter
-            beschriftung={t('verkauf.person')}
-            alleText={t('verkauf.allePersonen')}
-            className="w-40"
-            gewaehlt={filter.personen}
-            onChange={setze('personen')}
-            optionen={(personen.data ?? []).map((p) => ({ wert: p.id, text: p.vorname }))}
-          />
+          {istAnbieter && (
+            <Filterchips
+              beschriftung={t('verkauf.herkunftFilter.titel')}
+              einzeln
+              optionen={[
+                mitZahl('herkunft', ALLE, t('verkauf.herkunftFilter.alle')),
+                mitZahl('herkunft', 'gekauft', t('verkauf.herkunftFilter.gekauft')),
+                mitZahl('herkunft', 'gefunden', t('verkauf.herkunftFilter.gefunden')),
+              ]}
+              gewaehlt={[eins(filter.herkunft ?? [])]}
+              onChange={(w) => {
+                setze('herkunft')(w[0] === ALLE || !w[0] ? [] : w)
+              }}
+            />
+          )}
+          {/* Eine Person: Knöpfe mit Zahl; mehrere zugleich (aus einer gespeicherten Ansicht) zeigt die Auswahl. */}
+          {filter.personen.length > 1 ? (
+            <MehrfachFilter
+              beschriftung={t('verkauf.person')}
+              alleText={t('verkauf.allePersonen')}
+              className="w-40"
+              gewaehlt={filter.personen}
+              onChange={setze('personen')}
+              optionen={(personen.data ?? []).map((p) => ({ wert: p.id, text: p.vorname }))}
+            />
+          ) : (
+            <Filterchips
+              beschriftung={t('verkauf.person')}
+              einzeln
+              optionen={[
+                mitZahl('personen', ALLE, t('verkauf.allePersonen')),
+                ...personKnoepfe.map((p) => mitZahl('personen', p.id, p.vorname)),
+              ]}
+              gewaehlt={[eins(filter.personen)]}
+              onChange={(w) => {
+                setze('personen')(w[0] === ALLE || !w[0] ? [] : w)
+              }}
+            />
+          )}
         </>
       }
       hinten={

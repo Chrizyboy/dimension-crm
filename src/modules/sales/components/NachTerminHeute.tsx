@@ -78,7 +78,7 @@ export default function NachTerminHeute() {
       </ul>
       {liste.length > 6 && (
         <a
-          href="#/sales?ansicht=zutun"
+          href="#/sales?ansicht=liste"
           className="text-primary dark:text-accent border-t px-4 py-2 text-xs font-medium hover:underline"
         >
           {t('verkauf.heute.alle', { count: liste.length })}

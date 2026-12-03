@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { erlaubteZiele, istLiegengeblieben, liegtSeit, standBedarf, summe } from './geschaeft'
+import {
+  erlaubteZiele,
+  herkunftVon,
+  istListenLead,
+  istLiegengeblieben,
+  liegtSeit,
+  passtZuFilter,
+  standBedarf,
+  summe,
+} from './geschaeft'
+import { LEERER_FILTER } from '../types'
 import { testGeschaeft } from './testgeschaeft'
 
 describe('liegtSeit', () => {
@@ -40,4 +50,30 @@ describe('Stand wechseln', () => {
 it('summiert Wert und Leistung einer Spalte', () => {
   const s = summe([testGeschaeft({ wertRappen: 1_250_000, kwp: 10.25 }), testGeschaeft({ kwp: 4.1 })])
   expect(s).toEqual({ anzahl: 2, rappen: 1_250_000, kwp: 14.4 })
+})
+
+describe('Gekauft oder gefunden (Chris 03.12.2026)', () => {
+  const anbieter = (q: string) => q === 'solar_guide'
+  const gekauft = testGeschaeft({ quelle: 'solar_guide' })
+  const messe = testGeschaeft({ quelle: 'messe' })
+  const ohne = testGeschaeft({ quelle: null })
+
+  it('gekauft ist nur, was von einem Lead-Anbieter kommt', () => {
+    expect(herkunftVon(gekauft, anbieter)).toBe('gekauft')
+    expect(herkunftVon(messe, anbieter)).toBe('gefunden')
+    expect(herkunftVon(ohne, anbieter)).toBe('gefunden')
+  })
+
+  it('filtert nach Herkunft, gespeicherte Ansichten ohne Herkunft lassen alles durch', () => {
+    const f = { ...LEERER_FILTER, herkunft: ['gekauft' as const] }
+    expect([gekauft, messe].filter((g) => passtZuFilter(g, f, anbieter))).toEqual([gekauft])
+    const alt = { suche: '', standorte: [], personen: [], quellen: [], regionen: [] } as unknown as typeof f
+    expect([gekauft, messe].filter((g) => passtZuFilter(g, alt, anbieter))).toHaveLength(2)
+  })
+
+  it('die Liste zeigt nur Leads, keine Offerten ohne Lead', () => {
+    expect(istListenLead(testGeschaeft({ stand: 'lead_neu' }))).toBe(true)
+    expect(istListenLead(testGeschaeft({ stand: 'offeriert' }))).toBe(false)
+    expect(istListenLead(testGeschaeft({ stand: 'lead_neu', verkaufschanceId: null }))).toBe(false)
+  })
 })
