@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-02
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -16,8 +16,9 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 
 ### Chercher un article
 
-1. Onglet **Liste de prix**, taper dans la recherche (touche **/**).
-2. Ouvrir la ligne : prix de vente, fiche technique et, avec le droit Prix, achat, fournisseur et marge.
+1. **Prix** s’ouvre toujours d’abord sur **Pour clients** : seulement les prix de vente, rien d’interne, même si un client regarde. Achat et marge dans l’onglet **Liste de prix**.
+2. Taper dans la recherche (touche **/**).
+3. Ouvrir la ligne : prix de vente, fiche technique et, avec le droit Prix, achat, fournisseur et marge.
 
 ### Modifier un prix
 
@@ -61,5 +62,6 @@ Non. Les offres gardent leur montant ; seuls les nouveaux calculs prennent le no
 
 ## Nouveautés {#neu}
 
+- 02.12.2026: **Prix** s’ouvre d’abord sur **Pour clients** (premier onglet), pour qu’aucun prix d’achat ni marge n’apparaisse devant le client. Prix internes dans l’onglet **Liste de prix**.
 - 01.12.2026: L’administration (Chris, Loris) voit de nouveau la liste de prix avec achat et marge, pas seulement **Pour clients**.
 - 24.10.2026: Meilleure lisibilité des listes en clair et en sombre.
