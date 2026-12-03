@@ -109,10 +109,13 @@ test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verst�
     expect(await verstoesse(page), `${ansicht} (${schema})`).toEqual([])
   }
 
-  // Genau vier Reiter; eine alte Adresse (Pipeline) öffnet die Liste.
+  // Genau vier Reiter; eine alte Adresse (Pipeline) öffnet die zuletzt benutzte Ansicht (hier den Kalender).
   const reiter = page.getByRole('navigation', { name: 'Ansichten' }).getByRole('button')
   await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
   await page.goto('/#/sales?ansicht=pipeline')
+  await expect(page.getByText('Kalender laden').first()).toBeVisible()
+  await expect(page.getByText('Abgeschlossene zeigen')).toHaveCount(0)
+  await reiter.filter({ hasText: 'Leads' }).click()
   await expect(page.getByText('Nach Stand').first()).toBeVisible()
   // Gekauft und gefunden als Knöpfe mit Zahl.
   await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /Gekauft/ })).toBeVisible()

@@ -14,7 +14,7 @@ interface VerkaufSuche {
   ausMail?: string
 }
 
-// Nur sichtbare Ansichten; eine alte Adresse (z. B. ?ansicht=pipeline) öffnet die Liste.
+// Nur sichtbare Ansichten; eine alte Adresse (z. B. ?ansicht=pipeline) öffnet die zuletzt benutzte.
 const ANSICHTEN = new Set<string>(SICHTBARE_ANSICHTEN)
 
 /**
