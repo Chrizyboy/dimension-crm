@@ -33,4 +33,15 @@ describe('Pausen nach Arbeitsgesetz', () => {
     expect(tage.get('2026-12-01')).toEqual({ arbeit: 570, pause: 30 })
     expect(tage.get('2026-12-02')).toEqual({ arbeit: 270, pause: 30 })
   })
+
+  it('zählt die Lücke zwischen Gehen und Kommen als Pause', () => {
+    const tage = proTag(
+      [
+        { start: '2026-12-01T12:50:00Z', stopp: '2026-12-01T17:30:00Z', pause_min: 0 },
+        { start: '2026-12-01T07:15:00Z', stopp: '2026-12-01T12:05:00Z', pause_min: 0 },
+      ],
+      (z) => z.start.slice(0, 10),
+    )
+    expect(tage.get('2026-12-01')).toEqual({ arbeit: 570, pause: 45 })
+  })
 })

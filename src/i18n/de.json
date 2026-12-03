@@ -11384,6 +11384,7 @@
       "ausruestung": "Hat bei sich",
       "ausFuhrpark": "aus Fahrzeuge & Geräte",
       "eintritt": "Eintritt",
+      "zeit_ab": "Zeiterfassung ab",
       "austritt": "Austritt",
       "pensum": "Pensum (%)",
       "bis": "bis {{datum}}",
@@ -12932,7 +12933,13 @@
       "differenz": "Differenz",
       "summe": "Woche",
       "pauseFehlt": "Pause fehlt (mind. {{min}} Min.)",
-      "pauseFehltTitel": "Arbeitsgesetz: ab 5½ Std. 15 Min., ab 7 Std. 30 Min., ab 9 Std. 60 Min. Pause. Nur ein Hinweis, abgezogen wird nichts."
+      "pauseFehltTitel": "Arbeitsgesetz: ab 5½ Std. 15 Min., ab 7 Std. 30 Min., ab 9 Std. 60 Min. Pause. Nur ein Hinweis, abgezogen wird nichts.",
+      "kommenGehen": "Kommen – Gehen",
+      "pause": "Pause",
+      "laeuft": "läuft",
+      "nachtragen": "nachtragen",
+      "nachgetragen": "nachgetragen",
+      "geaendert": "geändert"
     },
     "wochentag": {
       "0": "So",
@@ -12983,7 +12990,15 @@
     "dialog": {
       "neu": "Zeit nachtragen",
       "bearbeiten": "Zeit korrigieren",
-      "text": "Für vergessene Stempel. Zeiten auf Projekte korrigiert man in «Baustelle & Rapporte»."
+      "text": "Für vergessene Stempel. Zeiten auf Projekte korrigiert man in «Baustelle & Rapporte».",
+      "heute": "Heute",
+      "gestern": "Gestern",
+      "pause": "Pause",
+      "minuten": "{{min}} Min.",
+      "grund": "Grund (freiwillig)",
+      "grundPlatzhalter": "z. B. Stempeln vergessen",
+      "sichtbar": "Wird als «nachgetragen» vermerkt, die Zeit-Leitung sieht es.",
+      "sichtbarAendern": "Die Änderung wird mit der alten Zeit vermerkt, die Zeit-Leitung sieht es."
     },
     "liste": {
       "titel": "Gestempelt",
@@ -13001,7 +13016,11 @@
       "keineAbwesenheit": "Keine Abwesenheiten",
       "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit «Abwesenheit beantragen» erfassen.",
       "pausen": "Pause {{zeiten}}",
-      "inPause": "in Pause"
+      "inPause": "in Pause",
+      "nachgetragen": "Von Hand nachgetragen am {{am}} (nicht gestempelt)",
+      "geaendert": "Geändert {{am}} von {{wer}}, vorher {{vorher}}",
+      "gehen_spaeter": "Gehen rückwirkend gestempelt {{am}} von {{wer}}, vorher {{vorher}}",
+      "entfernt": "Entfernt {{am}} von {{wer}}"
     },
     "abwesenheit": {
       "beantragen": "Abwesenheit beantragen",
@@ -13124,6 +13143,7 @@
       "abwesenheit": "Abwesenheit eintragen …",
       "abwesend": "abwesend",
       "beantragt": "beantragt",
+      "vorlaeufig": "vorläufig",
       "suchen": "Nummer, Kunde oder Ort",
       "uhrzeit": "Uhrzeit",
       "nichtsGefunden": "Nichts gefunden",

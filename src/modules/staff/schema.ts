@@ -27,6 +27,7 @@ export const akteSchema = z
     iban: z.string().refine(ibanGueltig).nullish(),
     eintritt: datum.nullish(),
     austritt: datum.nullish(),
+    zeit_ab: datum.nullish(),
   })
   .refine((a) => !a.eintritt || !a.austritt || a.austritt >= a.eintritt, { path: ['austritt'] })
 

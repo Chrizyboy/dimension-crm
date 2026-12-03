@@ -53,6 +53,7 @@ export function AkteAnstellung({ daten, onAktion }: { daten: AkteDaten; onAktion
           <Angabe label={t('team.akte.ferien')}>
             {a.ferientage != null ? t('team.akte.tageProJahr', { tage: zahl(a.ferientage) }) : null}
           </Angabe>
+          {a.zeit_ab && <Angabe label={t('team.akte.zeit_ab')}>{datum(a.zeit_ab)}</Angabe>}
           <Angabe label={t('team.akte.kuendigungsfrist')}>
             {a.kuendigungsfrist_monate != null ? t('team.akte.monate', { count: a.kuendigungsfrist_monate }) : null}
           </Angabe>

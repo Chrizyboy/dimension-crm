@@ -43,6 +43,8 @@ export interface PersonalAkte {
   pensum: number | null
   wochenstunden: number | null
   ferientage: number | null
+  /** Start der Zeiterfassung für diese Person (leer = Start für alle). */
+  zeit_ab: string | null
   kuendigungsfrist_monate: number | null
   vertrag_unterschrieben_am: string | null
   naechstes_gespraech: string | null
