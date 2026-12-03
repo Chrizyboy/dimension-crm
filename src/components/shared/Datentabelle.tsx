@@ -146,7 +146,7 @@ export function Datentabelle<T extends RowData>({
                         <button
                           type="button"
                           onClick={kopf.column.getToggleSortingHandler()}
-                          className="hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1 rounded uppercase outline-none focus-visible:ring-2"
+                          className="hover:text-foreground focus-visible:ring-ring inline-flex items-center gap-1 rounded outline-none focus-visible:ring-2"
                           title={t('tabelle.sortieren')}
                         >
                           <tabelle.FlexRender header={kopf} />

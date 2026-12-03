@@ -8,7 +8,6 @@ import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/diverses'
 import { Label } from '@/components/ui/feld'
 import { Switch } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
@@ -167,7 +166,6 @@ export default function Adressbuch({ aktiveId, onOeffnen, onKunde, onNeu }: Adre
               <Button onClick={neu}>
                 <Plus />
                 {t('adressbuch.neu')}
-                <Kbd className="bg-primary-foreground/15 text-primary-foreground ml-1 border-0">N</Kbd>
               </Button>
             )}
           </Knopfleiste>

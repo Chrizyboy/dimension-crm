@@ -228,12 +228,7 @@ export function Seitenleiste({ imMenue = false, onNavigiert }: { imMenue?: boole
               ) : (
                 <PanelLeftClose className="text-sidebar-muted size-4 shrink-0" />
               )}
-              {!eingeklappt && (
-                <>
-                  <span className="flex-1 truncate text-left">{t('nav.einklappen')}</span>
-                  <span className="text-sidebar-muted font-mono text-xs">{kuerzelText('b')}</span>
-                </>
-              )}
+              {!eingeklappt && <span className="flex-1 truncate text-left">{t('nav.einklappen')}</span>}
             </button>,
             `${t('nav.ausklappen')} (${kuerzelText('b')})`,
           )}

@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/diverses'
 import { Input } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
@@ -77,7 +76,6 @@ export function Schnelleingabe({
             if (e.key === 'Escape') setText('')
           }}
         />
-        <Kbd className="hidden sm:inline-flex">N</Kbd>
         <Button
           size="sm"
           variant="ghost"

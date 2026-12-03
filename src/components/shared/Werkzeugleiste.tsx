@@ -1,12 +1,12 @@
 import { Search } from 'lucide-react'
 import type { ComponentProps, ReactNode } from 'react'
 import { Input } from '@/components/ui/input'
-import { Kbd } from '@/components/ui/diverses'
 import { cn } from '@/lib/utils'
 
 /**
  * Suchfeld über jeder Liste: immer mit Lupe, immer gleich breit (PC 18 rem, Handy volle Breite).
- * `kuerzel` zeigt «/», wenn die Ansicht das Tastenkürzel zum Suchfeld kennt.
+ * `kuerzel` nennt das Tastenkürzel zum Suchfeld (z. B. «/») beim Darüberfahren; sichtbar ist es nicht mehr, damit die
+ * Leiste ruhig bleibt (Chris 3.12.2026: «kinderleicht»).
  */
 export function Suchfeld({
   beschriftung,
@@ -24,10 +24,10 @@ export function Suchfeld({
         type="search"
         aria-label={beschriftung}
         placeholder={props.placeholder ?? beschriftung}
-        className={cn('pl-8', kuerzel && 'pr-8')}
+        title={kuerzel ? `${beschriftung} (${kuerzel})` : undefined}
+        className="pl-8"
         {...props}
       />
-      {kuerzel && <Kbd className="absolute top-1/2 right-1.5 -translate-y-1/2">{kuerzel}</Kbd>}
     </div>
   )
 }

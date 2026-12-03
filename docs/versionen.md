@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.34
+
+- Ruhiger und überall gleich im Glas-Design: keine Tastenkürzel-Zeichen mehr auf Knöpfen, Tabellenköpfe in normaler Schrift, Kacheln und Kästen mit derselben Glaskante.
+- Leads und Marketing: über der Liste nur noch die Hauptfilter, der Rest unter «Filter». «Nach Stand · Tabelle» und ähnliche Umschalter sehen überall gleich aus.
+- Erklärungen hinter dem «i» bei jedem Titel in einem einfachen Satz.
+
 ## 1.3.33
 
 - Reiter auf allen Seiten wie im alten CRM: zum Beispiel Offerten «Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen», Rechnungen «Aus dem CRM · AbaNinja», Einstellungen «Mein Konto · Änderungsprotokoll · Backup · Helpdesk · Papierkorb».

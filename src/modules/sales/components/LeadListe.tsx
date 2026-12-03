@@ -1,8 +1,8 @@
-import { ChevronRight, SearchX } from 'lucide-react'
+import { ChevronRight, Rows3, SearchX, Table2 } from 'lucide-react'
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Darstellungswahl } from '@/components/shared/Darstellungswahl'
 import { Datentabelle } from '@/components/shared/Datentabelle'
-import { Filterchips } from '@/components/shared/Filterchips'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Checkbox } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
@@ -115,17 +115,14 @@ export default function LeadListe({ geschaefte, filter, onFilter, aktiveId, onOe
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Filterchips
+        <Darstellungswahl
           beschriftung={t('verkauf.liste.darstellung')}
-          einzeln
+          wert={art}
+          onChange={setArt}
           optionen={[
-            { wert: 'abschnitte', text: t('verkauf.liste.abschnitte') },
-            { wert: 'tabelle', text: t('verkauf.liste.tabelle') },
+            { wert: 'abschnitte', text: t('verkauf.liste.abschnitte'), icon: <Rows3 /> },
+            { wert: 'tabelle', text: t('verkauf.liste.tabelle'), icon: <Table2 /> },
           ]}
-          gewaehlt={[art]}
-          onChange={(w) => {
-            setArt((w[0] as Art | undefined) ?? 'abschnitte')
-          }}
         />
         <AnsichtenMenue
           aktuell={aktuell}

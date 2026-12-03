@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { Button } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/diverses'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
 import { useTaste } from '@/hooks/useTaste'
@@ -187,7 +186,6 @@ export function DetailFuss({
           >
             <Ban />
             {t('ausgang.verwerfen')}
-            <Kbd className="max-sm:hidden">V</Kbd>
           </Button>
           {vorbereitetVon && (
             <Button
@@ -205,7 +203,6 @@ export function DetailFuss({
             <Button variant="secondary" disabled={laeuft} onClick={onBearbeiten}>
               <Pencil />
               {t('ausgang.bearbeiten')}
-              <Kbd className="max-sm:hidden">E</Kbd>
             </Button>
           )}
         </Knopfleiste>
@@ -253,7 +250,6 @@ export function DetailFuss({
             >
               <Send />
               {t('ausgang.freigebenSenden')}
-              <Kbd className="max-sm:hidden">F</Kbd>
             </Button>
           </div>
         )}

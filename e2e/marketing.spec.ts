@@ -117,6 +117,7 @@ test('Kunden anschreiben: Einwilligung, Serien-Mail, abmelden und wieder anmelde
   await page.reload()
   await page.getByPlaceholder('Name, Ort, Mail, Kundennummer').fill(nachname)
   await expect(zeile).toHaveCount(0)
+  await page.getByRole('button', { name: /^Filter( \d+)?$/ }).click()
   await page.getByRole('switch', { name: 'Abgemeldete zeigen' }).click()
   await expect(zeile.getByText('Abgemeldet')).toBeVisible()
   await expect(zeile.getByRole('checkbox')).toBeDisabled()

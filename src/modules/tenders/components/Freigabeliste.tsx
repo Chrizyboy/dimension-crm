@@ -169,17 +169,17 @@ export function Freigabeliste({
                 }}
               >
                 <X />
-                {t('ausschreibungen.freigabe.ablehnen')} <Kbd>A</Kbd>
+                {t('ausschreibungen.freigabe.ablehnen')}
               </Button>
               <Button size="sm" disabled={!darf} laedt={laeuft} onClick={() => void bewilligeAuswahl()}>
                 <Check />
-                {t('ausschreibungen.freigabe.bewilligen', { count: ziel.length })} <Kbd>B</Kbd>
+                {t('ausschreibungen.freigabe.bewilligen', { count: ziel.length })}
               </Button>
             </>
           ) : (
             <Button size="sm" disabled={!darf} laedt={laeuft} onClick={() => void sendeAuswahl()}>
               <Send />
-              {t('ausschreibungen.freigabe.senden', { count: ziel.length })} <Kbd>S</Kbd>
+              {t('ausschreibungen.freigabe.senden', { count: ziel.length })}
             </Button>
           )}
         </span>

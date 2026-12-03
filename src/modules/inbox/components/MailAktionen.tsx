@@ -13,7 +13,6 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { Kbd } from '@/components/ui/diverses'
 import { Menue, MenueAusloeser, MenueEintrag, MenueInhalt, MenueTitel, MenueTrenner } from '@/components/ui/menue'
 import { formatDatumZeit } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
@@ -91,7 +90,6 @@ export function MailAktionen({
         >
           <Reply />
           {t('posteingang.akte.antworten')}
-          <Kbd className="hidden lg:inline">R</Kbd>
         </Button>
       )}
       <Button
@@ -190,7 +188,6 @@ export function MailAktionen({
         >
           <Check />
           {t('posteingang.akte.erledigt')}
-          <Kbd className="hidden lg:inline">E</Kbd>
         </Button>
       </div>
     </>

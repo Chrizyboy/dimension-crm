@@ -36,7 +36,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ### Choisir des clients pour une action
 
-1. Onglet **Écrire aux clients**, poser les filtres : groupe, canton, langue, site, e-mail ou poste, par exemple « installation sans batterie » ou « chauffage au mazout ou au gaz ».
+1. Onglet **Écrire aux clients**, choisir le groupe ; sous **Filtres** se trouvent canton, langue, site, e-mail ou poste et installation, par exemple « installation sans batterie » ou « chauffage au mazout ou au gaz ».
 2. Cocher les contacts dans la liste ou tout sélectionner. Avec **Enregistrer le filtre comme groupe cible**, tu réutilises la sélection plus tard.
 
 ### Envoyer un e-mail en série
@@ -109,6 +109,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Au-dessus de la liste, seulement la recherche et le groupe ; langue, site, canal, installation, canton et **Afficher les désinscrits** sont sous **Filtres**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Écrire aux clients**, **Réseaux sociaux**, **Newsletter**. Les autres vues sont masquées.
 - 03.12.2026: Réseaux sociaux et newsletter comme dans l’ancien CRM : publication créée directement sur la page avec Planifiées/Brouillons/Passées ; newsletter avec chiffres clés, À faire et segments.
 - 20.11.2026 : Dans « À faire aujourd’hui », la flèche des factures qui ressemblent à de la publicité mène directement à **Attribuer les coûts**.

@@ -36,7 +36,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 
 ### Kunden für eine Aktion auswählen
 
-1. Reiter **Kunden anschreiben**, Filter setzen: Gruppe, Kanton, Sprache, Standort, Mail oder Post, zum Beispiel «Anlage ohne Batterie» oder «Öl- oder Gasheizung».
+1. Reiter **Kunden anschreiben**, Gruppe wählen; unter **Filter** stehen Kanton, Sprache, Standort, Mail oder Post und Anlage, zum Beispiel «Anlage ohne Batterie» oder «Öl- oder Gasheizung».
 2. In der Liste die Kontakte ankreuzen oder alle wählen. Mit **Filter als Zielgruppe speichern** brauchst du die Auswahl später wieder.
 
 ### Serien-Mail senden
@@ -109,6 +109,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 03.12.2026: Über der Liste nur noch Suche und Gruppe; Sprache, Standort, Kontaktweg, Anlage, Kanton und **Abgemeldete zeigen** stehen unter **Filter**.
 - 03.12.2026: Reiter wie im alten CRM: **Kunden anschreiben**, **Social Media**, **Newsletter**. Die übrigen Ansichten sind ausgeblendet.
 - 03.12.2026: Social Media und Newsletter aufgebaut wie im alten CRM: Beitrag direkt auf der Seite erstellen mit Geplant/Entwürfe/Vergangene; Newsletter mit Kennzahlen, Zu erledigen und Segmenten.
 - 20.11.2026: In «Heute zu tun» springt der Pfeil bei Rechnungen, die nach Werbung aussehen, direkt zu **Kosten zuordnen**.

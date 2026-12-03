@@ -1,12 +1,12 @@
 import { LayoutGrid, List, Wrench } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Darstellungswahl } from '@/components/shared/Darstellungswahl'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Auswahl } from '@/components/ui/auswahl'
-import { Button } from '@/components/ui/button'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
@@ -137,30 +137,15 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
         }
         rechts={
           SERVICE_BOARD ? (
-            <div className="flex gap-1" role="group" aria-label={t('service.leitstand.ansicht')}>
-              <Button
-                size="sm"
-                variant={ansicht === 'board' ? 'secondary' : 'ghost'}
-                aria-pressed={ansicht === 'board'}
-                onClick={() => {
-                  setAnsicht('board')
-                }}
-              >
-                <LayoutGrid />
-                {t('service.leitstand.board')}
-              </Button>
-              <Button
-                size="sm"
-                variant={ansicht === 'liste' ? 'secondary' : 'ghost'}
-                aria-pressed={ansicht === 'liste'}
-                onClick={() => {
-                  setAnsicht('liste')
-                }}
-              >
-                <List />
-                {t('service.leitstand.liste')}
-              </Button>
-            </div>
+            <Darstellungswahl
+              beschriftung={t('service.leitstand.ansicht')}
+              wert={ansicht}
+              onChange={setAnsicht}
+              optionen={[
+                { wert: 'board', text: t('service.leitstand.board'), icon: <LayoutGrid /> },
+                { wert: 'liste', text: t('service.leitstand.liste'), icon: <List /> },
+              ]}
+            />
           ) : (
             <Auswahl
               aria-label={t('service.spalte.zustaendig')}

@@ -6,7 +6,7 @@ import { Datentabelle } from '@/components/shared/Datentabelle'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Kbd, Skelett } from '@/components/ui/diverses'
+import { Skelett } from '@/components/ui/diverses'
 import { useKontakte } from '@/hooks/useKontakte'
 import { useTaste } from '@/hooks/useTaste'
 import { passtZurSuche } from '@/lib/kontakt'
@@ -110,7 +110,6 @@ export default function Kunden({ kundeId, onAkte }: KundenProps) {
           >
             <Plus />
             {t('kunden.neu')}
-            <Kbd className="bg-primary-foreground/15 text-primary-foreground ml-1 border-0">N</Kbd>
           </Button>
         }
       />
