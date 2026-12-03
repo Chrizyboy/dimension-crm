@@ -58,7 +58,7 @@ test('Admin lädt eine Person ein, die Mail geht hinaus', async ({ page }) => {
   const email = `neu-${lauf}@test.local`
   const name = `Test Neu ${lauf}`
   await anmelden(page, 'admin@test.local')
-  await page.goto('/#/settings')
+  await page.goto('/#/settings?bereich=personen')
   await page.getByRole('button', { name: 'Person einladen' }).click()
   await page.getByLabel('Name').fill(name)
   await page.getByLabel('E-Mail').fill(email)
@@ -100,7 +100,7 @@ test('Registrier-Link: Person ohne Mail registriert sich am Handy mit privater A
   const name = `Diogo Test ${lauf}`
   const privat = `privat-${lauf}@test.local`
   await anmelden(page, 'admin@test.local')
-  await page.goto('/#/settings')
+  await page.goto('/#/settings?bereich=personen')
   await page.getByRole('button', { name: 'Person einladen' }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Name').fill(name)

@@ -7,6 +7,20 @@ import type { EinstellungsBereich } from '@/types/einstellungen'
  */
 export const eigeneBereiche: EinstellungsBereich[] = [
   {
+    // Wie V234: «Mein Konto» ist der erste Reiter der Einstellungen (Chris 03.12.2026).
+    id: 'konto',
+    gruppe: 'mich',
+    titel: { de: 'Mein Konto', fr: 'Mon compte' },
+    beschreibung: {
+      de: 'Eigenes Profil: Sprache, Darstellung, Angaben, Microsoft und Unterschrift.',
+      fr: 'Profil personnel : langue, affichage, coordonnées, Microsoft et signature.',
+    },
+    stichworte: { de: 'Profil Passwort Sprache Signatur', fr: 'profil langue signature' },
+    icon: 'user-round',
+    recht: 'basis',
+    Inhalt: lazy(() => import('./components/KontoBereich')),
+  },
+  {
     id: 'personen',
     gruppe: 'firma',
     titel: { de: 'Personen', fr: 'Personnes' },

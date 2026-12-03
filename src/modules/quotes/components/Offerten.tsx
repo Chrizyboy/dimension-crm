@@ -1,15 +1,16 @@
-import { FileText } from 'lucide-react'
+import { FileText, FileUp } from 'lucide-react'
 import { Suspense, lazy, useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Suchfeld } from '@/components/shared/Werkzeugleiste'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Skelett } from '@/components/ui/diverses'
-import { ReiterMehr, reiterKnopfKlasse, reiterListeKlasse, teileReiter } from '@/components/ui/reiter'
+import { Button } from '@/components/ui/button'
+import { ReiterMehr, reiterKnopfKlasse, reiterListeKlasse, reiterWieAlt, teileReiter } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
 import { useEingang, useOfferten } from '../hooks/useOfferten'
 import { treffer, zaehleTreffer } from '../lib/suche'
-import { OFFERT_ANSICHTEN, type OffertAnsicht } from '../types'
+import { OFFERT_REITER_V234, type OffertAnsicht } from '../types'
 
 const EingangListe = lazy(() => import('./EingangListe'))
 const OffertListe = lazy(() => import('./OffertListe'))
@@ -86,7 +87,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
       <Seitenkopf titel={t('offerten.titel')} beschreibung={t('offerten.beschreibung')} />
 
       <nav aria-label={t('offerten.ansichten')} className={reiterListeKlasse}>
-        {teileReiter(OFFERT_ANSICHTEN, ansicht).sichtbar.map((a) => (
+        {teileReiter(reiterWieAlt(OFFERT_REITER_V234, ansicht), ansicht).sichtbar.map((a) => (
           <button
             key={a}
             type="button"
@@ -103,7 +104,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
           </button>
         ))}
         <ReiterMehr
-          eintraege={teileReiter(OFFERT_ANSICHTEN, ansicht).mehr.map((a) => ({
+          eintraege={teileReiter(reiterWieAlt(OFFERT_REITER_V234, ansicht), ansicht).mehr.map((a) => ({
             wert: a,
             inhalt: t(`offerten.ansicht.${a}`),
             onWahl: () => {
@@ -150,6 +151,20 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
                 onAdresse({ lead: id })
               }}
             />
+          )}
+          {(ansicht === 'muri' || ansicht === 'bulle') && (
+            // Wie V234: Offerten-PDFs liest man bei Offerten Bulle/Muri ein.
+            <div className="flex justify-end">
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  onAdresse({ ansicht: 'import' })
+                }}
+              >
+                <FileUp />
+                {t('offerten.pdfEinlesen')}
+              </Button>
+            </div>
           )}
           {(ansicht === 'muri' || ansicht === 'bulle') && (
             <OffertListe

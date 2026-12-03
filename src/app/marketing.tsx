@@ -45,11 +45,11 @@ export const Route = createFileRoute('/marketing')({
     return (
       <Suspense>
         <Marketing
-          ansicht={ansicht ?? (anlage ? 'anschreiben' : 'uebersicht')}
+          ansicht={ansicht ?? 'anschreiben'}
           {...(anlage ? { anlage } : {})}
           {...(kampagne ? { kampagne } : {})}
           onAnsicht={(a) => {
-            void navigate({ search: a === 'uebersicht' ? {} : { ansicht: a } })
+            void navigate({ search: a === 'anschreiben' ? {} : { ansicht: a } })
           }}
           onKampagne={(id) => {
             void navigate({

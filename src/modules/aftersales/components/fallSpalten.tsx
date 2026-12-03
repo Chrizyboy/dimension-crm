@@ -8,7 +8,7 @@ import { DatumZelle, NummerZelle } from '@/components/shared/Zellen'
 const spalte = spaltenHelfer<ServiceFall>()
 type Text = (liste: string, wert: string | null) => { text: string; farbe: string | null }
 
-/** Spalten der Fall-Liste: Nummer, Fall, Kunde, Kategorie, Priorität, Status, Termin. */
+/** Spalten der Fall-Liste wie V234: Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. */
 export function fallSpalten(t: TFunction, auswahl: Text): Spalten<ServiceFall> {
   return spalte.columns([
     spalte.accessor('nummer', {
@@ -17,17 +17,21 @@ export function fallSpalten(t: TFunction, auswahl: Text): Spalten<ServiceFall> {
       // Am Handy steht die Nummer in der Zeile darunter.
       meta: { breite: 'w-20', nurBreit: true },
     }),
-    spalte.accessor('titel', {
-      header: t('service.spalte.fall'),
+    spalte.accessor('kunde', {
+      header: t('service.spalte.kunde'),
       cell: (c) => (
-        <span className="flex max-w-[22rem] min-w-0 flex-col">
-          <span className="line-clamp-2 font-medium">{c.getValue()}</span>
+        <span className="flex max-w-[16rem] min-w-0 flex-col">
+          <span className="truncate font-medium">{c.getValue() || '–'}</span>
           <span className="text-muted-foreground truncate text-xs">
             <span className="zahlen font-mono md:hidden">{c.row.original.nummer} · </span>
-            {[c.row.original.kunde, c.row.original.ort].filter(Boolean).join(' · ')}
+            {c.row.original.ort}
           </span>
         </span>
       ),
+    }),
+    spalte.accessor('titel', {
+      header: t('service.spalte.thema'),
+      cell: (c) => <span className="line-clamp-2 max-w-[22rem]">{c.getValue()}</span>,
     }),
     // Text erst beim Zeichnen holen: Die Tabelle merkt sich Zugriffswerte, bis die Daten wechseln. Kommt die
     // Auswahlliste nach den Fällen, bliebe sonst der Schlüssel («stoerung») statt «Störung» stehen.
@@ -50,6 +54,18 @@ export function fallSpalten(t: TFunction, auswahl: Text): Spalten<ServiceFall> {
         return <Badge ton={tonVonFarbe(a.farbe)}>{a.text}</Badge>
       },
     }),
+    spalte.accessor((f) => f.person ?? '', {
+      id: 'zustaendig',
+      header: t('service.spalte.zustaendig'),
+      cell: (c) => c.getValue() || '–',
+      meta: { nurBreit: true },
+    }),
+    spalte.accessor((f) => f.termin_am ?? '', {
+      id: 'termin',
+      header: t('service.spalte.termin'),
+      cell: (c) => <DatumZelle wert={c.getValue()} />,
+      meta: { nurBreit: true },
+    }),
     spalte.accessor('status', {
       header: t('service.spalte.status'),
       cell: (c) => {
@@ -60,12 +76,6 @@ export function fallSpalten(t: TFunction, auswahl: Text): Spalten<ServiceFall> {
           </Badge>
         )
       },
-    }),
-    spalte.accessor((f) => f.termin_am ?? '', {
-      id: 'termin',
-      header: t('service.spalte.termin'),
-      cell: (c) => <DatumZelle wert={c.getValue()} />,
-      meta: { nurBreit: true },
     }),
   ])
 }

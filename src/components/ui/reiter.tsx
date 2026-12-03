@@ -33,6 +33,15 @@ export function teileReiter<T>(werte: readonly T[], aktiv: T | undefined, hoechs
   return { sichtbar, mehr: werte.filter((w) => !sichtbar.includes(w)) }
 }
 
+/**
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026: «Alle Register im alten CRM waren geprüft und haben Sinn
+ * gemacht»): nur die alten Reiter (danach die besprochenen Zusätze) stehen in der Leiste. Kommt man über einen Link
+ * (Glocke, Kachel, Lesezeichen) in eine ausgeblendete Ansicht, steht sie hinten dran, damit man sieht, wo man ist.
+ */
+export function reiterWieAlt<T>(alt: readonly T[], aktiv: T | undefined): T[] {
+  return aktiv !== undefined && !alt.includes(aktiv) ? [...alt, aktiv] : [...alt]
+}
+
 /** Gewählter Reiter und Wechsel, damit «Mehr» in der Leiste einen versteckten Reiter wählen kann. */
 const ReiterZustand = createContext<{ wert?: string; setWert: (w: string) => void } | null>(null)
 
@@ -103,19 +112,27 @@ export function ReiterMehr({
   )
 }
 
-/** Leiste der Reiter (z.B. Kundenblatt: Übersicht · Objekte · Offerten · Projekte); mehr als sechs mit «Mehr». */
-export function ReiterListe({ className, children, ...props }: ComponentProps<typeof TabsPrimitive.List>) {
+/**
+ * Leiste der Reiter (z.B. Kundenblatt: Übersicht · Objekte · Offerten · Projekte); mehr als sechs mit «Mehr».
+ * `hoechstens` nur, wo das alte CRM mehr Reiter nebeneinander hatte (Finanzen: sechs wie V234 plus Marge).
+ */
+export function ReiterListe({
+  className,
+  children,
+  hoechstens = REITER_HOECHSTENS,
+  ...props
+}: ComponentProps<typeof TabsPrimitive.List> & { hoechstens?: number }) {
   const zustand = useContext(ReiterZustand)
   const liste = eintraege(children)
   const werte = liste.map(wertVon).filter((w): w is string => w !== undefined)
-  if (!zustand || werte.length <= REITER_HOECHSTENS) {
+  if (!zustand || werte.length <= hoechstens) {
     return (
       <TabsPrimitive.List className={cn(reiterListeKlasse, className)} {...props}>
         {children}
       </TabsPrimitive.List>
     )
   }
-  const { sichtbar } = teileReiter(werte, zustand.wert)
+  const { sichtbar } = teileReiter(werte, zustand.wert, hoechstens)
   const versteckt = liste.filter((k) => {
     const w = wertVon(k)
     return w !== undefined && !sichtbar.includes(w)

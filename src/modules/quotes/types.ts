@@ -16,6 +16,13 @@ export const OFFERT_ANSICHTEN: readonly OffertAnsicht[] = [
   'import',
 ]
 
+/**
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026): Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen.
+ * Arbeitsvorrat und Auswertung sind ausgeblendet (über Links erreichbar), den PDF-Import öffnet ein Knopf in den
+ * Listen Muri/Bulle wie in V234.
+ */
+export const OFFERT_REITER_V234: readonly OffertAnsicht[] = ['eingang', 'bulle', 'muri', 'nachfassen']
+
 /** Spalten des Arbeitsvorrats, in der Reihenfolge des Ablaufs. */
 export type OffertPhase = 'zu_offerieren' | 'planung' | 'pruefen' | 'offeriert' | 'verhandlung' | 'gewonnen'
 

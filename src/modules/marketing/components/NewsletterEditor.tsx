@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Auswahl } from '@/components/ui/auswahl'
+import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
@@ -275,6 +276,22 @@ export function NewsletterEditor({
                 {t('marketing.newsletter.einzelne')}
               </label>
             </div>
+            {segment.anlage && (
+              <p className="flex flex-wrap items-center gap-2 text-sm">
+                <Badge ton="marke">{t(`werbung.newsletter.v234.anlage.${segment.anlage}`)}</Badge>
+                {!fest && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setSegment({ ...segment, anlage: '' })
+                    }}
+                  >
+                    {t('werbung.newsletter.v234.anlageWeg')}
+                  </Button>
+                )}
+              </p>
+            )}
             <p className="text-muted-foreground text-xs">{t('marketing.newsletter.versandgrund')}</p>
           </section>
           <KiWunschZeile

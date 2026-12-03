@@ -3,7 +3,7 @@ import { Suspense, useEffect } from 'react'
 import { KeinZugriff } from '@/layouts/KeinZugriff'
 import { useLetzteAnsicht } from '@/hooks/useLetzteAnsicht'
 import { darfModul } from '@/lib/rechte'
-import { meta, Offerten, OFFERT_ANSICHTEN, type OffertAnsicht } from '@/modules/quotes'
+import { meta, Offerten, OFFERT_ANSICHTEN, OFFERT_REITER_V234, type OffertAnsicht } from '@/modules/quotes'
 import { useAnmeldung } from '@/stores/anmeldung'
 
 interface OffertSuche {
@@ -29,7 +29,7 @@ export const Route = createFileRoute('/quotes')({
     const navigate = Route.useNavigate()
     const ich = useAnmeldung((z) => z.ich)
     // Ohne Ansicht in der Adresse: die zuletzt benutzte, beim ersten Mal «Neue Offerten» wie in V234 (19.11.2026).
-    const [letzte, merke] = useLetzteAnsicht<OffertAnsicht>('quotes', 'eingang', OFFERT_ANSICHTEN)
+    const [letzte, merke] = useLetzteAnsicht<OffertAnsicht>('quotes', 'eingang', OFFERT_REITER_V234)
     useEffect(() => {
       if (ansicht && ansicht !== letzte) merke(ansicht)
     }, [ansicht, letzte, merke])

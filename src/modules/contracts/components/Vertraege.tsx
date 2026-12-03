@@ -1,4 +1,4 @@
-import { FileSignature, Plus } from 'lucide-react'
+import { CalendarCheck, FileSignature, Plus } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Datentabelle } from '@/components/shared/Datentabelle'
@@ -6,13 +6,13 @@ import { Filterchips } from '@/components/shared/Filterchips'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { supabase } from '@/services/supabase'
 import { useKatalog, useVertraege } from '../hooks/useVertraege'
 import { inTagen } from '../lib/anzeige'
 import { filtere, kennzahlen } from '../lib/liste'
-import { FILTER, WARTUNG_REITER, type Filter, type WartungReiter } from '../types'
+import { FILTER, type Filter, type WartungReiter } from '../types'
 import { inspektionZahlen } from '../lib/inspektionen'
 import { Inspektionen } from './Inspektionen'
 import { OhneVertrag } from './OhneVertrag'
@@ -82,14 +82,31 @@ export default function Vertraege({
         titel={t('wartung.titel')}
         beschreibung={t('wartung.beschreibung')}
         aktionen={
-          <Button
-            onClick={() => {
-              setNeu(true)
-            }}
-          >
-            <Plus />
-            {t('wartung.neu')}
-          </Button>
+          <>
+            {/* Wie V234 ohne Reiter: Inspektionen planen öffnet dieser Knopf (mit Zahl der offenen). */}
+            {reiter === 'vertraege' && (
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  onReiter?.('inspektionen')
+                }}
+              >
+                <CalendarCheck />
+                {t('wartung.reiter.inspektionen')}
+                {offeneInspektionen > 0 && (
+                  <span className="bg-warn-soft text-warn rounded-full px-1.5 text-xs">{offeneInspektionen}</span>
+                )}
+              </Button>
+            )}
+            <Button
+              onClick={() => {
+                setNeu(true)
+              }}
+            >
+              <Plus />
+              {t('wartung.neu')}
+            </Button>
+          </>
         }
       />
       <Reiter
@@ -98,8 +115,9 @@ export default function Vertraege({
           onReiter?.(r as WartungReiter)
         }}
       >
-        <ReiterListe>
-          {WARTUNG_REITER.map((r) => (
+        {/* Wie V234 ohne Reiter; Inspektionen und «Ohne Vertrag» stehen nur da, wenn man dort ist. */}
+        <ReiterListe className={reiter === 'vertraege' ? 'hidden' : undefined}>
+          {reiterWieAlt<WartungReiter>(['vertraege'], reiter).map((r) => (
             <ReiterKnopf key={r} value={r}>
               {t(`wartung.reiter.${r}`)}
               {r === 'inspektionen' && offeneInspektionen > 0 && (

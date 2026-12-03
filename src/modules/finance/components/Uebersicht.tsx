@@ -22,11 +22,14 @@ export function Uebersicht({
   lohnZeigen,
   reserve,
   onAktion,
+  nurWochen = false,
 }: {
   daten: Finanzdaten
   lohnZeigen: boolean
   reserve: number
   onAktion: (b: Bewegung, a: BewegungAktion) => void
+  /** Nur die aufklappbaren Wochen (unter dem Cockpit im Reiter «Übersicht», das Balken und Szenario schon zeigt). */
+  nurWochen?: boolean
 }) {
   const { t } = useTranslation()
   const [szenario, setSzenario] = useState<Szenario>('real')
@@ -35,8 +38,8 @@ export function Uebersicht({
   const v = vorschau(daten, heute, szenario)
   return (
     <div className="flex flex-col gap-4">
-      <ReserveHinweis wochen={v.wochen} reserve={reserve} />
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      {!nurWochen && <ReserveHinweis wochen={v.wochen} reserve={reserve} />}
+      <div className={cn('flex flex-wrap items-center justify-between gap-2', nurWochen && 'hidden')}>
         <Filterchips
           einzeln
           beschriftung={t('finanzen.szenario.titel')}
@@ -50,7 +53,7 @@ export function Uebersicht({
           <span className="text-muted-foreground text-xs">{t('finanzen.ohneDatumAnzahl', { count: v.ohneDatum })}</span>
         )}
       </div>
-      <Wochenbalken wochen={v.wochen} reserve={reserve} />
+      {!nurWochen && <Wochenbalken wochen={v.wochen} reserve={reserve} />}
       <ul className="bg-surface flex flex-col divide-y rounded-lg border">
         {v.wochen.map((w) => (
           <li key={w.i}>

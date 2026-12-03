@@ -3,7 +3,7 @@ import { RotateCcw, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
-import { Auswahl } from '@/components/ui/auswahl'
+import { Filterchips } from '@/components/shared/Filterchips'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { Input } from '@/components/ui/input'
@@ -68,19 +68,18 @@ export default function Papierkorb() {
             setSuche(e.target.value)
           }}
         />
-        <Auswahl
-          id="papierkorb-art"
-          aria-label={t('protokoll.bereich')}
-          className="w-48"
-          value={art}
-          onValueChange={setArt}
-          optionen={[
-            { wert: ALLE, text: t('protokoll.alleBereiche') },
-            ...arten.map((x) => ({
-              wert: x,
-              text: `${bereich(x)} (${eintraege.data.filter((e) => e.tabelle === x).length})`,
-            })),
-          ]}
+        {/* Bereiche als Knöpfe mit Zahl wie V234 (Lead 3 · Offerte Bulle 1 …), Entscheid 0067. */}
+        <Filterchips
+          beschriftung={t('protokoll.bereich')}
+          optionen={arten.map((x) => ({
+            wert: x,
+            text: bereich(x),
+            anzahl: eintraege.data.filter((e) => e.tabelle === x).length,
+          }))}
+          gewaehlt={art === ALLE ? [] : [art]}
+          onChange={(w) => {
+            setArt(w.find((x) => x !== art) ?? ALLE)
+          }}
         />
       </div>
       <Karte className="overflow-hidden">

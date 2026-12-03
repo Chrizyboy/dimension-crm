@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Nouvelles offres**, **Offres Bulle**, **Offres Muri**, **Relances**. **Importer des offres PDF** dans Bulle/Muri ; réserve de travail et analyse sont masquées.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : Variantes, validation rabais/marge et chance automatique sont masquées (jamais convenues). La chance se saisit à la main.
 - 20.11.2026 : Relances : filtres moins utilisés (Échue depuis, Montant, Personne) sous **Filtres**, les tuiles à 0 disparaissent. Les documents de l’offre s’ouvrent dans l’aperçu avec ← → et **Envoyer par e-mail**.

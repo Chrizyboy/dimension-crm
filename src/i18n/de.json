@@ -75,7 +75,15 @@
       "ablaeufe": "Abläufe & Listen",
       "system": "System"
     },
-    "bereichWaehlen": "Bereich wählen"
+    "bereichWaehlen": "Bereich wählen",
+    "reiter": "Reiter der Einstellungen",
+    "reiterV234": {
+      "konto": "Mein Konto",
+      "protokoll": "Änderungsprotokoll",
+      "sicherung": "Backup",
+      "helpdesk": "Helpdesk",
+      "papierkorb": "Papierkorb"
+    }
   },
   "allgemein": {
     "schliessen": "Schliessen",
@@ -2222,7 +2230,8 @@
       "hinweis": "Hinweis: {{text}}",
       "pruefenKnopf": "Prüfen",
       "versendet": "Versendet"
-    }
+    },
+    "pdfEinlesen": "Offerten-PDFs einlesen"
   },
   "werkvertraege": {
     "titel": "Werkverträge",
@@ -2836,7 +2845,13 @@
         "angenommen": "Aus {{n}} angenommenen Offerten ähnlicher Grösse, inkl. MWST {{satz}} %",
         "alle": "Aus {{n}} Offerten ähnlicher Grösse, inkl. MWST {{satz}} %"
       }
-    }
+    },
+    "reiterV234": {
+      "kunden": "Kundenansicht",
+      "liste": "Preisberechnung"
+    },
+    "stand": "Stand der Preisliste",
+    "aktuell": "Aktuell"
   },
   "fachfehler": {
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",
@@ -4264,6 +4279,42 @@
       "kantoneSpalte": "Kantone",
       "zuletzt": "Zuletzt",
       "trichter": "Trichter der Quellen"
+    },
+    "v234": {
+      "kachel": {
+        "offen": "Offen zur Entscheidung",
+        "ja": "Ja – zu bewilligen",
+        "umgesetzt": "Umgesetzt",
+        "heute": "Heute neu"
+      },
+      "kachelText": {
+        "offen": "Machen + Beobachten ohne Entscheid",
+        "ja": "Anschreiben bewilligen und senden",
+        "umgesetzt": "Anschreiben gesendet / Lead angelegt",
+        "heute": "vom Monitor heute"
+      },
+      "suche": "Projekt, Ort, Firma, Nr.",
+      "kanton": "Kanton",
+      "alleKantone": "Alle Kantone",
+      "stand": "Stand",
+      "empfehlung": "Empfehlung",
+      "status": {
+        "offen": "Offen",
+        "ja": "Ja",
+        "entschieden": "Entschieden",
+        "alle": "Alle"
+      },
+      "empf": {
+        "alle": "Alle",
+        "machen": "Machen",
+        "beobachten": "Beobachten",
+        "nicht": "Nicht machen"
+      },
+      "anzahl": "{{anzahl}} von {{von}}",
+      "keineTreffer": "Keine Treffer für diesen Filter",
+      "leerText": "Der Monitor liefert jeden Morgen neue Treffer.",
+      "monitorVom": "Monitor vom {{datum}}",
+      "frist": "Frist {{datum}}"
     }
   },
   "projekte": {
@@ -4749,6 +4800,10 @@
       "leer": "Noch niemand erfasst (Elektriker, Gerüstbau, Netzbetreiber …).",
       "entfernen": "{{name}} entfernen",
       "rolle": "Rolle"
+    },
+    "reiterV234": {
+      "leitstand": "Bauplanung",
+      "zeitplan": "Zeitplanung"
     }
   },
   "kundeWahl": {
@@ -4785,7 +4840,9 @@
       "status": "Stand",
       "termin": "Termin",
       "zustaendig": "Zuständig",
-      "offenSeit": "Offen seit"
+      "offenSeit": "Offen seit",
+      "kunde": "Kunde",
+      "thema": "Thema"
     },
     "feld": {
       "kunde": "Kunde",
@@ -4977,7 +5034,8 @@
       "ohneKunde": "ohne Kunde",
       "standAendern": "Stand ändern",
       "suche": "Fall, Kunde, Adresse, Telefon oder Fehlercode",
-      "website": "Website"
+      "website": "Website",
+      "allePersonen": "Alle Personen"
     },
     "meldung": {
       "titel": "Störungsmeldung von der Website",
@@ -6489,7 +6547,9 @@
       "uebersicht": "Übersicht",
       "mahnlauf": "Mahnlauf",
       "eingang": "Eingangsrechnungen",
-      "projekte": "Meine Projekte"
+      "projekte": "Meine Projekte",
+      "crm": "Aus dem CRM",
+      "aba": "AbaNinja"
     },
     "filter": "Rechnungen filtern",
     "filterwert": {
@@ -7079,6 +7139,18 @@
       "akteVisiert": "Erstvisum von {{name}} am {{datum}}.",
       "akteKorrektur": "Korrektur von {{name}}: {{text}}",
       "akteOhne": "Noch ohne Erstvisum der Projektleitung."
+    },
+    "standort": "Standort",
+    "standortwert": {
+      "alle": "Alle",
+      "muri": "Muri",
+      "bulle": "Bulle"
+    },
+    "filterV234": {
+      "entwuerfe": "Geplant",
+      "offen": "Gestellt",
+      "ueberfaellig": "Überfällig",
+      "bezahlt": "Bezahlt"
     }
   },
   "spesen": {
@@ -7386,7 +7458,13 @@
       "zahllauf": "Zahllauf",
       "liquiditaet": "Liquidität",
       "marge": "Projekte & Marge",
-      "abschluss": "Konten, MWST & Abschluss"
+      "abschluss": "Konten, MWST & Abschluss",
+      "uebersicht": "Übersicht",
+      "zahlungen": "Zahlungen",
+      "material": "Material",
+      "fixkosten": "Fixkosten",
+      "eingaenge": "Eingänge",
+      "bank": "Bank"
     },
     "kennzahlen": "Kennzahlen",
     "kachel": {
@@ -12884,13 +12962,96 @@
       "gepostet": "Gepostet",
       "gepostetTitel": "Von Hand gepostet",
       "gepostetInfo": "Links zu den Beiträgen eintragen (freiwillig). Der Post gilt danach als veröffentlicht.",
-      "linkHinweis": "Link zum Beitrag"
+      "linkHinweis": "Link zum Beitrag",
+      "v234": {
+        "hinweis": "1. Thema wählen und Text schreiben lassen · 2. Bild in Canva gestalten · 3. einplanen. Kundennamen und Adressen kommen nie in einen Post.",
+        "erstellen": "Beitrag erstellen",
+        "neu": "Neuen Beitrag beginnen",
+        "aktualisieren": "Aktualisieren",
+        "geplant": "Geplant",
+        "entwuerfe": "Entwürfe",
+        "vergangen": "Vergangene",
+        "leer": {
+          "geplant": "Nichts geplant.",
+          "entwuerfe": "Keine Entwürfe.",
+          "vergangen": "Noch nichts veröffentlicht."
+        }
+      }
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} geöffnet · {{geklickt}} geklickt · {{abgemeldet}} abgemeldet · {{leads}} Leads",
       "geplant": "Geplant für {{wann}}",
       "geplantFeld": "Geplant für",
-      "geplantHinweis": "Erscheint im Kalender; gesendet wird erst mit Klick."
+      "geplantHinweis": "Erscheint im Kalender; gesendet wird erst mit Klick.",
+      "v234": {
+        "hinweis": "Zielgruppen, Versandgrund und Newsletter an einem Ort, zweisprachig für Muri und Bulle.",
+        "kachel": {
+          "adressen": "Adressen",
+          "versendbar": "Versendbar",
+          "ohne": "Ohne Versandgrund",
+          "gesperrt": "Gesperrt",
+          "letzter": "Letzter Versand"
+        },
+        "kachelText": {
+          "adressen": "mit gültiger E-Mail",
+          "ohne": "Einwilligung fehlt",
+          "gesperrt": "abgemeldet / keine Werbung"
+        },
+        "nochKeiner": "noch keiner",
+        "zuTun": "Zu erledigen",
+        "ohneVersandgrund": "{{anzahl}} Adressen ohne Versandgrund. Sie werden erst angeschrieben, wenn eine Einwilligung erfasst ist.",
+        "ansehen": "Ansehen",
+        "entwurfOffen": "Entwurf «{{thema}}» ist noch nicht versendet.",
+        "weiter": "Weiter bearbeiten",
+        "segmente": "Segmente",
+        "segmenteHinweis": "Gezählt werden nur Adressen mit Versandgrund; jede Adresse zählt einmal.",
+        "versendbar": "versendbar",
+        "plusOhne": "+{{anzahl}} ohne Versandgrund",
+        "anSegment": "Newsletter an dieses Segment",
+        "kontakte": "Kontakte ansehen",
+        "alle": "Alle",
+        "empfaenger": "{{anzahl}} Empfänger",
+        "oeffnen": "Öffnen",
+        "loeschen": "Entwurf «{{thema}}» löschen",
+        "leer": "Mit «Neuer Newsletter» oder direkt bei einem Segment starten.",
+        "versand": "Versand: jeder Newsletter geht einzeln mit persönlicher Anrede und Abmelde-Link über den Ausgangskorb, erst nach deiner Freigabe.",
+        "anlageWeg": "Segment entfernen",
+        "anlage": {
+          "batterie": "Nur Kunden mit Batteriespeicher",
+          "ohne_batterie": "Nur Kunden ohne Batterie",
+          "ohne_wallbox": "Nur Kunden ohne Wallbox"
+        },
+        "segment": {
+          "kunden": {
+            "titel": "Bestandskunden",
+            "text": "Mindestens ein Auftrag"
+          },
+          "batterie": {
+            "titel": "Batteriekunden",
+            "text": "Auftrag mit Batteriespeicher"
+          },
+          "ohneBatterie": {
+            "titel": "Kunden ohne Batterie",
+            "text": "Anlage gebaut, noch kein Speicher"
+          },
+          "ohneWallbox": {
+            "titel": "Kunden ohne Wallbox",
+            "text": "Anlage gebaut, noch keine Wallbox"
+          },
+          "interessenten": {
+            "titel": "Interessenten",
+            "text": "Lead oder offene Offerte, noch kein Auftrag"
+          },
+          "deutschschweiz": {
+            "titel": "Deutschschweiz",
+            "text": "Standort Muri"
+          },
+          "romandie": {
+            "titel": "Romandie",
+            "text": "Standort Bulle"
+          }
+        }
+      }
     },
     "pause": {
       "beachten": "Werbe-Pause {{tage}} Tage beachten ({{anzahl}} ruhen)"

@@ -75,7 +75,15 @@
       "ablaeufe": "Processus et listes",
       "system": "Système"
     },
-    "bereichWaehlen": "Choisir un domaine"
+    "bereichWaehlen": "Choisir un domaine",
+    "reiter": "Onglets des paramètres",
+    "reiterV234": {
+      "konto": "Mon compte",
+      "protokoll": "Journal des modifications",
+      "sicherung": "Sauvegarde",
+      "helpdesk": "Helpdesk",
+      "papierkorb": "Corbeille"
+    }
   },
   "allgemein": {
     "schliessen": "Fermer",
@@ -2222,7 +2230,8 @@
       "hinweis": "Remarque : {{text}}",
       "pruefenKnopf": "Vérifier",
       "versendet": "Envoyée"
-    }
+    },
+    "pdfEinlesen": "Importer des offres PDF"
   },
   "werkvertraege": {
     "titel": "Contrats d’entreprise",
@@ -2836,7 +2845,13 @@
         "angenommen": "Sur {{n}} offres acceptées de taille similaire, TVA {{satz}} % incl.",
         "alle": "Sur {{n}} offres de taille similaire, TVA {{satz}} % incl."
       }
-    }
+    },
+    "reiterV234": {
+      "kunden": "Vue client",
+      "liste": "Calcul des prix"
+    },
+    "stand": "État de la liste de prix",
+    "aktuell": "Actuel"
   },
   "fachfehler": {
     "allgemein": "Cela n’a pas fonctionné. Merci de réessayer.",
@@ -4264,6 +4279,42 @@
       "kantoneSpalte": "Cantons",
       "zuletzt": "Dernière fois",
       "trichter": "Entonnoir des sources"
+    },
+    "v234": {
+      "kachel": {
+        "offen": "Ouvert à décider",
+        "ja": "Oui – à approuver",
+        "umgesetzt": "Réalisé",
+        "heute": "Nouveau aujourd’hui"
+      },
+      "kachelText": {
+        "offen": "Faire + observer sans décision",
+        "ja": "Approuver et envoyer les courriers",
+        "umgesetzt": "Courrier envoyé / lead créé",
+        "heute": "du moniteur aujourd’hui"
+      },
+      "suche": "Projet, lieu, entreprise, n°",
+      "kanton": "Canton",
+      "alleKantone": "Tous les cantons",
+      "stand": "État",
+      "empfehlung": "Recommandation",
+      "status": {
+        "offen": "Ouvert",
+        "ja": "Oui",
+        "entschieden": "Décidé",
+        "alle": "Tous"
+      },
+      "empf": {
+        "alle": "Tous",
+        "machen": "Faire",
+        "beobachten": "Observer",
+        "nicht": "Ne pas faire"
+      },
+      "anzahl": "{{anzahl}} sur {{von}}",
+      "keineTreffer": "Aucun résultat pour ce filtre",
+      "leerText": "Le moniteur livre de nouveaux résultats chaque matin.",
+      "monitorVom": "Moniteur du {{datum}}",
+      "frist": "Délai {{datum}}"
     }
   },
   "projekte": {
@@ -4749,6 +4800,10 @@
       "leer": "Personne n’est encore saisi (électricien, échafaudage, gestionnaire de réseau …).",
       "entfernen": "Retirer {{name}}",
       "rolle": "Rôle"
+    },
+    "reiterV234": {
+      "leitstand": "Planification",
+      "zeitplan": "Planning"
     }
   },
   "kundeWahl": {
@@ -4785,7 +4840,9 @@
       "status": "État",
       "termin": "Rendez-vous",
       "zustaendig": "Responsable",
-      "offenSeit": "Ouvert depuis"
+      "offenSeit": "Ouvert depuis",
+      "kunde": "Client",
+      "thema": "Sujet"
     },
     "feld": {
       "kunde": "Client",
@@ -4977,7 +5034,8 @@
       "ohneKunde": "sans client",
       "standAendern": "Changer l’état",
       "suche": "Cas, client, adresse, téléphone ou code d’erreur",
-      "website": "Site web"
+      "website": "Site web",
+      "allePersonen": "Toutes les personnes"
     },
     "meldung": {
       "titel": "Annonce de panne du site web",
@@ -6489,7 +6547,9 @@
       "uebersicht": "Aperçu",
       "mahnlauf": "Relances",
       "eingang": "Factures fournisseurs",
-      "projekte": "Mes projets"
+      "projekte": "Mes projets",
+      "crm": "Du CRM",
+      "aba": "AbaNinja"
     },
     "filter": "Filtrer les factures",
     "filterwert": {
@@ -7079,6 +7139,18 @@
       "akteVisiert": "Premier visa de {{name}} le {{datum}}.",
       "akteKorrektur": "Correction de {{name}}: {{text}}",
       "akteOhne": "Pas encore de premier visa de la direction de projet."
+    },
+    "standort": "Site",
+    "standortwert": {
+      "alle": "Tous",
+      "muri": "Muri",
+      "bulle": "Bulle"
+    },
+    "filterV234": {
+      "entwuerfe": "Planifiées",
+      "offen": "Émises",
+      "ueberfaellig": "En retard",
+      "bezahlt": "Payées"
     }
   },
   "spesen": {
@@ -7386,7 +7458,13 @@
       "zahllauf": "Ordre de paiement",
       "liquiditaet": "Liquidités",
       "marge": "Projets & marge",
-      "abschluss": "Comptes, TVA & clôture"
+      "abschluss": "Comptes, TVA & clôture",
+      "uebersicht": "Aperçu",
+      "zahlungen": "Paiements",
+      "material": "Matériel",
+      "fixkosten": "Frais fixes",
+      "eingaenge": "Entrées",
+      "bank": "Banque"
     },
     "kennzahlen": "Chiffres clés",
     "kachel": {
@@ -12884,13 +12962,96 @@
       "gepostet": "Publié",
       "gepostetTitel": "Publié à la main",
       "gepostetInfo": "Saisir les liens vers les publications (facultatif). La publication est ensuite considérée comme publiée.",
-      "linkHinweis": "Lien vers la publication"
+      "linkHinweis": "Lien vers la publication",
+      "v234": {
+        "hinweis": "1. Choisir un thème et faire rédiger le texte · 2. Créer l'image dans Canva · 3. Planifier. Jamais de noms ni d'adresses de clients dans un post.",
+        "erstellen": "Créer une publication",
+        "neu": "Nouvelle publication",
+        "aktualisieren": "Actualiser",
+        "geplant": "Planifiées",
+        "entwuerfe": "Brouillons",
+        "vergangen": "Passées",
+        "leer": {
+          "geplant": "Rien de planifié.",
+          "entwuerfe": "Aucun brouillon.",
+          "vergangen": "Rien de publié pour l'instant."
+        }
+      }
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} ouverts · {{geklickt}} cliqués · {{abgemeldet}} désinscrits · {{leads}} leads",
       "geplant": "Prévu pour le {{wann}}",
       "geplantFeld": "Prévu pour",
-      "geplantHinweis": "Apparaît dans le calendrier ; l’envoi se fait seulement au clic."
+      "geplantHinweis": "Apparaît dans le calendrier ; l’envoi se fait seulement au clic.",
+      "v234": {
+        "hinweis": "Groupes cibles, motif d'envoi et newsletters au même endroit, en deux langues pour Muri et Bulle.",
+        "kachel": {
+          "adressen": "Adresses",
+          "versendbar": "Envoyables",
+          "ohne": "Sans motif d'envoi",
+          "gesperrt": "Bloquées",
+          "letzter": "Dernier envoi"
+        },
+        "kachelText": {
+          "adressen": "avec e-mail valide",
+          "ohne": "consentement manquant",
+          "gesperrt": "désinscrites / pas de publicité"
+        },
+        "nochKeiner": "aucun pour l'instant",
+        "zuTun": "À faire",
+        "ohneVersandgrund": "{{anzahl}} adresses sans motif d'envoi. Elles ne seront contactées qu'une fois un consentement saisi.",
+        "ansehen": "Voir",
+        "entwurfOffen": "Le brouillon «{{thema}}» n'est pas encore envoyé.",
+        "weiter": "Continuer",
+        "segmente": "Segments",
+        "segmenteHinweis": "Seules les adresses avec motif d'envoi sont comptées ; chaque adresse une seule fois.",
+        "versendbar": "envoyables",
+        "plusOhne": "+{{anzahl}} sans motif d'envoi",
+        "anSegment": "Newsletter à ce segment",
+        "kontakte": "Voir les contacts",
+        "alle": "Tous",
+        "empfaenger": "{{anzahl}} destinataires",
+        "oeffnen": "Ouvrir",
+        "loeschen": "Supprimer le brouillon «{{thema}}»",
+        "leer": "Commencer avec «Nouvelle newsletter» ou directement depuis un segment.",
+        "versand": "Envoi : chaque newsletter part individuellement, avec salutation personnelle et lien de désinscription, via la corbeille de sortie et seulement après ta validation.",
+        "anlageWeg": "Retirer le segment",
+        "anlage": {
+          "batterie": "Seulement clients avec batterie",
+          "ohne_batterie": "Seulement clients sans batterie",
+          "ohne_wallbox": "Seulement clients sans borne de recharge"
+        },
+        "segment": {
+          "kunden": {
+            "titel": "Clients existants",
+            "text": "Au moins une commande"
+          },
+          "batterie": {
+            "titel": "Clients avec batterie",
+            "text": "Commande avec batterie"
+          },
+          "ohneBatterie": {
+            "titel": "Clients sans batterie",
+            "text": "Installation construite, pas encore de batterie"
+          },
+          "ohneWallbox": {
+            "titel": "Clients sans borne",
+            "text": "Installation construite, pas encore de borne"
+          },
+          "interessenten": {
+            "titel": "Prospects",
+            "text": "Lead ou offre ouverte, pas encore de commande"
+          },
+          "deutschschweiz": {
+            "titel": "Suisse alémanique",
+            "text": "Site de Muri"
+          },
+          "romandie": {
+            "titel": "Romandie",
+            "text": "Site de Bulle"
+          }
+        }
+      }
     },
     "pause": {
       "beachten": "Respecter la pause de {{tage}} jours ({{anzahl}} au repos)"

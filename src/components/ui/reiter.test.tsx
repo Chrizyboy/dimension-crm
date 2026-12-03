@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { Reiter, ReiterKnopf, ReiterListe, teileReiter } from './reiter'
+import { Reiter, ReiterKnopf, ReiterListe, reiterWieAlt, teileReiter } from './reiter'
 
 const ACHT = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 
@@ -15,6 +15,16 @@ describe('teileReiter', () => {
 
   it('hält den gewählten Reiter sichtbar, auch wenn er hinten steht', () => {
     expect(teileReiter(ACHT, 'h')).toEqual({ sichtbar: ['a', 'b', 'c', 'd', 'h'], mehr: ['e', 'f', 'g'] })
+  })
+})
+
+describe('reiterWieAlt', () => {
+  it('zeigt nur die alten Reiter, wenn einer davon gewählt ist', () => {
+    expect(reiterWieAlt(['a', 'b'], 'b')).toEqual(['a', 'b'])
+  })
+
+  it('hängt eine ausgeblendete Ansicht hinten an, wenn man über einen Link dort ist', () => {
+    expect(reiterWieAlt(['a', 'b'], 'x')).toEqual(['a', 'b', 'x'])
   })
 })
 

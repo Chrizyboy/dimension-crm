@@ -4,18 +4,20 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { hatRecht } from '@/lib/rechte'
 import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useTagesbericht } from '../hooks/useAusschreibungen'
-import { REITER, type Reiter as ReiterTyp, type Tagesbericht } from '../types'
+import { type Reiter as ReiterTyp, type Tagesbericht } from '../types'
 import { DossierSeite } from './akte/DossierSeite'
 import { Auswertung } from './Auswertung'
 import { ErfassenDialog } from './ErfassenDialog'
 import { Freigabeliste } from './Freigabeliste'
 import { Fristen } from './Fristen'
 import { Leitstand } from './Leitstand'
+import { MonitorListe } from './MonitorListe'
+import { AUSSCHREIBUNGEN_LEITSTAND } from '../lib/zusaetze'
 import { Nachweise } from './Nachweise'
 import { Quellen } from './Quellen'
 
@@ -95,24 +97,37 @@ export default function Ausschreibungen({
             onNavigation({ dossier: null, reiter: r as ReiterTyp })
           }}
         >
-          <ReiterListe>
-            {REITER.map((r) => {
-              const n = bericht.data && ZAHL[r]?.(bericht.data)
-              return (
-                <ReiterKnopf key={r} value={r}>
-                  {t(`ausschreibungen.reiter.${r}`)}
-                  {n ? <span className="text-muted-foreground zahlen ml-1.5 text-xs">{n}</span> : null}
-                </ReiterKnopf>
-              )
-            })}
-          </ReiterListe>
+          {/* Wie V234 ohne Reiter: nur der Leitstand. Bewilligen, Senden, Fristen … öffnen die Kacheln dort; dann steht
+              die Ansicht hinten dran, damit man zurückfindet. */}
+          {reiter !== 'leitstand' && (
+            <ReiterListe>
+              {reiterWieAlt<ReiterTyp>(['leitstand'], reiter).map((r) => {
+                const n = bericht.data && ZAHL[r]?.(bericht.data)
+                return (
+                  <ReiterKnopf key={r} value={r}>
+                    {t(`ausschreibungen.reiter.${r}`)}
+                    {n ? <span className="text-muted-foreground zahlen ml-1.5 text-xs">{n}</span> : null}
+                  </ReiterKnopf>
+                )
+              })}
+            </ReiterListe>
+          )}
           <ReiterInhalt value="leitstand" className="pt-4">
-            <Leitstand
-              onOeffnen={oeffnen}
-              onReiter={(r) => {
-                onNavigation({ dossier: null, reiter: r })
-              }}
-            />
+            {AUSSCHREIBUNGEN_LEITSTAND ? (
+              <Leitstand
+                onOeffnen={oeffnen}
+                onReiter={(r) => {
+                  onNavigation({ dossier: null, reiter: r })
+                }}
+              />
+            ) : (
+              <MonitorListe
+                onOeffnen={oeffnen}
+                onBewilligen={() => {
+                  onNavigation({ dossier: null, reiter: 'bewilligen' })
+                }}
+              />
+            )}
           </ReiterInhalt>
           <ReiterInhalt value="bewilligen" className="pt-4">
             <Freigabeliste modus="bewilligen" darf={bericht.data?.darf_bewilligen ?? false} onDossier={oeffnen} />

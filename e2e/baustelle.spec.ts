@@ -230,7 +230,7 @@ test('Büro: Rapport, Zeit prüfen, Lohn-Export, Nachtrag bewerten', async ({ pa
 
   // Der Service-Fall hat den Rapport im Verlauf und ist erledigt.
   await page.goto('/#/aftersales')
-  await page.getByRole('button', { name: 'Liste' }).click()
+  // Aftersales zeigt wie V234 gleich die Liste (Entscheid 0067).
   await page.getByRole('searchbox').first().fill(fallTitel)
   await page.getByRole('row').nth(1).click()
   await expect(page.getByText(/R\d{4}: Wechselrichter geprüft/).first()).toBeVisible()

@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2026-12-03
 rollen: innendienst, verkauf, geschaeftsleitung, buchhaltung
 ---
 
@@ -18,7 +18,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 
 ### Vérifier les nouveaux résultats
 
-1. Onglet **Tableau de bord**, voie **Soumission** : la colonne « Go/No-Go » montre les nouveaux appels d’offres.
+1. Dans la liste, filtres **Ouvert** et **Faire** : nouveaux appels d’offres à décider. Cliquer la ligne, vérifier le dossier.
 2. Ouvrir la carte. Le dossier montre la proposition **Go/No-Go** de 0 à 100 points et pourquoi.
 3. **Participer** ou **Ne pas participer** (avec un motif de la liste).
 
@@ -37,7 +37,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 
 ### Écrire à une entreprise (voie Acquisition)
 
-1. Voie **Prospection** du tableau de bord, ouvrir la carte, ajouter le contact, vérifier le brouillon.
+1. Dans la liste, cliquer la ligne (dossier), ajouter le contact, vérifier le brouillon.
 2. Onglet **Approuver** : Andy valide le brouillon.
 3. Onglet **Envoyer** : Chris envoie via la [corbeille de sortie](kapitel:outbox). Un lead « Contacté » est créé avec relance après 5 jours ouvrables.
 
@@ -77,7 +77,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 
 ### Pourquoi pas d’e-mail pour le nouveau résultat ?
 
-Le moniteur n’envoie pas d’e-mails. Les nouveaux résultats sont dans le tableau de bord et sur Ma journée.
+Le moniteur n’envoie pas d’e-mails. Les nouveaux résultats sont dans la liste (Nouveau aujourd’hui) et sur Ma journée.
 
 ### Dimension Work calcule-t-il la capacité de montage ?
 
@@ -89,6 +89,7 @@ Dans l’onglet **Analyse**, avec le taux de succès, les concurrents et les mot
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Comme dans l’ancien CRM, sans onglets. Devant, comme avant, la **liste du jour du moniteur** : tuiles **Ouvert à décider**, **Oui – à approuver**, **Réalisé**, **Nouveau aujourd’hui**, filtres **Ouvert · Oui · Décidé · Tous** et **Faire · Observer · Ne pas faire**, canton et recherche. Un clic ouvre le dossier.
 - 04.11.2026: La fiche n’affiche les champs vides qu’après **+ autres informations** ; les champs remplis restent visibles.
 - 03.11.2026: «Mettre à la corbeille» pour les appels d'offres, les contacts et les attestations, avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).
 - 03.11.2026 : tableau de bord, dossier en pleine page, Go/No-Go, liste de contrôle, contrôle à quatre yeux, procès-verbal d’ouverture, l’adjudication crée le projet, délais, attestations, références, analyse, saisie par IA.

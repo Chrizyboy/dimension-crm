@@ -13,7 +13,8 @@ export const meta: ModulMeta = {
   pfad: '/tasks',
   icon: 'square-check',
   gruppe: 'uebersicht',
-  teilVon: 'today',
+  // Wie V234: Aufgaben öffnet man von «Mein Tag» aus (Knopf), kein eigener Reiter (Chris 03.12.2026).
+  ohneEintrag: true,
   phase: 6,
   immer: true,
 }

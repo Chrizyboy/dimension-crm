@@ -15,13 +15,17 @@ import { Kontostand } from './Abschluss'
 import type { BewegungAktion } from './BewegungZeile'
 import { Cockpit } from './Cockpit'
 import { Fenster, type FinanzFenster } from './Fenster'
-import { Liquiditaet } from './Liquiditaet'
+import { Eingaenge } from './Eingaenge'
+import { Fixkosten } from './Fixkosten'
+import { Material } from './Material'
+import { Uebersicht } from './Uebersicht'
 import { Marge } from './Marge'
 import { Zahlungen } from './Zahlungen'
 
 /**
- * Finanzen für Geschäftsleitung und Buchhaltung (nur mit Recht «finanzen», Entscheid 0057): Cockpit,
- * Lieferantenrechnungen mit Freigabe, Liquidität (mit Kontostand) sowie Projekte & Marge. Zahllauf, Kontoauszug,
+ * Finanzen für Geschäftsleitung und Buchhaltung (nur mit Recht «finanzen», Entscheid 0057), Reiter wie im alten CRM
+ * V234: Übersicht (Kacheln, Wochen), Zahlungen (Lieferantenrechnungen mit Freigabe), Material, Fixkosten, Eingänge,
+ * Bank (Kontostand); dahinter Projekte & Marge. Zahllauf, Kontoauszug,
  * MWST-Schätzung und Monatsabschluss sind seit 27.11.2026 ausgeblendet (nie besprochen). Oben die Wahl der Gesellschaft (Muri GmbH, Bulle Sàrl oder beide).
  * #/finance?reiter=…
  */
@@ -76,7 +80,7 @@ export default function Finanzen({ reiter, onReiter }: { reiter: ReiterTyp; onRe
       >
         {/* Gesellschaft neben den Reitern statt darüber: der Kopf ist so in jedem Bereich gleich aufgebaut. */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <ReiterListe>
+          <ReiterListe hoechstens={REITER.length}>
             {REITER.map((r) => (
               <ReiterKnopf key={r} value={r}>
                 {t(`finanzen.reiter.${r}`)}
@@ -104,10 +108,12 @@ export default function Finanzen({ reiter, onReiter }: { reiter: ReiterTyp; onRe
           <Skelett className="mt-4 h-96" />
         ) : (
           <>
-            <ReiterInhalt value="cockpit" className="pt-4">
+            {/* Übersicht wie V234: Kacheln und «Heute zu tun», darunter die Wochen der Liquidität. */}
+            <ReiterInhalt value="uebersicht" className="flex flex-col gap-4 pt-4">
               <Cockpit daten={d} reserve={reserve} onReiter={onReiter} />
+              <Uebersicht daten={d} reserve={reserve} lohnZeigen={lohnZeigen} onAktion={aktion} nurWochen />
             </ReiterInhalt>
-            <ReiterInhalt value="lieferanten" className="pt-4">
+            <ReiterInhalt value="zahlungen" className="pt-4">
               <Zahlungen
                 daten={d}
                 lohnZeigen={lohnZeigen}
@@ -117,18 +123,35 @@ export default function Finanzen({ reiter, onReiter }: { reiter: ReiterTyp; onRe
                 }}
               />
             </ReiterInhalt>
-            <ReiterInhalt value="liquiditaet" className="pt-4">
-              <Liquiditaet
+            <ReiterInhalt value="material" className="pt-4">
+              <Material
                 daten={d}
-                reserve={reserve}
-                lohnZeigen={lohnZeigen}
-                onAktion={aktion}
-                onFenster={setFenster}
+                onBearbeiten={(m) => {
+                  setFenster({ art: 'material', id: m?.id ?? null })
+                }}
               />
-              {/* Kontostand: Konten je Gesellschaft (von Hand) und der Kontostand wie in V233. */}
-              <div className="mt-4">
-                <Kontostand daten={d} onFenster={setFenster} />
-              </div>
+            </ReiterInhalt>
+            <ReiterInhalt value="fixkosten" className="pt-4">
+              <Fixkosten
+                daten={d}
+                lohnZeigen={lohnZeigen}
+                onBearbeiten={(f) => {
+                  setFenster({ art: 'fix', id: f?.id ?? null })
+                }}
+              />
+            </ReiterInhalt>
+            <ReiterInhalt value="eingaenge" className="pt-4">
+              <Eingaenge
+                daten={d}
+                onAktion={aktion}
+                onNeu={() => {
+                  setFenster({ art: 'eingang', id: null })
+                }}
+              />
+            </ReiterInhalt>
+            {/* Bank: Konten je Gesellschaft (von Hand) und der Kontostand wie in V233/V234. */}
+            <ReiterInhalt value="bank" className="pt-4">
+              <Kontostand daten={d} onFenster={setFenster} />
             </ReiterInhalt>
             <ReiterInhalt value="marge" className="pt-4">
               <Marge daten={d} firmaId={firma} />

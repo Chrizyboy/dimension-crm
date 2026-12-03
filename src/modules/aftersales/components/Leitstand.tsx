@@ -5,6 +5,7 @@ import { Datentabelle } from '@/components/shared/Datentabelle'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
+import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { useAnmeldung } from '@/stores/anmeldung'
@@ -12,6 +13,7 @@ import { useAktion } from '../hooks/useAktion'
 import { useLeitstandzahlen } from '../hooks/useAkte'
 import { useFaelle } from '../hooks/useService'
 import { inDieserWoche, reaktion } from '../lib/reaktion'
+import { SERVICE_BOARD } from '../lib/zusaetze'
 import { fallSpeichern } from '../services/service'
 import { SCHNELLFILTER, type Ansicht, type Schnellfilter, type ServiceFall } from '../types'
 import { Board } from './Board'
@@ -39,8 +41,9 @@ function trifft(f: ServiceFall, filter: Schnellfilter, ich: string | null): bool
 }
 
 /**
- * Leitstand von Service & Garantie: Kennzahlen, Suche, Schnellfilter und alle offenen Fälle als Board nach
- * Arbeitsschritt (Ziehen ändert den Stand) oder als Liste. Erledigte bleiben 14 Tage sichtbar.
+ * Aftersales wie V234 (Chris 03.12.2026, Entscheid 0067): Liste aller Fälle mit Suche, Filtern nach Stand und
+ * Kategorie und Zuständig. Board, Kennzahlen und Schnellfilter sind nur ausgeblendet (`SERVICE_BOARD`).
+ * Erledigte bleiben 14 Tage sichtbar.
  */
 export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; onOeffnen: (id: string) => void }) {
   const { t } = useTranslation()
@@ -48,7 +51,10 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
   const faelle = useFaelle('leitstand')
   const zahlen = useLeitstandzahlen()
   const { aus } = useAktion()
-  const [ansicht, setAnsicht] = useState<Ansicht>('board')
+  const [ansicht, setAnsicht] = useState<Ansicht>(SERVICE_BOARD ? 'board' : 'liste')
+  const [staende, setStaende] = useState<string[]>([])
+  const [kategorien, setKategorien] = useState<string[]>([])
+  const [person, setPerson] = useState('')
   const [filter, setFilter] = useState<Schnellfilter[]>([])
   const [suche, setSuche] = useState('')
   const kat = useAuswahl('servicekategorie')
@@ -62,13 +68,20 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
     return alle.filter(
       (f) =>
         filter.every((x) => trifft(f, x, ich)) &&
+        (staende.length === 0 || staende.includes(f.status)) &&
+        (kategorien.length === 0 || (f.kategorie !== null && kategorien.includes(f.kategorie))) &&
+        (!person || f.person === person) &&
         (!s ||
           [f.nummer, f.titel, f.kunde, f.adresse, f.fehlercode, f.vor_ort_telefon, f.meldung?.email, f.projekt]
             .join(' ')
             .toLowerCase()
             .includes(s)),
     )
-  }, [alle, filter, suche, ich])
+  }, [alle, filter, suche, ich, staende, kategorien, person])
+  const personen = useMemo(
+    () => [...new Set(alle.map((f) => f.person).filter((p): p is string => !!p))].sort((a, b) => a.localeCompare(b)),
+    [alle],
+  )
   const spalten = useMemo(() => {
     const listen = { servicekategorie: kat, prioritaet: prio, servicestatus: status } as const
     return fallSpalten(t, (l, w) => {
@@ -89,27 +102,29 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
 
   return (
     <div className="flex flex-col gap-4">
-      <LeitstandZahlen
-        zahlen={[
-          {
-            id: 'offen',
-            wert: offen.length,
-            onKlick: () => {
-              setFilter([])
+      {SERVICE_BOARD && (
+        <LeitstandZahlen
+          zahlen={[
+            {
+              id: 'offen',
+              wert: offen.length,
+              onKlick: () => {
+                setFilter([])
+              },
             },
-          },
-          {
-            id: 'ueberfaellig',
-            wert: offen.filter((f) => reaktion(f).ueberfaellig).length,
-            ton: 'kritisch',
-            onKlick: nur('ueberfaellig'),
-          },
-          { id: 'woche', wert: offen.filter((f) => inDieserWoche(f.termin_am)).length },
-          { id: 'teile', wert: offen.filter((f) => f.status === 'teile').length, ton: 'warnung' },
-          { id: 'rma', wert: zahlen.data?.rma_offen ?? 0 },
-          { id: 'verrechnen', wert: zahlen.data?.zu_verrechnen ?? 0, ton: 'warnung' },
-        ]}
-      />
+            {
+              id: 'ueberfaellig',
+              wert: offen.filter((f) => reaktion(f).ueberfaellig).length,
+              ton: 'kritisch',
+              onKlick: nur('ueberfaellig'),
+            },
+            { id: 'woche', wert: offen.filter((f) => inDieserWoche(f.termin_am)).length },
+            { id: 'teile', wert: offen.filter((f) => f.status === 'teile').length, ton: 'warnung' },
+            { id: 'rma', wert: zahlen.data?.rma_offen ?? 0 },
+            { id: 'verrechnen', wert: zahlen.data?.zu_verrechnen ?? 0, ton: 'warnung' },
+          ]}
+        />
+      )}
       <Werkzeugleiste
         suche={
           <Suchfeld
@@ -121,44 +136,84 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
           />
         }
         rechts={
-          <div className="flex gap-1" role="group" aria-label={t('service.leitstand.ansicht')}>
-            <Button
-              size="sm"
-              variant={ansicht === 'board' ? 'secondary' : 'ghost'}
-              aria-pressed={ansicht === 'board'}
-              onClick={() => {
-                setAnsicht('board')
+          SERVICE_BOARD ? (
+            <div className="flex gap-1" role="group" aria-label={t('service.leitstand.ansicht')}>
+              <Button
+                size="sm"
+                variant={ansicht === 'board' ? 'secondary' : 'ghost'}
+                aria-pressed={ansicht === 'board'}
+                onClick={() => {
+                  setAnsicht('board')
+                }}
+              >
+                <LayoutGrid />
+                {t('service.leitstand.board')}
+              </Button>
+              <Button
+                size="sm"
+                variant={ansicht === 'liste' ? 'secondary' : 'ghost'}
+                aria-pressed={ansicht === 'liste'}
+                onClick={() => {
+                  setAnsicht('liste')
+                }}
+              >
+                <List />
+                {t('service.leitstand.liste')}
+              </Button>
+            </div>
+          ) : (
+            <Auswahl
+              aria-label={t('service.spalte.zustaendig')}
+              className="w-48"
+              value={person || 'alle'}
+              onValueChange={(w) => {
+                setPerson(w === 'alle' ? '' : w)
               }}
-            >
-              <LayoutGrid />
-              {t('service.leitstand.board')}
-            </Button>
-            <Button
-              size="sm"
-              variant={ansicht === 'liste' ? 'secondary' : 'ghost'}
-              aria-pressed={ansicht === 'liste'}
-              onClick={() => {
-                setAnsicht('liste')
-              }}
-            >
-              <List />
-              {t('service.leitstand.liste')}
-            </Button>
-          </div>
+              optionen={[
+                { wert: 'alle', text: t('service.leitstand.allePersonen') },
+                ...personen.map((p) => ({ wert: p, text: p })),
+              ]}
+            />
+          )
         }
       >
-        <Filterchips
-          beschriftung={t('service.filter')}
-          optionen={SCHNELLFILTER.map((x) => ({
-            wert: x,
-            text: t(`service.schnell.${x}`),
-            anzahl: offen.filter((f) => trifft(f, x, ich)).length,
-          }))}
-          gewaehlt={filter}
-          onChange={(w) => {
-            setFilter(w as Schnellfilter[])
-          }}
-        />
+        {SERVICE_BOARD ? (
+          <Filterchips
+            beschriftung={t('service.filter')}
+            optionen={SCHNELLFILTER.map((x) => ({
+              wert: x,
+              text: t(`service.schnell.${x}`),
+              anzahl: offen.filter((f) => trifft(f, x, ich)).length,
+            }))}
+            gewaehlt={filter}
+            onChange={(w) => {
+              setFilter(w as Schnellfilter[])
+            }}
+          />
+        ) : (
+          <div className="flex flex-col gap-2">
+            <Filterchips
+              beschriftung={t('service.spalte.status')}
+              optionen={status.werte.map((w) => ({
+                wert: w.schluessel,
+                text: status.text(w.schluessel),
+                anzahl: alle.filter((f) => f.status === w.schluessel).length,
+              }))}
+              gewaehlt={staende}
+              onChange={setStaende}
+            />
+            <Filterchips
+              beschriftung={t('service.spalte.kategorie')}
+              optionen={kat.werte.map((w) => ({
+                wert: w.schluessel,
+                text: kat.text(w.schluessel),
+                anzahl: alle.filter((f) => f.kategorie === w.schluessel).length,
+              }))}
+              gewaehlt={kategorien}
+              onChange={setKategorien}
+            />
+          </div>
+        )}
       </Werkzeugleiste>
       {faelle.error ? (
         <Fehlerzustand details={String(faelle.error)} onNochmal={() => void faelle.refetch()} />

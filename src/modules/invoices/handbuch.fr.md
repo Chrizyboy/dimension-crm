@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -25,7 +25,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 ### Une nouvelle facture à la main
 
-1. Onglet **Factures**, **Nouvelle facture**, choisir le client.
+1. Onglet **Du CRM**, **Nouvelle facture**, choisir le client.
 2. Choisir le **Modèle** : **Acompte (30 %)**, **Montage (60 %)**, **Facture finale (solde avec avenants)**, **Montant total (100 %)**, **Contrat d’entretien** ou **Facture libre**.
 3. **Créer le brouillon**. Dans le brouillon, on peut modifier et ajouter des lignes.
 
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Filtres comme V234 : **Tous · Muri · Bulle** et **Planifiées · Émises · En retard · Payées** (cliquer à nouveau affiche tout). Finances est de nouveau une entrée propre, les frais sont sous Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: glisser les factures fournisseurs en PDF : Dimension Work les lit, nomme le fichier, le classe dans Compta, signale les régularisations et les envoie en validation à Erich ou Chris.
 - 04.11.2026: **Synchroniser AbaNinja** reprend aussi les factures émises directement dans AbaNinja ; le message indique combien ont été lues et reprises et lesquelles n’ont pas de client.

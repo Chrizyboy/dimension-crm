@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-20
+stand: 2026-12-03
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -50,17 +50,17 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ### Planifier un post
 
-1. Onglet **Réseaux sociaux** : **Noter une idée** pour plus tard ou nouveau post avec thème, réseaux et langue.
-2. Vérifier les textes par réseau, image depuis la **Médiathèque**, en photo propre ou depuis Canva.
+1. Onglet **Réseaux sociaux** : à gauche **Créer une publication** avec thème, origine de l’idée (p. ex. installation réalisée), réseaux et langue. À droite **Planifiées**, **Brouillons** et **Passées** ; un clic charge la publication à gauche, **Nouvelle publication** vide le formulaire.
+2. Proposer les textes avec **Rédiger avec l’IA** et les vérifier par réseau, image en photo propre ou depuis Canva. Jamais de noms ni d’adresses de clients dans un post.
 3. **Envoyer pour validation**. L’administration fixe date et heure et valide avec **Approuver et planifier** ; **Publier maintenant** tout de suite.
 4. Sans connexion au réseau, la cloche sonne à l’heure prévue : publier à la main et cliquer **Publié**.
 
 ### Envoyer une newsletter
 
-1. Onglet **Newsletter**, nouvelle newsletter : thème, campagne, public, date prévue, texte, contrôle, envoi.
+1. Onglet **Newsletter** : en haut Adresses, Envoyables, Sans motif d’envoi, Bloquées et Dernier envoi, puis **À faire** et les **Segments** (clients existants, clients avec batterie, sans batterie, sans borne, prospects, Suisse alémanique, Romandie). **Newsletter à ce segment** ou **Nouvelle newsletter** : thème, campagne, public, date prévue, texte, contrôle, envoi.
    Avant : **E-mail de test à moi**, un e-mail par langue tel que le client le reçoit.
 2. L’envoi ne va qu’aux clients ou aux personnes ayant donné leur accord. Ensuite tu vois ouverts, cliqués et désinscrits.
-3. Réutiliser une bonne newsletter avec **Utiliser comme modèle**.
+3. Réutiliser une bonne newsletter avec **Utiliser comme modèle**. **Ouvrir** un brouillon ou le supprimer avec le bouton corbeille.
 
 ### Attribuer les factures publicitaires à une campagne
 
@@ -109,6 +109,8 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Écrire aux clients**, **Réseaux sociaux**, **Newsletter**. Les autres vues sont masquées.
+- 03.12.2026: Réseaux sociaux et newsletter comme dans l’ancien CRM : publication créée directement sur la page avec Planifiées/Brouillons/Passées ; newsletter avec chiffres clés, À faire et segments.
 - 20.11.2026 : Dans « À faire aujourd’hui », la flèche des factures qui ressemblent à de la publicité mène directement à **Attribuer les coûts**.
 - 19.11.2026 : Newsletter : **E-mail de test à moi** t’envoie un e-mail de test par langue (salutation à ton nom, lien de désinscription sans effet).
 - 03.11.2026: Aperçu avec « À faire aujourd’hui », calendrier, campagnes avec résultat, salons avec saisie des leads sur le portable, tableau des réseaux sociaux avec validation, médiathèque, groupes cibles enregistrés, pause publicitaire, ouvertures et clics.

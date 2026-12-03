@@ -42,7 +42,11 @@ export const Route = createFileRoute('/settings')({
     const navigate = Route.useNavigate()
     // Wer keinen einzigen Bereich sehen darf, bekommt die klare Meldung statt einer leeren Seite.
     // Geschäftsleitung sieht alle Bereiche der Administration, ändert aber nichts (43A).
-    if (status === 'angemeldet' && !hatRecht(ich, 'gl') && !BEREICHE.some((b) => hatRecht(ich, b.recht)))
+    if (
+      status === 'angemeldet' &&
+      !hatRecht(ich, 'gl') &&
+      !BEREICHE.some((b) => b.recht !== 'basis' && hatRecht(ich, b.recht))
+    )
       return <KeinZugriff />
     return (
       <Suspense>

@@ -26,8 +26,20 @@ export const RECHNUNG_FILTER = [
 ] as const
 export type RechnungFilter = (typeof RECHNUNG_FILTER)[number]
 
-/** Reiter der Seite. Ohne Recht «finanzen» nur «Meine Projekte» und «Eingangsrechnungen» (Visum). */
+/**
+ * Filter wie im alten CRM V234 (Entscheid 0067): Geplant (Entwürfe) · Gestellt (offen) · Überfällig · Bezahlt;
+ * nichts gewählt = alle. Gemahnt, nicht versendet und Mahnsperre sind nur ausgeblendet.
+ */
+export const RECHNUNG_FILTER_V234: readonly RechnungFilter[] = ['entwuerfe', 'offen', 'ueberfaellig', 'bezahlt']
+
+/**
+ * Reiter der Seite. «crm» und «aba» sind die Reiter wie im alten CRM V234 («Aus dem CRM», «AbaNinja»); die übrigen
+ * sind ausgeblendet und nur über Links erreichbar (Glocke, Übersicht). Ohne Recht «finanzen» nur «Meine Projekte» und
+ * «Eingangsrechnungen» (Visum).
+ */
 export const REITER = [
+  'crm',
+  'aba',
   'heute',
   'uebersicht',
   'rechnungen',
@@ -39,10 +51,17 @@ export const REITER = [
 ] as const
 export type Reiter = (typeof REITER)[number]
 export const REITER_OHNE_FINANZEN: readonly Reiter[] = ['projekte', 'eingang']
+/** Reiter in der Leiste mit Recht «finanzen»: wie V234, dahinter die besprochenen Eingangsrechnungen (27.11.2026). */
+export const REITER_FINANZEN: readonly Reiter[] = ['crm', 'aba', 'eingang']
 
-/** Welche Reiter jemand sieht: mit Recht «finanzen» alle, sonst «Meine Projekte» und «Eingangsrechnungen». */
-export function sichtbareReiter(finanzen: boolean): readonly Reiter[] {
+/** Welche Reiter jemand öffnen darf: mit Recht «finanzen» alle, sonst «Meine Projekte» und «Eingangsrechnungen». */
+export function erlaubteReiter(finanzen: boolean): readonly Reiter[] {
   return finanzen ? REITER : REITER_OHNE_FINANZEN
+}
+
+/** Welche Reiter in der Leiste stehen (wie V234): mit Recht «finanzen» «Aus dem CRM», «AbaNinja», «Eingangsrechnungen». */
+export function sichtbareReiter(finanzen: boolean): readonly Reiter[] {
+  return finanzen ? REITER_FINANZEN : REITER_OHNE_FINANZEN
 }
 
 /** Wann eine Tranche verrechnet werden darf (intern.tranche_meilenstein). */

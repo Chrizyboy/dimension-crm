@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2026-12-03
 rollen: innendienst, verkauf, geschaeftsleitung, buchhaltung
 ---
 
@@ -18,7 +18,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 
 ### Neue Treffer prüfen
 
-1. Reiter **Leitstand**, Spur **Submission**: Spalte «Go/No-Go» zeigt neue Ausschreibungen.
+1. In der Liste Filter **Offen** und **Machen**: neue Ausschreibungen zum Entscheiden. Zeile anklicken, Akte prüfen.
 2. Karte öffnen. Die Akte zeigt den **Go/No-Go**-Vorschlag mit 0 bis 100 Punkten und warum.
 3. **Teilnehmen** oder **Nicht teilnehmen** (mit Grund aus der Liste).
 
@@ -37,7 +37,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 
 ### Eine Firma anschreiben (Spur Akquise)
 
-1. Spur **Akquise** im Leitstand, Karte öffnen, Kontakt hinzufügen, Entwurf prüfen.
+1. In der Liste die Zeile anklicken (Akte), Kontakt hinzufügen, Entwurf prüfen.
 2. Reiter **Bewilligen**: Andy gibt den Entwurf frei.
 3. Reiter **Senden**: Chris sendet über den [Ausgangskorb](kapitel:outbox). Es entsteht ein Lead «Angeschrieben» mit Wiedervorlage nach 5 Arbeitstagen.
 
@@ -77,7 +77,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 
 ### Warum kam keine Mail zum neuen Treffer?
 
-Der Monitor sendet keine Mails. Neue Treffer stehen im Leitstand und auf Mein Tag.
+Der Monitor sendet keine Mails. Neue Treffer stehen in der Liste (Heute neu) und auf Mein Tag.
 
 ### Rechnet Dimension Work die Montage-Kapazität?
 
@@ -89,6 +89,7 @@ Im Reiter **Auswertung**, zusammen mit Quote, Mitbewerbern und No-Go-Gründen.
 
 ## Neu {#neu}
 
+- 03.12.2026: Wie im alten CRM ohne Reiter. Vorne steht wie dort die **Tagesliste des Monitors**: Kacheln **Offen zur Entscheidung**, **Ja – zu bewilligen**, **Umgesetzt**, **Heute neu**, Filter **Offen · Ja · Entschieden · Alle** und **Machen · Beobachten · Nicht machen**, Kanton und Suche. Ein Klick öffnet die Akte.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.
 - 03.11.2026: «In den Papierkorb» für Ausschreibungen, Kontakte und Nachweise, mit Rückfrage und «Rückgängig». Zurückholen unter Papierkorb (Menü oben rechts).
 - 03.11.2026: Leitstand, Akte als ganze Seite, Go/No-Go, Checkliste, Vier-Augen-Prüfung, Öffnungsprotokoll, Zuschlag legt das Projekt an, Fristen, Nachweise, Referenzen, Auswertung, KI-Erfassung.

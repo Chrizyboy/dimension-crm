@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung
 ---
 
@@ -97,6 +97,7 @@ Als CSV herunterladen, nicht als PDF. Die Kopfzeile braucht ein Datum und einen 
 
 ## Neu {#neu}
 
+- 03.12.2026: Spesen stehen wie im alten CRM als Reiter unter **Mein Tag** (oben **Spesen** wählen). Die Buchhaltung sieht wie dort **Meine Spesen** und **Alle Spesen**; in **Alle Spesen** wählst du Spesen aus und zahlst sie aus.
 - 27.11.2026: Spesen haben keinen eigenen Eintrag mehr: **Rechnungen** öffnen, oben **Spesen** wählen, wie im alten CRM.
 - 19.11.2026: Auf **Mein Tag** hat die Spesen-Karte den Knopf **Spese erfassen**; er öffnet gleich das Erfassen.
 - 03.11.2026: Regeln und Kategorien ändert nur noch die Administration; auch unter Einstellungen › Spesen-Kategorien.

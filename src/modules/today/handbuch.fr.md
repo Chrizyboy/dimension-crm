@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, montage
 ---
 
@@ -107,6 +107,7 @@ Oui, les cartes sont les unes sous les autres. Les numéros de téléphone se to
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Onglets comme dans l’ancien CRM : **Ma journée** et **Frais**. Les tâches s’ouvrent avec le bouton **Tâche** sur Ma journée.
 - 27.11.2026 : Structure comme V234 : toutes les cartes dans une seule grille sans intertitre, les listes vides apparaissent cochées dans la carte **Rien en attente**. Boutons en haut **Tâche**, **Tableau de bord**, **Envoyer par e-mail**. La version se trouve sous Paramètres.
 - 27.11.2026 : Les cartes vides (rendez-vous, tâches, ma semaine, équipe et exploitation) n’apparaissent plus.
 - 27.11.2026 : Les cartes « Clients en attente de réponse » et « En attente de ta validation » sont masquées (jamais convenues). Boîte de réception et boîte d’envoi restent dans la barre latérale.

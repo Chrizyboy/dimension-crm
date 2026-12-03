@@ -42,6 +42,8 @@ export interface Rechnung {
   abaninja_uuid: string | null
   abaninja_status: string | null
   abaninja_abgeglichen_am: string | null
+  /** crm = im CRM entstanden; abaninja = direkt in AbaNinja gestellt und vom Abgleich übernommen. */
+  quelle?: 'crm' | 'abaninja' | null
   ueberfaellig: boolean
   kontakt_id: string
   kunde: string

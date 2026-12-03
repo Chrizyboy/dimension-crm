@@ -14,6 +14,8 @@ export const ANSICHTEN = [
   'vorlagen',
 ] as const
 export type Ansicht = (typeof ANSICHTEN)[number]
+/** Reiter wie im alten CRM V234 (Chris 03.12.2026); die übrigen Ansichten öffnen nur Links (Mein Tag, Glocke). */
+export const REITER_V234: readonly Ansicht[] = ['anschreiben', 'social', 'newsletter']
 
 export type Sprache = 'de' | 'fr'
 
@@ -127,6 +129,8 @@ export interface NewsletterSegment {
   standort?: string
   kantone?: string[]
   einzelne?: boolean
+  /** Segment aus V234 nach Anlage: nur Kunden (mit/ohne Batterie, ohne Wallbox). */
+  anlage?: '' | 'batterie' | 'ohne_batterie' | 'ohne_wallbox'
 }
 
 /** Empfänger eines Newsletters (newsletter_empfaenger_fuer). */

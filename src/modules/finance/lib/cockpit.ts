@@ -30,7 +30,7 @@ export function heuteZuTun(d: Finanzdaten, heute: string): ZuTun[] {
       schluessel: 'skonto',
       werte: { count: skonto.length, betrag: skonto.reduce((s, z) => s + (z.skonto_rappen ?? 0), 0) },
       ton: 'kritisch',
-      reiter: 'lieferanten',
+      reiter: 'zahlungen',
     })
   const betreibung = offen.filter((z) => z.prioritaet === 'betreibung')
   if (betreibung.length)
@@ -38,7 +38,7 @@ export function heuteZuTun(d: Finanzdaten, heute: string): ZuTun[] {
       schluessel: 'betreibung',
       werte: { count: betreibung.length, betrag: betreibung.reduce((s, z) => s + offenBetrag(z), 0) },
       ton: 'kritisch',
-      reiter: 'lieferanten',
+      reiter: 'zahlungen',
     })
   const freigabe = offen.filter((z) => z.pruefung === 'freigabe')
   if (freigabe.length)
@@ -46,25 +46,24 @@ export function heuteZuTun(d: Finanzdaten, heute: string): ZuTun[] {
       schluessel: 'freigabe',
       werte: { count: freigabe.length, betrag: freigabe.reduce((s, z) => s + offenBetrag(z), 0) },
       ton: 'warnung',
-      reiter: 'lieferanten',
+      reiter: 'zahlungen',
     })
   const klaeren = offen.filter((z) => z.pruefung === 'klaeren')
   if (klaeren.length)
-    liste.push({ schluessel: 'klaeren', werte: { count: klaeren.length }, ton: 'warnung', reiter: 'lieferanten' })
+    liste.push({ schluessel: 'klaeren', werte: { count: klaeren.length }, ton: 'warnung', reiter: 'zahlungen' })
   for (const k of d.konten.filter((x) => x.aktiv)) {
     if (!k.stand_am || k.stand_am < plusTage(heute, -4))
       liste.push({
         schluessel: k.stand_am ? 'kontoAlt' : 'kontoFehlt',
         werte: { konto: k.name, datum: k.stand_am ?? '' },
         ton: 'warnung',
-        reiter: 'liquiditaet',
+        reiter: 'uebersicht',
       })
   }
-  if (d.konten.length === 0)
-    liste.push({ schluessel: 'kontenFehlen', werte: {}, ton: 'warnung', reiter: 'liquiditaet' })
+  if (d.konten.length === 0) liste.push({ schluessel: 'kontenFehlen', werte: {}, ton: 'warnung', reiter: 'bank' })
   const ohneFirma = offen.filter((z) => !z.firma_id).length
   if (ohneFirma && d.firmen.length > 1)
-    liste.push({ schluessel: 'ohneFirma', werte: { count: ohneFirma }, ton: 'info', reiter: 'lieferanten' })
+    liste.push({ schluessel: 'ohneFirma', werte: { count: ohneFirma }, ton: 'info', reiter: 'zahlungen' })
   return liste
 }
 

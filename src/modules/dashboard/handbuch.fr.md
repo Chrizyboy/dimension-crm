@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: geschaeftsleitung, verkauf, buchhaltung
 ---
 
@@ -59,6 +59,7 @@ Les offres avec la décision « Gagnée » dans la période choisie. Le taux ne 
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la vue de départ avec personne, Muri/Bulle et période.
 - 27.11.2026: Nouvel onglet **Départ** comme dans l’ancien CRM : personne, Muri/Bulle et période en haut, cinq chiffres, offres envoyées par jour, tableaux **Muri · Bulle** et **Par personne**, sources de leads. Les autres onglets restent derrière.
 - 27.11.2026: « Indicateurs » s’appelle de nouveau **Tableau de bord**, sous Aperçu, comme dans l’ancien CRM.
 - 20.11.2026 : Sous les onglets la période ; comparaison, domaine et personne sous **Filtres**.

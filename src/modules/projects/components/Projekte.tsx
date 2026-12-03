@@ -2,9 +2,9 @@ import { HardHat } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
-import { REITER, type AkteReiter, type Reiter as ReiterTyp } from '../types'
+import { REITER_V234, type AkteReiter, type Reiter as ReiterTyp } from '../types'
 import { Abwesenheiten } from './Abwesenheiten'
 import { Bewilligungen } from './Bewilligungen'
 import { Leitstand } from './Leitstand'
@@ -77,10 +77,11 @@ export default function Projekte({
           onNavigation({ reiter: r as ReiterTyp, projekt: null })
         }}
       >
+        {/* Reiter wie V234: Bauplanung, Zeitplanung, Bewilligungen; die übrigen öffnen nur Links. */}
         <ReiterListe>
-          {REITER.map((r) => (
+          {reiterWieAlt(REITER_V234, reiter).map((r) => (
             <ReiterKnopf key={r} value={r}>
-              {t(`projekte.reiter.${r}`)}
+              {r === 'leitstand' || r === 'zeitplan' ? t(`projekte.reiterV234.${r}`) : t(`projekte.reiter.${r}`)}
             </ReiterKnopf>
           ))}
         </ReiterListe>

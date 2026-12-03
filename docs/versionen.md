@@ -6,6 +6,14 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.33
+
+- Reiter auf allen Seiten wie im alten CRM: zum Beispiel Offerten «Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen», Rechnungen «Aus dem CRM · AbaNinja», Einstellungen «Mein Konto · Änderungsprotokoll · Backup · Helpdesk · Papierkorb».
+- Finanzen ist wieder ein eigener Punkt in der Leiste (Übersicht, Zahlungen, Material, Fixkosten, Eingänge, Bank), Spesen stehen bei Mein Tag.
+- Nichts gelöscht: übrige Ansichten sind nur ausgeblendet und öffnen sich weiter über Glocke und Kacheln.
+- Inhalt wie im alten CRM: Aftersales als Liste mit Filtern nach Stand, Kategorie und Person; Rechnungen mit Alle/Muri/Bulle und Geplant/Gestellt/Überfällig/Bezahlt; Spesen nur «Meine Spesen» und «Alle Spesen».
+- Ausschreibungen als Tagesliste des Monitors mit Offen/Ja/Entschieden/Alle; Social Media mit «Beitrag erstellen» direkt auf der Seite und Geplant/Entwürfe/Vergangene; Newsletter mit Kennzahlen, Zu erledigen und Segmenten (Batterie, ohne Batterie, ohne Wallbox …).
+
 ## 1.3.32
 
 - Leads: Reiter wieder wie im alten CRM: Leads, Route, Kalender, Monatsbericht.

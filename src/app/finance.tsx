@@ -27,9 +27,9 @@ export const Route = createFileRoute('/finance')({
     return (
       <Suspense>
         <Finanzen
-          reiter={reiter ?? 'cockpit'}
+          reiter={reiter ?? 'uebersicht'}
           onReiter={(r) => {
-            void navigate({ search: r === 'cockpit' ? {} : { reiter: r } })
+            void navigate({ search: r === 'uebersicht' ? {} : { reiter: r } })
           }}
         />
       </Suspense>

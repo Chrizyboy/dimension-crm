@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wie im alten CRM: **Neue Offerten**, **Offerten Bulle**, **Offerten Muri**, **Nachfassen**. PDFs liest **Offerten-PDFs einlesen** bei Bulle/Muri ein; Arbeitsvorrat und Auswertung sind ausgeblendet.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Varianten, Rabatt-/Marge-Freigabe und die automatische Chance sind ausgeblendet (nie so besprochen). Die Chance trägst du von Hand ein.
 - 20.11.2026: Nachfassen: seltene Filter (Fällig seit, Betrag, Person) unter **Filter**, Kacheln mit 0 bleiben weg. Dokumente der Offerte öffnen in der Vorschau mit ← → und **Per Mail senden**.

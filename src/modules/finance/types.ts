@@ -316,22 +316,20 @@ export interface Woche {
 }
 
 /**
- * Zahllauf und «Konten, MWST, Abschluss» sind ausgeblendet (Chris 27.11.2026: nie besprochen, AbaNinja macht
- * Zahlung, MWST und Abschluss). Code und Daten bleiben, damit sie bei Bedarf zurückkommen.
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026): Übersicht, Zahlungen, Material, Fixkosten, Eingänge, Bank; dahinter
+ * der besprochene Zusatz «Projekte & Marge». Zahllauf und «Konten, MWST, Abschluss» bleiben ausgeblendet (Chris
+ * 27.11.2026: nie besprochen, AbaNinja macht Zahlung, MWST und Abschluss). Code und Daten bleiben.
  */
-export const REITER = ['cockpit', 'lieferanten', 'liquiditaet', 'marge'] as const
+export const REITER = ['uebersicht', 'zahlungen', 'material', 'fixkosten', 'eingaenge', 'bank', 'marge'] as const
 export type Reiter = (typeof REITER)[number]
 
-/** Frühere Reiter-Adressen (Lesezeichen, Glocke) auf die neuen Reiter. */
+/** Frühere Reiter-Adressen (Lesezeichen, Glocke) auf die heutigen Reiter. */
 export const ALTE_REITER: Record<string, Reiter> = {
-  uebersicht: 'cockpit',
-  zahlungen: 'lieferanten',
-  material: 'liquiditaet',
-  fixkosten: 'liquiditaet',
-  eingaenge: 'liquiditaet',
-  bank: 'liquiditaet',
-  zahllauf: 'lieferanten',
-  abschluss: 'liquiditaet',
+  cockpit: 'uebersicht',
+  lieferanten: 'zahlungen',
+  liquiditaet: 'uebersicht',
+  zahllauf: 'zahlungen',
+  abschluss: 'bank',
   nachkalkulation: 'marge',
 }
 

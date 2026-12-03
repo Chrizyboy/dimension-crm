@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, montage
 ---
 
@@ -107,6 +107,7 @@ Ja, die Karten stehen untereinander. Telefonnummern lassen sich direkt antippen.
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wie im alten CRM: **Mein Tag** und **Spesen**. Aufgaben öffnest du mit dem Knopf **Aufgabe** auf Mein Tag.
 - 27.11.2026: Aufbau wie V234: alle Karten in einem Raster ohne Zwischentitel, leere Listen stehen als Häkchen in der Karte **Nichts offen**. Knöpfe oben **Aufgabe**, **Dashboard**, **Per E-Mail senden**. Die Version steht unter Einstellungen.
 - 27.11.2026: Leere Karten (Termine, Aufgaben, Meine Woche, Team und Betrieb) erscheinen nicht mehr.
 - 27.11.2026: Die Karten «Kunden warten auf Antwort» und «Wartet auf deine Freigabe» sind ausgeblendet (nie so besprochen). Posteingang und Ausgangskorb findest du in der Seitenleiste.

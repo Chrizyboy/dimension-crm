@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -51,6 +51,7 @@ L’administration règle les règles dans le chapitre [Automatisations](kapitel
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Les tâches n’ont plus d’onglet propre (comme dans l’ancien CRM) : utiliser le bouton **Tâche** sur **Ma journée**.
 - 27.11.2026: Les tâches n’ont plus d’entrée propre : ouvrir **Ma journée**, puis **Tâches** en haut, comme dans l’ancien CRM.
 - 27.11.2026 : Comme dans l’ancien CRM : répétition, étapes, commentaires et la vue **Équipe** sont masqués.
 - 03.11.2026 : Liste par échéance, saisie rapide avec @initiales, fiche avec étapes et commentaires, transmettre, répétition, remplacement, vue équipe et cloche du matin.

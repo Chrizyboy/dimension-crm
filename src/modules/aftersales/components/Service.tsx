@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { mailVerknuepfen, mailVorlage } from '@/services/posteingang'
 import { supabase } from '@/services/supabase'
-import { REITER, type Reiter as ReiterTyp } from '../types'
+import { type Reiter as ReiterTyp } from '../types'
 import { AnlagenListe } from './AnlagenListe'
 import { AnlageSeite } from './AnlageSeite'
 import { FallDialog, type FallVorlage } from './FallDialog'
@@ -139,8 +139,9 @@ export default function Service({
           onNavigation({ reiter: r as ReiterTyp, fall: null })
         }}
       >
-        <ReiterListe>
-          {REITER.map((r) => (
+        {/* Wie V234 ohne Reiter; «Anlagen» öffnen Mein Tag und die Fall-Akte, dann steht der Reiter da. */}
+        <ReiterListe className={reiter === 'faelle' ? 'hidden' : undefined}>
+          {reiterWieAlt<ReiterTyp>(['faelle'], reiter).map((r) => (
             <ReiterKnopf key={r} value={r}>
               {t(`service.reiter.${r}`)}
             </ReiterKnopf>

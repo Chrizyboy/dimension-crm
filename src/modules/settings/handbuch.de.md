@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-03
 rollen: administration
 ---
 
@@ -139,6 +139,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wie im alten CRM: **Mein Konto**, **Änderungsprotokoll**, **Backup**, **Helpdesk**, **Papierkorb**. Die Firmen-Einstellungen stehen unter Mein Konto in der Liste links; Automationen dort unter **Automationen**. Im **Papierkorb** filterst du mit den Knöpfen je Bereich (mit Anzahl).
 - 01.12.2026: Die Datensicherung liest grosse Tabellen in Teilen und klappt wieder. Schlägt sie fehl, kommt nur noch eine Glocke statt alle 5 Minuten eine neue; neuer Versuch nach 30 Minuten.
 - 27.11.2026: **Kündigung erfassen** bei der Person: letzter Arbeitstag und Nachfolge. Danach erlischt der Zugang von selbst, die Daten bleiben.
 - 27.11.2026: Alles sieht nur noch die Administration (Chris und Loris). Alle anderen, auch die Geschäftsleitung, sehen nur die Bereiche, die unter **Personen › Bereiche je Person** freigegeben sind; ohne Freigabe nur Mein Tag. Rollen vom 2.11. eingetragen (Andy und José Projektleitung, Filipe Verkauf, Erich Buchhaltung, Davis Innendienst).

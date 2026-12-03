@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-03
 rollen: administration
 ---
 
@@ -66,6 +66,7 @@ Les nouveaux déclencheurs sont construits par le développement dans la base de
 
 ## Nouveautés {#neu}
 
+- 03.12.2026: Plus d’onglet en haut : Paramètres › Mon compte › **Automatisations** › lien vers le module.
 - 27.11.2026: Les automatisations n’ont plus d’entrée propre : ouvrir **Paramètres** (en bas de la barre latérale), puis **Automatisations** en haut.
 - 13.11.2026: La vue d’ensemble s’ouvre à nouveau, même quand des automatisations ont déjà tourné.
 - 24.10.2026: Erreurs dans la liste avec « Réessayer » et « Signaler un problème ».

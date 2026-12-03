@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input'
 import { useTaste } from '@/hooks/useTaste'
 import { hatRecht } from '@/lib/rechte'
 import { cn } from '@/lib/utils'
+import { reiterKnopfKlasse, reiterListeKlasse } from '@/components/ui/reiter'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
 import type { EinstellungsBereich } from '@/types/einstellungen'
@@ -18,7 +19,15 @@ import type { ModulMeta } from '@/types/modul'
 import { nachGruppen, sichtbareBereiche } from '../lib/bereiche'
 
 /**
- * Einstellungen an einem Ort: links die Bereiche in vier Gruppen mit Suche, rechts der offene Bereich.
+ * Reiter wie im alten CRM V234 (Chris 03.12.2026): Mein Konto, Änderungsprotokoll, Backup, Helpdesk, Papierkorb.
+ * «Mein Konto» ist der erste Bereich; die Firmen-Einstellungen der Administration stehen darunter in der Liste
+ * (in V234 die «Nutzerverwaltung» unter Mein Konto).
+ */
+const REITER_V234 = ['konto', 'protokoll', 'sicherung', 'helpdesk', 'papierkorb'] as const
+
+/**
+ * Einstellungen an einem Ort: oben die Reiter wie V234, im Reiter «Mein Konto» links die Bereiche in Gruppen mit
+ * Suche, rechts der offene Bereich.
  * Bereiche kommen aus diesem Modul und aus den anderen Modulen (gesammelt in der Route).
  * Am Handy wird die Navigation zur Auswahlliste über dem Inhalt.
  */
@@ -48,15 +57,38 @@ export default function Einstellungen({
     status !== 'angemeldet' || hatRecht(ich, b.recht) || (b.recht === 'admin' && hatRecht(ich, 'gl'))
   const nurLesen = (b: EinstellungsBereich) => status === 'angemeldet' && !hatRecht(ich, b.recht)
   const erlaubt = useMemo(() => sichtbareBereiche(bereiche, darf), [bereiche, ich, status]) // eslint-disable-line react-hooks/exhaustive-deps
-  const gefunden = useMemo(() => sichtbareBereiche(erlaubt, () => true, suche), [erlaubt, suche])
   const offen = erlaubt.find((b) => b.id === bereich) ?? erlaubt[0]
+  // Eigener Reiter (Änderungsprotokoll, Backup, Helpdesk, Papierkorb) oder «Mein Konto» mit der Liste links.
+  const eigeneReiter: readonly string[] = REITER_V234.slice(1)
+  const reiter = offen && eigeneReiter.includes(offen.id) ? offen.id : 'konto'
+  const reiterListe = REITER_V234.filter((id) => erlaubt.some((b) => b.id === id))
+  const inListe = useMemo(() => erlaubt.filter((b) => !eigeneReiter.includes(b.id)), [erlaubt]) // eslint-disable-line react-hooks/exhaustive-deps
+  const gefunden = useMemo(() => sichtbareBereiche(inListe, () => true, suche), [inListe, suche])
   const gruppen = nachGruppen(gefunden)
+  const mitListe = reiter === 'konto' && inListe.length > 1
 
   return (
     <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-6 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('einstellungen.titel')} beschreibung={t('einstellungen.beschreibung')} />
-      <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
-        <nav aria-label={t('einstellungen.titel')} className="flex flex-col gap-3">
+      {reiterListe.length > 1 && (
+        <nav aria-label={t('einstellungen.reiter')} className={reiterListeKlasse}>
+          {reiterListe.map((id) => (
+            <button
+              key={id}
+              type="button"
+              aria-current={id === reiter ? 'page' : undefined}
+              onClick={() => {
+                onBereich(id)
+              }}
+              className={reiterKnopfKlasse}
+            >
+              {t(`einstellungen.reiterV234.${id}`)}
+            </button>
+          ))}
+        </nav>
+      )}
+      <div className={cn('grid gap-6', mitListe && 'lg:grid-cols-[16rem_minmax(0,1fr)]')}>
+        <nav aria-label={t('einstellungen.titel')} className={cn('flex flex-col gap-3', !mitListe && 'hidden')}>
           <label className="relative block">
             <span className="sr-only">{t('einstellungen.suche')}</span>
             <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" aria-hidden />
@@ -123,7 +155,8 @@ export default function Einstellungen({
         <section className="flex min-w-0 flex-col gap-4" aria-labelledby="einstellungen-bereich-titel">
           {offen ? (
             <>
-              <div className="flex flex-wrap items-start justify-between gap-3">
+              {/* «Mein Konto» bringt seinen eigenen Kopf mit. */}
+              <div className={cn('flex flex-wrap items-start justify-between gap-3', offen.id === 'konto' && 'hidden')}>
                 <div className="flex flex-col gap-1">
                   <h2 id="einstellungen-bereich-titel" className="text-lg font-semibold">
                     {offen.titel[sprache]}
