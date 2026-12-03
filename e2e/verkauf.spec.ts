@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { anmelden, brauchtDatenbank } from './hilfen'
 
 // Phase 6, «Fertig, wenn»: Lead mit N anlegen (Ort und Standort aus der PLZ), Kontakt mit Ergebnis
-// erfassen, Lead über die Nummer in Ctrl K finden, Pipeline, Liste und Tagesroute ohne Verstösse.
+// erfassen, Lead über die Nummer in Ctrl K finden, Leads, Route, Kalender und Monatsbericht ohne Verstösse.
 // Jeder Lauf legt einen eigenen Lead an (eindeutiger Name und Telefon).
 
 test.describe.configure({ mode: 'serial' })
@@ -93,16 +93,13 @@ test('Ctrl K findet den Lead über die Nummer', async ({ page }) => {
   await expect(page).toHaveURL(/#\/sales\?.*lead=/)
 })
 
-test('Zu tun, Pipeline, Liste, Tagesroute, Monatsbericht und Steuerung ohne Verstösse, hell und dunkel', async ({
+test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verstösse, hell und dunkel', async ({
   page,
 }) => {
   await anmelden(page, 'verkauf@test.local')
   for (const [ansicht, text, schema] of [
-    ['zutun', 'Termine diese Woche', 'light'],
-    ['pipeline', 'Abgeschlossene zeigen', 'dark'],
-    ['steuerung', 'Pro Verkäufer', 'dark'],
     ['liste', 'Nach Stand', 'dark'],
-    ['tagesroute', 'Leads in der Nähe ergänzen', 'light'],
+    ['tour', 'Adressen einfügen', 'light'],
     ['bericht', 'Leads in Dimension Work', 'light'],
     ['kalender', 'Kalender laden', 'dark'],
   ] as const) {
@@ -112,10 +109,11 @@ test('Zu tun, Pipeline, Liste, Tagesroute, Monatsbericht und Steuerung ohne Vers
     expect(await verstoesse(page), `${ansicht} (${schema})`).toEqual([])
   }
 
-  // Kalender, Tagesroute und Tour liegen unter einem Reiter «Planung» (03.11.2026).
-  await page.getByRole('navigation', { name: 'Ansichten' }).getByRole('button', { name: 'Planung' }).click()
-  const planung = page.getByRole('group', { name: 'Planung' })
-  await expect(planung.getByRole('button', { name: 'Kalender', pressed: true })).toBeVisible()
-  await planung.getByRole('button', { name: 'Tagesroute' }).click()
-  await expect(page).toHaveURL(/ansicht=tagesroute/)
+  // Genau vier Reiter; eine alte Adresse (Pipeline) öffnet die Liste.
+  const reiter = page.getByRole('navigation', { name: 'Ansichten' }).getByRole('button')
+  await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
+  await page.goto('/#/sales?ansicht=pipeline')
+  await expect(page.getByText('Nach Stand').first()).toBeVisible()
+  // Gekauft und gefunden als Knöpfe mit Zahl.
+  await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /Gekauft/ })).toBeVisible()
 })

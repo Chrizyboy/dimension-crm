@@ -1,5 +1,5 @@
 import { passtZurSuche } from '@/lib/kontakt'
-import type { Geschaeft, StandBedarf, VerkaufFilter } from '../types'
+import type { Geschaeft, Herkunft, StandBedarf, VerkaufFilter } from '../types'
 
 /** Stände eines Leads ohne Offerte. «Termin gehabt» entsteht von selbst, wenn der Termin vorbei ist. */
 const LEAD_STAENDE = ['lead_neu', 'lead_offen', 'lead_spaeter', 'termin', 'kein'] as const
@@ -76,8 +76,19 @@ export function inTagen(iso: string, heute: string = heuteIso()): { tage: number
   return { tage: tageZwischen(heute, iso) }
 }
 
-/** Passt ein Geschäft zu Suche und Filtern? Leere Filter lassen alles durch. */
-export function passtZuFilter(g: Geschaeft, f: VerkaufFilter): boolean {
+/** Herkunft eines Geschäfts: gekauft, wenn die Quelle ein Lead-Anbieter ist (Eigenschaft in der Auswahlliste). */
+export function herkunftVon(g: Pick<Geschaeft, 'quelle'>, istAnbieter: (quelle: string) => boolean): Herkunft {
+  return g.quelle && istAnbieter(g.quelle) ? 'gekauft' : 'gefunden'
+}
+
+/**
+ * Passt ein Geschäft zu Suche und Filtern? Leere Filter lassen alles durch. `istAnbieter` braucht es nur für die
+ * Herkunft (gekauft/gefunden); ohne bleibt dieser Filter aus.
+ */
+export function passtZuFilter(g: Geschaeft, f: VerkaufFilter, istAnbieter?: (quelle: string) => boolean): boolean {
+  // Gespeicherte Ansichten von früher kennen die Herkunft noch nicht.
+  const herkunft = f.herkunft ?? []
+  if (herkunft.length && istAnbieter && !herkunft.includes(herkunftVon(g, istAnbieter))) return false
   if (f.standorte.length && !f.standorte.includes(g.standort ?? '')) return false
   if (f.personen.length && !f.personen.includes(g.terminPersonId ?? g.personId ?? '')) return false
   if (f.quellen.length && !f.quellen.includes(g.quelle ?? '')) return false
@@ -94,6 +105,23 @@ export function summe(liste: readonly Geschaeft[]): { anzahl: number; rappen: nu
     kwp += g.kwp ?? 0
   }
   return { anzahl: liste.length, rappen, kwp: Math.round(kwp * 10) / 10 }
+}
+
+/** Stände, die die Lead-Liste zeigt (Abschnitte Neu & offen, Termin, Nachfassen, Zur Offerte, Kein Interesse). */
+export const LISTEN_STAENDE: readonly string[] = [
+  'lead_neu',
+  'lead_offen',
+  'termin',
+  'nach_termin',
+  'lead_spaeter',
+  'offerte',
+  'pruefung',
+  'kein',
+]
+
+/** Erscheint das Geschäft in der Lead-Liste? Nur Leads (mit Verkaufschance) in einem der Listen-Stände. */
+export function istListenLead(g: Pick<Geschaeft, 'verkaufschanceId' | 'stand'>): boolean {
+  return g.verkaufschanceId !== null && LISTEN_STAENDE.includes(g.stand)
 }
 
 /** Ist das Geschäft ein offener Lead (noch keine Offerte, nicht verloren)? */

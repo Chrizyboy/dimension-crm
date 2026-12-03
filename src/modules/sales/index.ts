@@ -24,5 +24,5 @@ export const Verkauf = lazy(() => import('./components/Verkauf'))
 /** «Nach dem Termin: wie weiter?» für «Mein Tag»: Zur Offerte oder Kein Interesse direkt in der Zeile. */
 export const NachTerminHeute = lazy(() => import('./components/NachTerminHeute'))
 
-export { VERKAUF_ANSICHTEN } from './types'
+export { SICHTBARE_ANSICHTEN, VERKAUF_ANSICHTEN } from './types'
 export type * from './types'

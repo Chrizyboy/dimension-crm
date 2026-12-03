@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.30
+
+- Leads: Reiter wieder wie im alten CRM: Leads, Route, Kalender, Monatsbericht.
+- Über der Liste Knöpfe mit Anzahl: Muri/Bulle, Gekauft/Gefunden und jede Person. Ein Klick filtert.
+
 ## 1.3.29
 
 - Zeiterfassung: Stempeluhr mit «Kommen», «Pause», «Weiter arbeiten» und «Gehen». Pausen rechnet Dimension Work selbst und zeigt sie mit Uhrzeit; oben steht in der Pause «Pause 0:12» in Orange.

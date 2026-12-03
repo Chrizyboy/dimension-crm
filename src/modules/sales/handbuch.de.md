@@ -1,25 +1,25 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-03
 rollen: verkauf, geschaeftsleitung
 ---
 
 # Leads
 
-Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbaren und planen, nachfassen und zur Offerte weitergeben. Beim ersten Öffnen kommt die **Liste** (wie im alten CRM), danach immer die Ansicht, in der man zuletzt war. «Zu tun» zeigt, wer jetzt anzurufen ist, was heute fällig ist und was diese Woche ansteht. Dazu Planung (Kalender, Tagesroute, Tour), Regionen, der Monatsbericht für die Lead-Anbieter und die Steuerung für die Geschäftsleitung.
+Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbaren und planen, nachfassen und zur Offerte weitergeben. Die Reiter sind wie im alten CRM: **Leads**, **Route**, **Kalender** und **Monatsbericht**. Beim ersten Öffnen kommt **Leads**, danach immer der Reiter, in dem man zuletzt war.
 
 ## Wer arbeitet hier {#wer}
 
 - **Verkauf**: Filipe alles Französischsprachige, Loris alles Deutschsprachige (Standard aus Einstellungen › Zuständigkeiten, pro Lead änderbar).
 - **Innendienst**: übernimmt Leads mit Stand «Zur Offerte» im Kapitel [Offerten](kapitel:quotes).
-- **Geschäftsleitung**: sieht alle Leads und die Pipeline.
+- **Geschäftsleitung**: sieht alle Leads.
 
 ## So geht's {#so}
 
-### Den Tag mit «Zu tun» beginnen
+### Leads aufteilen: gekauft, gefunden, Standort, Person
 
-1. **Zu tun** zeigt oben, wer **Jetzt anrufen** muss: neue Anfragen mit Uhr seit Eingang (Ziel 15 Minuten in der Arbeitszeit).
-2. Darunter **Heute** (Rückrufe, Termine, nach dem Termin, Nachfassen) und **Diese Woche**.
-3. **Anrufen** wählt die Nummer, **Ergebnis erfassen** öffnet gleich das Fenster für das Anruf-Ergebnis.
+1. Oben über der Liste stehen Knöpfe mit der Anzahl: **Muri** und **Bulle**, **Gekauft** und **Gefunden**, dazu je Person (z. B. **Loris 12**, **Filipe 10**).
+2. **Gekauft** sind Leads von einem Lead-Anbieter (z. B. solar-guide.ch), **Gefunden** alle eigenen (Messe, Website, Empfehlung, Direktkontakt, Grossprojekt-Monitor …).
+3. Ein Klick filtert die Liste, die Zahlen an den anderen Knöpfen rechnen gleich mit. **Zurücksetzen** zeigt wieder alle.
 
 ### Einen neuen Lead erfassen
 
@@ -38,7 +38,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 ### Einen Termin vereinbaren
 
 1. Lead öffnen, **Termin vereinbaren**, Datum, Uhrzeit, Dauer und Person wählen.
-2. Der Termin erscheint im Kalender, auf der Tagesroute und, mit Microsoft-Verbindung, in Outlook.
+2. Der Termin erscheint im Kalender, in der Route und, mit Microsoft-Verbindung, in Outlook.
 3. **Terminblatt** druckt alle Angaben für unterwegs.
 4. Kunde nicht erreicht? **Termin-Link senden** › **Per SMS** oder **Per Mail**. Die Nachricht liegt im [Ausgangskorb](kapitel:outbox) und geht nach der Freigabe. Der Kunde wählt auf dimension-solaire.ch eine freie Zeit aus deinem Outlook-Kalender.
 
@@ -54,13 +54,10 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 1. In **Leads** die Kästchen der Zeilen anklicken.
 2. Unten Stand, Person oder Region für alle gewählten setzen.
 
-### Den Tag oder eine Tour planen
+### Eine Route oder den Kalender planen
 
-Alles liegt unter dem Reiter **Planung**, oben umschalten zwischen **Kalender**, **Tagesroute** und **Tour planen**.
-
-1. **Tagesroute**: Tag wählen, Start (Zuhause oder andere Adresse). Dimension Work ordnet die Termine und zeigt Fahrzeiten.
-2. **Tour planen**: Leads ohne Termin in einer Gegend wählen oder Adressen einfügen, Dimension Work schlägt die Reihenfolge vor.
-3. **Kalender**: freie Zeiten sind grün, ein Klick plant einen Lead ein; Termine lassen sich ziehen.
+1. **Route**: Person, Tag und Start (Muri, Bulle oder andere Adresse) wählen, Leads ohne Termin ankreuzen oder Adressen einfügen. Dimension Work schlägt die Reihenfolge vor und zeigt Fahrzeiten.
+2. **Kalender**: freie Zeiten sind grün, ein Klick plant einen Lead ein; Termine lassen sich ziehen.
 
 ### Erinnerungs-SMS für morgen
 
@@ -115,6 +112,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 03.12.2026: Reiter wieder wie im alten CRM: **Leads**, **Route**, **Kalender**, **Monatsbericht** (Tasten 1–4). Über der Liste Knöpfe mit Anzahl für **Muri**/**Bulle**, **Gekauft**/**Gefunden** und jede Person.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: «Anfragen & Leads» heisst in der Seitenleiste wieder **Leads**, wie im alten CRM.
 - 20.11.2026: Über den Listen bleiben Suche, Standort und Person sichtbar; **Quelle** und **Region** liegen hinter **Filter** (die Zahl am Knopf zeigt, wie viele gesetzt sind). **Zurücksetzen** stellt alles auf «alle».
