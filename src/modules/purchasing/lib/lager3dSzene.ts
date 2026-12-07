@@ -1,14 +1,25 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { baueGestelle, fuelleFaecher, type Zeichner } from './lager3dGestelle'
 import { RAUM, ZONEN, type Quader } from './lagerRaum'
 
 /**
  * Baut die 3D-Szene des Lagers Bulle (three.js, nur beim Öffnen von «Lager buchen» geladen). Gegenstände sind
  * vereinfacht wie in der 3D-Ansicht der Übergabe; die Ziel-Zone leuchtet orange, die Kamera fährt hin.
+ * Auf der Seite «Lager» kann man eine Zone (z. B. Fach «K5E1») anklicken (Chris 07.12.2026).
  */
 export interface LagerSzene {
+  /** Zonen leuchten lassen und hinfahren. */
   zeige: (codes: readonly string[]) => void
+  /** Fächer mit Ware bekommen Packungen, alle anderen bleiben leer. */
+  belege: (codes: readonly string[]) => void
   entsorge: () => void
+}
+
+/** Rückmeldungen aus der Szene: Klick auf eine Zone (oder ins Leere = null) und Zone unter der Maus. */
+export interface SzenenRueckmeldung {
+  onWahl?: (code: string | null) => void
+  onUeber?: (code: string | null) => void
 }
 
 const FARBE = {
@@ -22,7 +33,6 @@ const FARBE = {
   palette: 0xb98c55,
   stein: 0x9a9a92,
   wr: 0xf2f2ee,
-  kasten: 0x2f6fb5,
   kabel: [0xc0392b, 0x1f1f1f, 0x2e9b4a],
   ziel: 0xe8742a,
 }
@@ -32,7 +42,7 @@ const stoff = (farbe: number, mehr: THREE.MeshStandardMaterialParameters = {}) =
   new THREE.MeshStandardMaterial({ color: farbe, roughness: 0.75, metalness: 0.05, ...mehr })
 
 /** Erstellt Szene, Kamera und Steuerung im Canvas. */
-export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
+export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeldung = {}): LagerSzene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   const szene = new THREE.Scene()
@@ -40,7 +50,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
   const steuerung = new OrbitControls(kamera, canvas)
   steuerung.enableDamping = true
   steuerung.maxPolarAngle = Math.PI / 2 - 0.03
-  steuerung.minDistance = 1.5
+  steuerung.minDistance = 0.8
   steuerung.maxDistance = 18
   szene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 1.6))
   const sonne = new THREE.DirectionalLight(0xffffff, 1.4)
@@ -73,8 +83,8 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
   kiste(-0.15, 0.6, 0, H, -0.15, 0, wand)
   kiste(3.6, W + 0.15, 0, H, -0.15, 0, wand)
 
-  // Kabelwand K1–K5: Ringe an der linken Wand.
-  for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('K')).entries()) {
+  // Kabelwand KW1–KW5: Ringe an der linken Wand.
+  for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('KW')).entries()) {
     const dm = (z.ort.d[0] + z.ort.d[1]) / 2
     for (let r = 0; r < 3; r++) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 10, 28), stoff(FARBE.kabel[(i + r) % 3] ?? 0))
@@ -111,35 +121,28 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
       : stoff(FARBE.stein, { roughness: 1 })
     kiste(x[0] + 0.03, x[1] - 0.03, 0.14, y[1] - 0.06, d[0] + 0.03, d[1] - 0.03, inhalt, z.code)
   }
-  // Regale UK + WR (rechts) und Kleinteile (hinten): Pfosten, Ebenen, Inhalt.
+  // Regal UK + WR (rechts): Pfosten, Ebenen, Inhalt.
   const regal = (b: Quader) => {
     for (const x of [b.x[0], b.x[1] - 0.05])
       for (const d of [b.d[0], (b.d[0] + b.d[1]) / 2, b.d[1] - 0.05])
         kiste(x, x + 0.05, 0, 2.25, d, d + 0.05, stoff(FARBE.regal))
   }
   regal({ x: [2.93, 4], y: [0, 2.25], d: [0.5, 7] })
-  regal({ x: [0, 2.9], y: [0, 2.25], d: [5.93, 7] })
-  for (const z of ZONEN.filter((z) => /^[UT]/.test(z.code))) {
+  for (const z of ZONEN.filter((z) => z.code.startsWith('U'))) {
     const { x, y, d } = z.ort
     kiste(x[0], x[1], y[0] - 0.03, y[0], d[0], d[1], stoff(FARBE.brett), z.code)
     kiste(x[0], x[1], y[0] - 0.06, y[0] - 0.03, d[0], d[0] + 0.05, stoff(FARBE.traverse), z.code)
     const wr = z.code === 'U1' || z.code === 'U2'
-    const n = z.code.startsWith('U') ? 8 : 6
-    for (let k = 0; k < n; k++) {
-      const s = z.code.startsWith('T')
-        ? stoff(FARBE.kasten, { roughness: 0.5 })
-        : wr
-          ? stoff(FARBE.wr)
-          : stoff(FARBE.alu)
-      if (z.code.startsWith('U')) {
-        const d0 = d[0] + 0.15 + k * 0.78
-        kiste(x[0] + 0.15, x[1] - 0.15, y[0], y[0] + (wr ? 0.34 : 0.14), d0, d0 + (wr ? 0.5 : 0.7), s, z.code)
-      } else {
-        const x0 = x[0] + 0.08 + k * 0.45
-        kiste(x0, x0 + 0.38, y[0], y[0] + 0.2, d[0] + 0.1, d[1] - 0.1, s, z.code)
-      }
+    for (let k = 0; k < 8; k++) {
+      const d0 = d[0] + 0.15 + k * 0.78
+      const s = wr ? stoff(FARBE.wr) : stoff(FARBE.alu)
+      kiste(x[0] + 0.15, x[1] - 0.15, y[0], y[0] + (wr ? 0.34 : 0.14), d0, d0 + (wr ? 0.5 : 0.7), s, z.code)
     }
   }
+  // Kleinteile-Gestelle K1–K7 an der Rückwand (Foto 07.12.2026).
+  const zeichner: Zeichner = { kiste: (...a) => kiste(...a), stoff, pos: P }
+  baueGestelle(szene, zeichner)
+  let inhalt: THREE.Group | null = null
 
   // Leuchtende Hülle je Zone (unsichtbar, bis sie Ziel ist).
   const huellen = new Map<string, THREE.Mesh>()
@@ -151,7 +154,16 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
       new THREE.MeshBasicMaterial({ color: FARBE.ziel, transparent: true, opacity: 0, depthWrite: false }),
     )
     h.renderOrder = 5
+    h.userData.code = z.code
     huellen.set(z.code, h)
+  }
+  const fach = new Set(ZONEN.filter((z) => z.fach).map((z) => z.code))
+  let aktiv: readonly string[] = []
+  let ueber: string | null = null
+  const deckkraft = (code: string) =>
+    aktiv.includes(code) ? (fach.has(code) ? 0.55 : 0.38) : code === ueber ? 0.22 : 0
+  const male = () => {
+    for (const [code, h] of huellen) (h.material as THREE.MeshBasicMaterial).opacity = deckkraft(code)
   }
 
   const start = { pos: new THREE.Vector3(4.6, 7.4, 7.6), ziel: new THREE.Vector3(0, 0.7, 0) }
@@ -161,12 +173,11 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   function zeige(codes: readonly string[]) {
-    for (const [code, h] of huellen) {
-      const an = codes.includes(code)
-      ;(h.material as THREE.MeshBasicMaterial).opacity = an ? 0.38 : 0
-      for (const m of teile.get(code) ?? [])
-        (m.material as THREE.MeshStandardMaterial).emissive.setHex(an ? 0x8a3a08 : 0)
-    }
+    aktiv = codes
+    male()
+    for (const [code, liste] of teile)
+      for (const m of liste)
+        (m.material as THREE.MeshStandardMaterial).emissive.setHex(codes.includes(code) ? 0x8a3a08 : 0)
     const box = new THREE.Box3()
     for (const c of codes) {
       const h = huellen.get(c)
@@ -174,19 +185,87 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
     }
     const t1 = box.isEmpty() ? start.ziel.clone() : box.getCenter(new THREE.Vector3())
     // Kamera steht im Raum und schaut aufs Ziel (bei der linken Wand von rechts, beim rechten Regal von links).
-    const abstand = box.isEmpty() ? 0 : Math.max(7, box.getSize(new THREE.Vector3()).length() * 1.5)
+    // Ein einzelnes Fach von nah, grosse Zonen und Bereiche aus dem Raum.
+    const umfang = box.isEmpty() ? 0 : box.getSize(new THREE.Vector3()).length()
+    const abstand = umfang < 1.2 ? Math.max(2.4, umfang * 3) : Math.max(7, umfang * 1.5)
     const mitte = new THREE.Vector3(0, 0, 0)
     const blick = new THREE.Vector3(mitte.x - t1.x, 0, mitte.z - t1.z)
     if (blick.lengthSq() < 0.01) blick.set(0.6, 0, 0.8)
     blick
       .normalize()
-      .add(new THREE.Vector3(0, 0.9, 0))
+      .add(new THREE.Vector3(0, umfang < 1.2 ? 0.35 : 0.9, 0))
       .normalize()
     const p1 = box.isEmpty() ? start.pos.clone() : t1.clone().add(blick.multiplyScalar(abstand))
     if (ruhig) {
       kamera.position.copy(p1)
       steuerung.target.copy(t1)
     } else fahrt = { p0: kamera.position.clone(), t0: steuerung.target.clone(), p1, t1, ab: performance.now() }
+  }
+
+  // Klick (ohne Ziehen) wählt die Zone unter der Maus; Ziehen dreht weiter wie bisher.
+  const strahl = new THREE.Raycaster()
+  const zeiger = new THREE.Vector2()
+  const huellListe = [...huellen.values()]
+  const treffer = (ev: PointerEvent): string | null => {
+    const r = canvas.getBoundingClientRect()
+    zeiger.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1)
+    strahl.setFromCamera(zeiger, kamera)
+    const hit = strahl.intersectObjects(huellListe, false)[0]
+    return hit ? (hit.object.userData.code as string) : null
+  }
+  let unten: { x: number; y: number } | null = null
+  const runter = (ev: PointerEvent) => {
+    unten = { x: ev.clientX, y: ev.clientY }
+  }
+  const hoch = (ev: PointerEvent) => {
+    if (unten && Math.hypot(ev.clientX - unten.x, ev.clientY - unten.y) < 6) rueck.onWahl?.(treffer(ev))
+    unten = null
+  }
+  const bewegt = (ev: PointerEvent) => {
+    if (ev.buttons) return
+    const code = treffer(ev)
+    if (code === ueber) return
+    ueber = code
+    canvas.style.cursor = code ? 'pointer' : ''
+    male()
+    rueck.onUeber?.(code)
+  }
+  const weg = () => {
+    ueber = null
+    canvas.style.cursor = ''
+    male()
+    rueck.onUeber?.(null)
+  }
+  if (rueck.onWahl) {
+    canvas.addEventListener('pointerdown', runter)
+    canvas.addEventListener('pointerup', hoch)
+    canvas.addEventListener('pointermove', bewegt)
+    canvas.addEventListener('pointerleave', weg)
+  }
+
+  const entsorgeObjekt = (wurzel: THREE.Object3D) => {
+    wurzel.traverse((o) => {
+      if (o instanceof THREE.Mesh || o instanceof THREE.Sprite) {
+        ;(o.geometry as THREE.BufferGeometry).dispose()
+        const s = o.material as THREE.Material | THREE.Material[]
+        for (const m of Array.isArray(s) ? s : [s]) {
+          if (m instanceof THREE.SpriteMaterial) m.map?.dispose()
+          m.dispose()
+        }
+      }
+    })
+  }
+
+  function belege(codes: readonly string[]) {
+    if (inhalt) {
+      szene.remove(inhalt)
+      entsorgeObjekt(inhalt)
+    }
+    inhalt = fuelleFaecher(
+      ZONEN.filter((z) => z.fach && codes.includes(z.code)),
+      zeichner,
+    )
+    szene.add(inhalt)
   }
 
   const groesse = () => {
@@ -216,17 +295,16 @@ export function baueLagerSzene(canvas: HTMLCanvasElement): LagerSzene {
 
   return {
     zeige,
+    belege,
     entsorge: () => {
       cancelAnimationFrame(bild)
       beobachter.disconnect()
+      canvas.removeEventListener('pointerdown', runter)
+      canvas.removeEventListener('pointerup', hoch)
+      canvas.removeEventListener('pointermove', bewegt)
+      canvas.removeEventListener('pointerleave', weg)
       steuerung.dispose()
-      szene.traverse((o) => {
-        if (o instanceof THREE.Mesh) {
-          ;(o.geometry as THREE.BufferGeometry).dispose()
-          const s = o.material as THREE.Material | THREE.Material[]
-          for (const m of Array.isArray(s) ? s : [s]) m.dispose()
-        }
-      })
+      entsorgeObjekt(szene)
       renderer.dispose()
     },
   }

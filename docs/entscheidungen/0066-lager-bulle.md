@@ -57,3 +57,15 @@ anpassen, wenn es nicht stimmt, und ein Drucksymbol für die Beschriftung des La
 Datenbank-Änderung: Artikelnummer über `artikel.artikelnummer` (neu im Dialog, bestehend mit Recht «preise»), Stückliste
 ist die bisherige Rüstliste («Ausbuchen») mit Lagerbestand aus `lager_uebersicht`, «Bestand anpassen» bucht eine
 Inventur (nur die Abweichung), Etikett 90 × 50 mm über den Druckbereich der App.
+
+## Nachtrag 07.12.2026: 3D auf der Seite, Kleinteile-Gestelle K1–K7
+
+Chris: «Bau im CRM die 3D-Visualisierung im Lager ein. Mach ein richtiges Lagersystem mit sinnvoller Liste und
+Ansicht.» Die Seite «Lager» zeigt das Lager Bulle in 3D neben der Liste: Fach anklicken filtert die Liste auf dieses
+Fach (leeres Fach: «Hier einlagern» mit Platz und Bereich vorbelegt), die Suche lässt die Fächer der Treffer leuchten,
+der Platz in der Liste zeigt das Fach im Bild. Belegte Fächer bekommen Packungen, leere bleiben leer.
+Die Kleinteile-Gestelle sind nach dem Foto vom 07.12.2026 nachgebaut (`lib/lagerGestelle.ts`): K1–K4 Spalten des
+Würfelregals (A–D), K5–K7 rote Gestelle mit Brettern, Schubladen und Schrank; Platz-Code Gestell + Ebene (von oben) +
+Fach (von links), z. B. «K5E1». Das bisherige Regal «T1–T4» entfällt, die Kabelwand heisst «KW1–KW5» (K war doppelt);
+im Betrieb war noch kein Platz mit K oder T vergeben. Masse aus dem Foto geschätzt, die Steinpaletten E1/E2 stehen
+jetzt vor den Gestellen. Keine Datenbank-Änderung.

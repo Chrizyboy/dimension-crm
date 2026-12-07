@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-07
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -67,10 +67,10 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Artikel einräumen
 
-**Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen** und die Liste nach Bereich. Nachbestellen, Inventur und Mindestmengen stehen weiter im Reiter **Lager** unter Einkauf & Material.
+**Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen**, die Liste nach Bereich und daneben das Lager Bulle in 3D. Ein **Fach im Bild anklicken** zeigt in der Liste, was drin ist; bei einem leeren Fach **Hier einlagern**. Die **Suche** lässt die Fächer der Treffer leuchten, der **Platz** vorne in der Liste zeigt das Fach im Bild, **Alle zeigen** hebt die Auswahl auf. Nachbestellen, Inventur und Mindestmengen stehen weiter im Reiter **Lager** unter Einkauf & Material.
 
 1. **Lager** (Seitenleiste) oder Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
-2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild, z. B. «U3»), mit Recht «Preise» auch den EKP. **Speichern**.
+2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild: «U3», bei den Kleinteilen Gestell + Ebene + Fach wie «K5E1» = Gestell K5, Ebene E von oben, Fach 1 von links), mit Recht «Preise» auch den EKP. **Speichern**.
 3. Die Liste zeigt je Artikel Platz und Bereich, Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total. Artikel anklicken, um zu buchen oder Platz, Bereich, Mindestmenge, EKP und Bemerkung zu ändern.
 4. **Artikelnummer** eintragen (steht auf Stückliste und Etikett). Das **Drucksymbol** neben dem Lagerplatz (auch in der Liste) druckt das Etikett zum Anschreiben des Platzes.
 5. Rechts zeigt die **3D-Vorschau** des Lagers Bulle, wohin der Artikel kommt: mit Code wie «U3» die genaue Ebene, sonst leuchtet der ganze Bereich. Ziehen dreht, Rad oder zwei Finger zoomen.
@@ -146,6 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
+- 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: Fach anklicken zeigt den Inhalt, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
 - 02.12.2026: Reiter **Altes Lager** auf der Seite Lager: die gezählte Liste des alten Lagers, getrennt vom neuen Lager.
 - 01.12.2026: Artikelnummer beim Einbuchen und in der Liste, **Drucksymbol** für das Etikett am Lagerplatz, Stückliste beim Auftrag mit Lagerbestand und Entnahme, **Bestand anpassen** direkt dort.
 - 01.12.2026: **Lager** mit eigenem Eintrag in der Seitenleiste: suchen, **Lager buchen**, Liste nach Bereich. Beim Buchen zeigt eine 3D-Vorschau, wohin der Artikel kommt.

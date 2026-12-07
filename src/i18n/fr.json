@@ -5605,7 +5605,7 @@
         "reserviert": "Réservés"
       },
       "platz": "Emplacement",
-      "platzHinweis": "Texte libre. Avec le code de l’étiquette (p. ex. «U3»), l’aperçu 3D montre le niveau exact.",
+      "platzHinweis": "Texte libre. Avec le code de l’étiquette, l’aperçu 3D montre l’endroit exact : «U3» niveau, «K5E1» case (étagère K5, niveau E depuis le haut, case 1 depuis la gauche).",
       "ort": "Stock",
       "ekp": "PA",
       "lagerwert": "Valeur du stock",
@@ -13429,7 +13429,17 @@
     "zaehlliste": "Importer la liste de comptage",
     "keinTreffer": "Aucun article trouvé.",
     "reserviert": "{{menge}} {{einheit}} réservé(s) pour des projets",
-    "laedt": "Chargement du stock …"
+    "laedt": "Chargement du stock …",
+    "hilfe3d": "Cliquer une case · glisser pour tourner · molette pour zoomer",
+    "hinweis3d": "Cliquer une case dans l’image montre son contenu. La recherche fait briller les cases des résultats.",
+    "artikelImFach_one": "{{count}} article",
+    "artikelImFach_other": "{{count}} articles",
+    "hierEinlagern": "Ranger ici",
+    "auswahlAufheben": "Tout afficher",
+    "leuchten_one": "{{count}} emplacement brille dans l’image.",
+    "leuchten_other": "{{count}} emplacements brillent dans l’image.",
+    "fachLeer": "Rien ici pour l’instant. «Ranger ici» pour y mettre un article.",
+    "imBildZeigen": "Montrer l’emplacement {{platz}} dans l’image"
   },
   "kette": {
     "titel": "Lien de la commande",

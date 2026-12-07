@@ -46,6 +46,8 @@ export function LagerBuchenDialog({
   onSchliessen,
   einfach = false,
   startArt = 'eingang',
+  startPlatz = '',
+  startBereich = '',
 }: {
   lagerortId: string
   zeile: LagerZeile | null
@@ -53,6 +55,9 @@ export function LagerBuchenDialog({
   einfach?: boolean
   /** Vorgewählte Buchung, z. B. «inventur» für «Bestand anpassen» aus der Stückliste. */
   startArt?: Art
+  /** Platz und Bereich für einen neuen Artikel, z. B. aus «Hier einlagern» beim gewählten Fach. */
+  startPlatz?: string
+  startBereich?: string
 }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
@@ -67,8 +72,8 @@ export function LagerBuchenDialog({
   const [menge, setMenge] = useState('')
   const [notiz, setNotiz] = useState('')
   const [mindest, setMindest] = useState(zeile?.mindestmenge === null || !zeile ? '' : formatMenge(zeile.mindestmenge))
-  const [bereich, setBereich] = useState(zeile?.bereich ?? '')
-  const [platz, setPlatz] = useState(zeile?.lagerplatz ?? '')
+  const [bereich, setBereich] = useState(zeile?.bereich ?? startBereich)
+  const [platz, setPlatz] = useState(zeile?.lagerplatz ?? startPlatz)
   const [ekp, setEkp] = useState(!zeile || zeile.ekp_rappen === null ? '' : formatChf(zeile.ekp_rappen))
   const [bemerkung, setBemerkung] = useState(zeile?.notiz ?? '')
 

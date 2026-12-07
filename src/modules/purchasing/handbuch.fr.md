@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-07
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -67,7 +67,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 ### Ranger un article
 
-**Stock** a sa propre entrée dans la barre latérale (sous Planification) : chercher un article, **Mouvement de stock** et la liste par zone. Réassort, inventaire et quantités minimales restent dans l’onglet **Stock** sous Achats & matériel.
+**Stock** a sa propre entrée dans la barre latérale (sous Planification) : chercher un article, **Mouvement de stock**, la liste par zone et à côté le stock de Bulle en 3D. **Cliquer une case dans l’image** montre son contenu dans la liste ; pour une case vide, **Ranger ici**. La **recherche** fait briller les cases des résultats, l’**emplacement** en tête de ligne montre la case dans l’image, **Tout afficher** annule la sélection. Réassort, inventaire et quantités minimales restent dans l’onglet **Stock** sous Achats & matériel.
 
 1. **Stock** (barre latérale) ou onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
 2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (de préférence le code de l’étiquette, p. ex. « U3 »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
@@ -146,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 07.12.2026 : stock de Bulle en 3D directement sur la page **Stock** avec les étagères petit matériel K1–K7 : cliquer une case montre son contenu, la recherche fait briller les cases, **Ranger ici**. Le mur à câbles s’appelle maintenant KW1–KW5.
 - 02.12.2026 : onglet **Ancien stock** sur la page Stock : la liste comptée de l’ancien stock, séparée du nouveau stock.
 - 01.12.2026 : numéro d’article en rangeant et dans la liste, **symbole d’impression** pour l’étiquette de l’emplacement, liste de matériel de la commande avec stock et sortie, **Corriger le stock** directement là.
 - 01.12.2026 : **Stock** a sa propre entrée dans la barre latérale : chercher, **Mouvement de stock**, liste par zone. Un aperçu 3D montre où va l’article.
