@@ -17,7 +17,6 @@ import { LAGER_PLANUNG } from '../lib/zusaetze'
 import type { LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
-import { LagerEtikettKnopf } from './LagerEtikett'
 import { LagerImportDialog } from './LagerImportDialog'
 import { LagerListe } from './LagerListe'
 
