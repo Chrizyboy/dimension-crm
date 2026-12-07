@@ -13504,7 +13504,8 @@
       "stammdaten": "Stammdaten",
       "bewegungen": "Letzte Bewegungen",
       "ganzerVerlauf": "Ganzer Verlauf"
-    }
+    },
+    "reserviertKurz": "{{menge}} res."
   },
   "kette": {
     "titel": "Zusammenhang des Auftrags",

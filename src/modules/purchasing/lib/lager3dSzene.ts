@@ -93,7 +93,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   kiste(3.6, W + 0.15, 0, H, -0.15, 0, wand)
 
   // Kabelwand KW1–KW5: Holzwand an der Stirnseite des Regals UK + WR (Richtung Tor), Kabelrollen davor.
-  kiste(2.93, 4, 0, 2.25, 0.46, 0.5, stoff(0xc19a6b, { roughness: 0.9 }))
+  kiste(2.93, 4, 0, 2.25, 0.46, 0.5, stoff(0xc19a6b, { roughness: 0.9 }), 'R')
   for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('KW')).entries()) {
     const dm = (z.ort.d[0] + z.ort.d[1]) / 2
     for (let r = 0; r < 3; r++) {
@@ -106,7 +106,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   // Schienenregal S1–S7: Kragarme mit Schienen.
   // Schienen gehen bis vorne in den Raum (Chris 07.12.2026), S1 oben, S7 unten.
   const KRAGARME = [0.3, 1.4, 2.5, 3.6, 4.7, 5.85]
-  for (const d of KRAGARME) kiste(0, 0.1, 0, 2.15, d - 0.05, d + 0.05, stoff(FARBE.regal))
+  for (const d of KRAGARME) kiste(0, 0.1, 0, 2.15, d - 0.05, d + 0.05, stoff(FARBE.regal), 'S')
   for (const z of ZONEN.filter((z) => z.code.startsWith('S'))) {
     const y = z.ort.y[0] + 0.02
     for (const d of KRAGARME) kiste(0.1, 0.5, y - 0.02, y + 0.02, d - 0.03, d + 0.03, stoff(FARBE.regal), z.code)
@@ -135,7 +135,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   const regal = (b: Quader) => {
     for (const x of [b.x[0], b.x[1] - 0.05])
       for (const d of [b.d[0], (b.d[0] + b.d[1]) / 2, b.d[1] - 0.05])
-        kiste(x, x + 0.05, 0, 2.25, d, d + 0.05, stoff(FARBE.regal))
+        kiste(x, x + 0.05, 0, 2.25, d, d + 0.05, stoff(FARBE.regal), 'R')
   }
   regal({ x: [2.93, 4], y: [0, 2.25], d: [0.5, 7] })
   for (const z of ZONEN.filter((z) => z.code.startsWith('U'))) {
@@ -185,10 +185,22 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
 
   // Paletten (E1/E2) und Material-Blöcke (M1/M2) stehen vor den Kleinteile-Gestellen: beim Blick auf ein Gestell
   // werden sie samt Schild ausgeblendet, sonst verdecken sie die Fächer.
-  const VOR_GESTELL = ['E1', 'E2', 'M1', 'M2']
+  // Chris 07.12.2026: «ohne dass die Schienen die Sicht versperren» – das Schienenregal links (Kragarme, S1–S7) steht
+  // ebenfalls vor K1–K4 und verschwindet beim Blick auf die Gestelle; ebenso das Regal UK + WR mit der Kabelwand
+  // (R, U…, KW…), das rechts vor K5–K7 steht.
+  const VOR_GESTELL = [
+    'E1',
+    'E2',
+    'M1',
+    'M2',
+    'S',
+    'R',
+    ...ZONEN.filter((z) => /^(S|U|KW)\d/.test(z.code)).map((z) => z.code),
+  ]
   const vorGestell: THREE.Object3D[] = [
     ...VOR_GESTELL.flatMap((c) => teile.get(c) ?? []),
     ...szene.children.filter((o) => VOR_GESTELL.includes(String(o.userData.etikett ?? ''))),
+    ...VOR_GESTELL.flatMap((c) => (huellen.get(c) ? [huellen.get(c) as THREE.Mesh] : [])),
   ]
   const durchsichtig = (an: boolean) => {
     for (const m of vorGestell) m.visible = !an
@@ -224,7 +236,13 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     // Grosse Auswahl (ganzer Bereich, viele Treffer): Übersicht wie beim Start, die Plätze leuchten darin.
     const weit = box.isEmpty() || (!kleinteile && (!nah || codes.length > 2))
     if (weit) t1.copy(start.ziel)
-    const p1 = weit ? start.pos.clone() : t1.clone().add(blick.multiplyScalar(abstand))
+    // Gestelle: Abstand so, dass die ganze Auswahl (auch K1–K4 zusammen) ins Bild passt.
+    const groesse = box.getSize(new THREE.Vector3())
+    const halb = Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2))
+    const passend = Math.max(groesse.y / 2 / halb, groesse.x / 2 / (halb * kamera.aspect)) * 1.18 + groesse.z
+    const p1 = weit
+      ? start.pos.clone()
+      : t1.clone().add(blick.multiplyScalar(kleinteile ? Math.max(nah ? abstand : 1.6, passend) : abstand))
     if (ruhig) {
       kamera.position.copy(p1)
       steuerung.target.copy(t1)

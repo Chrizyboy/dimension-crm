@@ -53,8 +53,8 @@ export function LagerKennzahlen({
       : []),
   ]
   return (
-    <div className="flex flex-col gap-2 lg:flex-row lg:items-stretch">
-      <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+    <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
+      <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
         {kacheln.map((k) => {
           const an = !k.aus && filter === k.f && k.f !== 'alle'
           return (
@@ -64,7 +64,7 @@ export function LagerKennzahlen({
               aria-pressed={k.aus ? undefined : an}
               disabled={k.aus}
               className={cn(
-                'bg-surface flex flex-col items-start rounded-xl border px-3 py-2 text-left transition-colors disabled:cursor-default',
+                'bg-surface flex flex-col items-start rounded-xl border px-3 py-1.5 text-left transition-colors disabled:cursor-default',
                 !k.aus && 'hover:border-primary',
                 an && 'border-primary ring-primary ring-1',
               )}
@@ -73,12 +73,12 @@ export function LagerKennzahlen({
               }}
             >
               <span className="text-muted-foreground text-xs">{k.titel}</span>
-              <span className={cn('zahlen font-display text-lg font-semibold', k.ton)}>{k.wert}</span>
+              <span className={cn('zahlen font-display text-base font-semibold', k.ton)}>{k.wert}</span>
             </button>
           )
         })}
       </div>
-      <div className="flex gap-2 lg:flex-col">
+      <div className="flex gap-2 sm:flex-col">
         <Button variant="secondary" disabled={!zeilen.length} onClick={onInventur}>
           <ClipboardCheck />
           {t('einkauf.inventur.knopf')}

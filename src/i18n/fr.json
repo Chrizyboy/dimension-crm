@@ -13504,7 +13504,8 @@
       "stammdaten": "Données de base",
       "bewegungen": "Derniers mouvements",
       "ganzerVerlauf": "Tout l’historique"
-    }
+    },
+    "reserviertKurz": "{{menge}} rés."
   },
   "kette": {
     "titel": "Lien de la commande",

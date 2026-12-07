@@ -2,13 +2,10 @@ import { History, MapPin } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { BetragZelle, NummerZelle } from '@/components/shared/Zellen'
-import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { spaltenHelfer } from '@/lib/tabelle'
 import { cn } from '@/lib/utils'
 import { formatMenge } from '../lib/anzeige'
 import type { LagerZeile } from '../types'
-import { LagerEtikettKnopf } from './LagerEtikett'
 
 const spalte = spaltenHelfer<LagerZeile>()
 const nachPlatz = (a: string | null, b: string | null) =>
@@ -28,15 +25,14 @@ function Menge({ wert, einheit, className }: { wert: number; einheit?: string; c
 
 /**
  * Bestandsliste der Seite «Lager» als Tabelle wie in SAP (Chris 07.12.2026: «orientiere dich bei der Liste an SAP,
- * übersichtlicher»): eine Zeile je Artikel und Platz, Spalten Platz, Artikel-Nr., Bezeichnung, Bestand,
- * reserviert, frei, Mindestmenge, EKP, Wert und Status (nur bei Problemen); Klick auf den Spaltentitel sortiert, Klick auf die Zeile
+ * übersichtlicher»): eine Zeile je Artikel und Platz, Spalten Platz, Bezeichnung (Artikel-Nr. darunter), Bestand,
+ * reserviert, frei, Mindestmenge, EKP, Wert; reserviert unter dem Bestand, roter Punkt bei «unter Mindestmenge»; Verlauf und Etikett in der Akte und im Rechtsklick; Klick auf den Spaltentitel sortiert, Klick auf die Zeile
  * öffnet «Lager buchen», der gelbe Platz zeigt das Fach im 3D-Bild.
  */
 export function LagerListe({
   zeilen,
   zonen,
   gewaehlt,
-  bereichText,
   preise,
   sortieren,
   onBuchen,
@@ -47,7 +43,6 @@ export function LagerListe({
   /** Zonen-Codes je Zeile (aus dem Platz). */
   zonen: Map<string, string[]>
   gewaehlt: string | null
-  bereichText: (schluessel: string) => string
   /** EKP und Wert zeigen (Recht «preise»). */
   preise: boolean
   /** Nach Platz sortieren; aus, solange die Suche nach Treffergüte ordnet. */
@@ -89,15 +84,7 @@ export function LagerListe({
           </button>
         )
       },
-      meta: { breite: 'w-20' },
-    }),
-    spalte.accessor((z) => z.artikelnummer ?? '', {
-      id: 'nummer',
-      header: t('lagerSeite.spalte.nummer'),
-      sortFn: (a, b) =>
-        (a.original.artikelnummer ?? '').localeCompare(b.original.artikelnummer ?? '', 'de', { numeric: true }),
-      cell: (c) => <NummerZelle>{c.getValue() || '–'}</NummerZelle>,
-      meta: { nurBreit: true, breite: 'w-32' },
+      meta: { breite: 'w-16' },
     }),
     spalte.accessor('artikel', {
       header: t('lagerSeite.spalte.artikel'),
@@ -105,13 +92,21 @@ export function LagerListe({
       cell: (c) => {
         const z = c.row.original
         return (
-          <span className="flex max-w-[14rem] min-w-0 flex-col lg:max-w-[15rem] 2xl:max-w-[30rem]">
-            <span className="truncate font-medium" title={c.getValue()}>
-              {c.getValue()}
+          <span className="flex max-w-[14rem] min-w-0 flex-col lg:max-w-[13rem] xl:max-w-[16rem] 2xl:max-w-[30rem]">
+            <span className="flex min-w-0 items-center gap-1.5">
+              {z.unter_mindest && (
+                <span
+                  className="bg-bad size-2 shrink-0 rounded-full"
+                  title={t('lagerSeite.status.unter')}
+                  aria-label={t('lagerSeite.status.unter')}
+                  role="img"
+                />
+              )}
+              <span className="truncate font-medium" title={c.getValue()}>
+                {c.getValue()}
+              </span>
             </span>
-            <span className="text-muted-foreground truncate text-xs md:hidden">
-              {[z.artikelnummer, z.bereich ? bereichText(z.bereich) : null].filter(Boolean).join(' · ')}
-            </span>
+            <span className="text-muted-foreground truncate font-mono text-xs">{z.artikelnummer ?? ''}</span>
           </span>
         )
       },
@@ -119,20 +114,28 @@ export function LagerListe({
     spalte.accessor('menge', {
       header: t('lagerSeite.spalte.bestand'),
       sortDescFirst: true,
-      cell: (c) => <Menge wert={c.getValue()} einheit={c.row.original.einheit} className="font-semibold" />,
-      meta: { zahl: true, breite: 'w-28' },
-    }),
-    spalte.accessor('reserviert', {
-      header: t('lagerSeite.spalte.reserviert'),
-      sortDescFirst: true,
-      cell: (c) => <Menge wert={c.getValue()} className={c.getValue() > 0 ? 'text-warn' : ''} />,
-      meta: { zahl: true, nurBreit: true, breite: 'w-24' },
+      cell: (c) => {
+        const z = c.row.original
+        return (
+          <span className="flex flex-col items-end">
+            <Menge wert={z.menge} einheit={z.einheit} className="font-semibold" />
+            {z.reserviert > 0 && (
+              <span className="text-warn zahlen text-xs whitespace-nowrap">
+                {t('lagerSeite.reserviertKurz', { menge: formatMenge(z.reserviert) })}
+              </span>
+            )}
+          </span>
+        )
+      },
+      meta: { zahl: true, breite: 'w-24' },
     }),
     spalte.accessor('frei', {
       header: t('lagerSeite.spalte.frei'),
       sortDescFirst: true,
-      cell: (c) => <Menge wert={c.getValue()} />,
-      meta: { zahl: true, nurBreit: true, breite: 'w-20' },
+      cell: (c) => (
+        <Menge wert={c.getValue()} className={c.row.original.unter_mindest ? 'text-bad font-semibold' : ''} />
+      ),
+      meta: { zahl: true, nurBreit: true, breite: 'w-16' },
     }),
     spalte.accessor((z) => z.mindestmenge ?? -1, {
       id: 'mindest',
@@ -144,7 +147,7 @@ export function LagerListe({
         ) : (
           <Menge wert={c.row.original.mindestmenge} />
         ),
-      meta: { zahl: true, nurBreit: true, breite: 'w-20' },
+      meta: { zahl: true, nurBreit: true, breite: 'w-16' },
     }),
     ...(preise
       ? [
@@ -152,80 +155,23 @@ export function LagerListe({
             id: 'ekp',
             header: t('lagerSeite.spalte.ekp'),
             sortDescFirst: true,
-            cell: (c) => <BetragZelle rappen={c.row.original.ekp_rappen} />,
-            meta: { zahl: true, nurBreit: true, breite: 'w-24' },
+            cell: (c) =>
+              c.row.original.ekp_rappen === null ? (
+                <span className="text-warn text-xs">{t('lagerSeite.ohneEkp')}</span>
+              ) : (
+                <BetragZelle rappen={c.row.original.ekp_rappen} />
+              ),
+            meta: { zahl: true, nurBreit: true, breite: 'w-20' },
           }),
           spalte.accessor((z) => z.lagerwert_rappen ?? -1, {
             id: 'wert',
             header: t('lagerSeite.spalte.wert'),
             sortDescFirst: true,
             cell: (c) => <BetragZelle rappen={c.row.original.lagerwert_rappen} />,
-            meta: { zahl: true, nurBreit: true, breite: 'w-28' },
+            meta: { zahl: true, nurBreit: true, breite: 'w-24' },
           }),
         ]
       : []),
-    spalte.accessor((z) => (z.unter_mindest ? 0 : preise && z.ekp_rappen === null ? 1 : 2), {
-      id: 'status',
-      header: t('lagerSeite.spalte.status'),
-      cell: (c) => {
-        const z = c.row.original
-        if (z.unter_mindest)
-          return (
-            <Badge ton="kritisch" punkt>
-              {t('lagerSeite.status.unter')}
-            </Badge>
-          )
-        if (preise && z.ekp_rappen === null)
-          return (
-            <Badge ton="warnung" punkt>
-              {t('lagerSeite.ohneEkp')}
-            </Badge>
-          )
-        return null
-      },
-      meta: { breite: 'w-28' },
-    }),
-    spalte.display({
-      id: 'aktionen',
-      header: () => <span className="sr-only">{t('lagerSeite.spalte.aktionen')}</span>,
-      cell: (c) => {
-        const z = c.row.original
-        return (
-          // Klicks hier öffnen nicht die Zeile.
-          <span
-            className="flex justify-end"
-            onClick={(e) => {
-              e.stopPropagation()
-            }}
-            onKeyDown={(e) => {
-              e.stopPropagation()
-            }}
-          >
-            <Button
-              size="icon"
-              variant="ghost"
-              className="size-8"
-              aria-label={t('lagerSeite.verlaufArtikel', { artikel: z.artikel })}
-              title={t('lagerSeite.verlaufArtikel', { artikel: z.artikel })}
-              onClick={() => {
-                onVerlauf(z)
-              }}
-            >
-              <History />
-            </Button>
-            <LagerEtikettKnopf
-              inhalt={{
-                platz: z.lagerplatz ?? '',
-                bereich: z.bereich ? bereichText(z.bereich) : null,
-                artikel: z.artikel,
-                artikelnummer: z.artikelnummer,
-              }}
-            />
-          </span>
-        )
-      },
-      meta: { breite: 'w-20' },
-    }),
   ])
 
   return (

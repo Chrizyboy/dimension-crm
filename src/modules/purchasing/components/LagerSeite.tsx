@@ -295,13 +295,16 @@ export default function LagerSeite() {
   )
 
   return (
-    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    // Chris 07.12.2026: «alles ersichtlich auf einer Seite, ohne zu scrollen» – am PC füllt die Seite genau den
+    // Bildschirm; Liste und Seitenteil scrollen in sich.
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-3 px-4 py-4 sm:px-6 lg:h-full lg:min-h-0">
       <Seitenkopf
         titel={lagerort?.name ?? t('lagerSeite.titel')}
         beschreibung={t('lagerSeite.beschreibung')}
         aktionen={ansicht === 'neu' ? neu : undefined}
       />
       <Reiter
+        className="flex flex-col lg:min-h-0 lg:flex-1"
         value={ansicht}
         onValueChange={(a) => {
           setAnsicht(a === 'alt' || a === 'verlauf' ? a : 'neu')
@@ -317,7 +320,10 @@ export default function LagerSeite() {
             ) : null}
           </ReiterKnopf>
         </ReiterListe>
-        <ReiterInhalt value="verlauf" className="pt-4">
+        <ReiterInhalt
+          value="verlauf"
+          className="pt-4 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1 data-[state=active]:lg:overflow-y-auto"
+        >
           <LagerVerlauf
             lagerortId={lagerort?.id}
             artikel={verlaufVon}
@@ -326,10 +332,16 @@ export default function LagerSeite() {
             }}
           />
         </ReiterInhalt>
-        <ReiterInhalt value="alt" className="pt-4">
+        <ReiterInhalt
+          value="alt"
+          className="pt-4 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1 data-[state=active]:lg:overflow-y-auto"
+        >
           <AltesLager />
         </ReiterInhalt>
-        <ReiterInhalt value="neu" className="flex flex-col gap-4 pt-4">
+        <ReiterInhalt
+          value="neu"
+          className="flex flex-col gap-3 pt-3 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1"
+        >
           {!supabase ? (
             <Leerzustand icon={Warehouse} titel={t('lagerSeite.titel')} text={t('projekte.ohneDatenbank')} />
           ) : lager.error ? (
@@ -355,62 +367,67 @@ export default function LagerSeite() {
               }
             />
           ) : (
-            <>
-              <LagerKennzahlen
-                zeilen={alle}
-                preise={preise}
-                filter={filter}
-                laeuft={laeuft}
-                onFilter={setFilter}
-                onInventur={() => {
-                  setInventur(true)
-                }}
-                onNachbestellen={auffuellen}
-              />
-              <Suchfeld
-                className="sm:w-96"
-                beschriftung={t('einkauf.lager.suche')}
-                value={suche}
-                onChange={(e) => {
-                  setSuche(e.target.value)
-                }}
-              />
+            <div className="flex flex-col gap-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
               {LAGER_PLANUNG && (
-                <div ref={bild} className="grid scroll-mt-4 gap-4 lg:grid-cols-[3fr_2fr]">
-                  <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl border sm:h-96" />}>
-                    <Lager3dAnsicht
-                      codes={leuchten}
-                      leise={leise}
-                      belegt={belegt}
-                      onWahl={waehleImBild}
-                      className="h-72 sm:h-96 lg:h-[34rem]"
-                    />
-                  </Suspense>
-                  <div className="bg-surface min-w-0 rounded-xl border p-3 lg:max-h-[36rem] lg:overflow-y-auto">
+                <div ref={bild} className="flex scroll-mt-4 flex-col gap-3 lg:min-h-0">
+                  <div className="lg:min-h-0 lg:flex-[3] [&>figure]:h-full">
+                    <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl border sm:h-96 lg:h-full" />}>
+                      <Lager3dAnsicht
+                        codes={leuchten}
+                        leise={leise}
+                        belegt={belegt}
+                        onWahl={waehleImBild}
+                        className="h-72 sm:h-96 lg:h-auto lg:min-h-0 lg:flex-1"
+                      />
+                    </Suspense>
+                  </div>
+                  <div className="bg-surface min-w-0 rounded-xl border p-3 lg:min-h-0 lg:flex-[2] lg:overflow-y-auto">
                     {seitenteil}
                   </div>
                 </div>
               )}
-              <div className="flex flex-col gap-3">
-                <Filterchips
-                  einzeln
-                  beschriftung={t('lagerSeite.spalte.bereich')}
-                  optionen={[
-                    { wert: '', text: t('lagerSeite.alleBereiche'), anzahl: alle.length },
-                    ...bereiche.werte.map((b) => ({
-                      wert: b.schluessel,
-                      text: bereiche.text(b.schluessel),
-                      anzahl: anzahlBereich(b.schluessel),
-                    })),
-                  ]}
-                  gewaehlt={[bereich ?? '']}
-                  onChange={(w) => {
-                    const b = w[0] || null
-                    if (b) setGewaehlt(null)
-                    setBereich(b)
+              <div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
+                <LagerKennzahlen
+                  zeilen={alle}
+                  preise={preise}
+                  filter={filter}
+                  laeuft={laeuft}
+                  onFilter={setFilter}
+                  onInventur={() => {
+                    setInventur(true)
                   }}
+                  onNachbestellen={auffuellen}
                 />
-                <div className="flex min-w-0 flex-col gap-4">
+                <div className="flex flex-col gap-2 xl:flex-row xl:items-center">
+                  <Suchfeld
+                    className="xl:w-72 xl:shrink-0"
+                    beschriftung={t('einkauf.lager.suche')}
+                    value={suche}
+                    onChange={(e) => {
+                      setSuche(e.target.value)
+                    }}
+                  />
+                  <Filterchips
+                    einzeln
+                    beschriftung={t('lagerSeite.spalte.bereich')}
+                    optionen={[
+                      { wert: '', text: t('lagerSeite.alleBereiche'), anzahl: alle.length },
+                      ...bereiche.werte.map((b) => ({
+                        wert: b.schluessel,
+                        text: bereiche.text(b.schluessel),
+                        anzahl: anzahlBereich(b.schluessel),
+                      })),
+                    ]}
+                    gewaehlt={[bereich ?? '']}
+                    onChange={(w) => {
+                      const b = w[0] || null
+                      if (b) setGewaehlt(null)
+                      setBereich(b)
+                    }}
+                  />
+                </div>
+                {/* Nur die Tabelle scrollt, ihr Kopf bleibt stehen. */}
+                <div className="min-w-0 lg:min-h-0 lg:flex-1 [&_td]:px-2 [&_th]:px-2 lg:[&_thead]:sticky lg:[&_thead]:top-0 lg:[&_thead]:z-10 lg:[&>div]:h-full lg:[&>div>div]:h-full lg:[&>div>div]:overflow-auto">
                   {lager.isPending ? (
                     <p className="text-muted-foreground text-sm">{t('lagerSeite.laedt')}</p>
                   ) : treffer.length === 0 ? (
@@ -422,7 +439,6 @@ export default function LagerSeite() {
                       zeilen={treffer}
                       zonen={zonen}
                       gewaehlt={gewaehlt}
-                      bereichText={bereiche.text}
                       preise={preise}
                       sortieren={!s}
                       onVerlauf={(z) => {
@@ -435,7 +451,7 @@ export default function LagerSeite() {
                   )}
                 </div>
               </div>
-            </>
+            </div>
           )}
         </ReiterInhalt>
       </Reiter>
