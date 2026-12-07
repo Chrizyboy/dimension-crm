@@ -6,10 +6,6 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.34
-
-- Einstellungen › Firmen & Bank: neues Feld «Beleg-Adresse AbaNinja (DeepBox)». Freigegebene Lieferantenrechnungen gehen als PDF automatisch dorthin.
-
 ## 1.3.33
 
 - Reiter auf allen Seiten wie im alten CRM: zum Beispiel Offerten «Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen», Rechnungen «Aus dem CRM · AbaNinja», Einstellungen «Mein Konto · Änderungsprotokoll · Backup · Helpdesk · Papierkorb».
