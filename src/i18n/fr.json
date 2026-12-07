@@ -13493,6 +13493,17 @@
     },
     "status": {
       "unter": "Sous le minimum"
+    },
+    "akte": {
+      "einheit": "Unité",
+      "bemerkung": "Remarque",
+      "einlagern": "Ranger",
+      "entnehmen": "Prélever",
+      "inventur": "Inventaire",
+      "imBild": "Montrer dans le stock",
+      "stammdaten": "Données de base",
+      "bewegungen": "Derniers mouvements",
+      "ganzerVerlauf": "Tout l’historique"
     }
   },
   "kette": {

@@ -13493,6 +13493,17 @@
     },
     "status": {
       "unter": "Unter Mindestmenge"
+    },
+    "akte": {
+      "einheit": "Einheit",
+      "bemerkung": "Bemerkung",
+      "einlagern": "Einlagern",
+      "entnehmen": "Entnehmen",
+      "inventur": "Inventur",
+      "imBild": "Im Lager zeigen",
+      "stammdaten": "Stammdaten",
+      "bewegungen": "Letzte Bewegungen",
+      "ganzerVerlauf": "Ganzer Verlauf"
     }
   },
   "kette": {

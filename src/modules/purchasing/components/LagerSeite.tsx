@@ -23,6 +23,7 @@ import { gestellVon, zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
 import type { LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
+import { type AkteBuchung, LagerArtikelAkte } from './LagerArtikelAkte'
 import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
@@ -68,6 +69,9 @@ export default function LagerSeite() {
   const [gewaehlt, setGewaehlt] = useState<string | null>(null)
   const [bereich, setBereich] = useState<string | null>(null)
   const [buchen, setBuchen] = useState<LagerZeile | 'neu' | null>(null)
+  const [buchenArt, setBuchenArt] = useState<AkteBuchung>('eingang')
+  // Offene Artikel-Akte (Zeilen-ID), Daten immer frisch aus `alle`, damit sie nach einer Buchung stimmt.
+  const [akteId, setAkteId] = useState<string | null>(null)
   const [vorgabe, setVorgabe] = useState<{ platz: string; bereich: string } | null>(null)
   const [importieren, setImportieren] = useState(false)
   const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf'>('neu')
@@ -151,6 +155,12 @@ export default function LagerSeite() {
   }, [alle, zonen])
   const anzahlBereich = (b: string) => alle.filter((z) => z.bereich === b).length
 
+  function oeffne(z: LagerZeile) {
+    setAkteId(z.id)
+  }
+  const akte = akteId ? (alle.find((z) => z.id === akteId) ?? null) : null
+  const akteCode = akte ? (zonen.get(akte.id) ?? []) : []
+
   function waehle(code: string | null) {
     setGewaehlt(code)
     if (code) setBereich(null)
@@ -214,7 +224,7 @@ export default function LagerSeite() {
   const seitenteil = imGestell ? (
     <div className="flex flex-col gap-3">
       <div className="bg-surface sticky -top-3 z-10 -mx-3 -mt-3 border-b px-3 py-2">{unterschrift}</div>
-      <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} onArtikel={setBuchen} />
+      <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} onArtikel={oeffne} />
     </div>
   ) : gewaehlt ? (
     unterschrift
@@ -231,7 +241,7 @@ export default function LagerSeite() {
                 className="hover:bg-surface-2 flex w-full items-center gap-2 px-2 py-1.5 text-left"
                 onClick={() => {
                   if (codes.length === 1 && codes[0]) waehle(codes[0])
-                  else setBuchen(z)
+                  else oeffne(z)
                 }}
               >
                 <span className="w-16 shrink-0 rounded-sm bg-[#ffd400] px-1 text-center font-mono text-xs font-bold text-black">
@@ -419,7 +429,7 @@ export default function LagerSeite() {
                         setVerlaufVon({ id: z.artikel_id, name: z.artikel })
                         setAnsicht('verlauf')
                       }}
-                      onBuchen={setBuchen}
+                      onBuchen={oeffne}
                       onZeigen={zeigeImBild}
                     />
                   )}
@@ -434,10 +444,42 @@ export default function LagerSeite() {
           einfach
           lagerortId={lagerort.id}
           zeile={buchen === 'neu' ? null : buchen}
+          startArt={buchen === 'neu' ? 'eingang' : buchenArt}
           startPlatz={buchen === 'neu' ? (vorgabe?.platz ?? '') : ''}
           startBereich={buchen === 'neu' ? (vorgabe?.bereich ?? '') : ''}
           onSchliessen={() => {
             setBuchen(null)
+            setBuchenArt('eingang')
+          }}
+        />
+      )}
+      {akte && !buchen && lagerort && (
+        <LagerArtikelAkte
+          zeile={akte}
+          lagerortId={lagerort.id}
+          bereichText={bereiche.text}
+          platzText={akteCode.length === 1 ? (ZONEN.find((x) => x.code === akteCode[0])?.text[sprache] ?? null) : null}
+          preise={preise}
+          onBuchen={(art) => {
+            setBuchenArt(art)
+            setBuchen(akte)
+          }}
+          onVerlauf={() => {
+            setVerlaufVon({ id: akte.artikel_id, name: akte.artikel })
+            setAnsicht('verlauf')
+            setAkteId(null)
+          }}
+          onZeigen={
+            akteCode.length === 1 && akteCode[0]
+              ? () => {
+                  const c = akteCode[0]
+                  setAkteId(null)
+                  if (c) zeigeImBild(c)
+                }
+              : null
+          }
+          onSchliessen={() => {
+            setAkteId(null)
           }}
         />
       )}

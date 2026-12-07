@@ -5,6 +5,7 @@ import { Filterchips } from '@/components/shared/Filterchips'
 import { Kurzzeichen } from '@/components/shared/Kurzzeichen'
 import { Suchfeld } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
+import { artVon, TON } from '../lib/lagerBewegung'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { formatDatum } from '@/lib/format'
@@ -15,21 +16,6 @@ import type { LagerBewegung } from '../types'
 
 type Gruppe = 'alle' | 'eingang' | 'entnahme' | 'inventur' | 'reservierung'
 const GRUPPEN: Gruppe[] = ['alle', 'eingang', 'entnahme', 'inventur', 'reservierung']
-
-/** Inventur wird als Korrektur mit Vermerk «Inventur …» gebucht; für die Historie heisst sie Inventur. */
-function artVon(b: LagerBewegung): Exclude<Gruppe, 'alle'> | 'rueckgabe' | 'korrektur' {
-  if (b.art === 'korrektur') return /^inventur/i.test(b.notiz ?? '') ? 'inventur' : 'korrektur'
-  if (b.art === 'freigabe') return 'reservierung'
-  return b.art
-}
-const TON = {
-  eingang: 'ok',
-  rueckgabe: 'ok',
-  entnahme: 'warnung',
-  inventur: 'info',
-  korrektur: 'info',
-  reservierung: 'neutral',
-} as const
 
 const uhr = (iso: string) => {
   const d = new Date(iso)
