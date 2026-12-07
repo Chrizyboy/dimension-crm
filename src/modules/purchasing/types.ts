@@ -302,3 +302,17 @@ export interface Altbestand {
   verkauf: boolean | null
   notiz: string | null
 }
+
+/** Eine Bewegung im Lager für die Historie (Eingang, Entnahme, Inventur …). */
+export interface LagerBewegung {
+  id: string
+  art: 'eingang' | 'reservierung' | 'freigabe' | 'entnahme' | 'korrektur' | 'rueckgabe'
+  /** Veränderung des Bestands (Entnahme negativ); bei Reservierung/Freigabe die reservierte Menge. */
+  menge: number
+  zeitpunkt: string
+  notiz: string | null
+  artikel_id: string
+  artikel: { name: string; artikelnummer: string | null; einheit: string } | null
+  projekt: { nummer: string; titel: string | null } | null
+  person: { kurzzeichen: string | null; name: string } | null
+}

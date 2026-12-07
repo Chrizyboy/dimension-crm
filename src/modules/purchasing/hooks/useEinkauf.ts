@@ -6,6 +6,7 @@ import * as e from '../services/einkauf'
 import * as l from '../services/lager'
 import * as m from '../services/material'
 import * as r from '../services/reklamationen'
+import * as v from '../services/lagerVerlauf'
 import type { BestellFilter } from '../types'
 
 const an = Boolean(supabase)
@@ -40,6 +41,14 @@ export const useMaterialProjekte = () =>
 /** Materialliste eines Projekts. */
 export const useMaterial = (projektId: string) =>
   useQuery({ queryKey: ['einkauf', 'material', projektId], enabled: an, queryFn: () => m.ladeMaterial(projektId) })
+
+/** Historie des Lagerorts (letzte Bewegungen). */
+export const useLagerVerlauf = (lagerortId: string | undefined) =>
+  useQuery({
+    queryKey: ['einkauf', 'lager', 'verlauf', lagerortId],
+    enabled: an && !!lagerortId,
+    queryFn: () => v.ladeLagerVerlauf(lagerortId ?? ''),
+  })
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
 

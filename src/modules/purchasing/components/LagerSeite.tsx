@@ -11,7 +11,12 @@ import { hatRecht } from '@/lib/rechte'
 import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
+import { melde } from '@/services/meldungen'
+import { useAktion } from '../hooks/useAktion'
 import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
+import { formatMenge } from '../lib/anzeige'
+import { anfrage, guete } from '../lib/lagerSuche'
+import { nachbestellen } from '../services/lager'
 import { GESTELLE } from '../lib/lagerGestelle'
 import { gestellVon, zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
@@ -20,9 +25,12 @@ import { AltesLager } from './AltesLager'
 import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
+import { InventurDialog } from './InventurDialog'
+import { type LagerFilter, LagerKennzahlen } from './LagerKennzahlen'
 import { LagerListe } from './LagerListe'
 import { LagerRegalplan } from './LagerRegalplan'
 import { LagerUebersicht } from './LagerUebersicht'
+import { LagerVerlauf } from './LagerVerlauf'
 
 const Lager3dAnsicht = lazy(() => import('./Lager3dAnsicht'))
 const WUERFEL = GESTELLE.filter((g) => g.art === 'wuerfel').map((g) => g.code)
@@ -53,7 +61,11 @@ export default function LagerSeite() {
   const [buchen, setBuchen] = useState<LagerZeile | 'neu' | null>(null)
   const [vorgabe, setVorgabe] = useState<{ platz: string; bereich: string } | null>(null)
   const [importieren, setImportieren] = useState(false)
-  const [ansicht, setAnsicht] = useState<'neu' | 'alt'>('neu')
+  const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf'>('neu')
+  const [filter, setFilter] = useState<LagerFilter>('alle')
+  const [inventur, setInventur] = useState(false)
+  const [verlaufVon, setVerlaufVon] = useState<{ id: string; name: string } | null>(null)
+  const { laeuft, aus } = useAktion()
   const alt = useAltbestand()
 
   const alle = useMemo(
@@ -87,18 +99,42 @@ export default function LagerSeite() {
   }, [gewaehlt])
   const gestell = GESTELLE.some((g) => g.code === gewaehlt)
   const imGestell = gestellVon(gewaehlt)
-  const treffer = useMemo(
-    () =>
-      alle.filter(
+  // Intelligente Suche (Tippfehler, Mehrzahl, Masse, Kürzel, Platz-Code), Treffer nach Güte.
+  const treffer = useMemo(() => {
+    const a = anfrage(suche)
+    return alle
+      .filter(
         (z) =>
-          (!s || `${z.artikel} ${z.artikelnummer ?? ''} ${z.lagerplatz ?? ''}`.toLowerCase().includes(s)) &&
           (!bereich || z.bereich === bereich) &&
+          (filter === 'alle' ||
+            (filter === 'unter'
+              ? z.unter_mindest
+              : filter === 'reserviert'
+                ? z.reserviert > 0
+                : z.ekp_rappen === null)) &&
           (!gewaehlt || (zonen.get(z.id) ?? []).some((c) => auswahl.includes(c))),
-      ),
-    [alle, s, bereich, gewaehlt, auswahl, zonen],
-  )
+      )
+      .map((z) => {
+        const codes = zonen.get(z.id) ?? []
+        const ort = codes.map((c) => ZONEN.find((x) => x.code === c)?.text[sprache] ?? '').join(' ')
+        const g = guete(a, {
+          artikel: z.artikel,
+          nummer: z.artikelnummer,
+          platz: z.lagerplatz,
+          weiteres: `${z.bereich ? bereiche.text(z.bereich) : ''} ${ort} ${z.notiz ?? ''} ${z.kategorie}`,
+        })
+        return { z, g }
+      })
+      .filter((x) => x.g > 0)
+      .sort((x, y) => y.g - x.g)
+      .map((x) => x.z)
+  }, [alle, suche, bereich, filter, gewaehlt, auswahl, zonen, sprache, bereiche])
   const bereichZonen = bereich ? ZONEN.filter((z) => z.bereich === bereich).map((z) => z.code) : []
-  const leuchten = gewaehlt ? auswahl : s ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))] : bereichZonen
+  const leuchten = gewaehlt
+    ? auswahl
+    : s || filter !== 'alle'
+      ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))]
+      : bereichZonen
   const leise = gestell || (!gewaehlt && !s && bereich === 'kleinteile')
   // Artikel je Fach-Code für den Regalplan (ganzes Lager, ohne Suche).
   const inhalt = useMemo(() => {
@@ -134,6 +170,17 @@ export default function LagerSeite() {
     waehle(code)
     bild.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
+  const auffuellen = () =>
+    void aus(async () => {
+      if (!lagerort) return
+      const r = await nachbestellen(lagerort.id)
+      melde(r.bestellungen.length ? 'ok' : 'info', {
+        de: `${String(r.bestellungen.length)} Bestellentwürfe angelegt${r.ohne_lieferant ? `, ${String(r.ohne_lieferant)} ohne Lieferant` : ''}`,
+        fr: `${String(r.bestellungen.length)} brouillon(s) de commande créé(s)${r.ohne_lieferant ? `, ${String(r.ohne_lieferant)} sans fournisseur` : ''}`,
+      })
+      const erste = r.bestellungen[0]
+      if (erste) window.location.hash = `#/purchasing?reiter=bestellungen&bestellung=${erste}`
+    })
   function einlagern(platz = '', bereich = '') {
     setVorgabe({ platz, bereich })
     setBuchen('neu')
@@ -169,8 +216,37 @@ export default function LagerSeite() {
       <div className="bg-surface sticky -top-3 z-10 -mx-3 -mt-3 border-b px-3 py-2">{unterschrift}</div>
       <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} />
     </div>
-  ) : gewaehlt || s ? (
+  ) : gewaehlt ? (
     unterschrift
+  ) : s ? (
+    <div className="flex flex-col gap-2">
+      {unterschrift}
+      <ul className="divide-y rounded-lg border">
+        {treffer.slice(0, 12).map((z) => {
+          const codes = zonen.get(z.id) ?? []
+          return (
+            <li key={z.id}>
+              <button
+                type="button"
+                className="hover:bg-surface-2 flex w-full items-center gap-2 px-2 py-1.5 text-left"
+                onClick={() => {
+                  if (codes.length === 1 && codes[0]) waehle(codes[0])
+                  else setBuchen(z)
+                }}
+              >
+                <span className="w-16 shrink-0 rounded-sm bg-[#ffd400] px-1 text-center font-mono text-xs font-bold text-black">
+                  {z.lagerplatz || '–'}
+                </span>
+                <span className="min-w-0 flex-1 truncate text-sm">{z.artikel}</span>
+                <span className="zahlen text-sm font-semibold whitespace-nowrap">
+                  {formatMenge(z.menge)} <span className="text-muted-foreground font-normal">{z.einheit}</span>
+                </span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   ) : (
     <div className="flex flex-col gap-3">
       {bereich && (
@@ -218,11 +294,12 @@ export default function LagerSeite() {
       <Reiter
         value={ansicht}
         onValueChange={(a) => {
-          setAnsicht(a === 'alt' ? 'alt' : 'neu')
+          setAnsicht(a === 'alt' || a === 'verlauf' ? a : 'neu')
         }}
       >
         <ReiterListe>
           <ReiterKnopf value="neu">{t('altesLager.reiterNeu')}</ReiterKnopf>
+          <ReiterKnopf value="verlauf">{t('lagerSeite.reiterVerlauf')}</ReiterKnopf>
           <ReiterKnopf value="alt">
             {t('altesLager.reiter')}
             {alt.data?.length ? (
@@ -230,6 +307,15 @@ export default function LagerSeite() {
             ) : null}
           </ReiterKnopf>
         </ReiterListe>
+        <ReiterInhalt value="verlauf" className="pt-4">
+          <LagerVerlauf
+            lagerortId={lagerort?.id}
+            artikel={verlaufVon}
+            onArtikelWeg={() => {
+              setVerlaufVon(null)
+            }}
+          />
+        </ReiterInhalt>
         <ReiterInhalt value="alt" className="pt-4">
           <AltesLager />
         </ReiterInhalt>
@@ -260,6 +346,17 @@ export default function LagerSeite() {
             />
           ) : (
             <>
+              <LagerKennzahlen
+                zeilen={alle}
+                preise={preise}
+                filter={filter}
+                laeuft={laeuft}
+                onFilter={setFilter}
+                onInventur={() => {
+                  setInventur(true)
+                }}
+                onNachbestellen={auffuellen}
+              />
               <Suchfeld
                 className="sm:w-96"
                 beschriftung={t('einkauf.lager.suche')}
@@ -300,6 +397,11 @@ export default function LagerSeite() {
                       bereichText={bereiche.text}
                       bereichReihenfolge={bereiche.werte.map((b) => b.schluessel)}
                       platzText={platzText}
+                      preise={preise}
+                      onVerlauf={(z) => {
+                        setVerlaufVon({ id: z.artikel_id, name: z.artikel })
+                        setAnsicht('verlauf')
+                      }}
                       onBuchen={setBuchen}
                       onZeigen={zeigeImBild}
                     />
@@ -319,6 +421,15 @@ export default function LagerSeite() {
           startBereich={buchen === 'neu' ? (vorgabe?.bereich ?? '') : ''}
           onSchliessen={() => {
             setBuchen(null)
+          }}
+        />
+      )}
+      {inventur && lagerort && (
+        <InventurDialog
+          lagerortId={lagerort.id}
+          zeilen={alle}
+          onSchliessen={() => {
+            setInventur(false)
           }}
         />
       )}

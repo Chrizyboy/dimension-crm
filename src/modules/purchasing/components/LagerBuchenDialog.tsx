@@ -37,7 +37,7 @@ const KEIN = '–'
  * Lager buchen ohne Bestellung: Eingang, Entnahme, Korrektur (+/−) oder Inventur (gezählter Bestand).
  * Wer einräumt, wählt den Bereich und schreibt den Platz frei dazu (Chris 30.11.2026: Plätze sind nicht fest).
  * Gibt es den Artikel noch nicht, wird er hier erfasst (mit Recht «preise», wie alle Artikel). Daneben zeigt die
- * 3D-Vorschau, wohin er im Lager Bulle kommt (Chris 01.12.2026). `einfach` blendet Mindestmenge, Notizen und EKP
+ * 3D-Vorschau, wohin er im Lager Bulle kommt (Chris 01.12.2026). `einfach` blendet Notizen und die Korrektur
  * bestehender Artikel aus (Seite «Lager»); im Einkauf bleibt alles.
  */
 export function LagerBuchenDialog({
@@ -316,7 +316,7 @@ export function LagerBuchenDialog({
                 />
               </Feld>
             )}
-            {zeile && !einfach && (
+            {zeile && (
               <div className="grid grid-cols-2 gap-3">
                 <Feld id="lb-mindest" label={t('einkauf.lager.mindest')} hinweis={t('einkauf.lager.mindestHinweis')}>
                   <Input

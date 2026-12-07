@@ -13450,7 +13450,32 @@
     "gestellRotKurz": "Rotes Gestell",
     "bereichKachel": "Bereich, filtert Bild und Liste",
     "plaetze": "Lagerplätze",
-    "freiKurz": "{{menge}} frei"
+    "freiKurz": "{{menge}} frei",
+    "ekpWert": "EKP {{ekp}} · Wert {{wert}}",
+    "ohneEkp": "ohne EKP",
+    "unterMindest": "unter Mindestmenge {{menge}}",
+    "verlaufArtikel": "Verlauf von {{artikel}}",
+    "reiterVerlauf": "Verlauf",
+    "verlaufSuche": "Verlauf durchsuchen",
+    "verlaufVon": "Verlauf von",
+    "verlaufLeer": "Keine Bewegungen",
+    "verlaufLeerText": "Jede Buchung (Eingang, Entnahme, Inventur, Reservierung) erscheint hier mit Datum, Menge und wer gebucht hat.",
+    "verlaufArt": {
+      "alle": "Alle",
+      "eingang": "Eingang",
+      "entnahme": "Entnahme",
+      "inventur": "Inventur",
+      "reservierung": "Reservierung",
+      "rueckgabe": "Rückgabe",
+      "korrektur": "Korrektur"
+    },
+    "kz": {
+      "artikel": "Artikel",
+      "lagerwert": "Lagerwert",
+      "unter": "Unter Mindestmenge",
+      "reserviert": "Für Projekte reserviert",
+      "ohnePreis": "Ohne EKP"
+    }
   },
   "kette": {
     "titel": "Zusammenhang des Auftrags",

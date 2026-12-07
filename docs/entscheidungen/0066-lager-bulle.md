@@ -75,3 +75,8 @@ Hülle um den Punkt. Chris «das geht besser» → «Alles drei»: neben dem Bil
 (`LagerUebersicht`: Gestelle und Bereiche, Bereich filtert und leuchtet), mit Gestell der Regalplan von vorne
 (`LagerRegalplan`, Würfelregal K1–K4 als ein Möbel). Paletten E1/E2 und Modulpaletten M1/M2 verschwinden beim Blick
 aufs Gestell; grosse Auswahl bleibt in der Übersicht. 3D heller (ACES, Frontlicht), Liste als Karten je Platz.
+Chris 07.12. abends: intelligente Suche (`lib/lagerSuche.ts`: normalisierte Masse, Stamm, Tippfehler-Abstand,
+Kürzel, Platz/Nummer zählen mehr), Reiter «Verlauf» aus `lagerbewegungen` (`services/lagerVerlauf.ts`, Inventur =
+Korrektur mit Vermerk), Kennzahlen mit Inventur/Nachbestellen auf der Seite (`LagerKennzahlen`), EKP und Mindestmenge
+im Dialog auch auf der Seite. EKP der Kleinteile geschätzt (Internet und Packungspreise, nur wo leer):
+`/mnt/project-files/sql-heute/lager-ekp-schaetzung-2026-12-07.sql`. Keine Datenbank-Änderung.

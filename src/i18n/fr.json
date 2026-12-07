@@ -13450,7 +13450,32 @@
     "gestellRotKurz": "Étagère rouge",
     "bereichKachel": "Zone, filtre l’image et la liste",
     "plaetze": "Emplacements",
-    "freiKurz": "{{menge}} libre"
+    "freiKurz": "{{menge}} libre",
+    "ekpWert": "PA {{ekp}} · valeur {{wert}}",
+    "ohneEkp": "sans PA",
+    "unterMindest": "sous le minimum {{menge}}",
+    "verlaufArtikel": "Historique de {{artikel}}",
+    "reiterVerlauf": "Historique",
+    "verlaufSuche": "Chercher dans l’historique",
+    "verlaufVon": "Historique de",
+    "verlaufLeer": "Aucun mouvement",
+    "verlaufLeerText": "Chaque mouvement (entrée, sortie, inventaire, réservation) apparaît ici avec la date, la quantité et qui l’a saisi.",
+    "verlaufArt": {
+      "alle": "Tous",
+      "eingang": "Entrée",
+      "entnahme": "Sortie",
+      "inventur": "Inventaire",
+      "reservierung": "Réservation",
+      "rueckgabe": "Retour",
+      "korrektur": "Correction"
+    },
+    "kz": {
+      "artikel": "Articles",
+      "lagerwert": "Valeur du stock",
+      "unter": "Sous le minimum",
+      "reserviert": "Réservé pour projets",
+      "ohnePreis": "Sans PA"
+    }
   },
   "kette": {
     "titel": "Lien de la commande",

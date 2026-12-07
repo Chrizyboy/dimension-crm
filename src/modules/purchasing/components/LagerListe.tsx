@@ -1,4 +1,7 @@
+import { History } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Button } from '@/components/ui/button'
+import { formatChf } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { formatMenge } from '../lib/anzeige'
 import type { LagerZeile } from '../types'
@@ -44,8 +47,10 @@ export function LagerListe({
   bereichText,
   bereichReihenfolge,
   platzText,
+  preise,
   onBuchen,
   onZeigen,
+  onVerlauf,
 }: {
   zeilen: LagerZeile[]
   /** Zonen-Codes je Zeile (aus dem Platz). */
@@ -57,6 +62,9 @@ export function LagerListe({
   platzText: (code: string) => string | null
   onBuchen: (z: LagerZeile) => void
   onZeigen: (code: string) => void
+  /** EKP und Wert zeigen (Recht «preise»). */
+  preise: boolean
+  onVerlauf: (z: LagerZeile) => void
 }) {
   const { t } = useTranslation()
   return gruppiere(zeilen, bereichReihenfolge).map((g) => (
@@ -114,9 +122,20 @@ export function LagerListe({
                     >
                       <span className="min-w-0">
                         <span className="line-clamp-2 text-sm font-medium">{z.artikel}</span>
-                        {z.artikelnummer && (
-                          <span className="text-muted-foreground block font-mono text-xs">{z.artikelnummer}</span>
-                        )}
+                        <span className="text-muted-foreground flex flex-wrap gap-x-2 text-xs">
+                          {z.artikelnummer && <span className="font-mono">{z.artikelnummer}</span>}
+                          {preise && z.ekp_rappen !== null && (
+                            <span className="zahlen">
+                              {t('lagerSeite.ekpWert', {
+                                ekp: formatChf(z.ekp_rappen),
+                                wert: formatChf(z.lagerwert_rappen ?? 0),
+                              })}
+                            </span>
+                          )}
+                          {preise && z.ekp_rappen === null && (
+                            <span className="text-warn">{t('lagerSeite.ohneEkp')}</span>
+                          )}
+                        </span>
                       </span>
                       <span className="zahlen text-right font-semibold whitespace-nowrap">
                         {formatMenge(z.menge)}{' '}
@@ -126,8 +145,24 @@ export function LagerListe({
                             {t('lagerSeite.freiKurz', { menge: formatMenge(z.frei) })}
                           </span>
                         )}
+                        {z.unter_mindest && (
+                          <span className="text-bad block text-xs font-normal">
+                            {t('lagerSeite.unterMindest', { menge: formatMenge(z.mindestmenge ?? 0) })}
+                          </span>
+                        )}
                       </span>
                     </button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label={t('lagerSeite.verlaufArtikel', { artikel: z.artikel })}
+                      title={t('lagerSeite.verlaufArtikel', { artikel: z.artikel })}
+                      onClick={() => {
+                        onVerlauf(z)
+                      }}
+                    >
+                      <History />
+                    </Button>
                     <LagerEtikettKnopf
                       inhalt={{
                         platz: z.lagerplatz ?? '',
