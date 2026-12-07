@@ -1,10 +1,13 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import { GESTELLE, type Gestell, gestellGruppe } from '../lib/lagerGestelle'
+import { useUi } from '@/stores/ui'
+import { formatMenge } from '../lib/anzeige'
+import { type Gestell, gestellGruppe } from '../lib/lagerGestelle'
+import { ZONEN } from '../lib/lagerRaum'
 import type { LagerZeile } from '../types'
 
-/** Zeilenhöhe je Meter Gestell, damit Schubladen schmal und grosse Fächer hoch bleiben. */
-const PX_PRO_M = 300
+/** Zeilenhöhe je Meter Gestell; Schubladen bleiben schmal, grosse Fächer etwas höher. */
+const PX_PRO_M = 110
 
 function Spalte({
   g,
@@ -22,48 +25,40 @@ function Spalte({
   return (
     <div className="flex min-w-0 flex-1 flex-col">
       <span className="mx-auto mb-1 rounded-sm bg-[#ffd400] px-2 font-mono text-sm font-bold text-black">{g.code}</span>
-      <div className={cn('flex flex-col gap-1 rounded-lg border-4 p-1', rot ? 'border-[#c8201e]' : 'border-[#232323]')}>
+      <div
+        className={cn('flex flex-col gap-0.5 rounded-md border-4 p-0.5', rot ? 'border-[#c8201e]' : 'border-[#232323]')}
+      >
         {g.ebenen.map((e) => (
           <div
             key={e.buchstabe}
-            className="flex gap-1"
-            style={{ minHeight: Math.max(e.art === 'schublade' ? 34 : 52, (e.y[1] - e.y[0]) * PX_PRO_M) }}
+            className="flex gap-0.5"
+            style={{ minHeight: Math.max(e.art === 'schublade' ? 22 : 28, (e.y[1] - e.y[0]) * PX_PRO_M) }}
           >
             {Array.from({ length: e.faecher }, (_, i) => {
               const code = `${g.code}${e.buchstabe}${String(i + 1)}`
-              const z = inhalt.get(code) ?? []
+              const n = inhalt.get(code)?.length ?? 0
               const an = code === gewaehlt
               return (
                 <button
                   key={code}
                   type="button"
-                  aria-label={t('lagerSeite.fachKnopf', { platz: code, count: z.length })}
+                  aria-label={t('lagerSeite.fachKnopf', { platz: code, count: n })}
                   aria-pressed={an}
+                  title={code}
                   className={cn(
-                    'flex min-w-0 flex-1 flex-col items-start gap-0.5 rounded-md border px-1.5 py-1 text-left transition-colors',
+                    'flex min-w-0 flex-1 items-center justify-between gap-1 rounded px-1.5 text-left transition-colors',
                     an
-                      ? 'border-primary bg-primary/15 ring-primary ring-2'
-                      : z.length
-                        ? 'bg-surface hover:border-primary'
-                        : 'bg-surface-2/40 text-muted-foreground hover:border-primary border-dashed',
+                      ? 'bg-primary text-primary-foreground'
+                      : n
+                        ? 'bg-surface-2 hover:bg-primary/20'
+                        : 'text-muted-foreground hover:bg-primary/10 border border-dashed',
                   )}
                   onClick={() => {
                     onWahl(code)
                   }}
                 >
-                  <span className="flex w-full items-baseline justify-between gap-1">
-                    <span className="font-mono text-xs font-bold">{code}</span>
-                    {z.length > 0 && <span className="zahlen text-muted-foreground text-xs">{z.length}</span>}
-                  </span>
-                  {e.art !== 'schublade' &&
-                    z.slice(0, 2).map((a) => (
-                      <span key={a.id} className="w-full truncate text-xs leading-tight">
-                        {a.artikel}
-                      </span>
-                    ))}
-                  {e.art !== 'schublade' && z.length > 2 && (
-                    <span className="text-muted-foreground text-xs">+{z.length - 2}</span>
-                  )}
+                  <span className="font-mono text-xs font-semibold">{e.buchstabe + String(i + 1)}</span>
+                  {n > 0 && <span className="zahlen text-xs font-semibold">{n}</span>}
                 </button>
               )
             })}
@@ -75,30 +70,69 @@ function Spalte({
 }
 
 /**
- * Regalplan von vorne (Chris 07.12.2026: «das geht besser»): das gewählte Gestell wie auf dem Foto, Ebenen von oben,
- * jedes Fach als Feld mit Code, Anzahl und den ersten Artikeln. Beim Würfelregal alle vier Spalten K1–K4 nebeneinander,
- * weil sie ein Möbel sind. Klick aufs Feld zeigt das Fach in Bild und Liste.
+ * Regalplan von vorne (Chris 07.12.2026: «die Darstellung ist katastrophal» → schlank): die Gestelle der Gruppe
+ * (K1–K4 oder K5–K7) nebeneinander, Ebenen von oben, jedes Fach nur mit Ebene/Nummer und Anzahl Artikel. Klick aufs
+ * Fach zeigt darunter seinen Inhalt mit vollem Namen und Menge.
  */
 export function LagerRegalplan({
   gestell,
   inhalt,
   gewaehlt,
   onWahl,
+  onArtikel,
 }: {
   gestell: string
   /** Artikel je Fach-Code. */
   inhalt: Map<string, LagerZeile[]>
   gewaehlt: string | null
   onWahl: (code: string) => void
+  onArtikel: (z: LagerZeile) => void
 }) {
-  const g = GESTELLE.find((x) => x.code === gestell)
-  if (!g) return null
+  const { t } = useTranslation()
+  const sprache = useUi((z) => z.sprache)
   const spalten = gestellGruppe(gestell)
+  if (!spalten.length) return null
+  const fach = gewaehlt ? ZONEN.find((z) => z.code === gewaehlt && z.fach) : undefined
+  const artikel = fach ? (inhalt.get(fach.code) ?? []) : []
   return (
-    <div className="flex gap-1.5">
-      {spalten.map((s) => (
-        <Spalte key={s.code} g={s} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={onWahl} />
-      ))}
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-1">
+        {spalten.map((s) => (
+          <Spalte key={s.code} g={s} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={onWahl} />
+        ))}
+      </div>
+      {fach ? (
+        <section className="flex flex-col gap-1">
+          <h3 className="text-sm font-semibold">
+            <span className="text-primary font-mono">{fach.code}</span>{' '}
+            <span className="text-muted-foreground font-normal">{fach.text[sprache]}</span>
+          </h3>
+          {artikel.length === 0 ? (
+            <p className="text-muted-foreground text-sm">{t('lagerSeite.fachLeer')}</p>
+          ) : (
+            <ul className="divide-y rounded-lg border">
+              {artikel.map((a) => (
+                <li key={a.id}>
+                  <button
+                    type="button"
+                    className="hover:bg-surface-2 flex w-full items-start justify-between gap-3 px-2.5 py-1.5 text-left"
+                    onClick={() => {
+                      onArtikel(a)
+                    }}
+                  >
+                    <span className="text-sm">{a.artikel}</span>
+                    <span className="zahlen text-sm font-semibold whitespace-nowrap">
+                      {formatMenge(a.menge)} <span className="text-muted-foreground font-normal">{a.einheit}</span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : (
+        <p className="text-muted-foreground text-sm">{t('lagerSeite.fachWaehlen')}</p>
+      )}
     </div>
   )
 }

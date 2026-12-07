@@ -13,7 +13,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Die Liste zeigt je Platz eine Karte mit den Artikeln, Bestand und «frei»; der Code zeigt das Fach im Bild. Die Kabelwand heisst jetzt KW1–KW5.
 - Suche versteht Tippfehler, Mehrzahl, Masse («6x80» = «6,0 x 80 mm»), Kürzel («wr», «tk») und Platz-Codes; Treffer stehen auch neben dem Bild.
 - Oben Lagerwert, unter Mindestmenge, reserviert und ohne EKP (Klick filtert), dazu «Inventur» und «Nachbestellen». Beim Artikel EKP und Mindestmenge eintragen, in der Liste EKP und Wert.
-- Übersicht: K1–K4 (Würfelregal) und K5–K7 (rote Gestelle) je als ein Möbel. Schienen S1 oben bis S7 unten, bis vorne im Raum; die Kabelwand KW1–KW5 hängt vorne am Regal UK + WR.
+- Übersicht: K1–K4 (Würfelregal) und K5–K7 (rote Gestelle) je als ein Möbel. Schienen S1 oben bis S7 unten, bis vorne im Raum; die Kabelwand KW1–KW5 kommt auf eine Holzwand vorne am Regal UK + WR (Seite zum Tor).
 - Neuer Reiter «Verlauf»: alle Lagerbewegungen nach Tag mit Menge, Projekt und Kurzzeichen; pro Artikel über das Uhr-Symbol.
 
 ## 1.3.33

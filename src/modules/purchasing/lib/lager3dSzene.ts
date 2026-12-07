@@ -92,13 +92,13 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   kiste(-0.15, 0.6, 0, H, -0.15, 0, wand)
   kiste(3.6, W + 0.15, 0, H, -0.15, 0, wand)
 
-  // Kabelwand KW1–KW5: Ringe vorne am Regal UK + WR, zur Gangseite.
+  // Kabelwand KW1–KW5: Holzwand an der Stirnseite des Regals UK + WR (Richtung Tor), Kabelrollen davor.
+  kiste(2.93, 4, 0, 2.25, 0.46, 0.5, stoff(0xc19a6b, { roughness: 0.9 }))
   for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('KW')).entries()) {
     const dm = (z.ort.d[0] + z.ort.d[1]) / 2
     for (let r = 0; r < 3; r++) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 10, 28), stoff(FARBE.kabel[(i + r) % 3] ?? 0))
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.03, 10, 24), stoff(FARBE.kabel[(i + r) % 3] ?? 0))
       ring.position.copy(P((z.ort.x[0] + z.ort.x[1]) / 2, 0.43 + r * 0.55, dm))
-      ring.rotation.y = Math.PI / 2
       szene.add(ring)
       teile.set(z.code, [...(teile.get(z.code) ?? []), ring])
     }

@@ -217,7 +217,7 @@ export default function LagerSeite() {
   const seitenteil = imGestell ? (
     <div className="flex flex-col gap-3">
       <div className="bg-surface sticky -top-3 z-10 -mx-3 -mt-3 border-b px-3 py-2">{unterschrift}</div>
-      <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} />
+      <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} onArtikel={setBuchen} />
     </div>
   ) : gewaehlt ? (
     unterschrift

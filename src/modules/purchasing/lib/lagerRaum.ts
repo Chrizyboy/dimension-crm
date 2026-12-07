@@ -49,9 +49,9 @@ function reihe(
   }))
 }
 
-/** Kabelwand vorne am Regal UK + WR, zur Gangseite (Chris 07.12.2026), fünf Spalten ab Regalanfang. */
-const KW = 0.3
-const KW_START = 0.55
+/** Kabelwand an der Stirnseite des Regals UK + WR Richtung Tor, auf einer Holzwand (Chris 07.12.2026). */
+const KW = (3.98 - 2.95) / 5
+const KW_START = 2.95
 const UEBEN = [0.08, 0.55, 1.0, 1.42, 1.84]
 
 const ART_DE: Record<FachArt, string> = { brett: 'Ebene', schublade: 'Schublade', schrank: 'Schrank', wuerfel: 'Fach' }
@@ -85,10 +85,10 @@ export const ZONEN: readonly Zone[] = [
     5,
     'kabel',
     (i) => ({
-      de: `Kabelwand vorne am Regal UK + WR, Spalte ${String(i)}`,
-      fr: `Mur à câbles devant l’étagère SC + OND, colonne ${String(i)}`,
+      de: `Kabelwand (Holzwand) vorne am Regal UK + WR, Spalte ${String(i)} von links`,
+      fr: `Mur à câbles (paroi en bois) devant l’étagère SC + OND, colonne ${String(i)} depuis la gauche`,
     }),
-    (i) => q(2.6, 2.92, 0.2, 2.1, KW_START + i * KW, KW_START + (i + 1) * KW),
+    (i) => q(KW_START + i * KW, KW_START + (i + 1) * KW, 0.2, 2.1, 0.22, 0.46),
   ),
   ...reihe(
     'S',

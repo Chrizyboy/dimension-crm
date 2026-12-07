@@ -53,8 +53,10 @@ export function beschrifte(
       const zu = z.fach.art === 'schublade' || z.fach.art === 'schrank'
       breite = 0.1
       wo = zu ? pos(x[0] + 0.09, my, d[0] - 0.02) : pos(x[0] + 0.065, y[0] + 0.03, d[0] - 0.01)
-    } else if (z.code.startsWith('KW')) wo = pos(mx, 2.05, md)
-    else if (z.code.startsWith('S')) wo = pos(0.62, my, d[0] + 0.15)
+    } else if (z.code.startsWith('KW')) {
+      breite = 0.17
+      wo = pos(mx, 2.05, md)
+    } else if (z.code.startsWith('S')) wo = pos(0.62, my, d[0] + 0.15)
     else if (z.code.startsWith('U')) wo = pos(x[0] - 0.08, y[0] + 0.2, d[0] + 1.75)
     else wo = pos(mx, y[1] + 0.12, md)
     const e = etikett(z.code, wo, { breite })
