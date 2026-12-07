@@ -92,30 +92,31 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   kiste(-0.15, 0.6, 0, H, -0.15, 0, wand)
   kiste(3.6, W + 0.15, 0, H, -0.15, 0, wand)
 
-  // Kabelwand KW1–KW5: Ringe an der linken Wand.
+  // Kabelwand KW1–KW5: Ringe vorne am Regal UK + WR, zur Gangseite.
   for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('KW')).entries()) {
     const dm = (z.ort.d[0] + z.ort.d[1]) / 2
     for (let r = 0; r < 3; r++) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.045, 10, 28), stoff(FARBE.kabel[(i + r) % 3] ?? 0))
-      ring.position.copy(P(0.14, 0.43 + r * 0.55, dm))
+      ring.position.copy(P((z.ort.x[0] + z.ort.x[1]) / 2, 0.43 + r * 0.55, dm))
       ring.rotation.y = Math.PI / 2
       szene.add(ring)
       teile.set(z.code, [...(teile.get(z.code) ?? []), ring])
     }
   }
   // Schienenregal S1–S7: Kragarme mit Schienen.
-  for (const d of [1.7, 2.75, 3.8, 4.85, 5.85]) kiste(0, 0.1, 0, 2.15, d - 0.05, d + 0.05, stoff(FARBE.regal))
+  // Schienen gehen bis vorne in den Raum (Chris 07.12.2026), S1 oben, S7 unten.
+  const KRAGARME = [0.3, 1.4, 2.5, 3.6, 4.7, 5.85]
+  for (const d of KRAGARME) kiste(0, 0.1, 0, 2.15, d - 0.05, d + 0.05, stoff(FARBE.regal))
   for (const z of ZONEN.filter((z) => z.code.startsWith('S'))) {
     const y = z.ort.y[0] + 0.02
-    for (const d of [1.7, 2.75, 3.8, 4.85, 5.85])
-      kiste(0.1, 0.5, y - 0.02, y + 0.02, d - 0.03, d + 0.03, stoff(FARBE.regal), z.code)
+    for (const d of KRAGARME) kiste(0.1, 0.5, y - 0.02, y + 0.02, d - 0.03, d + 0.03, stoff(FARBE.regal), z.code)
     for (let k = 0; k < 3; k++)
       kiste(
         0.13 + k * 0.11,
         0.21 + k * 0.11,
         y + 0.02,
         y + 0.08,
-        1.65,
+        0.12,
         5.9,
         stoff(FARBE.alu, { metalness: 0.15 }),
         z.code,

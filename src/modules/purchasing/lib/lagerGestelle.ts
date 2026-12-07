@@ -103,3 +103,18 @@ export const GESTELLE: readonly Gestell[] = [
     e('K', 0.03, 0.28),
   ]),
 ]
+
+/**
+ * Gestelle, die als ein Möbel zusammen gezeigt werden (Chris 07.12.2026): das Würfelregal K1–K4 und die roten
+ * Gestelle K5–K7. Für einen Gestell-Code die ganze Gruppe, sonst leer.
+ */
+export function gestellGruppe(code: string | null | undefined): readonly Gestell[] {
+  const art = GESTELLE.find((g) => g.code === code)?.art
+  return art ? GESTELLE.filter((g) => g.art === art) : []
+}
+
+/** Name der Gruppe wie «K5–K7»; ohne Gruppe der Code selbst. */
+export function gruppenName(code: string): string {
+  const g = gestellGruppe(code)
+  return g.length > 1 ? `${g[0]?.code ?? ''}–${g.at(-1)?.code ?? ''}` : code
+}

@@ -17,7 +17,7 @@ import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import { anfrage, guete } from '../lib/lagerSuche'
 import { nachbestellen } from '../services/lager'
-import { GESTELLE } from '../lib/lagerGestelle'
+import { GESTELLE, gestellGruppe } from '../lib/lagerGestelle'
 import { gestellVon, zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
 import type { LagerZeile } from '../types'
@@ -33,7 +33,6 @@ import { LagerUebersicht } from './LagerUebersicht'
 import { LagerVerlauf } from './LagerVerlauf'
 
 const Lager3dAnsicht = lazy(() => import('./Lager3dAnsicht'))
-const WUERFEL = GESTELLE.filter((g) => g.art === 'wuerfel').map((g) => g.code)
 
 /**
  * Seite «Lager» mit eigenem Eintrag in der Seitenleiste (Chris 01.12.2026: «zu kompliziert und zu versteckt»):
@@ -44,12 +43,21 @@ const WUERFEL = GESTELLE.filter((g) => g.art === 'wuerfel').map((g) => g.code)
  * Ansicht»): Fach anklicken zeigt seinen Inhalt, die Suche lässt die Fächer der Treffer leuchten, der Platz in der
  * Liste zeigt das Fach im Bild, ein leeres Fach bietet «Hier einlagern».
  */
+/** Zonen zur Wahl; eine Gestell-Gruppe (K1–K4, K5–K7) zeigt alle ihre Fächer. */
+function auswahlVon(gewaehlt: string | null): string[] {
+  if (!gewaehlt) return []
+  const gruppe = gestellGruppe(gewaehlt).map((g) => g.code)
+  if (gruppe.length) return ZONEN.filter((z) => gruppe.includes(z.fach?.gestell ?? '')).map((z) => z.code)
+  return zonenAusPlatz(gewaehlt)
+}
+
 export default function LagerSeite() {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
   const lager = useLager()
   const lagerort = (useLagerorte().data ?? [])[0]
   const bereiche = useAuswahl('lagerbereich')
+  const bereichText = bereiche.text
   const preise = hatRecht(
     useAnmeldung((z) => z.ich),
     'preise',
@@ -91,12 +99,7 @@ export default function LagerSeite() {
   const s = suche.trim().toLowerCase()
   // Gewählt ist ein Gestell («K7», alle Fächer darin), ein Fach («K7A1») oder eine andere Zone («U3»).
   // Das Würfelregal K1–K4 ist ein Möbel: wer eine Spalte wählt, sieht alle vier.
-  const auswahl = useMemo(() => {
-    if (!gewaehlt) return []
-    if (GESTELLE.find((g) => g.code === gewaehlt)?.art === 'wuerfel')
-      return ZONEN.filter((z) => WUERFEL.includes(z.fach?.gestell ?? '')).map((z) => z.code)
-    return zonenAusPlatz(gewaehlt)
-  }, [gewaehlt])
+  const auswahl = useMemo(() => auswahlVon(gewaehlt), [gewaehlt])
   const gestell = GESTELLE.some((g) => g.code === gewaehlt)
   const imGestell = gestellVon(gewaehlt)
   // Intelligente Suche (Tippfehler, Mehrzahl, Masse, Kürzel, Platz-Code), Treffer nach Güte.
@@ -121,14 +124,14 @@ export default function LagerSeite() {
           artikel: z.artikel,
           nummer: z.artikelnummer,
           platz: z.lagerplatz,
-          weiteres: `${z.bereich ? bereiche.text(z.bereich) : ''} ${ort} ${z.notiz ?? ''} ${z.kategorie}`,
+          weiteres: `${z.bereich ? bereichText(z.bereich) : ''} ${ort} ${z.notiz ?? ''} ${z.kategorie}`,
         })
         return { z, g }
       })
       .filter((x) => x.g > 0)
       .sort((x, y) => y.g - x.g)
       .map((x) => x.z)
-  }, [alle, suche, bereich, filter, gewaehlt, auswahl, zonen, sprache, bereiche])
+  }, [alle, suche, bereich, filter, gewaehlt, auswahl, zonen, sprache, bereichText])
   const bereichZonen = bereich ? ZONEN.filter((z) => z.bereich === bereich).map((z) => z.code) : []
   const leuchten = gewaehlt
     ? auswahl
@@ -163,7 +166,7 @@ export default function LagerSeite() {
     }
     setBereich(null)
     const fachVon = ZONEN.find((z) => z.code === code)?.fach?.gestell
-    const gleich = (a: string | null, b: string) => a === b || (WUERFEL.includes(a ?? '') && WUERFEL.includes(b))
+    const gleich = (a: string | null, b: string) => gestellGruppe(a).some((g) => g.code === b)
     setGewaehlt((g) => (fachVon && !gleich(gestellVon(g), fachVon) ? fachVon : code))
   }
   function zeigeImBild(code: string) {

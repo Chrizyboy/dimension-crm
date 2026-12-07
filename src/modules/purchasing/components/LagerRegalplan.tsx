@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import { GESTELLE, type Gestell } from '../lib/lagerGestelle'
+import { GESTELLE, type Gestell, gestellGruppe } from '../lib/lagerGestelle'
 import type { LagerZeile } from '../types'
 
 /** Zeilenhöhe je Meter Gestell, damit Schubladen schmal und grosse Fächer hoch bleiben. */
@@ -93,7 +93,7 @@ export function LagerRegalplan({
 }) {
   const g = GESTELLE.find((x) => x.code === gestell)
   if (!g) return null
-  const spalten = g.art === 'wuerfel' ? GESTELLE.filter((x) => x.art === 'wuerfel') : [g]
+  const spalten = gestellGruppe(gestell)
   return (
     <div className="flex gap-1.5">
       {spalten.map((s) => (

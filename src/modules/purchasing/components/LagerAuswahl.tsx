@@ -2,13 +2,8 @@ import { ArrowLeft, PackagePlus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { useUi } from '@/stores/ui'
-import { GESTELLE } from '../lib/lagerGestelle'
+import { GESTELLE, gruppenName } from '../lib/lagerGestelle'
 import { ZONEN } from '../lib/lagerRaum'
-
-const WUERFEL = (() => {
-  const w = GESTELLE.filter((g) => g.art === 'wuerfel')
-  return `${w[0]?.code ?? ''}–${w.at(-1)?.code ?? ''}`
-})()
 
 /**
  * Was unter dem 3D-Bild steht (Chris 07.12.2026: «ich klicke auf das rote Gestell, dann kommt das Rote, dann klicke
@@ -54,7 +49,7 @@ export function LagerAuswahl({
     return (
       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <span>
-          <span className="text-primary font-semibold">{gestell.art === 'wuerfel' ? WUERFEL : gestell.code}</span> ·{' '}
+          <span className="text-primary font-semibold">{gruppenName(gestell.code)}</span> ·{' '}
           {t(gestell.art === 'wuerfel' ? 'lagerSeite.gestellWuerfel' : 'lagerSeite.gestellRot')} ·{' '}
           <span className="text-muted-foreground">{t('lagerSeite.fachWaehlen')}</span>
         </span>
@@ -76,7 +71,7 @@ export function LagerAuswahl({
             }}
           >
             <ArrowLeft />
-            {GESTELLE.find((x) => x.code === g)?.art === 'wuerfel' ? WUERFEL : g}
+            {gruppenName(g)}
           </Button>
         )}
         <span>

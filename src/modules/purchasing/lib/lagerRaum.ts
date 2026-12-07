@@ -49,7 +49,9 @@ function reihe(
   }))
 }
 
-const KW = (1.6 - 0.1) / 5
+/** Kabelwand vorne am Regal UK + WR, zur Gangseite (Chris 07.12.2026), fünf Spalten ab Regalanfang. */
+const KW = 0.3
+const KW_START = 0.55
 const UEBEN = [0.08, 0.55, 1.0, 1.42, 1.84]
 
 const ART_DE: Record<FachArt, string> = { brett: 'Ebene', schublade: 'Schublade', schrank: 'Schrank', wuerfel: 'Fach' }
@@ -83,20 +85,20 @@ export const ZONEN: readonly Zone[] = [
     5,
     'kabel',
     (i) => ({
-      de: `Kabelwand vorne links, Spalte ${String(i)}`,
-      fr: `Mur à câbles devant à gauche, colonne ${String(i)}`,
+      de: `Kabelwand vorne am Regal UK + WR, Spalte ${String(i)}`,
+      fr: `Mur à câbles devant l’étagère SC + OND, colonne ${String(i)}`,
     }),
-    (i) => q(0, 0.32, 0.2, 2.1, 0.1 + i * KW, 0.1 + (i + 1) * KW),
+    (i) => q(2.6, 2.92, 0.2, 2.1, KW_START + i * KW, KW_START + (i + 1) * KW),
   ),
   ...reihe(
     'S',
     7,
     'schienen',
     (i) => ({
-      de: `Schienenregal links, Ebene ${String(i)} von unten`,
-      fr: `Étagère à rails à gauche, niveau ${String(i)} depuis le bas`,
+      de: `Schienenregal links, Ebene ${String(i)} von oben`,
+      fr: `Étagère à rails à gauche, niveau ${String(i)} depuis le haut`,
     }),
-    (i) => q(0.08, 0.54, 0.18 + i * 0.3, 0.46 + i * 0.3, 1.6, 5.93),
+    (i) => q(0.08, 0.54, 0.18 + (6 - i) * 0.3, 0.46 + (6 - i) * 0.3, 0.1, 5.93),
   ),
   {
     code: 'M1',

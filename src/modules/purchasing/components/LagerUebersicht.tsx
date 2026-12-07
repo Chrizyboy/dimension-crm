@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
-import { GESTELLE } from '../lib/lagerGestelle'
+import { GESTELLE, gruppenName } from '../lib/lagerGestelle'
 
 /** Eine Kachel: Gestell (wählt es) oder Bereich (filtert). */
 interface Kachel {
@@ -35,24 +35,19 @@ export function LagerUebersicht({
   onBereich: (b: string) => void
 }) {
   const { t } = useTranslation()
-  const wuerfel = GESTELLE.filter((g) => g.art === 'wuerfel')
   const kacheln: Kachel[] = [
-    {
-      schluessel: wuerfel[0]?.code ?? 'K1',
-      titel: `${wuerfel[0]?.code ?? ''}–${wuerfel.at(-1)?.code ?? ''}`,
-      text: t('lagerSeite.gestellWuerfelKurz'),
-      anzahl: wuerfel.reduce((n, g) => n + anzahlGestell(g.code), 0),
-      art: 'gestell',
-      farbe: 'border-l-[#232323]',
-    },
-    ...GESTELLE.filter((g) => g.art === 'regal').map((g): Kachel => ({
-      schluessel: g.code,
-      titel: g.code,
-      text: t('lagerSeite.gestellRotKurz'),
-      anzahl: anzahlGestell(g.code),
-      art: 'gestell',
-      farbe: 'border-l-[#c8201e]',
-    })),
+    ...(['wuerfel', 'regal'] as const).map((art): Kachel => {
+      const gruppe = GESTELLE.filter((g) => g.art === art)
+      const erstes = gruppe[0]?.code ?? ''
+      return {
+        schluessel: erstes,
+        titel: gruppenName(erstes),
+        text: t(art === 'wuerfel' ? 'lagerSeite.gestellWuerfelKurz' : 'lagerSeite.gestellRotKurz'),
+        anzahl: gruppe.reduce((n, g) => n + anzahlGestell(g.code), 0),
+        art: 'gestell',
+        farbe: art === 'wuerfel' ? 'border-l-[#232323]' : 'border-l-[#c8201e]',
+      }
+    }),
     ...bereiche
       .filter((b) => b !== 'kleinteile')
       .map((b): Kachel => ({
