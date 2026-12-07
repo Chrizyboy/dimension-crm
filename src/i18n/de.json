@@ -13431,7 +13431,7 @@
     "reserviert": "{{menge}} {{einheit}} für Projekte reserviert",
     "laedt": "Lager wird geladen …",
     "hilfe3d": "Fach anklicken · ziehen dreht · Rad zoomt",
-    "hinweis3d": "Fach im Bild anklicken zeigt, was drin ist. Die Suche lässt die Fächer der Treffer leuchten.",
+    "hinweis3d": "Gestell oder Platz im Bild anklicken: erst kommt das Gestell, dann das Fach mit seinem Inhalt. Die Suche lässt die Fächer der Treffer leuchten.",
     "artikelImFach_one": "{{count}} Artikel",
     "artikelImFach_other": "{{count}} Artikel",
     "hierEinlagern": "Hier einlagern",
@@ -13439,7 +13439,15 @@
     "leuchten_one": "{{count}} Platz leuchtet im Bild.",
     "leuchten_other": "{{count}} Plätze leuchten im Bild.",
     "fachLeer": "Hier liegt noch nichts. Mit «Hier einlagern» einen Artikel einräumen.",
-    "imBildZeigen": "Platz {{platz}} im Bild zeigen"
+    "imBildZeigen": "Platz {{platz}} im Bild zeigen",
+    "gestellWuerfel": "Schwarzes Würfelregal, Fächer A–D von oben",
+    "gestellRot": "Rotes Gestell, Ebenen von oben",
+    "fachWaehlen": "Fach im Bild oder hier wählen",
+    "spalteArtikel": "Artikel",
+    "spalteBestand": "Bestand",
+    "spalteFrei": "Frei",
+    "spalteEtikett": "Etikett",
+    "ohnePlatz": "Ohne Platz"
   },
   "kette": {
     "titel": "Zusammenhang des Auftrags",

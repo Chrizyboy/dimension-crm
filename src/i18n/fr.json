@@ -13431,7 +13431,7 @@
     "reserviert": "{{menge}} {{einheit}} réservé(s) pour des projets",
     "laedt": "Chargement du stock …",
     "hilfe3d": "Cliquer une case · glisser pour tourner · molette pour zoomer",
-    "hinweis3d": "Cliquer une case dans l’image montre son contenu. La recherche fait briller les cases des résultats.",
+    "hinweis3d": "Cliquer une étagère ou un emplacement dans l’image : d’abord l’étagère, puis la case avec son contenu. La recherche fait briller les cases des résultats.",
     "artikelImFach_one": "{{count}} article",
     "artikelImFach_other": "{{count}} articles",
     "hierEinlagern": "Ranger ici",
@@ -13439,7 +13439,15 @@
     "leuchten_one": "{{count}} emplacement brille dans l’image.",
     "leuchten_other": "{{count}} emplacements brillent dans l’image.",
     "fachLeer": "Rien ici pour l’instant. «Ranger ici» pour y mettre un article.",
-    "imBildZeigen": "Montrer l’emplacement {{platz}} dans l’image"
+    "imBildZeigen": "Montrer l’emplacement {{platz}} dans l’image",
+    "gestellWuerfel": "Étagère cubes noire, cases A–D depuis le haut",
+    "gestellRot": "Étagère rouge, niveaux depuis le haut",
+    "fachWaehlen": "Choisir une case dans l’image ou ici",
+    "spalteArtikel": "Article",
+    "spalteBestand": "Stock",
+    "spalteFrei": "Libre",
+    "spalteEtikett": "Étiquette",
+    "ohnePlatz": "Sans emplacement"
   },
   "kette": {
     "titel": "Lien de la commande",

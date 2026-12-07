@@ -1,5 +1,5 @@
 import { GESTELLE } from './lagerGestelle'
-import { zielImLager, zonenAusPlatz, ZONEN } from './lagerRaum'
+import { gestellVon, zielImLager, zonenAusPlatz, ZONEN } from './lagerRaum'
 
 it('erkennt den Code am Anfang des freien Platzes', () => {
   expect(zonenAusPlatz('U3')).toEqual(['U3'])
@@ -48,4 +48,12 @@ it('Gestelle stehen im Raum und überlappen nicht', () => {
     const n = GESTELLE[i + 1]
     if (n) expect(n.x[0]).toBeGreaterThanOrEqual(g.x[1] - 1e-9)
   }
+})
+
+it('kennt das Gestell einer Wahl', () => {
+  expect(gestellVon('K7')).toBe('K7')
+  expect(gestellVon('K7A1')).toBe('K7')
+  expect(gestellVon('U3')).toBeNull()
+  expect(gestellVon(null)).toBeNull()
+  expect(zonenAusPlatz('K7').length).toBeGreaterThan(5)
 })

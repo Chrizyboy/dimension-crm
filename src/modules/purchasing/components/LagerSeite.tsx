@@ -1,4 +1,4 @@
-import { FileUp, PackagePlus, Plus, Warehouse, X } from 'lucide-react'
+import { FileUp, Plus, Warehouse } from 'lucide-react'
 import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
@@ -12,10 +12,12 @@ import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
 import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
-import { zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
+import { GESTELLE } from '../lib/lagerGestelle'
+import { gestellVon, zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
 import type { LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
+import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
 import { LagerListe } from './LagerListe'
@@ -62,19 +64,42 @@ export default function LagerSeite() {
     ],
     [alle, zonen],
   )
+  const anzahl = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const z of alle) {
+      const c = zonen.get(z.id)
+      if (c?.length === 1 && c[0]) m.set(c[0], (m.get(c[0]) ?? 0) + 1)
+    }
+    return m
+  }, [alle, zonen])
   const s = suche.trim().toLowerCase()
+  // Gewählt ist ein Gestell («K7», alle Fächer darin), ein Fach («K7A1») oder eine andere Zone («U3»).
+  const auswahl = useMemo(() => (gewaehlt ? zonenAusPlatz(gewaehlt) : []), [gewaehlt])
+  const gestell = GESTELLE.some((g) => g.code === gewaehlt)
   const treffer = useMemo(
     () =>
       alle.filter(
         (z) =>
           (!s || `${z.artikel} ${z.artikelnummer ?? ''} ${z.lagerplatz ?? ''}`.toLowerCase().includes(s)) &&
-          (!gewaehlt || (zonen.get(z.id) ?? []).includes(gewaehlt)),
+          (!gewaehlt || (zonen.get(z.id) ?? []).some((c) => auswahl.includes(c))),
       ),
-    [alle, s, gewaehlt, zonen],
+    [alle, s, gewaehlt, auswahl, zonen],
   )
-  const leuchten = gewaehlt ? [gewaehlt] : s ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))] : []
-  const zone = gewaehlt ? ZONEN.find((z) => z.code === gewaehlt) : null
+  const leuchten = gewaehlt ? auswahl : s ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))] : []
+  const platzText = (code: string) => {
+    const z = ZONEN.find((x) => x.code === code)
+    return z ? z.text[sprache] : null
+  }
 
+  /** Klick im Bild: erst das Gestell, im Gestell das Fach; ins Leere eine Stufe zurück. */
+  function waehleImBild(code: string | null) {
+    if (!code) {
+      setGewaehlt((g) => (g && !GESTELLE.some((x) => x.code === g) ? gestellVon(g) : null))
+      return
+    }
+    const fachVon = ZONEN.find((z) => z.code === code)?.fach?.gestell
+    setGewaehlt((g) => (fachVon && gestellVon(g) !== fachVon ? fachVon : code))
+  }
   function zeigeImBild(code: string) {
     setGewaehlt(code)
     bild.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
@@ -97,38 +122,16 @@ export default function LagerSeite() {
     </Button>
   )
 
-  const unterschrift = zone ? (
-    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span>
-        <span className="text-primary font-semibold">{zone.code}</span> · {zone.text[sprache]} ·{' '}
-        {t('lagerSeite.artikelImFach', { count: treffer.length })}
-      </span>
-      <Button
-        size="sm"
-        variant="secondary"
-        disabled={!lagerort}
-        onClick={() => {
-          einlagern(zone.code, zone.bereich)
-        }}
-      >
-        <PackagePlus />
-        {t('lagerSeite.hierEinlagern')}
-      </Button>
-      <Button
-        size="sm"
-        variant="ghost"
-        onClick={() => {
-          setGewaehlt(null)
-        }}
-      >
-        <X />
-        {t('lagerSeite.auswahlAufheben')}
-      </Button>
-    </span>
-  ) : (
-    <span className="text-muted-foreground">
-      {s ? t('lagerSeite.leuchten', { count: leuchten.length }) : t('lagerSeite.hinweis3d')}
-    </span>
+  const unterschrift = (
+    <LagerAuswahl
+      gewaehlt={gewaehlt}
+      anzahl={anzahl}
+      suche={!!s}
+      leuchten={leuchten.length}
+      kannBuchen={!!lagerort}
+      onWahl={setGewaehlt}
+      onEinlagern={einlagern}
+    />
   )
 
   return (
@@ -191,15 +194,16 @@ export default function LagerSeite() {
                   setSuche(e.target.value)
                 }}
               />
-              <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,6fr)]">
+              <div className="flex flex-col gap-4">
                 {LAGER_PLANUNG && (
-                  <div ref={bild} className="scroll-mt-4 lg:sticky lg:top-4">
+                  <div ref={bild} className="scroll-mt-4">
                     <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl border sm:h-96" />}>
                       <Lager3dAnsicht
                         codes={leuchten}
+                        leise={gestell}
                         belegt={belegt}
-                        onWahl={setGewaehlt}
-                        className="h-72 sm:h-96 lg:h-[calc(100vh-19rem)] lg:min-h-96"
+                        onWahl={waehleImBild}
+                        className="h-72 sm:h-96 lg:h-[28rem]"
                       >
                         {unterschrift}
                       </Lager3dAnsicht>
@@ -220,6 +224,7 @@ export default function LagerSeite() {
                       gewaehlt={gewaehlt}
                       bereichText={bereiche.text}
                       bereichReihenfolge={bereiche.werte.map((b) => b.schluessel)}
+                      platzText={platzText}
                       onBuchen={setBuchen}
                       onZeigen={zeigeImBild}
                     />

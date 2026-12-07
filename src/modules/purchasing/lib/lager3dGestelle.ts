@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { etikett } from './lager3dEtiketten'
 import { GESTELLE } from './lagerGestelle'
 import type { Zone } from './lagerRaum'
 
@@ -52,32 +53,8 @@ export function baueGestelle(szene: THREE.Scene, z: Zeichner): void {
         }
       }
     }
-    szene.add(schild(g.code, z.pos((x0 + x1) / 2, g.hoehe + 0.09, d0 + 0.01)))
+    szene.add(etikett(g.code, z.pos((x0 + x1) / 2, g.hoehe + 0.09, d0 + 0.01), { breite: 0.24, vorne: true }))
   }
-}
-
-/** Gelbes Schild mit dem Gestell-Code, immer zur Kamera gedreht. */
-function schild(text: string, wo: THREE.Vector3): THREE.Sprite {
-  const c = document.createElement('canvas')
-  c.width = 128
-  c.height = 64
-  const g = c.getContext('2d')
-  if (g) {
-    g.fillStyle = '#ffd400'
-    g.fillRect(0, 0, 128, 64)
-    g.fillStyle = '#111111'
-    g.font = 'bold 40px Arial, sans-serif'
-    g.textAlign = 'center'
-    g.textBaseline = 'middle'
-    g.fillText(text, 64, 34)
-  }
-  const tex = new THREE.CanvasTexture(c)
-  tex.colorSpace = THREE.SRGBColorSpace
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false }))
-  s.scale.set(0.24, 0.12, 1)
-  s.position.copy(wo)
-  s.renderOrder = 10
-  return s
 }
 
 const PACKUNG = [0xe9e4da, 0xd8c3a0, 0xf2f0ea, 0xe7a04a, 0x3a6fb0]

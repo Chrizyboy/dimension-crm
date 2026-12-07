@@ -12,12 +12,15 @@ import { ZONEN } from '../lib/lagerRaum'
  */
 export default function Lager3dAnsicht({
   codes,
+  leise = false,
   belegt,
   onWahl,
   className,
   children,
 }: {
   codes: readonly string[]
+  /** Nur hinfahren, nicht leuchten (ganzes Gestell gewählt). */
+  leise?: boolean
   belegt?: readonly string[]
   onWahl?: (code: string | null) => void
   className?: string
@@ -57,8 +60,8 @@ export default function Lager3dAnsicht({
   }, [voll])
 
   useEffect(() => {
-    szene.current?.zeige(ziel ? ziel.split(',') : [])
-  }, [ziel])
+    szene.current?.zeige(ziel ? ziel.split(',') : [], leise)
+  }, [ziel, leise])
 
   const zone = ueber ? ZONEN.find((z) => z.code === ueber) : null
   return (

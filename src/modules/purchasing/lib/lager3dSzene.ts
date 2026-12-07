@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { beschrifte } from './lager3dEtiketten'
 import { baueGestelle, fuelleFaecher, type Zeichner } from './lager3dGestelle'
 import { RAUM, ZONEN, type Quader } from './lagerRaum'
 
@@ -9,8 +10,8 @@ import { RAUM, ZONEN, type Quader } from './lagerRaum'
  * Auf der Seite «Lager» kann man eine Zone (z. B. Fach «K5E1») anklicken (Chris 07.12.2026).
  */
 export interface LagerSzene {
-  /** Zonen leuchten lassen und hinfahren. */
-  zeige: (codes: readonly string[]) => void
+  /** Zonen leuchten lassen und hinfahren; `leise` fährt nur hin (ganzes Gestell gewählt). */
+  zeige: (codes: readonly string[], leise?: boolean) => void
   /** Fächer mit Ware bekommen Packungen, alle anderen bleiben leer. */
   belege: (codes: readonly string[]) => void
   entsorge: () => void
@@ -143,6 +144,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   const zeichner: Zeichner = { kiste: (...a) => kiste(...a), stoff, pos: P }
   baueGestelle(szene, zeichner)
   let inhalt: THREE.Group | null = null
+  beschrifte(szene, ZONEN, P)
 
   // Leuchtende Hülle je Zone (unsichtbar, bis sie Ziel ist).
   const huellen = new Map<string, THREE.Mesh>()
@@ -172,12 +174,12 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   let fahrt: { p0: THREE.Vector3; t0: THREE.Vector3; p1: THREE.Vector3; t1: THREE.Vector3; ab: number } | null = null
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  function zeige(codes: readonly string[]) {
-    aktiv = codes
+  function zeige(codes: readonly string[], leise = false) {
+    aktiv = leise ? [] : codes
     male()
     for (const [code, liste] of teile)
       for (const m of liste)
-        (m.material as THREE.MeshStandardMaterial).emissive.setHex(codes.includes(code) ? 0x8a3a08 : 0)
+        (m.material as THREE.MeshStandardMaterial).emissive.setHex(aktiv.includes(code) ? 0x8a3a08 : 0)
     const box = new THREE.Box3()
     for (const c of codes) {
       const h = huellen.get(c)
@@ -185,15 +187,16 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     }
     const t1 = box.isEmpty() ? start.ziel.clone() : box.getCenter(new THREE.Vector3())
     // Kamera steht im Raum und schaut aufs Ziel (bei der linken Wand von rechts, beim rechten Regal von links).
-    // Ein einzelnes Fach von nah, grosse Zonen und Bereiche aus dem Raum.
+    // Fach oder Gestell von nah und fast waagrecht, grosse Zonen und Bereiche von oben aus dem Raum.
     const umfang = box.isEmpty() ? 0 : box.getSize(new THREE.Vector3()).length()
-    const abstand = umfang < 1.2 ? Math.max(2.4, umfang * 3) : Math.max(7, umfang * 1.5)
+    const nah = umfang < 2.5
+    const abstand = nah ? Math.max(2.2, umfang * 1.9) : Math.max(7, umfang * 1.5)
     const mitte = new THREE.Vector3(0, 0, 0)
     const blick = new THREE.Vector3(mitte.x - t1.x, 0, mitte.z - t1.z)
     if (blick.lengthSq() < 0.01) blick.set(0.6, 0, 0.8)
     blick
       .normalize()
-      .add(new THREE.Vector3(0, umfang < 1.2 ? 0.35 : 0.9, 0))
+      .add(new THREE.Vector3(0, nah ? 0.3 : 0.9, 0))
       .normalize()
     const p1 = box.isEmpty() ? start.pos.clone() : t1.clone().add(blick.multiplyScalar(abstand))
     if (ruhig) {
@@ -205,13 +208,25 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   // Klick (ohne Ziehen) wählt die Zone unter der Maus; Ziehen dreht weiter wie bisher.
   const strahl = new THREE.Raycaster()
   const zeiger = new THREE.Vector2()
-  const huellListe = [...huellen.values()]
+  // Getroffen wird, was man sieht (Regal, Packung, Palette); die Zone ist die kleinste Hülle um diesen Punkt.
+  // Die unsichtbaren Hüllen selbst zählen nicht, sonst fängt das lange Regal U5 Klicks auf die Gestelle ab.
+  const huellSet = new Set<THREE.Object3D>(huellen.values())
+  const kasten = [...huellen].map(([code, h]) => {
+    const b = new THREE.Box3().setFromObject(h).expandByScalar(0.03)
+    const g = b.getSize(new THREE.Vector3())
+    return { code, b, volumen: g.x * g.y * g.z }
+  })
   const treffer = (ev: PointerEvent): string | null => {
     const r = canvas.getBoundingClientRect()
     zeiger.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1)
     strahl.setFromCamera(zeiger, kamera)
-    const hit = strahl.intersectObjects(huellListe, false)[0]
-    return hit ? (hit.object.userData.code as string) : null
+    const hit = strahl
+      .intersectObjects(szene.children, true)
+      .find((h) => h.object instanceof THREE.Mesh && !huellSet.has(h.object))
+    if (!hit) return null
+    let beste: { code: string; volumen: number } | null = null
+    for (const k of kasten) if (k.b.containsPoint(hit.point) && (!beste || k.volumen < beste.volumen)) beste = k
+    return beste?.code ?? null
   }
   let unten: { x: number; y: number } | null = null
   const runter = (ev: PointerEvent) => {
@@ -278,6 +293,11 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   const beobachter = new ResizeObserver(groesse)
   beobachter.observe(canvas)
   groesse()
+  // Breites Bild (Seite «Lager») näher ran, sonst bleibt der Raum klein in der Mitte.
+  if (kamera.aspect > 1.6) {
+    start.pos.lerp(start.ziel, 0.32)
+    kamera.position.copy(start.pos)
+  }
   let bild = 0
   const schleife = (jetzt: number) => {
     if (fahrt) {

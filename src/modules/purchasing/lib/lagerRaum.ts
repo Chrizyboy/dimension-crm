@@ -181,3 +181,10 @@ export function zielImLager(bereich: string | null | undefined, platz: string | 
   if (!bereich) return []
   return ZONEN.filter((z) => z.bereich === bereich)
 }
+
+/** Gestell-Code («K7»), wenn die Wahl ein Gestell oder ein Fach darin ist. */
+export function gestellVon(code: string | null): string | null {
+  if (!code) return null
+  if (GESTELLE.some((g) => g.code === code)) return code
+  return ZONEN.find((z) => z.code === code)?.fach?.gestell ?? null
+}

@@ -69,3 +69,6 @@ Würfelregals (A–D), K5–K7 rote Gestelle mit Brettern, Schubladen und Schran
 Fach (von links), z. B. «K5E1». Das bisherige Regal «T1–T4» entfällt, die Kabelwand heisst «KW1–KW5» (K war doppelt);
 im Betrieb war noch kein Platz mit K oder T vergeben. Masse aus dem Foto geschätzt, die Steinpaletten E1/E2 stehen
 jetzt vor den Gestellen. Keine Datenbank-Änderung.
+Noch am 07.12.2026 (Chris): alle Plätze im Bild beschriftet (`lib/lager3dEtiketten.ts`), Klick erst aufs Gestell
+(Kamera fährt hin, Fächer als Knöpfe), dann aufs Fach; getroffen wird die sichtbare Geometrie, die Zone ist die kleinste
+Hülle um den Punkt. Liste als Tabelle unter dem Bild, je Platz eine Zwischenzeile.

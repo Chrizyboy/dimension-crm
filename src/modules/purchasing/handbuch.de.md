@@ -67,7 +67,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Artikel einräumen
 
-**Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen**, die Liste nach Bereich und daneben das Lager Bulle in 3D. Ein **Fach im Bild anklicken** zeigt in der Liste, was drin ist; bei einem leeren Fach **Hier einlagern**. Die **Suche** lässt die Fächer der Treffer leuchten, der **Platz** vorne in der Liste zeigt das Fach im Bild, **Alle zeigen** hebt die Auswahl auf. Nachbestellen, Inventur und Mindestmengen stehen weiter im Reiter **Lager** unter Einkauf & Material.
+**Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen**, die Liste nach Bereich und daneben das Lager Bulle in 3D. Alle Plätze sind im Bild beschriftet. Ein **Gestell anklicken** fährt hin und zeigt seine Fächer als Knöpfe mit Anzahl Artikel; ein **Fach anklicken** (im Bild oder als Knopf) zeigt in der Liste, was drin ist, **← K7** geht zurück zum Gestell; bei einem leeren Fach **Hier einlagern**. Die **Suche** lässt die Fächer der Treffer leuchten, der **Platz** vorne in der Liste zeigt das Fach im Bild, **Alle zeigen** hebt die Auswahl auf. Nachbestellen, Inventur und Mindestmengen stehen weiter im Reiter **Lager** unter Einkauf & Material.
 
 1. **Lager** (Seitenleiste) oder Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
 2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild: «U3», bei den Kleinteilen Gestell + Ebene + Fach wie «K5E1» = Gestell K5, Ebene E von oben, Fach 1 von links), mit Recht «Preise» auch den EKP. **Speichern**.
@@ -146,7 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
-- 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: Fach anklicken zeigt den Inhalt, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
+- 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: alle Plätze beschriftet, erst Gestell, dann Fach anklicken zeigt den Inhalt, Liste als Tabelle nach Platz, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
 - 02.12.2026: Reiter **Altes Lager** auf der Seite Lager: die gezählte Liste des alten Lagers, getrennt vom neuen Lager.
 - 01.12.2026: Artikelnummer beim Einbuchen und in der Liste, **Drucksymbol** für das Etikett am Lagerplatz, Stückliste beim Auftrag mit Lagerbestand und Entnahme, **Bestand anpassen** direkt dort.
 - 01.12.2026: **Lager** mit eigenem Eintrag in der Seitenleiste: suchen, **Lager buchen**, Liste nach Bereich. Beim Buchen zeigt eine 3D-Vorschau, wohin der Artikel kommt.
