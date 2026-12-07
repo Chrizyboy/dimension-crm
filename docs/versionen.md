@@ -10,7 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Lager: das Lager Bulle in 3D direkt auf der Seite, mit den Kleinteile-Gestellen K1–K7, alle Plätze beschriftet. Gestell anklicken fährt hin, dann Fach anklicken zeigt, was drin ist; die Suche lässt die Fächer leuchten; bei einem leeren Fach «Hier einlagern».
 - Neben dem Bild: Übersicht der Lagerplätze (Gestelle und Bereiche mit Anzahl Artikel). Ein Gestell zeigt den Regalplan von vorne mit dem Inhalt in jedem Fach, ein Bereich filtert Bild und Liste.
-- Die Liste zeigt je Platz eine Karte mit den Artikeln, Bestand und «frei»; der Code zeigt das Fach im Bild. Die Kabelwand heisst jetzt KW1–KW5.
+- Die Liste ist eine Tabelle wie in SAP: Platz, Artikel-Nr., Bezeichnung, Bestand, Reserviert, Frei, Mindest, EKP, Wert und Status (nur bei Problemen), Spaltentitel sortiert, Bereich-Knöpfe darüber filtern. Der gelbe Platz zeigt das Fach im Bild, ein Klick auf die Zeile öffnet den Artikel. Die Kabelwand heisst jetzt KW1–KW5.
 - Suche versteht Tippfehler, Mehrzahl, Masse («6x80» = «6,0 x 80 mm»), Kürzel («wr», «tk») und Platz-Codes; Treffer stehen auch neben dem Bild.
 - Oben Lagerwert, unter Mindestmenge, reserviert und ohne EKP (Klick filtert), dazu «Inventur» und «Nachbestellen». Beim Artikel EKP und Mindestmenge eintragen, in der Liste EKP und Wert.
 - Übersicht: K1–K4 (Würfelregal) und K5–K7 (rote Gestelle) je als ein Möbel. Schienen S1 oben bis S7 unten, bis vorne im Raum; die Kabelwand KW1–KW5 kommt auf eine Holzwand vorne am Regal UK + WR (Seite zum Tor).

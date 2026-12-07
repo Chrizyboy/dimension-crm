@@ -13475,6 +13475,24 @@
       "unter": "Sous le minimum",
       "reserviert": "Réservé pour projets",
       "ohnePreis": "Sans PA"
+    },
+    "alleBereiche": "Tous",
+    "spalte": {
+      "platz": "Emplacement",
+      "nummer": "N° article",
+      "artikel": "Désignation",
+      "bereich": "Zone",
+      "bestand": "Stock",
+      "reserviert": "Réservé",
+      "frei": "Libre",
+      "mindest": "Minimum",
+      "ekp": "PA",
+      "wert": "Valeur",
+      "status": "Statut",
+      "aktionen": "Actions"
+    },
+    "status": {
+      "unter": "Sous le minimum"
     }
   },
   "kette": {

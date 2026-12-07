@@ -13475,6 +13475,24 @@
       "unter": "Unter Mindestmenge",
       "reserviert": "Für Projekte reserviert",
       "ohnePreis": "Ohne EKP"
+    },
+    "alleBereiche": "Alle",
+    "spalte": {
+      "platz": "Platz",
+      "nummer": "Artikel-Nr.",
+      "artikel": "Bezeichnung",
+      "bereich": "Bereich",
+      "bestand": "Bestand",
+      "reserviert": "Reserviert",
+      "frei": "Frei",
+      "mindest": "Mindest",
+      "ekp": "EKP",
+      "wert": "Wert",
+      "status": "Status",
+      "aktionen": "Aktionen"
+    },
+    "status": {
+      "unter": "Unter Mindestmenge"
     }
   },
   "kette": {

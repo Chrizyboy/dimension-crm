@@ -76,7 +76,7 @@ Noch am 07.12.2026 (Chris): alle Plätze im Bild beschriftet (`lib/lager3dEtiket
 Hülle um den Punkt. Chris «das geht besser» → «Alles drei»: neben dem Bild ein Seitenteil, ohne Wahl Übersicht
 (`LagerUebersicht`: Gestelle und Bereiche, Bereich filtert und leuchtet), mit Gestell der Regalplan von vorne
 (`LagerRegalplan`, Würfelregal K1–K4 als ein Möbel). Paletten E1/E2 und Modulpaletten M1/M2 verschwinden beim Blick
-aufs Gestell; grosse Auswahl bleibt in der Übersicht. 3D heller (ACES, Frontlicht), Liste als Karten je Platz.
+aufs Gestell; grosse Auswahl bleibt in der Übersicht. 3D heller (ACES, Frontlicht), Liste als Tabelle wie in SAP (Chris 07.12.: «orientiere dich an SAP»), Status nur bei Problemen.
 Chris 07.12. abends: intelligente Suche (`lib/lagerSuche.ts`: normalisierte Masse, Stamm, Tippfehler-Abstand,
 Kürzel, Platz/Nummer zählen mehr), Reiter «Verlauf» aus `lagerbewegungen` (`services/lagerVerlauf.ts`, Inventur =
 Korrektur mit Vermerk), Kennzahlen mit Inventur/Nachbestellen auf der Seite (`LagerKennzahlen`), EKP und Mindestmenge

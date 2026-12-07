@@ -1,6 +1,7 @@
 import { FileUp, Plus, Warehouse, X } from 'lucide-react'
 import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Filterchips } from '@/components/shared/Filterchips'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Suchfeld } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
@@ -149,10 +150,6 @@ export default function LagerSeite() {
     return m
   }, [alle, zonen])
   const anzahlBereich = (b: string) => alle.filter((z) => z.bereich === b).length
-  const platzText = (code: string) => {
-    const z = ZONEN.find((x) => x.code === code)
-    return z ? z.text[sprache] : null
-  }
 
   function waehle(code: string | null) {
     setGewaehlt(code)
@@ -384,7 +381,25 @@ export default function LagerSeite() {
                   </div>
                 </div>
               )}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
+                <Filterchips
+                  einzeln
+                  beschriftung={t('lagerSeite.spalte.bereich')}
+                  optionen={[
+                    { wert: '', text: t('lagerSeite.alleBereiche'), anzahl: alle.length },
+                    ...bereiche.werte.map((b) => ({
+                      wert: b.schluessel,
+                      text: bereiche.text(b.schluessel),
+                      anzahl: anzahlBereich(b.schluessel),
+                    })),
+                  ]}
+                  gewaehlt={[bereich ?? '']}
+                  onChange={(w) => {
+                    const b = w[0] || null
+                    if (b) setGewaehlt(null)
+                    setBereich(b)
+                  }}
+                />
                 <div className="flex min-w-0 flex-col gap-4">
                   {lager.isPending ? (
                     <p className="text-muted-foreground text-sm">{t('lagerSeite.laedt')}</p>
@@ -398,9 +413,8 @@ export default function LagerSeite() {
                       zonen={zonen}
                       gewaehlt={gewaehlt}
                       bereichText={bereiche.text}
-                      bereichReihenfolge={bereiche.werte.map((b) => b.schluessel)}
-                      platzText={platzText}
                       preise={preise}
+                      sortieren={!s}
                       onVerlauf={(z) => {
                         setVerlaufVon({ id: z.artikel_id, name: z.artikel })
                         setAnsicht('verlauf')
