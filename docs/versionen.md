@@ -9,7 +9,8 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 ## 1.3.34
 
 - Lager: das Lager Bulle in 3D direkt auf der Seite, mit den Kleinteile-Gestellen K1–K7, alle Plätze beschriftet. Gestell anklicken fährt hin, dann Fach anklicken zeigt, was drin ist; die Suche lässt die Fächer leuchten; bei einem leeren Fach «Hier einlagern».
-- Die Liste ist eine Tabelle unter dem Bild, nach Platz gruppiert (Artikel, Artikelnummer, Bestand, Frei); der Platz zeigt das Fach im Bild. Die Kabelwand heisst jetzt KW1–KW5.
+- Neben dem Bild: Übersicht der Lagerplätze (Gestelle und Bereiche mit Anzahl Artikel). Ein Gestell zeigt den Regalplan von vorne mit dem Inhalt in jedem Fach, ein Bereich filtert Bild und Liste.
+- Die Liste zeigt je Platz eine Karte mit den Artikeln, Bestand und «frei»; der Code zeigt das Fach im Bild. Die Kabelwand heisst jetzt KW1–KW5.
 
 ## 1.3.33
 

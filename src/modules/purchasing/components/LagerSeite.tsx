@@ -1,4 +1,4 @@
-import { FileUp, Plus, Warehouse } from 'lucide-react'
+import { FileUp, Plus, Warehouse, X } from 'lucide-react'
 import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
@@ -21,8 +21,11 @@ import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
 import { LagerListe } from './LagerListe'
+import { LagerRegalplan } from './LagerRegalplan'
+import { LagerUebersicht } from './LagerUebersicht'
 
 const Lager3dAnsicht = lazy(() => import('./Lager3dAnsicht'))
+const WUERFEL = GESTELLE.filter((g) => g.art === 'wuerfel').map((g) => g.code)
 
 /**
  * Seite «Lager» mit eigenem Eintrag in der Seitenleiste (Chris 01.12.2026: «zu kompliziert und zu versteckt»):
@@ -46,6 +49,7 @@ export default function LagerSeite() {
   const bild = useRef<HTMLDivElement>(null)
   const [suche, setSuche] = useState('')
   const [gewaehlt, setGewaehlt] = useState<string | null>(null)
+  const [bereich, setBereich] = useState<string | null>(null)
   const [buchen, setBuchen] = useState<LagerZeile | 'neu' | null>(null)
   const [vorgabe, setVorgabe] = useState<{ platz: string; bereich: string } | null>(null)
   const [importieren, setImportieren] = useState(false)
@@ -74,34 +78,60 @@ export default function LagerSeite() {
   }, [alle, zonen])
   const s = suche.trim().toLowerCase()
   // Gewählt ist ein Gestell («K7», alle Fächer darin), ein Fach («K7A1») oder eine andere Zone («U3»).
-  const auswahl = useMemo(() => (gewaehlt ? zonenAusPlatz(gewaehlt) : []), [gewaehlt])
+  // Das Würfelregal K1–K4 ist ein Möbel: wer eine Spalte wählt, sieht alle vier.
+  const auswahl = useMemo(() => {
+    if (!gewaehlt) return []
+    if (GESTELLE.find((g) => g.code === gewaehlt)?.art === 'wuerfel')
+      return ZONEN.filter((z) => WUERFEL.includes(z.fach?.gestell ?? '')).map((z) => z.code)
+    return zonenAusPlatz(gewaehlt)
+  }, [gewaehlt])
   const gestell = GESTELLE.some((g) => g.code === gewaehlt)
+  const imGestell = gestellVon(gewaehlt)
   const treffer = useMemo(
     () =>
       alle.filter(
         (z) =>
           (!s || `${z.artikel} ${z.artikelnummer ?? ''} ${z.lagerplatz ?? ''}`.toLowerCase().includes(s)) &&
+          (!bereich || z.bereich === bereich) &&
           (!gewaehlt || (zonen.get(z.id) ?? []).some((c) => auswahl.includes(c))),
       ),
-    [alle, s, gewaehlt, auswahl, zonen],
+    [alle, s, bereich, gewaehlt, auswahl, zonen],
   )
-  const leuchten = gewaehlt ? auswahl : s ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))] : []
+  const bereichZonen = bereich ? ZONEN.filter((z) => z.bereich === bereich).map((z) => z.code) : []
+  const leuchten = gewaehlt ? auswahl : s ? [...new Set(treffer.flatMap((z) => zonen.get(z.id) ?? []))] : bereichZonen
+  const leise = gestell || (!gewaehlt && !s && bereich === 'kleinteile')
+  // Artikel je Fach-Code für den Regalplan (ganzes Lager, ohne Suche).
+  const inhalt = useMemo(() => {
+    const m = new Map<string, LagerZeile[]>()
+    for (const z of alle) {
+      const c = zonen.get(z.id)
+      if (c?.length === 1 && c[0]) m.set(c[0], [...(m.get(c[0]) ?? []), z])
+    }
+    return m
+  }, [alle, zonen])
+  const anzahlBereich = (b: string) => alle.filter((z) => z.bereich === b).length
   const platzText = (code: string) => {
     const z = ZONEN.find((x) => x.code === code)
     return z ? z.text[sprache] : null
   }
 
+  function waehle(code: string | null) {
+    setGewaehlt(code)
+    if (code) setBereich(null)
+  }
   /** Klick im Bild: erst das Gestell, im Gestell das Fach; ins Leere eine Stufe zurück. */
   function waehleImBild(code: string | null) {
     if (!code) {
       setGewaehlt((g) => (g && !GESTELLE.some((x) => x.code === g) ? gestellVon(g) : null))
       return
     }
+    setBereich(null)
     const fachVon = ZONEN.find((z) => z.code === code)?.fach?.gestell
-    setGewaehlt((g) => (fachVon && gestellVon(g) !== fachVon ? fachVon : code))
+    const gleich = (a: string | null, b: string) => a === b || (WUERFEL.includes(a ?? '') && WUERFEL.includes(b))
+    setGewaehlt((g) => (fachVon && !gleich(gestellVon(g), fachVon) ? fachVon : code))
   }
   function zeigeImBild(code: string) {
-    setGewaehlt(code)
+    waehle(code)
     bild.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
   function einlagern(platz = '', bereich = '') {
@@ -129,9 +159,53 @@ export default function LagerSeite() {
       suche={!!s}
       leuchten={leuchten.length}
       kannBuchen={!!lagerort}
-      onWahl={setGewaehlt}
+      onWahl={waehle}
       onEinlagern={einlagern}
     />
+  )
+
+  const seitenteil = imGestell ? (
+    <div className="flex flex-col gap-3">
+      <div className="bg-surface sticky -top-3 z-10 -mx-3 -mt-3 border-b px-3 py-2">{unterschrift}</div>
+      <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} />
+    </div>
+  ) : gewaehlt || s ? (
+    unterschrift
+  ) : (
+    <div className="flex flex-col gap-3">
+      {bereich && (
+        <div className="flex flex-wrap items-center gap-2">
+          <span>
+            <span className="text-primary font-semibold">{bereiche.text(bereich)}</span> ·{' '}
+            {t('lagerSeite.artikelImFach', { count: anzahlBereich(bereich) })}
+          </span>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              setBereich(null)
+            }}
+          >
+            <X />
+            {t('lagerSeite.auswahlAufheben')}
+          </Button>
+        </div>
+      )}
+      <LagerUebersicht
+        anzahlGestell={(c) =>
+          [...inhalt.entries()].filter(([k]) => gestellVon(k) === c).reduce((n, [, v]) => n + v.length, 0)
+        }
+        anzahlBereich={anzahlBereich}
+        bereiche={bereiche.werte.map((b) => b.schluessel)}
+        bereichText={bereiche.text}
+        gewaehlterBereich={bereich}
+        onGestell={waehle}
+        onBereich={(b) => {
+          setBereich((x) => (x === b ? null : b))
+        }}
+      />
+      <p className="text-muted-foreground text-sm">{t('lagerSeite.hinweis3d')}</p>
+    </div>
   )
 
   return (
@@ -194,22 +268,23 @@ export default function LagerSeite() {
                   setSuche(e.target.value)
                 }}
               />
-              <div className="flex flex-col gap-4">
-                {LAGER_PLANUNG && (
-                  <div ref={bild} className="scroll-mt-4">
-                    <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl border sm:h-96" />}>
-                      <Lager3dAnsicht
-                        codes={leuchten}
-                        leise={gestell}
-                        belegt={belegt}
-                        onWahl={waehleImBild}
-                        className="h-72 sm:h-96 lg:h-[28rem]"
-                      >
-                        {unterschrift}
-                      </Lager3dAnsicht>
-                    </Suspense>
+              {LAGER_PLANUNG && (
+                <div ref={bild} className="grid scroll-mt-4 gap-4 lg:grid-cols-[3fr_2fr]">
+                  <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl border sm:h-96" />}>
+                    <Lager3dAnsicht
+                      codes={leuchten}
+                      leise={leise}
+                      belegt={belegt}
+                      onWahl={waehleImBild}
+                      className="h-72 sm:h-96 lg:h-[34rem]"
+                    />
+                  </Suspense>
+                  <div className="bg-surface min-w-0 rounded-xl border p-3 lg:max-h-[36rem] lg:overflow-y-auto">
+                    {seitenteil}
                   </div>
-                )}
+                </div>
+              )}
+              <div className="flex flex-col gap-4">
                 <div className="flex min-w-0 flex-col gap-4">
                   {lager.isPending ? (
                     <p className="text-muted-foreground text-sm">{t('lagerSeite.laedt')}</p>

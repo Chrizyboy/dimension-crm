@@ -1,14 +1,18 @@
 import { ArrowLeft, PackagePlus, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/lib/utils'
 import { useUi } from '@/stores/ui'
 import { GESTELLE } from '../lib/lagerGestelle'
 import { ZONEN } from '../lib/lagerRaum'
 
+const WUERFEL = (() => {
+  const w = GESTELLE.filter((g) => g.art === 'wuerfel')
+  return `${w[0]?.code ?? ''}–${w.at(-1)?.code ?? ''}`
+})()
+
 /**
  * Was unter dem 3D-Bild steht (Chris 07.12.2026: «ich klicke auf das rote Gestell, dann kommt das Rote, dann klicke
- * ich auf K7A1 und es kommt die Auflistung»): beim Gestell alle Fächer als Knöpfe mit Anzahl Artikel, beim Fach
+ * ich auf K7A1 und es kommt die Auflistung»): beim Gestell Name und Hinweis (die Fächer zeigt der Regalplan darunter), beim Fach
  * Code, Beschreibung, «Hier einlagern» und zurück zum Gestell; ohne Wahl ein Hinweis.
  */
 export function LagerAuswahl({
@@ -48,37 +52,13 @@ export function LagerAuswahl({
 
   if (gestell) {
     return (
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <span>
-            <span className="text-primary font-semibold">{gestell.code}</span> ·{' '}
-            {t(gestell.art === 'wuerfel' ? 'lagerSeite.gestellWuerfel' : 'lagerSeite.gestellRot')} ·{' '}
-            <span className="text-muted-foreground">{t('lagerSeite.fachWaehlen')}</span>
-          </span>
-          {alleZeigen}
-        </div>
-        <div className="flex flex-wrap gap-1.5">
-          {ZONEN.filter((z) => z.fach?.gestell === gestell.code).map((z) => {
-            const n = anzahl.get(z.code) ?? 0
-            return (
-              <button
-                key={z.code}
-                type="button"
-                title={z.text[sprache]}
-                className={cn(
-                  'hover:border-primary flex items-baseline gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-sm',
-                  n > 0 ? 'bg-surface font-semibold' : 'text-muted-foreground border-dashed',
-                )}
-                onClick={() => {
-                  onWahl(z.code)
-                }}
-              >
-                {z.code}
-                <span className="zahlen text-muted-foreground font-sans text-xs font-normal">{n}</span>
-              </button>
-            )
-          })}
-        </div>
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>
+          <span className="text-primary font-semibold">{gestell.art === 'wuerfel' ? WUERFEL : gestell.code}</span> ·{' '}
+          {t(gestell.art === 'wuerfel' ? 'lagerSeite.gestellWuerfel' : 'lagerSeite.gestellRot')} ·{' '}
+          <span className="text-muted-foreground">{t('lagerSeite.fachWaehlen')}</span>
+        </span>
+        {alleZeigen}
       </div>
     )
   }
@@ -96,7 +76,7 @@ export function LagerAuswahl({
             }}
           >
             <ArrowLeft />
-            {g}
+            {GESTELLE.find((x) => x.code === g)?.art === 'wuerfel' ? WUERFEL : g}
           </Button>
         )}
         <span>

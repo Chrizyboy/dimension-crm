@@ -48,15 +48,17 @@ export function beschrifte(
     const my = (y[0] + y[1]) / 2
     const md = (d[0] + d[1]) / 2
     let wo: THREE.Vector3
-    let breite = 0.2
+    let breite = 0.3
     if (z.fach) {
       const zu = z.fach.art === 'schublade' || z.fach.art === 'schrank'
-      breite = 0.085
+      breite = 0.1
       wo = zu ? pos(x[0] + 0.09, my, d[0] - 0.02) : pos(x[0] + 0.065, y[0] + 0.03, d[0] - 0.01)
     } else if (z.code.startsWith('KW')) wo = pos(0.34, 2.05, md)
     else if (z.code.startsWith('S')) wo = pos(0.62, my, d[0] - 0.05)
     else if (z.code.startsWith('U')) wo = pos(x[0] - 0.08, y[0] + 0.2, d[0] + 0.3)
     else wo = pos(mx, y[1] + 0.12, md)
-    szene.add(etikett(z.code, wo, { breite }))
+    const e = etikett(z.code, wo, { breite })
+    e.userData.etikett = z.code
+    szene.add(e)
   }
 }

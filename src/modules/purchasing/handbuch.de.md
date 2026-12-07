@@ -146,7 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
-- 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: alle Plätze beschriftet, erst Gestell, dann Fach anklicken zeigt den Inhalt, Liste als Tabelle nach Platz, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
+- 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: alle Plätze beschriftet, erst Gestell, dann Fach anklicken zeigt den Inhalt, daneben Regalplan von vorne mit dem Inhalt jedes Fachs und Übersicht der Lagerplätze (Bereich anklicken filtert), Liste als Karten je Platz, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
 - 02.12.2026: Reiter **Altes Lager** auf der Seite Lager: die gezählte Liste des alten Lagers, getrennt vom neuen Lager.
 - 01.12.2026: Artikelnummer beim Einbuchen und in der Liste, **Drucksymbol** für das Etikett am Lagerplatz, Stückliste beim Auftrag mit Lagerbestand und Entnahme, **Bestand anpassen** direkt dort.
 - 01.12.2026: **Lager** mit eigenem Eintrag in der Seitenleiste: suchen, **Lager buchen**, Liste nach Bereich. Beim Buchen zeigt eine 3D-Vorschau, wohin der Artikel kommt.

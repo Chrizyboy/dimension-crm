@@ -71,4 +71,7 @@ im Betrieb war noch kein Platz mit K oder T vergeben. Masse aus dem Foto geschä
 jetzt vor den Gestellen. Keine Datenbank-Änderung.
 Noch am 07.12.2026 (Chris): alle Plätze im Bild beschriftet (`lib/lager3dEtiketten.ts`), Klick erst aufs Gestell
 (Kamera fährt hin, Fächer als Knöpfe), dann aufs Fach; getroffen wird die sichtbare Geometrie, die Zone ist die kleinste
-Hülle um den Punkt. Liste als Tabelle unter dem Bild, je Platz eine Zwischenzeile.
+Hülle um den Punkt. Chris «das geht besser» → «Alles drei»: neben dem Bild ein Seitenteil, ohne Wahl Übersicht
+(`LagerUebersicht`: Gestelle und Bereiche, Bereich filtert und leuchtet), mit Gestell der Regalplan von vorne
+(`LagerRegalplan`, Würfelregal K1–K4 als ein Möbel). Paletten E1/E2 und Modulpaletten M1/M2 verschwinden beim Blick
+aufs Gestell; grosse Auswahl bleibt in der Übersicht. 3D heller (ACES, Frontlicht), Liste als Karten je Platz.

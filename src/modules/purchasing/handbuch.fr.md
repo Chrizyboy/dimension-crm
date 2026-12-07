@@ -146,7 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
-- 07.12.2026 : stock de Bulle en 3D directement sur la page **Stock** avec les étagères petit matériel K1–K7 : tous les emplacements étiquetés, cliquer d’abord l’étagère puis la case montre son contenu, liste en tableau par emplacement, la recherche fait briller les cases, **Ranger ici**. Le mur à câbles s’appelle maintenant KW1–KW5.
+- 07.12.2026 : stock de Bulle en 3D directement sur la page **Stock** avec les étagères petit matériel K1–K7 : tous les emplacements étiquetés, cliquer d’abord l’étagère puis la case montre son contenu, à côté plan de l’étagère vu de face avec le contenu de chaque case et aperçu des emplacements (cliquer une zone filtre), liste en cartes par emplacement, la recherche fait briller les cases, **Ranger ici**. Le mur à câbles s’appelle maintenant KW1–KW5.
 - 02.12.2026 : onglet **Ancien stock** sur la page Stock : la liste comptée de l’ancien stock, séparée du nouveau stock.
 - 01.12.2026 : numéro d’article en rangeant et dans la liste, **symbole d’impression** pour l’étiquette de l’emplacement, liste de matériel de la commande avec stock et sortie, **Corriger le stock** directement là.
 - 01.12.2026 : **Stock** a sa propre entrée dans la barre latérale : chercher, **Mouvement de stock**, liste par zone. Un aperçu 3D montre où va l’article.

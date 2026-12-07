@@ -46,17 +46,25 @@ const stoff = (farbe: number, mehr: THREE.MeshStandardMaterialParameters = {}) =
 export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeldung = {}): LagerSzene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.toneMapping = THREE.ACESFilmicToneMapping
+  renderer.toneMappingExposure = 1.15
   const szene = new THREE.Scene()
   const kamera = new THREE.PerspectiveCamera(40, 1, 0.05, 100)
   const steuerung = new OrbitControls(kamera, canvas)
   steuerung.enableDamping = true
+  steuerung.dampingFactor = 0.08
+  steuerung.rotateSpeed = 0.6
   steuerung.maxPolarAngle = Math.PI / 2 - 0.03
   steuerung.minDistance = 0.8
   steuerung.maxDistance = 18
-  szene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f88, 1.6))
-  const sonne = new THREE.DirectionalLight(0xffffff, 1.4)
+  szene.add(new THREE.HemisphereLight(0xffffff, 0x9aa09a, 2.1))
+  const sonne = new THREE.DirectionalLight(0xfff6e8, 1.6)
   sonne.position.set(4, 9, 6)
   szene.add(sonne)
+  // Von vorne (Tor) aufgehellt, damit die Gestelle an der Rückwand nicht im Schatten stehen.
+  const vorne = new THREE.DirectionalLight(0xffffff, 0.9)
+  vorne.position.set(-1, 3, 9)
+  szene.add(vorne)
 
   const teile = new Map<string, THREE.Mesh[]>()
   const kiste = (
@@ -174,9 +182,22 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   let fahrt: { p0: THREE.Vector3; t0: THREE.Vector3; p1: THREE.Vector3; t1: THREE.Vector3; ab: number } | null = null
   const ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+  // Paletten (E1/E2) und Material-Blöcke (M1/M2) stehen vor den Kleinteile-Gestellen: beim Blick auf ein Gestell
+  // werden sie samt Schild ausgeblendet, sonst verdecken sie die Fächer.
+  const VOR_GESTELL = ['E1', 'E2', 'M1', 'M2']
+  const vorGestell: THREE.Object3D[] = [
+    ...VOR_GESTELL.flatMap((c) => teile.get(c) ?? []),
+    ...szene.children.filter((o) => VOR_GESTELL.includes(String(o.userData.etikett ?? ''))),
+  ]
+  const durchsichtig = (an: boolean) => {
+    for (const m of vorGestell) m.visible = !an
+  }
+
   function zeige(codes: readonly string[], leise = false) {
     aktiv = leise ? [] : codes
     male()
+    const kleinteile = codes.length > 0 && codes.every((c) => fach.has(c))
+    durchsichtig(kleinteile)
     for (const [code, liste] of teile)
       for (const m of liste)
         (m.material as THREE.MeshStandardMaterial).emissive.setHex(aktiv.includes(code) ? 0x8a3a08 : 0)
@@ -192,13 +213,17 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     const nah = umfang < 2.5
     const abstand = nah ? Math.max(2.2, umfang * 1.9) : Math.max(7, umfang * 1.5)
     const mitte = new THREE.Vector3(0, 0, 0)
-    const blick = new THREE.Vector3(mitte.x - t1.x, 0, mitte.z - t1.z)
+    // Gestelle an der Rückwand gerade von vorne wie auf dem Foto, alles andere aus der Raummitte.
+    const blick = kleinteile ? new THREE.Vector3(0.12, 0, 1) : new THREE.Vector3(mitte.x - t1.x, 0, mitte.z - t1.z)
     if (blick.lengthSq() < 0.01) blick.set(0.6, 0, 0.8)
     blick
       .normalize()
-      .add(new THREE.Vector3(0, nah ? 0.3 : 0.9, 0))
+      .add(new THREE.Vector3(0, kleinteile ? 0.18 : nah ? 0.3 : 0.9, 0))
       .normalize()
-    const p1 = box.isEmpty() ? start.pos.clone() : t1.clone().add(blick.multiplyScalar(abstand))
+    // Grosse Auswahl (ganzer Bereich, viele Treffer): Übersicht wie beim Start, die Plätze leuchten darin.
+    const weit = box.isEmpty() || (!kleinteile && (!nah || codes.length > 2))
+    if (weit) t1.copy(start.ziel)
+    const p1 = weit ? start.pos.clone() : t1.clone().add(blick.multiplyScalar(abstand))
     if (ruhig) {
       kamera.position.copy(p1)
       steuerung.target.copy(t1)
@@ -220,9 +245,12 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     const r = canvas.getBoundingClientRect()
     zeiger.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1)
     strahl.setFromCamera(zeiger, kamera)
-    const hit = strahl
-      .intersectObjects(szene.children, true)
-      .find((h) => h.object instanceof THREE.Mesh && !huellSet.has(h.object))
+    const hit = strahl.intersectObjects(szene.children, true).find((h) => {
+      if (!(h.object instanceof THREE.Mesh) || huellSet.has(h.object) || !h.object.visible) return false
+      // Durchsichtiges (Wände, ausgeblendete Paletten) lässt den Klick durch.
+      const st = h.object.material as THREE.Material
+      return !(st.transparent && st.opacity < 0.5)
+    })
     if (!hit) return null
     let beste: { code: string; volumen: number } | null = null
     for (const k of kasten) if (k.b.containsPoint(hit.point) && (!beste || k.volumen < beste.volumen)) beste = k
@@ -294,8 +322,8 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   beobachter.observe(canvas)
   groesse()
   // Breites Bild (Seite «Lager») näher ran, sonst bleibt der Raum klein in der Mitte.
-  if (kamera.aspect > 1.6) {
-    start.pos.lerp(start.ziel, 0.32)
+  if (kamera.aspect > 1.1) {
+    start.pos.lerp(start.ziel, kamera.aspect > 1.6 ? 0.32 : 0.22)
     kamera.position.copy(start.pos)
   }
   let bild = 0

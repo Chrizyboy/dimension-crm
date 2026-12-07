@@ -13443,11 +13443,14 @@
     "gestellWuerfel": "Étagère cubes noire, cases A–D depuis le haut",
     "gestellRot": "Étagère rouge, niveaux depuis le haut",
     "fachWaehlen": "Choisir une case dans l’image ou ici",
-    "spalteArtikel": "Article",
-    "spalteBestand": "Stock",
-    "spalteFrei": "Libre",
-    "spalteEtikett": "Étiquette",
-    "ohnePlatz": "Sans emplacement"
+    "ohnePlatz": "Sans emplacement",
+    "fachKnopf_one": "Case {{platz}}, {{count}} article",
+    "fachKnopf_other": "Case {{platz}}, {{count}} articles",
+    "gestellWuerfelKurz": "Étagère à cubes noire",
+    "gestellRotKurz": "Étagère rouge",
+    "bereichKachel": "Zone, filtre l’image et la liste",
+    "plaetze": "Emplacements",
+    "freiKurz": "{{menge}} libre"
   },
   "kette": {
     "titel": "Lien de la commande",

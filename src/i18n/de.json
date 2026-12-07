@@ -13443,11 +13443,14 @@
     "gestellWuerfel": "Schwarzes Würfelregal, Fächer A–D von oben",
     "gestellRot": "Rotes Gestell, Ebenen von oben",
     "fachWaehlen": "Fach im Bild oder hier wählen",
-    "spalteArtikel": "Artikel",
-    "spalteBestand": "Bestand",
-    "spalteFrei": "Frei",
-    "spalteEtikett": "Etikett",
-    "ohnePlatz": "Ohne Platz"
+    "ohnePlatz": "Ohne Platz",
+    "fachKnopf_one": "Fach {{platz}}, {{count}} Artikel",
+    "fachKnopf_other": "Fach {{platz}}, {{count}} Artikel",
+    "gestellWuerfelKurz": "Schwarzes Würfelregal",
+    "gestellRotKurz": "Rotes Gestell",
+    "bereichKachel": "Bereich, filtert Bild und Liste",
+    "plaetze": "Lagerplätze",
+    "freiKurz": "{{menge}} frei"
   },
   "kette": {
     "titel": "Zusammenhang des Auftrags",
