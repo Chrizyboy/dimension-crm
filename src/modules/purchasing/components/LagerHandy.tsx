@@ -23,7 +23,7 @@ function Platz({ text, gross = false }: { text: string | null; gross?: boolean }
   return (
     <span
       className={cn(
-        'shrink-0 rounded-md bg-[#ffd400] text-center font-mono font-bold text-black',
+        'bg-surface-2 shrink-0 rounded-md border text-center font-mono font-bold',
         gross ? 'px-3 py-1 text-3xl' : 'w-16 px-1 py-0.5 text-xs',
       )}
     >

@@ -70,8 +70,10 @@ export function LagerListe({
           <button
             type="button"
             className={cn(
-              'rounded px-1.5 py-0.5 font-mono text-xs font-bold whitespace-nowrap',
-              code === gewaehlt ? 'bg-primary text-primary-foreground' : 'bg-[#ffd400] text-black hover:brightness-95',
+              'rounded border px-1.5 py-0.5 font-mono text-xs font-semibold whitespace-nowrap',
+              code === gewaehlt
+                ? 'border-primary bg-primary text-primary-foreground'
+                : 'bg-surface-2 text-foreground hover:border-primary',
             )}
             title={t('lagerSeite.imBildZeigen', { platz })}
             aria-label={t('lagerSeite.imBildZeigen', { platz })}
@@ -164,7 +166,9 @@ export function LagerListe({
             sortDescFirst: true,
             cell: (c) =>
               c.row.original.ekp_rappen === null ? (
-                <span className="text-warn text-xs">{t('lagerSeite.ohneEkp')}</span>
+                <span className="text-muted-foreground" title={t('lagerSeite.ohneEkp')}>
+                  –
+                </span>
               ) : (
                 <BetragZelle rappen={c.row.original.ekp_rappen} />
               ),

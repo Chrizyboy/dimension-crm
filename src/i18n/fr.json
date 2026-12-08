@@ -13635,8 +13635,8 @@
     "leer": "Pas de liste de matériel",
     "leerText": "L’offre n’a pas de positions de matériel d’Eturnity. Glisse le PDF Eturnity sous Offres › Import.",
     "positionen": "Positions",
-    "alleDa": "En stock",
-    "bestellenZahl": "À commander",
+    "alleDa": "en stock",
+    "bestellenZahl": "à commander",
     "drucken": "Imprimer",
     "hinweis": "Trié par emplacement. La réservation se fait dès que la commande est là.",
     "hinweisAuftrag": "Trié par emplacement. La commande est là : le disponible est réservé, la sortie se fait au prélèvement.",
@@ -13663,5 +13663,12 @@
     "stimmt": "C’est correct",
     "erledigt": "Signalement réglé",
     "gemeldetKurz": "Stock signalé"
+  },
+  "pdfVorschau": {
+    "hinweis": "Voici ce qui sera imprimé. Imprimer ou enregistrer en PDF.",
+    "drucken": "Imprimer",
+    "speichern": "Enregistrer le PDF",
+    "fehler": "L’aperçu n’a pas pu être affiché. « Enregistrer le PDF » fonctionne quand même.",
+    "seite": "Page {{nr}}"
   }
 }

@@ -36,7 +36,10 @@ const fach: Bauer = (f, anteil, z, gruppe) => {
   for (let k = 0; k < n; k++) {
     const x0 = x[0] + 0.025 + k * b
     const farbe = WARE.packung[(k + f.code.charCodeAt(2)) % WARE.packung.length] ?? 0xe6e1d6
-    nimm(z.kiste(x0, x0 + b - 0.012, y[0], y[0] + h, d[0] + 0.04, d[1] - 0.06, z.stoff(farbe, { roughness: 0.9 })), gruppe)
+    nimm(
+      z.kiste(x0, x0 + b - 0.012, y[0], y[0] + h, d[0] + 0.04, d[1] - 0.06, z.stoff(farbe, { roughness: 0.9 })),
+      gruppe,
+    )
   }
 }
 
@@ -59,7 +62,10 @@ const schienen: Bauer = (zone, anteil, z, gruppe) => {
   const y = zone.ort.y[0] + 0.02
   const n = Math.max(1, Math.round(anteil * 3))
   for (let k = 0; k < n; k++)
-    nimm(z.kiste(0.13 + k * 0.11, 0.21 + k * 0.11, y + 0.02, y + 0.08, 0.12, 5.9, z.stoff(WARE.alu, { metalness: 0.15 })), gruppe)
+    nimm(
+      z.kiste(0.13 + k * 0.11, 0.21 + k * 0.11, y + 0.02, y + 0.08, 0.12, 5.9, z.stoff(WARE.alu, { metalness: 0.15 })),
+      gruppe,
+    )
 }
 
 /** Palette (Module M, Steine E): Stapel so hoch wie voll. */
@@ -76,7 +82,10 @@ const regal: Bauer = (zone, anteil, z, gruppe) => {
   const wr = zone.code[2] === 'C' || zone.code[2] === 'D'
   const h = (wr ? 0.34 : 0.14) * (0.45 + 0.55 * anteil)
   const rand = 0.15 + (1 - anteil) * Math.max(0, (x[1] - x[0]) / 2 - 0.2)
-  nimm(z.kiste(x[0] + rand, x[1] - rand, y[0], y[0] + h, d[0] + 0.1, d[1] - 0.1, z.stoff(wr ? WARE.wr : WARE.alu)), gruppe)
+  nimm(
+    z.kiste(x[0] + rand, x[1] - rand, y[0], y[0] + h, d[0] + 0.1, d[1] - 0.1, z.stoff(wr ? WARE.wr : WARE.alu)),
+    gruppe,
+  )
 }
 
 const bauer = (code: string): Bauer | null =>

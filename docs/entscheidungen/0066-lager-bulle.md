@@ -124,3 +124,18 @@ Chris: «da k2 auf der offerte zusammen steht, es aber eigentlich viele einzelne
 - Der K2-Base-Bericht wird unter «PDF-Werte übernehmen» erkannt; gezählt wird nur die letzte Artikelliste (Gesamtliste), die Listen je Dachfläche davor nicht.
 - `k2_liste_uebernehmen` ersetzt in der Stückliste die K2-Zeilen (Typ Unterkonstruktion, «K2 Systems …», «Article Number») durch je eine Zeile pro Teil mit K2-Nummer, damit der Greiferzettel den Lagerartikel über die Nummer sicher findet. Beim laufenden Auftrag wird dessen K2-Material ebenso ersetzt (Reservierung frei, Entnommenes bleibt, neu reserviert); von Hand Dazugefügtes bleibt. Ein neuer Bericht ersetzt den alten.
 - Leistungen aus Eturnity (Gruppen Montage, Elektrischer Anschluss, Baustelleneinrichtung) zählen nicht als Material, sie gehören nicht auf den Greiferzettel.
+
+## Ruhigere Gestaltung, PDF-Vorschau, Füllstand im 3D (08.12.2026)
+
+Chris: «Mach alles strukturierter und ordentlicher, es ist zu wild. Beim Drucken soll eine PDF-Vorschau aufgehen. Jeder
+befüllte Lagerplatz soll im 3D befüllt dargestellt werden, je nachdem wie viele Artikel darin sind; 0 = leer; muss sich im
+Tagesgeschäft automatisch ändern.»
+
+- Kennzahlen als eine Zeile statt Kacheln, Inventur/Nachbestellen in den Seitenkopf, Platz-Codes und Schilder neutral.
+  Greiferzettel: Zahlen als Satz, Zusätze als ruhiger Text statt Abzeichen, Knöpfe nur bei Vorschlägen.
+- Füllstand: `lib/lagerFuellung.ts` (Menge je Zone, im Vergleich zum vollsten Platz derselben Art, logarithmisch),
+  Inhalt zeichnet `lib/lager3dInhalt.ts`. Es gibt keine Fach-Kapazität, darum relativ. Quelle ist dieselbe Abfrage wie
+  die Liste (`useLager`, auch `useLagerFuellung` für Buchen-Dialog und Akte), jede Buchung lädt sie neu.
+- Drucken: PDF mit pdf-lib (`services/listePdf.ts`, `services/etikettPdf.ts` 90 × 50 mm), Vorschau als Bilder über
+  pdf.js (`components/PdfVorschau.tsx`), weil der eingebettete PDF-Viewer nicht in jedem Fenster erscheint. Drucken aus
+  einem unsichtbaren Rahmen, sonst neues Fenster.

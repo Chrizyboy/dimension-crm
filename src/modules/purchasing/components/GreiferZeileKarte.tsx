@@ -1,7 +1,6 @@
 import { Check, Link2, Trash2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { zweisprachig } from '@/services/fachfehler'
@@ -36,98 +35,110 @@ export function GreiferZeileKarte({
   }
   const imLager = z.frei + z.reserviert
   const bestellen = z.zu_bestellen > 0
+  const status = bestellen
+    ? t('greifer.zuBestellen', { menge: formatMenge(z.zu_bestellen) })
+    : z.artikel_id
+      ? t('greifer.genug')
+      : '–'
+  // Kleine Zusätze als ruhiger Text statt bunter Abzeichen (Chris 08.12.2026: «beruhige das Ganze»).
+  const zusatz = [
+    z.artikelnummer,
+    z.reserviert > 0 ? t('greifer.reserviert', { menge: formatMenge(z.reserviert) }) : null,
+    z.entnommen > 0 ? t('greifer.entnommen', { menge: formatMenge(z.entnommen) }) : null,
+    z.von_hand ? t('greifer.vonHand') : null,
+  ].filter(Boolean)
+  const offen = !auftrag && (!z.artikel_id || !z.sicher)
   return (
-    <li className="flex flex-col gap-2 py-2.5">
-      <div className="flex items-start gap-3">
+    <li className="group flex flex-col gap-1.5 py-2">
+      <div className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-start gap-x-3 sm:grid-cols-[4rem_minmax(0,1fr)_6rem_7.5rem_auto]">
         <span
           className={cn(
-            'w-16 shrink-0 rounded-md border px-1.5 py-1 text-center font-mono text-sm font-bold',
-            z.lagerplatz ? 'bg-warn-soft text-foreground' : 'text-muted-foreground',
+            'rounded border px-1 py-0.5 text-center font-mono text-xs font-semibold',
+            z.lagerplatz ? 'bg-surface-2' : 'text-muted-foreground border-dashed',
           )}
         >
           {z.lagerplatz ?? '–'}
         </span>
-        <div className="min-w-0 flex-1">
-          <p className="font-medium break-words">{z.artikel ?? z.bezeichnung}</p>
-          <p className="text-muted-foreground text-xs break-words">
-            {[z.artikelnummer, z.artikel && z.artikel !== z.bezeichnung ? `Eturnity: ${z.bezeichnung}` : null]
-              .filter(Boolean)
-              .join(' · ')}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            {z.artikel_id && !z.sicher && <Badge ton="info">{t('greifer.vorschlag')}</Badge>}
-            {!z.artikel_id && <Badge ton="neutral">{t('greifer.ohneArtikel')}</Badge>}
-            {z.reserviert > 0 && (
-              <Badge ton="ok">{t('greifer.reserviert', { menge: formatMenge(z.reserviert) })}</Badge>
-            )}
-            {z.entnommen > 0 && <Badge ton="ok">{t('greifer.entnommen', { menge: formatMenge(z.entnommen) })}</Badge>}
-            {z.von_hand && <Badge ton="neutral">{t('greifer.vonHand')}</Badge>}
-            {z.gemeldet && <Badge ton="warnung">{t('greifer.gemeldet')}</Badge>}
-          </div>
+        <div className="min-w-0">
+          <p className="text-sm font-medium break-words">{z.artikel ?? z.bezeichnung}</p>
+          {zusatz.length > 0 && <p className="text-muted-foreground text-xs break-words">{zusatz.join(' · ')}</p>}
+          {offen && (
+            <p className="text-muted-foreground text-xs break-words">
+              <span className={cn('font-medium', z.artikel_id ? 'text-info' : '')}>
+                {z.artikel_id ? t('greifer.vorschlag') : t('greifer.ohneArtikel')}
+              </span>
+              {z.artikel ? ` · Eturnity: ${z.bezeichnung}` : ''}
+            </p>
+          )}
+          {z.gemeldet && <p className="text-warn text-xs">{t('greifer.gemeldet')}</p>}
         </div>
-        <div className="flex shrink-0 flex-col items-end text-right">
-          <span className="zahlen text-base font-semibold">
-            {formatMenge(z.menge)} {z.einheit}
+        <span className="zahlen text-right text-sm font-semibold whitespace-nowrap">
+          {formatMenge(z.menge)} {z.einheit}
+          <span className="text-muted-foreground block text-xs font-normal sm:hidden">{status}</span>
+        </span>
+        <span className="hidden flex-col items-end text-right text-xs sm:flex">
+          <span className={cn('zahlen', bestellen ? 'text-warn font-semibold' : 'text-muted-foreground')}>
+            {status}
           </span>
-          <span className="text-muted-foreground zahlen text-xs">
-            {z.artikel_id ? t('greifer.imLager', { menge: formatMenge(imLager) }) : '–'}
-          </span>
-          <span className={cn('zahlen text-xs', bestellen ? 'text-warn font-semibold' : 'text-ok')}>
-            {bestellen ? t('greifer.zuBestellen', { menge: formatMenge(z.zu_bestellen) }) : t('greifer.genug')}
-          </span>
+          {z.artikel_id && (
+            <span className="text-muted-foreground zahlen">
+              {t('greifer.imLager', { menge: formatMenge(imLager) })}
+            </span>
+          )}
+        </span>
+        {/* Seltene Knöpfe erscheinen am PC erst beim Darüberfahren, damit der Zettel ruhig bleibt. */}
+        <div className="col-span-2 col-start-2 flex items-center gap-0.5 sm:col-auto sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
+          {!auftrag && (!z.artikel_id || z.sicher) && (
+            <Button
+              size="icon"
+              variant="ghost"
+              title={z.artikel_id ? t('greifer.anderer') : t('greifer.zuordnen')}
+              aria-label={z.artikel_id ? t('greifer.anderer') : t('greifer.zuordnen')}
+              onClick={wechsle}
+            >
+              <Link2 />
+            </Button>
+          )}
+          {z.artikel_id && (
+            <Button
+              size="icon"
+              variant="ghost"
+              title={t('lagerMeldung.knopf')}
+              aria-label={t('lagerMeldung.knopf')}
+              onClick={onMelden}
+            >
+              <TriangleAlert />
+            </Button>
+          )}
+          {z.von_hand && z.material_id && (
+            <Button
+              size="icon"
+              variant="ghost"
+              title={t('greifer.entfernen')}
+              aria-label={t('greifer.entfernen')}
+              laedt={aktion.laeuft}
+              onClick={() =>
+                void aktion.aus(() => projektMaterialEntfernen(z.material_id ?? ''), zweisprachig('greifer.entfernt'))
+              }
+            >
+              <Trash2 />
+            </Button>
+          )}
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 pl-[4.75rem]">
-        {z.artikel_id && !z.sicher && (
+      {/* Nur ein Vorschlag braucht eine Antwort; ohne Artikel (Module, Wechselrichter) zuordnen über das Symbol. */}
+      {offen && z.artikel_id && (
+        <div className="flex flex-wrap items-center gap-1.5 pl-[4.75rem]">
           <Button size="sm" variant="secondary" laedt={aktion.laeuft} onClick={() => void merke(z.artikel_id ?? '')}>
             <Check />
             {t('greifer.stimmt')}
           </Button>
-        )}
-        {!auftrag && (!z.sicher || !z.artikel_id) && (
           <Button size="sm" variant="ghost" onClick={wechsle}>
             <Link2 />
-            {z.artikel_id ? t('greifer.anderer') : t('greifer.zuordnen')}
+            {t('greifer.anderer')}
           </Button>
-        )}
-        {/* Bei sicheren Artikeln nur kleine Knöpfe, damit der Zettel ruhig bleibt. */}
-        {!auftrag && z.artikel_id && z.sicher && (
-          <Button
-            size="icon"
-            variant="ghost"
-            title={t('greifer.anderer')}
-            aria-label={t('greifer.anderer')}
-            onClick={wechsle}
-          >
-            <Link2 />
-          </Button>
-        )}
-        {z.artikel_id && (
-          <Button
-            size="icon"
-            variant="ghost"
-            title={t('lagerMeldung.knopf')}
-            aria-label={t('lagerMeldung.knopf')}
-            onClick={onMelden}
-          >
-            <TriangleAlert />
-          </Button>
-        )}
-        {z.von_hand && z.material_id && (
-          <Button
-            size="icon"
-            variant="ghost"
-            title={t('greifer.entfernen')}
-            aria-label={t('greifer.entfernen')}
-            laedt={aktion.laeuft}
-            onClick={() =>
-              void aktion.aus(() => projektMaterialEntfernen(z.material_id ?? ''), zweisprachig('greifer.entfernt'))
-            }
-          >
-            <Trash2 />
-          </Button>
-        )}
-      </div>
+        </div>
+      )}
       {zuordnen && (
         <div className="pl-[4.75rem]">
           <LagerArtikelSuche

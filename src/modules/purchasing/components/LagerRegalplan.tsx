@@ -24,7 +24,7 @@ function Spalte({
   const rot = g.art === 'regal'
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <span className="mx-auto mb-1 rounded-sm bg-[#ffd400] px-2 font-mono text-sm font-bold text-black">{g.code}</span>
+      <span className="bg-surface-2 mx-auto mb-1 rounded-sm border px-2 font-mono text-sm font-semibold">{g.code}</span>
       <div
         className={cn('flex flex-col gap-0.5 rounded-md border-4 p-0.5', rot ? 'border-[#c8201e]' : 'border-[#232323]')}
       >

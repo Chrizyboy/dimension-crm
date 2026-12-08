@@ -4,7 +4,7 @@ import type { Zone } from './lagerRaum'
 /**
  * Beschriftung der Lagerplätze im 3D-Bild (Chris 07.12.2026: «schreib die Lagerplätze an»): jedes Fach der
  * Kleinteile-Gestelle mit seinem Code («K7A1») vorne am Brett, die übrigen Zonen (KW, S, M, E, R) gross daneben.
- * Gelb wie die Schilder im Lager, immer zur Kamera gedreht.
+ * Hell mit dunkler Schrift (Chris 08.12.2026: «beruhige das Ganze»), immer zur Kamera gedreht.
  */
 export function etikett(
   text: string,
@@ -17,9 +17,9 @@ export function etikett(
   c.height = 64
   const g = c.getContext('2d')
   if (g) {
-    g.fillStyle = '#ffd400'
+    g.fillStyle = '#f1f0ec'
     g.fillRect(0, 0, w, 64)
-    g.fillStyle = '#111111'
+    g.fillStyle = '#33363a'
     g.font = 'bold 44px Arial, sans-serif'
     g.textAlign = 'center'
     g.textBaseline = 'middle'

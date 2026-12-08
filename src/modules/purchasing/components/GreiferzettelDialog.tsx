@@ -5,26 +5,15 @@ import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Skelett } from '@/components/ui/diverses'
-import { useDrucken } from '@/hooks/useDrucken'
 import { cn } from '@/lib/utils'
 import { useGreiferzettel } from '../hooks/useEinkauf'
+import { dateiname, greiferzettelBlatt } from '../lib/druckBlaetter'
+import { listePdf } from '../services/listePdf'
 import type { GreiferZeile, GreiferZiel } from '../types'
 import { BestandMeldenDialog } from './BestandMeldenDialog'
 import { GreiferHinzufuegen } from './GreiferHinzufuegen'
 import { GreiferZeileKarte } from './GreiferZeileKarte'
-import { GreiferzettelDruck } from './GreiferzettelDruck'
-
-/** Zahl oben auf dem Zettel. */
-function Zahl({ titel, wert, ton }: { titel: string; wert: number; ton?: 'warn' | 'ok' | undefined }) {
-  return (
-    <div className="bg-surface-2/60 rounded-lg border px-3 py-2">
-      <p className="text-muted-foreground text-xs">{titel}</p>
-      <p className={cn('zahlen text-lg font-semibold', ton === 'warn' && 'text-warn', ton === 'ok' && 'text-ok')}>
-        {wert}
-      </p>
-    </div>
-  )
-}
+import { usePdfVorschau } from './PdfVorschau'
 
 /**
  * Greiferzettel einer Offerte (Chris 08.12.2026: «Offerte aus Eturnity hineinziehen, daraus ein Greiferzettel: was
@@ -34,9 +23,9 @@ function Zahl({ titel, wert, ton }: { titel: string; wert: number; ton?: 'warn' 
  * dazusetzen, weil auf der Offerte nicht alles steht (Chris 08.12.2026).
  */
 export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel; onSchliessen: () => void }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const abfrage = useGreiferzettel(ziel)
-  const druck = useDrucken()
+  const pdf = usePdfVorschau()
   const [melden, setMelden] = useState<GreiferZeile | null>(null)
   const zeilen = abfrage.data?.zeilen ?? []
   const kopf = abfrage.data?.kopf
@@ -88,13 +77,27 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
           </div>
         ) : (
           <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-end justify-between gap-2">
-              <div className="grid flex-1 grid-cols-3 gap-2">
-                <Zahl titel={t('greifer.positionen')} wert={zeilen.length} />
-                <Zahl titel={t('greifer.alleDa')} wert={zeilen.length - bestellen} ton="ok" />
-                <Zahl titel={t('greifer.bestellenZahl')} wert={bestellen} ton={bestellen ? 'warn' : undefined} />
-              </div>
-              <Button variant="secondary" onClick={druck.drucke}>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
+              <p className="text-sm">
+                <span className="zahlen font-semibold">{zeilen.length}</span>{' '}
+                <span className="text-muted-foreground">{t('greifer.positionen')}</span>
+                <span className="text-muted-foreground mx-2">·</span>
+                <span className="zahlen font-semibold">{zeilen.length - bestellen}</span>{' '}
+                <span className="text-muted-foreground">{t('greifer.alleDa')}</span>
+                <span className="text-muted-foreground mx-2">·</span>
+                <span className={cn('zahlen font-semibold', bestellen > 0 && 'text-warn')}>{bestellen}</span>{' '}
+                <span className="text-muted-foreground">{t('greifer.bestellenZahl')}</span>
+              </p>
+              <Button
+                variant="secondary"
+                size="sm"
+                laedt={pdf.laeuft}
+                onClick={() =>
+                  void pdf.zeige(t('greifer.titel'), dateiname(t('greifer.titel'), kopf?.nummer), () =>
+                    listePdf(greiferzettelBlatt(t, i18n.language, titel, zeilen)),
+                  )
+                }
+              >
                 <Printer />
                 {t('greifer.drucken')}
               </Button>
@@ -117,7 +120,7 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
             {hinzufuegen}
           </div>
         )}
-        {druck.aktiv && <GreiferzettelDruck titel={titel} zeilen={zeilen} />}
+        {pdf.vorschau}
         {melden?.artikel_id && (
           <BestandMeldenDialog
             artikel={{

@@ -13635,8 +13635,8 @@
     "leer": "Keine Stückliste",
     "leerText": "Die Offerte hat keine Material-Positionen aus Eturnity. Zieh das Eturnity-PDF unter Offerten › Import hinein.",
     "positionen": "Positionen",
-    "alleDa": "Im Lager",
-    "bestellenZahl": "Zu bestellen",
+    "alleDa": "im Lager",
+    "bestellenZahl": "zu bestellen",
     "drucken": "Drucken",
     "hinweis": "Nach Lagerplatz sortiert. Reserviert wird, sobald der Auftrag da ist.",
     "hinweisAuftrag": "Nach Lagerplatz sortiert. Der Auftrag ist da: Vorhandenes ist reserviert, ausgebucht wird beim Greifen.",
@@ -13663,5 +13663,12 @@
     "stimmt": "Stimmt doch",
     "erledigt": "Meldung erledigt",
     "gemeldetKurz": "Bestand gemeldet"
+  },
+  "pdfVorschau": {
+    "hinweis": "So kommt es aufs Papier. Drucken oder als PDF speichern.",
+    "drucken": "Drucken",
+    "speichern": "PDF speichern",
+    "fehler": "Die Vorschau konnte nicht gezeigt werden. «PDF speichern» geht trotzdem.",
+    "seite": "Seite {{nr}}"
   }
 }

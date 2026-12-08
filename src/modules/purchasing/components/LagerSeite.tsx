@@ -1,4 +1,4 @@
-import { FileUp, Plus, Warehouse, X } from 'lucide-react'
+import { ClipboardCheck, FileUp, ListPlus, Plus, Warehouse, X } from 'lucide-react'
 import { lazy, Suspense, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -210,16 +210,35 @@ export default function LagerSeite() {
   }
 
   const leer = !lager.isPending && alle.length === 0
+  const unterMindest = alle.filter((z) => z.unter_mindest).length
   const neu = (
-    <Button
-      onClick={() => {
-        einlagern()
-      }}
-      disabled={!lagerort}
-    >
-      <Plus />
-      {t('einkauf.lager.buchen')}
-    </Button>
+    <div className="flex flex-wrap gap-2">
+      <Button
+        variant="secondary"
+        disabled={!alle.length}
+        onClick={() => {
+          setInventur(true)
+        }}
+      >
+        <ClipboardCheck />
+        {t('einkauf.inventur.knopf')}
+      </Button>
+      {preise && (
+        <Button variant="secondary" laedt={laeuft} disabled={unterMindest === 0} onClick={auffuellen}>
+          <ListPlus />
+          {t('einkauf.lager.nachbestellen')}
+        </Button>
+      )}
+      <Button
+        onClick={() => {
+          einlagern()
+        }}
+        disabled={!lagerort}
+      >
+        <Plus />
+        {t('einkauf.lager.buchen')}
+      </Button>
+    </div>
   )
 
   const unterschrift = (
@@ -257,7 +276,7 @@ export default function LagerSeite() {
                   else oeffne(z)
                 }}
               >
-                <span className="w-16 shrink-0 rounded-sm bg-[#ffd400] px-1 text-center font-mono text-xs font-bold text-black">
+                <span className="bg-surface-2 w-16 shrink-0 rounded-sm border px-1 text-center font-mono text-xs font-semibold">
                   {z.lagerplatz || '–'}
                 </span>
                 <span className="min-w-0 flex-1 truncate text-sm">{z.artikel}</span>
@@ -411,44 +430,36 @@ export default function LagerSeite() {
                 </div>
               )}
               <div className="flex min-w-0 flex-col gap-2 lg:min-h-0">
-                <LagerKennzahlen
-                  zeilen={alle}
-                  preise={preise}
-                  filter={filter}
-                  laeuft={laeuft}
-                  onFilter={setFilter}
-                  onInventur={() => {
-                    setInventur(true)
-                  }}
-                  onNachbestellen={auffuellen}
-                />
+                <LagerKennzahlen zeilen={alle} preise={preise} filter={filter} onFilter={setFilter} />
                 <div className="flex flex-col gap-2 xl:flex-row xl:items-center">
                   <Suchfeld
-                    className="xl:w-72 xl:shrink-0"
+                    className="xl:w-44 xl:shrink-0"
                     beschriftung={t('einkauf.lager.suche')}
                     value={suche}
                     onChange={(e) => {
                       setSuche(e.target.value)
                     }}
                   />
-                  <Filterchips
-                    einzeln
-                    beschriftung={t('lagerSeite.spalte.bereich')}
-                    optionen={[
-                      { wert: '', text: t('lagerSeite.alleBereiche'), anzahl: alle.length },
-                      ...bereiche.werte.map((b) => ({
-                        wert: b.schluessel,
-                        text: bereiche.text(b.schluessel),
-                        anzahl: anzahlBereich(b.schluessel),
-                      })),
-                    ]}
-                    gewaehlt={[bereich ?? '']}
-                    onChange={(w) => {
-                      const b = w[0] || null
-                      if (b) setGewaehlt(null)
-                      setBereich(b)
-                    }}
-                  />
+                  <div className="min-w-0 xl:flex-1 sm:[&>div]:flex-nowrap sm:[&>div]:overflow-x-auto">
+                    <Filterchips
+                      einzeln
+                      beschriftung={t('lagerSeite.spalte.bereich')}
+                      optionen={[
+                        { wert: '', text: t('lagerSeite.alleBereiche'), anzahl: alle.length },
+                        ...bereiche.werte.map((b) => ({
+                          wert: b.schluessel,
+                          text: bereiche.text(b.schluessel),
+                          anzahl: anzahlBereich(b.schluessel),
+                        })),
+                      ]}
+                      gewaehlt={[bereich ?? '']}
+                      onChange={(w) => {
+                        const b = w[0] || null
+                        if (b) setGewaehlt(null)
+                        setBereich(b)
+                      }}
+                    />
+                  </div>
                 </div>
                 {/* Nur die Tabelle scrollt, ihr Kopf bleibt stehen. */}
                 <div className="min-w-0 lg:min-h-0 lg:flex-1 [&_td]:px-2 [&_th]:px-2 lg:[&_thead]:sticky lg:[&_thead]:top-0 lg:[&_thead]:z-10 lg:[&>div]:h-full lg:[&>div>div]:h-full lg:[&>div>div]:overflow-auto">
