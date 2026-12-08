@@ -49,8 +49,8 @@ export function greiferzettelBlatt(t: TFunction, lang: string, titel: string, ze
                 { titel: t('greifer.nummer'), breite: 70, mono: true },
                 { titel: t('greifer.artikel'), breite: 221 },
                 { titel: t('greifer.menge'), breite: 56, rechts: true, fett: true },
-                { titel: t('greifer.stand'), breite: 100 },
-                { titel: t('greifer.eingetroffen'), breite: 48, kaestchen: true },
+                { titel: t('greifer.stand'), breite: 86 },
+                { titel: t('greifer.eingetroffen'), breite: 62, kaestchen: true },
               ],
               zeilen: bestellen.map((z) => [
                 z.artikelnummer ?? '–',
