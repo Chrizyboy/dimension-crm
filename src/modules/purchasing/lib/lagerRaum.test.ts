@@ -2,8 +2,11 @@ import { GESTELLE } from './lagerGestelle'
 import { gestellVon, zielImLager, zonenAusPlatz, ZONEN } from './lagerRaum'
 
 it('erkennt den Code am Anfang des freien Platzes', () => {
-  expect(zonenAusPlatz('U3')).toEqual(['U3'])
-  expect(zonenAusPlatz('u3-a2')).toEqual(['U3'])
+  expect(zonenAusPlatz('R1A1')).toEqual(['R1A1'])
+  expect(zonenAusPlatz('r2-c')).toEqual(['R2C1'])
+  expect(zonenAusPlatz('R1A')).toEqual(['R1A1'])
+  expect(zonenAusPlatz('R2')).toEqual(['R2A1', 'R2B1', 'R2C1', 'R2D1'])
+  expect(zonenAusPlatz('U1')).toEqual(['R1D1', 'R2D1'])
   expect(zonenAusPlatz('S 4 links')).toEqual(['S4'])
   expect(zonenAusPlatz('KW2')).toEqual(['KW2'])
   expect(zonenAusPlatz('Regal 2 oben')).toEqual([])
@@ -29,7 +32,7 @@ it('jeder Platz der Kleinteile-Liste vom 07.12.2026 hat sein Fach', () => {
 })
 
 it('zeigt die Zone des Platzes, sonst den ganzen Bereich', () => {
-  expect(zielImLager('kabel', 'U2').map((z) => z.code)).toEqual(['U2'])
+  expect(zielImLager('kabel', 'R1C1').map((z) => z.code)).toEqual(['R1C1'])
   expect(zielImLager('paletten', null).map((z) => z.code)).toEqual(['M1', 'M2', 'E1', 'E2'])
   expect(zielImLager('kleinteile', 'Kiste blau').length).toBe(ZONEN.filter((z) => z.fach).length)
   expect(zielImLager(null, '')).toEqual([])
@@ -53,7 +56,7 @@ it('Gestelle stehen im Raum und überlappen nicht', () => {
 it('kennt das Gestell einer Wahl', () => {
   expect(gestellVon('K7')).toBe('K7')
   expect(gestellVon('K7A1')).toBe('K7')
-  expect(gestellVon('U3')).toBeNull()
+  expect(gestellVon('R1A1')).toBeNull()
   expect(gestellVon(null)).toBeNull()
   expect(zonenAusPlatz('K7').length).toBeGreaterThan(5)
 })

@@ -53,7 +53,8 @@ export function LagerUebersicht({
       .map((b): Kachel => ({
         schluessel: b,
         titel: bereichText(b),
-        text: t('lagerSeite.bereichKachel'),
+        // Platz-Codes des Bereichs, damit man weiss, was aufs Schild gehört (Regal R: Chris 08.12.2026).
+        text: t(`lagerSeite.bereichCodes.${b}`, { defaultValue: t('lagerSeite.bereichKachel') }),
         anzahl: anzahlBereich(b),
         art: 'bereich',
         farbe: 'border-l-[#2c5aa0]',

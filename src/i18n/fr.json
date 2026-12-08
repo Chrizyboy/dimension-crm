@@ -5608,7 +5608,7 @@
         "reserviert": "Réservés"
       },
       "platz": "Emplacement",
-      "platzHinweis": "Texte libre. Avec le code de l’étiquette, l’aperçu 3D montre l’endroit exact : «U3» niveau, «K5E1» case (étagère K5, niveau E depuis le haut, case 1 depuis la gauche).",
+      "platzHinweis": "Texte libre. Avec le code de l’étiquette, l’aperçu 3D montre l’endroit exact : «R1A1» étagère R, section 1, niveau A, «K5E1» case (étagère K5, niveau E depuis le haut, case 1 depuis la gauche).",
       "ort": "Stock",
       "ekp": "PA",
       "lagerwert": "Valeur du stock",
@@ -5620,8 +5620,8 @@
       "neuerArtikel": "Saisir un nouvel article",
       "neu": "Nouvel article",
       "vorschau3dHilfe": "Glisser = tourner · molette ou deux doigts = zoomer",
-      "vorschau3dBereich": "Toute la zone s’allume. Avec un emplacement comme «U3», l’aperçu montre le niveau exact.",
-      "vorschau3dLeer": "Choisir une zone ou saisir un emplacement comme «U3» pour voir où l’article va.",
+      "vorschau3dBereich": "Toute la zone s’allume. Avec un emplacement comme «R1A1», l’aperçu montre le niveau exact.",
+      "vorschau3dLeer": "Choisir une zone ou saisir un emplacement comme «R1A1» pour voir où l’article va.",
       "artikelnummer": "Numéro d’article",
       "artikelnummerHinweis": "Figure sur la liste de matériel et l’étiquette.",
       "etikett": "Imprimer l’étiquette : {{platz}}",
@@ -13508,7 +13508,13 @@
       "bewegungen": "Derniers mouvements",
       "ganzerVerlauf": "Tout l’historique"
     },
-    "reserviertKurz": "{{menge}} rés."
+    "reserviertKurz": "{{menge}} rés.",
+    "bereichCodes": {
+      "kabel": "Mur à câbles KW1–KW5",
+      "schienen": "Étagère à rails S1 (haut) – S7",
+      "paletten": "Palettes M1, M2, E1, E2",
+      "uk_wr": "Étagère R1 + R2, niveaux A–D (R1A1)"
+    }
   },
   "kette": {
     "titel": "Lien de la commande",

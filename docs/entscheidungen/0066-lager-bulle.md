@@ -90,3 +90,6 @@ WebAssembly aus dem Paket `barcode-detector`, ohne fremden Dienst). Gedeutet wir
 gemerkter Code, sonst unbekannt → Artikel antippen, `artikel_code_merken` hängt den Code an `artikel.lager_codes`
 (vereinheitlicht, ein Code nur bei einem Artikel). Das Etikett trägt den QR-Code. Datenbank: Migration `lager_codes`
 (fürs nächste gesammelte Cloud-Update).
+Chris 08.12.2026: Regal UK + WR heisst «R», zwei Seiten R1 (vorne beim Tor) und R2 (hinten), Ebenen A (oben) bis D,
+vorerst ein Fach je Ebene («R1A1» … «R2D1»; «falls A2 kommt, sag ich es dir» → `R_FAECHER` in `lib/lagerRaum.ts`).
+Alte Codes «U1»–«U5» (U1 unten) zeigen die gleiche Höhe in R1 und R2. Keine Datenbank-Änderung.

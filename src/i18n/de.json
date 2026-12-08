@@ -5608,7 +5608,7 @@
         "reserviert": "Reserviert"
       },
       "platz": "Lagerplatz",
-      "platzHinweis": "Frei eintragen. Mit dem Code vom Schild zeigt die 3D-Vorschau die genaue Stelle: «U3» Ebene, «K5E1» Fach (Gestell K5, Ebene E von oben, Fach 1 von links).",
+      "platzHinweis": "Frei eintragen. Mit dem Code vom Schild zeigt die 3D-Vorschau die genaue Stelle: «R1A1» Regal R, Abschnitt 1, Ebene A, «K5E1» Fach (Gestell K5, Ebene E von oben, Fach 1 von links).",
       "ort": "Lager",
       "ekp": "EKP",
       "lagerwert": "Lagerwert",
@@ -5620,8 +5620,8 @@
       "neuerArtikel": "Neuen Artikel erfassen",
       "neu": "Neuer Artikel",
       "vorschau3dHilfe": "Ziehen = drehen · Rad oder zwei Finger = zoomen",
-      "vorschau3dBereich": "Der ganze Bereich leuchtet. Mit einem Platz wie «U3» zeigt die Vorschau die genaue Ebene.",
-      "vorschau3dLeer": "Bereich wählen oder Platz wie «U3» eintragen, dann zeigt die Vorschau, wohin der Artikel kommt.",
+      "vorschau3dBereich": "Der ganze Bereich leuchtet. Mit einem Platz wie «R1A1» zeigt die Vorschau die genaue Ebene.",
+      "vorschau3dLeer": "Bereich wählen oder Platz wie «R1A1» eintragen, dann zeigt die Vorschau, wohin der Artikel kommt.",
       "artikelnummer": "Artikelnummer",
       "artikelnummerHinweis": "Steht auf der Stückliste und dem Etikett.",
       "etikett": "Etikett drucken: {{platz}}",
@@ -13508,7 +13508,13 @@
       "bewegungen": "Letzte Bewegungen",
       "ganzerVerlauf": "Ganzer Verlauf"
     },
-    "reserviertKurz": "{{menge}} res."
+    "reserviertKurz": "{{menge}} res.",
+    "bereichCodes": {
+      "kabel": "Kabelwand KW1–KW5",
+      "schienen": "Schienenregal S1 (oben) – S7",
+      "paletten": "Paletten M1, M2, E1, E2",
+      "uk_wr": "Regal R1 + R2, Ebenen A–D (R1A1)"
+    }
   },
   "kette": {
     "titel": "Zusammenhang des Auftrags",

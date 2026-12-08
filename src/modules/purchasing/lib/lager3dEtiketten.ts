@@ -3,7 +3,7 @@ import type { Zone } from './lagerRaum'
 
 /**
  * Beschriftung der Lagerplätze im 3D-Bild (Chris 07.12.2026: «schreib die Lagerplätze an»): jedes Fach der
- * Kleinteile-Gestelle mit seinem Code («K7A1») vorne am Brett, die übrigen Zonen (KW, S, M, E, U) gross daneben.
+ * Kleinteile-Gestelle mit seinem Code («K7A1») vorne am Brett, die übrigen Zonen (KW, S, M, E, R) gross daneben.
  * Gelb wie die Schilder im Lager, immer zur Kamera gedreht.
  */
 export function etikett(
@@ -57,8 +57,10 @@ export function beschrifte(
       breite = 0.17
       wo = pos(mx, 2.05, md)
     } else if (z.code.startsWith('S')) wo = pos(0.62, my, d[0] + 0.15)
-    else if (z.code.startsWith('U')) wo = pos(x[0] - 0.08, y[0] + 0.2, d[0] + 1.75)
-    else wo = pos(mx, y[1] + 0.12, md)
+    else if (/^R\d/.test(z.code)) {
+      breite = 0.22
+      wo = pos(x[0] - 0.06, y[0] + 0.22, d[0] + 0.45)
+    } else wo = pos(mx, y[1] + 0.12, md)
     const e = etikett(z.code, wo, { breite })
     e.userData.etikett = z.code
     szene.add(e)
