@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { beschrifte } from './lager3dEtiketten'
-import { baueGestelle, fuelleFaecher, type Zeichner } from './lager3dGestelle'
+import { baueGestelle, type Zeichner } from './lager3dGestelle'
+import { fuelleZonen } from './lager3dInhalt'
 import { RAUM, ZONEN, type Quader } from './lagerRaum'
 
 /**
@@ -12,8 +13,8 @@ import { RAUM, ZONEN, type Quader } from './lagerRaum'
 export interface LagerSzene {
   /** Zonen leuchten lassen und hinfahren; `leise` fährt nur hin (ganzes Gestell gewählt). */
   zeige: (codes: readonly string[], leise?: boolean) => void
-  /** Fächer mit Ware bekommen Packungen, alle anderen bleiben leer. */
-  belege: (codes: readonly string[]) => void
+  /** Plätze mit Ware nach Füllstand (0.2–1) befüllen, alle anderen bleiben leer. */
+  belege: (stand: ReadonlyMap<string, number>) => void
   entsorge: () => void
 }
 
@@ -23,18 +24,14 @@ export interface SzenenRueckmeldung {
   onUeber?: (code: string | null) => void
 }
 
+// Ruhige Farben (Chris 08.12.2026: «zu wild»): Gestelle grau, nur die Auswahl leuchtet orange.
 const FARBE = {
-  boden: 0xb9bbb5,
-  wand: 0xd6d4cc,
-  regal: 0x2c5aa0,
-  traverse: 0xe0661f,
-  brett: 0x8f8d87,
-  alu: 0xc9ced2,
-  modul: 0x2b4a7a,
-  palette: 0xb98c55,
-  stein: 0x9a9a92,
-  wr: 0xf2f2ee,
-  kabel: [0xc0392b, 0x1f1f1f, 0x2e9b4a],
+  boden: 0xc4c5c0,
+  wand: 0xdcdad3,
+  regal: 0x6f7883,
+  traverse: 0x8d949b,
+  brett: 0x9a9892,
+  palette: 0xb79b77,
   ziel: 0xe8742a,
 }
 const { breite: W, tiefe: D, hoehe: H } = RAUM
@@ -94,15 +91,6 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
 
   // Kabelwand KW1–KW5: Holzwand an der Stirnseite des Regals R (Richtung Tor), Kabelrollen davor.
   kiste(2.93, 4, 0, 2.25, 0.46, 0.5, stoff(0xc19a6b, { roughness: 0.9 }), 'R')
-  for (const [i, z] of ZONEN.filter((z) => z.code.startsWith('KW')).entries()) {
-    const dm = (z.ort.d[0] + z.ort.d[1]) / 2
-    for (let r = 0; r < 3; r++) {
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.03, 10, 24), stoff(FARBE.kabel[(i + r) % 3] ?? 0))
-      ring.position.copy(P((z.ort.x[0] + z.ort.x[1]) / 2, 0.43 + r * 0.55, dm))
-      szene.add(ring)
-      teile.set(z.code, [...(teile.get(z.code) ?? []), ring])
-    }
-  }
   // Schienenregal S1–S7: Kragarme mit Schienen.
   // Schienen gehen bis vorne in den Raum (Chris 07.12.2026), S1 oben, S7 unten.
   const KRAGARME = [0.3, 1.4, 2.5, 3.6, 4.7, 5.85]
@@ -110,26 +98,11 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   for (const z of ZONEN.filter((z) => z.code.startsWith('S'))) {
     const y = z.ort.y[0] + 0.02
     for (const d of KRAGARME) kiste(0.1, 0.5, y - 0.02, y + 0.02, d - 0.03, d + 0.03, stoff(FARBE.regal), z.code)
-    for (let k = 0; k < 3; k++)
-      kiste(
-        0.13 + k * 0.11,
-        0.21 + k * 0.11,
-        y + 0.02,
-        y + 0.08,
-        0.12,
-        5.9,
-        stoff(FARBE.alu, { metalness: 0.15 }),
-        z.code,
-      )
   }
-  // Paletten: Module M1/M2, Steine E1/E2.
+  // Paletten: Module M1/M2, Steine E1/E2 (Ware darauf je nach Bestand, siehe lager3dInhalt.ts).
   for (const z of ZONEN.filter((z) => /^[ME]/.test(z.code))) {
-    const { x, y, d } = z.ort
+    const { x, d } = z.ort
     kiste(x[0], x[1], 0, 0.14, d[0], d[1], stoff(FARBE.palette), z.code)
-    const inhalt = z.code.startsWith('M')
-      ? stoff(FARBE.modul, { roughness: 0.4 })
-      : stoff(FARBE.stein, { roughness: 1 })
-    kiste(x[0] + 0.03, x[1] - 0.03, 0.14, y[1] - 0.06, d[0] + 0.03, d[1] - 0.03, inhalt, z.code)
   }
   // Regal R (rechts, früher UK + WR): Pfosten, Ebenen, Inhalt.
   const regal = (b: Quader) => {
@@ -143,9 +116,6 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     const { x, y, d } = z.ort
     kiste(x[0], x[1], y[0] - 0.03, y[0], d[0], d[1], stoff(FARBE.brett), z.code)
     kiste(x[0], x[1], y[0] - 0.06, y[0] - 0.03, d[0], d[0] + 0.05, stoff(FARBE.traverse), z.code)
-    const wr = z.code[2] === 'C' || z.code[2] === 'D'
-    const s = wr ? stoff(FARBE.wr) : stoff(FARBE.alu)
-    kiste(x[0] + 0.15, x[1] - 0.15, y[0], y[0] + (wr ? 0.34 : 0.14), d[0] + 0.1, d[1] - 0.1, s, z.code)
   }
   // Kleinteile-Gestelle K1–K7 an der Rückwand (Foto 07.12.2026).
   const zeichner: Zeichner = { kiste: (...a) => kiste(...a), stoff, pos: P }
@@ -318,15 +288,12 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     })
   }
 
-  function belege(codes: readonly string[]) {
+  function belege(stand: ReadonlyMap<string, number>) {
     if (inhalt) {
       szene.remove(inhalt)
       entsorgeObjekt(inhalt)
     }
-    inhalt = fuelleFaecher(
-      ZONEN.filter((z) => z.fach && codes.includes(z.code)),
-      zeichner,
-    )
+    inhalt = fuelleZonen(stand, zeichner)
     szene.add(inhalt)
   }
 

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useUi } from '@/stores/ui'
+import { useLagerFuellung } from '../hooks/useLagerFuellung'
 import { zielImLager } from '../lib/lagerRaum'
 import Lager3dAnsicht from './Lager3dAnsicht'
 
@@ -10,10 +11,11 @@ import Lager3dAnsicht from './Lager3dAnsicht'
 export default function Lager3d({ bereich, platz }: { bereich: string; platz: string }) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
+  const fuellung = useLagerFuellung()
   const ziel = zielImLager(bereich, platz)
   const einzeln = ziel.length === 1 ? ziel[0] : null
   return (
-    <Lager3dAnsicht codes={ziel.map((z) => z.code)} className="md:h-full md:min-h-72">
+    <Lager3dAnsicht codes={ziel.map((z) => z.code)} fuellung={fuellung} className="md:h-full md:min-h-72">
       {einzeln ? (
         <>
           <span className="text-primary font-semibold">{einzeln.code}</span> · {einzeln.text[sprache]}

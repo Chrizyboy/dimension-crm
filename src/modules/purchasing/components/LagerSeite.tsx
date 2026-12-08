@@ -18,6 +18,7 @@ import { useAktion } from '../hooks/useAktion'
 import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import { platzAusCode } from '../lib/lagerCode'
+import { fuellstaende } from '../lib/lagerFuellung'
 import { anfrage, guete } from '../lib/lagerSuche'
 import { nachbestellen } from '../services/lager'
 import { GESTELLE, gestellGruppe } from '../lib/lagerGestelle'
@@ -100,11 +101,9 @@ export default function LagerSeite() {
     [lager.data, lagerort],
   )
   const zonen = useMemo(() => new Map(alle.map((z) => [z.id, zonenAusPlatz(z.lagerplatz)])), [alle])
-  // Packungen nur in Fächer mit genau einem Platz-Code und Ware darin; leere Fächer bleiben im Bild leer.
-  const belegt = useMemo(
-    () => [
-      ...new Set(alle.flatMap((z) => (z.menge > 0 && zonen.get(z.id)?.length === 1 ? (zonen.get(z.id) ?? []) : []))),
-    ],
+  // Füllstand je Platz aus dem Bestand: leere Plätze bleiben im Bild leer, jede Buchung lädt neu (Chris 08.12.2026).
+  const fuellung = useMemo(
+    () => fuellstaende(alle.map((z) => ({ menge: z.menge, codes: zonen.get(z.id) ?? [] }))),
     [alle, zonen],
   )
   const anzahl = useMemo(() => {
@@ -400,7 +399,7 @@ export default function LagerSeite() {
                       <Lager3dAnsicht
                         codes={leuchten}
                         leise={leise}
-                        belegt={belegt}
+                        fuellung={fuellung}
                         onWahl={waehleImBild}
                         className="h-72 sm:h-96 lg:h-auto lg:min-h-0 lg:flex-1"
                       />

@@ -6,14 +6,14 @@ import { baueLagerSzene, type LagerSzene } from '../lib/lager3dSzene'
 import { ZONEN } from '../lib/lagerRaum'
 
 /**
- * 3D-Bild des Lagers Bulle (three.js). `codes` leuchten, `belegt` bekommen Packungen. Mit `onWahl` kann man eine Zone
+ * 3D-Bild des Lagers Bulle (three.js). `codes` leuchten, `fuellung` (Zone → 0…1) zeigt, wie voll ein Platz ist; leere bleiben leer. Mit `onWahl` kann man eine Zone
  * anklicken (Seite «Lager», Chris 07.12.2026); unter der Maus steht dann ihr Name. Ohne WebGL bleibt die Fläche leer.
  * Eigene Datei, damit three.js erst geladen wird, wenn das Bild gebraucht wird.
  */
 export default function Lager3dAnsicht({
   codes,
   leise = false,
-  belegt,
+  fuellung,
   onWahl,
   className,
   children,
@@ -21,7 +21,8 @@ export default function Lager3dAnsicht({
   codes: readonly string[]
   /** Nur hinfahren, nicht leuchten (ganzes Gestell gewählt). */
   leise?: boolean
-  belegt?: readonly string[]
+  /** Füllstand je Zone aus dem aktuellen Bestand (`fuellstaende`); ändert sich mit jeder Buchung. */
+  fuellung?: ReadonlyMap<string, number>
   onWahl?: (code: string | null) => void
   className?: string
   children?: ReactNode
@@ -37,7 +38,7 @@ export default function Lager3dAnsicht({
   const mitWahl = !!onWahl
   const [ueber, setUeber] = useState<string | null>(null)
   const ziel = codes.join(',')
-  const voll = (belegt ?? []).join(',')
+  const voll = [...(fuellung ?? [])].map(([c, a]) => `${c}:${a}`).join(',')
 
   useEffect(() => {
     if (!leinwand.current) return
@@ -56,8 +57,13 @@ export default function Lager3dAnsicht({
   }, [mitWahl])
 
   useEffect(() => {
-    szene.current?.belege(voll ? voll.split(',') : [])
-  }, [voll])
+    const stand = new Map<string, number>()
+    for (const teil of voll ? voll.split(',') : []) {
+      const [c = '', a = '0'] = teil.split(':')
+      stand.set(c, Number(a))
+    }
+    szene.current?.belege(stand)
+  }, [voll, mitWahl])
 
   useEffect(() => {
     szene.current?.zeige(ziel ? ziel.split(',') : [], leise)

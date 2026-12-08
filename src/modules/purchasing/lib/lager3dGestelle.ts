@@ -1,12 +1,11 @@
 import * as THREE from 'three'
 import { etikett } from './lager3dEtiketten'
 import { GESTELLE } from './lagerGestelle'
-import type { Zone } from './lagerRaum'
 
 /**
  * Zeichnet die Kleinteile-Gestelle K1–K7 (schwarzes Würfelregal, rote Gestelle mit Brettern, Schubladen, Schrank)
  * und die gelben Schilder «K1»… darüber, wie auf dem Foto vom 07.12.2026. Inhalt (Packungen) kommt separat über
- * `fuelleFaecher`, damit leere Fächer leer bleiben.
+ * `fuelleZonen` (lager3dInhalt.ts), damit leere Fächer leer bleiben.
  */
 export interface Zeichner {
   kiste: (x0: number, x1: number, y0: number, y1: number, d0: number, d1: number, s: THREE.Material) => THREE.Mesh
@@ -14,9 +13,10 @@ export interface Zeichner {
   pos: (x: number, y: number, d: number) => THREE.Vector3
 }
 
-const SCHWARZ = 0x232323
-const ROT = 0xc8201e
-const ROT_HELL = 0xd9302c
+const SCHWARZ = 0x3a3c3f
+// Gestelle K5–K7 sind rot, im Bild gedämpft (Chris 08.12.2026: ruhiger).
+const ROT = 0xa5524b
+const ROT_HELL = 0xb0605a
 const STAERKE = 0.018
 
 /** Baut alle Gestelle in die Szene. */
@@ -55,38 +55,4 @@ export function baueGestelle(szene: THREE.Scene, z: Zeichner): void {
     }
     szene.add(etikett(g.code, z.pos((x0 + x1) / 2, g.hoehe + 0.09, d0 + 0.01), { breite: 0.24, vorne: true }))
   }
-}
-
-const PACKUNG = [0xe9e4da, 0xd8c3a0, 0xf2f0ea, 0xe7a04a, 0x3a6fb0]
-
-/**
- * Packungen in die belegten Fächer stellen (offene Bretter und Würfel). Schubladen und Schrank zeigen nichts, die
- * sind zu. Gibt die Gruppe zurück, damit sie beim nächsten Stand ersetzt werden kann.
- */
-export function fuelleFaecher(faecher: readonly Zone[], z: Zeichner): THREE.Group {
-  const gruppe = new THREE.Group()
-  for (const f of faecher) {
-    if (!f.fach || f.fach.art === 'schublade' || f.fach.art === 'schrank') continue
-    const { x, y, d } = f.ort
-    const breite = x[1] - x[0]
-    const n = Math.max(1, Math.min(4, Math.floor(breite / 0.1)))
-    const h = Math.min(0.12, (y[1] - y[0]) * 0.7)
-    for (let k = 0; k < n; k++) {
-      const b = (breite - 0.04) / n
-      const x0 = x[0] + 0.025 + k * b
-      const hoch = h * (0.75 + ((k * 37 + f.code.length * 11) % 25) / 100)
-      const m = z.kiste(
-        x0,
-        x0 + b - 0.012,
-        y[0],
-        y[0] + hoch,
-        d[0] + 0.04,
-        d[1] - 0.06,
-        z.stoff(PACKUNG[(k + f.code.charCodeAt(2)) % PACKUNG.length] ?? 0xe9e4da, { roughness: 0.85 }),
-      )
-      m.removeFromParent()
-      gruppe.add(m)
-    }
-  }
-  return gruppe
 }
