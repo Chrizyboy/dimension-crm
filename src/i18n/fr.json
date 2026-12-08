@@ -1883,7 +1883,7 @@
     },
     "pdf": {
       "titel": "Reprendre les valeurs du PDF",
-      "waehlen": "Glisser ou choisir le PDF Eturnity",
+      "waehlen": "Glisser ou choisir le PDF Eturnity ou le rapport K2",
       "liest": "Lecture du PDF …",
       "andereNummer": "Attention : le PDF appartient à l’offre {{nummer}}.",
       "nichtsGefunden": "Aucune valeur trouvée dans le PDF.",
@@ -1893,6 +1893,15 @@
       "ablegen": "Classer le PDF avec l’offre",
       "nurLeere": "Remplir seulement les champs vides",
       "alle": "Reprendre toutes les valeurs"
+    },
+    "k2": {
+      "gefunden": "Rapport K2 : {{anzahl}} pièces dans la liste d’articles.",
+      "nummer": "N° art.",
+      "artikel": "Article",
+      "anzahl": "Quantité",
+      "hinweis": "Remplace les lignes K2 de la liste. Si la commande existe déjà, son matériel est aussi remplacé et réservé à nouveau.",
+      "uebernehmen": "Reprendre dans la liste de prélèvement",
+      "leer": "Aucune liste d’articles trouvée dans le rapport K2."
     },
     "feld": {
       "betrag_rappen": "Montant hors TVA",
@@ -2949,6 +2958,7 @@
     "einkauf_unter_reserviert": "Le stock ne peut pas descendre sous les réservations.",
     "einkauf_material_schon_da": "Une liste de matériel existe déjà.",
     "einkauf_nur_von_hand": "Seuls les articles ajoutés à la main peuvent être retirés.",
+    "einkauf_k2_leer": "Aucune liste d’articles trouvée dans le rapport K2.",
     "einkauf_keine_quelle": "Ni calcul ni données d’offre trouvés. Veuillez saisir les lignes à la main.",
     "baustelle_arbeiten_fehlen": "Merci d’abord de saisir les travaux effectués.",
     "baustelle_fremde_person": "Seules les personnes qui voient les prix voient le planning des autres.",

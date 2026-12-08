@@ -1883,7 +1883,7 @@
     },
     "pdf": {
       "titel": "PDF-Werte übernehmen",
-      "waehlen": "Eturnity-PDF hineinziehen oder wählen",
+      "waehlen": "Eturnity-PDF oder K2-Bericht hineinziehen oder wählen",
       "liest": "PDF wird gelesen …",
       "andereNummer": "Achtung: Das PDF gehört zur Offerte {{nummer}}.",
       "nichtsGefunden": "Im PDF wurden keine Werte gefunden.",
@@ -1893,6 +1893,15 @@
       "ablegen": "PDF bei der Offerte ablegen",
       "nurLeere": "Nur leere Felder füllen",
       "alle": "Alle Werte übernehmen"
+    },
+    "k2": {
+      "gefunden": "K2-Bericht: {{anzahl}} Teile in der Artikelliste.",
+      "nummer": "Art-Nr.",
+      "artikel": "Artikel",
+      "anzahl": "Anzahl",
+      "hinweis": "Ersetzt die K2-Zeilen der Stückliste. Ist der Auftrag schon da, wird auch sein Material ersetzt und neu reserviert.",
+      "uebernehmen": "Auf den Greiferzettel übernehmen",
+      "leer": "Im K2-Bericht wurde keine Artikelliste gefunden."
     },
     "feld": {
       "betrag_rappen": "Betrag exkl. MWST",
@@ -2949,6 +2958,7 @@
     "einkauf_unter_reserviert": "Der Bestand darf nicht unter die Reservierungen fallen.",
     "einkauf_material_schon_da": "Es gibt schon eine Materialliste.",
     "einkauf_nur_von_hand": "Nur von Hand hinzugefügte Artikel lassen sich entfernen.",
+    "einkauf_k2_leer": "Im K2-Bericht wurde keine Artikelliste gefunden.",
     "einkauf_keine_quelle": "Weder Kalkulation noch Offert-Angaben gefunden. Bitte Zeilen von Hand erfassen.",
     "baustelle_arbeiten_fehlen": "Bitte zuerst die ausgeführten Arbeiten eintragen.",
     "baustelle_fremde_person": "Den Tagesplan anderer sieht nur, wer Preise sehen darf.",

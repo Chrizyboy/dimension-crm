@@ -116,3 +116,11 @@ Chris: «bestehende offerten müssen übernommen werden in aufträge. offene und
 - Angenommene Offerten ohne Projekt zeigt die Bauplanung als Hinweis; übernommen wird per Häkchen über `auftraege_uebernehmen`. Laufende kommen als «Auftrag» (Materialliste aus der Offerte, Reservierung), schon gebaute als «Abgeschlossen» ohne Reservierung. Kein Zahlungsplan und kein Werkvertrag, weil das bei bestehenden Aufträgen erledigt ist und alte Raten sonst als offen erschienen.
 - Der Greiferzettel eines Auftrags ist die Materialliste des Projekts (`projekt_greiferzettel`); fehlt sie, wird sie beim Öffnen aus der Offerte vorgeschlagen. Artikel aus dem Lager kommen von Hand dazu (`quelle = 'hand'`) und werden gleich reserviert; nur diese lassen sich wieder entfernen (Reservierung zurück).
 - Bewusst über eine Liste zum Anhaken statt automatisch im Cloud-Update: welche alten Aufträge noch laufen, weiss nur das Team.
+
+## K2-Stückliste auf den Greiferzettel (08.12.2026)
+
+Chris: «da k2 auf der offerte zusammen steht, es aber eigentlich viele einzelne artikel sind. hier sieht man die stückliste von k2 die auf den greifer muss.» (K2-Base-Bericht 200018 Rindlisbacher)
+
+- Der K2-Base-Bericht wird unter «PDF-Werte übernehmen» erkannt; gezählt wird nur die letzte Artikelliste (Gesamtliste), die Listen je Dachfläche davor nicht.
+- `k2_liste_uebernehmen` ersetzt in der Stückliste die K2-Zeilen (Typ Unterkonstruktion, «K2 Systems …», «Article Number») durch je eine Zeile pro Teil mit K2-Nummer, damit der Greiferzettel den Lagerartikel über die Nummer sicher findet. Beim laufenden Auftrag wird dessen K2-Material ebenso ersetzt (Reservierung frei, Entnommenes bleibt, neu reserviert); von Hand Dazugefügtes bleibt. Ein neuer Bericht ersetzt den alten.
+- Leistungen aus Eturnity (Gruppen Montage, Elektrischer Anschluss, Baustelleneinrichtung) zählen nicht als Material, sie gehören nicht auf den Greiferzettel.

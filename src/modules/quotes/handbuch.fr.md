@@ -25,7 +25,7 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 1. Ouvrir l’onglet **Nouvelles offres**. Tous les leads au statut « Offre en préparation » y figurent.
 2. Cliquer la ligne et choisir **Traiter**. Les autres voient « En traitement par … ».
-3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent.
+3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent. Si Eturnity regroupe la sous-construction en « K2 Systems », glisser ensuite le **rapport K2 Base** et **Reprendre dans la liste de prélèvement**.
 4. S’il manque une information du service externe : **Question** sous **Que manque-t-il ?**.
 5. Terminé : **À valider** au service externe.
 
@@ -105,6 +105,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 08.12.2026 : Glisser le **rapport K2 Base** (PDF de K2) dans **Reprendre les valeurs du PDF** : sa liste d’articles remplace la ligne « K2 Systems », et **Reprendre dans la liste de prélèvement** met chaque pièce K2 sur le bon de prélèvement (aussi pour la commande, réservée à nouveau). Montage et raccordement ne comptent plus comme matériel.
 - 08.12.2026 : En glissant les PDF Eturnity, sans lead correspondant on peut **Choisir un client …** ; l’offre est alors créée directement chez le client. Après **Exécuter** et dans la liste de matériel du dossier, **Bon de prélèvement** ouvre dans le stock ce qui se trouve à quel emplacement et ce qu’il faut commander.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Nouvelles offres**, **Offres Bulle**, **Offres Muri**, **Relances**. **Importer des offres PDF** dans Bulle/Muri ; réserve de travail et analyse sont masquées.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

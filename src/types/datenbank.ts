@@ -19835,6 +19835,7 @@ export type Database = {
       }
       projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
+      k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
       auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
