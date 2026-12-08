@@ -51,5 +51,6 @@ export function leseK2Liste(zeilen: readonly string[]): K2Liste {
     .slice(0, 40)
     .join(' ')
     .match(/K2 Base (?:Bericht|Report)\S*\s+(\d{6})\b/i)?.[1]
-  return { nummer, positionen: listen.filter((l) => l.length > 0).at(-1) ?? [] }
+  const positionen = listen.filter((l) => l.length > 0).at(-1) ?? []
+  return nummer ? { nummer, positionen } : { positionen }
 }
