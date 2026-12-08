@@ -1,4 +1,4 @@
-import { History, MapPin, TriangleAlert } from 'lucide-react'
+import { ClipboardCheck, History, MapPin, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { BetragZelle, NummerZelle } from '@/components/shared/Zellen'
@@ -103,6 +103,15 @@ export function LagerListe({
                   aria-label={t('lagerSeite.status.unter')}
                   role="img"
                 />
+              )}
+              {z.pruefen && (
+                <ClipboardCheck
+                  className="text-warn size-3.5 shrink-0"
+                  aria-label={t('lagerPruefen.hinweis')}
+                  role="img"
+                >
+                  <title>{t('lagerPruefen.hinweis')}</title>
+                </ClipboardCheck>
               )}
               {z.gemeldet_am && (
                 <TriangleAlert

@@ -13646,7 +13646,22 @@
     "vonHand": "Von Hand",
     "entfernen": "Vom Greiferzettel nehmen",
     "entfernt": "Entfernt. Die Reservierung ist zurück im Lager.",
-    "leerAuftrag": "Der Auftrag hat noch keine Materialliste. Setz die Artikel aus dem Lager hier dazu."
+    "leerAuftrag": "Der Auftrag hat noch keine Materialliste. Setz die Artikel aus dem Lager hier dazu.",
+    "ausLager": "Aus dem Lager",
+    "zuBestellenTitel": "Zu bestellen",
+    "stand": "Bestellliste",
+    "eingetroffen": "Eingetroffen",
+    "eingetroffenFuer": "{{artikel}} eingetroffen",
+    "eingetroffenAm": "Eingetroffen {{datum}}",
+    "bestelltAm": "Bestellt {{datum}}",
+    "aufListe": "Auf der Bestellliste",
+    "nichtAufListe": "Noch nicht auf der Liste",
+    "von": "von {{menge}}",
+    "nichtsImLager": "Nichts davon liegt im Lager.",
+    "listeErstellt": "Auf der Bestellliste. Abhaken, sobald es eingetroffen ist.",
+    "aufDieListe_one": "{{count}} auf die Bestellliste",
+    "aufDieListe_other": "{{count}} auf die Bestellliste",
+    "alleAufListe": "Alles auf der Bestellliste"
   },
   "lagerMeldung": {
     "titel": "Bestand stimmt nicht",
@@ -13670,5 +13685,34 @@
     "speichern": "PDF speichern",
     "fehler": "Die Vorschau konnte nicht gezeigt werden. «PDF speichern» geht trotzdem.",
     "seite": "Seite {{nr}}"
+  },
+  "lagerPruefen": {
+    "titel": "Bestand prüfen",
+    "knopf": "Bestand prüfen",
+    "frage": "Im System {{menge}} {{einheit}}. Kurz zählen:",
+    "gezaehlt": "Gezählt",
+    "bestaetigen": "Bestätigen",
+    "stimmt": "Bestand stimmt.",
+    "angepasst": "Bestand auf {{menge}} {{einheit}} angepasst.",
+    "aufListe": "Steht auf der Bestellliste.",
+    "nachbestellen": "Nachbestellen?",
+    "ja": "Auf die Bestellliste",
+    "gesetzt": "Auf der Bestellliste",
+    "hinweis": "10 oder weniger: bitte kurz zählen"
+  },
+  "bestellliste": {
+    "reiter": "Bestellliste",
+    "hinweis": "Was zu bestellen ist, nach Auftrag. Abhaken, wenn bestellt und wenn eingetroffen.",
+    "zeigen": "Zeigen",
+    "offen": "Offen",
+    "alle": "Mit Eingetroffenem",
+    "leer": "Nichts zu bestellen",
+    "leerText": "Auf dem Greiferzettel «Auf die Bestellliste» wählen, oder nach dem Zählen «Nachbestellen?» beantworten.",
+    "artikel": "Artikel",
+    "menge": "Menge",
+    "bestellt": "Bestellt",
+    "eingetroffen": "Eingetroffen",
+    "bestelltFuer": "{{artikel}} bestellt",
+    "fuersLager": "Fürs Lager nachbestellen"
   }
 }

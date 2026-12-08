@@ -240,6 +240,9 @@ export interface LagerZeile {
   gemeldet_am: string | null
   gemeldet_text: string | null
   gemeldet_von: string | null
+  /** 10 oder weniger und seit der letzten Zählung verändert: kurz nachzählen (Chris 08.12.2026). */
+  pruefen: boolean | null
+  geprueft_am: string | null
 }
 
 /** Eine Zeile des Greiferzettels einer Offerte (`offerte_greiferzettel`). */
@@ -266,6 +269,30 @@ export interface GreiferZeile {
   /** Nur beim Auftrag: Zeile der Materialliste und ob sie von Hand dazukam (dann wieder entfernbar). */
   material_id?: string
   von_hand?: boolean
+  /** Bestand kurz nachzählen (10 oder weniger); setzt der Dienst beim Laden. */
+  pruefen?: boolean
+  /** Zeile auf der Bestellliste, wenn schon übernommen. */
+  bestellung?: BestellZeile | null
+}
+
+/** Eine Zeile der Bestellliste (`bestellliste()`). */
+export interface BestellZeile {
+  id: string
+  quelle: string
+  offerte_id: string | null
+  projekt_id: string | null
+  nummer: string | null
+  kunde: string | null
+  artikel_id: string | null
+  artikelnummer: string | null
+  bezeichnung: string
+  menge: number | null
+  einheit: string | null
+  bestellt_am: string | null
+  bestellt_von: string | null
+  eingetroffen_am: string | null
+  eingetroffen_von: string | null
+  erstellt_am: string
 }
 
 /** Wofür der Greiferzettel gilt: eine Offerte (Vorschau) oder ein Auftrag (Materialliste des Projekts). */

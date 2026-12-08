@@ -15,7 +15,7 @@ import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
-import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
+import { useAltbestand, useBestellliste, useLager, useLagerorte } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import { platzAusCode } from '../lib/lagerCode'
 import { fuellstaende } from '../lib/lagerFuellung'
@@ -28,6 +28,7 @@ import type { GreiferZiel, LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
 import { type AkteBuchung, LagerArtikelAkte } from './LagerArtikelAkte'
 import { LagerAuswahl } from './LagerAuswahl'
+import { LagerBestellliste } from './LagerBestellliste'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
 import { GreiferzettelDialog } from './GreiferzettelDialog'
@@ -76,6 +77,10 @@ export default function LagerSeite() {
     /[?&]platz=/.test(window.location.hash) ? platzAusCode(window.location.hash) : null,
   )
   // Greiferzettel (Chris 08.12.2026): die Offerte verlinkt `#/stock?offerte=…`, der Auftrag `#/stock?projekt=…`.
+  // Vom Link geöffnet (Offerte, Auftrag): «Zurück» geht einen Schritt zurück statt ins Lager (Chris 08.12.2026).
+  const [greiferVonLink] = useState(
+    () => /[?&](offerte|projekt)=/.test(window.location.hash) && window.history.length > 1,
+  )
   const [greifer, setGreifer] = useState<GreiferZiel | null>(() => {
     const m = /[?&](offerte|projekt)=([0-9a-f-]{36})/i.exec(window.location.hash)
     return m?.[1] && m[2] ? { art: m[1] === 'projekt' ? 'projekt' : 'offerte', id: m[2] } : null
@@ -89,12 +94,13 @@ export default function LagerSeite() {
   const [akteId, setAkteId] = useState<string | null>(null)
   const [vorgabe, setVorgabe] = useState<{ platz: string; bereich: string } | null>(null)
   const [importieren, setImportieren] = useState(false)
-  const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf'>('neu')
+  const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf' | 'bestellen'>('neu')
   const [filter, setFilter] = useState<LagerFilter>('alle')
   const [inventur, setInventur] = useState(false)
   const [verlaufVon, setVerlaufVon] = useState<{ id: string; name: string } | null>(null)
   const { laeuft, aus } = useAktion()
   const alt = useAltbestand()
+  const offeneBestellungen = useBestellliste(false).data?.length ?? 0
 
   const alle = useMemo(
     () => (lager.data ?? []).filter((z) => !lagerort || z.lagerort_id === lagerort.id),
@@ -339,12 +345,16 @@ export default function LagerSeite() {
         className="flex flex-col lg:min-h-0 lg:flex-1"
         value={ansicht}
         onValueChange={(a) => {
-          setAnsicht(a === 'alt' || a === 'verlauf' ? a : 'neu')
+          setAnsicht(a === 'alt' || a === 'verlauf' || a === 'bestellen' ? a : 'neu')
         }}
       >
         <ReiterListe>
           <ReiterKnopf value="neu">{t('altesLager.reiterNeu')}</ReiterKnopf>
           <ReiterKnopf value="verlauf">{t('lagerSeite.reiterVerlauf')}</ReiterKnopf>
+          <ReiterKnopf value="bestellen">
+            {t('bestellliste.reiter')}
+            {offeneBestellungen ? <span className="text-warn zahlen ml-1.5 text-xs">{offeneBestellungen}</span> : null}
+          </ReiterKnopf>
           <ReiterKnopf value="alt">
             {t('altesLager.reiter')}
             {alt.data?.length ? (
@@ -363,6 +373,12 @@ export default function LagerSeite() {
               setVerlaufVon(null)
             }}
           />
+        </ReiterInhalt>
+        <ReiterInhalt
+          value="bestellen"
+          className="pt-4 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1 data-[state=active]:lg:overflow-y-auto"
+        >
+          <LagerBestellliste />
         </ReiterInhalt>
         <ReiterInhalt
           value="alt"
@@ -539,7 +555,8 @@ export default function LagerSeite() {
           ziel={greifer}
           onSchliessen={() => {
             setGreifer(null)
-            window.history.replaceState(null, '', '#/stock')
+            if (greiferVonLink) window.history.back()
+            else window.history.replaceState(null, '', '#/stock')
           }}
         />
       )}

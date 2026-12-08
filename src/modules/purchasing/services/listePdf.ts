@@ -21,12 +21,20 @@ export interface ListenSpalte {
   kaestchen?: boolean
 }
 
+/** Ein Abschnitt mit eigener Überschrift und eigenen Spalten (z. B. «Aus dem Lager» und «Zu bestellen»). */
+export interface ListenGruppe {
+  /** Leer = ohne Überschrift. */
+  titel: string
+  spalten: readonly ListenSpalte[]
+  /** Text je Spalte; bei Kästchen-Spalten «x» = angekreuzt. */
+  zeilen: readonly (readonly string[])[]
+}
+
 /** Was auf dem Blatt steht. */
 export interface ListenBlatt {
   titel: string
   untertitel: string
-  spalten: readonly ListenSpalte[]
-  zeilen: readonly (readonly string[])[]
+  gruppen: readonly ListenGruppe[]
   /** Zeile unten, z. B. «Visum Lager ______». */
   fuss: string
   sprache: 'de' | 'fr'
@@ -88,12 +96,20 @@ export async function listePdf(b: ListenBlatt): Promise<Uint8Array> {
       font: normal,
       color: farbe(GRAU),
     })
-    y -= 24
+    y -= 6
+  }
+  const spaltenKopf = (g: ListenGruppe) => {
+    y -= 18
+    if (g.titel) {
+      seite.drawText(sicher(g.titel), { x: 50, y, size: 11, font: fett, color: farbe(NAVY) })
+      y -= 16
+    }
     let x = 50
-    for (const s of b.spalten) {
+    for (const s of g.spalten) {
       const t = kuerzen(s.titel, fett, 8, s.breite - 6)
       const w = fett.widthOfTextAtSize(t, 8)
-      seite.drawText(t, { x: s.rechts ? x + s.breite - 3 - w : x + 3, y, size: 8, font: fett, color: farbe(GRAU) })
+      const links = s.kaestchen ? x + (s.breite - w) / 2 : s.rechts ? x + s.breite - 3 - w : x + 3
+      seite.drawText(t, { x: links, y, size: 8, font: fett, color: farbe(GRAU) })
       x += s.breite
     }
     y -= 6
@@ -101,32 +117,48 @@ export async function listePdf(b: ListenBlatt): Promise<Uint8Array> {
   }
   neueSeite()
 
-  for (const zeile of b.zeilen) {
-    if (y < 90) neueSeite()
-    y -= 16
-    let x = 50
-    b.spalten.forEach((s, i) => {
-      if (s.kaestchen) {
-        seite.drawRectangle({
-          x: x + s.breite / 2 - 5,
-          y: y - 2,
-          width: 10,
-          height: 10,
-          borderColor: farbe(NAVY),
-          borderWidth: 0.8,
-        })
-      } else {
-        const font = s.mono ? (s.fett ? monoFett : mono) : s.fett ? fett : normal
-        const t = kuerzen(zeile[i] ?? '', font, 9, s.breite - 6)
-        const w = font.widthOfTextAtSize(t, 9)
-        seite.drawText(t, { x: s.rechts ? x + s.breite - 3 - w : x + 3, y, size: 9, font, color: farbe(NAVY) })
+  for (const g of b.gruppen) {
+    if (y < 130) neueSeite()
+    spaltenKopf(g)
+    for (const zeile of g.zeilen) {
+      if (y < 90) {
+        neueSeite()
+        spaltenKopf(g)
       }
-      x += s.breite
-    })
-    y -= 6
-    seite.drawLine({ start: { x: 50, y }, end: { x: 545, y }, thickness: 0.4, color: farbe(LINIE) })
+      y -= 16
+      let x = 50
+      g.spalten.forEach((s, i) => {
+        if (s.kaestchen) {
+          const kx = x + s.breite / 2 - 5
+          seite.drawRectangle({ x: kx, y: y - 2, width: 10, height: 10, borderColor: farbe(NAVY), borderWidth: 0.8 })
+          if (zeile[i] === 'x') {
+            seite.drawLine({
+              start: { x: kx + 2, y: y + 3 },
+              end: { x: kx + 4.5, y: y },
+              thickness: 1.2,
+              color: farbe(NAVY),
+            })
+            seite.drawLine({
+              start: { x: kx + 4.5, y },
+              end: { x: kx + 8.5, y: y + 6.5 },
+              thickness: 1.2,
+              color: farbe(NAVY),
+            })
+          }
+        } else {
+          const font = s.mono ? (s.fett ? monoFett : mono) : s.fett ? fett : normal
+          const t = kuerzen(zeile[i] ?? '', font, 9, s.breite - 6)
+          const w = font.widthOfTextAtSize(t, 9)
+          seite.drawText(t, { x: s.rechts ? x + s.breite - 3 - w : x + 3, y, size: 9, font, color: farbe(NAVY) })
+        }
+        x += s.breite
+      })
+      y -= 6
+      seite.drawLine({ start: { x: 50, y }, end: { x: 545, y }, thickness: 0.4, color: farbe(LINIE) })
+    }
+    y -= 8
   }
-  y -= 34
+  y -= 26
   if (y < 60) {
     neueSeite()
     y -= 30

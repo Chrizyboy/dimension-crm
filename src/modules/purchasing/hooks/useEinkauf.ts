@@ -2,6 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
 import * as b from '../services/bestellungen'
 import * as a from '../services/altlager'
+import { ladeBestellliste } from '../services/bestellliste'
 import * as e from '../services/einkauf'
 import * as l from '../services/lager'
 import * as m from '../services/material'
@@ -51,6 +52,10 @@ export const useLagerVerlauf = (lagerortId: string | undefined) =>
   })
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
+
+/** Bestellliste (offene, mit `alle` auch Eingetroffenes). */
+export const useBestellliste = (alle: boolean) =>
+  useQuery({ queryKey: ['einkauf', 'bestellliste', alle], enabled: an, queryFn: () => ladeBestellliste(alle) })
 
 /** Greiferzettel einer Offerte oder eines Auftrags (Material mit Platz, Bestand, zu bestellen). */
 export const useGreiferzettel = (ziel: GreiferZiel | null) =>

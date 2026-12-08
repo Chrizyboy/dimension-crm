@@ -139,3 +139,20 @@ Tagesgeschäft automatisch ändern.»
 - Drucken: PDF mit pdf-lib (`services/listePdf.ts`, `services/etikettPdf.ts` 90 × 50 mm), Vorschau als Bilder über
   pdf.js (`components/PdfVorschau.tsx`), weil der eingebettete PDF-Viewer nicht in jedem Fenster erscheint. Drucken aus
   einem unsichtbaren Rahmen, sonst neues Fenster.
+
+## Greiferzettel getrennt, Bestellliste, Bestand prüfen ab 10 (08.12.2026)
+
+Chris: «Alles, was zu bestellen ist, nicht zusammen auf dem Greifer, sondern getrennt. Daraus eine Bestellliste (neues
+Register). Auf dem Greifer abhaken, wenn es eingetroffen ist. Zeigt der Bestand 10 oder weniger, zählt der Mitarbeiter
+kurz und passt an, wenn es falsch ist.» Auf die Frage «wenns stimmt, nachbestellen?» wählte er «Nur fragen».
+
+- Zettel in zwei Teilen (`lib/greifer.ts`), gleiche Spalten für Kopf und Zeilen (`GREIFER_SPALTEN`), Drucken im Kopf
+  des Fensters (`DialogInhalt aktionen`). Zurück vom Greiferzettel geht mit `history.back()` einen Schritt zurück.
+- Tabelle `lager_bestellliste` (Quelle offerte/projekt/lager, Schlüssel Artikel oder Bezeichnung), nur über
+  `bestellliste_erstellen` (per Klick, nicht automatisch), `bestellliste_setzen` (Bestellt/Eingetroffen),
+  `bestellliste_nachbestellen`; gelesen über `bestellliste()`. Wird aus der Offerte ein Auftrag, wandern die Zeilen mit.
+  «Eingetroffen» bucht keinen Bestand; Wareneingang bleibt `lager_buchen`/`wareneingang_buchen`.
+- Bestand prüfen: Grenze `einstellungen.lager.pruefen_bis` (Standard 10), offen, solange `lagerbestand.geprueft_menge`
+  nicht der Menge entspricht (`lager_pruefen_offen`, Spalte `pruefen` in `lager_uebersicht`). Zählen nur über
+  `lager_bestand_pruefen` (bucht Inventur nur bei Abweichung, erledigt eine Meldung). Nachbestellen nur auf Klick.
+  Der Knopf «Bestand stimmt nicht» ist in der Oberfläche durch «Bestand prüfen» ersetzt; `lager_bestand_melden` bleibt.

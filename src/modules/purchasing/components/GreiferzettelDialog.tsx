@@ -1,18 +1,21 @@
-import { ClipboardList, Plus, Printer } from 'lucide-react'
-import { useState } from 'react'
+import { ClipboardList, ListPlus, Plus, Printer } from 'lucide-react'
+import { type ReactNode, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Leerzustand } from '@/components/shared/Zustaende'
+import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Skelett } from '@/components/ui/diverses'
 import { cn } from '@/lib/utils'
+import { zweisprachig } from '@/services/fachfehler'
+import { useAktion } from '../hooks/useAktion'
 import { useGreiferzettel } from '../hooks/useEinkauf'
 import { dateiname, greiferzettelBlatt } from '../lib/druckBlaetter'
+import { greiferTeile } from '../lib/greifer'
+import { bestelllisteErstellen } from '../services/bestellliste'
 import { listePdf } from '../services/listePdf'
-import type { GreiferZeile, GreiferZiel } from '../types'
-import { BestandMeldenDialog } from './BestandMeldenDialog'
+import type { GreiferZiel } from '../types'
 import { GreiferHinzufuegen } from './GreiferHinzufuegen'
-import { GreiferZeileKarte } from './GreiferZeileKarte'
+import { GREIFER_SPALTEN, GreiferZeileKarte } from './GreiferZeileKarte'
 import { usePdfVorschau } from './PdfVorschau'
 
 /**
@@ -26,11 +29,10 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
   const { t, i18n } = useTranslation()
   const abfrage = useGreiferzettel(ziel)
   const pdf = usePdfVorschau()
-  const [melden, setMelden] = useState<GreiferZeile | null>(null)
+  const aktion = useAktion()
   const zeilen = abfrage.data?.zeilen ?? []
   const kopf = abfrage.data?.kopf
   const titel = kopf ? [kopf.nummer, kopf.kunde].filter(Boolean).join(' · ') : ''
-  const bestellen = zeilen.filter((z) => z.zu_bestellen > 0).length
   const projektId = kopf?.projektId ?? null
   const auftrag = !!projektId || zeilen.some((z) => z.reserviert > 0 || z.entnommen > 0)
   const [neu, setNeu] = useState(false)
@@ -56,6 +58,24 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
     )
   ) : null
 
+  const { greifen, bestellen: zuBestellen } = greiferTeile(zeilen)
+  const nichtAufListe = zuBestellen.filter((z) => !z.bestellung).length
+  const drucken = zeilen.length ? (
+    <Button
+      variant="secondary"
+      size="sm"
+      laedt={pdf.laeuft}
+      onClick={() =>
+        void pdf.zeige(t('greifer.titel'), dateiname(t('greifer.titel'), kopf?.nummer), () =>
+          listePdf(greiferzettelBlatt(t, i18n.language, titel, zeilen)),
+        )
+      }
+    >
+      <Printer />
+      {t('greifer.drucken')}
+    </Button>
+  ) : null
+
   return (
     <Dialog
       open
@@ -63,9 +83,22 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
         if (!o) onSchliessen()
       }}
     >
-      <DialogInhalt art="seite" breite="breit" titel={t('greifer.titel')} {...(titel ? { beschreibung: titel } : {})}>
+      <DialogInhalt
+        art="seite"
+        breite="breit"
+        titel={t('greifer.titel')}
+        aktionen={drucken}
+        {...(titel ? { beschreibung: titel } : {})}
+      >
         {abfrage.isPending ? (
           <Skelett className="h-40" />
+        ) : abfrage.isError ? (
+          <Fehlerzustand
+            details={abfrage.error.message}
+            onNochmal={() => {
+              void abfrage.refetch()
+            }}
+          />
         ) : zeilen.length === 0 ? (
           <div className="flex flex-col gap-3">
             <Leerzustand
@@ -76,66 +109,105 @@ export function GreiferzettelDialog({ ziel, onSchliessen }: { ziel: GreiferZiel;
             {hinzufuegen}
           </div>
         ) : (
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-              <p className="text-sm">
-                <span className="zahlen font-semibold">{zeilen.length}</span>{' '}
-                <span className="text-muted-foreground">{t('greifer.positionen')}</span>
-                <span className="text-muted-foreground mx-2">·</span>
-                <span className="zahlen font-semibold">{zeilen.length - bestellen}</span>{' '}
-                <span className="text-muted-foreground">{t('greifer.alleDa')}</span>
-                <span className="text-muted-foreground mx-2">·</span>
-                <span className={cn('zahlen font-semibold', bestellen > 0 && 'text-warn')}>{bestellen}</span>{' '}
-                <span className="text-muted-foreground">{t('greifer.bestellenZahl')}</span>
-              </p>
-              <Button
-                variant="secondary"
-                size="sm"
-                laedt={pdf.laeuft}
-                onClick={() =>
-                  void pdf.zeige(t('greifer.titel'), dateiname(t('greifer.titel'), kopf?.nummer), () =>
-                    listePdf(greiferzettelBlatt(t, i18n.language, titel, zeilen)),
-                  )
-                }
-              >
-                <Printer />
-                {t('greifer.drucken')}
-              </Button>
-            </div>
+          <div className="flex flex-col gap-5">
             <p className="text-muted-foreground text-xs">
               {auftrag ? t('greifer.hinweisAuftrag') : t('greifer.hinweis')}
             </p>
-            <ul className="flex flex-col divide-y">
-              {zeilen.map((z) => (
-                <GreiferZeileKarte
-                  key={z.material_id ?? z.nr}
-                  z={z}
-                  auftrag={!!projektId}
-                  onMelden={() => {
-                    setMelden(z)
-                  }}
+            <section className="flex flex-col">
+              <Abschnitt titel={t('greifer.ausLager')} anzahl={greifen.length} />
+              <Spaltenkopf
+                spalten={[t('greifer.platz'), t('greifer.artikel'), t('greifer.menge'), t('greifer.frei')]}
+              />
+              {greifen.length === 0 ? (
+                <p className="text-muted-foreground py-3 text-sm">{t('greifer.nichtsImLager')}</p>
+              ) : (
+                <ul className="flex flex-col divide-y">
+                  {greifen.map((z) => (
+                    <GreiferZeileKarte
+                      key={`g-${z.material_id ?? String(z.nr)}`}
+                      z={z}
+                      art="greifen"
+                      auftrag={!!projektId}
+                    />
+                  ))}
+                </ul>
+              )}
+              {hinzufuegen && <div className="pt-2">{hinzufuegen}</div>}
+            </section>
+            {zuBestellen.length > 0 && (
+              <section className="flex flex-col">
+                <Abschnitt
+                  titel={t('greifer.zuBestellenTitel')}
+                  anzahl={zuBestellen.length}
+                  ton="warn"
+                  knopf={
+                    <Button
+                      size="sm"
+                      variant={nichtAufListe ? 'primary' : 'secondary'}
+                      laedt={aktion.laeuft}
+                      disabled={nichtAufListe === 0}
+                      onClick={() =>
+                        void aktion.aus(() => bestelllisteErstellen(ziel), zweisprachig('greifer.listeErstellt'))
+                      }
+                    >
+                      <ListPlus />
+                      {nichtAufListe ? t('greifer.aufDieListe', { count: nichtAufListe }) : t('greifer.alleAufListe')}
+                    </Button>
+                  }
                 />
-              ))}
-            </ul>
-            {hinzufuegen}
+                <Spaltenkopf
+                  spalten={[t('greifer.eingetroffen'), t('greifer.artikel'), t('greifer.menge'), t('greifer.stand')]}
+                  ersteMitte
+                />
+                <ul className="flex flex-col divide-y">
+                  {zuBestellen.map((z) => (
+                    <GreiferZeileKarte
+                      key={`b-${z.material_id ?? String(z.nr)}`}
+                      z={z}
+                      art="bestellen"
+                      auftrag={!!projektId}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         )}
         {pdf.vorschau}
-        {melden?.artikel_id && (
-          <BestandMeldenDialog
-            artikel={{
-              artikel_id: melden.artikel_id,
-              artikel: melden.artikel ?? melden.bezeichnung,
-              lagerplatz: melden.lagerplatz,
-              menge: melden.bestand,
-              einheit: melden.einheit,
-            }}
-            onSchliessen={() => {
-              setMelden(null)
-            }}
-          />
-        )}
       </DialogInhalt>
     </Dialog>
+  )
+}
+
+/** Überschrift eines Abschnitts mit Anzahl und optionalem Knopf rechts. */
+function Abschnitt({ titel, anzahl, ton, knopf }: { titel: string; anzahl: number; ton?: 'warn'; knopf?: ReactNode }) {
+  return (
+    <div className="flex min-h-9 items-center justify-between gap-2 pb-1.5">
+      <h3 className="text-sm font-semibold">
+        {titel}{' '}
+        <span className={cn('zahlen font-normal', ton === 'warn' ? 'text-warn' : 'text-muted-foreground')}>
+          {anzahl}
+        </span>
+      </h3>
+      {knopf}
+    </div>
+  )
+}
+
+/** Spaltenköpfe im selben Raster wie die Zeilen (nur am PC; am Handy stehen die Zeilen untereinander). */
+function Spaltenkopf({ spalten, ersteMitte = false }: { spalten: string[]; ersteMitte?: boolean }) {
+  return (
+    <div
+      className={cn(
+        GREIFER_SPALTEN,
+        'text-muted-foreground hidden border-y py-1.5 text-[11px] font-medium tracking-wide uppercase sm:grid',
+      )}
+    >
+      <span className={ersteMitte ? 'text-center' : ''}>{spalten[0]}</span>
+      <span>{spalten[1]}</span>
+      <span className="text-right">{spalten[2]}</span>
+      <span className="text-right">{spalten[3]}</span>
+      <span />
+    </div>
   )
 }

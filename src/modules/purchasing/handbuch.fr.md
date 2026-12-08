@@ -134,7 +134,7 @@ La saisir sous **Fournisseurs** ou à la main dans l’e-mail.
 
 ### Le stock n’est pas juste.
 
-Onglet **Stock**, cliquer l’article, **Comptabiliser le stock** avec le type inventaire et le stock compté ; la correction reste visible dans les mouvements.
+Cliquer l’article, **Vérifier le stock**, saisir la quantité comptée, **Confirmer** ; la correction reste visible dans les mouvements. À 10 ou moins, le champ est déjà ouvert.
 
 ### J’importe le tableau du stock une deuxième fois.
 
@@ -146,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 08.12.2026 : **Bon de prélèvement** en deux parties : **Du stock** (emplacement, quantité à prélever, en stock) et **À commander**. **Imprimer** est en haut. **N sur la liste de commande** place tout ce qui est à commander dans le nouvel onglet **Liste de commande** (par chantier, cocher **Commandé** et **Arrivé**) ; sur le bon, on coche **Arrivé**. Retour depuis le bon : une étape en arrière, pas dans le stock. Nouvelle règle : si le stock affiche **10 ou moins**, compter rapidement et **Confirmer** ; si le chiffre est faux, le stock est corrigé tout de suite. Ensuite le bon demande **Recommander ?** (**Sur la liste de commande**), le collaborateur décide.
 - 08.12.2026 : Page **Stock** plus calme : chiffres clés sur une ligne (ceux qui demandent une action filtrent d’un clic), **Inventaire** et **Réapprovisionner** en haut à côté de **Mouvement de stock**, emplacements neutres au lieu de jaunes. Dans l’image 3D, chaque emplacement est rempli selon la marchandise qu’il contient ; les emplacements vides restent vides, et l’image change à chaque mouvement. **Imprimer** (bon de prélèvement, liste de matériel, étiquette) ouvre d’abord un aperçu PDF avec **Imprimer** et **Enregistrer le PDF**. Sur le bon, seules les propositions ont des boutons ; **Stock incorrect** et **Autre article** apparaissent sur PC au survol.
 - 08.12.2026 : **Bon de prélèvement de la commande** (dossier du projet › **Bon de prélèvement**) : montre la liste de matériel de la commande avec emplacement, réservé et ce qu’il faut commander. Ce qui n’est pas sur l’offre : **Ajouter un article du stock**, chercher l’article, quantité, **Ajouter** ; ce qui est libre est réservé tout de suite. Ce qui est ajouté à la main porte **À la main** et peut être retiré avec le bouton corbeille. Si une offre a déjà une commande, son bon ouvre celui de la commande.
 - 08.12.2026 : **Bon de prélèvement** à partir de l’offre Eturnity : montre par emplacement ce qui est en stock et ce qu’il faut commander, avec **Imprimer**. Si un article n’est qu’une **Proposition**, choisir une fois **Correct** ou **Autre article**, ensuite le bon le retrouve pour chaque offre. La réservation se fait dès que la commande est là ; la sortie se fait toujours au prélèvement. Nouveau pour tous : signaler **Stock incorrect** sur l’article, sur le téléphone et sur le bon (quantité comptée facultative) ; l’administration reçoit une cloche et règle avec **Inventaire** ou **C’est correct**.

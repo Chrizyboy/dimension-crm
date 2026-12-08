@@ -12,12 +12,28 @@ describe('listePdf', () => {
       untertitel: '200018 · Rindlisbacher',
       sprache: 'de',
       fuss: 'Visum ____',
-      spalten: [
-        { titel: 'Platz', breite: 60, mono: true },
-        { titel: 'Artikel', breite: 380 },
-        { titel: 'Menge', breite: 55, rechts: true, kaestchen: false },
+      gruppen: [
+        {
+          titel: 'Aus dem Lager',
+          spalten: [
+            { titel: 'Platz', breite: 60, mono: true },
+            { titel: 'Artikel', breite: 380 },
+            { titel: 'Menge', breite: 55, rechts: true },
+          ],
+          zeilen: Array.from({ length: 80 }, (_, i) => [`K5A${String(i)}`, `Artikel ${'x'.repeat(200)} → ü`, '3 Stk']),
+        },
+        {
+          titel: 'Zu bestellen',
+          spalten: [
+            { titel: 'Artikel', breite: 440 },
+            { titel: 'Eingetroffen', breite: 55, kaestchen: true },
+          ],
+          zeilen: [
+            ['Modul', 'x'],
+            ['Kabel', ''],
+          ],
+        },
       ],
-      zeilen: Array.from({ length: 80 }, (_, i) => [`K5A${String(i)}`, `Artikel ${'x'.repeat(200)} → ü`, '3 Stk']),
     })
     const doc = await PDFDocument.load(bytes)
     expect(doc.getPageCount()).toBeGreaterThan(1)

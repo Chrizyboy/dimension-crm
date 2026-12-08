@@ -1,5 +1,6 @@
 import type { Json } from '@/types/datenbank'
 import type {
+  BestellZeile,
   GreiferKopf,
   GreiferZeile,
   GreiferZiel,
@@ -11,7 +12,9 @@ import type {
 } from '../types'
 import type { LagerDaten } from '../lib/lagerImport'
 import type { RuestZeile } from '../lib/lagerTypen'
+import { bestellSchluessel } from '../lib/bestellliste'
 import { db } from './bestellungen'
+import { ladeBestellliste, ladePruefenOffen } from './bestellliste'
 
 /** Datenzugriff für Lager und Lieferanten. Buchungen laufen über `lager_buchen` (mit Bewegung). */
 
@@ -187,6 +190,18 @@ function kundeAus(k: { vorname: string | null; nachname: string | null; firma: s
   return k ? (k.firma ?? [k.vorname, k.nachname].filter(Boolean).join(' ')) : ''
 }
 
+/** Zettel-Zeilen mit «nachzählen» und ihrer Zeile auf der Bestellliste ergänzen. */
+async function ergaenze(zeilen: GreiferZeile[], passt: (b: BestellZeile) => boolean): Promise<GreiferZeile[]> {
+  const ids = [...new Set(zeilen.flatMap((z) => (z.artikel_id ? [z.artikel_id] : [])))]
+  const [pruefen, liste] = await Promise.all([ladePruefenOffen(ids), ladeBestellliste(true)])
+  const meine = new Map(liste.filter(passt).map((b) => [bestellSchluessel(b.artikel_id, b.bezeichnung), b]))
+  return zeilen.map((z) => ({
+    ...z,
+    pruefen: !!z.artikel_id && pruefen.has(z.artikel_id),
+    bestellung: meine.get(bestellSchluessel(z.artikel_id, z.artikel ?? z.bezeichnung)) ?? null,
+  }))
+}
+
 /**
  * Greiferzettel laden. Bei einer Offerte mit Auftrag gilt die Materialliste des Auftrags (dort lassen sich Artikel
  * von Hand dazusetzen); ohne Auftrag die Eturnity-Stückliste der Offerte.
@@ -220,7 +235,7 @@ export async function ladeGreiferzettel(
     const k = kopf.data?.kontakt as NonNullable<typeof kopf.data>['kontakt'] | null | undefined
     return {
       kopf: kopf.data ? { nummer: kopf.data.nummer, kunde: kundeAus(k ?? null), projektId } : null,
-      zeilen: zeilen.data,
+      zeilen: await ergaenze(zeilen.data, (b) => b.projekt_id === projektId),
     }
   }
   const [kopf, zeilen] = await Promise.all([
@@ -237,7 +252,7 @@ export async function ladeGreiferzettel(
   const k = kopf.data?.kontakt as NonNullable<typeof kopf.data>['kontakt'] | null | undefined
   return {
     kopf: kopf.data ? { nummer: kopf.data.nummer, kunde: kundeAus(k ?? null), projektId: null } : null,
-    zeilen: zeilen.data,
+    zeilen: await ergaenze(zeilen.data, (b) => b.offerte_id === ziel.id && !b.projekt_id),
   }
 }
 

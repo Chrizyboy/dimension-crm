@@ -11,7 +11,8 @@ import { useLagerVerlauf } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import { artVon, TON } from '../lib/lagerBewegung'
 import type { LagerZeile } from '../types'
-import { MeldenKnopf, MeldungHinweis } from './BestandMeldung'
+import { MeldungHinweis } from './BestandMeldung'
+import { PruefenBereich } from './BestandPruefen'
 import { LagerEtikettKnopf } from './LagerEtikett'
 
 const Lager3d = lazy(() => import('./Lager3d'))
@@ -135,8 +136,9 @@ export function LagerArtikelAkte({
                 artikelnummer: z.artikelnummer,
               }}
             />
-            <MeldenKnopf zeile={z} />
           </div>
+          {/* Bei 10 oder weniger gleich zählen; sonst reicht «Inventur» oben. */}
+          {z.pruefen && <PruefenBereich zeile={z} />}
           <MeldungHinweis
             zeile={z}
             onInventur={() => {

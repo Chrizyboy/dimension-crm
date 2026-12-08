@@ -13646,7 +13646,22 @@
     "vonHand": "À la main",
     "entfernen": "Retirer de la liste",
     "entfernt": "Retiré. La réservation est rendue au stock.",
-    "leerAuftrag": "La commande n’a pas encore de liste de matériel. Ajoute ici les articles du stock."
+    "leerAuftrag": "La commande n’a pas encore de liste de matériel. Ajoute ici les articles du stock.",
+    "ausLager": "Du stock",
+    "zuBestellenTitel": "À commander",
+    "stand": "Liste de commande",
+    "eingetroffen": "Arrivé",
+    "eingetroffenFuer": "{{artikel}} arrivé",
+    "eingetroffenAm": "Arrivé le {{datum}}",
+    "bestelltAm": "Commandé le {{datum}}",
+    "aufListe": "Sur la liste de commande",
+    "nichtAufListe": "Pas encore sur la liste",
+    "von": "sur {{menge}}",
+    "nichtsImLager": "Rien de cela n’est en stock.",
+    "listeErstellt": "Sur la liste de commande. Cocher dès que c’est arrivé.",
+    "aufDieListe_one": "{{count}} sur la liste de commande",
+    "aufDieListe_other": "{{count}} sur la liste de commande",
+    "alleAufListe": "Tout est sur la liste de commande"
   },
   "lagerMeldung": {
     "titel": "Stock incorrect",
@@ -13670,5 +13685,34 @@
     "speichern": "Enregistrer le PDF",
     "fehler": "L’aperçu n’a pas pu être affiché. « Enregistrer le PDF » fonctionne quand même.",
     "seite": "Page {{nr}}"
+  },
+  "lagerPruefen": {
+    "titel": "Vérifier le stock",
+    "knopf": "Vérifier le stock",
+    "frage": "Dans le système {{menge}} {{einheit}}. Compter rapidement :",
+    "gezaehlt": "Compté",
+    "bestaetigen": "Confirmer",
+    "stimmt": "Le stock est correct.",
+    "angepasst": "Stock corrigé à {{menge}} {{einheit}}.",
+    "aufListe": "Figure sur la liste de commande.",
+    "nachbestellen": "Recommander ?",
+    "ja": "Sur la liste de commande",
+    "gesetzt": "Sur la liste de commande",
+    "hinweis": "10 ou moins : merci de compter rapidement"
+  },
+  "bestellliste": {
+    "reiter": "Liste de commande",
+    "hinweis": "Ce qu’il faut commander, par commande. Cocher une fois commandé et une fois arrivé.",
+    "zeigen": "Afficher",
+    "offen": "Ouvert",
+    "alle": "Avec les arrivés",
+    "leer": "Rien à commander",
+    "leerText": "Sur le bon de prélèvement, choisir « Sur la liste de commande », ou répondre à « Recommander ? » après le comptage.",
+    "artikel": "Article",
+    "menge": "Quantité",
+    "bestellt": "Commandé",
+    "eingetroffen": "Arrivé",
+    "bestelltFuer": "{{artikel}} commandé",
+    "fuersLager": "À recommander pour le stock"
   }
 }

@@ -17484,6 +17484,8 @@ export type Database = {
           gemeldet_am: string | null
           gemeldet_text: string | null
           gemeldet_von: string | null
+          pruefen: boolean | null
+          geprueft_am: string | null
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
@@ -19836,6 +19838,35 @@ export type Database = {
       projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
       k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
+      bestellliste_erstellen: { Args: { p_offerte?: string; p_projekt?: string }; Returns: number }
+      bestellliste_setzen: {
+        Args: { p_id: string; p_bestellt?: boolean; p_eingetroffen?: boolean; p_menge?: number }
+        Returns: undefined
+      }
+      bestellliste_nachbestellen: { Args: { p_artikel: string; p_menge?: number }; Returns: undefined }
+      bestellliste: {
+        Args: { p_alle?: boolean }
+        Returns: {
+          id: string
+          quelle: string
+          offerte_id: string | null
+          projekt_id: string | null
+          nummer: string | null
+          kunde: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          bezeichnung: string
+          menge: number | null
+          einheit: string | null
+          bestellt_am: string | null
+          bestellt_von: string | null
+          eingetroffen_am: string | null
+          eingetroffen_von: string | null
+          erstellt_am: string
+        }[]
+      }
+      lager_bestand_pruefen: { Args: { p_artikel: string; p_gezaehlt: number }; Returns: Json }
+      lager_pruefen_offen: { Args: { p_artikel: string[] }; Returns: string[] }
       auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
