@@ -71,6 +71,23 @@ describe('leseStueckliste', () => {
     ])
   })
 
+  it('zählt Arbeit (Gruppe Montage, Anschluss) nicht als Material und lässt den Seitenfuss weg', () => {
+    const l = leseStueckliste([
+      'Montage  1’200.00',
+      '200024 16.10.2026 8 Module + Unterkonstruktion  1 St.  900.00  900.00',
+      'Kabelverlegung zwischen Modulen und Wechselrichter  1 St.  300.00  300.00',
+      'Ladestation  2’000.00',
+      'Ladestation Beispiel EV Charger 22 kW 200024 16.10.2026 9  1 St.  1’500.00  1’500.00',
+      'Ladestation – Anschluss am Elektroverteiler  10 m  50.00  500.00',
+    ])
+    expect(l.map((p) => [p.bezeichnung, p.art])).toEqual([
+      ['Module + Unterkonstruktion', 'leistung'],
+      ['Kabelverlegung zwischen Modulen und Wechselrichter', 'leistung'],
+      ['Ladestation Beispiel EV Charger 22 kW', 'material'],
+      ['Ladestation – Anschluss am Elektroverteiler', 'leistung'],
+    ])
+  })
+
   it('gibt eine leere Liste ohne Detailkosten', () => {
     expect(leseStueckliste(['DEVIS 100001.01', 'PRIX HT  10’000.00 CHF'])).toEqual([])
   })
