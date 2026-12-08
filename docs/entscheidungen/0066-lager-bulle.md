@@ -108,3 +108,11 @@ ein Kunde gewählt werden; die Offerte entsteht dann direkt beim Kunden (`offert
 freiwillig), vermerkt am `lagerbestand` (`gemeldet_*`), Glocke an alle mit Recht «admin». Erledigt durch eine
 Korrektur/Inventur (Trigger auf `lagerbewegungen`) oder `lager_meldung_erledigt`. Migration `lager_greiferzettel`
 fürs nächste gesammelte Cloud-Update.
+
+## Aufträge aus Offerten und Greiferzettel beim Auftrag (08.12.2026)
+
+Chris: «bestehende offerten müssen übernommen werden in aufträge. offene und dann später abgeschlossene. die aufträge dann in die bauplanung. bei den aufträgen soll man die greiferzettel rauslassen können. auf der offerte ist nicht alles drauf. man muss noch die möglichkeit haben, manuell artikel aus dem lager hinzuzufügen.»
+
+- Angenommene Offerten ohne Projekt zeigt die Bauplanung als Hinweis; übernommen wird per Häkchen über `auftraege_uebernehmen`. Laufende kommen als «Auftrag» (Materialliste aus der Offerte, Reservierung), schon gebaute als «Abgeschlossen» ohne Reservierung. Kein Zahlungsplan und kein Werkvertrag, weil das bei bestehenden Aufträgen erledigt ist und alte Raten sonst als offen erschienen.
+- Der Greiferzettel eines Auftrags ist die Materialliste des Projekts (`projekt_greiferzettel`); fehlt sie, wird sie beim Öffnen aus der Offerte vorgeschlagen. Artikel aus dem Lager kommen von Hand dazu (`quelle = 'hand'`) und werden gleich reserviert; nur diese lassen sich wieder entfernen (Reservierung zurück).
+- Bewusst über eine Liste zum Anhaken statt automatisch im Cloud-Update: welche alten Aufträge noch laufen, weiss nur das Team.

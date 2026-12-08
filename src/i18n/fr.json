@@ -2948,6 +2948,7 @@
     "einkauf_mehr_als_reserviert": "Plus que la quantité réservée.",
     "einkauf_unter_reserviert": "Le stock ne peut pas descendre sous les réservations.",
     "einkauf_material_schon_da": "Une liste de matériel existe déjà.",
+    "einkauf_nur_von_hand": "Seuls les articles ajoutés à la main peuvent être retirés.",
     "einkauf_keine_quelle": "Ni calcul ni données d’offre trouvés. Veuillez saisir les lignes à la main.",
     "baustelle_arbeiten_fehlen": "Merci d’abord de saisir les travaux effectués.",
     "baustelle_fremde_person": "Seules les personnes qui voient les prix voient le planning des autres.",
@@ -4324,6 +4325,23 @@
     }
   },
   "projekte": {
+    "uebernahme": {
+      "hinweis_one": "{{count}} offre acceptée n’a pas encore de commande.",
+      "hinweis_other": "{{count}} offres acceptées n’ont pas encore de commande.",
+      "knopf": "Reprendre comme commandes",
+      "titel": "Reprendre des offres comme commandes",
+      "beschreibung": "Offres acceptées sans commande. Coche et reprends : celles en cours vont dans la planification des chantiers, celles déjà construites comme terminées.",
+      "suchen": "Numéro, client ou lieu",
+      "alle": "Tout choisir ({{count}})",
+      "auftrag_one": "Reprendre comme commande",
+      "auftrag_other": "Reprendre {{count}} commandes",
+      "fertig": "Déjà construit",
+      "ok_one": "{{count}} commande reprise, elle est dans la planification.",
+      "ok_other": "{{count}} commandes reprises, elles sont dans la planification.",
+      "fertigOk_one": "{{count}} commande reprise comme terminée.",
+      "fertigOk_other": "{{count}} commandes reprises comme terminées.",
+      "leer": "Toutes les offres acceptées ont une commande."
+    },
     "titel": "Projets & montage",
     "beschreibung": "De la commande signée aux autorisations, au montage et à la mise en service.",
     "ohneDatenbank": "Sans base de données, il n’y a encore rien à voir ici.",
@@ -4419,6 +4437,7 @@
       }
     },
     "akte": {
+      "greiferzettel": "Bon de prélèvement",
       "titel": "Projet",
       "kunde": "Client et chantier",
       "anlage": "Installation et contrat",
@@ -13610,7 +13629,14 @@
     "bestellenZahl": "À commander",
     "drucken": "Imprimer",
     "hinweis": "Trié par emplacement. La réservation se fait dès que la commande est là.",
-    "hinweisAuftrag": "Trié par emplacement. La commande est là : le disponible est réservé, la sortie se fait au prélèvement."
+    "hinweisAuftrag": "Trié par emplacement. La commande est là : le disponible est réservé, la sortie se fait au prélèvement.",
+    "hinzufuegen": "Ajouter un article du stock",
+    "hinzufuegenKnopf": "Ajouter",
+    "hinzugefuegt": "Ajouté. Ce qui est libre est réservé pour la commande.",
+    "vonHand": "À la main",
+    "entfernen": "Retirer de la liste",
+    "entfernt": "Retiré. La réservation est rendue au stock.",
+    "leerAuftrag": "La commande n’a pas encore de liste de matériel. Ajoute ici les articles du stock."
   },
   "lagerMeldung": {
     "titel": "Stock incorrect",

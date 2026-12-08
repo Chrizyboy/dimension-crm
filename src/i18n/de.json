@@ -2948,6 +2948,7 @@
     "einkauf_mehr_als_reserviert": "Mehr als reserviert.",
     "einkauf_unter_reserviert": "Der Bestand darf nicht unter die Reservierungen fallen.",
     "einkauf_material_schon_da": "Es gibt schon eine Materialliste.",
+    "einkauf_nur_von_hand": "Nur von Hand hinzugefügte Artikel lassen sich entfernen.",
     "einkauf_keine_quelle": "Weder Kalkulation noch Offert-Angaben gefunden. Bitte Zeilen von Hand erfassen.",
     "baustelle_arbeiten_fehlen": "Bitte zuerst die ausgeführten Arbeiten eintragen.",
     "baustelle_fremde_person": "Den Tagesplan anderer sieht nur, wer Preise sehen darf.",
@@ -4324,6 +4325,23 @@
     }
   },
   "projekte": {
+    "uebernahme": {
+      "hinweis_one": "{{count}} angenommene Offerte hat noch keinen Auftrag.",
+      "hinweis_other": "{{count}} angenommene Offerten haben noch keinen Auftrag.",
+      "knopf": "Als Aufträge übernehmen",
+      "titel": "Offerten als Aufträge übernehmen",
+      "beschreibung": "Angenommene Offerten ohne Auftrag. Anhaken und übernehmen: laufende kommen in die Bauplanung, schon gebaute als abgeschlossen.",
+      "suchen": "Nummer, Kunde oder Ort",
+      "alle": "Alle {{count}} wählen",
+      "auftrag_one": "Als Auftrag übernehmen",
+      "auftrag_other": "{{count}} als Aufträge übernehmen",
+      "fertig": "Schon gebaut",
+      "ok_one": "{{count}} Auftrag übernommen, steht in der Bauplanung.",
+      "ok_other": "{{count}} Aufträge übernommen, stehen in der Bauplanung.",
+      "fertigOk_one": "{{count}} Auftrag als abgeschlossen übernommen.",
+      "fertigOk_other": "{{count}} Aufträge als abgeschlossen übernommen.",
+      "leer": "Alle angenommenen Offerten haben einen Auftrag."
+    },
     "titel": "Projekte & Montage",
     "beschreibung": "Vom unterschriebenen Auftrag über Bewilligungen und Montage bis zur Inbetriebnahme.",
     "ohneDatenbank": "Ohne Datenbank gibt es hier noch nichts zu sehen.",
@@ -4419,6 +4437,7 @@
       }
     },
     "akte": {
+      "greiferzettel": "Greiferzettel",
       "titel": "Projekt",
       "kunde": "Kunde und Baustelle",
       "anlage": "Anlage und Vertrag",
@@ -13610,7 +13629,14 @@
     "bestellenZahl": "Zu bestellen",
     "drucken": "Drucken",
     "hinweis": "Nach Lagerplatz sortiert. Reserviert wird, sobald der Auftrag da ist.",
-    "hinweisAuftrag": "Nach Lagerplatz sortiert. Der Auftrag ist da: Vorhandenes ist reserviert, ausgebucht wird beim Greifen."
+    "hinweisAuftrag": "Nach Lagerplatz sortiert. Der Auftrag ist da: Vorhandenes ist reserviert, ausgebucht wird beim Greifen.",
+    "hinzufuegen": "Artikel aus dem Lager hinzufügen",
+    "hinzufuegenKnopf": "Hinzufügen",
+    "hinzugefuegt": "Hinzugefügt. Was frei ist, ist für den Auftrag reserviert.",
+    "vonHand": "Von Hand",
+    "entfernen": "Vom Greiferzettel nehmen",
+    "entfernt": "Entfernt. Die Reservierung ist zurück im Lager.",
+    "leerAuftrag": "Der Auftrag hat noch keine Materialliste. Setz die Artikel aus dem Lager hier dazu."
   },
   "lagerMeldung": {
     "titel": "Bestand stimmt nicht",

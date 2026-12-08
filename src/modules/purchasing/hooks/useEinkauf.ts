@@ -7,7 +7,7 @@ import * as l from '../services/lager'
 import * as m from '../services/material'
 import * as r from '../services/reklamationen'
 import * as v from '../services/lagerVerlauf'
-import type { BestellFilter } from '../types'
+import type { BestellFilter, GreiferZiel } from '../types'
 
 const an = Boolean(supabase)
 
@@ -52,16 +52,12 @@ export const useLagerVerlauf = (lagerortId: string | undefined) =>
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
 
-/** Greiferzettel einer Offerte (Material mit Platz, Bestand, zu bestellen). */
-export const useGreiferzettel = (offerteId: string | null) =>
+/** Greiferzettel einer Offerte oder eines Auftrags (Material mit Platz, Bestand, zu bestellen). */
+export const useGreiferzettel = (ziel: GreiferZiel | null) =>
   useQuery({
-    queryKey: ['einkauf', 'greiferzettel', offerteId],
-    enabled: an && !!offerteId,
-    queryFn: async () => {
-      const id = offerteId ?? ''
-      const [kopf, zeilen] = await Promise.all([l.ladeOfferteKopf(id), l.ladeGreiferzettel(id)])
-      return { kopf, zeilen }
-    },
+    queryKey: ['einkauf', 'greiferzettel', ziel?.art, ziel?.id],
+    enabled: an && !!ziel,
+    queryFn: () => l.ladeGreiferzettel(ziel ?? { art: 'offerte', id: '' }),
   })
 
 /** Gemerkte Strichcodes je Artikel (Scan am Handy). */

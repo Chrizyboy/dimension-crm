@@ -23,7 +23,7 @@ import { nachbestellen } from '../services/lager'
 import { GESTELLE, gestellGruppe } from '../lib/lagerGestelle'
 import { gestellVon, zonenAusPlatz, ZONEN } from '../lib/lagerRaum'
 import { LAGER_PLANUNG } from '../lib/zusaetze'
-import type { LagerZeile } from '../types'
+import type { GreiferZiel, LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
 import { type AkteBuchung, LagerArtikelAkte } from './LagerArtikelAkte'
 import { LagerAuswahl } from './LagerAuswahl'
@@ -74,8 +74,11 @@ export default function LagerSeite() {
   const [startPlatz] = useState(() =>
     /[?&]platz=/.test(window.location.hash) ? platzAusCode(window.location.hash) : null,
   )
-  // Greiferzettel einer Offerte (Chris 08.12.2026): die Offerte verlinkt `#/stock?offerte=…`.
-  const [greifer, setGreifer] = useState(() => /[?&]offerte=([0-9a-f-]{36})/i.exec(window.location.hash)?.[1] ?? null)
+  // Greiferzettel (Chris 08.12.2026): die Offerte verlinkt `#/stock?offerte=…`, der Auftrag `#/stock?projekt=…`.
+  const [greifer, setGreifer] = useState<GreiferZiel | null>(() => {
+    const m = /[?&](offerte|projekt)=([0-9a-f-]{36})/i.exec(window.location.hash)
+    return m?.[1] && m[2] ? { art: m[1] === 'projekt' ? 'projekt' : 'offerte', id: m[2] } : null
+  })
   const [suche, setSuche] = useState('')
   const [gewaehlt, setGewaehlt] = useState<string | null>(() => (schmal ? null : startPlatz))
   const [bereich, setBereich] = useState<string | null>(null)
@@ -523,7 +526,7 @@ export default function LagerSeite() {
       )}
       {greifer && (
         <GreiferzettelDialog
-          offerteId={greifer}
+          ziel={greifer}
           onSchliessen={() => {
             setGreifer(null)
             window.history.replaceState(null, '', '#/stock')

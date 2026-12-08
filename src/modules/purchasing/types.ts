@@ -263,6 +263,22 @@ export interface GreiferZeile {
   entnommen: number
   zu_bestellen: number
   gemeldet: boolean
+  /** Nur beim Auftrag: Zeile der Materialliste und ob sie von Hand dazukam (dann wieder entfernbar). */
+  material_id?: string
+  von_hand?: boolean
+}
+
+/** Wofür der Greiferzettel gilt: eine Offerte (Vorschau) oder ein Auftrag (Materialliste des Projekts). */
+export interface GreiferZiel {
+  art: 'offerte' | 'projekt'
+  id: string
+}
+
+/** Kopf des Greiferzettels; `projektId` ist gesetzt, sobald es einen Auftrag gibt. */
+export interface GreiferKopf {
+  nummer: string
+  kunde: string
+  projektId: string | null
 }
 
 /** Ergebnis von `lager_import` (Probelauf oder übernommen). */

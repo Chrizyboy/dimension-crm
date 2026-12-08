@@ -19809,6 +19809,33 @@ export type Database = {
           gemeldet: boolean
         }[]
       }
+      projekt_greiferzettel: {
+        Args: { p_projekt: string }
+        Returns: {
+          nr: number
+          material_id: string
+          von_hand: boolean
+          gruppe: string
+          bezeichnung: string
+          menge: number
+          einheit: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          artikel: string | null
+          sicher: boolean
+          lagerort_id: string | null
+          lagerplatz: string | null
+          bestand: number | null
+          frei: number
+          reserviert: number
+          entnommen: number
+          zu_bestellen: number
+          gemeldet: boolean
+        }[]
+      }
+      projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
+      projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
+      auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number

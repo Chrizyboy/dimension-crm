@@ -1,4 +1,4 @@
-import { Check, Link2, TriangleAlert } from 'lucide-react'
+import { Check, Link2, Trash2, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
@@ -7,16 +7,25 @@ import { cn } from '@/lib/utils'
 import { zweisprachig } from '@/services/fachfehler'
 import { useAktion } from '../hooks/useAktion'
 import { formatMenge } from '../lib/anzeige'
-import { artikelEturnityMerken } from '../services/lager'
+import { artikelEturnityMerken, projektMaterialEntfernen } from '../services/lager'
 import type { GreiferZeile } from '../types'
 import { LagerArtikelSuche } from './LagerArtikelSuche'
 
 /**
  * Eine Position des Greiferzettels: Platz gross links (dort greift man), Artikel mit Eturnity-Text, Menge, was im
  * Lager ist und was zu bestellen ist. Ist der Artikel nur ein Vorschlag oder fehlt, ordnet man ihn hier einmal zu;
- * danach findet der Zettel ihn bei jeder Offerte mit derselben Bezeichnung.
+ * danach findet der Zettel ihn bei jeder Offerte mit derselben Bezeichnung. Beim Auftrag (Materialliste) gibt es
+ * kein Zuordnen; von Hand Dazugesetztes lässt sich dort wieder entfernen.
  */
-export function GreiferZeileKarte({ z, onMelden }: { z: GreiferZeile; onMelden: () => void }) {
+export function GreiferZeileKarte({
+  z,
+  auftrag = false,
+  onMelden,
+}: {
+  z: GreiferZeile
+  auftrag?: boolean
+  onMelden: () => void
+}) {
   const { t } = useTranslation()
   const aktion = useAktion()
   const [zuordnen, setZuordnen] = useState(false)
@@ -52,6 +61,7 @@ export function GreiferZeileKarte({ z, onMelden }: { z: GreiferZeile; onMelden: 
               <Badge ton="ok">{t('greifer.reserviert', { menge: formatMenge(z.reserviert) })}</Badge>
             )}
             {z.entnommen > 0 && <Badge ton="ok">{t('greifer.entnommen', { menge: formatMenge(z.entnommen) })}</Badge>}
+            {z.von_hand && <Badge ton="neutral">{t('greifer.vonHand')}</Badge>}
             {z.gemeldet && <Badge ton="warnung">{t('greifer.gemeldet')}</Badge>}
           </div>
         </div>
@@ -74,14 +84,14 @@ export function GreiferZeileKarte({ z, onMelden }: { z: GreiferZeile; onMelden: 
             {t('greifer.stimmt')}
           </Button>
         )}
-        {(!z.sicher || !z.artikel_id) && (
+        {!auftrag && (!z.sicher || !z.artikel_id) && (
           <Button size="sm" variant="ghost" onClick={wechsle}>
             <Link2 />
             {z.artikel_id ? t('greifer.anderer') : t('greifer.zuordnen')}
           </Button>
         )}
         {/* Bei sicheren Artikeln nur kleine Knöpfe, damit der Zettel ruhig bleibt. */}
-        {z.artikel_id && z.sicher && (
+        {!auftrag && z.artikel_id && z.sicher && (
           <Button
             size="icon"
             variant="ghost"
@@ -101,6 +111,20 @@ export function GreiferZeileKarte({ z, onMelden }: { z: GreiferZeile; onMelden: 
             onClick={onMelden}
           >
             <TriangleAlert />
+          </Button>
+        )}
+        {z.von_hand && z.material_id && (
+          <Button
+            size="icon"
+            variant="ghost"
+            title={t('greifer.entfernen')}
+            aria-label={t('greifer.entfernen')}
+            laedt={aktion.laeuft}
+            onClick={() =>
+              void aktion.aus(() => projektMaterialEntfernen(z.material_id ?? ''), zweisprachig('greifer.entfernt'))
+            }
+          >
+            <Trash2 />
           </Button>
         )}
       </div>

@@ -1,5 +1,14 @@
 import type { Json } from '@/types/datenbank'
-import type { GreiferZeile, LagerArt, LagerImportErgebnis, Lagerort, LagerZeile, Lieferant } from '../types'
+import type {
+  GreiferKopf,
+  GreiferZeile,
+  GreiferZiel,
+  LagerArt,
+  LagerImportErgebnis,
+  Lagerort,
+  LagerZeile,
+  Lieferant,
+} from '../types'
 import type { LagerDaten } from '../lib/lagerImport'
 import type { RuestZeile } from '../lib/lagerTypen'
 import { db } from './bestellungen'
@@ -173,26 +182,79 @@ export async function artikelCodeMerken(artikelId: string, code: string): Promis
   if (error) throw error
 }
 
-/** Greiferzettel einer Offerte: Material der Eturnity-Stückliste mit Platz, Bestand und was zu bestellen ist. */
-export async function ladeGreiferzettel(offerteId: string): Promise<GreiferZeile[]> {
-  const { data, error } = await db().rpc('offerte_greiferzettel', { p_offerte: offerteId })
-  if (error) throw error
-  return data
+/** Name des Kunden aus dem Kontakt einer Offerte oder eines Projekts. */
+function kundeAus(k: { vorname: string | null; nachname: string | null; firma: string | null } | null): string {
+  return k ? (k.firma ?? [k.vorname, k.nachname].filter(Boolean).join(' ')) : ''
 }
 
-/** Kopf des Greiferzettels: Nummer, Titel und Kunde der Offerte. */
-export async function ladeOfferteKopf(offerteId: string): Promise<{ nummer: string; kunde: string } | null> {
-  const { data, error } = await db()
-    .from('offerten')
-    .select('nummer, kontakt:kontakte!offerten_kontakt_id_fkey(vorname, nachname, firma)')
-    .eq('id', offerteId)
-    .maybeSingle()
-  if (error) throw error
-  if (!data) return null
+/**
+ * Greiferzettel laden. Bei einer Offerte mit Auftrag gilt die Materialliste des Auftrags (dort lassen sich Artikel
+ * von Hand dazusetzen); ohne Auftrag die Eturnity-Stückliste der Offerte.
+ */
+export async function ladeGreiferzettel(
+  ziel: GreiferZiel,
+): Promise<{ kopf: GreiferKopf | null; zeilen: GreiferZeile[] }> {
+  let projektId = ziel.art === 'projekt' ? ziel.id : null
+  if (!projektId) {
+    const { data, error } = await db()
+      .from('projekte')
+      .select('id')
+      .eq('offerte_id', ziel.id)
+      .is('geloescht_am', null)
+      .order('erstellt_am', { ascending: false })
+      .limit(1)
+    if (error) throw error
+    projektId = data[0]?.id ?? null
+  }
+  if (projektId) {
+    const [kopf, zeilen] = await Promise.all([
+      db()
+        .from('projekte')
+        .select('nummer, kontakt:kontakte!projekte_kontakt_id_fkey(vorname, nachname, firma)')
+        .eq('id', projektId)
+        .maybeSingle(),
+      db().rpc('projekt_greiferzettel', { p_projekt: projektId }),
+    ])
+    if (kopf.error) throw kopf.error
+    if (zeilen.error) throw zeilen.error
+    const k = kopf.data?.kontakt as NonNullable<typeof kopf.data>['kontakt'] | null | undefined
+    return {
+      kopf: kopf.data ? { nummer: kopf.data.nummer, kunde: kundeAus(k ?? null), projektId } : null,
+      zeilen: zeilen.data,
+    }
+  }
+  const [kopf, zeilen] = await Promise.all([
+    db()
+      .from('offerten')
+      .select('nummer, kontakt:kontakte!offerten_kontakt_id_fkey(vorname, nachname, firma)')
+      .eq('id', ziel.id)
+      .maybeSingle(),
+    db().rpc('offerte_greiferzettel', { p_offerte: ziel.id }),
+  ])
+  if (kopf.error) throw kopf.error
+  if (zeilen.error) throw zeilen.error
   // Kontakt ist bei jeder Offerte Pflicht; ohne Leserecht auf Kontakte bleibt der Name leer.
-  const k = data.kontakt as typeof data.kontakt | null
-  const kunde = k ? (k.firma ?? [k.vorname, k.nachname].filter(Boolean).join(' ')) : ''
-  return { nummer: data.nummer, kunde }
+  const k = kopf.data?.kontakt as NonNullable<typeof kopf.data>['kontakt'] | null | undefined
+  return {
+    kopf: kopf.data ? { nummer: kopf.data.nummer, kunde: kundeAus(k ?? null), projektId: null } : null,
+    zeilen: zeilen.data,
+  }
+}
+
+/** Artikel aus dem Lager von Hand auf den Greiferzettel eines Auftrags setzen; Freies wird gleich reserviert. */
+export async function projektMaterialHinzufuegen(projektId: string, artikelId: string, menge: number): Promise<void> {
+  const { error } = await db().rpc('projekt_material_hinzufuegen', {
+    p_projekt: projektId,
+    p_artikel: artikelId,
+    p_menge: menge,
+  })
+  if (error) throw error
+}
+
+/** Von Hand gesetzte Zeile wieder vom Greiferzettel nehmen (Reservierung geht zurück ins Lager). */
+export async function projektMaterialEntfernen(materialId: string): Promise<void> {
+  const { error } = await db().rpc('projekt_material_entfernen', { p_material: materialId })
+  if (error) throw error
 }
 
 /** Eturnity-Bezeichnung einem Artikel zuordnen; der Greiferzettel findet ihn danach sicher. */
