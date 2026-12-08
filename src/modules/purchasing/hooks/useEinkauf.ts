@@ -52,6 +52,18 @@ export const useLagerVerlauf = (lagerortId: string | undefined) =>
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
 
+/** Greiferzettel einer Offerte (Material mit Platz, Bestand, zu bestellen). */
+export const useGreiferzettel = (offerteId: string | null) =>
+  useQuery({
+    queryKey: ['einkauf', 'greiferzettel', offerteId],
+    enabled: an && !!offerteId,
+    queryFn: async () => {
+      const id = offerteId ?? ''
+      const [kopf, zeilen] = await Promise.all([l.ladeOfferteKopf(id), l.ladeGreiferzettel(id)])
+      return { kopf, zeilen }
+    },
+  })
+
 /** Gemerkte Strichcodes je Artikel (Scan am Handy). */
 export const useLagerCodes = () =>
   useQuery({ queryKey: ['einkauf', 'lager', 'codes'], enabled: an, queryFn: l.ladeLagerCodes })

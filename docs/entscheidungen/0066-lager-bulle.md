@@ -93,3 +93,18 @@ gemerkter Code, sonst unbekannt → Artikel antippen, `artikel_code_merken` hän
 Chris 08.12.2026: Regal UK + WR heisst «R», zwei Seiten R1 (vorne beim Tor) und R2 (hinten), Ebenen A (oben) bis D,
 vorerst ein Fach je Ebene («R1A1» … «R2D1»; «falls A2 kommt, sag ich es dir» → `R_FAECHER` in `lib/lagerRaum.ts`).
 Alte Codes «U1»–«U5» (U1 unten) zeigen die gleiche Höhe in R1 und R2. Keine Datenbank-Änderung.
+Greiferzettel (Chris 08.12.2026): «Offerte aus Eturnity hineinziehen, Kunde anfügen, daraus ein Greiferzettel: was muss
+bestellt werden, was haben wir wo, und der Bestand rechnet sich selbst.» `offerte_greiferzettel(offerte)` nimmt das
+Material der Eturnity-Stückliste (ohne Leistungen und Optionen) und findet den Artikel über
+`intern.artikel_fuer_position`: gemerkte Bezeichnung (`artikel.eturnity_namen`, nur über `artikel_eturnity_merken`),
+gleicher Name oder Artikelnummer im Text (sicher), sonst ähnlichster Name (nur Vorschlag). Dazu Platz, frei,
+für den Auftrag reserviert und «zu bestellen». Läuft als Eigentümer mit Recht «basis», weil Artikel sonst nur mit
+«preise» lesbar sind; der Zettel zeigt keine Preise. Reserviert wird erst beim Auftrag (Chris 08.12.2026, Auswahl 1):
+`intern.material_bei_auftrag` reserviert nach dem Vorschlag der Materialliste, was frei ist
+(`intern.material_reservieren`); ausgebucht wird weiter per Klick. Die Seite Lager öffnet den Zettel mit
+`#/stock?offerte=…` (Knopf in der Stückliste der Offerte und nach dem PDF-Import). Beim Import kann ohne passenden Lead
+ein Kunde gewählt werden; die Offerte entsteht dann direkt beim Kunden (`offerte_anlegen` mit `kontakt_id`).
+«Bestand stimmt nicht» (Chris 08.12.2026): jede angemeldete Person meldet über `lager_bestand_melden` (gezählte Menge
+freiwillig), vermerkt am `lagerbestand` (`gemeldet_*`), Glocke an alle mit Recht «admin». Erledigt durch eine
+Korrektur/Inventur (Trigger auf `lagerbewegungen`) oder `lager_meldung_erledigt`. Migration `lager_greiferzettel`
+fürs nächste gesammelte Cloud-Update.

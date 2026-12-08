@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-08
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 08.12.2026 : En glissant les PDF Eturnity, sans lead correspondant on peut **Choisir un client …** ; l’offre est alors créée directement chez le client. Après **Exécuter** et dans la liste de matériel du dossier, **Bon de prélèvement** ouvre dans le stock ce qui se trouve à quel emplacement et ce qu’il faut commander.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Nouvelles offres**, **Offres Bulle**, **Offres Muri**, **Relances**. **Importer des offres PDF** dans Bulle/Muri ; réserve de travail et analyse sont masquées.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : Variantes, validation rabais/marge et chance automatique sont masquées (jamais convenues). La chance se saisit à la main.

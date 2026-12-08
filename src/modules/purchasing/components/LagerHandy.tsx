@@ -12,6 +12,7 @@ import { zonenAusPlatz } from '../lib/lagerRaum'
 import { anfrage, guete } from '../lib/lagerSuche'
 import { artikelCodeMerken } from '../services/lager'
 import type { LagerZeile } from '../types'
+import { MeldenKnopf, MeldungHinweis } from './BestandMeldung'
 import type { AkteBuchung } from './LagerArtikelAkte'
 import { LagerScanner } from './LagerScanner'
 
@@ -193,6 +194,13 @@ export function LagerHandy({
                 {t('lagerHandy.zaehlen')}
               </Button>
             </div>
+            <MeldungHinweis
+              zeile={z}
+              onInventur={() => {
+                onBuchen(z, 'inventur')
+              }}
+            />
+            {!z.gemeldet_am && <MeldenKnopf zeile={z} gross />}
             <Suspense fallback={<div className="bg-surface-2 h-72 rounded-xl" />}>
               <div className="flex flex-col">
                 <Lager3d bereich={z.bereich ?? ''} platz={z.lagerplatz ?? ''} />

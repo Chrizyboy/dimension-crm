@@ -2,7 +2,11 @@ import type { Eingang, Offerte, PdfWerte } from '../types'
 
 /** Was mit einem PDF aus dem Stapel geschieht (V183). */
 export type ImportZiel =
-  { art: 'offerte'; offerteId: string } | { art: 'lead'; verkaufschanceId: string } | { art: 'keins' }
+  | { art: 'offerte'; offerteId: string }
+  | { art: 'lead'; verkaufschanceId: string }
+  /** Kunde von Hand angefügt (Chris 08.12.2026), wenn kein Lead passt: Offerte direkt beim Kunden. */
+  | { art: 'kunde'; kontaktId: string; objektId: string | null; name: string }
+  | { art: 'keins' }
 
 /** Vergleichbare Form eines Namens: klein, ohne Akzente und Satzzeichen. */
 function normal(text: string): string {

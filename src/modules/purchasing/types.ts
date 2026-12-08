@@ -236,6 +236,33 @@ export interface LagerZeile {
   /** Bereich im Lager (Schlüssel der Auswahlliste «lagerbereich»). */
   bereich: string | null
   notiz: string | null
+  /** «Bestand stimmt nicht» gemeldet (Zeit, Text, Kurzzeichen); leer = keine offene Meldung. */
+  gemeldet_am: string | null
+  gemeldet_text: string | null
+  gemeldet_von: string | null
+}
+
+/** Eine Zeile des Greiferzettels einer Offerte (`offerte_greiferzettel`). */
+export interface GreiferZeile {
+  nr: number
+  gruppe: string
+  bezeichnung: string
+  menge: number
+  einheit: string | null
+  artikel_id: string | null
+  artikelnummer: string | null
+  artikel: string | null
+  /** Artikel sicher (gemerkt oder Artikelnummer im Text); sonst nur ein Vorschlag nach Ähnlichkeit. */
+  sicher: boolean
+  lagerort_id: string | null
+  lagerplatz: string | null
+  bestand: number | null
+  frei: number
+  /** Für den Auftrag schon reserviert bzw. entnommen (erst wenn die Offerte angenommen ist). */
+  reserviert: number
+  entnommen: number
+  zu_bestellen: number
+  gemeldet: boolean
 }
 
 /** Ergebnis von `lager_import` (Probelauf oder übernommen). */

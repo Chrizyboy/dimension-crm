@@ -29,6 +29,7 @@ import { type AkteBuchung, LagerArtikelAkte } from './LagerArtikelAkte'
 import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
+import { GreiferzettelDialog } from './GreiferzettelDialog'
 import { InventurDialog } from './InventurDialog'
 import { type LagerFilter, LagerKennzahlen } from './LagerKennzahlen'
 import { LagerHandy } from './LagerHandy'
@@ -73,6 +74,8 @@ export default function LagerSeite() {
   const [startPlatz] = useState(() =>
     /[?&]platz=/.test(window.location.hash) ? platzAusCode(window.location.hash) : null,
   )
+  // Greiferzettel einer Offerte (Chris 08.12.2026): die Offerte verlinkt `#/stock?offerte=…`.
+  const [greifer, setGreifer] = useState(() => /[?&]offerte=([0-9a-f-]{36})/i.exec(window.location.hash)?.[1] ?? null)
   const [suche, setSuche] = useState('')
   const [gewaehlt, setGewaehlt] = useState<string | null>(() => (schmal ? null : startPlatz))
   const [bereich, setBereich] = useState<string | null>(null)
@@ -515,6 +518,15 @@ export default function LagerSeite() {
           }
           onSchliessen={() => {
             setAkteId(null)
+          }}
+        />
+      )}
+      {greifer && (
+        <GreiferzettelDialog
+          offerteId={greifer}
+          onSchliessen={() => {
+            setGreifer(null)
+            window.history.replaceState(null, '', '#/stock')
           }}
         />
       )}

@@ -1,4 +1,4 @@
-import { History, MapPin } from 'lucide-react'
+import { History, MapPin, TriangleAlert } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { BetragZelle, NummerZelle } from '@/components/shared/Zellen'
@@ -99,6 +99,13 @@ export function LagerListe({
                   className="bg-bad size-2 shrink-0 rounded-full"
                   title={t('lagerSeite.status.unter')}
                   aria-label={t('lagerSeite.status.unter')}
+                  role="img"
+                />
+              )}
+              {z.gemeldet_am && (
+                <TriangleAlert
+                  className="text-warn size-3.5 shrink-0"
+                  aria-label={t('lagerMeldung.gemeldetKurz')}
                   role="img"
                 />
               )}

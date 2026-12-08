@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-08
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 08.12.2026: Beim Hineinziehen der Eturnity-PDFs lässt sich ohne passenden Lead **Kunde wählen …**; die Offerte entsteht dann direkt beim Kunden. Nach **Ausführen** und in der Stückliste der Akte öffnet **Greiferzettel** im Lager, was an welchem Platz liegt und was zu bestellen ist.
 - 03.12.2026: Reiter wie im alten CRM: **Neue Offerten**, **Offerten Bulle**, **Offerten Muri**, **Nachfassen**. PDFs liest **Offerten-PDFs einlesen** bei Bulle/Muri ein; Arbeitsvorrat und Auswertung sind ausgeblendet.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Varianten, Rabatt-/Marge-Freigabe und die automatische Chance sind ausgeblendet (nie so besprochen). Die Chance trägst du von Hand ein.

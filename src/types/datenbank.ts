@@ -1056,6 +1056,7 @@ export type Database = {
           kategorie: string
           lager_ekp_rappen: number | null
           lager_codes: string[]
+          eturnity_namen: string[]
           leistung_w: number | null
           marge: number | null
           masse: string | null
@@ -1090,6 +1091,7 @@ export type Database = {
           kategorie: string
           lager_ekp_rappen?: number | null
           lager_codes?: string[]
+          eturnity_namen?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1123,6 +1125,7 @@ export type Database = {
           kategorie?: string
           lager_ekp_rappen?: number | null
           lager_codes?: string[]
+          eturnity_namen?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -7548,6 +7551,9 @@ export type Database = {
           menge: number
           mindestmenge: number | null
           notiz: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
           reserviert: number
         }
         ComputedFields: never
@@ -7566,6 +7572,9 @@ export type Database = {
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
           reserviert?: number
         }
         Update: {
@@ -7583,6 +7592,9 @@ export type Database = {
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
           reserviert?: number
         }
         Relationships: [
@@ -17469,6 +17481,9 @@ export type Database = {
           menge: number | null
           mindestmenge: number | null
           notiz: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
@@ -19766,6 +19781,34 @@ export type Database = {
       artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
       artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
       artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
+      artikel_eturnity_merken: { Args: { p_artikel: string; p_bezeichnung: string }; Returns: undefined }
+      lager_bestand_melden: {
+        Args: { p_artikel: string; p_menge: number | null; p_notiz: string | null }
+        Returns: undefined
+      }
+      lager_meldung_erledigt: { Args: { p_artikel: string }; Returns: undefined }
+      offerte_greiferzettel: {
+        Args: { p_offerte: string }
+        Returns: {
+          nr: number
+          gruppe: string
+          bezeichnung: string
+          menge: number
+          einheit: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          artikel: string | null
+          sicher: boolean
+          lagerort_id: string | null
+          lagerplatz: string | null
+          bestand: number | null
+          frei: number
+          reserviert: number
+          entnommen: number
+          zu_bestellen: number
+          gemeldet: boolean
+        }[]
+      }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number

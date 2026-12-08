@@ -11,6 +11,7 @@ import { useLagerVerlauf } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
 import { artVon, TON } from '../lib/lagerBewegung'
 import type { LagerZeile } from '../types'
+import { MeldenKnopf, MeldungHinweis } from './BestandMeldung'
 import { LagerEtikettKnopf } from './LagerEtikett'
 
 const Lager3d = lazy(() => import('./Lager3d'))
@@ -134,7 +135,14 @@ export function LagerArtikelAkte({
                 artikelnummer: z.artikelnummer,
               }}
             />
+            <MeldenKnopf zeile={z} />
           </div>
+          <MeldungHinweis
+            zeile={z}
+            onInventur={() => {
+              onBuchen('inventur')
+            }}
+          />
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             <Kachel titel={t('lagerSeite.spalte.bestand')} wert={`${formatMenge(z.menge)} ${z.einheit}`} />

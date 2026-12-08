@@ -1,5 +1,5 @@
 import type { Json } from '@/types/datenbank'
-import type { LagerArt, LagerImportErgebnis, Lagerort, LagerZeile, Lieferant } from '../types'
+import type { GreiferZeile, LagerArt, LagerImportErgebnis, Lagerort, LagerZeile, Lieferant } from '../types'
 import type { LagerDaten } from '../lib/lagerImport'
 import type { RuestZeile } from '../lib/lagerTypen'
 import { db } from './bestellungen'
@@ -170,5 +170,45 @@ export async function ladeLagerCodes(): Promise<Map<string, string[]>> {
 /** Gescannten Code an einen Artikel hängen (ein Code gehört nur einem Artikel). */
 export async function artikelCodeMerken(artikelId: string, code: string): Promise<void> {
   const { error } = await db().rpc('artikel_code_merken', { p_artikel: artikelId, p_code: code })
+  if (error) throw error
+}
+
+/** Greiferzettel einer Offerte: Material der Eturnity-Stückliste mit Platz, Bestand und was zu bestellen ist. */
+export async function ladeGreiferzettel(offerteId: string): Promise<GreiferZeile[]> {
+  const { data, error } = await db().rpc('offerte_greiferzettel', { p_offerte: offerteId })
+  if (error) throw error
+  return data
+}
+
+/** Kopf des Greiferzettels: Nummer, Titel und Kunde der Offerte. */
+export async function ladeOfferteKopf(offerteId: string): Promise<{ nummer: string; kunde: string } | null> {
+  const { data, error } = await db()
+    .from('offerten')
+    .select('nummer, kontakt:kontakte!offerten_kontakt_id_fkey(vorname, nachname, firma)')
+    .eq('id', offerteId)
+    .maybeSingle()
+  if (error) throw error
+  if (!data) return null
+  // Kontakt ist bei jeder Offerte Pflicht; ohne Leserecht auf Kontakte bleibt der Name leer.
+  const k = data.kontakt as typeof data.kontakt | null
+  const kunde = k ? (k.firma ?? [k.vorname, k.nachname].filter(Boolean).join(' ')) : ''
+  return { nummer: data.nummer, kunde }
+}
+
+/** Eturnity-Bezeichnung einem Artikel zuordnen; der Greiferzettel findet ihn danach sicher. */
+export async function artikelEturnityMerken(artikelId: string, bezeichnung: string): Promise<void> {
+  const { error } = await db().rpc('artikel_eturnity_merken', { p_artikel: artikelId, p_bezeichnung: bezeichnung })
+  if (error) throw error
+}
+
+/** «Bestand stimmt nicht» melden (gezählte Menge, wenn bekannt); die Glocke geht an die Administration. */
+export async function lagerBestandMelden(artikelId: string, menge: number | null, notiz: string | null): Promise<void> {
+  const { error } = await db().rpc('lager_bestand_melden', { p_artikel: artikelId, p_menge: menge, p_notiz: notiz })
+  if (error) throw error
+}
+
+/** Meldung erledigen, ohne zu buchen (der Bestand stimmt doch). */
+export async function lagerMeldungErledigt(artikelId: string): Promise<void> {
+  const { error } = await db().rpc('lager_meldung_erledigt', { p_artikel: artikelId })
   if (error) throw error
 }
