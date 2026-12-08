@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-07
+stand: 2026-12-08
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -146,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 08.12.2026 : Stock sur le téléphone : en haut **Scanner** et la recherche. Scanner le code QR du casier montre son contenu, avec **Ranger ici** ; scanner le code-barres de l’emballage ou le numéro d’article montre en grand dans quel casier se trouve l’article, avec le casier en 3D et **Ranger**, **Prélever**, **Compter**. Si le stock ne connaît pas encore le code, toucher une fois l’article, ensuite il est reconnu. L’étiquette de l’emplacement porte maintenant un code QR (fonctionne aussi avec l’appareil photo du téléphone).
 - 07.12.2026 : stock de Bulle en 3D directement sur la page **Stock** avec les étagères petit matériel K1–K7 : tous les emplacements étiquetés, cliquer d’abord l’étagère puis la case montre son contenu, à côté plan de l’étagère vu de face avec le contenu de chaque case et aperçu des emplacements (cliquer une zone filtre), liste en tableau (emplacement, n° article, désignation, stock, réservé, libre, minimum, PA, valeur, statut ; cliquer un titre de colonne trie, les boutons de zone filtrent), cliquer un article ouvre sa fiche (stock, case en 3D, données de base, derniers mouvements, **Ranger**, **Prélever**, **Inventaire**), recherche tolérant les fautes et les dimensions, chiffres clés (valeur du stock, sous le minimum) avec **Inventaire** et **Réapprovisionner**, onglet **Historique** avec tous les mouvements, la recherche fait briller les cases, **Ranger ici**. Le mur à câbles s’appelle maintenant KW1–KW5.
 - 02.12.2026 : onglet **Ancien stock** sur la page Stock : la liste comptée de l’ancien stock, séparée du nouveau stock.
 - 01.12.2026 : numéro d’article en rangeant et dans la liste, **symbole d’impression** pour l’étiquette de l’emplacement, liste de matériel de la commande avec stock et sortie, **Corriger le stock** directement là.

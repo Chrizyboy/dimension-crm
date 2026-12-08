@@ -82,3 +82,11 @@ Kürzel, Platz/Nummer zählen mehr), Reiter «Verlauf» aus `lagerbewegungen` (`
 Korrektur mit Vermerk), Kennzahlen mit Inventur/Nachbestellen auf der Seite (`LagerKennzahlen`), EKP und Mindestmenge
 im Dialog auch auf der Seite. EKP der Kleinteile geschätzt (Internet und Packungspreise, nur wo leer):
 `/mnt/project-files/sql-heute/lager-ekp-schaetzung-2026-12-07.sql`. Keine Datenbank-Änderung.
+Chris 08.12.2026: «mobile Variante, mit dem Handy scannen und sehen, wo was ist, wenn man was sucht oder nicht weiss,
+wo was hinkommt beim Verräumen». Am Handy (schmal, `useSchmal`) zeigt die Seite Lager statt Tabelle und 3D die
+Ansicht `LagerHandy`: Suche und «Scannen» (`LagerScanner`, Kamera; eingebauter `BarcodeDetector`, sonst zxing als
+WebAssembly aus dem Paket `barcode-detector`, ohne fremden Dienst). Gedeutet wird in `lib/lagerCode.ts`: Platz-Etikett
+(QR-Code mit Link `#/stock?platz=…`, öffnet auch aus der Handy-Kamera die Seite beim Fach), dann Artikelnummer oder
+gemerkter Code, sonst unbekannt → Artikel antippen, `artikel_code_merken` hängt den Code an `artikel.lager_codes`
+(vereinheitlicht, ein Code nur bei einem Artikel). Das Etikett trägt den QR-Code. Datenbank: Migration `lager_codes`
+(fürs nächste gesammelte Cloud-Update).

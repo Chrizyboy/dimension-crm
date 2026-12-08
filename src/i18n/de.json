@@ -3212,7 +3212,10 @@
     "zeit_schon_begonnen": "Die Abwesenheit hat schon begonnen; bitte die Zeit-Leitung fragen.",
     "zeit_woche_montag": "Die Woche beginnt am Montag.",
     "zeit_plan_kein_recht": "Einteilen dürfen die Zeit-Leitung und wer das Recht «Planung» hat.",
-    "zeit_plan_angaben": "Bitte Person, Tag und Ziel wählen."
+    "zeit_plan_angaben": "Bitte Person, Tag und Ziel wählen.",
+    "lager_code_vergeben": "Dieser Code gehört schon zu einem anderen Artikel.",
+    "lager_code_ungueltig": "Der Code ist zu kurz oder zu lang.",
+    "lager_artikel_fehlt": "Den Artikel gibt es nicht mehr."
   },
   "ausgang": {
     "knopf": {
@@ -13544,5 +13547,26 @@
       "ja": "Ja",
       "nein": "Nein"
     }
+  },
+  "lagerHandy": {
+    "scannen": "Scannen",
+    "suche": "Artikel, Nummer oder Platz",
+    "suchen": "Suchen",
+    "kameraTitel": "Code scannen",
+    "kameraHinweis": "QR-Code am Fach oder Strichcode auf der Packung ins gelbe Feld halten.",
+    "tippen": "Code oder Platz eintippen",
+    "keineKamera": "Kamera nicht verfügbar oder nicht erlaubt. Code unten eintippen.",
+    "liegtIn": "Liegt im Fach",
+    "platzInhalt": "Im Fach",
+    "unbekannt": "Code {{code}} kennt das Lager noch nicht.",
+    "zuordnenHinweis": "Unten den Artikel antippen, dann merkt sich das Lager den Code. Ist er noch nicht im Lager, als neuen Artikel einlagern.",
+    "zuordnen": "Zu welchem Artikel gehört der Code?",
+    "neuerArtikel": "Neuer Artikel einlagern",
+    "hierEinlagern": "Hier einlagern",
+    "zaehlen": "Zählen",
+    "treffer_one": "{{count}} Treffer",
+    "treffer_other": "{{count}} Treffer",
+    "alle_one": "{{count}} Artikel, nach Platz",
+    "alle_other": "{{count}} Artikel, nach Platz"
   }
 }

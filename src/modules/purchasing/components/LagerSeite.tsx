@@ -8,6 +8,7 @@ import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
 import { useAuswahl } from '@/hooks/useAuswahl'
+import { useSchmal } from '@/hooks/useSchmal'
 import { hatRecht } from '@/lib/rechte'
 import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
@@ -16,6 +17,7 @@ import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
 import { useAltbestand, useLager, useLagerorte } from '../hooks/useEinkauf'
 import { formatMenge } from '../lib/anzeige'
+import { platzAusCode } from '../lib/lagerCode'
 import { anfrage, guete } from '../lib/lagerSuche'
 import { nachbestellen } from '../services/lager'
 import { GESTELLE, gestellGruppe } from '../lib/lagerGestelle'
@@ -29,6 +31,7 @@ import { LagerBuchenDialog } from './LagerBuchenDialog'
 import { LagerImportDialog } from './LagerImportDialog'
 import { InventurDialog } from './InventurDialog'
 import { type LagerFilter, LagerKennzahlen } from './LagerKennzahlen'
+import { LagerHandy } from './LagerHandy'
 import { LagerListe } from './LagerListe'
 import { LagerRegalplan } from './LagerRegalplan'
 import { LagerUebersicht } from './LagerUebersicht'
@@ -65,8 +68,13 @@ export default function LagerSeite() {
     'preise',
   )
   const bild = useRef<HTMLDivElement>(null)
+  // Am Handy eigene Ansicht mit «Scannen» (Chris 08.12.2026); der QR-Code eines Etiketts öffnet `#/stock?platz=…`.
+  const schmal = useSchmal()
+  const [startPlatz] = useState(() =>
+    /[?&]platz=/.test(window.location.hash) ? platzAusCode(window.location.hash) : null,
+  )
   const [suche, setSuche] = useState('')
-  const [gewaehlt, setGewaehlt] = useState<string | null>(null)
+  const [gewaehlt, setGewaehlt] = useState<string | null>(() => (schmal ? null : startPlatz))
   const [bereich, setBereich] = useState<string | null>(null)
   const [buchen, setBuchen] = useState<LagerZeile | 'neu' | null>(null)
   const [buchenArt, setBuchenArt] = useState<AkteBuchung>('eingang')
@@ -365,6 +373,17 @@ export default function LagerSeite() {
                   </Button>
                 )
               }
+            />
+          ) : schmal ? (
+            <LagerHandy
+              zeilen={alle}
+              bereichText={bereiche.text}
+              startPlatz={startPlatz}
+              onBuchen={(z, art) => {
+                setBuchenArt(art)
+                setBuchen(z)
+              }}
+              onEinlagern={einlagern}
             />
           ) : (
             <div className="flex flex-col gap-3 lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">

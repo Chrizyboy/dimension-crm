@@ -3212,7 +3212,10 @@
     "zeit_schon_begonnen": "L’absence a déjà commencé ; veuillez demander à la direction du temps.",
     "zeit_woche_montag": "La semaine commence le lundi.",
     "zeit_plan_kein_recht": "Seuls la direction du temps et les personnes avec le droit « Planification » peuvent planifier.",
-    "zeit_plan_angaben": "Veuillez choisir la personne, le jour et la cible."
+    "zeit_plan_angaben": "Veuillez choisir la personne, le jour et la cible.",
+    "lager_code_vergeben": "Ce code appartient déjà à un autre article.",
+    "lager_code_ungueltig": "Le code est trop court ou trop long.",
+    "lager_artikel_fehlt": "L’article n’existe plus."
   },
   "ausgang": {
     "knopf": {
@@ -13544,5 +13547,26 @@
       "ja": "Oui",
       "nein": "Non"
     }
+  },
+  "lagerHandy": {
+    "scannen": "Scanner",
+    "suche": "Article, numéro ou emplacement",
+    "suchen": "Chercher",
+    "kameraTitel": "Scanner un code",
+    "kameraHinweis": "Tenir le code QR du casier ou le code-barres de l’emballage dans le cadre jaune.",
+    "tippen": "Saisir le code ou l’emplacement",
+    "keineKamera": "Caméra indisponible ou non autorisée. Saisir le code ci-dessous.",
+    "liegtIn": "Se trouve dans le casier",
+    "platzInhalt": "Dans le casier",
+    "unbekannt": "Le stock ne connaît pas encore le code {{code}}.",
+    "zuordnenHinweis": "Toucher l’article ci-dessous, le stock retient alors le code. S’il n’est pas encore en stock, le ranger comme nouvel article.",
+    "zuordnen": "À quel article appartient ce code ?",
+    "neuerArtikel": "Ranger un nouvel article",
+    "hierEinlagern": "Ranger ici",
+    "zaehlen": "Compter",
+    "treffer_one": "{{count}} résultat",
+    "treffer_other": "{{count}} résultats",
+    "alle_one": "{{count}} article, par emplacement",
+    "alle_other": "{{count}} articles, par emplacement"
   }
 }

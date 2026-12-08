@@ -159,3 +159,16 @@ export async function lagerImport(lagerortId: string, daten: LagerDaten, probe: 
   if (error) throw error
   return data as unknown as LagerImportErgebnis
 }
+
+/** Gemerkte Codes (EAN der Packung) je Artikel, für den Scan am Handy. */
+export async function ladeLagerCodes(): Promise<Map<string, string[]>> {
+  const { data, error } = await db().from('artikel').select('id, lager_codes').filter('lager_codes', 'neq', '{}')
+  if (error) throw error
+  return new Map(data.map((a) => [a.id, a.lager_codes]))
+}
+
+/** Gescannten Code an einen Artikel hängen (ein Code gehört nur einem Artikel). */
+export async function artikelCodeMerken(artikelId: string, code: string): Promise<void> {
+  const { error } = await db().rpc('artikel_code_merken', { p_artikel: artikelId, p_code: code })
+  if (error) throw error
+}

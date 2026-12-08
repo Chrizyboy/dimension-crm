@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-07
+stand: 2026-12-08
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -146,6 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
+- 08.12.2026: Lager am Handy: oben **Scannen** und Suche. QR-Code am Fach scannen zeigt, was darin liegt, mit **Hier einlagern**; Strichcode der Packung oder Artikelnummer scannen zeigt gross, in welchem Fach der Artikel liegt, mit dem Fach im 3D-Bild und **Einlagern**, **Entnehmen**, **Zählen**. Kennt das Lager den Code noch nicht, einmal den Artikel antippen, danach wird er erkannt. Das Etikett am Lagerplatz hat jetzt einen QR-Code (geht auch mit der Handy-Kamera).
 - 07.12.2026: Lager Bulle in 3D direkt auf der Seite **Lager** mit den Kleinteile-Gestellen K1–K7: alle Plätze beschriftet, erst Gestell, dann Fach anklicken zeigt den Inhalt, daneben Regalplan von vorne mit dem Inhalt jedes Fachs und Übersicht der Lagerplätze (Bereich anklicken filtert), Liste als Tabelle (Platz, Artikel-Nr., Bezeichnung, Bestand, Reserviert, Frei, Mindest, EKP, Wert, Status; Spaltentitel sortiert, Bereich-Knöpfe filtern), Klick auf einen Artikel öffnet die Artikel-Akte (Bestand, Fach im 3D-Bild, Stammdaten, letzte Bewegungen, **Einlagern**, **Entnehmen**, **Inventur**), Suche mit Tippfehlern und Massen, Kennzahlen (Lagerwert, unter Mindestmenge) mit **Inventur** und **Nachbestellen**, Reiter **Verlauf** mit allen Bewegungen, Suche lässt die Fächer leuchten, **Hier einlagern**. Die Kabelwand heisst jetzt KW1–KW5.
 - 02.12.2026: Reiter **Altes Lager** auf der Seite Lager: die gezählte Liste des alten Lagers, getrennt vom neuen Lager.
 - 01.12.2026: Artikelnummer beim Einbuchen und in der Liste, **Drucksymbol** für das Etikett am Lagerplatz, Stückliste beim Auftrag mit Lagerbestand und Entnahme, **Bestand anpassen** direkt dort.

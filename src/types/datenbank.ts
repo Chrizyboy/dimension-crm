@@ -1055,6 +1055,7 @@ export type Database = {
           id: string
           kategorie: string
           lager_ekp_rappen: number | null
+          lager_codes: string[]
           leistung_w: number | null
           marge: number | null
           masse: string | null
@@ -1088,6 +1089,7 @@ export type Database = {
           id?: string
           kategorie: string
           lager_ekp_rappen?: number | null
+          lager_codes?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1120,6 +1122,7 @@ export type Database = {
           id?: string
           kategorie?: string
           lager_ekp_rappen?: number | null
+          lager_codes?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -19762,6 +19765,7 @@ export type Database = {
       anschreiben_volltext: { Args: { p_id: string }; Returns: string }
       artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
       artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
+      artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number

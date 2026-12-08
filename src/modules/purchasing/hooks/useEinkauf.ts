@@ -52,6 +52,10 @@ export const useLagerVerlauf = (lagerortId: string | undefined) =>
 
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
 
+/** Gemerkte Strichcodes je Artikel (Scan am Handy). */
+export const useLagerCodes = () =>
+  useQuery({ queryKey: ['einkauf', 'lager', 'codes'], enabled: an, queryFn: l.ladeLagerCodes })
+
 /** Gezählte Liste im alten Lager (nicht im neuen Lager gebucht). */
 export const useAltbestand = () =>
   useQuery({ queryKey: ['einkauf', 'altbestand'], enabled: an, queryFn: a.ladeAltbestand })
