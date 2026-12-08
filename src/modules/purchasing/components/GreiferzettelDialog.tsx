@@ -14,7 +14,7 @@ import { GreiferZeileKarte } from './GreiferZeileKarte'
 import { GreiferzettelDruck } from './GreiferzettelDruck'
 
 /** Zahl oben auf dem Zettel. */
-function Zahl({ titel, wert, ton }: { titel: string; wert: number; ton?: 'warn' | 'ok' }) {
+function Zahl({ titel, wert, ton }: { titel: string; wert: number; ton?: 'warn' | 'ok' | undefined }) {
   return (
     <div className="bg-surface-2/60 rounded-lg border px-3 py-2">
       <p className="text-muted-foreground text-xs">{titel}</p>
@@ -48,7 +48,7 @@ export function GreiferzettelDialog({ offerteId, onSchliessen }: { offerteId: st
         if (!o) onSchliessen()
       }}
     >
-      <DialogInhalt art="seite" breite="breit" titel={t('greifer.titel')} beschreibung={titel || undefined}>
+      <DialogInhalt art="seite" breite="breit" titel={t('greifer.titel')} {...(titel ? { beschreibung: titel } : {})}>
         {abfrage.isPending ? (
           <Skelett className="h-40" />
         ) : zeilen.length === 0 ? (

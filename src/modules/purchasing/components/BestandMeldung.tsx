@@ -17,7 +17,7 @@ export function MeldenKnopf({ zeile, gross = false }: { zeile: LagerZeile; gross
     <>
       <Button
         variant={gross ? 'secondary' : 'ghost'}
-        size={gross ? 'default' : 'sm'}
+        size={gross ? 'md' : 'sm'}
         onClick={() => {
           setOffen(true)
         }}
