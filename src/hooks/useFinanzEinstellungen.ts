@@ -41,7 +41,11 @@ export interface FinanzEinstellungen {
   spesen_kategorien: SpesenKategorie[]
   spesen: SpesenRegeln
   /** Eingangsrechnungen: ab diesem Betrag braucht es das Zweitvisum der Geschäftsleitung. */
-  eingang?: { visum_gl_ab_rappen?: number }
+  eingang?: {
+    visum_gl_ab_rappen?: number
+    /** Beleg-Adresse (DeepBox) von AbaNinja: freigegebene hochgeladene Rechnungen gehen als PDF dorthin; leer = nichts. */
+    abaninja_mail?: string | null
+  }
   /** Aufwandkonten aus AbaNinja, für Fixkosten und Spesen (gleiche Nummern wie in der Buchhaltung). */
   kontenplan?: Konto[]
 }
