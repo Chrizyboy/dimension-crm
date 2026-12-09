@@ -49,9 +49,20 @@ function reihe(
   }))
 }
 
-/** Kabelwand an der Stirnseite des Regals R Richtung Tor, auf einer Holzwand (Chris 07.12.2026). */
-const KW = (3.98 - 2.95) / 5
+/**
+ * Kabelwand an der Stirnseite des Regals R Richtung Tor, auf einer Holzwand (Chris 07.12.2026). Seit 09.12.2026 heisst
+ * sie «R3» mit drei Spalten nach Farbe: R3A1 rot, R3B1 grüngelb, R3C1 schwarz (Chris). Alte «KW1–KW5» zeigen weiter dorthin.
+ */
+const R3_SPALTEN = ['A', 'B', 'C'] as const
+const R3_FARBE = {
+  A: { de: 'rot', fr: 'rouge' },
+  B: { de: 'grüngelb', fr: 'vert-jaune' },
+  C: { de: 'schwarz', fr: 'noir' },
+} as const
+const KW = (3.98 - 2.95) / R3_SPALTEN.length
 const KW_START = 2.95
+/** Ist der Code eine Spalte der Kabelwand R3? */
+export const istKabelwand = (code: string): boolean => /^R3/.test(code)
 
 /**
  * Regal R (früher «UK + WR», Chris 08.12.2026: «bekommt den Namen R, 1 & 2, ABCD», «R1A1, R2A1 usw.»): zwei
@@ -107,16 +118,15 @@ const FAECHER: Zone[] = GESTELLE.flatMap((g) =>
 
 /** Alle Zonen des Lagers Bulle. */
 export const ZONEN: readonly Zone[] = [
-  ...reihe(
-    'KW',
-    5,
-    'kabel',
-    (i) => ({
-      de: `Kabelwand (Holzwand) vorne am Regal R, Spalte ${String(i)} von links`,
-      fr: `Mur à câbles (paroi en bois) devant l’étagère R, colonne ${String(i)} depuis la gauche`,
-    }),
-    (i) => q(KW_START + i * KW, KW_START + (i + 1) * KW, 0.2, 2.1, 0.22, 0.46),
-  ),
+  ...R3_SPALTEN.map((sp, i) => ({
+    code: `R3${sp}1`,
+    bereich: 'kabel',
+    text: {
+      de: `Kabelwand R3 (Holzwand vorne am Regal R), Spalte ${sp}: Kabel ${R3_FARBE[sp].de}`,
+      fr: `Mur à câbles R3 (paroi en bois devant l’étagère R), colonne ${sp} : câble ${R3_FARBE[sp].fr}`,
+    },
+    ort: q(KW_START + i * KW, KW_START + (i + 1) * KW, 0.2, 2.1, 0.22, 0.46),
+  })),
   ...reihe(
     'S',
     7,
@@ -158,21 +168,22 @@ export const ZONEN: readonly Zone[] = [
 const KLEINTEIL = /^\s*K\s*([1-7])\s*-?\s*([a-l](?![a-z]))?\s*-?\s*(\d)?/i
 const KABELWAND = /^\s*KW\s*-?\s*(\d+)/i
 const ANDERE = /^\s*([SME])\s*-?\s*(\d+)/i
-const REGAL = /^\s*R\s*-?\s*([12])\s*-?\s*([a-d](?![a-z]))?\s*-?\s*(\d)?/i
+const REGAL = /^\s*R\s*-?\s*([123])\s*-?\s*([a-d](?![a-z]))?\s*-?\s*(\d)?/i
 /** Alte Ebenen «U1»–«U5» (bis 08.12.2026, U1 unten) zeigen die gleiche Höhe in R1 und R2. */
 const ALT_U = /^\s*U\s*-?\s*([1-5])/i
 const U_EBENE = ['D', 'C', 'B', 'A', 'A'] as const
 
 /**
  * Zonen-Codes zum freien Platz: «K5E1» → Fach, «K5E» → alle Fächer der Ebene, «K5» → ganzes Gestell,
- * «KW2», «R1A1», «s 4 links» → diese Zone; «R1A» → alle Fächer der Ebene, «R1» → ganzer Abschnitt; alte «U3» → gleiche Höhe in R1 und R2. Unbekannt oder leer → keine.
+ * «R3A1» (Kabelwand), «R1A1», «s 4 links» → diese Zone; «R1A» → alle Fächer der Ebene, «R1» → ganzer Abschnitt; alte «U3» → gleiche Höhe in R1 und R2. Unbekannt oder leer → keine.
  */
 export function zonenAusPlatz(platz: string | null | undefined): string[] {
   const p = platz ?? ''
   const kw = KABELWAND.exec(p)
   if (kw?.[1]) {
-    const code = `KW${String(Number(kw[1]))}`
-    return ZONEN.some((z) => z.code === code) ? [code] : []
+    // Alte Spalten KW1–KW5 (bis 09.12.2026) auf die drei Spalten von R3 verteilt.
+    const sp = R3_SPALTEN[Math.min(2, Math.floor(((Number(kw[1]) - 1) * 3) / 5))]
+    return sp ? [`R3${sp}1`] : []
   }
   const k = KLEINTEIL.exec(p)
   if (k?.[1]) {

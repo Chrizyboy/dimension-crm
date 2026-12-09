@@ -11,9 +11,9 @@ export interface ZonenBestand {
   codes: readonly string[]
 }
 
-const ART = /^(KW|K|R|S|M|E)/
+const ART = /^(R3|K|R|S|M|E)/
 
-/** Art einer Zone für den Vergleich («K5E1» → «K», «KW3» → «KW»). */
+/** Art einer Zone für den Vergleich («K5E1» → «K», «R3A1» → «R3» (Kabelwand)). */
 export function zonenArt(code: string): string {
   return ART.exec(code)?.[1] ?? code
 }

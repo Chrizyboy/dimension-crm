@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { Zeichner } from './lager3dGestelle'
-import { ZONEN, type Zone } from './lagerRaum'
+import { istKabelwand, ZONEN, type Zone } from './lagerRaum'
 
 /*
  * Inhalt aller Lagerplätze im 3D-Bild nach Füllstand (0.2–1, aus `lagerFuellung.ts`). Ohne Eintrag bleibt der Platz
@@ -89,7 +89,7 @@ const regal: Bauer = (zone, anteil, z, gruppe) => {
 }
 
 const bauer = (code: string): Bauer | null =>
-  /^KW\d/.test(code)
+  istKabelwand(code)
     ? kabel
     : /^K\d/.test(code)
       ? fach

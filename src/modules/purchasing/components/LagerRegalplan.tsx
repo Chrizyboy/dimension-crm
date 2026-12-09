@@ -102,37 +102,63 @@ export function LagerRegalplan({
         ))}
       </div>
       {fach ? (
-        <section className="flex flex-col gap-1">
-          <h3 className="text-sm font-semibold">
-            <span className="text-primary font-mono">{fach.code}</span>{' '}
-            <span className="text-muted-foreground font-normal">{fach.text[sprache]}</span>
-          </h3>
-          {artikel.length === 0 ? (
-            <p className="text-muted-foreground text-sm">{t('lagerSeite.fachLeer')}</p>
-          ) : (
-            <ul className="divide-y rounded-lg border">
-              {artikel.map((a) => (
-                <li key={a.id}>
-                  <button
-                    type="button"
-                    className="hover:bg-surface-2 flex w-full items-start justify-between gap-3 px-2.5 py-1.5 text-left"
-                    onClick={() => {
-                      onArtikel(a)
-                    }}
-                  >
-                    <span className="text-sm">{a.artikel}</span>
-                    <span className="zahlen text-sm font-semibold whitespace-nowrap">
-                      {formatMenge(a.menge)} <span className="text-muted-foreground font-normal">{a.einheit}</span>
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
+        <FachInhalt code={fach.code} text={fach.text[sprache]} artikel={artikel} onArtikel={onArtikel} />
       ) : (
         <p className="text-muted-foreground text-sm">{t('lagerSeite.fachWaehlen')}</p>
       )}
     </div>
+  )
+}
+
+/** Was in einem Fach liegt, mit vollem Namen und Menge; Klick öffnet die Artikel-Akte (Chris 09.12.2026). */
+export function FachInhalt({
+  code,
+  text,
+  artikel,
+  onArtikel,
+}: {
+  /** Ohne Code keine Überschrift (die Seite zeigt Platz und Text schon darüber). */
+  code?: string
+  text?: string | undefined
+  artikel: LagerZeile[]
+  onArtikel: (z: LagerZeile) => void
+}) {
+  const { t } = useTranslation()
+  return (
+    <section className="flex flex-col gap-1">
+      {code && (
+        <h3 className="text-sm font-semibold">
+          <span className="text-primary font-mono">{code}</span>{' '}
+          {text && <span className="text-muted-foreground font-normal">{text}</span>}
+        </h3>
+      )}
+      {artikel.length === 0 ? (
+        <p className="text-muted-foreground text-sm">{t('lagerSeite.fachLeer')}</p>
+      ) : (
+        <ul className="divide-y rounded-lg border">
+          {artikel.map((a) => (
+            <li key={a.id}>
+              <button
+                type="button"
+                className="hover:bg-surface-2 flex w-full items-start justify-between gap-3 px-2.5 py-1.5 text-left"
+                onClick={() => {
+                  onArtikel(a)
+                }}
+              >
+                <span className="min-w-0">
+                  <span className="block text-sm">{a.artikel}</span>
+                  {a.artikelnummer && (
+                    <span className="text-muted-foreground block font-mono text-xs">{a.artikelnummer}</span>
+                  )}
+                </span>
+                <span className="zahlen text-sm font-semibold whitespace-nowrap">
+                  {formatMenge(a.menge)} <span className="text-muted-foreground font-normal">{a.einheit}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   )
 }

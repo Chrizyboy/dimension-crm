@@ -13542,7 +13542,7 @@
     },
     "reserviertKurz": "{{menge}} rés.",
     "bereichCodes": {
-      "kabel": "Mur à câbles KW1–KW5",
+      "kabel": "Mur à câbles R3 (rouge, vert-jaune, noir)",
       "schienen": "Étagère à rails S1 (haut) – S7",
       "paletten": "Palettes M1, M2, E1, E2",
       "uk_wr": "Étagère R1 + R2, niveaux A–D (R1A1)"

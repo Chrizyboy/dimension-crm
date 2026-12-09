@@ -89,7 +89,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   kiste(-0.15, 0.6, 0, H, -0.15, 0, wand)
   kiste(3.6, W + 0.15, 0, H, -0.15, 0, wand)
 
-  // Kabelwand KW1–KW5: Holzwand an der Stirnseite des Regals R (Richtung Tor), Kabelrollen davor.
+  // Kabelwand R3 (Spalten A–C): Holzwand an der Stirnseite des Regals R (Richtung Tor), Kabelrollen davor.
   kiste(2.93, 4, 0, 2.25, 0.46, 0.5, stoff(0xc19a6b, { roughness: 0.9 }), 'R')
   // Schienenregal S1–S7: Kragarme mit Schienen.
   // Schienen gehen bis vorne in den Raum (Chris 07.12.2026), S1 oben, S7 unten.
@@ -155,7 +155,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
   // werden sie samt Schild ausgeblendet, sonst verdecken sie die Fächer.
   // Chris 07.12.2026: «ohne dass die Schienen die Sicht versperren» – das Schienenregal links (Kragarme, S1–S7) steht
   // ebenfalls vor K1–K4 und verschwindet beim Blick auf die Gestelle; ebenso das Regal R mit der Kabelwand
-  // (R, U…, KW…), das rechts vor K5–K7 steht.
+  // (R, U…, R3), das rechts vor K5–K7 steht.
   const VOR_GESTELL = [
     'E1',
     'E2',
@@ -163,7 +163,7 @@ export function baueLagerSzene(canvas: HTMLCanvasElement, rueck: SzenenRueckmeld
     'M2',
     'S',
     'R',
-    ...ZONEN.filter((z) => /^(S|R|KW)\d/.test(z.code)).map((z) => z.code),
+    ...ZONEN.filter((z) => /^(S|R)\d/.test(z.code)).map((z) => z.code),
   ]
   const vorGestell: THREE.Object3D[] = [
     ...VOR_GESTELL.flatMap((c) => teile.get(c) ?? []),

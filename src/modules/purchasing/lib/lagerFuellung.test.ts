@@ -24,7 +24,7 @@ describe('Füllstand im 3D-Bild', () => {
     ])
     expect(s.get('R1C1')).toBe(1)
     expect(s.get('R1C2')).toBeLessThan(1)
-    expect(zonenArt('KW3')).toBe('KW')
+    expect(zonenArt('R3A1')).toBe('R3')
     expect(zonenArt('K7Z1')).toBe('K')
   })
 })

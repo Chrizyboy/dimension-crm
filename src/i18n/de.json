@@ -13542,7 +13542,7 @@
     },
     "reserviertKurz": "{{menge}} res.",
     "bereichCodes": {
-      "kabel": "Kabelwand KW1–KW5",
+      "kabel": "Kabelwand R3 (rot, grüngelb, schwarz)",
       "schienen": "Schienenregal S1 (oben) – S7",
       "paletten": "Paletten M1, M2, E1, E2",
       "uk_wr": "Regal R1 + R2, Ebenen A–D (R1A1)"

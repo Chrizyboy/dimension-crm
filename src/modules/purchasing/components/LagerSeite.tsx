@@ -36,7 +36,7 @@ import { InventurDialog } from './InventurDialog'
 import { type LagerFilter, LagerKennzahlen } from './LagerKennzahlen'
 import { LagerHandy } from './LagerHandy'
 import { LagerListe } from './LagerListe'
-import { LagerRegalplan } from './LagerRegalplan'
+import { FachInhalt, LagerRegalplan } from './LagerRegalplan'
 import { LagerUebersicht } from './LagerUebersicht'
 import { LagerVerlauf } from './LagerVerlauf'
 
@@ -172,6 +172,11 @@ export default function LagerSeite() {
     }
     return m
   }, [alle, zonen])
+  // Inhalt der gewählten Zone ausserhalb der Gestelle (Regal R, Kabelwand, Schienen): Klick zeigt, was drin liegt.
+  const imFach = useMemo(
+    () => alle.filter((z) => (zonen.get(z.id) ?? []).some((c) => auswahl.includes(c))),
+    [alle, zonen, auswahl],
+  )
   const anzahlBereich = (b: string) => alle.filter((z) => z.bereich === b).length
 
   function oeffne(z: LagerZeile) {
@@ -265,7 +270,10 @@ export default function LagerSeite() {
       <LagerRegalplan gestell={imGestell} inhalt={inhalt} gewaehlt={gewaehlt} onWahl={waehle} onArtikel={oeffne} />
     </div>
   ) : gewaehlt ? (
-    unterschrift
+    <div className="flex flex-col gap-3">
+      {unterschrift}
+      <FachInhalt artikel={imFach} onArtikel={oeffne} />
+    </div>
   ) : s ? (
     <div className="flex flex-col gap-2">
       {unterschrift}

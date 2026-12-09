@@ -1,9 +1,9 @@
 import * as THREE from 'three'
-import type { Zone } from './lagerRaum'
+import { istKabelwand, type Zone } from './lagerRaum'
 
 /**
  * Beschriftung der Lagerplätze im 3D-Bild (Chris 07.12.2026: «schreib die Lagerplätze an»): jedes Fach der
- * Kleinteile-Gestelle mit seinem Code («K7A1») vorne am Brett, die übrigen Zonen (KW, S, M, E, R) gross daneben.
+ * Kleinteile-Gestelle mit seinem Code («K7A1») vorne am Brett, die übrigen Zonen (R3, S, M, E, R) gross daneben.
  * Hell mit dunkler Schrift (Chris 08.12.2026: «beruhige das Ganze»), immer zur Kamera gedreht.
  */
 export function etikett(
@@ -53,7 +53,7 @@ export function beschrifte(
       const zu = z.fach.art === 'schublade' || z.fach.art === 'schrank'
       breite = 0.1
       wo = zu ? pos(x[0] + 0.09, my, d[0] - 0.02) : pos(x[0] + 0.065, y[0] + 0.03, d[0] - 0.01)
-    } else if (z.code.startsWith('KW')) {
+    } else if (istKabelwand(z.code)) {
       breite = 0.17
       wo = pos(mx, 2.05, md)
     } else if (z.code.startsWith('S')) wo = pos(0.62, my, d[0] + 0.15)
