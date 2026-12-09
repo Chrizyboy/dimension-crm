@@ -13714,5 +13714,23 @@
     "eingetroffen": "Arrivé",
     "bestelltFuer": "{{artikel}} commandé",
     "fuersLager": "À recommander pour le stock"
+  },
+  "artikelstamm": {
+    "titel": "Fichier articles",
+    "reiter": "Articles",
+    "suche": "Chercher article, numéro, fournisseur ou emplacement",
+    "hinweis": "Chaque article une seule fois, liste de prix et stock ensemble. Les autres numéros de la même marchandise figurent en gris sous le n° d'article.",
+    "filter": {
+      "alle": "Tous",
+      "lager": "En stock",
+      "preisliste": "Liste de prix seule",
+      "ohnePreis": "Sans prix"
+    },
+    "spalte": {
+      "lieferant": "Fournisseur",
+      "ek": "PA",
+      "vk": "PV"
+    },
+    "weitereNummern": "Autres numéros"
   }
 }

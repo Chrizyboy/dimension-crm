@@ -243,6 +243,8 @@ export interface LagerZeile {
   /** 10 oder weniger und seit der letzten Zählung verändert: kurz nachzählen (Chris 08.12.2026). */
   pruefen: boolean | null
   geprueft_am: string | null
+  /** Nummern anderer Lieferanten für denselben Artikel (K2, Solarstand …), für Suche und Scannen. */
+  weitere_nummern?: string[] | null
 }
 
 /** Eine Zeile des Greiferzettels einer Offerte (`offerte_greiferzettel`). */
@@ -385,4 +387,29 @@ export interface LagerBewegung {
   artikel: { name: string; artikelnummer: string | null; einheit: string } | null
   projekt: { nummer: string; titel: string | null } | null
   person: { kurzzeichen: string | null; name: string } | null
+}
+
+/** Ein Artikel im Artikelstamm (Sicht `artikel_stamm`): Preisliste und Lager in einer Zeile (Chris 09.12.2026). */
+export interface ArtikelStammZeile {
+  id: string
+  artikelnummer: string | null
+  name: string
+  kategorie: string | null
+  einheit: string
+  vk_rappen: number | null
+  /** Günstigster EK der Preisliste; nur mit Recht «preise». */
+  ek_rappen: number | null
+  lieferant: string | null
+  archiviert_am: string | null
+  /** Nummern anderer Lieferanten (K2, Solarstand …) für denselben Artikel. */
+  weitere_nummern: string[]
+  lieferanten: { lieferant: string | null; nummer: string | null; ek_rappen: number | null }[] | null
+  in_preisliste: boolean
+  bestand: number | null
+  reserviert: number | null
+  frei: number | null
+  mindestmenge: number | null
+  lagerplatz: string | null
+  bereich: string | null
+  lagerbestand_id: string | null
 }

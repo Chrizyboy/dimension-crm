@@ -1068,6 +1068,7 @@ export type Database = {
           rabatt: number | null
           skonto: number | null
           verkauf_rappen: number | null
+          zusammengefuehrt_in: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1103,6 +1104,7 @@ export type Database = {
           rabatt?: number | null
           skonto?: number | null
           verkauf_rappen?: number | null
+          zusammengefuehrt_in?: string | null
         }
         Update: {
           alt_daten?: Json | null
@@ -1137,6 +1139,7 @@ export type Database = {
           rabatt?: number | null
           skonto?: number | null
           verkauf_rappen?: number | null
+          zusammengefuehrt_in?: string | null
         }
         Relationships: [
           {
@@ -17462,6 +17465,32 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      artikel_stamm: {
+        Row: {
+          archiviert_am: string | null
+          artikelnummer: string | null
+          bereich: string | null
+          bestand: number | null
+          einheit: string | null
+          ek_rappen: number | null
+          frei: number | null
+          hersteller_gruppe: string | null
+          id: string | null
+          in_preisliste: boolean | null
+          kategorie: string | null
+          lagerbestand_id: string | null
+          lagerplatz: string | null
+          lieferant: string | null
+          lieferanten: Json | null
+          mindestmenge: number | null
+          name: string | null
+          reserviert: number | null
+          vk_rappen: number | null
+          weitere_nummern: string[] | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       lager_uebersicht: {
         Row: {
           artikel: string | null
@@ -17489,6 +17518,7 @@ export type Database = {
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
+          weitere_nummern: string[] | null
         }
         ComputedFields: never
         Relationships: [
@@ -19782,6 +19812,10 @@ export type Database = {
       anschreiben_volltext: { Args: { p_id: string }; Returns: string }
       artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
       artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
+      artikel_zusammenfuehren: {
+        Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }
+        Returns: number
+      }
       artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
       artikel_eturnity_merken: { Args: { p_artikel: string; p_bezeichnung: string }; Returns: undefined }
       lager_bestand_melden: {

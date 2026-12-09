@@ -1,5 +1,6 @@
 import type { Json } from '@/types/datenbank'
 import type {
+  ArtikelStammZeile,
   BestellZeile,
   GreiferKopf,
   GreiferZeile,
@@ -23,6 +24,19 @@ export async function ladeLager(): Promise<LagerZeile[]> {
   const { data, error } = await db().from('lager_uebersicht').select('*').order('artikel')
   if (error) throw error
   return data as unknown as LagerZeile[]
+}
+
+/** Artikelstamm: jeder Artikel einmal (Preisliste + Lager), ohne Archivierte. */
+export async function ladeArtikelStamm(): Promise<ArtikelStammZeile[]> {
+  const { data, error } = await db().from('artikel_stamm').select('*').is('archiviert_am', null).order('name')
+  if (error) throw error
+  return data as unknown as ArtikelStammZeile[]
+}
+
+/** Zwei Artikel zu einem zusammenlegen (gleiche Ware, andere Lieferanten-Nummer); `doppelt` = Bestand nur einmal. */
+export async function artikelZusammenfuehren(behalten: string, weg: string, doppelt: boolean): Promise<void> {
+  const { error } = await db().rpc('artikel_zusammenfuehren', { p_behalten: behalten, p_weg: weg, p_doppelt: doppelt })
+  if (error) throw error
 }
 
 /** Bestand eines Artikels in allen Lagern (frei, Platz, EKP), für die Planung eines Auftrags. */

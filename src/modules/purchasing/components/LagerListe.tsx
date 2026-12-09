@@ -124,7 +124,9 @@ export function LagerListe({
                 {c.getValue()}
               </span>
             </span>
-            <span className="text-muted-foreground truncate font-mono text-xs">{z.artikelnummer ?? ''}</span>
+            <span className="text-muted-foreground truncate font-mono text-xs">
+              {[z.artikelnummer, ...(z.weitere_nummern ?? [])].filter(Boolean).join(' · ')}
+            </span>
           </span>
         )
       },

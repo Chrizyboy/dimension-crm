@@ -27,6 +27,7 @@ import { LAGER_PLANUNG } from '../lib/zusaetze'
 import type { GreiferZiel, LagerZeile } from '../types'
 import { AltesLager } from './AltesLager'
 import { type AkteBuchung, LagerArtikelAkte } from './LagerArtikelAkte'
+import { LagerArtikelstamm } from './LagerArtikelstamm'
 import { LagerAuswahl } from './LagerAuswahl'
 import { LagerBestellliste } from './LagerBestellliste'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
@@ -94,7 +95,7 @@ export default function LagerSeite() {
   const [akteId, setAkteId] = useState<string | null>(null)
   const [vorgabe, setVorgabe] = useState<{ platz: string; bereich: string } | null>(null)
   const [importieren, setImportieren] = useState(false)
-  const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf' | 'bestellen'>('neu')
+  const [ansicht, setAnsicht] = useState<'neu' | 'alt' | 'verlauf' | 'bestellen' | 'artikel'>('neu')
   const [filter, setFilter] = useState<LagerFilter>('alle')
   const [inventur, setInventur] = useState(false)
   const [verlaufVon, setVerlaufVon] = useState<{ id: string; name: string } | null>(null)
@@ -148,7 +149,7 @@ export default function LagerSeite() {
           artikel: z.artikel,
           nummer: z.artikelnummer,
           platz: z.lagerplatz,
-          weiteres: `${z.bereich ? bereichText(z.bereich) : ''} ${ort} ${z.notiz ?? ''} ${z.kategorie}`,
+          weiteres: `${z.bereich ? bereichText(z.bereich) : ''} ${ort} ${z.notiz ?? ''} ${z.kategorie} ${(z.weitere_nummern ?? []).join(' ')}`,
         })
         return { z, g }
       })
@@ -353,11 +354,12 @@ export default function LagerSeite() {
         className="flex flex-col lg:min-h-0 lg:flex-1"
         value={ansicht}
         onValueChange={(a) => {
-          setAnsicht(a === 'alt' || a === 'verlauf' || a === 'bestellen' ? a : 'neu')
+          setAnsicht(a === 'alt' || a === 'verlauf' || a === 'bestellen' || a === 'artikel' ? a : 'neu')
         }}
       >
         <ReiterListe>
           <ReiterKnopf value="neu">{t('altesLager.reiterNeu')}</ReiterKnopf>
+          <ReiterKnopf value="artikel">{t('artikelstamm.reiter')}</ReiterKnopf>
           <ReiterKnopf value="verlauf">{t('lagerSeite.reiterVerlauf')}</ReiterKnopf>
           <ReiterKnopf value="bestellen">
             {t('bestellliste.reiter')}
@@ -370,6 +372,12 @@ export default function LagerSeite() {
             ) : null}
           </ReiterKnopf>
         </ReiterListe>
+        <ReiterInhalt
+          value="artikel"
+          className="pt-4 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1 data-[state=active]:lg:overflow-y-auto"
+        >
+          <LagerArtikelstamm preise={preise} onLager={setAkteId} />
+        </ReiterInhalt>
         <ReiterInhalt
           value="verlauf"
           className="pt-4 data-[state=active]:lg:min-h-0 data-[state=active]:lg:flex-1 data-[state=active]:lg:overflow-y-auto"

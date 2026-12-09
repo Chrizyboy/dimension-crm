@@ -51,6 +51,10 @@ export const useLagerVerlauf = (lagerortId: string | undefined) =>
     queryFn: () => v.ladeLagerVerlauf(lagerortId ?? ''),
   })
 
+/** Artikelstamm (Preisliste + Lager, jeder Artikel einmal). */
+export const useArtikelStamm = () =>
+  useQuery({ queryKey: ['einkauf', 'lager', 'stamm'], enabled: an, queryFn: l.ladeArtikelStamm })
+
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
 
 /** Bestellliste (offene, mit `alle` auch Eingetroffenes). */

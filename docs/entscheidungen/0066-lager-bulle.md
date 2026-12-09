@@ -156,3 +156,20 @@ kurz und passt an, wenn es falsch ist.» Auf die Frage «wenns stimmt, nachbeste
   nicht der Menge entspricht (`lager_pruefen_offen`, Spalte `pruefen` in `lager_uebersicht`). Zählen nur über
   `lager_bestand_pruefen` (bucht Inventur nur bei Abweichung, erledigt eine Meldung). Nachbestellen nur auf Klick.
   Der Knopf «Bestand stimmt nicht» ist in der Oberfläche durch «Bestand prüfen» ersetzt; `lager_bestand_melden` bleibt.
+
+## Artikelstamm (09.12.2026)
+
+Chris: «Zeige pro Fach, was drin ist, wenn man draufklickt. Verknüpfe die Artikel mit unseren Preislisten. Mach einen
+richtigen Artikelstamm daraus, damit wir unsere Artikel bewirtschaften können.» Er wählte das neue Register «Artikel»
+auf der Seite Lager. Regel (08.12.): technisch gleiche Artikel verschiedener Lieferanten sind EIN Artikel.
+
+- Sicht `artikel_stamm` (Preisliste + Bestand je Artikel), EK = Preisliste, sonst `lager_ekp_rappen`.
+- Die Nummer der Preisliste bleibt Hauptnummer (Preis-Import und Eturnity finden sie weiter); weitere Nummern sind
+  Zeilen in `lieferantenpreise` (`intern.artikel_nummern`). `intern.artikel_fuer_position` und die Suche finden sie.
+- Zusammenlegen nur über `artikel_zusammenfuehren` (Recht `preise`/`admin`): Preise, Bestand, Codes, Eturnity-Namen
+  und alle Verweise wandern mit, der andere Artikel geht in den Papierkorb (`artikel.zusammengefuehrt_in`);
+  `p_doppelt` = Bestand war doppelt erfasst, zählt nur einmal.
+- `lager_uebersicht.ekp_rappen` fällt auf den EK der Preisliste zurück; neue Spalte `weitere_nummern`.
+- Welche Lagerartikel zu welchen Preislisten-Artikeln gehören, legt Chris fest (Liste
+  `lager/artikelstamm/zuordnung-preisliste.md`); die Daten-SQL läuft erst nach seinem OK im grossen Update.
+- Kabelwand heisst R3 (Spalten A rot, B grüngelb, C schwarz), alte KW1–KW5 zeigen dorthin.

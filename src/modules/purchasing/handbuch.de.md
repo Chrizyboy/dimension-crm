@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-08
+stand: 2026-12-09
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -146,6 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
+- 09.12.2026: Neues Register **Artikel** auf der Seite **Lager**: der Artikelstamm, jeder Artikel einmal, Preisliste und Lager zusammen (Artikel-Nr., Bezeichnung, Lieferant, Platz, Bestand, Mindest, EK, VK). Filter **Im Lager**, **Nur Preisliste**, **Ohne Preis**. Gleiche Ware von verschiedenen Lieferanten ist **ein** Artikel: die anderen Nummern (z. B. K2, Solarstand) stehen grau unter der Artikel-Nr. und finden den Artikel in der Suche und auf dem Greiferzettel. Klick öffnet die Artikel-Akte, ohne Bestand den Artikel in den Preisen. Ohne geschätzten EKP gilt der EK der Preisliste. Klick auf ein Fach im 3D-Bild (Regal R, Kabelwand, Schienen) zeigt daneben, was darin liegt. Die Kabelwand heisst **R3** (A rot, B grüngelb, C schwarz).
 - 08.12.2026: **Greiferzettel** in zwei Teilen: **Aus dem Lager** (Platz, Menge zum Greifen, im Lager) und **Zu bestellen**. **Drucken** steht oben. **N auf die Bestellliste** setzt alles zu Bestellende auf das neue Register **Bestellliste** (nach Auftrag, abhaken **Bestellt** und **Eingetroffen**); auf dem Zettel hakt man **Eingetroffen** ab. Zurück vom Greiferzettel führt einen Schritt zurück, nicht ins Lager. Neue Regel: Zeigt der Bestand **10 oder weniger**, kurz zählen und **Bestätigen**; stimmt die Zahl nicht, wird der Bestand gleich angepasst. Danach fragt der Zettel **Nachbestellen?** (**Auf die Bestellliste**), entscheiden tut der Mitarbeiter.
 - 08.12.2026: Ruhigere Seite **Lager**: Kennzahlen als eine Zeile (Zahlen mit Handlungsbedarf filtern per Klick), **Inventur** und **Nachbestellen** oben neben **Lager buchen**, Plätze neutral statt gelb. Im 3D-Bild ist jeder Platz so voll, wie Ware darin liegt; leere Plätze bleiben leer, und das Bild ändert sich mit jeder Buchung. **Drucken** (Greiferzettel, Stückliste, Etikett) öffnet zuerst eine PDF-Vorschau mit **Drucken** und **PDF speichern**. Auf dem Greiferzettel zeigen nur Vorschläge Knöpfe; **Bestand stimmt nicht** und **Anderer Artikel** erscheinen am PC beim Darüberfahren.
 - 08.12.2026: **Greiferzettel beim Auftrag** (Projekt-Akte › **Greiferzettel**): zeigt die Materialliste des Auftrags mit Platz, Reserviertem und was zu bestellen ist. Was nicht auf der Offerte steht: **Artikel aus dem Lager hinzufügen**, Artikel suchen, Menge, **Hinzufügen**; Freies wird gleich reserviert. Von Hand Dazugesetztes trägt **Von Hand** und lässt sich mit dem Papierkorb-Knopf wieder wegnehmen. Hat eine Offerte schon einen Auftrag, öffnet ihr Greiferzettel den des Auftrags.

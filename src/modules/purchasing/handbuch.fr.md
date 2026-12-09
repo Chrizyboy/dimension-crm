@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-08
+stand: 2026-12-09
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -146,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 09.12.2026 : Nouvel onglet **Articles** sur la page **Stock** : le fichier articles, chaque article une seule fois, liste de prix et stock ensemble (n° d’article, désignation, fournisseur, emplacement, stock, minimum, PA, PV). Filtres **En stock**, **Liste de prix seule**, **Sans prix**. La même marchandise de plusieurs fournisseurs est **un** article : les autres numéros (p. ex. K2, Solarstand) figurent en gris sous le n° d’article et retrouvent l’article dans la recherche et sur le bon de prélèvement. Un clic ouvre la fiche article, sans stock l’article dans les prix. Sans PRA estimé, le PA de la liste de prix s’applique. Un clic sur un casier dans l’image 3D (étagère R, mur à câbles, rails) montre à côté ce qu’il contient. Le mur à câbles s’appelle **R3** (A rouge, B vert-jaune, C noir).
 - 08.12.2026 : **Bon de prélèvement** en deux parties : **Du stock** (emplacement, quantité à prélever, en stock) et **À commander**. **Imprimer** est en haut. **N sur la liste de commande** place tout ce qui est à commander dans le nouvel onglet **Liste de commande** (par chantier, cocher **Commandé** et **Arrivé**) ; sur le bon, on coche **Arrivé**. Retour depuis le bon : une étape en arrière, pas dans le stock. Nouvelle règle : si le stock affiche **10 ou moins**, compter rapidement et **Confirmer** ; si le chiffre est faux, le stock est corrigé tout de suite. Ensuite le bon demande **Recommander ?** (**Sur la liste de commande**), le collaborateur décide.
 - 08.12.2026 : Page **Stock** plus calme : chiffres clés sur une ligne (ceux qui demandent une action filtrent d’un clic), **Inventaire** et **Réapprovisionner** en haut à côté de **Mouvement de stock**, emplacements neutres au lieu de jaunes. Dans l’image 3D, chaque emplacement est rempli selon la marchandise qu’il contient ; les emplacements vides restent vides, et l’image change à chaque mouvement. **Imprimer** (bon de prélèvement, liste de matériel, étiquette) ouvre d’abord un aperçu PDF avec **Imprimer** et **Enregistrer le PDF**. Sur le bon, seules les propositions ont des boutons ; **Stock incorrect** et **Autre article** apparaissent sur PC au survol.
 - 08.12.2026 : **Bon de prélèvement de la commande** (dossier du projet › **Bon de prélèvement**) : montre la liste de matériel de la commande avec emplacement, réservé et ce qu’il faut commander. Ce qui n’est pas sur l’offre : **Ajouter un article du stock**, chercher l’article, quantité, **Ajouter** ; ce qui est libre est réservé tout de suite. Ce qui est ajouté à la main porte **À la main** et peut être retiré avec le bouton corbeille. Si une offre a déjà une commande, son bon ouvre celui de la commande.

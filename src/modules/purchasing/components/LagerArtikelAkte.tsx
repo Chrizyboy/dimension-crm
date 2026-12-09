@@ -76,6 +76,9 @@ export function LagerArtikelAkte({
   const z = zeile
   const stamm: [string, string][] = [
     [t('lagerSeite.spalte.nummer'), z.artikelnummer ?? '–'],
+    ...(z.weitere_nummern?.length
+      ? [[t('artikelstamm.weitereNummern'), z.weitere_nummern.join(', ')] as [string, string]]
+      : []),
     [t('lagerSeite.spalte.bereich'), z.bereich ? bereichText(z.bereich) : '–'],
     [t('lagerSeite.spalte.platz'), [z.lagerplatz, platzText].filter(Boolean).join(' · ') || '–'],
     [t('lagerSeite.akte.einheit'), z.einheit],

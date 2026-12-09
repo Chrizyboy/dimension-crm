@@ -13714,5 +13714,23 @@
     "eingetroffen": "Eingetroffen",
     "bestelltFuer": "{{artikel}} bestellt",
     "fuersLager": "Fürs Lager nachbestellen"
+  },
+  "artikelstamm": {
+    "titel": "Artikelstamm",
+    "reiter": "Artikel",
+    "suche": "Artikel, Nummer, Lieferant oder Platz suchen",
+    "hinweis": "Jeder Artikel einmal, Preisliste und Lager zusammen. Andere Nummern derselben Ware stehen grau unter der Artikel-Nr.",
+    "filter": {
+      "alle": "Alle",
+      "lager": "Im Lager",
+      "preisliste": "Nur Preisliste",
+      "ohnePreis": "Ohne Preis"
+    },
+    "spalte": {
+      "lieferant": "Lieferant",
+      "ek": "EK",
+      "vk": "VK"
+    },
+    "weitereNummern": "Weitere Nummern"
   }
 }
