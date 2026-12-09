@@ -90,7 +90,8 @@ export function Kopfzeile() {
               setAssistent(true)
             }}
             title={`${t('nav.assistent')} (${kuerzelText('j')})`}
-            className="glas text-foreground focus-visible:ring-ring flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2"
+            // Am Handy im Konto-Menü statt oben: sonst stehen sechs runde Knöpfe nebeneinander (Chris 9.12.2026).
+            className="glas text-foreground focus-visible:ring-ring hidden h-10 sm:flex items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2"
           >
             <Sparkles className="text-accent size-4" aria-hidden="true" />
             <span className="hidden lg:inline">{t('nav.assistent')}</span>
@@ -140,6 +141,17 @@ export function Kopfzeile() {
               <UserRound />
               {t('konto.meinKonto')}
             </MenueEintrag>
+            {!einfach && ich && darfModul(assistentMeta, ich) && (
+              <MenueEintrag
+                className="sm:hidden"
+                onSelect={() => {
+                  setAssistent(true)
+                }}
+              >
+                <Sparkles />
+                {t('nav.assistent')}
+              </MenueEintrag>
+            )}
             <MenueEintrag
               onSelect={() => {
                 void navigate({ to: '/papierkorb' })

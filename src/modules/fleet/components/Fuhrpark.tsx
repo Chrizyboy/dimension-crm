@@ -79,7 +79,7 @@ export default function Fuhrpark({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Truck} titel={t('fuhrpark.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -91,7 +91,7 @@ export default function Fuhrpark({
   const reiter = ANSICHTEN.filter((a) => a !== 'kosten' || hatRecht(ich, 'finanzen'))
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       {fahrzeugId ? (
         <FahrzeugSeite
           key={fahrzeugId}

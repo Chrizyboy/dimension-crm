@@ -311,6 +311,51 @@ h3 {
 }
 
 /*
+ * Wo eine Wischzeile mehr enthält, als Platz hat, blendet der Rand weich aus: man sieht, dass es weitergeht
+ * (Chris 9.12.2026 Handy: «Eingangsrechnunge» war einfach abgeschnitten). Nur mit Scroll-Zeitachse (Chromium,
+ * also Windows-App und Android); passt alles hinein, ist die Zeitachse leer und nichts wird ausgeblendet.
+ */
+@property --wisch-l {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --wisch-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes wisch-rand {
+  0% {
+    --wisch-l: 0px;
+    --wisch-r: 32px;
+  }
+  6% {
+    --wisch-l: 32px;
+  }
+  94% {
+    --wisch-r: 32px;
+  }
+  100% {
+    --wisch-l: 32px;
+    --wisch-r: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .wischzeile {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--wisch-l),
+      #000 calc(100% - var(--wisch-r)),
+      transparent 100%
+    );
+    animation: wisch-rand linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+/*
  * Bildlaufleisten passend zur Glasoptik (Chris 19.11.2026: grelle weisse Windows-Leiste in der Seitenleiste).
  * Im Dunkeln zeichnet Windows sie dunkel (color-scheme), überall schmal und halbdurchsichtig.
  */

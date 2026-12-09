@@ -43,7 +43,7 @@ export default function KiSeite({ ansicht, gespraech, onAnsicht }: Props) {
   const [offen, setOffen] = useState<'text' | 'mail' | null>(null)
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Sparkles} titel={t('assistent.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -61,7 +61,7 @@ export default function KiSeite({ ansicht, gespraech, onAnsicht }: Props) {
   // «assistent» war der frühere Reiter; alte Links landen bei «Fragen».
   const aktiv = reiter.includes(ansicht) ? ansicht : 'fragen'
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <Seitenkopf titel={t('assistent.titel')} beschreibung={t('assistent.beschreibung')} />
         <div className="flex flex-wrap items-center gap-2">

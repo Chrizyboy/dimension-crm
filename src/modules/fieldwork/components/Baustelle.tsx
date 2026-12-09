@@ -64,7 +64,7 @@ export default function Baustelle({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={ClipboardCheck} titel={t('baustelle.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -78,7 +78,7 @@ export default function Baustelle({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-3 py-4 sm:px-6 sm:py-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-3 py-4 sm:px-6 sm:py-6">
       <Seitenkopf titel={t('baustelle.titel')} beschreibung={t('baustelle.beschreibung')} aktionen={<Netzstand />} />
       <Reiter
         value={reiter}

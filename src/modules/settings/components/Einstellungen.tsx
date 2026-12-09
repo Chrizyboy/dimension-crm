@@ -68,7 +68,7 @@ export default function Einstellungen({
   const mitListe = reiter === 'konto' && inListe.length > 1
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-6 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('einstellungen.titel')} beschreibung={t('einstellungen.beschreibung')} />
       {reiterListe.length > 1 && (
         <nav aria-label={t('einstellungen.reiter')} className={reiterListeKlasse}>

@@ -61,7 +61,7 @@ export function OrdnerLeiste({
           return (
             <div key={o} className="flex flex-col">
               {abschnitt && (
-                <span className="text-muted-foreground px-2 pt-3 pb-1 text-[11px] font-semibold tracking-wider uppercase">
+                <span className="text-muted-foreground px-2 pt-3 pb-1 text-xs font-semibold tracking-wide uppercase">
                   {t(`ausgang.abschnitt.${abschnitt}`)}
                 </span>
               )}

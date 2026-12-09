@@ -39,7 +39,7 @@ export default function Posteingang({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Inbox} titel={t('posteingang.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -62,7 +62,7 @@ export default function Posteingang({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('posteingang.titel')}
         beschreibung={t('posteingang.beschreibung')}

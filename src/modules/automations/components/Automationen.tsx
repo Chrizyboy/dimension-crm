@@ -34,13 +34,13 @@ export default function Automationen({ ansicht, automationId, onAdresse }: Props
   const [bearbeiten, setBearbeiten] = useState<Entwurf | null>(null)
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Workflow} titel={t('automationen.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
   }
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('automationen.titel')}
         beschreibung={t('automationen.beschreibung')}

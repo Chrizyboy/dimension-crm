@@ -52,7 +52,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={FileText} titel={t('offerten.vorschau')} text={t('offerten.vorschauText')} />
       </div>
     )
@@ -65,7 +65,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
 
   if (offerteId) {
     return (
-      <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         {laedt ? (
           <Skelett className="h-96" />
         ) : (
@@ -83,7 +83,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('offerten.titel')} beschreibung={t('offerten.beschreibung')} />
 
       <nav aria-label={t('offerten.ansichten')} className={reiterListeKlasse}>
