@@ -13459,7 +13459,7 @@
   },
   "lagerSeite": {
     "titel": "Lager",
-    "beschreibung": "Artikel suchen, einräumen oder holen. Nachbestellen, Inventur und Mindestmengen stehen unter Einkauf & Material › Lager.",
+    "beschreibung": "Artikel suchen, einräumen oder holen, zählen und nachbestellen.",
     "leerText": "Mit «Lager buchen» den ersten Artikel einräumen: Bereich wählen, Platz eintragen, Menge zählen.",
     "zaehlliste": "Zählliste importieren",
     "keinTreffer": "Kein Artikel gefunden.",

@@ -69,7 +69,7 @@ Vue de départ des achats. En haut les chiffres clés (à commander, en attente 
 
 **Stock** a sa propre entrée dans la barre latérale (sous Planification) : chercher un article, **Mouvement de stock**, la liste par zone et à côté le stock de Bulle en 3D. Tous les emplacements sont étiquetés dans l’image. **Cliquer une étagère** s’en approche et montre à côté le plan de l’étagère vu de face avec le contenu de chaque case ; **cliquer une case** (dans l’image ou en bouton) montre son contenu dans la liste, **← K7** revient à l’étagère ; pour une case vide, **Ranger ici**. La **recherche** fait briller les cases des résultats, l’**emplacement** en tête de ligne montre la case dans l’image, **Tout afficher** annule la sélection. La **recherche** tolère les fautes, le pluriel, les dimensions («6x80» trouve «6,0 x 80 mm») et les abréviations («wr», «tk»). En haut : **Valeur du stock**, **Sous le minimum**, **Réservé pour projets** et **Sans PA** (un clic filtre la liste), à côté **Inventaire** et **Réapprovisionner**. Un clic sur un article ouvre sa **fiche article** (stock, case en 3D, données de base, derniers mouvements) ; de là **Ranger**, **Prélever** ou **Inventaire**, et dans ce masque on saisit aussi le PA et la quantité minimale. L’onglet **Historique** montre tous les mouvements par jour ; l’horloge sur l’article montre les siens.
 
-1. **Stock** (barre latérale) ou onglet **Stock**, **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
+1. **Stock** (barre latérale), **Mouvement de stock**, chercher l’article. S’il n’existe pas encore : **Saisir un nouvel article**, indiquer l’unité.
 2. Quantité, **Zone** (câbles, rails, palettes, sous-construction / onduleurs, petit matériel) et **Emplacement** en texte libre (de préférence le code de l’étiquette, p. ex. « R1A1 »), avec le droit « Prix » aussi le prix d’achat. **Enregistrer**.
 3. La liste montre par article emplacement et zone, stock, réservé, libre, minimum, prix d’achat et valeur, en haut la valeur totale. Cliquer l’article pour comptabiliser ou modifier emplacement, zone, minimum, prix d’achat et remarque.
 4. Saisir le **numéro d’article** (figure sur la liste et l’étiquette). Le **symbole d’impression** à côté de l’emplacement (aussi dans la liste) imprime l’étiquette pour marquer l’emplacement.
@@ -86,17 +86,17 @@ Ce qui a été compté dans l’ancien stock figure dans l’onglet **Ancien sto
 
 ### Importer le tableau du stock
 
-1. Onglet **Stock**, **Import**.
+1. **Stock** (barre latérale), **Import**.
 2. Choisir l’Excel avec la feuille **Articles** (zone, article, emplacement, quantité, unité, prix d’achat), p. ex. la liste d’inventaire remplie. Les feuilles **Mouvements** et **Réservations** sont aussi lues.
 3. Dimension Work montre d’abord ce qui est nouveau, ce qui sera comptabilisé et quelles lignes ne conviennent pas (p. ex. commande inconnue). **Reprendre**.
 
 ### Comptabiliser sans commande
 
-Onglet **Stock**, **Mouvement de stock** avec entrée, sortie, correction ou inventaire.
+**Stock** (barre latérale), **Mouvement de stock** avec entrée, sortie, correction ou inventaire.
 
 ### Réapprovisionner le stock
 
-1. Onglet **Stock**, filtre **Sous la quantité minimale**.
+1. **Stock** (barre latérale), filtre **Sous la quantité minimale**.
 2. **Réapprovisionner** crée les commandes.
 
 ### Gérer les fournisseurs
@@ -146,6 +146,7 @@ La colonne **Commande** des mouvements et réservations est le numéro de projet
 
 ## Nouveautés {#neu}
 
+- 09.12.2026 : Le stock n’est plus accessible que par **Stock** dans la barre latérale ; l’onglet **Stock** sous Achats & matériel a disparu (les anciens liens mènent à la page **Stock**). Inventaire, réapprovisionnement, import et ancien stock s’y trouvent.
 - 09.12.2026 : Nouvel onglet **Articles** sur la page **Stock** : le fichier articles, chaque article une seule fois, liste de prix et stock ensemble (n° d’article, désignation, fournisseur, emplacement, stock, minimum, PA, PV). Filtres **En stock**, **Liste de prix seule**, **Sans prix**. La même marchandise de plusieurs fournisseurs est **un** article : les autres numéros (p. ex. K2, Solarstand) figurent en gris sous le n° d’article et retrouvent l’article dans la recherche et sur le bon de prélèvement. Un clic ouvre la fiche article, sans stock l’article dans les prix. Sans PRA estimé, le PA de la liste de prix s’applique. Un clic sur un casier dans l’image 3D (étagère R, mur à câbles, rails) montre à côté ce qu’il contient. Le mur à câbles s’appelle **R3** (A rouge, B vert-jaune, C noir).
 - 08.12.2026 : **Bon de prélèvement** en deux parties : **Du stock** (emplacement, quantité à prélever, en stock) et **À commander**. **Imprimer** est en haut. **N sur la liste de commande** place tout ce qui est à commander dans le nouvel onglet **Liste de commande** (par chantier, cocher **Commandé** et **Arrivé**) ; sur le bon, on coche **Arrivé**. Retour depuis le bon : une étape en arrière, pas dans le stock. Nouvelle règle : si le stock affiche **10 ou moins**, compter rapidement et **Confirmer** ; si le chiffre est faux, le stock est corrigé tout de suite. Ensuite le bon demande **Recommander ?** (**Sur la liste de commande**), le collaborateur décide.
 - 08.12.2026 : Page **Stock** plus calme : chiffres clés sur une ligne (ceux qui demandent une action filtrent d’un clic), **Inventaire** et **Réapprovisionner** en haut à côté de **Mouvement de stock**, emplacements neutres au lieu de jaunes. Dans l’image 3D, chaque emplacement est rempli selon la marchandise qu’il contient ; les emplacements vides restent vides, et l’image change à chaque mouvement. **Imprimer** (bon de prélèvement, liste de matériel, étiquette) ouvre d’abord un aperçu PDF avec **Imprimer** et **Enregistrer le PDF**. Sur le bon, seules les propositions ont des boutons ; **Stock incorrect** et **Autre article** apparaissent sur PC au survol.

@@ -344,7 +344,7 @@ export default function LagerSeite() {
   return (
     // Chris 07.12.2026: «alles ersichtlich auf einer Seite, ohne zu scrollen» – am PC füllt die Seite genau den
     // Bildschirm; Liste und Seitenteil scrollen in sich.
-    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-3 px-4 py-4 sm:px-6 lg:h-full lg:min-h-0">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6 lg:h-full lg:min-h-0">
       <Seitenkopf
         titel={lagerort?.name ?? t('lagerSeite.titel')}
         beschreibung={t('lagerSeite.beschreibung')}

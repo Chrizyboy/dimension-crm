@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, redirect } from '@tanstack/react-router'
 import { Suspense } from 'react'
 import { KeinZugriff } from '@/layouts/KeinZugriff'
 import { darfModul } from '@/lib/rechte'
@@ -22,6 +22,10 @@ export const Route = createFileRoute('/purchasing')({
     ...(typeof s.bestellung === 'string' && s.bestellung ? { bestellung: s.bestellung } : {}),
     ...(typeof s.projekt === 'string' && s.projekt ? { projekt: s.projekt } : {}),
   }),
+  // Der Reiter «Lager» ist ausgeblendet (Chris 09.12.2026): alte Links öffnen die Seite «Lager».
+  beforeLoad: ({ search }) => {
+    if (search.reiter === 'lager') throw redirect({ to: '/stock' })
+  },
   component: function EinkaufSeite() {
     const { reiter, bestellung, projekt } = Route.useSearch()
     const navigate = Route.useNavigate()

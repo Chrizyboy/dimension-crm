@@ -58,7 +58,9 @@ test('Einkauf: Reiter ohne Verstösse, Testlieferant anlegen', async ({ page }) 
   await expect(page.getByRole('tab', { name: /Leitstand/ })).toHaveAttribute('aria-selected', 'true')
   await expect(page.getByText('Montagen in Gefahr')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
-  for (const reiter of ['Materialplan', 'Bestellen', 'Bestellungen', 'Lager', 'Lieferanten']) {
+  // Reiter «Lager» ausgeblendet (Chris 09.12.2026), das Lager hat die eigene Seite.
+  await expect(page.getByRole('tab', { name: 'Lager' })).toHaveCount(0)
+  for (const reiter of ['Materialplan', 'Bestellen', 'Bestellungen', 'Lieferanten']) {
     await waehleReiter(page, reiter)
     await expect(page.getByRole('tab', { name: reiter })).toHaveAttribute('aria-selected', 'true')
     expect(await verstoesse(page), reiter).toEqual([])
@@ -158,7 +160,9 @@ test('Handy: Wareneingang, ohne Reklamationen', async ({ page }) => {
 
 test('Lager Bulle: Inventur wieder sichtbar (Entscheid 0066)', async ({ page }) => {
   await anmelden(page, 'admin@test.local')
+  // Alter Link auf den Reiter führt auf die Seite «Lager».
   await page.goto('/#/purchasing?reiter=lager')
+  await expect(page).toHaveURL(/#\/stock/)
   await expect(page.getByRole('button', { name: 'Lager buchen' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Inventur' })).toBeVisible()
   expect(await verstoesse(page), 'Lager').toEqual([])

@@ -54,8 +54,7 @@ export default function HeuteKarte() {
           {unter > 0 && (
             <li>
               <Link
-                to="/purchasing"
-                search={{ reiter: 'lager' }}
+                to="/stock"
                 className="hover:bg-surface-2 flex items-center justify-between gap-3 px-4 py-2 text-sm"
               >
                 <span>{t('einkauf.heute.unter', { count: unter })}</span>

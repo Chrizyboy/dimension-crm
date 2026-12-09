@@ -13459,7 +13459,7 @@
   },
   "lagerSeite": {
     "titel": "Stock",
-    "beschreibung": "Chercher, ranger ou prendre un article. Réassort, inventaire et quantités minimales se trouvent sous Achats & matériel › Stock.",
+    "beschreibung": "Chercher, ranger ou prendre des articles, compter et réapprovisionner.",
     "leerText": "Ranger le premier article avec «Mouvement de stock» : choisir la zone, saisir l’emplacement, compter la quantité.",
     "zaehlliste": "Importer la liste de comptage",
     "keinTreffer": "Aucun article trouvé.",

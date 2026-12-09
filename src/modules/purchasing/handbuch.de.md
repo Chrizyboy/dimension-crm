@@ -69,7 +69,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 **Lager** hat einen eigenen Eintrag in der Seitenleiste (unter Bauplanung): Artikel suchen, **Lager buchen**, die Liste nach Bereich und daneben das Lager Bulle in 3D. Alle Plätze sind im Bild beschriftet. Ein **Gestell anklicken** fährt hin und zeigt daneben den Regalplan von vorne mit dem Inhalt jedes Fachs; ein **Fach anklicken** (im Bild oder als Knopf) zeigt in der Liste, was drin ist, **← K7** geht zurück zum Gestell; bei einem leeren Fach **Hier einlagern**. Die **Suche** lässt die Fächer der Treffer leuchten, der **Platz** vorne in der Liste zeigt das Fach im Bild, **Alle zeigen** hebt die Auswahl auf. Die **Suche** versteht Tippfehler, Mehrzahl, Masse («6x80» findet «6,0 x 80 mm») und Kürzel («wr», «tk»). Oben stehen **Lagerwert**, **Unter Mindestmenge**, **Für Projekte reserviert** und **Ohne EKP** (Klick filtert die Liste), daneben **Inventur** und **Nachbestellen**. Klick auf einen Artikel öffnet seine **Artikel-Akte** (Bestand, Fach im 3D-Bild, Stammdaten, letzte Bewegungen); dort **Einlagern**, **Entnehmen** oder **Inventur**, in dieser Maske trägt man auch EKP und Mindestmenge ein. Der Reiter **Verlauf** zeigt alle Bewegungen nach Tag; das Uhr-Symbol beim Artikel zeigt nur seine.
 
-1. **Lager** (Seitenleiste) oder Reiter **Lager**, **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
+1. **Lager** (Seitenleiste), **Lager buchen**, Artikel suchen. Gibt es ihn noch nicht: **Neuen Artikel erfassen**, Einheit eintragen.
 2. Menge, **Bereich** (Kabel, Schienen, Paletten, UK / WR, Kleinteile) und **Lagerplatz** frei eintragen (am besten mit dem Code vom Schild: «R1A1», bei den Kleinteilen Gestell + Ebene + Fach wie «K5E1» = Gestell K5, Ebene E von oben, Fach 1 von links), mit Recht «Preise» auch den EKP. **Speichern**.
 3. Die Liste zeigt je Artikel Platz und Bereich, Bestand, Reserviert, Frei, Mindestmenge, EKP und Lagerwert, oben den Lagerwert total. Artikel anklicken, um zu buchen oder Platz, Bereich, Mindestmenge, EKP und Bemerkung zu ändern.
 4. **Artikelnummer** eintragen (steht auf Stückliste und Etikett). Das **Drucksymbol** neben dem Lagerplatz (auch in der Liste) druckt das Etikett zum Anschreiben des Platzes.
@@ -86,17 +86,17 @@ Was im alten Lager gezählt wurde, steht im Reiter **Altes Lager** auf der Seite
 
 ### Lagertabelle importieren
 
-1. Reiter **Lager**, **Import**.
+1. **Lager** (Seitenleiste), **Import**.
 2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest Dimension Work auch.
 3. Dimension Work zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
 
 ### Ohne Auftrag buchen
 
-Reiter **Lager**, **Lager buchen** mit Eingang, Entnahme, Korrektur oder Inventur.
+**Lager** (Seitenleiste), **Lager buchen** mit Eingang, Entnahme, Korrektur oder Inventur.
 
 ### Nachbestellen fürs Lager
 
-1. Reiter **Lager**, Filter **Unter Mindestmenge**.
+1. **Lager** (Seitenleiste), Filter **Unter Mindestmenge**.
 2. **Nachbestellen** erstellt die Bestellungen.
 
 ### Lieferanten pflegen
@@ -146,6 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
+- 09.12.2026: Das Lager ist nur noch über **Lager** in der Seitenleiste erreichbar; der Reiter **Lager** unter Einkauf & Material ist weg (alte Links führen auf die Seite **Lager**). Inventur, Nachbestellen, Import und Altes Lager stehen dort.
 - 09.12.2026: Neues Register **Artikel** auf der Seite **Lager**: der Artikelstamm, jeder Artikel einmal, Preisliste und Lager zusammen (Artikel-Nr., Bezeichnung, Lieferant, Platz, Bestand, Mindest, EK, VK). Filter **Im Lager**, **Nur Preisliste**, **Ohne Preis**. Gleiche Ware von verschiedenen Lieferanten ist **ein** Artikel: die anderen Nummern (z. B. K2, Solarstand) stehen grau unter der Artikel-Nr. und finden den Artikel in der Suche und auf dem Greiferzettel. Klick öffnet die Artikel-Akte, ohne Bestand den Artikel in den Preisen. Ohne geschätzten EKP gilt der EK der Preisliste. Klick auf ein Fach im 3D-Bild (Regal R, Kabelwand, Schienen) zeigt daneben, was darin liegt. Die Kabelwand heisst **R3** (A rot, B grüngelb, C schwarz).
 - 08.12.2026: **Greiferzettel** in zwei Teilen: **Aus dem Lager** (Platz, Menge zum Greifen, im Lager) und **Zu bestellen**. **Drucken** steht oben. **N auf die Bestellliste** setzt alles zu Bestellende auf das neue Register **Bestellliste** (nach Auftrag, abhaken **Bestellt** und **Eingetroffen**); auf dem Zettel hakt man **Eingetroffen** ab. Zurück vom Greiferzettel führt einen Schritt zurück, nicht ins Lager. Neue Regel: Zeigt der Bestand **10 oder weniger**, kurz zählen und **Bestätigen**; stimmt die Zahl nicht, wird der Bestand gleich angepasst. Danach fragt der Zettel **Nachbestellen?** (**Auf die Bestellliste**), entscheiden tut der Mitarbeiter.
 - 08.12.2026: Ruhigere Seite **Lager**: Kennzahlen als eine Zeile (Zahlen mit Handlungsbedarf filtern per Klick), **Inventur** und **Nachbestellen** oben neben **Lager buchen**, Plätze neutral statt gelb. Im 3D-Bild ist jeder Platz so voll, wie Ware darin liegt; leere Plätze bleiben leer, und das Bild ändert sich mit jeder Buchung. **Drucken** (Greiferzettel, Stückliste, Etikett) öffnet zuerst eine PDF-Vorschau mit **Drucken** und **PDF speichern**. Auf dem Greiferzettel zeigen nur Vorschläge Knöpfe; **Bestand stimmt nicht** und **Anderer Artikel** erscheinen am PC beim Darüberfahren.
