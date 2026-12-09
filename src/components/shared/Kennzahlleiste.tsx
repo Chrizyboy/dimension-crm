@@ -5,15 +5,19 @@ export interface Kennzahlkachel {
   id: string
   wert: number | string
   text: string
-  /** Rot oder gelb, wenn die Zahl nicht null ist. */
-  ton?: 'kritisch' | 'warnung'
+  /** Rot, gelb oder grün, wenn die Zahl nicht null ist. */
+  ton?: 'kritisch' | 'warnung' | 'ok'
+  /** Kleine Zeile darunter, z. B. «3 älter als 30 Tage». */
+  zusatz?: string
+  /** Gilt als «nichts» und wird ausgeblendet, z. B. ein Betrag von CHF 0.00. */
+  leer?: boolean
   aktiv?: boolean
   onKlick?: () => void
 }
 
 /** Null oder leer: nichts zu tun. */
-function istNull(wert: number | string): boolean {
-  return wert === 0 || wert === ''
+function istNull(wert: number | string, leer?: boolean): boolean {
+  return leer === true || wert === 0 || wert === ''
 }
 
 /**
@@ -22,7 +26,7 @@ function istNull(wert: number | string): boolean {
  * Gewählte Kacheln bleiben stehen, damit man den Filter wieder lösen kann.
  */
 export function Kennzahlleiste({ zahlen, beschriftung }: { zahlen: readonly Kennzahlkachel[]; beschriftung: string }) {
-  const sichtbar = zahlen.filter((z, i) => i === 0 || z.aktiv || !istNull(z.wert))
+  const sichtbar = zahlen.filter((z, i) => i === 0 || z.aktiv || !istNull(z.wert, z.leer))
   return (
     <div
       role="group"
@@ -37,11 +41,13 @@ export function Kennzahlleiste({ zahlen, beschriftung }: { zahlen: readonly Kenn
                 'zahlen text-2xl font-semibold',
                 !istNull(z.wert) && z.ton === 'kritisch' && 'text-bad',
                 !istNull(z.wert) && z.ton === 'warnung' && 'text-warn',
+                !istNull(z.wert, z.leer) && z.ton === 'ok' && 'text-ok',
               )}
             >
               {z.wert}
             </span>
             <span className="text-muted-foreground text-xs">{z.text}</span>
+            {z.zusatz && <span className="text-warn text-xs">{z.zusatz}</span>}
           </>
         )
         const klasse = 'bg-surface flex flex-col gap-0.5 rounded-xl border px-3.5 py-2.5 text-left'

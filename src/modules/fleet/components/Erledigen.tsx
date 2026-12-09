@@ -1,5 +1,6 @@
 import { CircleCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { Kennzahlleiste } from '@/components/shared/Kennzahlleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
@@ -49,10 +50,10 @@ export function Erledigen({ onOeffnen }: { onOeffnen: (z: { fahrzeug?: string; g
   })
   const zahl = (p: (a: Aufgabe) => boolean) => liste.filter(p).length
   const zahlen = [
-    { id: 'ueberfaellig', wert: zahl((a) => a.art === 'frist' && a.ton === 'kritisch'), ton: 'text-bad' },
-    { id: 'bald', wert: zahl((a) => a.art === 'frist' && a.ton === 'warnung'), ton: 'text-warn' },
-    { id: 'schaeden', wert: zahl((a) => a.art === 'schaden'), ton: 'text-bad' },
-    { id: 'konflikte', wert: zahl((a) => a.art === 'konflikt'), ton: 'text-warn' },
+    { id: 'ueberfaellig', wert: zahl((a) => a.art === 'frist' && a.ton === 'kritisch'), ton: 'kritisch' as const },
+    { id: 'bald', wert: zahl((a) => a.art === 'frist' && a.ton === 'warnung'), ton: 'warnung' as const },
+    { id: 'schaeden', wert: zahl((a) => a.art === 'schaden'), ton: 'kritisch' as const },
+    { id: 'konflikte', wert: zahl((a) => a.art === 'konflikt'), ton: 'warnung' as const },
   ]
 
   const text = (a: Aufgabe) => {
@@ -74,14 +75,15 @@ export function Erledigen({ onOeffnen }: { onOeffnen: (z: { fahrzeug?: string; g
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {zahlen.map((z) => (
-          <div key={z.id} className="bg-surface flex flex-col gap-0.5 rounded-lg border px-3 py-2">
-            <span className={cn('zahlen text-2xl font-semibold', z.wert > 0 && z.ton)}>{z.wert}</span>
-            <span className="text-muted-foreground text-xs">{t(`fuhrpark.erledigen.zahl.${z.id}`)}</span>
-          </div>
-        ))}
-      </div>
+      {/* Gleiche Kacheln wie überall; nur was ansteht, sonst fällt die Reihe ganz weg (Chris 9.12.2026). */}
+      {zahlen.some((z) => z.wert > 0) && (
+        <Kennzahlleiste
+          beschriftung={t('fuhrpark.erledigen.liste')}
+          zahlen={zahlen
+            .filter((z) => z.wert > 0)
+            .map((z) => ({ ...z, text: t(`fuhrpark.erledigen.zahl.${z.id}`) }))}
+        />
+      )}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Box titel={t('fuhrpark.erledigen.liste')} rechts={liste.length}>
           {liste.length === 0 ? (

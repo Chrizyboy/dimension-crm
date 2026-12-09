@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { supabase } from './supabase'
 
 /** Wo die Kette gerade geöffnet ist. */
-export type KettenArt = 'lead' | 'offerte' | 'werkvertrag' | 'projekt' | 'rechnung' | 'service'
+export type KettenArt = 'lead' | 'offerte' | 'werkvertrag' | 'projekt' | 'rechnung' | 'service' | 'wartung'
 
 /** Ein Datensatz in der Kette eines Auftrags. */
 export interface KettenEintrag {
@@ -23,6 +23,8 @@ export interface Auftragskette {
   projekt: KettenEintrag | null
   rechnungen: KettenEintrag[]
   service: KettenEintrag[]
+  /** Wartungsverträge der Anlage (nach der Inbetriebnahme, Chris 9.12.2026: «alles verknüpft»). */
+  wartung: KettenEintrag[]
 }
 
 function db() {
@@ -55,8 +57,8 @@ async function ankerVon(art: KettenArt, id: string): Promise<Anker> {
     a.projektId = data?.projekt_id ?? null
     a.kundeId = data?.kontakt_id ?? null
   }
-  if (art === 'rechnung' || art === 'service') {
-    const tabelle = art === 'rechnung' ? 'rechnungen' : 'service_faelle'
+  if (art === 'rechnung' || art === 'service' || art === 'wartung') {
+    const tabelle = art === 'rechnung' ? 'rechnungen' : art === 'service' ? 'service_faelle' : 'wartungsvertraege'
     const { data } = await db().from(tabelle).select('projekt_id, kontakt_id').eq('id', id).maybeSingle()
     a.projektId = data?.projekt_id ?? null
     a.kundeId = data?.kontakt_id ?? null
@@ -107,7 +109,7 @@ export async function ladeAuftragskette(art: KettenArt, id: string): Promise<Auf
         ).data?.[0]
       : null
   a.kundeId ??= projekt?.kontakt_id ?? null
-  const [lead, werkvertrag, rechnungen, service] = await Promise.all([
+  const [lead, werkvertrag, rechnungen, service, wartung] = await Promise.all([
     a.leadId ? k.from('verkaufschancen').select('id, nummer, kontakt_id').eq('id', a.leadId).maybeSingle() : null,
     a.werkvertragId
       ? k.from('werkvertraege').select('id, nummer').eq('id', a.werkvertragId).maybeSingle()
@@ -143,6 +145,16 @@ export async function ladeAuftragskette(art: KettenArt, id: string): Promise<Auf
           .is('geloescht_am', null)
           .order('erstellt_am', { ascending: false })
       : null,
+    projekt
+      ? k
+          .from('wartungsvertraege')
+          .select('id, nummer')
+          .eq('projekt_id', projekt.id)
+          .is('geloescht_am', null)
+          .order('erstellt_am', { ascending: false })
+      : art === 'wartung'
+        ? k.from('wartungsvertraege').select('id, nummer').eq('id', id)
+        : null,
   ])
   const kundeId = a.kundeId ?? lead?.data?.kontakt_id ?? null
   const kontakt = kundeId
@@ -160,6 +172,7 @@ export async function ladeAuftragskette(art: KettenArt, id: string): Promise<Auf
     projekt: eintrag(projekt),
     rechnungen: (rechnungen?.data ?? []).map((r) => ({ id: r.id, nummer: r.nummer })),
     service: (service?.data ?? []).map((s) => ({ id: s.id, nummer: s.nummer })),
+    wartung: (wartung?.data ?? []).map((w) => ({ id: w.id, nummer: w.nummer })),
   }
 }
 

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Kennzahlleiste } from '@/components/shared/Kennzahlleiste'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
 import { Skelett } from '@/components/ui/diverses'
@@ -43,44 +44,26 @@ export function Leitstand({ onOeffnen, onReiter }: { onOeffnen: (id: string) => 
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-        {zahlen.map((z) => {
-          const aktiv = typeof z.wert === 'number' && z.wert > 0
-          const inhalt = (
-            <>
-              <span
-                className={cn(
-                  'zahlen text-xl font-semibold',
-                  z.wert === 0 && 'text-muted-foreground font-normal',
-                  aktiv && z.ton === 'kritisch' && 'text-bad',
-                  aktiv && z.ton === 'warnung' && 'text-warn',
-                )}
-              >
-                {z.wert}
-              </span>
-              <span className="text-muted-foreground text-xs">{t(`ausschreibungen.zahl.${z.id}`)}</span>
-            </>
-          )
-          const klasse = 'bg-surface flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-left'
+      <Kennzahlleiste
+        beschriftung={t('ausschreibungen.titel')}
+        zahlen={zahlen.map((z) => {
           const ziel = z.ziel
-          return ziel ? (
-            <button
-              key={z.id}
-              type="button"
-              className={cn(klasse, 'hover:border-accent focus-visible:ring-ring outline-none focus-visible:ring-2')}
-              onClick={() => {
-                onReiter(ziel)
-              }}
-            >
-              {inhalt}
-            </button>
-          ) : (
-            <div key={z.id} className={klasse}>
-              {inhalt}
-            </div>
-          )
+          return {
+            id: z.id,
+            wert: z.wert,
+            text: t(`ausschreibungen.zahl.${z.id}`),
+            leer: z.id === 'eingereicht' && (bericht?.eingereicht_rappen ?? 0) === 0,
+            ...(z.ton ? { ton: z.ton } : {}),
+            ...(ziel
+              ? {
+                  onKlick: () => {
+                    onReiter(ziel)
+                  },
+                }
+              : {}),
+          }
         })}
-      </div>
+      />
 
       {plan.length > 0 && (
         <section aria-label={t('ausschreibungen.leitstand.fristen')} className="flex gap-2 overflow-x-auto pb-1">

@@ -13439,7 +13439,8 @@
     "werkvertrag": "Werkvertrag",
     "projekt": "Projekt",
     "rechnung": "Rechnung",
-    "service": "Service"
+    "service": "Service",
+    "wartung": "Wartung"
   },
   "altesLager": {
     "reiterNeu": "Neues Lager",
