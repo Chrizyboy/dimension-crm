@@ -23,6 +23,8 @@ const RAUSCHEN = [
   /(?:BEZEICHNUNG|D[ÉE]SIGNATION)\s+(?:MENGE|QUANTIT[ÉE])\s+(?:EP|PU),\s*CHF\s+(?:PREIS|PRIX),\s*CHF/g,
   /\S+\s+\d{2}\.\d{2}\.\d{4}\s+Created with Eturnity Software\s+\d+/g,
   /(?:Bemerkungen|Remarques)\s*:/g,
+  // Fuss ohne «Created with …», wenn pdf.js ihn in die Position schiebt: «200024 16.10.2026 8».
+  /(?:^|\s)\d{6}\s+\d{2}\.\d{2}\.\d{4}\s+\d{1,2}(?=\s|$)/g,
 ]
 
 const TYPEN: [StuecklistenTyp, RegExp][] = [
@@ -35,7 +37,11 @@ const TYPEN: [StuecklistenTyp, RegExp][] = [
 
 // Arbeit, Planung, Gebühren: gehören in die Offerte, aber nicht in die Materialliste des Projekts.
 const LEISTUNG =
-  /^(?:Montage|Elektrischer Anschluss|Elektroinstallation|Administration|Inbetriebnahme|Installation(?! ?Kit)|Material: Transport|Transport|Gerüst|Planung|Projektplanung|Abnahme|Arbeit|Échafaudage|Planification|Réception|Mise en service|Raccordement|Main[- ]d|Pose|Frais|Déplacement)/i
+  /^(?:Montage|Elektrischer Anschluss|Elektroinstallation|Administration|Inbetriebnahme|Installation(?! ?Kit)|Material: Transport|Transport|Gerüst|Planung|Projektplanung|Abnahme|Arbeit|Échafaudage|Planification|Réception|Mise en service|Raccordement|Main[- ]d|Pose|Frais|Déplacement|Anschluss(?!leitung)|Ladestation – Anschluss|Wandmontage|Anmeldung)/i
+
+// Ganze Gruppen, die nur Arbeit sind (Eturnity Muri): nie auf den Greiferzettel.
+const LEISTUNG_GRUPPE =
+  /^(?:Montage|Elektrischer Anschluss|Grundlegende Baustelleneinrichtung|Raccordement [ée]lectrique|Installation de chantier)$/i
 
 const OPTION = /^(?:Optionale Komponenten|Composants? optionnels?|Options?)\s+/i
 
@@ -183,7 +189,8 @@ function abschliessen(p: StuecklistenPosition): StuecklistenPosition {
       return { ...p, typ, bezeichnung: (artikel || b).slice(0, 200), art: 'material' }
     }
   }
-  return { ...p, bezeichnung: b.slice(0, 200), art: LEISTUNG.test(b) ? 'leistung' : 'material' }
+  const leistung = LEISTUNG.test(b) || LEISTUNG_GRUPPE.test(p.gruppe)
+  return { ...p, bezeichnung: b.slice(0, 200), art: leistung ? 'leistung' : 'material' }
 }
 
 /** Summe der Mengen eines Typs ohne Optionen (z. B. Anzahl Module). */

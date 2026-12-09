@@ -6,6 +6,14 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.34
+
+- Lager: das Lager Bulle in 3D direkt auf der Seite (Kleinteile-Gestelle K1–K7, Regal R1/R2, Kabelwand R3, Schienen S1–S7). Klick aufs Fach zeigt, was drin ist; die Suche versteht Tippfehler, Masse und Platz-Codes. Die Liste ist eine Tabelle wie in SAP, Klick öffnet die Artikel-Akte mit Einlagern, Entnehmen, Inventur und Etikett.
+- Neue Register: «Artikel» (Artikelstamm: jeder Artikel einmal, Preisliste und Lager zusammen, andere Lieferanten-Nummern grau darunter), «Verlauf» (alle Lagerbewegungen) und «Bestellliste» (abhaken Bestellt/Eingetroffen).
+- Greiferzettel aus der Eturnity-Offerte und beim Auftrag: «Aus dem Lager» mit Platz und «Zu bestellen» getrennt, K2-Base-Bericht übernehmen, Artikel von Hand dazu, Drucken als PDF-Vorschau. Bei 10 oder weniger kurz zählen und bestätigen.
+- Bauplanung: angenommene Offerten ohne Auftrag per Klick «Als Auftrag übernehmen» oder «Schon gebaut».
+- Am Handy: «Scannen» (QR am Fach oder Strichcode der Packung) zeigt, wo der Artikel liegt oder was im Fach ist.
+
 ## 1.3.33
 
 - Reiter auf allen Seiten wie im alten CRM: zum Beispiel Offerten «Neue Offerten · Offerten Bulle · Offerten Muri · Nachfassen», Rechnungen «Aus dem CRM · AbaNinja», Einstellungen «Mein Konto · Änderungsprotokoll · Backup · Helpdesk · Papierkorb».

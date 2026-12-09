@@ -122,7 +122,7 @@ export function ZielLink({ tabelle, id, children }: { tabelle: string; id: strin
       )
     case 'lagerbestand':
       return (
-        <Link to="/purchasing" search={{ reiter: 'lager' }} className={K}>
+        <Link to="/stock" className={K}>
           {children}
         </Link>
       )

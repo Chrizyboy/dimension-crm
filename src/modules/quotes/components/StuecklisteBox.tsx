@@ -1,4 +1,6 @@
+import { ClipboardList } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { buttonVariants } from '@/components/ui/button'
 import { formatChf } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useStueckliste } from '../hooks/useOfferten'
@@ -8,7 +10,8 @@ import { Box } from './Box'
 
 /**
  * Stückliste aus dem Eturnity-PDF: Positionen je Gruppe mit Menge und Preis exkl. MWST. Leistungen (Montage,
- * Planung) sind grau, Optionen stehen am Schluss. Daraus schlägt der Einkauf später die Materialliste vor.
+ * Planung) sind grau, Optionen stehen am Schluss. Daraus schlägt der Einkauf später die Materialliste vor; der
+ * Knopf «Greiferzettel» zeigt im Lager, was an welchem Platz liegt und was zu bestellen ist (Chris 08.12.2026).
  */
 export function StuecklisteBox({ o }: { o: Offerte }) {
   const { t } = useTranslation()
@@ -45,6 +48,12 @@ export function StuecklisteBox({ o }: { o: Offerte }) {
           </ul>
         </section>
       ))}
+      {material > 0 && (
+        <a href={`#/stock?offerte=${o.id}`} className={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+          <ClipboardList />
+          {t('offerten.import.greiferzettel')}
+        </a>
+      )}
     </Box>
   )
 }

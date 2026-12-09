@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarPlus, FileText, History, MoreHorizontal, Plus, Undo2 } from 'lucide-react'
+import { ArrowLeft, CalendarPlus, ClipboardList, FileText, History, MoreHorizontal, Plus, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
@@ -7,7 +7,7 @@ import { usePapierkorb } from '@/components/shared/papierkorb/usePapierkorb'
 import { AblageLink } from '@/components/shared/AblageLink'
 import { AenderungsverlaufDialog } from '@/components/shared/Aenderungsverlauf'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { Menue, MenueAusloeser, MenueEintrag, MenueInhalt, MenueTrenner } from '@/components/ui/menue'
 import { useDrucken } from '@/hooks/useDrucken'
 import { formatChf, formatDatum } from '@/lib/format'
@@ -24,7 +24,8 @@ import { GesuchDruck } from './GesuchDruck'
 
 /**
  * Kopf der Projekt-Akte: zurück, Nummer, Kunde und Anlage, Status und was blockiert, wer zuständig ist.
- * Rechts Ablage, Gesuche, Rücknahme und als Hauptaktion «Bautermin», solange es keinen gibt.
+ * Rechts Greiferzettel (im Lager, Chris 08.12.2026), Ablage, Gesuche, Rücknahme und als Hauptaktion «Bautermin»,
+ * solange es keinen gibt.
  */
 export function SeiteKopf({
   p,
@@ -116,6 +117,11 @@ export function SeiteKopf({
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
+        {/* Der Greiferzettel gehört dem Lager; die Akte verlinkt ihn nur (Module importieren sich nicht). */}
+        <a href={`#/stock?projekt=${p.id}`} className={buttonVariants({ variant: 'secondary' })}>
+          <ClipboardList />
+          {t('projekte.akte.greiferzettel')}
+        </a>
         <AblageLink projektId={p.id} offerteId={p.offerte_id} />
         <Menue>
           <MenueAusloeser asChild>

@@ -236,6 +236,78 @@ export interface LagerZeile {
   /** Bereich im Lager (Schlüssel der Auswahlliste «lagerbereich»). */
   bereich: string | null
   notiz: string | null
+  /** «Bestand stimmt nicht» gemeldet (Zeit, Text, Kurzzeichen); leer = keine offene Meldung. */
+  gemeldet_am: string | null
+  gemeldet_text: string | null
+  gemeldet_von: string | null
+  /** 10 oder weniger und seit der letzten Zählung verändert: kurz nachzählen (Chris 08.12.2026). */
+  pruefen: boolean | null
+  geprueft_am: string | null
+  /** Nummern anderer Lieferanten für denselben Artikel (K2, Solarstand …), für Suche und Scannen. */
+  weitere_nummern?: string[] | null
+}
+
+/** Eine Zeile des Greiferzettels einer Offerte (`offerte_greiferzettel`). */
+export interface GreiferZeile {
+  nr: number
+  gruppe: string
+  bezeichnung: string
+  menge: number
+  einheit: string | null
+  artikel_id: string | null
+  artikelnummer: string | null
+  artikel: string | null
+  /** Artikel sicher (gemerkt oder Artikelnummer im Text); sonst nur ein Vorschlag nach Ähnlichkeit. */
+  sicher: boolean
+  lagerort_id: string | null
+  lagerplatz: string | null
+  bestand: number | null
+  frei: number
+  /** Für den Auftrag schon reserviert bzw. entnommen (erst wenn die Offerte angenommen ist). */
+  reserviert: number
+  entnommen: number
+  zu_bestellen: number
+  gemeldet: boolean
+  /** Nur beim Auftrag: Zeile der Materialliste und ob sie von Hand dazukam (dann wieder entfernbar). */
+  material_id?: string
+  von_hand?: boolean
+  /** Bestand kurz nachzählen (10 oder weniger); setzt der Dienst beim Laden. */
+  pruefen?: boolean
+  /** Zeile auf der Bestellliste, wenn schon übernommen. */
+  bestellung?: BestellZeile | null
+}
+
+/** Eine Zeile der Bestellliste (`bestellliste()`). */
+export interface BestellZeile {
+  id: string
+  quelle: string
+  offerte_id: string | null
+  projekt_id: string | null
+  nummer: string | null
+  kunde: string | null
+  artikel_id: string | null
+  artikelnummer: string | null
+  bezeichnung: string
+  menge: number | null
+  einheit: string | null
+  bestellt_am: string | null
+  bestellt_von: string | null
+  eingetroffen_am: string | null
+  eingetroffen_von: string | null
+  erstellt_am: string
+}
+
+/** Wofür der Greiferzettel gilt: eine Offerte (Vorschau) oder ein Auftrag (Materialliste des Projekts). */
+export interface GreiferZiel {
+  art: 'offerte' | 'projekt'
+  id: string
+}
+
+/** Kopf des Greiferzettels; `projektId` ist gesetzt, sobald es einen Auftrag gibt. */
+export interface GreiferKopf {
+  nummer: string
+  kunde: string
+  projektId: string | null
 }
 
 /** Ergebnis von `lager_import` (Probelauf oder übernommen). */
@@ -301,4 +373,43 @@ export interface Altbestand {
   /** leer = noch nicht entschieden */
   verkauf: boolean | null
   notiz: string | null
+}
+
+/** Eine Bewegung im Lager für die Historie (Eingang, Entnahme, Inventur …). */
+export interface LagerBewegung {
+  id: string
+  art: 'eingang' | 'reservierung' | 'freigabe' | 'entnahme' | 'korrektur' | 'rueckgabe'
+  /** Veränderung des Bestands (Entnahme negativ); bei Reservierung/Freigabe die reservierte Menge. */
+  menge: number
+  zeitpunkt: string
+  notiz: string | null
+  artikel_id: string
+  artikel: { name: string; artikelnummer: string | null; einheit: string } | null
+  projekt: { nummer: string; titel: string | null } | null
+  person: { kurzzeichen: string | null; name: string } | null
+}
+
+/** Ein Artikel im Artikelstamm (Sicht `artikel_stamm`): Preisliste und Lager in einer Zeile (Chris 09.12.2026). */
+export interface ArtikelStammZeile {
+  id: string
+  artikelnummer: string | null
+  name: string
+  kategorie: string | null
+  einheit: string
+  vk_rappen: number | null
+  /** Günstigster EK der Preisliste; nur mit Recht «preise». */
+  ek_rappen: number | null
+  lieferant: string | null
+  archiviert_am: string | null
+  /** Nummern anderer Lieferanten (K2, Solarstand …) für denselben Artikel. */
+  weitere_nummern: string[]
+  lieferanten: { lieferant: string | null; nummer: string | null; ek_rappen: number | null }[] | null
+  in_preisliste: boolean
+  bestand: number | null
+  reserviert: number | null
+  frei: number | null
+  mindestmenge: number | null
+  lagerplatz: string | null
+  bereich: string | null
+  lagerbestand_id: string | null
 }

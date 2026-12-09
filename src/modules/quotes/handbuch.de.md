@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-08
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -25,7 +25,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 1. Reiter **Neue Offerten** öffnen. Dort stehen alle Leads mit Stand «Offerte in Arbeit».
 2. Zeile anklicken und **Bearbeiten** wählen. Die anderen sehen jetzt «In Bearbeitung von …».
-3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst.
+3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst. Fasst Eturnity die Unterkonstruktion zu «K2 Systems» zusammen, danach den **K2-Base-Bericht** hineinziehen und **Auf den Greiferzettel übernehmen**.
 4. Fehlt eine Angabe vom Aussendienst: **Rückfrage** mit der Frage unter **Was fehlt noch?**.
 5. Fertig: **Zur Prüfung** an den Aussendienst.
 
@@ -105,6 +105,8 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 08.12.2026: Den **K2-Base-Bericht** (PDF aus K2) unter **PDF-Werte übernehmen** hineinziehen: die Artikelliste ersetzt die Zeile «K2 Systems» der Stückliste, mit **Auf den Greiferzettel übernehmen** kommt jedes K2-Teil einzeln auf den Greiferzettel (auch beim Auftrag, dort neu reserviert). Montage und Anschluss zählen nicht mehr als Material.
+- 08.12.2026: Beim Hineinziehen der Eturnity-PDFs lässt sich ohne passenden Lead **Kunde wählen …**; die Offerte entsteht dann direkt beim Kunden. Nach **Ausführen** und in der Stückliste der Akte öffnet **Greiferzettel** im Lager, was an welchem Platz liegt und was zu bestellen ist.
 - 03.12.2026: Reiter wie im alten CRM: **Neue Offerten**, **Offerten Bulle**, **Offerten Muri**, **Nachfassen**. PDFs liest **Offerten-PDFs einlesen** bei Bulle/Muri ein; Arbeitsvorrat und Auswertung sind ausgeblendet.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Varianten, Rabatt-/Marge-Freigabe und die automatische Chance sind ausgeblendet (nie so besprochen). Die Chance trägst du von Hand ein.

@@ -37,7 +37,7 @@ const KEIN = '–'
  * Lager buchen ohne Bestellung: Eingang, Entnahme, Korrektur (+/−) oder Inventur (gezählter Bestand).
  * Wer einräumt, wählt den Bereich und schreibt den Platz frei dazu (Chris 30.11.2026: Plätze sind nicht fest).
  * Gibt es den Artikel noch nicht, wird er hier erfasst (mit Recht «preise», wie alle Artikel). Daneben zeigt die
- * 3D-Vorschau, wohin er im Lager Bulle kommt (Chris 01.12.2026). `einfach` blendet Mindestmenge, Notizen und EKP
+ * 3D-Vorschau, wohin er im Lager Bulle kommt (Chris 01.12.2026). `einfach` blendet Notizen und die Korrektur
  * bestehender Artikel aus (Seite «Lager»); im Einkauf bleibt alles.
  */
 export function LagerBuchenDialog({
@@ -46,6 +46,8 @@ export function LagerBuchenDialog({
   onSchliessen,
   einfach = false,
   startArt = 'eingang',
+  startPlatz = '',
+  startBereich = '',
 }: {
   lagerortId: string
   zeile: LagerZeile | null
@@ -53,6 +55,9 @@ export function LagerBuchenDialog({
   einfach?: boolean
   /** Vorgewählte Buchung, z. B. «inventur» für «Bestand anpassen» aus der Stückliste. */
   startArt?: Art
+  /** Platz und Bereich für einen neuen Artikel, z. B. aus «Hier einlagern» beim gewählten Fach. */
+  startPlatz?: string
+  startBereich?: string
 }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
@@ -67,8 +72,8 @@ export function LagerBuchenDialog({
   const [menge, setMenge] = useState('')
   const [notiz, setNotiz] = useState('')
   const [mindest, setMindest] = useState(zeile?.mindestmenge === null || !zeile ? '' : formatMenge(zeile.mindestmenge))
-  const [bereich, setBereich] = useState(zeile?.bereich ?? '')
-  const [platz, setPlatz] = useState(zeile?.lagerplatz ?? '')
+  const [bereich, setBereich] = useState(zeile?.bereich ?? startBereich)
+  const [platz, setPlatz] = useState(zeile?.lagerplatz ?? startPlatz)
   const [ekp, setEkp] = useState(!zeile || zeile.ekp_rappen === null ? '' : formatChf(zeile.ekp_rappen))
   const [bemerkung, setBemerkung] = useState(zeile?.notiz ?? '')
 
@@ -311,7 +316,7 @@ export function LagerBuchenDialog({
                 />
               </Feld>
             )}
-            {zeile && !einfach && (
+            {zeile && (
               <div className="grid grid-cols-2 gap-3">
                 <Feld id="lb-mindest" label={t('einkauf.lager.mindest')} hinweis={t('einkauf.lager.mindestHinweis')}>
                   <Input

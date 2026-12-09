@@ -1,9 +1,10 @@
-import { FileUp, Play } from 'lucide-react'
+import { ClipboardList, FileUp, Play } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { KundeWahl } from '@/components/shared/KundeWahl'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { formatChf } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
@@ -27,9 +28,14 @@ interface Posten {
   fehler?: string
   /** Mit KI ergänzt (kein Eturnity-Format): besonders gut prüfen. */
   ki?: boolean
+  /** Kunde von Hand suchen statt Lead wählen. */
+  kundeSuche?: boolean
+  /** Angelegte oder ergänzte Offerte, für den Greiferzettel. */
+  offerteId?: string
 }
 
 const KEINS = 'keins'
+const KUNDE = 'kunde'
 
 /**
  * Mehrere Eturnity-PDFs auf einmal (V183): hineinziehen, prüfen, dann «Ausführen».
@@ -57,6 +63,10 @@ export default function PdfImport({
       id = p.ziel.offerteId
       kontaktId = offerten.find((o) => o.id === id)?.kontaktId ?? ''
       await setzeWerte(id, werte, 'eturnity-pdf', true)
+    } else if (p.ziel.art === 'kunde') {
+      kontaktId = p.ziel.kontaktId
+      id = await legeOfferteAn({ kontakt_id: kontaktId, objekt_id: p.ziel.objektId, nummer: p.werte.nummer, ...werte })
+      await setzeWerte(id, zusatzwerte(p.werte), 'eturnity-pdf', true)
     } else {
       const lead = p.ziel.verkaufschanceId
       kontaktId = eingang.find((e) => e.id === lead)?.kontaktId ?? ''
@@ -109,8 +119,8 @@ export default function PdfImport({
       const p = neu[i]
       if (!p || p.fertig || p.ziel.art === 'keins') continue
       try {
-        await ausfuehren.mutateAsync(p)
-        neu[i] = { ...p, fertig: 'ok' }
+        const id = await ausfuehren.mutateAsync(p)
+        neu[i] = { ...p, fertig: 'ok', ...(id ? { offerteId: id } : {}) }
         ok++
       } catch (f) {
         const s = fachFehlerSchluessel(f)
@@ -176,6 +186,15 @@ export default function PdfImport({
                 <div className="flex flex-wrap items-center gap-2">
                   {p.ki && <Badge ton="info">{t('ki.offerte.mitKi')}</Badge>}
                   {p.fertig === 'ok' && <Badge ton="ok">{t('offerten.import.erledigt')}</Badge>}
+                  {p.fertig === 'ok' && p.offerteId && (
+                    <a
+                      href={`#/stock?offerte=${p.offerteId}`}
+                      className={buttonVariants({ variant: 'secondary', size: 'sm' })}
+                    >
+                      <ClipboardList />
+                      {t('offerten.import.greiferzettel')}
+                    </a>
+                  )}
                   {p.fertig === 'fehler' && <Badge ton="kritisch">{p.fehler}</Badge>}
                   {!p.fertig && p.ziel.art === 'offerte' && (
                     <Button
@@ -192,17 +211,56 @@ export default function PdfImport({
                     <Auswahl
                       aria-label={t('offerten.import.lead')}
                       className="w-60"
-                      value={p.ziel.art === 'lead' ? p.ziel.verkaufschanceId : KEINS}
+                      value={
+                        p.ziel.art === 'lead'
+                          ? p.ziel.verkaufschanceId
+                          : p.kundeSuche || p.ziel.art === 'kunde'
+                            ? KUNDE
+                            : KEINS
+                      }
                       onValueChange={(v) => {
                         const neu = [...posten]
-                        neu[i] = { ...p, ziel: v === KEINS ? { art: 'keins' } : { art: 'lead', verkaufschanceId: v } }
+                        neu[i] = {
+                          ...p,
+                          kundeSuche: v === KUNDE,
+                          ziel: v === KEINS || v === KUNDE ? { art: 'keins' } : { art: 'lead', verkaufschanceId: v },
+                        }
                         setPosten(neu)
                       }}
                       optionen={[
                         { wert: KEINS, text: t('offerten.import.ueberspringen') },
+                        { wert: KUNDE, text: t('offerten.import.kunde') },
                         ...offenLeads.map((e) => ({ wert: e.id, text: `${e.name}${e.ort ? `, ${e.ort}` : ''}` })),
                       ]}
                     />
+                  )}
+                  {!p.fertig && p.werte && (p.kundeSuche || p.ziel.art === 'kunde') && (
+                    <div className="w-64">
+                      <KundeWahl
+                        id={`import-kunde-${i}`}
+                        wert={
+                          p.ziel.art === 'kunde'
+                            ? {
+                                id: p.ziel.kontaktId,
+                                name: p.ziel.name,
+                                ort: null,
+                                sprache: 'de',
+                                objektId: p.ziel.objektId,
+                              }
+                            : null
+                        }
+                        onWahl={(k) => {
+                          const neu = [...posten]
+                          neu[i] = {
+                            ...p,
+                            ziel: k
+                              ? { art: 'kunde', kontaktId: k.id, objektId: k.objektId, name: k.name }
+                              : { art: 'keins' },
+                          }
+                          setPosten(neu)
+                        }}
+                      />
+                    </div>
                   )}
                 </div>
               </div>
