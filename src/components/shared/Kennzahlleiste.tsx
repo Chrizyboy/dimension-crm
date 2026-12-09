@@ -23,10 +23,13 @@ function istNull(wert: number | string, leer?: boolean): boolean {
 /**
  * Zahlen-Kacheln über einem Leitstand. Die erste Kachel (die Gesamtzahl) steht immer da, die übrigen nur, wenn
  * sie nicht null sind (Chris 4.11.2026 «zu unübersichtlich», Entscheid 0058): eine Reihe «0 · 0 · 0» sagt nichts.
- * Gewählte Kacheln bleiben stehen, damit man den Filter wieder lösen kann.
+ * Gewählte Kacheln bleiben stehen, damit man den Filter wieder lösen kann. Ist alles 0, fällt die ganze Reihe weg.
  */
 export function Kennzahlleiste({ zahlen, beschriftung }: { zahlen: readonly Kennzahlkachel[]; beschriftung: string }) {
   const sichtbar = zahlen.filter((z, i) => i === 0 || z.aktiv || !istNull(z.wert, z.leer))
+  // Steht überall 0, sagt die Reihe nichts; die Liste darunter zeigt dann ihren Leerzustand (Chris 9.12.2026).
+  if (sichtbar.length === 1 && sichtbar[0] && !sichtbar[0].aktiv && istNull(sichtbar[0].wert, sichtbar[0].leer))
+    return null
   return (
     <div
       role="group"
