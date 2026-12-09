@@ -11,6 +11,8 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Ruhiger und überall gleich im Glas-Design: keine Tastenkürzel-Zeichen mehr auf Knöpfen, Tabellenköpfe in normaler Schrift, Kacheln und Kästen mit derselben Glaskante.
 - Leads und Marketing: über der Liste nur noch die Hauptfilter, der Rest unter «Filter». «Nach Stand · Tabelle» und ähnliche Umschalter sehen überall gleich aus.
 - Erklärungen hinter dem «i» bei jedem Titel in einem einfachen Satz.
+- Alle Seiten gleich breit und gleich ausgerichtet; Zahlen-Kacheln überall gleich, Kacheln mit 0 verschwinden. Leads heissen überall «Leads», Wartungsverträge hängen in der Auftragskette.
+- Handy: weniger Knöpfe oben (Assistent im Konto-Menü), Reiter blenden am Rand weich aus, Ausgangskorb passt in die Breite.
 
 ## 1.3.33
 

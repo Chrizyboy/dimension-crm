@@ -34,7 +34,12 @@ function Beleg({ b }: { b: Kostenbeleg }) {
         </span>
       </span>
       <span className="grid gap-2 sm:grid-cols-[1fr_1fr_auto_auto]">
-        <KampagneWahl id={`kosten-kampagne-${b.id}`} wert={kampagne} onWert={setKampagne} />
+        <KampagneWahl
+          id={`kosten-kampagne-${b.id}`}
+          beschriftung={t('werbung.kampagne.gehoertZu')}
+          wert={kampagne}
+          onWert={setKampagne}
+        />
         <Auswahl
           aria-label={t('werbung.kosten.kanal')}
           platzhalter={t('werbung.kosten.kanal')}

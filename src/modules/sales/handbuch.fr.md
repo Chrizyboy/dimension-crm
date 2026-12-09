@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-09
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -112,6 +112,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.
 - 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.
 - 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-09
 rollen: innendienst, verkauf, buchhaltung, geschaeftsleitung
 ---
 
@@ -89,6 +89,7 @@ Nur Verträge mit Paket bekommen sie automatisch. Bei älteren Verträgen **Jahr
 
 ## Neu {#neu}
 
+- 09.12.2026: Oben im Vertrag steht die Kette **Kunde › … › Projekt › Wartung**, jeder Teil öffnet seine Akte. Die Zahlen oben zeigen nur, was nicht 0 ist.
 - 03.12.2026: Wie im alten CRM ohne Reiter: die Liste der Wartungsverträge. **Inspektionen** öffnet der Knopf oben.
 - 20.11.2026: Die Kacheln oben zeigen, welcher Filter gewählt ist (umrandet); der Jahreswert ist nur eine Zahl, kein Knopf.
 - 19.11.2026: Wartungsverträge findest du in der Seitenleiste unter **Verträge**; oben wechselt man zwischen **Werkverträge** und **Wartungsverträge**.

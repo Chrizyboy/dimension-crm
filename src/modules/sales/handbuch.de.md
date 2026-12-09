@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-09
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -112,6 +112,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 09.12.2026: Der Bereich heisst überall **Leads**, auch unten in der Leiste am Handy.
 - 03.12.2026: Ruhiger über der Liste: sichtbar sind Suche und **Muri**/**Bulle**; **Gekauft**/**Gefunden** und Personen stehen unter **Filter**. **Nach Stand**/**Tabelle** ist ein kleiner Umschalter.
 - 03.12.2026: Reiter wieder wie im alten CRM: **Leads**, **Route**, **Kalender**, **Monatsbericht** (Tasten 1–4). Über der Liste Knöpfe mit Anzahl für **Muri**/**Bulle**, **Gekauft**/**Gefunden** und jede Person.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

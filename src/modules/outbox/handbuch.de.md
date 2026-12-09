@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-09
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -84,6 +84,7 @@ Ja, Mails gehen aus deinem eigenen Postfach und stehen dort unter «Gesendete El
 
 ## Neu {#neu}
 
+- 09.12.2026: Am Handy passt der Ausgangskorb jetzt in die Breite: Ordner oben, Liste darunter.
 - 27.11.2026: Der Ausgangskorb hat keinen Eintrag mehr in der Seitenleiste: der runde Knopf **Ausgangskorb** oben neben der Glocke zeigt, was auf dich wartet.
 - 27.11.2026: Serien sind ausgeblendet, jede Nachricht steht einzeln. Bei Briefen gibt es kein **Unterschrieben zurück** mehr (nie so besprochen).
 - 03.11.2026: Ausgangskorb als Werkbank: Ordner «Für mich zur Freigabe», Prüfungen vor dem Senden, Rückgängig, Später senden, Zurück an, Fehler mit Lösung, Serien und Briefe.

@@ -9,7 +9,6 @@ import type { ModulMeta } from '@/types/modul'
 export const meta: ModulMeta = {
   id: 'sales',
   titel: { de: 'Leads', fr: 'Leads' },
-  kurztitel: { de: 'Anfragen', fr: 'Demandes' },
   untertitel: { de: 'Vom ersten Kontakt bis zur Auftragszusage', fr: 'Du premier contact à la commande' },
   auchGenannt: ['Anfragen & Leads', 'Anfragen', 'Demandes'],
   pfad: '/sales',
