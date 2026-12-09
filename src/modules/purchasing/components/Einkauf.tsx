@@ -7,11 +7,14 @@ import { supabase } from '@/services/supabase'
 import { useState } from 'react'
 import { useBestellungen } from '../hooks/useEinkauf'
 import { REITER, type Reiter as ReiterTyp } from '../types'
+
+// Chris 09.12.2026: «nur noch 'Lager' links» – das Lager lebt auf der eigenen Seite (#/stock), der Reiter hier ist
+// ausgeblendet (nicht gelöscht); alte Links ?reiter=lager leitet die Route dorthin um.
+const SICHTBAR = REITER.filter((r) => r !== 'lager')
 import { BestellAkte } from './BestellAkte'
 import { Bestellen } from './Bestellen'
 import { Leitstand } from './Leitstand'
 import { Bestellungen } from './Bestellungen'
-import { Lager } from './Lager'
 import { Lieferanten } from './Lieferanten'
 import { MaterialProjekte } from './MaterialProjekte'
 
@@ -44,7 +47,7 @@ export default function Einkauf({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Package} titel={t('einkauf.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -59,7 +62,7 @@ export default function Einkauf({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('einkauf.titel')} beschreibung={t('einkauf.beschreibung')} />
       <Reiter
         value={reiter}
@@ -68,7 +71,7 @@ export default function Einkauf({
         }}
       >
         <ReiterListe>
-          {REITER.map((r) => (
+          {SICHTBAR.map((r) => (
             <ReiterKnopf key={r} value={r}>
               {t(`einkauf.reiter.${r}`)}
               {r === 'leitstand' && entwuerfe.data?.length ? (
@@ -112,9 +115,6 @@ export default function Einkauf({
             }}
             onBestellung={zurBestellung}
           />
-        </ReiterInhalt>
-        <ReiterInhalt value="lager" className="pt-4">
-          <Lager onBestellung={zurBestellung} />
         </ReiterInhalt>
         <ReiterInhalt value="lieferanten" className="pt-4">
           <Lieferanten />

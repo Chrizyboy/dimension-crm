@@ -7,16 +7,17 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Skelett } from '@/components/ui/diverses'
 import { Input } from '@/components/ui/input'
 import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zeile, Zelle } from '@/components/ui/tabelle'
-import { useDrucken } from '@/hooks/useDrucken'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
 import { useLager, useRuestliste } from '../hooks/useEinkauf'
 import { alsZahl, formatMenge } from '../lib/anzeige'
+import { dateiname, stuecklisteBlatt } from '../lib/druckBlaetter'
 import { ruestVorschlag } from '../lib/lagerTypen'
+import { listePdf } from '../services/listePdf'
 import { ruesten } from '../services/lager'
 import type { LagerZeile } from '../types'
 import { LagerBuchenDialog } from './LagerBuchenDialog'
-import { RuestlisteDruck } from './RuestlisteDruck'
+import { usePdfVorschau } from './PdfVorschau'
 
 /**
  * Rüstliste (Stückliste des Auftrags): was für das Projekt noch aus dem Lager an die Baustelle geht, nach Lagerplatz
@@ -32,9 +33,9 @@ export function RuestlisteDialog({
   titel: string
   onSchliessen: () => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const liste = useRuestliste(projektId)
-  const druck = useDrucken()
+  const pdf = usePdfVorschau()
   const { laeuft, aus } = useAktion()
   const [eingabe, setEingabe] = useState<Record<string, string>>({})
   const [anpassen, setAnpassen] = useState<LagerZeile | null>(null)
@@ -77,7 +78,25 @@ export function RuestlisteDialog({
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>
-            <Button variant="secondary" disabled={zeilen.length === 0} onClick={druck.drucke}>
+            <Button
+              variant="secondary"
+              laedt={pdf.laeuft}
+              disabled={zeilen.length === 0}
+              onClick={() =>
+                void pdf.zeige(t('einkauf.ruest.druckTitel'), dateiname(t('einkauf.ruest.druckTitel'), titel), () =>
+                  listePdf(
+                    stuecklisteBlatt(
+                      t,
+                      i18n.language,
+                      titel,
+                      zeilen,
+                      mengen,
+                      imLager.map((l) => l?.menge ?? null),
+                    ),
+                  ),
+                )
+              }
+            >
               <Printer />
               {t('einkauf.ruest.drucken')}
             </Button>
@@ -165,14 +184,7 @@ export function RuestlisteDialog({
             </TabelleKoerper>
           </Tabelle>
         )}
-        {druck.aktiv && (
-          <RuestlisteDruck
-            titel={titel}
-            zeilen={zeilen}
-            mengen={mengen}
-            bestaende={imLager.map((l) => l?.menge ?? null)}
-          />
-        )}
+        {pdf.vorschau}
         {anpassen && (
           <LagerBuchenDialog
             einfach

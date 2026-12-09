@@ -4,6 +4,7 @@ import * as pl from '../services/planung'
 import * as s from '../services/projekte'
 import * as le from '../services/leitstand'
 import * as su from '../services/subunternehmer'
+import * as ub from '../services/uebernahme'
 import type { ProjektStatus } from '../types'
 
 const an = Boolean(supabase)
@@ -116,3 +117,7 @@ export function useNeuLaden() {
   return () =>
     Promise.all([qc.invalidateQueries({ queryKey: ['projekte'] }), qc.invalidateQueries({ queryKey: ['kontakte'] })])
 }
+
+/** Angenommene Offerten ohne Auftrag (zum Übernehmen in die Bauplanung). */
+export const useOffertenOhneAuftrag = () =>
+  useQuery({ queryKey: ['projekte', 'ohne_auftrag'], enabled: an, queryFn: ub.ladeOffertenOhneAuftrag })

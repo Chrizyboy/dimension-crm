@@ -1055,6 +1055,8 @@ export type Database = {
           id: string
           kategorie: string
           lager_ekp_rappen: number | null
+          lager_codes: string[]
+          eturnity_namen: string[]
           leistung_w: number | null
           marge: number | null
           masse: string | null
@@ -1066,6 +1068,7 @@ export type Database = {
           rabatt: number | null
           skonto: number | null
           verkauf_rappen: number | null
+          zusammengefuehrt_in: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1088,6 +1091,8 @@ export type Database = {
           id?: string
           kategorie: string
           lager_ekp_rappen?: number | null
+          lager_codes?: string[]
+          eturnity_namen?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1099,6 +1104,7 @@ export type Database = {
           rabatt?: number | null
           skonto?: number | null
           verkauf_rappen?: number | null
+          zusammengefuehrt_in?: string | null
         }
         Update: {
           alt_daten?: Json | null
@@ -1120,6 +1126,8 @@ export type Database = {
           id?: string
           kategorie?: string
           lager_ekp_rappen?: number | null
+          lager_codes?: string[]
+          eturnity_namen?: string[]
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1131,6 +1139,7 @@ export type Database = {
           rabatt?: number | null
           skonto?: number | null
           verkauf_rappen?: number | null
+          zusammengefuehrt_in?: string | null
         }
         Relationships: [
           {
@@ -7545,6 +7554,9 @@ export type Database = {
           menge: number
           mindestmenge: number | null
           notiz: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
           reserviert: number
         }
         ComputedFields: never
@@ -7563,6 +7575,9 @@ export type Database = {
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
           reserviert?: number
         }
         Update: {
@@ -7580,6 +7595,9 @@ export type Database = {
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
           reserviert?: number
         }
         Relationships: [
@@ -17447,6 +17465,32 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      artikel_stamm: {
+        Row: {
+          archiviert_am: string | null
+          artikelnummer: string | null
+          bereich: string | null
+          bestand: number | null
+          einheit: string | null
+          ek_rappen: number | null
+          frei: number | null
+          hersteller_gruppe: string | null
+          id: string | null
+          in_preisliste: boolean | null
+          kategorie: string | null
+          lagerbestand_id: string | null
+          lagerplatz: string | null
+          lieferant: string | null
+          lieferanten: Json | null
+          mindestmenge: number | null
+          name: string | null
+          reserviert: number | null
+          vk_rappen: number | null
+          weitere_nummern: string[] | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       lager_uebersicht: {
         Row: {
           artikel: string | null
@@ -17466,9 +17510,15 @@ export type Database = {
           menge: number | null
           mindestmenge: number | null
           notiz: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
+          pruefen: boolean | null
+          geprueft_am: string | null
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
+          weitere_nummern: string[] | null
         }
         ComputedFields: never
         Relationships: [
@@ -19762,6 +19812,96 @@ export type Database = {
       anschreiben_volltext: { Args: { p_id: string }; Returns: string }
       artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
       artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
+      artikel_zusammenfuehren: {
+        Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }
+        Returns: number
+      }
+      artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
+      artikel_eturnity_merken: { Args: { p_artikel: string; p_bezeichnung: string }; Returns: undefined }
+      lager_bestand_melden: {
+        Args: { p_artikel: string; p_menge: number | null; p_notiz: string | null }
+        Returns: undefined
+      }
+      lager_meldung_erledigt: { Args: { p_artikel: string }; Returns: undefined }
+      offerte_greiferzettel: {
+        Args: { p_offerte: string }
+        Returns: {
+          nr: number
+          gruppe: string
+          bezeichnung: string
+          menge: number
+          einheit: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          artikel: string | null
+          sicher: boolean
+          lagerort_id: string | null
+          lagerplatz: string | null
+          bestand: number | null
+          frei: number
+          reserviert: number
+          entnommen: number
+          zu_bestellen: number
+          gemeldet: boolean
+        }[]
+      }
+      projekt_greiferzettel: {
+        Args: { p_projekt: string }
+        Returns: {
+          nr: number
+          material_id: string
+          von_hand: boolean
+          gruppe: string
+          bezeichnung: string
+          menge: number
+          einheit: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          artikel: string | null
+          sicher: boolean
+          lagerort_id: string | null
+          lagerplatz: string | null
+          bestand: number | null
+          frei: number
+          reserviert: number
+          entnommen: number
+          zu_bestellen: number
+          gemeldet: boolean
+        }[]
+      }
+      projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
+      projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
+      k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
+      bestellliste_erstellen: { Args: { p_offerte?: string; p_projekt?: string }; Returns: number }
+      bestellliste_setzen: {
+        Args: { p_id: string; p_bestellt?: boolean; p_eingetroffen?: boolean; p_menge?: number }
+        Returns: undefined
+      }
+      bestellliste_nachbestellen: { Args: { p_artikel: string; p_menge?: number }; Returns: undefined }
+      bestellliste: {
+        Args: { p_alle?: boolean }
+        Returns: {
+          id: string
+          quelle: string
+          offerte_id: string | null
+          projekt_id: string | null
+          nummer: string | null
+          kunde: string | null
+          artikel_id: string | null
+          artikelnummer: string | null
+          bezeichnung: string
+          menge: number | null
+          einheit: string | null
+          bestellt_am: string | null
+          bestellt_von: string | null
+          eingetroffen_am: string | null
+          eingetroffen_von: string | null
+          erstellt_am: string
+        }[]
+      }
+      lager_bestand_pruefen: { Args: { p_artikel: string; p_gezaehlt: number }; Returns: Json }
+      lager_pruefen_offen: { Args: { p_artikel: string[] }; Returns: string[] }
+      auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number

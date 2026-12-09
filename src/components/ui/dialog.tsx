@@ -20,6 +20,8 @@ interface DialogInhaltProps extends ComponentProps<typeof DialogPrimitive.Conten
    * «normal» 40 rem für Akten, «breit» 48 rem für Akten mit Tabellen oder Editoren.
    */
   breite?: 'normal' | 'breit'
+  /** Knöpfe oben rechts neben «Schliessen» (z. B. «Drucken»), bleiben beim Scrollen sichtbar. */
+  aktionen?: ReactNode
 }
 
 /**
@@ -32,6 +34,7 @@ export function DialogInhalt({
   fuss,
   art = 'mitte',
   breite = 'normal',
+  aktionen,
   className,
   children,
   ...props
@@ -64,12 +67,15 @@ export function DialogInhalt({
               <DialogPrimitive.Description className="sr-only">{titel}</DialogPrimitive.Description>
             )}
           </div>
-          <DialogPrimitive.Close
-            className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring -mr-1 rounded-md p-1 outline-none focus-visible:ring-2"
-            aria-label={t('allgemein.schliessen')}
-          >
-            <X className="size-4" />
-          </DialogPrimitive.Close>
+          <div className="flex shrink-0 items-center gap-2">
+            {aktionen}
+            <DialogPrimitive.Close
+              className="text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-ring -mr-1 rounded-md p-1 outline-none focus-visible:ring-2"
+              aria-label={t('allgemein.schliessen')}
+            >
+              <X className="size-4" />
+            </DialogPrimitive.Close>
+          </div>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
         {fuss && <div className="flex justify-end gap-2 border-t px-5 py-3">{fuss}</div>}

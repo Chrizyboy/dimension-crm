@@ -2,11 +2,13 @@ import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
 import * as b from '../services/bestellungen'
 import * as a from '../services/altlager'
+import { ladeBestellliste } from '../services/bestellliste'
 import * as e from '../services/einkauf'
 import * as l from '../services/lager'
 import * as m from '../services/material'
 import * as r from '../services/reklamationen'
-import type { BestellFilter } from '../types'
+import * as v from '../services/lagerVerlauf'
+import type { BestellFilter, GreiferZiel } from '../types'
 
 const an = Boolean(supabase)
 
@@ -41,7 +43,35 @@ export const useMaterialProjekte = () =>
 export const useMaterial = (projektId: string) =>
   useQuery({ queryKey: ['einkauf', 'material', projektId], enabled: an, queryFn: () => m.ladeMaterial(projektId) })
 
+/** Historie des Lagerorts (letzte Bewegungen). */
+export const useLagerVerlauf = (lagerortId: string | undefined) =>
+  useQuery({
+    queryKey: ['einkauf', 'lager', 'verlauf', lagerortId],
+    enabled: an && !!lagerortId,
+    queryFn: () => v.ladeLagerVerlauf(lagerortId ?? ''),
+  })
+
+/** Artikelstamm (Preisliste + Lager, jeder Artikel einmal). */
+export const useArtikelStamm = () =>
+  useQuery({ queryKey: ['einkauf', 'lager', 'stamm'], enabled: an, queryFn: l.ladeArtikelStamm })
+
 export const useLager = () => useQuery({ queryKey: ['einkauf', 'lager'], enabled: an, queryFn: l.ladeLager })
+
+/** Bestellliste (offene, mit `alle` auch Eingetroffenes). */
+export const useBestellliste = (alle: boolean) =>
+  useQuery({ queryKey: ['einkauf', 'bestellliste', alle], enabled: an, queryFn: () => ladeBestellliste(alle) })
+
+/** Greiferzettel einer Offerte oder eines Auftrags (Material mit Platz, Bestand, zu bestellen). */
+export const useGreiferzettel = (ziel: GreiferZiel | null) =>
+  useQuery({
+    queryKey: ['einkauf', 'greiferzettel', ziel?.art, ziel?.id],
+    enabled: an && !!ziel,
+    queryFn: () => l.ladeGreiferzettel(ziel ?? { art: 'offerte', id: '' }),
+  })
+
+/** Gemerkte Strichcodes je Artikel (Scan am Handy). */
+export const useLagerCodes = () =>
+  useQuery({ queryKey: ['einkauf', 'lager', 'codes'], enabled: an, queryFn: l.ladeLagerCodes })
 
 /** Gezählte Liste im alten Lager (nicht im neuen Lager gebucht). */
 export const useAltbestand = () =>

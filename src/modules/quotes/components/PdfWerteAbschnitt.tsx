@@ -8,20 +8,24 @@ import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { useOffertAenderung } from '../hooks/useOfferten'
 import { leseEturnityOfferte } from '../lib/eturnity'
+import { istK2Bericht, leseK2Liste, type K2Liste } from '../lib/k2'
 import { auswahlFuerSpeichern, vergleiche, zusatzwerte } from '../lib/pdfUebernahme'
 import { pdfZeilen } from '../lib/pdfText'
 import { legePdfAb, setzeWerte } from '../services/offerten'
 import type { Offerte, PdfWerte } from '../types'
 import { FeldWert } from './FeldWert'
+import { K2ListeVorschau } from './K2ListeVorschau'
 
 /**
  * «PDF-Werte übernehmen» (V91, V183): das Eturnity-PDF hineinziehen oder wählen, die gelesenen Werte
  * neben die gespeicherten stellen und erst auf Knopfdruck speichern, wahlweise nur leere Felder.
+ * Ein K2-Base-Bericht wird erkannt: dann geht es nur um seine Artikelliste (Unterkonstruktion fürs Lager).
  */
 export function PdfWerteAbschnitt({ o }: { o: Offerte }) {
   const { t } = useTranslation()
   const [datei, setDatei] = useState<File | null>(null)
   const [werte, setWerte] = useState<PdfWerte | null>(null)
+  const [k2, setK2] = useState<K2Liste | null>(null)
   const [liest, setLiest] = useState(false)
   const [ablegen, setAblegen] = useState(true)
   const speichern = useOffertAenderung(async (nurLeere: boolean) => {
@@ -40,7 +44,12 @@ export function PdfWerteAbschnitt({ o }: { o: Offerte }) {
     setLiest(true)
     try {
       setDatei(f)
-      setWerte(leseEturnityOfferte(await pdfZeilen(f)))
+      setWerte(null)
+      setK2(null)
+      const zeilen = await pdfZeilen(f)
+      // Die Gesamtliste steht im K2-Bericht ganz hinten: dafür alle Seiten lesen.
+      if (istK2Bericht(zeilen)) setK2(leseK2Liste(await pdfZeilen(f, 200)))
+      else setWerte(leseEturnityOfferte(zeilen))
     } catch (fehler) {
       meldeFehler(fehler, 'offerten.pdf')
       melde('kritisch', { de: 'PDF konnte nicht gelesen werden', fr: 'Impossible de lire le PDF' })
@@ -87,6 +96,16 @@ export function PdfWerteAbschnitt({ o }: { o: Offerte }) {
           onChange={(e) => void lies(e.target.files?.[0])}
         />
       </label>
+      {k2 && (
+        <K2ListeVorschau
+          o={o}
+          liste={k2}
+          fertig={() => {
+            setK2(null)
+            setDatei(null)
+          }}
+        />
+      )}
       {werte && (
         <div className="flex flex-col gap-3 pt-3">
           {fremdeNummer && (

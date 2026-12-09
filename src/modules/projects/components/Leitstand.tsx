@@ -25,6 +25,7 @@ import {
 import { PHASEN, SCHNELLFILTER, type Projekt, type Schnellfilter, type Signale } from '../types'
 import { Kennzahlen } from './Kennzahlen'
 import { LeitstandKarte } from './LeitstandKarte'
+import { OffertenOhneAuftragHinweis } from './OffertenUebernehmen'
 import { projektSpalten } from './projektSpalten'
 
 const STATUS = ['auftrag', 'im_bau', 'abgeschlossen'] as const
@@ -94,6 +95,7 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
 
   return (
     <div className="flex flex-col gap-4">
+      <OffertenOhneAuftragHinweis />
       <Kennzahlen
         zahlen={[
           {
