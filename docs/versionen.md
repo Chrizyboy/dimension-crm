@@ -18,6 +18,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Greiferzettel aus der Eturnity-Offerte und beim Auftrag: «Aus dem Lager» mit Platz und «Zu bestellen» getrennt, K2-Base-Bericht übernehmen, Artikel von Hand dazu, Drucken als PDF-Vorschau. Bei 10 oder weniger kurz zählen und bestätigen.
 - Bauplanung: angenommene Offerten ohne Auftrag per Klick «Als Auftrag übernehmen» oder «Schon gebaut».
 - Am Handy: «Scannen» (QR am Fach oder Strichcode der Packung) zeigt, wo der Artikel liegt oder was im Fach ist.
+- Rechnungen › Einstellungen: «Beleg-Adresse AbaNinja (DeepBox)». Freigegebene Lieferantenrechnungen gehen danach von selbst an AbaNinja.
 
 ## 1.3.33
 
