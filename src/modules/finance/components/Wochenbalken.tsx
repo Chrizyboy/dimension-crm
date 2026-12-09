@@ -56,10 +56,7 @@ export function Wochenbalken({ wochen, reserve }: { wochen: Woche[]; reserve: nu
         </span>
       </figcaption>
       <div className="flex gap-2">
-        <div
-          className="text-muted-foreground zahlen relative h-44 w-12 shrink-0 text-right text-xs"
-          aria-hidden="true"
-        >
+        <div className="text-muted-foreground zahlen relative h-44 w-12 shrink-0 text-right text-xs" aria-hidden="true">
           {achse.map((a) => (
             <span
               key={a.text}

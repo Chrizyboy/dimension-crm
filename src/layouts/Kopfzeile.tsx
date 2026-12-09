@@ -91,7 +91,7 @@ export function Kopfzeile() {
             }}
             title={`${t('nav.assistent')} (${kuerzelText('j')})`}
             // Am Handy im Konto-Menü statt oben: sonst stehen sechs runde Knöpfe nebeneinander (Chris 9.12.2026).
-            className="glas text-foreground focus-visible:ring-ring hidden h-10 sm:flex items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2"
+            className="glas text-foreground focus-visible:ring-ring hidden h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2 sm:flex"
           >
             <Sparkles className="text-accent size-4" aria-hidden="true" />
             <span className="hidden lg:inline">{t('nav.assistent')}</span>

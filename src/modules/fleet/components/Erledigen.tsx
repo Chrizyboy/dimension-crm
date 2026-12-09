@@ -79,9 +79,7 @@ export function Erledigen({ onOeffnen }: { onOeffnen: (z: { fahrzeug?: string; g
       {zahlen.some((z) => z.wert > 0) && (
         <Kennzahlleiste
           beschriftung={t('fuhrpark.erledigen.liste')}
-          zahlen={zahlen
-            .filter((z) => z.wert > 0)
-            .map((z) => ({ ...z, text: t(`fuhrpark.erledigen.zahl.${z.id}`) }))}
+          zahlen={zahlen.filter((z) => z.wert > 0).map((z) => ({ ...z, text: t(`fuhrpark.erledigen.zahl.${z.id}`) }))}
         />
       )}
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
