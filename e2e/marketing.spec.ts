@@ -16,7 +16,9 @@ const nachname = `Werbetest${lauf}`
 /** WCAG 2.1 AA; Meldungen ausgenommen. */
 async function verstoesse(page: Page): Promise<string[]> {
   // Erst prüfen, wenn Dialoge fertig eingeblendet sind; mitten im Einblenden misst axe zu wenig Kontrast.
-  await page.evaluate('Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)))')
+  await page.evaluate(
+    'Promise.all(document.getAnimations().filter((a) => !(a.timeline && "source" in a.timeline)).map((a) => a.finished.catch(() => null)))',
+  )
   const ergebnis = await new AxeBuilder({ page })
     .exclude('[data-sonner-toaster]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -117,6 +119,7 @@ test('Kunden anschreiben: Einwilligung, Serien-Mail, abmelden und wieder anmelde
   await page.reload()
   await page.getByPlaceholder('Name, Ort, Mail, Kundennummer').fill(nachname)
   await expect(zeile).toHaveCount(0)
+  await page.getByRole('button', { name: /^Filter( \d+)?$/ }).click()
   await page.getByRole('switch', { name: 'Abgemeldete zeigen' }).click()
   await expect(zeile.getByText('Abgemeldet')).toBeVisible()
   await expect(zeile.getByRole('checkbox')).toBeDisabled()

@@ -16,7 +16,7 @@
     "finanzen": "Finances",
     "betrieb": "Équipe",
     "hilfe": "Aide",
-    "suchen": "Rechercher ou commande …",
+    "suchen": "Rechercher : client, offre, domaine …",
     "haupt": "Navigation principale",
     "einklappen": "Réduire",
     "ausklappen": "Déplier la barre latérale",
@@ -61,7 +61,7 @@
     "dunkel": "Sombre",
     "system": "Système",
     "titel": "Réglages",
-    "beschreibung": "Tout ce qui se règle dans Dimension Work, au même endroit. Rechercher avec « / ».",
+    "beschreibung": "Tout ce qui se règle dans Dimension Work, au même endroit.",
     "suche": "Rechercher dans les réglages",
     "suchePlatzhalter": "Rechercher, p. ex. IBAN ou rappel",
     "sucheKuerzel": "Rechercher dans les réglages",
@@ -148,7 +148,7 @@
   "konto": {
     "menue": "Compte et réglages",
     "meinKonto": "Mon compte",
-    "beschreibung": "Tes informations pour les collègues et la planification des tournées. Le rôle et les droits sont attribués par l’administration.",
+    "beschreibung": "Tes informations, ta langue, Microsoft et ta signature.",
     "emailHinweis": "L’e-mail est modifié par l’administration, car c’est ton identifiant.",
     "vorschau": "Aperçu sans connexion",
     "vorschauText": "Personne n’est connecté dans cet aperçu.",
@@ -481,7 +481,7 @@
   },
   "kunden": {
     "titel": "Clients",
-    "beschreibung": "Ménages et entreprises avec état, dernier contact et toutes les affaires.",
+    "beschreibung": "Tous les clients avec leur état et le dernier contact.",
     "neu": "Nouveau client",
     "suche": "Nom, localité, e-mail, téléphone ou K0042 …",
     "anzahl_one": "{{count}} client",
@@ -508,7 +508,7 @@
   },
   "adressbuch": {
     "titel": "Carnet d’adresses",
-    "beschreibung": "Partenaires : gestionnaires de réseau, fournisseurs, fabricants, sous-traitants, communes, planificateurs, électriciens et apporteurs d’affaires.",
+    "beschreibung": "Fournisseurs, gestionnaires de réseau, électriciens et autres partenaires.",
     "neu": "Nouvelle entrée",
     "anzahl_one": "{{count}} entrée",
     "anzahl_other": "{{count}} entrées",
@@ -1106,7 +1106,7 @@
   },
   "verkauf": {
     "titel": "Leads",
-    "beschreibung": "Du premier contact à la commande : pipeline, leads, tournée et agenda.",
+    "beschreibung": "Du premier contact à la commande.",
     "vorschau": "Aperçu sans base de données",
     "vorschauText": "Les leads et la pipeline apparaissent dès que l’application est connectée à Supabase.",
     "neu": "Nouveau lead",
@@ -1292,7 +1292,7 @@
       "keinVerlauf": "Aucun contact saisi.",
       "verlaufV233": "Historique de l’ancien CRM",
       "keineDateien": "Aucun fichier.",
-      "zurueck": "Retour aux demandes & leads"
+      "zurueck": "Retour aux leads"
     },
     "besichtigung": {
       "datum": "Visité le",
@@ -1749,7 +1749,7 @@
   },
   "offerten": {
     "titel": "Offres",
-    "beschreibung": "Préparer les nouvelles offres, relancer les offres envoyées et reprendre les PDF Eturnity.",
+    "beschreibung": "Préparer, envoyer et relancer les offres.",
     "vorschau": "Les offres ont besoin de la base de données",
     "vorschauText": "Sans base de données, l’aperçu ne contient pas encore d’offres.",
     "ansichten": "Vues des offres",
@@ -2247,7 +2247,7 @@
   },
   "werkvertraege": {
     "titel": "Contrats d’entreprise",
-    "beschreibung": "Créer, envoyer et faire signer la commande avec échéancier et contrat d’entreprise à partir de l’offre acceptée.",
+    "beschreibung": "Établir le contrat d’entreprise à partir de l’offre acceptée et le faire signer.",
     "vorschau": "Les contrats ont besoin de la base de données",
     "vorschauText": "Sans base de données, l’aperçu ne contient pas encore de contrats.",
     "suche": "Rechercher dans les contrats",
@@ -2437,7 +2437,7 @@
   },
   "preise": {
     "titel": "Prix",
-    "beschreibung": "Liste de prix avec achat, marge, stock et actions à faire, changements de prix d'Eturnity et des fournisseurs, calcul avec variantes, prestations et règles.",
+    "beschreibung": "Liste de prix avec achat et marge, changements de prix et calcul.",
     "beschreibungKunden": "Prix de vente et fiches techniques pour les entretiens clients.",
     "vorschau": "Les prix ont besoin de la base de données",
     "vorschauText": "Sans base de données, l’aperçu ne contient pas encore de liste de prix.",
@@ -3238,7 +3238,7 @@
       "mitZahl_other": "Boîte d'envoi, {{count}} vous attendent"
     },
     "titel": "Boîte d'envoi",
-    "beschreibung": "Tout ce que Dimension Work veut envoyer par e-mail, SMS ou lettre attend ici. Rien ne part sans ta validation.",
+    "beschreibung": "Tout ce qui part attend ici ta validation.",
     "ohneDatenbank": "La boîte d'envoi a besoin de la base de données. Dans l'aperçu sans base, elle est vide.",
     "filter": "Afficher",
     "filterwert": {
@@ -3676,7 +3676,7 @@
   },
   "ausschreibungen": {
     "titel": "Appels d’offres",
-    "beschreibung": "Marchés publics et permis de construire : offrir nous-mêmes, écrire à la bonne entreprise ou attendre.",
+    "beschreibung": "Marchés publics et permis de construire : offrir, transmettre ou attendre.",
     "ohneDatenbank": "Le moniteur a besoin de la base de données. Sans elle, la liste reste vide dans l’aperçu.",
     "filter": "Vue",
     "filterwert": {
@@ -4353,7 +4353,7 @@
       "leer": "Toutes les offres acceptées ont une commande."
     },
     "titel": "Projets & montage",
-    "beschreibung": "De la commande signée aux autorisations, au montage et à la mise en service.",
+    "beschreibung": "De la commande signée à la mise en service.",
     "ohneDatenbank": "Sans base de données, il n’y a encore rien à voir ici.",
     "suche": "Rechercher client, numéro ou lieu",
     "leer": "Aucun projet trouvé",
@@ -4848,7 +4848,7 @@
   },
   "service": {
     "titel": "Après-vente",
-    "beschreibung": "Pannes, réclamations, cas de garantie et contrôles des installations réalisées.",
+    "beschreibung": "Pannes, réclamations et garanties après le chantier.",
     "neu": "Nouveau cas",
     "filter": "Cas",
     "suche": "Chercher un numéro, un cas, un client ou un lieu",
@@ -5164,7 +5164,7 @@
   },
   "wartung": {
     "titel": "Contrats d’entretien",
-    "beschreibung": "Formules Essentiel, Comfort et Premium comme sur le site : inspections, factures annuelles et durée en un coup d’œil.",
+    "beschreibung": "Contrats de maintenance avec inspections et facture annuelle.",
     "neu": "Nouveau contrat",
     "bearbeiten": "Modifier le contrat {{nummer}}",
     "filter": "Contrats",
@@ -5417,7 +5417,7 @@
   },
   "einkauf": {
     "titel": "Achats & matériel",
-    "beschreibung": "Commander à temps et de façon groupée ce dont les chantiers ont besoin, contrôler confirmation, livraison et facture. Stock de Bulle.",
+    "beschreibung": "Commander à temps le matériel des chantiers et le contrôler.",
     "reiter": {
       "bestellungen": "Commandes",
       "zubestellen": "À commander",
@@ -5961,7 +5961,7 @@
   },
   "baustelle": {
     "titel": "Chantier & rapports",
-    "beschreibung": "Interventions du jour, rapport avec photos et signature, temps et avenants. Fonctionne aussi sans réseau.",
+    "beschreibung": "Interventions, rapports avec photos et temps, même sans réseau.",
     "filter": "Rapports",
     "suche": "Numéro, client, projet, lieu ou monteur",
     "leer": "Aucun rapport",
@@ -6565,7 +6565,7 @@
   },
   "rechnungen": {
     "titel": "Factures",
-    "beschreibung": "Factures selon le plan de paiement, factures finales avec avenants et factures de service. Facture QR et envoi normalement via AbaNinja.",
+    "beschreibung": "Établir les factures, suivre les paiements, viser les factures fournisseurs.",
     "neu": "Nouvelle facture",
     "neuTitel": "Nouveau brouillon de facture",
     "neuText": "Dimension Work propose les positions ; tout reste modifiable dans le brouillon.",
@@ -6823,7 +6823,10 @@
       "mahnfrist": "Délai de rappel (jours)",
       "mahnfristHinweis": "Nouveau délai dès la date du rappel, comme dans V233.",
       "stundensatz": "Tarif horaire service (CHF, hors TVA)",
-      "stundensatzHinweis": "Pour les factures de service issues du rapport."
+      "stundensatzHinweis": "Pour les factures de service issues du rapport.",
+      "abaninjaMail": "Adresse justificatifs AbaNinja (DeepBox)",
+      "abaninjaMailHinweis": "Les factures fournisseurs validées sont envoyées en PDF à cette adresse. Vide = rien n'est envoyé.",
+      "abaninjaMailFalsch": "Veuillez saisir une adresse e-mail valide."
     },
     "pdf": {
       "titel": "Facture {{nummer}}",
@@ -7190,7 +7193,7 @@
   },
   "spesen": {
     "titel": "Frais",
-    "beschreibung": "Photographier les justificatifs ou saisir des kilomètres. La comptabilité vérifie et verse avec le salaire.",
+    "beschreibung": "Photographier le justificatif, saisir le montant, terminé.",
     "neu": "Saisir des frais",
     "filter": "État",
     "filterwert": {
@@ -7484,7 +7487,7 @@
   },
   "finanzen": {
     "titel": "Finances",
-    "beschreibung": "Liquidités semaine par semaine : ce qui entre, ce qui sort, ce qu’il faut payer en premier.",
+    "beschreibung": "Ce qui entre, ce qui sort, ce qu’il faut payer en premier.",
     "lohnZeigen": "Afficher les salaires",
     "lohnVerbergen": "Masquer les salaires",
     "reiter": {
@@ -7972,7 +7975,7 @@
   },
   "marketing": {
     "titel": "Marketing",
-    "beschreibung": "Campagnes, salons, courriers aux clients, réseaux sociaux et newsletter avec résultats. Ce qui sort, tu le valides d’un clic.",
+    "beschreibung": "Écrire aux clients, réseaux sociaux et newsletter.",
     "ansicht": {
       "uebersicht": "Aperçu",
       "kalender": "Calendrier",
@@ -8323,7 +8326,7 @@
   },
   "automationen": {
     "titel": "Automatisations",
-    "beschreibung": "Quand quelque chose se passe, Dimension Work fait les étapes suivantes : tâches, notifications, brouillons.",
+    "beschreibung": "Quand quelque chose se passe, Dimension Work fait l’étape suivante.",
     "regel": "Les e-mails, SMS et rappels ne partent jamais tout seuls : ils arrivent comme brouillon dans la boîte d’envoi et attendent un clic. Seule une automatisation réglée expressément sur « automatique » s’en passe.",
     "neu": "Nouvelle automatisation",
     "leerTitel": "Aucune automatisation",
@@ -8913,7 +8916,7 @@
   },
   "aufgaben": {
     "titel": "Tâches",
-    "beschreibung": "Ta liste de travail : quoi faire et pour quand. Beaucoup viennent des automatisations ; un clic ouvre la tâche.",
+    "beschreibung": "Ce que tu dois faire, et pour quand.",
     "neu": "Nouvelle tâche",
     "erledigt": "Fait",
     "erledigtSetzen": "« {{titel}} » fait",
@@ -9439,7 +9442,7 @@
   },
   "kz": {
     "titel": "Tableau de bord",
-    "beschreibung": "Où en sommes-nous ? Chaque chiffre est cliquable et montre ce qu’il contient.",
+    "beschreibung": "Où en sommes-nous ? Chaque chiffre est cliquable.",
     "reiter": {
       "start": "Départ",
       "verkauf": "Vente",
@@ -9897,7 +9900,7 @@
   },
   "handbuch": {
     "titel": "Manuel",
-    "beschreibung": "Comment tout fonctionne : un chapitre par domaine, étape par étape. Avec nos processus, vidéos et tes signalements.",
+    "beschreibung": "Comment tout fonctionne, étape par étape.",
     "reiter": {
       "prozesse": "Processus",
       "videos": "Vidéos",
@@ -10337,7 +10340,7 @@
   },
   "fuhrpark": {
     "titel": "Véhicules & appareils",
-    "beschreibung": "Véhicules avec expertise et service, appareils avec contrôles et qui a quoi.",
+    "beschreibung": "Véhicules et appareils avec leurs échéances, et qui a quoi.",
     "filter": "Filtre",
     "filterwert": {
       "alle": "Tous",
@@ -10745,7 +10748,7 @@
   },
   "grossprojekte": {
     "titel": "Grands projets",
-    "beschreibung": "Grandes toitures, entreprises, communes et lotissements pour lesquels un contracting PV ou chaleur peut valoir la peine. Dimension Work calcule points et estimation, Andy décide.",
+    "beschreibung": "Grandes toitures pour lesquelles un contracting peut valoir la peine.",
     "erfassen": "Saisir un grand projet",
     "punkte": "{{n}} points",
     "fahrzeit": "{{min}} min",
@@ -11402,7 +11405,7 @@
   },
   "team": {
     "titel": "Équipe & certificats",
-    "beschreibung": "Qui est où aujourd’hui, qui peut faire quoi : équipe, cours et permis, et le dossier du personnel.",
+    "beschreibung": "Qui est où aujourd’hui, et qui peut faire quoi.",
     "meineAkte": "Mon dossier",
     "filter": "Filtre",
     "filterwert": {
@@ -11737,7 +11740,7 @@
   },
   "posteingang": {
     "titel": "Boîte de réception",
-    "beschreibung": "Tous les e-mails d’info@ et de vos boîtes, triés et rattachés au bon dossier. Qui attend une réponse, et jusqu’à quand répondons-nous ?",
+    "beschreibung": "Les e-mails de vos boîtes, rattachés au bon dossier.",
     "holen": "Relever maintenant",
     "reiter": {
       "eingang": "Poste de travail",
@@ -12199,7 +12202,7 @@
   },
   "assistent": {
     "titel": "Assistant",
-    "beschreibung": "Questions à Dimension Work, tâches prêtes, lecture de documents et rédaction. L'assistant propose, tu décides.",
+    "beschreibung": "Pose une question à Dimension Work. L’assistant propose, tu décides.",
     "ueberall": "Partout avec",
     "textSchreiben": "Rédiger un texte",
     "mailLesen": "Lire un e-mail",
@@ -12659,7 +12662,7 @@
   },
   "papierkorb": {
     "titel": "Corbeille",
-    "beschreibung": "Ce que tu as mis à la corbeille dans un domaine (l'administration voit tout). «Restaurer» le récupère, rien n'est supprimé définitivement.",
+    "beschreibung": "Récupérer ce qui a été supprimé. Rien ne disparaît définitivement.",
     "knopf": "Mettre à la corbeille",
     "frageTitel": "Mettre à la corbeille ?",
     "frageText": "«{{name}}» disparaît de toutes les listes. Il peut être restauré à tout moment depuis la corbeille (menu en haut à droite).",
@@ -13118,7 +13121,7 @@
   },
   "zeit": {
     "titel": "Saisie du temps",
-    "beschreibung": "Pointer le temps de travail, suivre solde et vacances, demander et valider les absences.",
+    "beschreibung": "Pointer, vacances et absences.",
     "reiter": {
       "meine": "Mon temps",
       "plan": "Planning",
@@ -13556,7 +13559,8 @@
     "werkvertrag": "Contrat",
     "projekt": "Projet",
     "rechnung": "Facture",
-    "service": "Service"
+    "service": "Service",
+    "wartung": "Maintenance"
   },
   "altesLager": {
     "reiterNeu": "Nouveau stock",

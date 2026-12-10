@@ -1,12 +1,12 @@
 import { Columns2, HardHat, LayoutGrid, List } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Darstellungswahl } from '@/components/shared/Darstellungswahl'
 import { Datentabelle } from '@/components/shared/Datentabelle'
 import { FilterBereich } from '@/components/shared/FilterBereich'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
-import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { useGemerkterFilter } from '@/hooks/useGemerkterFilter'
 import { formatChf } from '@/lib/format'
@@ -161,22 +161,16 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
           />
         }
         rechts={
-          <div className="flex gap-1" role="group" aria-label={t('projekte.leitstand.ansicht')}>
-            {DARSTELLUNGEN.map((a) => (
-              <Button
-                key={a}
-                size="sm"
-                variant={ansicht === a ? 'secondary' : 'ghost'}
-                aria-pressed={ansicht === a}
-                onClick={() => {
-                  setAnsicht(a)
-                }}
-              >
-                {a === 'standort' ? <Columns2 /> : a === 'board' ? <LayoutGrid /> : <List />}
-                {t(`projekte.leitstand.${a}`)}
-              </Button>
-            ))}
-          </div>
+          <Darstellungswahl
+            beschriftung={t('projekte.leitstand.ansicht')}
+            wert={ansicht}
+            onChange={setAnsicht}
+            optionen={DARSTELLUNGEN.map((a) => ({
+              wert: a,
+              text: t(`projekte.leitstand.${a}`),
+              icon: a === 'standort' ? <Columns2 /> : a === 'board' ? <LayoutGrid /> : <List />,
+            }))}
+          />
         }
       >
         {/* Die Kacheln oben filtern schon; die Schnellfilter zum Kombinieren liegen hinter «Filter». */}

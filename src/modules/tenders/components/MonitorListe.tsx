@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
+import { Kennzahlleiste } from '@/components/shared/Kennzahlleiste'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Badge } from '@/components/ui/badge'
 import { Skelett } from '@/components/ui/diverses'
@@ -99,22 +100,15 @@ export function MonitorListe({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        {kacheln.map((k) => (
-          <button
-            key={k.id}
-            type="button"
-            onClick={k.onKlick}
-            className="glas hover:bg-muted/40 focus-visible:ring-ring flex flex-col items-start gap-0.5 rounded-xl px-4 py-3 text-left outline-none focus-visible:ring-2"
-          >
-            <span className="text-muted-foreground text-xs font-medium">
-              {t(`ausschreibungen.v234.kachel.${k.id}`)}
-            </span>
-            <span className="zahlen text-2xl font-semibold">{k.wert}</span>
-            <span className="text-muted-foreground text-xs">{t(`ausschreibungen.v234.kachelText.${k.id}`)}</span>
-          </button>
-        ))}
-      </div>
+      <Kennzahlleiste
+        beschriftung={t('ausschreibungen.titel')}
+        zahlen={kacheln.map((k) => ({
+          id: k.id,
+          wert: k.wert,
+          text: t(`ausschreibungen.v234.kachel.${k.id}`),
+          onKlick: k.onKlick,
+        }))}
+      />
       <Werkzeugleiste
         suche={
           <Suchfeld

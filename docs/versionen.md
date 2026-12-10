@@ -8,11 +8,17 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.34
 
+- Ruhiger und überall gleich im Glas-Design: keine Tastenkürzel-Zeichen mehr auf Knöpfen, Tabellenköpfe in normaler Schrift, Kacheln und Kästen mit derselben Glaskante.
+- Leads und Marketing: über der Liste nur noch die Hauptfilter, der Rest unter «Filter». «Nach Stand · Tabelle» und ähnliche Umschalter sehen überall gleich aus.
+- Erklärungen hinter dem «i» bei jedem Titel in einem einfachen Satz.
+- Alle Seiten gleich breit und gleich ausgerichtet; Zahlen-Kacheln überall gleich, Kacheln mit 0 verschwinden. Leads heissen überall «Leads», Wartungsverträge hängen in der Auftragskette.
+- Handy: weniger Knöpfe oben (Assistent im Konto-Menü), Reiter blenden am Rand weich aus, Ausgangskorb passt in die Breite.
 - Lager: das Lager Bulle in 3D direkt auf der Seite (Kleinteile-Gestelle K1–K7, Regal R1/R2, Kabelwand R3, Schienen S1–S7). Klick aufs Fach zeigt, was drin ist; die Suche versteht Tippfehler, Masse und Platz-Codes. Die Liste ist eine Tabelle wie in SAP, Klick öffnet die Artikel-Akte mit Einlagern, Entnehmen, Inventur und Etikett.
 - Neue Register: «Artikel» (Artikelstamm: jeder Artikel einmal, Preisliste und Lager zusammen, andere Lieferanten-Nummern grau darunter), «Verlauf» (alle Lagerbewegungen) und «Bestellliste» (abhaken Bestellt/Eingetroffen).
 - Greiferzettel aus der Eturnity-Offerte und beim Auftrag: «Aus dem Lager» mit Platz und «Zu bestellen» getrennt, K2-Base-Bericht übernehmen, Artikel von Hand dazu, Drucken als PDF-Vorschau. Bei 10 oder weniger kurz zählen und bestätigen.
 - Bauplanung: angenommene Offerten ohne Auftrag per Klick «Als Auftrag übernehmen» oder «Schon gebaut».
 - Am Handy: «Scannen» (QR am Fach oder Strichcode der Packung) zeigt, wo der Artikel liegt oder was im Fach ist.
+- Rechnungen › Einstellungen: «Beleg-Adresse AbaNinja (DeepBox)». Freigegebene Lieferantenrechnungen gehen danach von selbst an AbaNinja.
 
 ## 1.3.33
 

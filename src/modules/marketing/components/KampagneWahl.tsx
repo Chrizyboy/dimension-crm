@@ -9,10 +9,13 @@ export function KampagneWahl({
   id,
   wert,
   onWert,
+  beschriftung,
 }: {
   id: string
   wert: string | null | undefined
   onWert: (id: string | null) => void
+  /** Nur wo kein sichtbares Feld-Label daneben steht (z. B. in einer Liste). */
+  beschriftung?: string
 }) {
   const { t } = useTranslation()
   const liste = useWerbekampagnen().data ?? []
@@ -23,6 +26,7 @@ export function KampagneWahl({
   return (
     <Auswahl
       id={id}
+      {...(beschriftung ? { 'aria-label': beschriftung } : {})}
       optionen={optionen}
       value={wert ?? KEINE}
       onValueChange={(w) => {

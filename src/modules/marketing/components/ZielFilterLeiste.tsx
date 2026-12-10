@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { FilterBereich } from '@/components/shared/FilterBereich'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Input } from '@/components/ui/input'
@@ -11,6 +12,8 @@ const ALLE = '_alle'
 /**
  * Filter der Zielgruppe wie V233: Suche, Gruppe und Kanton als Chips mit Anzahl, Sprache, Standort, Kontaktweg,
  * Anlage (ohne Batterie, ohne Wallbox, ohne Wärmepumpe, älter als 3 Jahre) und «Abgemeldete zeigen».
+ * Sichtbar bleiben Suche und Gruppe; der Rest liegt hinter «Filter» und klappt auf, solange etwas gesetzt ist
+ * (Chris 3.12.2026: «nur Hauptfilter offen»).
  */
 export function ZielFilterLeiste({
   filter,
@@ -41,38 +44,69 @@ export function ZielFilterLeiste({
       ]}
     />
   )
+  const aktiv =
+    [filter.sprache, filter.standort, filter.kontakt, filter.anlage].filter(Boolean).length +
+    (filter.abgemeldete ? 1 : 0) +
+    (filter.kantone.length > 0 ? 1 : 0)
+  const suche = (
+    <div className="relative w-full sm:w-64">
+      <Search className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" aria-hidden="true" />
+      <Input
+        className="pl-8"
+        aria-label={t('marketing.filter.suche')}
+        placeholder={t('marketing.filter.suche')}
+        value={filter.suche}
+        onChange={(e) => {
+          setze('suche', e.target.value)
+        }}
+      />
+    </div>
+  )
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center gap-2">
-        <div className="relative w-full sm:w-64">
-          <Search
-            className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2"
-            aria-hidden="true"
-          />
-          <Input
-            className="pl-8"
-            aria-label={t('marketing.filter.suche')}
-            placeholder={t('marketing.filter.suche')}
-            value={filter.suche}
-            onChange={(e) => {
-              setze('suche', e.target.value)
-            }}
-          />
+      <FilterBereich
+        aktiv={aktiv}
+        onZuruecksetzen={() => {
+          onFilter({
+            ...filter,
+            sprache: '',
+            standort: '',
+            kontakt: '',
+            anlage: '',
+            abgemeldete: false,
+            kantone: [],
+          })
+        }}
+        vorne={suche}
+      >
+        <div className="flex flex-wrap items-center gap-2">
+          {wahl('sprache', ['de', 'fr'], 'marketing.sprache')}
+          {wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
+          {wahl('kontakt', ['mail', 'post'], 'marketing.kontaktweg')}
+          {wahl('anlage', ['ohne_batterie', 'ohne_wallbox', 'ohne_waermepumpe', 'alt', 'oel_gas'], 'marketing.anlage')}
+          <label className="flex items-center gap-2 text-sm">
+            <Switch
+              checked={filter.abgemeldete}
+              onCheckedChange={(an) => {
+                setze('abgemeldete', an)
+              }}
+            />
+            {t('marketing.filter.abgemeldete')}
+          </label>
         </div>
-        {wahl('sprache', ['de', 'fr'], 'marketing.sprache')}
-        {wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
-        {wahl('kontakt', ['mail', 'post'], 'marketing.kontaktweg')}
-        {wahl('anlage', ['ohne_batterie', 'ohne_wallbox', 'ohne_waermepumpe', 'alt', 'oel_gas'], 'marketing.anlage')}
-        <label className="flex items-center gap-2 text-sm">
-          <Switch
-            checked={filter.abgemeldete}
-            onCheckedChange={(an) => {
-              setze('abgemeldete', an)
+        {kantone.size > 0 && (
+          <Filterchips
+            beschriftung={t('marketing.filter.kanton')}
+            optionen={[...kantone.entries()]
+              .sort((a, b) => b[1] - a[1])
+              .map(([k, n]) => ({ wert: k, text: k, anzahl: n }))}
+            gewaehlt={filter.kantone}
+            onChange={(k) => {
+              setze('kantone', k)
             }}
           />
-          {t('marketing.filter.abgemeldete')}
-        </label>
-      </div>
+        )}
+      </FilterBereich>
       <Filterchips
         beschriftung={t('marketing.filter.gruppe')}
         optionen={GRUPPEN.filter((g) => gruppen.has(g)).map((g) => ({
@@ -85,18 +119,6 @@ export function ZielFilterLeiste({
           setze('gruppen', g as Gruppe[])
         }}
       />
-      {kantone.size > 0 && (
-        <Filterchips
-          beschriftung={t('marketing.filter.kanton')}
-          optionen={[...kantone.entries()]
-            .sort((a, b) => b[1] - a[1])
-            .map(([k, n]) => ({ wert: k, text: k, anzahl: n }))}
-          gewaehlt={filter.kantone}
-          onChange={(k) => {
-            setze('kantone', k)
-          }}
-        />
-      )}
     </div>
   )
 }

@@ -62,7 +62,7 @@ export default function Service({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Wrench} titel={t('service.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -87,7 +87,7 @@ export default function Service({
 
   if (anlageId && !fallId) {
     return (
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         <AnlageSeite
           key={anlageId}
           id={anlageId}
@@ -104,7 +104,7 @@ export default function Service({
 
   if (fallId) {
     return (
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         <FallSeite
           key={fallId}
           id={fallId}
@@ -118,7 +118,7 @@ export default function Service({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('service.titel')}
         beschreibung={t('service.beschreibung')}

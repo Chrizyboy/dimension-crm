@@ -47,7 +47,7 @@ export function AusgangListe({
                   }}
                 />
               )}
-              <h3 className="text-muted-foreground flex-1 text-[11px] font-semibold tracking-wider uppercase">
+              <h3 className="text-muted-foreground flex-1 text-xs font-semibold tracking-wide uppercase">
                 {gruppenTitel(g, t)}
               </h3>
               {g.serie && (

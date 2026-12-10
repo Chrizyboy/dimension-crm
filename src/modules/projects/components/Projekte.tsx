@@ -41,7 +41,7 @@ export default function Projekte({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={HardHat} titel={t('projekte.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -53,7 +53,7 @@ export default function Projekte({
 
   if (projektId)
     return (
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         <ProjektSeite
           key={projektId}
           id={projektId}
@@ -69,7 +69,7 @@ export default function Projekte({
     )
 
   return (
-    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('projekte.titel')} beschreibung={t('projekte.beschreibung')} />
       <Reiter
         value={reiter}

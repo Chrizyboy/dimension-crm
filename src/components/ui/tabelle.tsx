@@ -49,7 +49,7 @@ export function Kopfzelle({
   return (
     <th
       className={cn(
-        'text-muted-foreground h-9 border-b px-2 text-left text-xs font-medium tracking-wide whitespace-nowrap uppercase sm:px-3',
+        'text-muted-foreground h-9 border-b px-2 text-left text-xs font-semibold whitespace-nowrap sm:px-3',
         zahl && 'text-right',
         className,
       )}

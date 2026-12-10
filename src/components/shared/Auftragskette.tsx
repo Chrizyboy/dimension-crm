@@ -24,6 +24,7 @@ const MODUL: Record<Glied['art'], string> = {
   projekt: 'projects',
   rechnung: 'invoices',
   service: 'aftersales',
+  wartung: 'contracts',
 }
 
 const ADRESSE: Record<Glied['art'], (id: string) => string> = {
@@ -34,10 +35,12 @@ const ADRESSE: Record<Glied['art'], (id: string) => string> = {
   projekt: (id) => `#/projects?projekt=${id}`,
   rechnung: (id) => `#/invoices?rechnung=${id}`,
   service: (id) => `#/aftersales?fall=${id}`,
+  wartung: (id) => `#/contracts?vertrag=${id}`,
 }
 
 /**
- * Eine Zeile oben in jeder Akte des Auftrags: Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service.
+ * Eine Zeile oben in jeder Akte des Auftrags: Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service ›
+ * Wartungsvertrag.
  * Jeder Teil öffnet seine Akte mit einem Klick, der offene ist hervorgehoben, noch fehlende Schritte stehen blass
  * dahinter (Chris 2.12.2026: «das ganze Programm muss in sich verknüpft sein»). Bereiche, die die Person nicht
  * sieht, erscheinen ohne Link. Ohne Nachbarn (nur der offene Datensatz) zeigt sie nichts.
@@ -63,6 +66,7 @@ export function Auftragskette({
     { art: 'projekt', eintraege: k.projekt ? [k.projekt] : [] },
     { art: 'rechnung', eintraege: k.rechnungen },
     { art: 'service', eintraege: k.service },
+    { art: 'wartung', eintraege: k.wartung },
   ]
   // Der offene Datensatz gehört immer dazu, auch wenn die Abfrage ihn (z. B. ohne Recht) nicht liefert.
   const offen = haupt.find((h) => h.art === art)
@@ -80,8 +84,9 @@ export function Auftragskette({
   haupt.forEach((h, i) => {
     if (i < erster) return
     if (h.eintraege.length === 0) {
-      // Service ist kein Pflichtschritt; fehlende Schritte zeigen, wie weit der Auftrag ist.
-      if (h.art !== 'service') glieder.push({ schluessel: h.art, art: h.art, text: t(`kette.${h.art}`), spaeter: true })
+      // Service und Wartung sind keine Pflichtschritte; fehlende Schritte zeigen, wie weit der Auftrag ist.
+      if (h.art !== 'service' && h.art !== 'wartung')
+        glieder.push({ schluessel: h.art, art: h.art, text: t(`kette.${h.art}`), spaeter: true })
       return
     }
     // Viele Rechnungen oder Fälle: die ersten drei mit Nummer, der Rest über die Akte.

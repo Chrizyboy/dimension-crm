@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Kbd, Skelett } from '@/components/ui/diverses'
+import { Skelett } from '@/components/ui/diverses'
 import { useGemerkterFilter } from '@/hooks/useGemerkterFilter'
 import { useKuerzelAnzeige, useTaste } from '@/hooks/useTaste'
 import { ReiterMehr, reiterKnopfKlasse, reiterListeKlasse, teileReiter } from '@/components/ui/reiter'
@@ -112,7 +112,7 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Users} titel={t('verkauf.vorschau')} text={t('verkauf.vorschauText')} />
       </div>
     )
@@ -123,7 +123,7 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
   // Offener Lead: die Akte als ganze Seite statt der Ansichten (zurück führt in die letzte Ansicht).
   if (leadId) {
     return (
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         <Suspense fallback={<Skelett className="h-[32rem]" />}>
           <LeadAkte
             key={leadId}
@@ -139,7 +139,7 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('verkauf.titel')}
         beschreibung={t('verkauf.beschreibung')}
@@ -186,7 +186,6 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
             >
               <Plus />
               {t('verkauf.neu')}
-              <Kbd className="bg-primary-foreground/15 text-primary-foreground ml-1 border-0">N</Kbd>
             </Button>
           </>
         }

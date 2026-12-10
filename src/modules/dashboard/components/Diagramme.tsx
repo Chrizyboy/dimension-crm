@@ -37,13 +37,13 @@ export function LinienDiagramm({
       {raster.map((w) => (
         <g key={w}>
           <line x1={LINKS} x2={B - 12} y1={y(w)} y2={y(w)} className="stroke-border" />
-          <text x={LINKS - 6} y={y(w) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">
+          <text x={LINKS - 6} y={y(w) + 4} textAnchor="end" className="fill-muted-foreground text-xs">
             {format(w)}
           </text>
         </g>
       ))}
       {faecher.map((f, i) => (
-        <text key={f} x={x(i)} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+        <text key={f} x={x(i)} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-xs">
           {f}
         </text>
       ))}
@@ -107,7 +107,7 @@ export function SaeulenDiagramm({
       {[0, 0.5, 1].map((a) => (
         <g key={a}>
           <line x1={LINKS} x2={B - 12} y1={y(a * max)} y2={y(a * max)} className="stroke-border" />
-          <text x={LINKS - 6} y={y(a * max) + 4} textAnchor="end" className="fill-muted-foreground text-[10px]">
+          <text x={LINKS - 6} y={y(a * max) + 4} textAnchor="end" className="fill-muted-foreground text-xs">
             {format(a * max)}
           </text>
         </g>
@@ -146,7 +146,7 @@ export function SaeulenDiagramm({
               x={LINKS + i * breite + breite / 2}
               y={H - 6}
               textAnchor="middle"
-              className="fill-muted-foreground text-[10px]"
+              className="fill-muted-foreground text-xs"
             >
               {f}
             </text>

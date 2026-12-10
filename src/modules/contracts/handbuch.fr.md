@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-09
 rollen: innendienst, verkauf, buchhaltung, geschaeftsleitung
 ---
 
@@ -89,6 +89,7 @@ Seuls les contrats avec formule la reçoivent automatiquement. Pour les anciens 
 
 ## Nouveautés {#neu}
 
+- 09.12.2026 : En haut du contrat, la chaîne **Client › … › Projet › Maintenance** ; chaque élément ouvre son dossier. Les chiffres en haut ne montrent que ce qui n’est pas 0.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : la liste des contrats. Le bouton **Inspections** en haut les ouvre.
 - 20.11.2026 : Les tuiles du haut montrent le filtre choisi (encadré) ; la valeur annuelle est un simple chiffre, pas un bouton.
 - 19.11.2026 : les contrats d’entretien se trouvent dans la barre latérale sous **Contrats** ; en haut, on passe de **Contrats d’entreprise** à **Contrats d’entretien**.

@@ -5,6 +5,7 @@ import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKn
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
@@ -146,6 +147,7 @@ export function VertragAkte({ id, onSchliessen }: { id: string; onSchliessen: ()
           <Skelett className="h-80" />
         ) : (
           <div className="flex flex-col gap-3">
+            <Auftragskette art="wartung" id={v.id} />
             <div className="flex flex-wrap items-center gap-1.5">
               {p && (
                 <Badge

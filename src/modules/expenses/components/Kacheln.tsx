@@ -1,4 +1,4 @@
-import { cn } from '@/lib/utils'
+import { Kennzahlleiste } from '@/components/shared/Kennzahlleiste'
 
 export interface Kachel {
   zahl: string
@@ -7,45 +7,24 @@ export interface Kachel {
   onClick?: () => void
 }
 
-/** Kopfzahlen über einer Liste (wie in den Wartungsverträgen); mit Klick setzen sie einen Filter. */
-export function Kacheln({ kacheln }: { kacheln: Kachel[] }) {
+const TON = { ok: 'ok', warn: 'warnung', bad: 'kritisch' } as const
+
+/**
+ * Kopfzahlen über einer Liste; mit Klick setzen sie einen Filter. Gleiche Kacheln wie überall
+ * (`Kennzahlleiste`); Beträge von CHF 0.00 und Zahlen mit 0 bleiben weg, die erste Kachel immer.
+ */
+export function Kacheln({ kacheln, beschriftung = '' }: { kacheln: Kachel[]; beschriftung?: string }) {
   return (
-    <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-      {kacheln.map((k) => {
-        const inhalt = (
-          <>
-            <span
-              className={cn(
-                'font-display zahlen text-xl font-semibold',
-                k.ton === 'warn' && 'text-warn',
-                k.ton === 'bad' && 'text-bad',
-                k.ton === 'ok' && 'text-ok',
-              )}
-            >
-              {k.zahl}
-            </span>
-            <span className="text-muted-foreground text-xs">{k.text}</span>
-          </>
-        )
-        const klasse = 'bg-surface flex flex-col gap-0.5 rounded-lg border px-3 py-2.5 text-left'
-        return k.onClick ? (
-          <button
-            key={k.text}
-            type="button"
-            onClick={k.onClick}
-            className={cn(
-              klasse,
-              'hover:border-border-strong focus-visible:ring-ring outline-none focus-visible:ring-2',
-            )}
-          >
-            {inhalt}
-          </button>
-        ) : (
-          <div key={k.text} className={klasse}>
-            {inhalt}
-          </div>
-        )
-      })}
-    </div>
+    <Kennzahlleiste
+      beschriftung={beschriftung}
+      zahlen={kacheln.map((k, i) => ({
+        id: `${String(i)}-${k.text}`,
+        wert: k.zahl,
+        text: k.text,
+        leer: /^(CHF\s*)?[-–]?0(\.00)?$/.test(k.zahl.trim()),
+        ...(k.ton ? { ton: TON[k.ton] } : {}),
+        ...(k.onClick ? { onKlick: k.onClick } : {}),
+      }))}
+    />
   )
 }

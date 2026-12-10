@@ -6,7 +6,7 @@ import { Datentabelle } from '@/components/shared/Datentabelle'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Kbd, Skelett } from '@/components/ui/diverses'
+import { Skelett } from '@/components/ui/diverses'
 import { useKontakte } from '@/hooks/useKontakte'
 import { useTaste } from '@/hooks/useTaste'
 import { passtZurSuche } from '@/lib/kontakt'
@@ -91,14 +91,14 @@ export default function Kunden({ kundeId, onAkte }: KundenProps) {
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Users} titel={t('kunden.vorschau')} text={t('kunden.vorschauText')} />
       </div>
     )
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-5 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('kunden.titel')}
         beschreibung={t('kunden.beschreibung')}
@@ -110,7 +110,6 @@ export default function Kunden({ kundeId, onAkte }: KundenProps) {
           >
             <Plus />
             {t('kunden.neu')}
-            <Kbd className="bg-primary-foreground/15 text-primary-foreground ml-1 border-0">N</Kbd>
           </Button>
         }
       />

@@ -282,6 +282,17 @@ h3 {
   background-color: var(--glas-stark);
 }
 
+/*
+ * Selbst gebaute Kästen (Kacheln, Karten in Listen, Boards) bekommen die gleiche Glaskante wie die Listen, damit jede
+ * Seite gleich aussieht (Chris 3.12.2026: «das gesamte CRM im Glas-Design»). Ohne Unschärfe (kommen pro Zeile vor).
+ * In der Ebene «components», damit eigene Schatten (shadow-pop, hover) weiter gewinnen.
+ */
+@layer components {
+  .bg-surface.border:is(.rounded-lg, .rounded-xl) {
+    box-shadow: var(--glas-schatten-klein);
+  }
+}
+
 /* Zahlen in Tabellen und Beträgen stehen sauber untereinander. */
 .zahlen {
   font-variant-numeric: tabular-nums;
@@ -297,6 +308,51 @@ h3 {
 }
 .wischzeile::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Wo eine Wischzeile mehr enthält, als Platz hat, blendet der Rand weich aus: man sieht, dass es weitergeht
+ * (Chris 9.12.2026 Handy: «Eingangsrechnunge» war einfach abgeschnitten). Nur mit Scroll-Zeitachse (Chromium,
+ * also Windows-App und Android); passt alles hinein, ist die Zeitachse leer und nichts wird ausgeblendet.
+ */
+@property --wisch-l {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --wisch-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes wisch-rand {
+  0% {
+    --wisch-l: 0px;
+    --wisch-r: 32px;
+  }
+  6% {
+    --wisch-l: 32px;
+  }
+  94% {
+    --wisch-r: 32px;
+  }
+  100% {
+    --wisch-l: 32px;
+    --wisch-r: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .wischzeile {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 var(--wisch-l),
+      #000 calc(100% - var(--wisch-r)),
+      transparent 100%
+    );
+    animation: wisch-rand linear both;
+    animation-timeline: scroll(self inline);
+  }
 }
 
 /*

@@ -16,10 +16,10 @@ export function Bereichsumschalter({ modulId }: { modulId: string }) {
   if (teile.length === 0) return null
   const haupt = teile[0]
   return (
-    <div className="mx-auto w-full max-w-[96rem] px-4 pt-4 sm:px-6">
+    <div className="mx-auto w-full max-w-[110rem] px-4 pt-4 sm:px-6">
       <nav
         aria-label={(haupt?.sammeltitel ?? haupt?.titel)?.[sprache] ?? t('nav.haupt')}
-        className="bg-surface-2/70 inline-flex gap-1 rounded-xl border p-1"
+        className="bg-surface-2/70 wischzeile inline-flex max-w-full gap-1 overflow-x-auto rounded-xl border p-1"
       >
         {teile.map((m) => {
           const aktiv = m.id === modulId
@@ -29,12 +29,14 @@ export function Bereichsumschalter({ modulId }: { modulId: string }) {
               href={`#${m.pfad}`}
               aria-current={aktiv ? 'page' : undefined}
               className={cn(
-                'focus-visible:ring-ring flex h-8 items-center gap-2 rounded-lg px-3 text-sm font-medium outline-none focus-visible:ring-2',
+                'focus-visible:ring-ring flex h-8 shrink-0 items-center gap-2 rounded-lg px-3 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2',
                 aktiv ? 'bg-surface text-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground',
               )}
             >
               <ModulIcon name={m.icon} className={cn('size-4', aktiv && 'text-accent')} />
-              {m.titel[sprache]}
+              {/* Am Handy der Kurzname, damit der Umschalter in einer Zeile bleibt. */}
+              <span className="sm:hidden">{(m.kurztitel ?? m.titel)[sprache]}</span>
+              <span className="hidden sm:inline">{m.titel[sprache]}</span>
             </a>
           )
         })}

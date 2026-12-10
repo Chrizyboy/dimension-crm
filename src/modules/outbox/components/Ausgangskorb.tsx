@@ -86,7 +86,7 @@ export default function Ausgangskorb({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Send} titel={t('ausgang.titel')} text={t('ausgang.ohneDatenbank')} />
       </div>
     )
@@ -113,7 +113,7 @@ export default function Ausgangskorb({
   const detail = offen && <AusgangDetail key={offen.id} eintrag={offen} onSchliessen={schliessen} imPanel={!breit} />
 
   return (
-    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('ausgang.titel')}
         beschreibung={t('ausgang.beschreibung')}
@@ -126,8 +126,8 @@ export default function Ausgangskorb({
           )
         }
       />
-      <div className="bg-surface grid min-h-[36rem] overflow-hidden rounded-xl border sm:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(18rem,23rem)_minmax(0,1fr)]">
-        <aside className="bg-surface-2 border-b p-2 sm:border-r sm:border-b-0">
+      <div className="bg-surface grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-xl border sm:min-h-[36rem] sm:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(18rem,23rem)_minmax(0,1fr)]">
+        <aside className="bg-surface-2 min-w-0 border-b p-2 sm:border-r sm:border-b-0">
           <OrdnerLeiste
             gewaehlt={ordner}
             zaehler={zaehler}

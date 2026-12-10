@@ -74,7 +74,7 @@ export default function Aufgaben({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={SquareCheck} titel={t('aufgaben.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )

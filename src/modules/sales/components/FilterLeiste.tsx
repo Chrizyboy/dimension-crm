@@ -32,9 +32,9 @@ const ALLE = '_alle'
 
 /**
  * Filter über Pipeline, Liste und Regionen (V233: Suche, Region Alle/Muri/Bulle, Person, Quelle, Tour).
- * Sichtbar als Knöpfe mit Zahl: Standort, Herkunft (gekauft/gefunden) und Person, damit man die Aufteilung
- * auf einen Blick sieht (Chris 03.12.2026 «wie im alten CRM»). Jede Zahl rechnet mit den übrigen Filtern.
- * Quelle und Region (seltener) liegen hinter «Filter». Leer heisst «alle».
+ * Sichtbar bleiben Suche und Standort (Muri/Bulle); Herkunft (gekauft/gefunden), Person, Quelle und Region liegen
+ * hinter «Filter», dort als Knöpfe mit Zahl wie im alten CRM (Chris 03.12.2026: «nur Hauptfilter offen»). Der Bereich
+ * klappt von selbst auf, solange einer davon gesetzt ist. Jede Zahl rechnet mit den übrigen Filtern. Leer heisst «alle».
  */
 export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbieter }: FilterLeisteProps) {
   const { t } = useTranslation()
@@ -49,7 +49,11 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
     onChange({ ...filter, [feld]: w })
   }
 
-  const versteckt = (filter.quellen.length > 0 ? 1 : 0) + (filter.regionen.length > 0 ? 1 : 0)
+  const versteckt =
+    (filter.quellen.length > 0 ? 1 : 0) +
+    (filter.regionen.length > 0 ? 1 : 0) +
+    ((filter.herkunft ?? []).length > 0 ? 1 : 0) +
+    (filter.personen.length > 0 ? 1 : 0)
 
   // Je Knopfreihe zählen, was die übrigen Filter durchlassen (die eigene Reihe auf «Alle» gestellt).
   const zahlen = useMemo(() => {
@@ -79,7 +83,6 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
     (p) => !basis || filter.personen.includes(p.id) || (zahl('personen', p.id) ?? 0) > 0,
   )
 
-  // Suche, Standort und Person bleiben sichtbar; Quelle und Region (seltener) hinter «Filter» (Chris 20.11.2026).
   return (
     <FilterBereich
       aktiv={versteckt}
@@ -111,45 +114,6 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
               setze('standorte')(w[0] === ALLE || !w[0] ? [] : w)
             }}
           />
-          {istAnbieter && (
-            <Filterchips
-              beschriftung={t('verkauf.herkunftFilter.titel')}
-              einzeln
-              optionen={[
-                mitZahl('herkunft', ALLE, t('verkauf.herkunftFilter.alle')),
-                mitZahl('herkunft', 'gekauft', t('verkauf.herkunftFilter.gekauft')),
-                mitZahl('herkunft', 'gefunden', t('verkauf.herkunftFilter.gefunden')),
-              ]}
-              gewaehlt={[eins(filter.herkunft ?? [])]}
-              onChange={(w) => {
-                setze('herkunft')(w[0] === ALLE || !w[0] ? [] : w)
-              }}
-            />
-          )}
-          {/* Eine Person: Knöpfe mit Zahl; mehrere zugleich (aus einer gespeicherten Ansicht) zeigt die Auswahl. */}
-          {filter.personen.length > 1 ? (
-            <MehrfachFilter
-              beschriftung={t('verkauf.person')}
-              alleText={t('verkauf.allePersonen')}
-              className="w-40"
-              gewaehlt={filter.personen}
-              onChange={setze('personen')}
-              optionen={(personen.data ?? []).map((p) => ({ wert: p.id, text: p.vorname }))}
-            />
-          ) : (
-            <Filterchips
-              beschriftung={t('verkauf.person')}
-              einzeln
-              optionen={[
-                mitZahl('personen', ALLE, t('verkauf.allePersonen')),
-                ...personKnoepfe.map((p) => mitZahl('personen', p.id, p.vorname)),
-              ]}
-              gewaehlt={[eins(filter.personen)]}
-              onChange={(w) => {
-                setze('personen')(w[0] === ALLE || !w[0] ? [] : w)
-              }}
-            />
-          )}
         </>
       }
       hinten={
@@ -163,6 +127,47 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
         </>
       }
     >
+      <div className="flex flex-col gap-2">
+        {istAnbieter && (
+          <Filterchips
+            beschriftung={t('verkauf.herkunftFilter.titel')}
+            einzeln
+            optionen={[
+              mitZahl('herkunft', ALLE, t('verkauf.herkunftFilter.alle')),
+              mitZahl('herkunft', 'gekauft', t('verkauf.herkunftFilter.gekauft')),
+              mitZahl('herkunft', 'gefunden', t('verkauf.herkunftFilter.gefunden')),
+            ]}
+            gewaehlt={[eins(filter.herkunft ?? [])]}
+            onChange={(w) => {
+              setze('herkunft')(w[0] === ALLE || !w[0] ? [] : w)
+            }}
+          />
+        )}
+        {/* Eine Person: Knöpfe mit Zahl; mehrere zugleich (aus einer gespeicherten Ansicht) zeigt die Auswahl. */}
+        {filter.personen.length > 1 ? (
+          <MehrfachFilter
+            beschriftung={t('verkauf.person')}
+            alleText={t('verkauf.allePersonen')}
+            className="w-40"
+            gewaehlt={filter.personen}
+            onChange={setze('personen')}
+            optionen={(personen.data ?? []).map((p) => ({ wert: p.id, text: p.vorname }))}
+          />
+        ) : (
+          <Filterchips
+            beschriftung={t('verkauf.person')}
+            einzeln
+            optionen={[
+              mitZahl('personen', ALLE, t('verkauf.allePersonen')),
+              ...personKnoepfe.map((p) => mitZahl('personen', p.id, p.vorname)),
+            ]}
+            gewaehlt={[eins(filter.personen)]}
+            onChange={(w) => {
+              setze('personen')(w[0] === ALLE || !w[0] ? [] : w)
+            }}
+          />
+        )}
+      </div>
       <div className="grid grid-cols-1 gap-2 sm:flex">
         <MehrfachFilter
           beschriftung={t('verkauf.quelle')}

@@ -18,7 +18,6 @@ import {
 } from 'lucide-react'
 import { Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Kbd } from '@/components/ui/diverses'
 import {
   Menue,
   MenueAusloeser,
@@ -74,12 +73,12 @@ export function Kopfzeile() {
             setBefehlspalette(true)
           }}
           aria-label={t('nav.suchen')}
+          title={`${t('nav.suchen')} (${kuerzelText('k')})`}
           // Am Handy nur die Lupe (rund wie die anderen Knöpfe), sonst bliebe vom Text nur «S.».
           className="glas text-muted-foreground hover:text-foreground focus-visible:ring-ring flex h-10 w-10 max-w-md min-w-0 flex-none items-center justify-center gap-2 rounded-full text-sm !shadow-[var(--glas-schatten-klein)] transition-colors outline-none focus-visible:ring-2 sm:w-auto sm:flex-1 sm:justify-start sm:px-4"
         >
           <Search className="size-4 shrink-0" aria-hidden="true" />
           <span className="hidden flex-1 truncate text-left sm:block">{t('nav.suchen')}</span>
-          <Kbd className="hidden sm:inline-flex">{kuerzelText('k')}</Kbd>
         </button>
       )}
 
@@ -91,7 +90,8 @@ export function Kopfzeile() {
               setAssistent(true)
             }}
             title={`${t('nav.assistent')} (${kuerzelText('j')})`}
-            className="glas text-foreground focus-visible:ring-ring flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2"
+            // Am Handy im Konto-Menü statt oben: sonst stehen sechs runde Knöpfe nebeneinander (Chris 9.12.2026).
+            className="glas text-foreground focus-visible:ring-ring hidden h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2 sm:flex"
           >
             <Sparkles className="text-accent size-4" aria-hidden="true" />
             <span className="hidden lg:inline">{t('nav.assistent')}</span>
@@ -141,6 +141,17 @@ export function Kopfzeile() {
               <UserRound />
               {t('konto.meinKonto')}
             </MenueEintrag>
+            {!einfach && ich && darfModul(assistentMeta, ich) && (
+              <MenueEintrag
+                className="sm:hidden"
+                onSelect={() => {
+                  setAssistent(true)
+                }}
+              >
+                <Sparkles />
+                {t('nav.assistent')}
+              </MenueEintrag>
+            )}
             <MenueEintrag
               onSelect={() => {
                 void navigate({ to: '/papierkorb' })

@@ -140,7 +140,9 @@ async function kiErsetzen(page: Page): Promise<{ aktion: string; eingabe: Record
 }
 
 async function verstoesse(page: Page): Promise<string[]> {
-  await page.evaluate('Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)))')
+  await page.evaluate(
+    'Promise.all(document.getAnimations().filter((a) => !(a.timeline && "source" in a.timeline)).map((a) => a.finished.catch(() => null)))',
+  )
   const ergebnis = await new AxeBuilder({ page })
     .exclude('[data-sonner-toaster]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

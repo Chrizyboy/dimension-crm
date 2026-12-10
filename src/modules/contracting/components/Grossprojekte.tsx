@@ -50,7 +50,7 @@ export default function Grossprojekte({
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Building2} titel={t('grossprojekte.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -59,7 +59,7 @@ export default function Grossprojekte({
   // Bewilligte öffnen als ganze Seite (Arbeit bis zum Vertrag), die anderen als Seitenpanel neben der Liste.
   if (projekt?.stand === 'bewilligt') {
     return (
-      <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
         <ProjektSeite
           g={projekt}
           onZurueck={() => {
@@ -85,7 +85,7 @@ export default function Grossprojekte({
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('grossprojekte.titel')}
         beschreibung={t('grossprojekte.beschreibung')}

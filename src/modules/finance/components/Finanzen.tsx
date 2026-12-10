@@ -38,7 +38,7 @@ export default function Finanzen({ reiter, onReiter }: { reiter: ReiterTyp; onRe
 
   if (!supabase) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
         <Leerzustand icon={Landmark} titel={t('finanzen.titel')} text={t('projekte.ohneDatenbank')} />
       </div>
     )
@@ -56,7 +56,7 @@ export default function Finanzen({ reiter, onReiter }: { reiter: ReiterTyp; onRe
   const reserve = alle ? reserveFuer(alle, firma) : 0
 
   return (
-    <div className="mx-auto flex w-full max-w-[96rem] flex-col gap-4 px-4 py-6 sm:px-6">
+    <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf
         titel={t('finanzen.titel')}
         beschreibung={t('finanzen.beschreibung')}

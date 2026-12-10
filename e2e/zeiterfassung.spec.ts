@@ -13,7 +13,9 @@ brauchtDatenbank()
 const tag = `${new Date().getFullYear().toString()}-12-${String(1 + (Date.now() % 20)).padStart(2, '0')}`
 
 async function verstoesse(page: Page): Promise<string[]> {
-  await page.evaluate('Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)))')
+  await page.evaluate(
+    'Promise.all(document.getAnimations().filter((a) => !(a.timeline && "source" in a.timeline)).map((a) => a.finished.catch(() => null)))',
+  )
   const ergebnis = await new AxeBuilder({ page })
     .exclude('[data-sonner-toaster]')
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])

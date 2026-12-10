@@ -1,6 +1,7 @@
 import { LayoutGrid, List, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Darstellungswahl } from '@/components/shared/Darstellungswahl'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
@@ -31,22 +32,15 @@ export default function Personen({ module }: EinstellungsInhaltProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex gap-1" role="group" aria-label={t('benutzer.matrix.titel')}>
-          {(['liste', 'bereiche'] as const).map((a) => (
-            <Button
-              key={a}
-              size="sm"
-              variant={ansicht === a ? 'secondary' : 'ghost'}
-              aria-pressed={ansicht === a}
-              onClick={() => {
-                setAnsicht(a)
-              }}
-            >
-              {a === 'liste' ? <List /> : <LayoutGrid />}
-              {t(a === 'liste' ? 'benutzer.ansichtListe' : 'benutzer.ansichtBereiche')}
-            </Button>
-          ))}
-        </div>
+        <Darstellungswahl
+          beschriftung={t('benutzer.matrix.titel')}
+          wert={ansicht}
+          onChange={setAnsicht}
+          optionen={[
+            { wert: 'liste', text: t('benutzer.ansichtListe'), icon: <List /> },
+            { wert: 'bereiche', text: t('benutzer.ansichtBereiche'), icon: <LayoutGrid /> },
+          ]}
+        />
         <Button
           onClick={() => {
             setEinladen(true)

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-09
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -17,7 +17,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 ### Leads aufteilen: gekauft, gefunden, Standort, Person
 
-1. Oben über der Liste stehen Knöpfe mit der Anzahl: **Muri** und **Bulle**, **Gekauft** und **Gefunden**, dazu je Person (z. B. **Loris 12**, **Filipe 10**).
+1. Oben über der Liste stehen **Muri** und **Bulle** mit der Anzahl. Ein Klick auf **Filter** zeigt dazu **Gekauft** und **Gefunden** und je Person (z. B. **Loris 12**, **Filipe 10**). Ist einer davon gewählt, bleibt der Bereich offen.
 2. **Gekauft** sind Leads von einem Lead-Anbieter (z. B. solar-guide.ch), **Gefunden** alle eigenen (Messe, Website, Empfehlung, Direktkontakt, Grossprojekt-Monitor …).
 3. Ein Klick filtert die Liste, die Zahlen an den anderen Knöpfen rechnen gleich mit. **Zurücksetzen** zeigt wieder alle.
 
@@ -112,6 +112,8 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 09.12.2026: Der Bereich heisst überall **Leads**, auch unten in der Leiste am Handy.
+- 03.12.2026: Ruhiger über der Liste: sichtbar sind Suche und **Muri**/**Bulle**; **Gekauft**/**Gefunden** und Personen stehen unter **Filter**. **Nach Stand**/**Tabelle** ist ein kleiner Umschalter.
 - 03.12.2026: Reiter wieder wie im alten CRM: **Leads**, **Route**, **Kalender**, **Monatsbericht** (Tasten 1–4). Über der Liste Knöpfe mit Anzahl für **Muri**/**Bulle**, **Gekauft**/**Gefunden** und jede Person.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: «Anfragen & Leads» heisst in der Seitenleiste wieder **Leads**, wie im alten CRM.
