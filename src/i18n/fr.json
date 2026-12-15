@@ -13736,5 +13736,15 @@
       "vk": "PV"
     },
     "weitereNummern": "Autres numéros"
+  },
+  "mandat": {
+    "titel": "Mandat",
+    "wechseln": "Changer de mandat",
+    "wechselt": "Changement …",
+    "aktiv": "actif",
+    "verschieben": "Déplacer vers {{name}}",
+    "verschiebenFrage": "Déplacer {{kunde}} avec tous les leads, offres, projets, factures et cas de service vers {{name}} ? Le client ne sera ensuite visible que dans le mandat {{name}}.",
+    "verschoben": "{{kunde}} est maintenant chez {{name}} ({{anzahl}} enregistrements).",
+    "verschiebenKnopf": "Déplacer"
   }
 }

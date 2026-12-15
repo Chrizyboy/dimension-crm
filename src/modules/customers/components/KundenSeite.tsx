@@ -1,4 +1,5 @@
 import { ArrowLeft, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KiKnopf } from '@/components/shared/ki/KiKnopf'
 import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
@@ -8,6 +9,7 @@ import { Skelett } from '@/components/ui/diverses'
 import { formatKundennummer } from '@/lib/kontakt'
 import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useMandat } from '@/stores/mandat'
 import { useKundenakte, useNachverkauf } from '../hooks/useKunden'
 import { akteZahlen } from '../lib/kennzahlen'
 import { naechsterSchritt } from '../lib/naechsterSchritt'
@@ -31,6 +33,7 @@ import { RechnungenBox } from './RechnungenBox'
 import { ServiceBox } from './ServiceBox'
 import { BetreuungBox } from './BetreuungBox'
 import { PersonenBox } from './PersonenBox'
+import { MandatVerschiebenDialog } from './MandatVerschiebenDialog'
 
 /** Heute als ISO-Datum in Zürcher Zeit, für Fälligkeiten und «nächster Termin». */
 const heuteIso = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
@@ -54,6 +57,9 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
   const finanzen = hatRecht(ich, 'finanzen')
   // Doppelte zusammenführen nur Administration (Entscheid 0045); die Datenbank prüft es noch einmal.
   const admin = Boolean(ich?.rechte.includes('admin'))
+  // Ins andere Mandat (z. B. Komani zu Halora) nur Administration, die in beiden Mandaten arbeitet.
+  const mandatZiel = useMandat((z) => z.mandate.find((m) => m.schluessel !== z.aktiv))
+  const [verschiebenOffen, setVerschiebenOffen] = useState(false)
 
   if (kopf.isError || akte.isError || nach.isError) {
     return (
@@ -114,7 +120,26 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
                 }
               : undefined
           }
+          mandatZiel={mandatZiel?.name}
+          onMandatVerschieben={
+            admin && mandatZiel
+              ? () => {
+                  setVerschiebenOffen(true)
+                }
+              : undefined
+          }
         />
+        {verschiebenOffen && mandatZiel && (
+          <MandatVerschiebenDialog
+            kontaktId={k.id}
+            kunde={k.name}
+            ziel={mandatZiel}
+            onSchliessen={() => {
+              setVerschiebenOffen(false)
+            }}
+            onFertig={onZurueck}
+          />
+        )}
       </div>
 
       {n ? <AkteZahlenLeiste z={akteZahlen(a, n, heute)} finanzen={finanzen} /> : <Skelett className="h-16 w-full" />}

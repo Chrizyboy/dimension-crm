@@ -190,7 +190,7 @@ export default function Spesen({
             onAnsicht(a as Ansicht)
           }}
         >
-          {/* Wie V234 nur «Meine Spesen · Alle Spesen» (Entscheid 0067); Prüfen, Auszahlen, Firmenkarte, Auswertung
+          {/* Wie V234 nur «Meine Spesen · Alle Spesen» (Entscheid 0068); Prüfen, Auszahlen, Firmenkarte, Auswertung
               und Kategorien sind ausgeblendet und stehen hinten, wenn ein Link sie öffnet. */}
           <ReiterListe>
             {reiterWieAlt<Ansicht>(['meine', 'alle'], aktiv).map((a) => (

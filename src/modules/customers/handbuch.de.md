@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-15
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -76,8 +76,13 @@ Beide öffnen und vergleichen; den falschen in den Papierkorb legen und Geschäf
 
 Rechnungen sieht nur, wer das Recht Finanzen hat.
 
+### Wie kommt ein Kunde zu Halora?
+
+Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wählen und bestätigen. Leads, Offerten, Projekte, Verträge, Rechnungen, Service-Fälle, Aufgaben und Dokumente kommen mit. Danach ist der Kunde nur noch im Mandat Halora sichtbar; oben mit dem Mandat-Knopf wechseln. Das dürfen nur Personen mit Administration, die in beiden Mandaten arbeiten.
+
 ## Neu {#neu}
 
+- 15.12.2026: Zwei Mandate. Oben wechselt der Mandat-Knopf zwischen **Dimension Solaire** und **Halora Energie**; jedes zeigt nur seine Kunden. In der Kundenakte neu **Zu Halora Energie verschieben**.
 - 02.12.2026: Unter **Geschäfte** stehen jetzt auch die Werkverträge, «Aufträge total» zählt den unterschriebenen Werkvertrag, wenn am Projekt kein Wert steht.
 - 19.11.2026: Reiter **Dokumente**: Klick auf eine Datei zeigt sie direkt in der App (Bilder mit Vergrössern und **Bild kopieren**, PDF eingebettet, mit ← → zur nächsten). Der Brief-Knopf ✉ schickt eine Datei per Mail an den Kunden, **Alle als ZIP** lädt alle auf einmal. **Mails aus Outlook laden** holt jetzt den ganzen Mailverlauf mit diesem Kunden, nicht nur die letzten Tage.
 - 19.11.2026: **Rechtsklick** auf einen Kunden (am Handy lange drücken): Öffnen, In Google Maps öffnen, Anrufen, E-Mail schreiben. Das Menü gibt es in allen Listen mit **Öffnen**.

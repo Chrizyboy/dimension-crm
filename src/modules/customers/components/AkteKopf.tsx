@@ -1,4 +1,5 @@
 import {
+  ArrowRightLeft,
   Ban,
   Copy,
   Download,
@@ -32,6 +33,9 @@ interface AkteKopfProps {
   onWiederherstellen: () => void
   /** Nur mit Recht Administration gesetzt (Entscheid 0045). */
   onZusammenfuehren?: (() => void) | undefined
+  /** Ins andere Mandat verschieben: Name des Ziels; nur Administration in beiden Mandaten (Entscheid 0068). */
+  mandatZiel?: string | undefined
+  onMandatVerschieben?: (() => void) | undefined
 }
 
 /**
@@ -47,6 +51,8 @@ export function AkteKopf({
   onPapierkorb,
   onWiederherstellen,
   onZusammenfuehren,
+  mandatZiel,
+  onMandatVerschieben,
 }: AkteKopfProps) {
   const { t } = useTranslation()
   const kontaktart = useAuswahl('kontaktart')
@@ -123,6 +129,12 @@ export function AkteKopf({
               <MenueEintrag onSelect={onZusammenfuehren}>
                 <Merge />
                 {t('kundenseite.zusammen.menue')}
+              </MenueEintrag>
+            )}
+            {onMandatVerschieben && mandatZiel && !kopf.geloeschtAm && (
+              <MenueEintrag onSelect={onMandatVerschieben}>
+                <ArrowRightLeft />
+                {t('mandat.verschieben', { name: mandatZiel })}
               </MenueEintrag>
             )}
             <MenueTrenner />

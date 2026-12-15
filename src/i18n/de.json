@@ -13736,5 +13736,15 @@
       "vk": "VK"
     },
     "weitereNummern": "Weitere Nummern"
+  },
+  "mandat": {
+    "titel": "Mandat",
+    "wechseln": "Mandat wechseln",
+    "wechselt": "Wechselt …",
+    "aktiv": "aktiv",
+    "verschieben": "Zu {{name}} verschieben",
+    "verschiebenFrage": "{{kunde}} mit allen Leads, Offerten, Projekten, Rechnungen und Service-Fällen zu {{name}} verschieben? Danach ist der Kunde nur noch im Mandat {{name}} sichtbar.",
+    "verschoben": "{{kunde}} ist jetzt bei {{name}} ({{anzahl}} Datensätze).",
+    "verschiebenKnopf": "Verschieben"
   }
 }

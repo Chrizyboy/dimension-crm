@@ -24,7 +24,7 @@ select is((select count(*) from fach where not exists (
   select 1 from pg_attribute a where a.attrelid = fach.oid and a.attname = 'alt_daten')), 0::bigint, 'jede Fachtabelle kann den alten Datensatz aufnehmen');
 
 -- Konfiguration als Daten
-select is((select count(*) from public.firmen), 2::bigint, 'zwei Firmen (GmbH Muri, Sàrl Bulle)');
+select is((select count(*) from public.firmen where mandant = 'dimension'), 2::bigint, 'zwei Firmen bei Dimension Solaire (GmbH Muri, Sàrl Bulle)');
 select results_eq($$ select s.kuerzel from public.lagerorte l join public.standorte s on s.id = l.standort_id $$,
   array['bulle'], 'eigenes Lager nur in Bulle');
 select is((select count(*) from public.ablauf_vorlagen), 4::bigint, 'Abläufe für PV, Wärmepumpe, Speicher, Wallbox');

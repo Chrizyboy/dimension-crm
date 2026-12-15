@@ -1,4 +1,4 @@
--- Newsletter-Segmente wie V234 (Entscheid 0067, 03.12.2026): Kunden mit Batterie, ohne Batterie, ohne Wallbox.
+-- Newsletter-Segmente wie V234 (Entscheid 0068, 03.12.2026): Kunden mit Batterie, ohne Batterie, ohne Wallbox.
 -- Neuer Schlüssel `segment.anlage`; einzelne Empfänger ohne Kundenbeziehung gehören nie zu einem Anlage-Segment.
 create or replace function public.newsletter_empfaenger_fuer(p_newsletter uuid)
 returns table (kontakt_id uuid, empfaenger_id uuid, email text, name text, anrede text, vorname text, nachname text,

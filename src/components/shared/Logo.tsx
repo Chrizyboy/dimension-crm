@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 
 interface LogoProps {
@@ -24,6 +25,8 @@ export const SIGNET = './logo/icon-umriss.svg'
  */
 export function Logo({ className, variante = 'auto', kurz = false }: LogoProps) {
   const sprache = useUi((z) => z.sprache)
+  const mandant = useMandat((z) => z.aktiv)
+  if (mandant === 'halora') return <HaloraLogo className={className} variante={variante} />
   const datei = (ton: 'hell' | 'dunkel') => `./logo/dimension-work-${kurz ? 'kurz-' : ''}${ton}.png`
   return (
     <span
@@ -41,4 +44,73 @@ export function Logo({ className, variante = 'auto', kurz = false }: LogoProps) 
       )}
     </span>
   )
+}
+
+/** Ring mit goldenem Punkt: das «o» im Logo von Halora Energie (Website halora.ch). Farben aus den Tokens. */
+function HaloraRing({ x = 0, y = 0, r = 16 }: { x?: number; y?: number; r?: number }) {
+  return (
+    <>
+      <circle cx={x + 20} cy={y + 20} r={r} fill="none" stroke="currentColor" strokeWidth={r * 0.34} />
+      <circle cx={x + 20} cy={y + 20} r={r * 0.41} fill="var(--accent)" />
+    </>
+  )
+}
+
+/**
+ * Schriftzug «hal◉ra» von Halora Energie (Mandat Halora, Entscheid 0068). Als SVG mit Systemschrift wie auf der
+ * Website; textLength hält die Breite fest, damit das Logo in jeder Schrift gleich aussieht.
+ */
+function HaloraLogo({ className, variante }: { className?: string | undefined; variante: 'auto' | 'aufDunkel' }) {
+  return (
+    <span
+      role="img"
+      aria-label="Halora Work – Halora Energie"
+      className={cn(
+        'inline-flex items-center',
+        variante === 'aufDunkel' ? 'text-sidebar-active-foreground' : 'text-foreground',
+        className,
+      )}
+    >
+      <svg viewBox="0 0 132 40" className="h-full w-auto" aria-hidden="true">
+        <text
+          x="0"
+          y="31"
+          fontSize="36"
+          fontWeight="700"
+          fill="currentColor"
+          textLength="50"
+          lengthAdjust="spacingAndGlyphs"
+          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}
+        >
+          hal
+        </text>
+        <HaloraRing x={47} y={3} r={13} />
+        <text
+          x="86"
+          y="31"
+          fontSize="36"
+          fontWeight="700"
+          fill="currentColor"
+          textLength="36"
+          lengthAdjust="spacingAndGlyphs"
+          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}
+        >
+          ra
+        </text>
+      </svg>
+    </span>
+  )
+}
+
+/** Zeichen allein (Handy-Kopfzeile, eingeklappte Seitenleiste), je nach Mandat. */
+export function Signet({ className }: { className?: string | undefined }) {
+  const mandant = useMandat((z) => z.aktiv)
+  if (mandant === 'halora') {
+    return (
+      <svg viewBox="0 0 40 40" role="img" aria-label="Halora Work" className={cn('text-foreground', className)}>
+        <HaloraRing />
+      </svg>
+    )
+  }
+  return <img src={SIGNET} alt="Dimension Work" className={className} />
 }
