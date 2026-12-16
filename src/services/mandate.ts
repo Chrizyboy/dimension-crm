@@ -45,11 +45,32 @@ export async function wechsleMandat(mandant: Mandant): Promise<void> {
   await rufe('mandant_wechseln', { p_mandant: mandant })
 }
 
+/** Tabellen, deren Akten ins andere Mandat verschoben werden können (Knopf in der Akte). */
+export type MandatTabelle =
+  'kontakte' | 'verkaufschancen' | 'offerten' | 'projekte' | 'service_faelle' | 'werkvertraege'
+
+/** Antwort von mandat_verschieben: was mitkommt (je Tabelle) und welche Kunden/Gebäude kopiert werden. */
+export interface VerschiebenAntwort {
+  zaehler: Record<string, number>
+  kopiert: { tabelle: 'kontakte' | 'objekte'; name: string }[]
+}
+
 /**
- * Verschiebt einen Kunden mit allem, was an ihm hängt, ins andere Mandat (nur Administration in beiden Mandaten).
- * Gibt zurück, wie viele Datensätze je Tabelle mitgekommen sind.
+ * Verschiebt eine Akte mit ihrer ganzen Auftrags-Kette ins andere Mandat (nur Administration in beiden Mandaten).
+ * Mit `probe` wird nur gezählt, für die Rückfrage. Die Regeln (Kette, Kunde mitnehmen oder kopieren) stehen in
+ * der Datenbank-Funktion mandat_verschieben.
  */
-export async function kundeVerschieben(kontaktId: string, mandant: Mandant): Promise<Record<string, number>> {
-  const zaehler = await rufe('kunde_mandant_setzen', { p_kontakt: kontaktId, p_mandant: mandant })
-  return (zaehler ?? {}) as Record<string, number>
+export async function mandatVerschieben(
+  tabelle: MandatTabelle,
+  id: string,
+  mandant: Mandant,
+  probe = false,
+): Promise<VerschiebenAntwort> {
+  const roh = (await rufe('mandat_verschieben', {
+    p_tabelle: tabelle,
+    p_id: id,
+    p_mandant: mandant,
+    p_probe: probe,
+  })) as Partial<VerschiebenAntwort> | null
+  return { zaehler: roh?.zaehler ?? {}, kopiert: roh?.kopiert ?? [] }
 }

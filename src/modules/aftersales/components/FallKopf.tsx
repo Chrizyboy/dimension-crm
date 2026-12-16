@@ -2,6 +2,8 @@ import { ArrowLeft, CheckCircle2, Globe, ListTodo, Phone, RotateCcw, ShieldCheck
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
+import { MandatVerschiebenKnopf } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
@@ -16,6 +18,7 @@ import { Zuteilen } from './Zuteilen'
 export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | undefined; onZurueck: () => void }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
+  const mandatZiel = useMandatZiel()
   const stand = useAuswahl('servicestatus')
   const kat = useAuswahl('servicekategorie')
   const wirkung = useAuswahl('serviceauswirkung')
@@ -72,6 +75,15 @@ export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | 
             name={[f.nummer, f.titel].filter(Boolean).join(' ')}
             onFertig={onZurueck}
           />
+          {mandatZiel && (
+            <MandatVerschiebenKnopf
+              ziel={mandatZiel}
+              tabelle="service_faelle"
+              id={f.id}
+              name={[f.nummer, f.titel].filter(Boolean).join(' ')}
+              onFertig={onZurueck}
+            />
+          )}
           <Aenderungsverlauf
             bezuege={[{ tabelle: 'service_faelle', id: f.id }]}
             titel={[f.nummer, f.titel].filter(Boolean).join(' · ')}

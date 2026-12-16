@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-08
+stand: 2026-12-16
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -112,6 +112,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 
 ## Nouveautés {#neu}
 
+- 16.12.2026 : Dans la fiche du projet, **Déplacer vers Halora Energie** (menu **⋯**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Si des offres acceptées n’ont pas encore de commande, la **planification des chantiers** montre en haut un avis avec **Reprendre comme commandes** : cocher, puis **Reprendre comme commande** (en cours, va dans la planification et réserve au stock) ou **Déjà construit** (repris comme terminé). Sans plan de paiement ni contrat d’entreprise. Dans le dossier du projet, nouveau en haut : **Bon de prélèvement**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Planification**, **Planning**, **Autorisations**. Ma semaine et Tous les projets sont masqués.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

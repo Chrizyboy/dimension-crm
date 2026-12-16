@@ -16,6 +16,8 @@ import {
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
+import { MandatVerschiebenKnopf } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { AblageLink } from '@/components/shared/AblageLink'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
@@ -53,6 +55,7 @@ export function OffertKopf({
   onZurueck: () => void
 }) {
   const { t } = useTranslation()
+  const mandatZiel = useMandatZiel()
   const navigate = useNavigate()
   const wvStatus = useAuswahl('werkvertragstatus')
   const [entscheid, setEntscheid] = useState<Entscheid | null>(null)
@@ -241,6 +244,16 @@ export function OffertKopf({
           ]}
           titel={[o.nummer, o.name].filter(Boolean).join(' · ')}
         />
+        {mandatZiel && (
+          <MandatVerschiebenKnopf
+            ziel={mandatZiel}
+            tabelle="offerten"
+            id={o.id}
+            name={[o.nummer, o.titel].filter(Boolean).join(' ')}
+            onFertig={onZurueck}
+            size="sm"
+          />
+        )}
         <InPapierkorbKnopf
           tabelle="offerten"
           id={o.id}

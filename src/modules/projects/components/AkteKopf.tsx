@@ -1,7 +1,19 @@
-import { ArrowLeft, CalendarPlus, ClipboardList, FileText, History, MoreHorizontal, Plus, Undo2 } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRightLeft,
+  CalendarPlus,
+  ClipboardList,
+  FileText,
+  History,
+  MoreHorizontal,
+  Plus,
+  Undo2,
+} from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
+import { MandatVerschiebenDialog } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { PapierkorbMenueEintrag } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { usePapierkorb } from '@/components/shared/papierkorb/usePapierkorb'
 import { AblageLink } from '@/components/shared/AblageLink'
@@ -43,6 +55,8 @@ export function SeiteKopf({
   const neuLaden = useNeuLaden()
   const [planen, setPlanen] = useState(false)
   const [verlauf, setVerlauf] = useState(false)
+  const [verschieben, setVerschieben] = useState(false)
+  const mandatZiel = useMandatZiel()
   const [gesuch, setGesuch] = useState<Gesuch | null>(null)
   const { aktiv: druckt, drucke } = useDrucken()
   const papierkorb = usePapierkorb({
@@ -177,6 +191,16 @@ export function SeiteKopf({
               </MenueEintrag>
             )}
             <MenueTrenner />
+            {mandatZiel && (
+              <MenueEintrag
+                onSelect={() => {
+                  setVerschieben(true)
+                }}
+              >
+                <ArrowRightLeft />
+                {t('mandat.verschieben', { name: mandatZiel.name })}
+              </MenueEintrag>
+            )}
             <PapierkorbMenueEintrag onSelect={papierkorb.frage} />
           </MenueInhalt>
         </Menue>
@@ -204,6 +228,18 @@ export function SeiteKopf({
       )}
       {gesuch && druckt && <GesuchDruck projekt={p} gesuch={gesuch} />}
       {papierkorb.dialog}
+      {verschieben && mandatZiel && (
+        <MandatVerschiebenDialog
+          tabelle="projekte"
+          id={p.id}
+          name={[p.nummer, p.kunde].filter(Boolean).join(' ')}
+          ziel={mandatZiel}
+          onSchliessen={() => {
+            setVerschieben(false)
+          }}
+          onFertig={onZurueck}
+        />
+      )}
       <AenderungsverlaufDialog
         bezuege={[{ tabelle: 'projekte', id: p.id }]}
         titel={[p.nummer, p.kunde].filter(Boolean).join(' · ')}

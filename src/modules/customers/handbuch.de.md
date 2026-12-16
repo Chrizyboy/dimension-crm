@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-15
+stand: 2026-12-16
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -82,6 +82,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 16.12.2026: In der Kundenakte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 15.12.2026: Zwei Mandate. Oben wechselt der Mandat-Knopf zwischen **Dimension Solaire** und **Halora Energie**; jedes zeigt nur seine Kunden. In der Kundenakte neu **Zu Halora Energie verschieben**.
 - 02.12.2026: Unter **Geschäfte** stehen jetzt auch die Werkverträge, «Aufträge total» zählt den unterschriebenen Werkvertrag, wenn am Projekt kein Wert steht.
 - 19.11.2026: Reiter **Dokumente**: Klick auf eine Datei zeigt sie direkt in der App (Bilder mit Vergrössern und **Bild kopieren**, PDF eingebettet, mit ← → zur nächsten). Der Brief-Knopf ✉ schickt eine Datei per Mail an den Kunden, **Alle als ZIP** lädt alle auf einmal. **Mails aus Outlook laden** holt jetzt den ganzen Mailverlauf mit diesem Kunden, nicht nur die letzten Tage.

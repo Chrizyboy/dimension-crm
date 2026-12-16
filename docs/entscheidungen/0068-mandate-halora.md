@@ -36,3 +36,15 @@ später weg. In Halora arbeiten Chris, Andy, Loris und Davis; kein Standort West
 - Zuständigkeiten in Halora (heute gemeinsame Regeln; Bulle-Leads gingen an Filipe, der nicht in Halora ist).
 - Halora-Firmenangaben (Rechtsform, UID, MWST), Absender-Mail, Werkvertrag/Rechnungs-Layout im Halora-CI.
 - Website halora.ch braucht einen Server (wie dimension-solaire.ch), der mit dem Halora-Schlüssel aufruft.
+
+## Nachtrag 16.12.2026: jede Akte verschieben, Zeiterfassung, Apps
+
+- Chris: «jeden Kunden, jeden Auftrag, jeden Lead manuell von Dimension nach Halora». `mandat_verschieben(tabelle, id,
+mandant, probe)` nimmt die ganze Auftrags-Kette (nach oben bis zum Lead, nach unten alles mit Fremdschlüssel oder
+  Bezug). Kunde und Gebäude ziehen mit, wenn im alten Mandat nichts mehr daran hängt; sonst bleiben sie dort und das
+  neue Mandat bekommt eine Kopie mit neuer Kundennummer. Die Rückfrage zeigt vorher, was mitkommt (`probe`).
+  Knopf in Kunde, Lead, Offerte, Projekt (Menü ⋯) und Service-Fall (`src/components/shared/mandat/`).
+- Zeiterfassung und Abwesenheiten gehören der Person, nicht dem Mandat: Zeiten, Saldo und Ferien sind in beiden
+  Mandaten dieselben (Test `mandat_verschieben.test.sql`). Im Team sieht jedes Mandat nur seine Personen.
+- Apps in der Seitenleiste je Mandat (`appsFuer` in `src/lib/apps.ts`): Halora mit eigener Website; Leads, Akquise,
+  Messe folgen als Halora-Fassung.

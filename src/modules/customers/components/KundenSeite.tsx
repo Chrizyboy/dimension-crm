@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next'
 import { KiKnopf } from '@/components/shared/ki/KiKnopf'
 import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { MandatVerschiebenDialog } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { formatKundennummer } from '@/lib/kontakt'
 import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
-import { useMandat } from '@/stores/mandat'
 import { useKundenakte, useNachverkauf } from '../hooks/useKunden'
 import { akteZahlen } from '../lib/kennzahlen'
 import { naechsterSchritt } from '../lib/naechsterSchritt'
@@ -33,7 +34,6 @@ import { RechnungenBox } from './RechnungenBox'
 import { ServiceBox } from './ServiceBox'
 import { BetreuungBox } from './BetreuungBox'
 import { PersonenBox } from './PersonenBox'
-import { MandatVerschiebenDialog } from './MandatVerschiebenDialog'
 
 /** Heute als ISO-Datum in Zürcher Zeit, für Fälligkeiten und «nächster Termin». */
 const heuteIso = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
@@ -58,7 +58,7 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
   // Doppelte zusammenführen nur Administration (Entscheid 0045); die Datenbank prüft es noch einmal.
   const admin = Boolean(ich?.rechte.includes('admin'))
   // Ins andere Mandat (z. B. Komani zu Halora) nur Administration, die in beiden Mandaten arbeitet.
-  const mandatZiel = useMandat((z) => z.mandate.find((m) => m.schluessel !== z.aktiv))
+  const mandatZiel = useMandatZiel()
   const [verschiebenOffen, setVerschiebenOffen] = useState(false)
 
   if (kopf.isError || akte.isError || nach.isError) {
@@ -122,7 +122,7 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
           }
           mandatZiel={mandatZiel?.name}
           onMandatVerschieben={
-            admin && mandatZiel
+            mandatZiel
               ? () => {
                   setVerschiebenOffen(true)
                 }
@@ -131,8 +131,9 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
         />
         {verschiebenOffen && mandatZiel && (
           <MandatVerschiebenDialog
-            kontaktId={k.id}
-            kunde={k.name}
+            tabelle="kontakte"
+            id={k.id}
+            name={k.name}
             ziel={mandatZiel}
             onSchliessen={() => {
               setVerschiebenOffen(false)

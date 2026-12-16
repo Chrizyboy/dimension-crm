@@ -16,6 +16,8 @@ import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
 import { AufgabeKnopf } from '@/components/shared/AufgabeKnopf'
+import { MandatVerschiebenKnopf } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
@@ -68,6 +70,7 @@ const LEAD_STAENDE = new Set(['lead_neu', 'lead_offen', 'lead_spaeter'])
  */
 export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps) {
   const { t } = useTranslation()
+  const mandatZiel = useMandatZiel()
   const navigate = useNavigate()
   const staende = useAuswahl('kundenstand')
   const einzeln = useQuery({
@@ -152,6 +155,15 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
           <Knopfleiste haupt="letzte">
             {g.verkaufschanceId && (
               <InPapierkorbKnopf
+                tabelle="verkaufschancen"
+                id={g.verkaufschanceId}
+                name={[g.nummer, g.name].filter(Boolean).join(' ')}
+                onFertig={onSchliessen}
+              />
+            )}
+            {g.verkaufschanceId && mandatZiel && (
+              <MandatVerschiebenKnopf
+                ziel={mandatZiel}
                 tabelle="verkaufschancen"
                 id={g.verkaufschanceId}
                 name={[g.nummer, g.name].filter(Boolean).join(' ')}

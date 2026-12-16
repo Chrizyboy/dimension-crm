@@ -13743,8 +13743,33 @@
     "wechselt": "Changement …",
     "aktiv": "actif",
     "verschieben": "Déplacer vers {{name}}",
-    "verschiebenFrage": "Déplacer {{kunde}} avec tous les leads, offres, projets, factures et cas de service vers {{name}} ? Le client ne sera ensuite visible que dans le mandat {{name}}.",
+    "verschiebenFrage": "Déplacer {{kunde}} vers {{name}} avec tout le mandat (lead, offre, projet, factures, service) et tout ce qui y est lié ? Ensuite, ce ne sera visible que dans le mandat {{name}}.",
     "verschoben": "{{kunde}} est maintenant chez {{name}} ({{anzahl}} enregistrements).",
-    "verschiebenKnopf": "Déplacer"
+    "verschiebenKnopf": "Déplacer",
+    "probeFehler": "Impossible de vérifier ce qui sera déplacé.",
+    "kommtMit": "Sera déplacé :",
+    "kopie": "{{namen}} a encore d'autres mandats ici et y reste donc ; une copie est créée chez {{name}}.",
+    "zeile": {
+      "kontakte_one": "Client",
+      "kontakte_other": "{{count}} clients",
+      "objekte_one": "Bâtiment",
+      "objekte_other": "{{count}} bâtiments",
+      "verkaufschancen_one": "1 lead",
+      "verkaufschancen_other": "{{count}} leads",
+      "offerten_one": "1 offre",
+      "offerten_other": "{{count}} offres",
+      "werkvertraege_one": "1 contrat d'entreprise",
+      "werkvertraege_other": "{{count}} contrats d'entreprise",
+      "projekte_one": "1 projet",
+      "projekte_other": "{{count}} projets",
+      "rechnungen_one": "1 facture",
+      "rechnungen_other": "{{count}} factures",
+      "service_faelle_one": "1 cas de service",
+      "service_faelle_other": "{{count}} cas de service",
+      "anlagen_one": "1 installation",
+      "anlagen_other": "{{count}} installations",
+      "weitere_one": "1 autre entrée (tâche, document, historique …)",
+      "weitere_other": "{{count}} autres entrées (tâches, documents, historique …)"
+    }
   }
 }

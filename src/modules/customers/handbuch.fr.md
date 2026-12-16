@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-15
+stand: 2026-12-16
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -82,6 +82,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 15.12.2026 : Deux mandats. En haut, le bouton de mandat passe de **Dimension Solaire** à **Halora Energie** ; chacun ne montre que ses clients. Nouveau dans la fiche client : **Déplacer vers Halora Energie**.
 - 02.12.2026 : Sous **Affaires**, les contrats d'entreprise apparaissent aussi ; le total des commandes compte le contrat signé si le projet n'a pas de valeur.
 - 19.11.2026: Onglet **Documents** : un clic sur un fichier l’affiche directement dans l’app (images avec agrandissement et **Copier l'image**, PDF intégré, ← → pour le suivant). Le bouton ✉ envoie un fichier par e-mail au client, **Les … en ZIP** les télécharge tous d’un coup. **Charger les e-mails d'Outlook** récupère maintenant tout l’historique des e-mails avec ce client, pas seulement les derniers jours.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-08
+stand: 2026-12-16
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -105,6 +105,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Den **K2-Base-Bericht** (PDF aus K2) unter **PDF-Werte übernehmen** hineinziehen: die Artikelliste ersetzt die Zeile «K2 Systems» der Stückliste, mit **Auf den Greiferzettel übernehmen** kommt jedes K2-Teil einzeln auf den Greiferzettel (auch beim Auftrag, dort neu reserviert). Montage und Anschluss zählen nicht mehr als Material.
 - 08.12.2026: Beim Hineinziehen der Eturnity-PDFs lässt sich ohne passenden Lead **Kunde wählen …**; die Offerte entsteht dann direkt beim Kunden. Nach **Ausführen** und in der Stückliste der Akte öffnet **Greiferzettel** im Lager, was an welchem Platz liegt und was zu bestellen ist.
 - 03.12.2026: Reiter wie im alten CRM: **Neue Offerten**, **Offerten Bulle**, **Offerten Muri**, **Nachfassen**. PDFs liest **Offerten-PDFs einlesen** bei Bulle/Muri ein; Arbeitsvorrat und Auswertung sind ausgeblendet.
