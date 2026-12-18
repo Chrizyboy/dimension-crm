@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.35
+
+- Zweites Mandat Halora Energie: oben rechts zwischen Dimension Solaire und Halora umschalten. Halora startet leer, im eigenen Logo und in eigenen Farben.
+- Jede Akte (Kunde, Lead, Offerte, Projekt, Service-Fall) lässt sich mit «Zu Halora Energie verschieben» übernehmen; der ganze Auftrag kommt mit.
+- Zeiterfassung und Ferien gelten in beiden Mandaten gleich. Die Apps unten in der Leiste zeigen bei Halora auf Halora.
+
 ## 1.3.34
 
 - Ruhiger und überall gleich im Glas-Design: keine Tastenkürzel-Zeichen mehr auf Knöpfen, Tabellenköpfe in normaler Schrift, Kacheln und Kästen mit derselben Glaskante.
