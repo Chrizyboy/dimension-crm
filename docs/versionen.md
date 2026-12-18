@@ -8,7 +8,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.36
 
-- Halora mit eigenem Symbol: im Browser-Tab, in der Taskleiste und oben links dasselbe «h» mit goldenem Punkt wie auf der Halora-Website.
+- Neues App-Symbol für alle: das Halora-«h» mit goldenem Punkt wie auf der Halora-Website, in Taskleiste, Desktop, Browser-Tab und Handy-App.
 
 ## 1.3.35
 

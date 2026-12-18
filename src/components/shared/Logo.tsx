@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils'
-import { SYMBOLE } from '@/lib/mandat'
 import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 
@@ -16,6 +15,9 @@ const ALT = { de: 'smarte Solaranlagen', fr: 'systèmes solaires intelligents' }
 
 /** Signet allein (orange Umriss), für Stellen ohne Platz für den Schriftzug, z.B. eingeklappte Seitenleiste. */
 export const SIGNET = './logo/icon-umriss.svg'
+
+/** App-Symbol Halora («h» mit goldenem Punkt), gleich wie `public/icon.svg`. */
+const HALORA_SYMBOL = './halora/icon.svg'
 
 /**
  * Logo der App «Dimension Work» (Chris 31.10.2026: Icon von Entwurf 8, Schrift von Entwurf 1): Signet als
@@ -107,8 +109,8 @@ function HaloraLogo({ className, variante }: { className?: string | undefined; v
 export function Signet({ className }: { className?: string | undefined }) {
   const mandant = useMandat((z) => z.aktiv)
   if (mandant === 'halora') {
-    // Dasselbe Symbol wie im Browser-Tab und in der Taskleiste (Chris 18.12.2026).
-    return <img src={SYMBOLE.halora.tab} alt="Halora Work" className={className} />
+    // Dasselbe Symbol wie die App in Taskleiste, Tab und Handy (Chris 18.12.2026).
+    return <img src={HALORA_SYMBOL} alt="Halora Work" className={className} />
   }
   return <img src={SIGNET} alt="Dimension Work" className={className} />
 }
