@@ -12,6 +12,8 @@ export function MandatKnopf() {
   const { aktiv, mandate, wechselt, wechseln } = useMandat()
   if (mandate.length < 2) return null
   const name = mandate.find((m) => m.schluessel === aktiv)?.name ?? aktiv
+  // Am Handy nur das erste Wort («Halora», «Dimension»): ein Symbol allein hat Chris dort nicht gefunden (18.12.2026).
+  const kurz = name.split(' ')[0]
   return (
     <Menue>
       <MenueAusloeser
@@ -20,6 +22,7 @@ export function MandatKnopf() {
         className="glas text-foreground focus-visible:ring-ring flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-semibold !shadow-[var(--glas-schatten-klein)] outline-none hover:bg-[var(--glas-wahl)] focus-visible:ring-2"
       >
         <Building2 className="text-accent size-4" aria-hidden="true" />
+        <span className="max-w-20 truncate sm:hidden">{wechselt ? '…' : kurz}</span>
         <span className="hidden max-w-36 truncate sm:inline">{wechselt ? t('mandat.wechselt') : name}</span>
       </MenueAusloeser>
       <MenueInhalt align="end" className="w-56">
