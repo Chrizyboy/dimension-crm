@@ -40,7 +40,7 @@ export const EXTERNE_APPS: readonly ExterneApp[] = [
  * Konto wählt man dort). Leads, Akquise und Messe kommen dazu, sobald ihre Halora-Fassung steht.
  */
 export const HALORA_APPS: readonly ExterneApp[] = [
-  { id: 'website', url: 'https://chrizyboy.github.io/halora-website/', kachel: '#1d1d1f' },
+  { id: 'website', url: 'https://chrizyboy.github.io/halora-website/', kachel: '#111111' },
   { id: 'eturnity', url: 'https://eturnity.com/', kachel: 'linear-gradient(145deg,#1b8a7a,#0f5f6e)' },
   { id: 'abaninja', url: 'https://app.abaninja.ch/', kachel: 'linear-gradient(145deg,#e0523f,#b8322a)' },
 ]

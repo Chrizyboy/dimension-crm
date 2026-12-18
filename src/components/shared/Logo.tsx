@@ -16,6 +16,9 @@ const ALT = { de: 'smarte Solaranlagen', fr: 'systèmes solaires intelligents' }
 /** Signet allein (orange Umriss), für Stellen ohne Platz für den Schriftzug, z.B. eingeklappte Seitenleiste. */
 export const SIGNET = './logo/icon-umriss.svg'
 
+/** App-Symbol Halora («h» mit goldenem Punkt), gleich wie `public/icon.svg`. */
+const HALORA_SYMBOL = './halora/icon.svg'
+
 /**
  * Logo der App «Dimension Work» (Chris 31.10.2026: Icon von Entwurf 8, Schrift von Entwurf 1): Signet als
  * oranger Umriss, daneben «DIMENSION WORK» und «by Dimension Solaire». Als Bild, damit die Schrift
@@ -106,11 +109,8 @@ function HaloraLogo({ className, variante }: { className?: string | undefined; v
 export function Signet({ className }: { className?: string | undefined }) {
   const mandant = useMandat((z) => z.aktiv)
   if (mandant === 'halora') {
-    return (
-      <svg viewBox="0 0 40 40" role="img" aria-label="Halora Work" className={cn('text-foreground', className)}>
-        <HaloraRing />
-      </svg>
-    )
+    // Dasselbe Symbol wie die App in Taskleiste, Tab und Handy (Chris 18.12.2026).
+    return <img src={HALORA_SYMBOL} alt="Halora Work" className={className} />
   }
   return <img src={SIGNET} alt="Dimension Work" className={className} />
 }

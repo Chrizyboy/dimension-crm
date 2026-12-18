@@ -73,6 +73,28 @@ selben Website-Server. Darum reicht:
 Eigener Schlüssel (hat Vorrang, braucht ein Supabase-Konto mit Recht auf Secrets):
 `irm https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/scripts/windows/website-anfragen-einrichten.ps1 | iex`.
 
+## Halora (www.halora.ch, Entscheid 0068)
+
+Die Website von Halora Energie läuft auf Cloudflare und schickt jede Anfrage und jede Rechner-Berechnung flach als
+JSON (Auftrag Chris 18.12.2026). Mails an info@halora.ch schickt sie weiterhin selbst.
+
+```
+Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-eingang» → lead_aus_website() im Mandat Halora
+```
+
+- `POST https://<projekt>.supabase.co/functions/v1/website-eingang`, Kopf `Authorization: Bearer <HALORA_WEBSITE_SCHLUESSEL>`.
+  Das Mandat ist immer Halora; ein Mandat im Inhalt zählt nie.
+- Körper: `nummer` (H-…, wird zur Kennung `web:H-…`, Wiederholungen geben keinen zweiten Lead), `eingang`, `name`,
+  `email`, `telefon`, `adresse`, `plz`, `ort`, `leistungen` (Solaranlage/Batterie/Wärmepumpe/Ladestation → Interesse,
+  Weiteres in die Notiz), `kundenart` (Gewerbe → Gebäudeart gewerbe), `erreichbar`, `nachricht` (Kommentar des
+  Kunden), `details`, `seite`, `dateien` (nur die Anzahl kommt in die Notiz). Zuordnung `_shared/halora_eingang.ts`.
+- Ohne Mail und Telefon (reine Berechnung): `200 { ok: true, lead: false, grund: "ohne_kontakt" }`, damit die Website
+  nicht wiederholt. Sonst Antworten wie oben (401 Schlüssel falsch, 503 Secret fehlt, 400 Nummer fehlt).
+- Einrichten (einmal, nach dem Doppelklick «Dimension Work aktualisieren»):
+  `irm https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/scripts/windows/halora-website-einrichten.ps1 | iex`.
+  Setzt das Supabase-Secret und legt Adresse und Schlüssel nacheinander in die Zwischenablage für Cloudflare
+  (Worker `halora-website` › Settings › Variables and Secrets: `CRM_WEBHOOK_URL`, `CRM_WEBHOOK_TOKEN`, Typ Secret).
+
 ## Termin-Link (Kunde bucht die Besichtigung selbst, Entscheid 0052)
 
 ```

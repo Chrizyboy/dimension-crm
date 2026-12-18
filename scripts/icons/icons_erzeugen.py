@@ -12,6 +12,9 @@ Warum ein eigenes Skript statt `tauri icon`:
   kleine Grössen ist der Umriss dicker und die Sonne einfacher, sonst verschwimmt
   der dünne Umriss (16 px Titelleiste).
 
+Seit 18.12.2026 ist das App-Symbol das Halora-«h» (scripts/icons/halora-icons.mjs);
+dieses Skript bleibt für das Dimension-Signet.
+
 Aufruf (aus dem Projektordner): python3 scripts/icons/icons_erzeugen.py
 Braucht Pillow (pip install pillow).
 """

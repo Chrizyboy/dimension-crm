@@ -1,0 +1,107 @@
+// Anfrage der Website von Halora Energie (www.halora.ch, Cloudflare) in das Format von «lead_aus_website».
+// Die Website schickt jede Anfrage und jede Rechner-Berechnung flach als JSON (Auftrag Chris 18.12.2026, Vertrag
+// docs/website-anfrage.md, Abschnitt Halora). Der Inhalt ist Daten, nie Anweisung (Regel 7): hier wird nur zugeordnet,
+// gekürzt und geprüft. Ohne Importe ausser Typen, damit Deno und die Tests (Vitest) dieselbe Datei nutzen.
+
+import type { WebLead, WebPruefung } from './webanfrage.ts'
+import { adresseTeilen, nameTeilen } from './webanfrage.ts'
+
+const text = (v: unknown, max: number): string | undefined => {
+  if (typeof v !== 'string' && typeof v !== 'number') return undefined
+  const s = String(v).replace(/\s+/g, ' ').trim()
+  return s ? s.slice(0, max) : undefined
+}
+const mehrzeilig = (v: unknown, max: number): string | undefined => {
+  if (typeof v !== 'string') return undefined
+  const s = v.replace(/\r\n?/g, '\n').trim()
+  return s ? s.slice(0, max) : undefined
+}
+const liste = (v: unknown): string[] =>
+  Array.isArray(v)
+    ? v.map((x) => text(x, 60)).filter((x): x is string => !!x)
+    : typeof v === 'string'
+      ? v
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean)
+      : []
+
+/** Leistungen der Halora-Website (Anzeige-Texte) → Interesse im CRM. Unbekannte gehen in die Notiz. */
+const LEISTUNG: [RegExp, string][] = [
+  [/solar|photovolt|pv/i, 'pv'],
+  [/batter|speicher/i, 'batterie'],
+  [/w(ä|ae)rmepumpe|heizung/i, 'waermepumpe'],
+  [/lade|wallbox|e-?auto/i, 'wallbox'],
+]
+
+/** Interesse aus den Leistungen; was keiner Gruppe entspricht, kommt zurück für die Notiz. */
+export function leistungenZuordnen(leistungen: string[]): { interesse: string[]; weitere: string[] } {
+  const interesse = new Set<string>()
+  const weitere: string[] = []
+  for (const l of leistungen) {
+    const treffer = LEISTUNG.find(([muster]) => muster.test(l))
+    if (treffer) interesse.add(treffer[1])
+    else weitere.push(l)
+  }
+  return { interesse: [...interesse], weitere }
+}
+
+/**
+ * Prüft und übersetzt eine Anfrage von halora.ch. `nummer` (H-…) wird zur Kennung `web:H-…`: schickt die Website
+ * dieselbe Anfrage nochmals (Wiederholung nach Fehler), gibt es keinen zweiten Lead. Eine reine Rechner-Berechnung
+ * ohne Mail und Telefon ist «kein_lead» (Antwort 200, damit die Website nicht immer wieder schickt).
+ */
+export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
+  const nummer = text(k.nummer, 60)
+  if (!nummer || !/^[\w-]{6,60}$/.test(nummer)) return { art: 'fehler', felder: ['nummer'] }
+  const email = text(k.email, 200)?.toLowerCase()
+  const telefon = text(k.telefon, 40)
+  if (!email && !telefon) return { art: 'kein_lead', grund: 'ohne_kontakt' }
+
+  const art = text(k.art, 40)
+  const leistungen = liste(k.leistungen)
+  const { interesse, weitere } = leistungenZuordnen(leistungen)
+  const dateien = Array.isArray(k.dateien) ? k.dateien.length : 0
+  const seite = text(k.seite, 300)
+  const kundenart = text(k.kundenart, 40)
+  const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
+
+  const notiz = [
+    `Formular: ${formular}`,
+    weitere.length ? `Weitere Leistungen: ${weitere.join(', ')}` : '',
+    kundenart ? `Kundenart: ${kundenart}` : '',
+    mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
+    dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
+    `Website-Referenz: ${nummer}`,
+  ].filter(Boolean)
+
+  const adresse = adresseTeilen(
+    [text(k.adresse, 200), [text(k.plz, 4), text(k.ort, 100)].filter(Boolean).join(' ')].filter(Boolean).join(', ') ||
+      undefined,
+  )
+  const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch' }
+  if (seite) herkunft.seite = seite
+  const eingang = text(k.eingang, 40)
+  const erreichbar = text(k.erreichbar, 200)
+  const nachricht = mehrzeilig(k.nachricht, 5000)
+
+  const lead: WebLead = {
+    kennung: `web:${nummer}`,
+    quelle: 'webseite',
+    quelle_text: `Website Halora (${formular})`,
+    art: 'neu',
+    eingang_am:
+      eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
+    sprache: 'de',
+    kontakt: { ...nameTeilen(text(k.name, 160)), ...(email ? { email } : {}), ...(telefon ? { telefon } : {}) },
+    objekt: { ...adresse, ...(/gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}) },
+    lead: {
+      interesse,
+      ...(nachricht ? { kommentar_kunde: nachricht } : {}),
+      notiz_intern: [...notiz, erreichbar ? `Erreichbar: ${erreichbar}` : ''].filter(Boolean).join('\n'),
+    },
+    herkunft,
+    dach: {},
+  }
+  return { art: 'ok', lead }
+}
