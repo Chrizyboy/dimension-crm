@@ -30,7 +30,7 @@ import type { Dossier } from '../types'
 const EMPF_TON = { machen: 'ok', beobachten: 'warnung', nicht: 'neutral' } as const
 
 /**
- * Ausschreibungen wie im alten CRM V234 (Entscheid 0067): Kacheln, Filter nach Stand, Empfehlung und Kanton,
+ * Ausschreibungen wie im alten CRM V234 (Entscheid 0068): Kacheln, Filter nach Stand, Empfehlung und Kanton,
  * darunter die Treffer nach Monitor-Tag. Ein Klick öffnet die Akte; dort wird entschieden.
  */
 export function MonitorListe({

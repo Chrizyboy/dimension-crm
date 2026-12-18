@@ -68,7 +68,7 @@ export default function Papierkorb() {
             setSuche(e.target.value)
           }}
         />
-        {/* Bereiche als Knöpfe mit Zahl wie V234 (Lead 3 · Offerte Bulle 1 …), Entscheid 0067. */}
+        {/* Bereiche als Knöpfe mit Zahl wie V234 (Lead 3 · Offerte Bulle 1 …), Entscheid 0068. */}
         <Filterchips
           beschriftung={t('protokoll.bereich')}
           optionen={arten.map((x) => ({

@@ -41,7 +41,7 @@ function trifft(f: ServiceFall, filter: Schnellfilter, ich: string | null): bool
 }
 
 /**
- * Aftersales wie V234 (Chris 03.12.2026, Entscheid 0067): Liste aller Fälle mit Suche, Filtern nach Stand und
+ * Aftersales wie V234 (Chris 03.12.2026, Entscheid 0068): Liste aller Fälle mit Suche, Filtern nach Stand und
  * Kategorie und Zuständig. Board, Kennzahlen und Schnellfilter sind nur ausgeblendet (`SERVICE_BOARD`).
  * Erledigte bleiben 14 Tage sichtbar.
  */

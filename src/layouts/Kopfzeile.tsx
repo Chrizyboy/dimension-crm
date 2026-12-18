@@ -28,7 +28,7 @@ import {
   MenueTitel,
   MenueTrenner,
 } from '@/components/ui/menue'
-import { Logo, SIGNET } from '@/components/shared/Logo'
+import { Logo, Signet } from '@/components/shared/Logo'
 import { kurzzeichenVon } from '@/lib/kurzzeichen'
 import { darfModul } from '@/lib/rechte'
 import { kuerzelText } from '@/lib/tastenkuerzel'
@@ -40,6 +40,7 @@ import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi, type Darstellung } from '@/stores/ui'
 import { UpdateKnopf } from './Aktualisierung'
 import { Glocke } from './Benachrichtigungen'
+import { MandatKnopf } from './MandatKnopf'
 import { useAnsicht } from './AnsichtKnopf'
 import { useFenster } from './FensterKnoepfe'
 import { useHilfe } from './HilfeKnopf'
@@ -64,7 +65,7 @@ export function Kopfzeile() {
     // Ohne eigene Fläche: Suche und runde Glas-Knöpfe stehen direkt auf dem Farbverlauf (V234).
     <header className="flex h-14 shrink-0 items-center gap-2 px-3 pt-2 sm:px-6 md:h-[72px] md:pt-3.5">
       {/* Am Handy fehlt die Seitenleiste mit dem Logo, deshalb hier das Zeichen. */}
-      {einfach ? <Logo kurz className="h-7" /> : <img src={SIGNET} alt="Dimension Work" className="size-7 md:hidden" />}
+      {einfach ? <Logo kurz className="h-7" /> : <Signet className="size-7 md:hidden" />}
 
       {!einfach && (
         <button
@@ -83,6 +84,8 @@ export function Kopfzeile() {
       )}
 
       <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+        {/* Dimension Solaire / Halora, nur wer in beiden arbeitet (Chris 15.12.2026). */}
+        <MandatKnopf />
         {!einfach && ich && darfModul(assistentMeta, ich) && (
           <button
             type="button"

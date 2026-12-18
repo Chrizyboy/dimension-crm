@@ -151,6 +151,60 @@
   --akzent-schatten: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 20px -8px rgb(255 159 46 / 0.45);
 }
 
+/*
+ * Mandat Halora Energie (Chris 15.12.2026, Entscheid 0068): CI der Website halora.ch, Schwarz mit Gold
+ * (#e8a317), ruhige helle Flächen. Gilt, sobald <html data-mandant="halora"> gesetzt ist (src/lib/mandat.ts).
+ * Nur die Marken-Tokens wechseln; Zustände (ok/warn/bad) bleiben gleich, damit Meldungen überall gleich aussehen.
+ */
+[data-mandant='halora'] {
+  --sun: #e8a317;
+  --navy: #1d1d1f;
+  --background: #f5f5f7;
+  --foreground: #111113;
+  --muted-foreground: #4a4a4f;
+  --primary: #1d1d1f;
+  --primary-hover: #000000;
+  --primary-foreground: #ffffff;
+  --accent: #e8a317;
+  --accent-foreground: #1a1200;
+  --accent-soft: #fff5dc;
+  --accent-ink: #6b4a00;
+  --ring: #e8a317;
+  --reihe-2: #a86f00;
+  --sidebar: rgb(17 17 19 / 0.92);
+  --sidebar-foreground: #dcdce0;
+  --sidebar-active: rgb(232 163 23 / 0.2);
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-muted: #a9a9b0;
+  --sidebar-border: rgb(255 255 255 / 0.1);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.12);
+  --wand:
+    radial-gradient(1100px 760px at -6% -12%, rgb(232 163 23 / 0.22), transparent 62%),
+    radial-gradient(900px 720px at 104% -6%, rgb(200 200 210 / 0.35), transparent 60%),
+    radial-gradient(1000px 820px at 70% 112%, rgb(232 163 23 / 0.1), transparent 62%),
+    linear-gradient(170deg, #f7f7f9 0%, #ececf0 100%);
+  --glas-schatten:
+    var(--glas-kante), 0 0 0 0.5px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 26px -14px rgb(0 0 0 / 0.2);
+  --akzent-verlauf: linear-gradient(180deg, #f2b636 0%, #e19a0c 100%);
+  --akzent-schatten: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 20px -8px rgb(225 154 12 / 0.6);
+}
+[data-mandant='halora'].dark {
+  --primary: #e8a317;
+  --primary-hover: #f2b636;
+  --primary-foreground: #1a1200;
+  --accent: #e8a317;
+  --accent-foreground: #1a1200;
+  --accent-soft: #3a2c10;
+  --accent-ink: #ffd47a;
+  --ring: #f2b636;
+  --sidebar-active: rgb(232 163 23 / 0.18);
+  --wand:
+    radial-gradient(1100px 760px at -6% -12%, rgb(232 163 23 / 0.14), transparent 62%),
+    radial-gradient(900px 720px at 104% -6%, rgb(120 120 130 / 0.14), transparent 60%),
+    linear-gradient(170deg, #0d0d0f 0%, #050506 100%);
+  --akzent-verlauf: linear-gradient(180deg, #f2b636 0%, #e19a0c 100%);
+}
+
 @theme inline {
   --color-sun: var(--sun);
   --color-navy: var(--navy);

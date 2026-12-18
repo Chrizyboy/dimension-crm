@@ -13736,5 +13736,40 @@
       "vk": "VK"
     },
     "weitereNummern": "Weitere Nummern"
+  },
+  "mandat": {
+    "titel": "Mandat",
+    "wechseln": "Mandat wechseln",
+    "wechselt": "Wechselt …",
+    "aktiv": "aktiv",
+    "verschieben": "Zu {{name}} verschieben",
+    "verschiebenFrage": "{{kunde}} mit dem ganzen Auftrag (Lead, Offerte, Projekt, Rechnungen, Service) und allem, was daran hängt, zu {{name}} verschieben? Danach ist es nur noch im Mandat {{name}} sichtbar.",
+    "verschoben": "{{kunde}} ist jetzt bei {{name}} ({{anzahl}} Datensätze).",
+    "verschiebenKnopf": "Verschieben",
+    "probeFehler": "Konnte nicht prüfen, was mitkommt.",
+    "kommtMit": "Kommt mit:",
+    "kopie": "{{namen}} hat hier noch andere Aufträge und bleibt darum auch hier; bei {{name}} entsteht eine Kopie.",
+    "zeile": {
+      "kontakte_one": "Kunde",
+      "kontakte_other": "{{count}} Kunden",
+      "objekte_one": "Gebäude",
+      "objekte_other": "{{count}} Gebäude",
+      "verkaufschancen_one": "1 Lead",
+      "verkaufschancen_other": "{{count}} Leads",
+      "offerten_one": "1 Offerte",
+      "offerten_other": "{{count}} Offerten",
+      "werkvertraege_one": "1 Werkvertrag",
+      "werkvertraege_other": "{{count}} Werkverträge",
+      "projekte_one": "1 Projekt",
+      "projekte_other": "{{count}} Projekte",
+      "rechnungen_one": "1 Rechnung",
+      "rechnungen_other": "{{count}} Rechnungen",
+      "service_faelle_one": "1 Service-Fall",
+      "service_faelle_other": "{{count}} Service-Fälle",
+      "anlagen_one": "1 Anlage",
+      "anlagen_other": "{{count}} Anlagen",
+      "weitere_one": "1 weiterer Eintrag (Aufgabe, Dokument, Verlauf …)",
+      "weitere_other": "{{count}} weitere Einträge (Aufgaben, Dokumente, Verlauf …)"
+    }
   }
 }

@@ -27,7 +27,7 @@ export const RECHNUNG_FILTER = [
 export type RechnungFilter = (typeof RECHNUNG_FILTER)[number]
 
 /**
- * Filter wie im alten CRM V234 (Entscheid 0067): Geplant (Entwürfe) · Gestellt (offen) · Überfällig · Bezahlt;
+ * Filter wie im alten CRM V234 (Entscheid 0068): Geplant (Entwürfe) · Gestellt (offen) · Überfällig · Bezahlt;
  * nichts gewählt = alle. Gemahnt, nicht versendet und Mahnsperre sind nur ausgeblendet.
  */
 export const RECHNUNG_FILTER_V234: readonly RechnungFilter[] = ['entwuerfe', 'offen', 'ueberfaellig', 'bezahlt']

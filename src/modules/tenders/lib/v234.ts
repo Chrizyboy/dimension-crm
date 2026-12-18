@@ -1,7 +1,7 @@
 import type { Dossier, DossierStatus } from '../types'
 
 /**
- * Ausschreibungen wie im alten CRM V234 (Chris 03.12.2026, Entscheid 0067): eine Tagesliste mit Filtern
+ * Ausschreibungen wie im alten CRM V234 (Chris 03.12.2026, Entscheid 0068): eine Tagesliste mit Filtern
  * «Offen · Ja · Entschieden · Alle» und Empfehlung «Machen · Beobachten · Nicht machen». Hier steht, wie die
  * Stände des neuen Monitors auf diese Begriffe abgebildet werden.
  */

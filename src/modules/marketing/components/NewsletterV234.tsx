@@ -30,7 +30,7 @@ function useSegmentText() {
 }
 
 /**
- * Newsletter wie V234 (Entscheid 0067): Kennzahlen, «Zu erledigen», Segmente mit «Newsletter an dieses Segment»
+ * Newsletter wie V234 (Entscheid 0068): Kennzahlen, «Zu erledigen», Segmente mit «Newsletter an dieses Segment»
  * und die Liste mit Öffnen / Als Vorlage verwenden / Entwurf löschen. Gezählt wird jede Mail-Adresse einmal.
  */
 export function NewsletterV234({ onAnsicht }: { onAnsicht: (a: Ansicht) => void }) {

@@ -1,7 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { Bug, ChevronRight, PanelLeftClose, PanelLeftOpen, Settings } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { Logo, SIGNET } from '@/components/shared/Logo'
+import { Logo, Signet } from '@/components/shared/Logo'
 import { ModulIcon } from '@/components/shared/ModulIcon'
 import { Tooltip } from '@/components/ui/tooltip'
 import { useSichtbareModule } from '@/hooks/useSichtbareModule'
@@ -99,7 +99,7 @@ export function Seitenleiste({ imMenue = false, onNavigiert }: { imMenue?: boole
         )}
       >
         {eingeklappt ? (
-          <img src={SIGNET} alt="Dimension Work" className="size-7" />
+          <Signet className="text-sidebar-active-foreground size-7" />
         ) : (
           <Logo variante="aufDunkel" kurz className="h-7" />
         )}

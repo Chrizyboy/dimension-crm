@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-08
+stand: 2026-12-16
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -112,6 +112,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 16.12.2026: In der Projekt-Akte **Zu Halora Energie verschieben** (im Menü **⋯**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Haben angenommene Offerten noch keinen Auftrag, zeigt die **Bauplanung** oben einen Hinweis mit **Als Aufträge übernehmen**: anhaken, dann **Als Auftrag übernehmen** (läuft noch, kommt in die Bauplanung und reserviert im Lager) oder **Schon gebaut** (kommt als abgeschlossen). Ohne Zahlungsplan und Werkvertrag. In der Projekt-Akte oben neu **Greiferzettel**.
 - 03.12.2026: Reiter wie im alten CRM: **Bauplanung**, **Zeitplanung**, **Bewilligungen**. Meine Woche und Alle Projekte sind ausgeblendet.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-16
 rollen: projektleitung, innendienst, montage, geschaeftsleitung
 ---
 
@@ -93,6 +93,7 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 
 ## Nouveautés {#neu}
 
+- 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la liste des cas avec les colonnes N°, Client, Sujet, Catégorie, Priorité, Responsable, Rendez-vous, État. Filtrer par état, catégorie et personne (en haut à droite **Toutes les personnes**). Les installations s’ouvrent depuis le cas ou Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Service & garantie » s’appelle de nouveau **Après-vente**, sous Réalisation, comme dans l’ancien CRM.

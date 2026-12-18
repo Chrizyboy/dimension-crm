@@ -1,8 +1,11 @@
 import { ArrowLeft, Plus } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KiKnopf } from '@/components/shared/ki/KiKnopf'
 import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { MandatVerschiebenDialog } from '@/components/shared/mandat/MandatVerschieben'
+import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { formatKundennummer } from '@/lib/kontakt'
@@ -54,6 +57,9 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
   const finanzen = hatRecht(ich, 'finanzen')
   // Doppelte zusammenführen nur Administration (Entscheid 0045); die Datenbank prüft es noch einmal.
   const admin = Boolean(ich?.rechte.includes('admin'))
+  // Ins andere Mandat (z. B. Komani zu Halora) nur Administration, die in beiden Mandaten arbeitet.
+  const mandatZiel = useMandatZiel()
+  const [verschiebenOffen, setVerschiebenOffen] = useState(false)
 
   if (kopf.isError || akte.isError || nach.isError) {
     return (
@@ -114,7 +120,27 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
                 }
               : undefined
           }
+          mandatZiel={mandatZiel?.name}
+          onMandatVerschieben={
+            mandatZiel
+              ? () => {
+                  setVerschiebenOffen(true)
+                }
+              : undefined
+          }
         />
+        {verschiebenOffen && mandatZiel && (
+          <MandatVerschiebenDialog
+            tabelle="kontakte"
+            id={k.id}
+            name={k.name}
+            ziel={mandatZiel}
+            onSchliessen={() => {
+              setVerschiebenOffen(false)
+            }}
+            onFertig={onZurueck}
+          />
+        )}
       </div>
 
       {n ? <AkteZahlenLeiste z={akteZahlen(a, n, heute)} finanzen={finanzen} /> : <Skelett className="h-16 w-full" />}

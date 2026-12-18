@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2026-12-16
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -112,6 +112,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.
 - 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.
 - 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.

@@ -20,7 +20,7 @@ const LISTEN: { id: 'geplant' | 'entwuerfe' | 'vergangen'; status: PostStatus[] 
 const VERGANGENE = 10
 
 /**
- * Social Media wie V234 (Entscheid 0067): links «Beitrag erstellen» direkt auf der Seite (Worüber, Anlage, Kanäle,
+ * Social Media wie V234 (Entscheid 0068): links «Beitrag erstellen» direkt auf der Seite (Worüber, Anlage, Kanäle,
  * Sprache, Texte, Bild, Einplanen), rechts Geplant, Entwürfe und Vergangene. Ein Klick lädt den Beitrag links.
  * Veröffentlicht wird weiter nur nach Freigabe (Regel 6).
  */

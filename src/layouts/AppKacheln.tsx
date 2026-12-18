@@ -1,9 +1,10 @@
 import { Funnel, Gift, House, Receipt, Target, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { SIGNET } from '@/components/shared/Logo'
+import { Signet } from '@/components/shared/Logo'
 import { Tooltip } from '@/components/ui/tooltip'
-import { EXTERNE_APPS, type ExterneApp } from '@/lib/apps'
+import { appsFuer, type ExterneApp } from '@/lib/apps'
 import { cn } from '@/lib/utils'
+import { useMandat } from '@/stores/mandat'
 
 const ICONS: Record<Exclude<ExterneApp['id'], 'website'>, LucideIcon> = {
   eturnity: House,
@@ -20,13 +21,14 @@ const ICONS: Record<Exclude<ExterneApp['id'], 'website'>, LucideIcon> = {
  */
 export function AppKacheln({ eingeklappt }: { eingeklappt: boolean }) {
   const { t } = useTranslation()
+  const mandant = useMandat((z) => z.aktiv)
   return (
     <div className={cn('flex flex-col gap-1.5', eingeklappt ? 'items-center' : 'px-1')}>
       {!eingeklappt && (
         <p className="text-sidebar-muted px-2 text-xs font-bold tracking-[0.07em] uppercase">{t('apps.titel')}</p>
       )}
       <ul className={cn(eingeklappt ? 'flex flex-col items-center gap-1' : 'flex justify-between px-1.5')}>
-        {EXTERNE_APPS.map((app) => {
+        {appsFuer(mandant).map((app) => {
           const Icon = app.id === 'website' ? null : ICONS[app.id]
           const name = t(`apps.${app.id}`)
           const kachel = (
@@ -42,7 +44,7 @@ export function AppKacheln({ eingeklappt }: { eingeklappt: boolean }) {
                 style={{ background: app.kachel }}
                 className="flex size-7 items-center justify-center rounded-lg text-white shadow-[0_1px_2px_rgb(0_0_0/0.12),inset_0_0_0_1px_rgb(255_255_255/0.18)] transition-transform group-hover/app:-translate-y-px"
               >
-                {Icon ? <Icon className="size-4" strokeWidth={2} /> : <img src={SIGNET} alt="" className="size-5" />}
+                {Icon ? <Icon className="size-4" strokeWidth={2} /> : <Signet className="size-5 text-white" />}
               </span>
             </a>
           )

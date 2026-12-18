@@ -8,19 +8,18 @@
 import { antwort, CORS, fehlerAntwort } from '../_shared/antwort.ts'
 import { dienst } from '../_shared/datenbank.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
-import { gleich, terminAnfrage } from '../_shared/termin_link.ts'
-import { websiteSchluessel } from '../_shared/umgebung.ts'
+import { terminAnfrage } from '../_shared/termin_link.ts'
+import { websiteMandant, websiteSchluessel } from '../_shared/umgebung.ts'
 
 declare const Deno: { serve(h: (req: Request) => Promise<Response>): unknown }
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
   if (req.method !== 'POST') return antwort(405, { ok: false, fehler: 'methode' })
-  const schluessel = websiteSchluessel()
-  if (!schluessel) return antwort(503, { ok: false, fehler: 'nicht_eingerichtet' })
-  if (!gleich(req.headers.get('x-anfrage-schluessel') ?? '', schluessel)) {
-    return antwort(401, { ok: false, fehler: 'schluessel' })
-  }
+  // Beide Websites dürfen; der Termin-Link selbst gehört schon zu einem Lead (und damit zu dessen Mandat).
+  const mandant = websiteMandant(req.headers.get('x-anfrage-schluessel') ?? '', websiteSchluessel())
+  if (mandant === 'nicht_eingerichtet') return antwort(503, { ok: false, fehler: 'nicht_eingerichtet' })
+  if (!mandant) return antwort(401, { ok: false, fehler: 'schluessel' })
   if (Number(req.headers.get('content-length') ?? 0) > 8_000) return antwort(413, { ok: false, fehler: 'zu_gross' })
   try {
     const a = terminAnfrage(await koerperLesen(req).catch(() => ({})))

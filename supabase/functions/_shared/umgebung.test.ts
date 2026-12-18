@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 
-import { websiteSchluessel } from './umgebung.ts'
+import { websiteMandant, websiteSchluessel } from './umgebung.ts'
 
 describe('websiteSchluessel', () => {
   afterEach(() => {
@@ -22,5 +22,24 @@ describe('websiteSchluessel', () => {
 
   it('ohne beide nicht eingerichtet', () => {
     expect(websiteSchluessel()).toBeUndefined()
+  })
+})
+
+describe('websiteMandant', () => {
+  afterEach(() => {
+    delete process.env.HALORA_WEBSITE_SCHLUESSEL
+  })
+
+  it('Schlüssel der Halora-Website führt ins Mandat Halora', () => {
+    process.env.HALORA_WEBSITE_SCHLUESSEL = 'h'
+    expect(websiteMandant('h', 'd')).toBe('halora')
+    expect(websiteMandant('d', 'd')).toBe('dimension')
+    expect(websiteMandant('x', 'd')).toBeNull()
+  })
+
+  it('ohne Halora-Schlüssel wie bisher', () => {
+    expect(websiteMandant('d', 'd')).toBe('dimension')
+    expect(websiteMandant('h', 'd')).toBeNull()
+    expect(websiteMandant('d', undefined)).toBe('nicht_eingerichtet')
   })
 })
