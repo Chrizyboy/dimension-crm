@@ -3,7 +3,7 @@
 -- Abwesenheiten gehören der Person und sind in beiden Mandaten gleich.
 -- Ausführen: npm run db:test
 begin;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000bd01', 'mv-chris@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -109,6 +109,23 @@ select is((select e from jsonb_array_elements(public.zeiterfassung(2026, '2026-1
 select is((select count(*)::int from public.abwesenheiten where id = '00000000-0000-0000-0000-00000000be21'), 1,
   'Ferien aus Dimension sind in Halora sichtbar');
 reset role;
+
+-- Sammel-Umzug (Deutschschweiz, 18.12.2026): viele Akten in einem Durchgang, ohne Person (SQL-Editor)
+select set_config('request.jwt.claims', '', true);
+insert into public.kontakte (id, vorname, nachname) values
+  ('00000000-0000-0000-0000-00000000bf01', 'Anna', 'Sammel'), ('00000000-0000-0000-0000-00000000bf02', 'Beat', 'Sammel');
+insert into public.verkaufschancen (id, kontakt_id) values
+  ('00000000-0000-0000-0000-00000000bf11', '00000000-0000-0000-0000-00000000bf01'),
+  ('00000000-0000-0000-0000-00000000bf12', '00000000-0000-0000-0000-00000000bf02');
+create temp table if not exists mandat_wahl (tabelle text, id uuid, primary key (tabelle, id)) on commit drop;
+truncate mandat_wahl;
+insert into mandat_wahl values ('verkaufschancen', '00000000-0000-0000-0000-00000000bf11'),
+  ('verkaufschancen', '00000000-0000-0000-0000-00000000bf12');
+select is((intern.mandat_verschieben_menge('dimension', 'halora') -> 'zaehler' ->> 'kontakte')::int, 2,
+  'Sammel-Umzug nimmt beide Kunden mit');
+select is((select count(*)::int from public.verkaufschancen
+            where id in ('00000000-0000-0000-0000-00000000bf11', '00000000-0000-0000-0000-00000000bf12') and mandant = 'halora'),
+  2, 'beide Leads bei Halora');
 
 select * from finish();
 rollback;
