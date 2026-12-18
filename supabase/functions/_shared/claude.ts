@@ -113,7 +113,7 @@ interface RohAntwort {
     cache_creation_input_tokens?: number
     server_tool_use?: { web_search_requests?: number }
   }
-  error?: { type?: string }
+  error?: { type?: string; message?: string }
 }
 
 /** Verbrauch aus der Antwort (fehlende Felder = 0). */
@@ -187,7 +187,12 @@ export async function frageClaude(a: KiAnfrage): Promise<KiAntwort> {
               ? 'ki_zu_gross'
               : res.status >= 500
                 ? 'ki_dienst'
-                : 'ki_anfrage'
+                : /credit balance|spend limit|usage limit/i.test(r.error?.message ?? '')
+                  ? 'ki_guthaben'
+                  : 'ki_anfrage'
+      // Grund der Ablehnung ins Protokoll der Function (nur Typ und Meldung der API, nie Inhalte der Anfrage),
+      // sonst ist ein 400/404 in der App nicht zu klären.
+      console.error(`Claude ${res.status} ${typ}: ${(r.error?.message ?? '').slice(0, 300)} (Modell ${a.modell})`)
       throw new DienstFehler(code, res.status, `Claude ${res.status}`)
     }
     summe = plus(summe, nutzungAus(r))

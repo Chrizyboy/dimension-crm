@@ -3569,6 +3569,7 @@
       "ki_ueberlastet": "Die KI ist gerade überlastet. Bitte in einer Minute nochmals versuchen.",
       "ki_zu_gross": "Zu viel Inhalt für die KI (Dateien zu gross).",
       "ki_dienst": "Der KI-Dienst antwortet nicht. Bitte später nochmals versuchen.",
+      "ki_guthaben": "Das Guthaben oder Ausgabenlimit für die KI ist aufgebraucht. Bitte die Administration informieren (Claude Console › Billing).",
       "ki_anfrage": "Die KI konnte die Anfrage nicht verarbeiten.",
       "ki_abgelehnt": "Die KI hat diese Anfrage abgelehnt.",
       "ki_zu_lang": "Die Antwort der KI wurde zu lang. Bitte den Wunsch kürzer fassen.",

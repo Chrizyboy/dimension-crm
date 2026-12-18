@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Dimension Work",
+        "title": "Halora Work",
         "width": 1440,
         "height": 900,
         "minWidth": 1024,
@@ -40,7 +40,8 @@
       "nsis": {
         "languages": ["German", "French"],
         "displayLanguageSelector": true,
-        "installMode": "currentUser"
+        "installMode": "currentUser",
+        "installerHooks": "./windows/halora-name.nsh"
       }
     }
   },

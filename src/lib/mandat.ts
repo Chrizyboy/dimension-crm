@@ -7,8 +7,8 @@ export type Mandant = 'dimension' | 'halora'
 
 const MERKER = 'dimension-work.mandant'
 
-/** Titel im Fenster und in der Taskleiste je Mandat. */
-export const FENSTERTITEL: Record<Mandant, string> = { dimension: 'Dimension Work', halora: 'Halora Work' }
+/** Titel im Fenster und in der Taskleiste: für alle «Halora Work», auch im Mandat Dimension (Chris 18.12.2026). */
+export const FENSTERTITEL: Record<Mandant, string> = { dimension: 'Halora Work', halora: 'Halora Work' }
 
 /** Liest einen Wert aus der Datenbank als Mandat; Unbekanntes gilt als Dimension Solaire. */
 export function alsMandant(wert: unknown): Mandant {

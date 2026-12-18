@@ -2,6 +2,8 @@ import { cn } from '@/lib/utils'
 import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 
+import { HALORA_BUCHSTABEN, HALORA_RING, HALORA_VIEWBOX } from './haloraSchriftzug'
+
 interface LogoProps {
   className?: string
   /** «auto» folgt Hell/Dunkel; «aufDunkel» immer helle Schrift, z.B. auf der marineblauen Seitenleiste. */
@@ -49,19 +51,10 @@ export function Logo({ className, variante = 'auto', kurz = false }: LogoProps) 
   )
 }
 
-/** Ring mit goldenem Punkt: das «o» im Logo von Halora Energie (Website halora.ch). Farben aus den Tokens. */
-function HaloraRing({ x = 0, y = 0, r = 16 }: { x?: number; y?: number; r?: number }) {
-  return (
-    <>
-      <circle cx={x + 20} cy={y + 20} r={r} fill="none" stroke="currentColor" strokeWidth={r * 0.34} />
-      <circle cx={x + 20} cy={y + 20} r={r * 0.41} fill="var(--accent)" />
-    </>
-  )
-}
-
 /**
- * Schriftzug «hal◉ra» von Halora Energie (Mandat Halora, Entscheid 0068). Als SVG mit Systemschrift wie auf der
- * Website; textLength hält die Breite fest, damit das Logo in jeder Schrift gleich aussieht.
+ * Schriftzug «hal◉ra» von Halora Energie (Mandat Halora, Entscheid 0068), genau wie auf halora.ch: Buchstaben als
+ * Pfade aus der Schrift der Website, Ring mit goldenem Punkt. Schrift und Ring in der Textfarbe (auf der dunklen
+ * Seitenleiste hell), der Punkt in Gold.
  */
 function HaloraLogo({ className, variante }: { className?: string | undefined; variante: 'auto' | 'aufDunkel' }) {
   return (
@@ -74,32 +67,12 @@ function HaloraLogo({ className, variante }: { className?: string | undefined; v
         className,
       )}
     >
-      <svg viewBox="0 0 132 40" className="h-full w-auto" aria-hidden="true">
-        <text
-          x="0"
-          y="31"
-          fontSize="36"
-          fontWeight="700"
-          fill="currentColor"
-          textLength="50"
-          lengthAdjust="spacingAndGlyphs"
-          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}
-        >
-          hal
-        </text>
-        <HaloraRing x={47} y={3} r={13} />
-        <text
-          x="86"
-          y="31"
-          fontSize="36"
-          fontWeight="700"
-          fill="currentColor"
-          textLength="36"
-          lengthAdjust="spacingAndGlyphs"
-          style={{ fontFamily: 'var(--font-display)', letterSpacing: '-0.02em' }}
-        >
-          ra
-        </text>
+      <svg viewBox={HALORA_VIEWBOX} className="h-full w-auto" aria-hidden="true">
+        <path fill="currentColor" d={HALORA_BUCHSTABEN} />
+        <g transform={HALORA_RING}>
+          <circle cx="20" cy="20" r="16" fill="none" stroke="currentColor" strokeWidth="5.5" />
+          <circle cx="20" cy="20" r="6.5" fill="var(--accent)" />
+        </g>
       </svg>
     </span>
   )
