@@ -3569,6 +3569,7 @@
       "ki_ueberlastet": "L’IA est surchargée. Merci de réessayer dans une minute.",
       "ki_zu_gross": "Trop de contenu pour l’IA (fichiers trop gros).",
       "ki_dienst": "Le service IA ne répond pas. Merci de réessayer plus tard.",
+      "ki_guthaben": "Le crédit ou la limite de dépenses de l’IA est épuisé. Merci d’informer l’administration (Claude Console › Billing).",
       "ki_anfrage": "L’IA n’a pas pu traiter la demande.",
       "ki_abgelehnt": "L’IA a refusé cette demande.",
       "ki_zu_lang": "La réponse de l’IA était trop longue. Merci de formuler le souhait plus brièvement.",

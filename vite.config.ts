@@ -54,8 +54,8 @@ export default defineConfig({
       // durch die App ersetzen, sonst sieht man dort nach einem Besuch der Web-App nur noch das CRM.
       workbox: { navigateFallbackDenylist: [/\/download(\/|$)/] },
       manifest: {
-        name: 'Dimension Work',
-        short_name: 'Dimension',
+        name: 'Halora Work',
+        short_name: 'Halora Work',
         description: 'CRM und ERP für Dimension Solaire',
         lang: 'de-CH',
         theme_color: '#02224F',

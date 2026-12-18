@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.37
+
+- Die App heisst jetzt «Halora Work»: im Fenster, in der Taskleiste, im Startmenü und auf dem Desktop.
+- Das Halora-Logo in der Seitenleiste sieht genau aus wie auf halora.ch.
+- Ist das KI-Guthaben aufgebraucht, sagt die App das jetzt deutlich.
+
 ## 1.3.36
 
 - Neues App-Symbol für alle: das Halora-«h» mit goldenem Punkt wie auf der Halora-Website, in Taskleiste, Desktop, Browser-Tab und Handy-App.
