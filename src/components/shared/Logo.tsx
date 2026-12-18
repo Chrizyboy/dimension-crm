@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils'
+import { SYMBOLE } from '@/lib/mandat'
 import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 
@@ -106,11 +107,8 @@ function HaloraLogo({ className, variante }: { className?: string | undefined; v
 export function Signet({ className }: { className?: string | undefined }) {
   const mandant = useMandat((z) => z.aktiv)
   if (mandant === 'halora') {
-    return (
-      <svg viewBox="0 0 40 40" role="img" aria-label="Halora Work" className={cn('text-foreground', className)}>
-        <HaloraRing />
-      </svg>
-    )
+    // Dasselbe Symbol wie im Browser-Tab und in der Taskleiste (Chris 18.12.2026).
+    return <img src={SYMBOLE.halora.tab} alt="Halora Work" className={className} />
   }
   return <img src={SIGNET} alt="Dimension Work" className={className} />
 }

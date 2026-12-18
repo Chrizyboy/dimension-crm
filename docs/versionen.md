@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.36
+
+- Halora mit eigenem Symbol: im Browser-Tab, in der Taskleiste und oben links dasselbe «h» mit goldenem Punkt wie auf der Halora-Website.
+
 ## 1.3.35
 
 - Zweites Mandat Halora Energie: oben rechts zwischen Dimension Solaire und Halora umschalten. Halora startet leer, im eigenen Logo und in eigenen Farben.
