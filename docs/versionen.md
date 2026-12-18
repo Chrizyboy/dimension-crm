@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.38
+
+- Am Handy steht beim Umschalter oben jetzt «Halora» oder «Dimension», nicht nur ein Symbol.
+- Fahrzeuge gehören einem Mandat: Bei Halora Energie stehen nur Kia EV9 und Cupra Tavascan, alle anderen bei Dimension Solaire.
+
 ## 1.3.37
 
 - Die App heisst jetzt «Halora Work»: im Fenster, in der Taskleiste, im Startmenü und auf dem Desktop.

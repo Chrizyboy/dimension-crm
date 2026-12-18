@@ -2,7 +2,7 @@
 -- Server-Funktionen; Neues erbt das Mandat; Kunden lassen sich mit allem verschieben.
 -- Ausführen: npm run db:test
 begin;
-select plan(20);
+select plan(21);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-00000000ab01', 'md-chris@test.local'),
@@ -95,6 +95,9 @@ select ok((select count(*) from pg_class c join pg_namespace n on n.oid = c.reln
             where n.nspname = 'public' and c.relname = any (intern.mandatstabellen())
               and not exists (select 1 from pg_policies p where p.tablename = c.relname and p.policyname = 'mandat')) = 0,
   'jede Mandatstabelle hat die Mandats-Regel');
+
+-- Fahrzeuge je Mandat (Chris 18.12.2026: Halora behält nur EV9 und Cupra).
+select ok(intern.ist_mandatstabelle('fahrzeuge'), 'Fahrzeuge gehören einem Mandat');
 
 select * from finish();
 rollback;
