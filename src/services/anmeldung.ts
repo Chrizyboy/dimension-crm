@@ -1,5 +1,6 @@
 import type { MeineAnmeldung } from '@/types/anmeldung'
 import type { Sprache } from '@/types/modul'
+import type { Darstellung } from '@/stores/ui'
 import { supabase } from './supabase'
 
 /** Fehlerarten, die die Anmeldeseite verständlich anzeigt. */
@@ -140,6 +141,16 @@ export async function ladeMeineAnmeldung(): Promise<MeineAnmeldung | null> {
 export async function speichereMeineSprache(sprache: Sprache): Promise<void> {
   if (!supabase) return
   const { error } = await supabase.rpc('aendere_mein_konto', { p_profil: {}, p_sprache: sprache })
+  if (error) throw error
+}
+
+/**
+ * Speichert Hell/Dunkel/System im Profil der Person. So gilt die Wahl auf jedem Gerät (PC, Handy, Web),
+ * auf dem sie sich anmeldet, und nicht nur im Browser, in dem sie umgeschaltet hat.
+ */
+export async function speichereMeineDarstellung(darstellung: Darstellung): Promise<void> {
+  if (!supabase) return
+  const { error } = await supabase.rpc('aendere_mein_konto', { p_profil: {}, p_darstellung: darstellung })
   if (error) throw error
 }
 

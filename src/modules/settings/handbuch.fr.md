@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-23
 rollen: administration
 ---
 
@@ -139,6 +139,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 
 ## Nouveautés {#neu}
 
+- 23.12.2026 : **Clair** ou **Sombre**, chaque personne choisit dans [Mon compte](/konto) sous **Affichage** ou en haut dans le menu de l’image. Le choix vaut pour cette personne sur PC et mobile et reste au prochain démarrage.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Mon compte**, **Journal des modifications**, **Sauvegarde**, **Helpdesk**, **Corbeille**. Les paramètres de l’entreprise sont sous Mon compte dans la liste à gauche ; les automatisations sous **Automatisations**. Dans la **Corbeille**, filtre avec les boutons par domaine (avec le nombre).
 - 01.12.2026 : La sauvegarde lit les grandes tables par parties et fonctionne à nouveau. En cas d’échec, une seule cloche au lieu d’une nouvelle toutes les 5 minutes ; nouvel essai après 30 minutes.
 - 27.11.2026 : **Saisir un départ** sur la personne : dernier jour de travail et successeur. Ensuite l’accès expire tout seul, les données restent.

@@ -188,7 +188,22 @@
   --akzent-verlauf: linear-gradient(180deg, #f2b636 0%, #e19a0c 100%);
   --akzent-schatten: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 8px 20px -8px rgb(225 154 12 / 0.6);
 }
+/* Halora dunkel: alles, was der helle Halora-Block oben festlegt (Schrift, Grund, Leiste, Schatten), hier wieder
+   dunkel setzen. Sonst gewinnt der helle Halora-Block gegen .dark, und die Schrift wird schwarz auf dunkel. */
 [data-mandant='halora'].dark {
+  --background: #050506;
+  --foreground: #f4f4f6;
+  --muted-foreground: #b4b4bb;
+  --reihe-2: #f2b636;
+  --sidebar: rgb(28 28 32 / 0.62);
+  --sidebar-foreground: #d4d4da;
+  --sidebar-active-foreground: #ffffff;
+  --sidebar-muted: #a9a9b0;
+  --sidebar-border: rgb(255 255 255 / 0.12);
+  --shadow-pop: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.45);
+  --glas-schatten:
+    var(--glas-kante), 0 0 0 0.5px rgb(0 0 0 / 0.4), 0 1px 2px rgb(0 0 0 / 0.35), 0 12px 34px -10px rgb(0 0 0 / 0.6);
+  --akzent-schatten: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 8px 20px -8px rgb(232 163 23 / 0.45);
   --primary: #e8a317;
   --primary-hover: #f2b636;
   --primary-foreground: #1a1200;
