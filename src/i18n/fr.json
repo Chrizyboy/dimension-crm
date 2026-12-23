@@ -148,8 +148,9 @@
   "konto": {
     "menue": "Compte et réglages",
     "meinKonto": "Mon compte",
-    "beschreibung": "Tes informations, ta langue, Microsoft et ta signature.",
+    "beschreibung": "Tes informations, ta langue, clair/sombre, Microsoft et ta signature.",
     "emailHinweis": "L’e-mail est modifié par l’administration, car c’est ton identifiant.",
+    "darstellungHinweis": "Vaut sur PC et mobile dès que tu es connecté. «Système» suit Windows ou le mobile.",
     "vorschau": "Aperçu sans connexion",
     "vorschauText": "Personne n’est connecté dans cet aperçu.",
     "abschnittArbeit": "Travail",

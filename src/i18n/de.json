@@ -148,8 +148,9 @@
   "konto": {
     "menue": "Konto und Einstellungen",
     "meinKonto": "Mein Konto",
-    "beschreibung": "Deine Angaben, Sprache, Microsoft und Unterschrift.",
+    "beschreibung": "Deine Angaben, Sprache, Hell/Dunkel, Microsoft und Unterschrift.",
     "emailHinweis": "Die E-Mail ändert die Administration, weil sie dein Login ist.",
+    "darstellungHinweis": "Gilt auf PC und Handy, sobald du angemeldet bist. «System» folgt Windows oder dem Handy.",
     "vorschau": "Vorschau ohne Anmeldung",
     "vorschauText": "In dieser Vorschau ist niemand angemeldet.",
     "abschnittArbeit": "Arbeit",

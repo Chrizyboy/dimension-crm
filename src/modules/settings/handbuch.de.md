@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-23
 rollen: administration
 ---
 
@@ -139,6 +139,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 23.12.2026: **Hell** oder **Dunkel** wählt jede Person in [Mein Konto](/konto) unter **Darstellung** oder oben im Menü beim Bild. Die Wahl gilt für diese Person auf PC und Handy und bleibt beim nächsten Start.
 - 03.12.2026: Reiter wie im alten CRM: **Mein Konto**, **Änderungsprotokoll**, **Backup**, **Helpdesk**, **Papierkorb**. Die Firmen-Einstellungen stehen unter Mein Konto in der Liste links; Automationen dort unter **Automationen**. Im **Papierkorb** filterst du mit den Knöpfen je Bereich (mit Anzahl).
 - 01.12.2026: Die Datensicherung liest grosse Tabellen in Teilen und klappt wieder. Schlägt sie fehl, kommt nur noch eine Glocke statt alle 5 Minuten eine neue; neuer Versuch nach 30 Minuten.
 - 27.11.2026: **Kündigung erfassen** bei der Person: letzter Arbeitstag und Nachfolge. Danach erlischt der Zugang von selbst, die Daten bleiben.

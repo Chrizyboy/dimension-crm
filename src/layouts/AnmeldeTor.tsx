@@ -5,10 +5,10 @@ import { Leerzustand } from '@/components/shared/Zustaende'
 import { Logo } from '@/components/shared/Logo'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
-import { abmelden, speichereMeineSprache } from '@/services/anmeldung'
+import { abmelden, speichereMeineDarstellung, speichereMeineSprache } from '@/services/anmeldung'
 import { useAnmeldung } from '@/stores/anmeldung'
 import type { Sprache } from '@/types/modul'
-import { useUi } from '@/stores/ui'
+import { useUi, type Darstellung } from '@/stores/ui'
 import { Anmeldeseite } from './Anmeldeseite'
 
 /**
@@ -21,8 +21,10 @@ export function AnmeldeTor({ children }: { children: ReactNode }) {
   const { setSprache, setDarstellung } = useUi()
 
   const sprache = useUi((z) => z.sprache)
+  const darstellung = useUi((z) => z.darstellung)
   const gerade = useRef(false)
   const imProfil = useRef<Sprache | null>(null)
+  const darstellungImProfil = useRef<Darstellung | null>(null)
 
   useEffect(() => {
     if (!ich) return
@@ -30,7 +32,11 @@ export function AnmeldeTor({ children }: { children: ReactNode }) {
     imProfil.current = ich.sprache
     setSprache(ich.sprache)
     if (ich.darstellung === 'hell' || ich.darstellung === 'dunkel' || ich.darstellung === 'system') {
+      darstellungImProfil.current = ich.darstellung
       setDarstellung(ich.darstellung)
+    } else {
+      // Noch nie gewählt: die Wahl dieses Geräts gilt, bis die Person umschaltet.
+      darstellungImProfil.current = useUi.getState().darstellung
     }
     // Nur beim Wechsel der Person, nicht bei jeder Änderung danach.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -47,6 +53,15 @@ export function AnmeldeTor({ children }: { children: ReactNode }) {
     imProfil.current = sprache
     void speichereMeineSprache(sprache).catch(() => null)
   }, [sprache, ich])
+
+  // Gleich für Hell/Dunkel: jede Umschaltung (Kopfzeile, Mein Konto, Befehl) kommt sofort ins Profil,
+  // damit PC und Handy derselben Person gleich aussehen. Der Vergleich mit dem Profil verhindert,
+  // dass die Übernahme beim Start wieder zurückgeschrieben wird.
+  useEffect(() => {
+    if (!ich || darstellungImProfil.current === null || darstellung === darstellungImProfil.current) return
+    darstellungImProfil.current = darstellung
+    void speichereMeineDarstellung(darstellung).catch(() => null)
+  }, [darstellung, ich])
 
   if (status === 'laden') {
     return (

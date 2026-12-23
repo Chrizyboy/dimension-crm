@@ -76,7 +76,7 @@ export default function MeinKonto({
 function KontoFormular({ ich, children }: { ich: MeineAnmeldung; children: ReactNode }) {
   const { t } = useTranslation()
   const aktualisiere = useAnmeldung((z) => z.aktualisiere)
-  const { sprache, setSprache, darstellung } = useUi()
+  const { sprache, setSprache, darstellung, setDarstellung } = useUi()
   const { standorte } = useBenutzerDaten()
   const [werte, setWerte] = useState<KontoEingabe>(kontoAusProfil(ich.profil))
   const [standort, setStandort] = useState<string | null>(ich.standort_id)
@@ -147,6 +147,20 @@ function KontoFormular({ ich, children }: { ich: MeineAnmeldung; children: React
               optionen={[
                 { wert: 'de', text: 'Deutsch' },
                 { wert: 'fr', text: 'Français' },
+              ]}
+            />
+          </Feld>
+          <Feld id="konto-darstellung" label={t('einstellungen.darstellung')} hinweis={t('konto.darstellungHinweis')}>
+            <Auswahl
+              id="konto-darstellung"
+              value={darstellung}
+              onValueChange={(w) => {
+                setDarstellung(w === 'dunkel' || w === 'system' ? w : 'hell')
+              }}
+              optionen={[
+                { wert: 'hell', text: t('einstellungen.hell') },
+                { wert: 'dunkel', text: t('einstellungen.dunkel') },
+                { wert: 'system', text: t('einstellungen.system') },
               ]}
             />
           </Feld>
