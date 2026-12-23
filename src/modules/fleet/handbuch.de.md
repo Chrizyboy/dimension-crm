@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-01
+stand: 2026-12-18
 rollen: projektleitung, montage, buchhaltung, geschaeftsleitung
 ---
 
@@ -83,6 +83,7 @@ In der Akte unter **Dokumente**, mit Datum und Art im Namen.
 
 ## Neu {#neu}
 
+- 18.12.2026: Fahrzeuge gehören einem Mandat. Bei Halora Energie stehen nur Kia EV9 und Cupra Tavascan, alle anderen bei Dimension Solaire.
 - 01.12.2026: **Fahrer zuteilen**, **Angaben ändern** und **Archivieren** oben in der Akte; Feld **Fährt** im Formular; Filter **Archiviert**.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.
 - 03.11.2026: Beleg (Foto oder PDF) beim Tanken und bei Kosten für die Firmenkarte; Fahrzeuge nur noch von Hand reservieren.
