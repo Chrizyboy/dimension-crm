@@ -82,7 +82,10 @@ select is((public.zeit_tage('00000000-0000-0000-0000-0000000fe0b3', '2026-12-08'
 -- ---------- Ferienkonto der Mitarbeiterin ----------
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000fe0a1", "role": "authenticated"}', true),
        set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000fe0a1', true);
-select is((intern.zeit_konto('00000000-0000-0000-0000-0000000fe0b1', 2026, '2026-11-09') -> 'ferien' ->> 'geplant')::numeric, 8.0::numeric,
+-- Bezogen + geplant, weil die Grenze «heute» ist: ab dem 21.12. wandern die Tage von geplant zu bezogen.
+select is((select (f ->> 'bezogen')::numeric + (f ->> 'geplant')::numeric
+             from (select intern.zeit_konto('00000000-0000-0000-0000-0000000fe0b1', 2026, '2026-11-09') -> 'ferien' as f) x),
+          8.0::numeric,
           '21.–31.12.: 8 Ferientage (ohne Wochenende und Weihnachten/Stephanstag)');
 select is((intern.zeit_konto('00000000-0000-0000-0000-0000000fe0b1', 2026, '2026-11-09') -> 'ferien' ->> 'rest')::numeric, 20.5::numeric,
           'Rest = 25 + 3.5 Übertrag − 8');
