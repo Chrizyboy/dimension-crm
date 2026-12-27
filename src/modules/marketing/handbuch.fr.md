@@ -88,6 +88,14 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 4. Sous **Commandes issues de la publicité**, saisir la **Marge**.
 5. Coûts Facebook/Instagram, flyers, journal, lettres ou salons : **Saisir les coûts** à la campagne (une fois par mois).
 
+### Suivre le plan marketing (Halora)
+
+1. **Marketing** › **Plan**. La première fois, Chris ou Loris choisit **Importer le plan** et le fichier du plan annuel.
+2. **Aperçu** : demandes du mois et de l’année face à l’objectif, le graphique (gris plan Solarguide, or objectif propre, noir réel), le feu **Réduire Solarguide ?** et le coût par commande selon l’origine.
+3. **Tâches** : par mois, cocher, cliquer pour modifier (texte, qui, note) ou **Ajouter une tâche**. En haut, filtrer par personne ou afficher **Ouvertes seulement**. Les tâches de Chris et Loris figurent aussi dans leurs **Tâches** ; les cocher là les coche aussi dans le plan.
+4. **Canaux et budget** : définir l’état de chaque canal et saisir les coûts publicitaires par mois. Solarguide se calcule à partir des leads, seul Chris libère la réserve.
+5. L’origine d’une demande figure dans le lead sous **Origine**. Dimension Work la reconnaît seul, tu peux la modifier.
+
 ## Automatique {#automatisch}
 
 - Google Ads envoie chaque matin à 05:00 les coûts des 7 derniers jours (script dans le compte Google Ads) ; un nouvel envoi écrase.
@@ -130,6 +138,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 27.12.2026: Nouvel onglet **Plan** (Halora) : plan marketing avec objectifs, tâches par mois, canaux, budget et origine par lead.
 - 27.12.2026: Réseaux sociaux pour Halora : **Importer un fichier**, **Refuser** avec motif, blocage si [crochets], aperçu des 14 prochains jours et envoi via Metricool (désactivé tant que les canaux ne sont pas connectés).
 - 27.12.2026: Nouvel onglet **Publicité** : coûts et résultat par domaine (solaire, pompe à chaleur, climatisation, toiture) et canal, contrôle mensuel avec procès-verbal, commandes avec marge, retour à Google.
 - 03.12.2026: Au-dessus de la liste, seulement la recherche et le groupe ; langue, site, canal, installation, canton et **Afficher les désinscrits** sont sous **Filtres**.

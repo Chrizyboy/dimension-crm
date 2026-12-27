@@ -1698,7 +1698,9 @@
         "rueckruf": "Rappel",
         "kontakt": "Formulaire de contact",
         "report-email": "Résultat du calculateur"
-      }
+      },
+      "code": "Origine",
+      "unbekannt": "Détecter automatiquement"
     },
     "steuerung": {
       "zeitraum": "Période",
@@ -3239,7 +3241,11 @@
     "social_platzhalter": "Le texte contient encore un élément entre [crochets].",
     "social_freigabe_admin": "Seuls Chris et Loris peuvent valider (Andreas ses propres publications).",
     "social_grund_fehlt": "Veuillez indiquer un motif de refus.",
-    "social_datei": "Le fichier ne contient aucune publication."
+    "social_datei": "Le fichier ne contient aucune publication.",
+    "marketingplan_herkunft": "Cette origine n’existe pas.",
+    "marketingplan_kein_recht": "Seule l’administration peut importer.",
+    "marketingplan_datei": "Le fichier n’est pas un plan marketing.",
+    "marketingplan_text_fehlt": "Veuillez saisir un texte."
   },
   "ausgang": {
     "knopf": {
@@ -7998,7 +8004,8 @@
       "empfehlungen": "Recommandations",
       "mediathek": "Médiathèque",
       "vorlagen": "Modèles",
-      "werbung": "Publicité"
+      "werbung": "Publicité",
+      "plan": "Plan"
     },
     "gruppe": {
       "interessent": "Intéressé",
@@ -13946,6 +13953,111 @@
       "saisonHinweis": "Vide = toute l'année, p. ex. 5, 6, 7, 8 pour mai à août.",
       "start": "Début dès",
       "notiz": "Note"
+    }
+  },
+  "marketingplan": {
+    "teil": "Partie du plan",
+    "teile": {
+      "uebersicht": "Aperçu",
+      "aufgaben": "Tâches",
+      "kanaele": "Canaux et budget"
+    },
+    "leer": {
+      "titel": "Plan marketing {{jahr}} pas encore importé",
+      "text": "Choisissez marketingplan-2027-daten.json avec «Importer le plan».",
+      "textOhne": "Chris ou Loris importent le plan."
+    },
+    "einspielen": {
+      "knopf": "Importer le plan",
+      "titel": "Importer le plan marketing",
+      "text": "Choisissez marketingplan-2027-daten.json. Une nouvelle importation met à jour tâches ouvertes, objectifs et budget ; le fait et l’état des canaux restent.",
+      "datei": "Fichier (JSON)",
+      "los": "Importer",
+      "bericht": "{{anzahl}} tâches importées. Celles de Chris et Loris figurent aussi dans leurs tâches."
+    },
+    "monat": "Mois {{monat}}",
+    "jahr": "Année {{jahr}} à ce jour",
+    "zahl": {
+      "solarguide": "Demandes Solarguide",
+      "eigene": "Demandes propres",
+      "ziel": "Objectif {{ziel}}",
+      "anteil": "Part propre",
+      "termine": "Rendez-vous",
+      "offerten": "Offres",
+      "auftraege": "Commandes",
+      "anfragenKurz": "Demandes"
+    },
+    "diagramm": {
+      "titel": "Demandes par mois",
+      "solarguide": "Plan Solarguide",
+      "ziel": "Objectif propre",
+      "ist": "Propres réelles"
+    },
+    "ampel": {
+      "titel": "Réduire Solarguide ?",
+      "ja": "Oui, toutes les règles remplies",
+      "nochNicht": "Pas encore",
+      "offen": "encore ouvert",
+      "hinweis": "Simple indication, Chris décide.",
+      "regel1": "Demandes propres à l’objectif deux mois de suite",
+      "regel2": "Coût par commande propre au plus comme Solarguide",
+      "regel3": "Rendez-vous sur place sous 7 jours"
+    },
+    "jeAuftrag": {
+      "titel": "Coût par commande par origine",
+      "herkunft": "Origine",
+      "kosten": "Coûts",
+      "jeAuftrag": "Par commande",
+      "gesamt": "Total",
+      "ohne": "Sans origine",
+      "sonstiges": "Autres coûts"
+    },
+    "jahresplan": "Plan annuel",
+    "aufgaben": {
+      "wer": "Qui",
+      "filter": "Filtre",
+      "nurOffen": "Ouvertes seulement",
+      "neu": "Ajouter une tâche",
+      "bearbeiten": "Modifier la tâche",
+      "stand": "{{erledigt}} sur {{alle}} faites",
+      "text": "Tâche",
+      "monat": "Mois",
+      "notiz": "Note",
+      "niemand": "Personne",
+      "echt": "Les tâches de Chris et Loris figurent aussi dans leurs tâches (Ma journée, cloche)."
+    },
+    "kanaele": {
+      "ohne_werbegeld": "Sans budget publicitaire",
+      "kostet_geld": "Payant",
+      "kanal": "Canal",
+      "wer": "Qui",
+      "start": "Début",
+      "ziel": "Objectif",
+      "ist": "Réel",
+      "stand": "État",
+      "sterne": "{{n}} étoiles sur 3",
+      "istWert": "{{anfragen}} sur {{ziel}} demandes",
+      "auftraege": "{{n}} commandes",
+      "nichtErkennbar": "non reconnaissable par l’origine",
+      "kosten": "Coûts"
+    },
+    "stand": {
+      "geplant": "Prévu",
+      "läuft": "En cours",
+      "pausiert": "En pause",
+      "erledigt": "Terminé",
+      "weglassen": "Abandonner"
+    },
+    "budget": {
+      "titel": "Budget",
+      "posten": "Poste",
+      "plan": "Plan",
+      "ist": "Réel",
+      "automatisch": "depuis Publicité",
+      "erfassen": "Saisir les coûts",
+      "erfassenText": "Coûts réels par mois en CHF.",
+      "summe": "Total",
+      "reserve": "Réserve {{betrag}}, seulement avec l’accord de Chris :"
     }
   }
 }

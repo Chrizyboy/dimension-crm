@@ -88,6 +88,14 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 4. Bei **Aufträge aus Werbung** den **Deckungsbeitrag** eintragen.
 5. Kosten von Facebook/Instagram, Flyer, Zeitung, Briefen oder Messen: bei der Kampagne **Kosten eintragen** (einmal im Monat).
 
+### Den Marketingplan führen (Halora)
+
+1. **Marketing** › **Plan**. Beim ersten Mal wählt Chris oder Loris **Plan einspielen** und die Datei des Jahresplans.
+2. **Übersicht**: Anfragen im Monat und im Jahr gegen das Ziel, das Diagramm (grau Solarguide-Plan, gold Ziel eigene, schwarz tatsächlich), die Ampel **Solarguide senken?** und die Kosten pro Auftrag je Herkunft.
+3. **Aufgaben**: nach Monat, abhaken, anklicken zum Ändern (Text, Wer, Notiz) oder **Aufgabe hinzufügen**. Oben nach Person filtern oder **Nur offene** zeigen. Aufgaben von Chris und Loris stehen zusätzlich in ihren **Aufgaben**; dort abhaken hakt auch im Plan ab.
+4. **Kanäle und Budget**: Stand je Kanal setzen und Werbekosten je Monat eintragen. Solarguide rechnet sich aus den Leads, die Reserve gibt nur Chris frei.
+5. Woher eine Anfrage kommt, steht im Lead unter **Herkunft**. Dimension Work erkennt sie selbst, du kannst sie dort ändern.
+
 ## Läuft automatisch {#automatisch}
 
 - Google Ads schickt jeden Morgen um 05:00 die Kosten der letzten 7 Tage (Skript im Google-Ads-Konto); Neusenden überschreibt.
@@ -130,6 +138,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 27.12.2026: Neuer Reiter **Plan** (Halora): Marketingplan mit Zielen, Aufgaben nach Monat, Kanälen, Budget und Herkunft je Lead.
 - 27.12.2026: Social Media für Halora: **Datei einspielen**, **Ablehnen** mit Grund, Sperre bei [Platzhaltern], Hinweis für die nächsten 14 Tage und Versand über Metricool (bleibt aus, bis die Kanäle verbunden sind).
 - 27.12.2026: Neuer Reiter **Werbung**: Kosten und Ergebnis je Bereich (Solar, Wärmepumpe, Klima, Dach) und Kanal, Monatsprüfung mit Entscheid-Protokoll, Aufträge mit Deckungsbeitrag, Rückmeldung an Google.
 - 03.12.2026: Über der Liste nur noch Suche und Gruppe; Sprache, Standort, Kontaktweg, Anlage, Kanton und **Abgemeldete zeigen** stehen unter **Filter**.

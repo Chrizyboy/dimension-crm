@@ -1698,7 +1698,9 @@
         "rueckruf": "Rückruf",
         "kontakt": "Kontaktformular",
         "report-email": "Rechner-Ergebnis"
-      }
+      },
+      "code": "Herkunft",
+      "unbekannt": "Automatisch erkennen"
     },
     "steuerung": {
       "zeitraum": "Zeitraum",
@@ -3239,7 +3241,11 @@
     "social_platzhalter": "Im Text steht noch ein Platzhalter in [eckigen Klammern].",
     "social_freigabe_admin": "Freigeben dürfen nur Chris und Loris (Andreas seine eigenen Beiträge).",
     "social_grund_fehlt": "Bitte einen Grund für die Ablehnung angeben.",
-    "social_datei": "Die Datei enthält keine Beiträge."
+    "social_datei": "Die Datei enthält keine Beiträge.",
+    "marketingplan_herkunft": "Diese Herkunft gibt es nicht.",
+    "marketingplan_kein_recht": "Einspielen darf nur die Administration.",
+    "marketingplan_datei": "Die Datei ist kein Marketingplan.",
+    "marketingplan_text_fehlt": "Bitte einen Text eingeben."
   },
   "ausgang": {
     "knopf": {
@@ -7998,7 +8004,8 @@
       "empfehlungen": "Empfehlungen",
       "mediathek": "Mediathek",
       "vorlagen": "Vorlagen",
-      "werbung": "Werbung"
+      "werbung": "Werbung",
+      "plan": "Plan"
     },
     "gruppe": {
       "interessent": "Interessent",
@@ -13946,6 +13953,111 @@
       "saisonHinweis": "Leer = ganzes Jahr, z. B. 5, 6, 7, 8 für Mai bis August.",
       "start": "Start ab",
       "notiz": "Notiz"
+    }
+  },
+  "marketingplan": {
+    "teil": "Teil des Plans",
+    "teile": {
+      "uebersicht": "Übersicht",
+      "aufgaben": "Aufgaben",
+      "kanaele": "Kanäle und Budget"
+    },
+    "leer": {
+      "titel": "Marketingplan {{jahr}} noch nicht eingespielt",
+      "text": "Mit «Plan einspielen» die Datei marketingplan-2027-daten.json wählen.",
+      "textOhne": "Chris oder Loris spielen den Plan ein."
+    },
+    "einspielen": {
+      "knopf": "Plan einspielen",
+      "titel": "Marketingplan einspielen",
+      "text": "Datei marketingplan-2027-daten.json wählen. Erneutes Einspielen ändert offene Aufgaben, Ziele und Budget; Erledigtes und der Stand der Kanäle bleiben.",
+      "datei": "Datei (JSON)",
+      "los": "Einspielen",
+      "bericht": "{{anzahl}} Aufgaben eingespielt. Aufgaben von Chris und Loris stehen auch in ihren Aufgaben."
+    },
+    "monat": "Monat {{monat}}",
+    "jahr": "Jahr {{jahr}} bis heute",
+    "zahl": {
+      "solarguide": "Anfragen Solarguide",
+      "eigene": "Eigene Anfragen",
+      "ziel": "Ziel {{ziel}}",
+      "anteil": "Anteil eigene",
+      "termine": "Termine",
+      "offerten": "Offerten",
+      "auftraege": "Aufträge",
+      "anfragenKurz": "Anfragen"
+    },
+    "diagramm": {
+      "titel": "Anfragen pro Monat",
+      "solarguide": "Solarguide-Plan",
+      "ziel": "Ziel eigene",
+      "ist": "Tatsächlich eigene"
+    },
+    "ampel": {
+      "titel": "Solarguide senken?",
+      "ja": "Ja, alle Regeln erfüllt",
+      "nochNicht": "Noch nicht",
+      "offen": "noch offen",
+      "hinweis": "Nur ein Hinweis, entscheiden tut Chris.",
+      "regel1": "Eigene Anfragen zwei Monate hintereinander auf Ziel",
+      "regel2": "Kosten pro Auftrag eigene Kanäle höchstens wie Solarguide",
+      "regel3": "Termine vor Ort innert 7 Tagen"
+    },
+    "jeAuftrag": {
+      "titel": "Kosten pro Auftrag je Herkunft",
+      "herkunft": "Herkunft",
+      "kosten": "Kosten",
+      "jeAuftrag": "Pro Auftrag",
+      "gesamt": "Gesamt",
+      "ohne": "Ohne Herkunft",
+      "sonstiges": "Übrige Kosten"
+    },
+    "jahresplan": "Jahresplan",
+    "aufgaben": {
+      "wer": "Wer",
+      "filter": "Filter",
+      "nurOffen": "Nur offene",
+      "neu": "Aufgabe hinzufügen",
+      "bearbeiten": "Aufgabe bearbeiten",
+      "stand": "{{erledigt}} von {{alle}} erledigt",
+      "text": "Aufgabe",
+      "monat": "Monat",
+      "notiz": "Notiz",
+      "niemand": "Niemand",
+      "echt": "Aufgaben von Chris und Loris stehen zusätzlich in ihren Aufgaben (Mein Tag, Glocke)."
+    },
+    "kanaele": {
+      "ohne_werbegeld": "Ohne Werbegeld",
+      "kostet_geld": "Kostet Geld",
+      "kanal": "Kanal",
+      "wer": "Wer",
+      "start": "Start",
+      "ziel": "Ziel",
+      "ist": "Ist",
+      "stand": "Stand",
+      "sterne": "{{n}} von 3 Sternen",
+      "istWert": "{{anfragen}} von {{ziel}} Anfragen",
+      "auftraege": "{{n}} Aufträge",
+      "nichtErkennbar": "an der Herkunft nicht erkennbar",
+      "kosten": "Kosten"
+    },
+    "stand": {
+      "geplant": "Geplant",
+      "läuft": "Läuft",
+      "pausiert": "Pausiert",
+      "erledigt": "Erledigt",
+      "weglassen": "Weglassen"
+    },
+    "budget": {
+      "titel": "Budget",
+      "posten": "Posten",
+      "plan": "Plan",
+      "ist": "Ist",
+      "automatisch": "aus Werbung",
+      "erfassen": "Kosten erfassen",
+      "erfassenText": "Ist-Kosten je Monat in CHF.",
+      "summe": "Summe",
+      "reserve": "Reserve {{betrag}}, nur mit Chris’ Freigabe:"
     }
   }
 }
