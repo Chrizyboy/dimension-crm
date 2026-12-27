@@ -13,6 +13,10 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Monatsprüfung mit Vorschlag nach fester Regel, Entscheid mit Grund und Verlauf je Kampagne. Aufträge gehen mit dem Deckungsbeitrag an Google zurück.
 - Marketing › Social Media (Halora): vorbereitete Beiträge per Datei einspielen, Loris plant und gibt frei (Andreas seine eigenen), Ablehnen mit Grund, Sperre bei [Platzhaltern]. Versand über Metricool, ausgeschaltet bis die Kanäle verbunden sind.
 
+## 1.3.42
+
+- Leads: gewählte Leads lassen sich unten in der Auswahl-Leiste mit «In den Papierkorb» auf einmal löschen (mit Rückfrage und «Rückgängig»).
+
 ## 1.3.41
 
 - Neue Offerten: **Richtofferte erstellen** rechnet die Richtofferte aus Dach, Verbrauch und den Preisen aus Eturnity (Preisliste und neuste Offerten) und macht das PDF in zwei Seiten. Prüfen, Checkliste abhaken, **Offerte anlegen**, dann wie gewohnt per Mail senden.

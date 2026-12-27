@@ -12,6 +12,7 @@ import { erlaubteZiele, heuteIso, standBedarf } from '../lib/geschaeft'
 import { setzeStand } from '../services/geschaefte'
 import { aendereLeads } from '../services/leads'
 import type { Geschaeft } from '../types'
+import { SammelPapierkorb } from './SammelPapierkorb'
 
 type Was = 'person' | 'region' | 'quelle' | 'stand'
 
@@ -22,7 +23,7 @@ interface SammelaenderungProps {
 
 /**
  * Leiste für die Mehrfachauswahl (V233 «Mehrere ändern»): Termin bei, Region, Quelle oder Stand
- * für alle gewählten Leads auf einmal. Stände mit Termin gehen nur einzeln, weil jeder Termin anders ist.
+ * für alle gewählten Leads auf einmal, dazu «In den Papierkorb». Stände mit Termin gehen nur einzeln, weil jeder Termin anders ist.
  */
 export function Sammelaenderung({ gewaehlt, onFertig }: SammelaenderungProps) {
   const { t } = useTranslation()
@@ -133,7 +134,8 @@ export function Sammelaenderung({ gewaehlt, onFertig }: SammelaenderungProps) {
           />
         )}
       </div>
-      <div className="flex gap-2 sm:ml-auto">
+      <div className="flex flex-wrap gap-2 sm:ml-auto">
+        <SammelPapierkorb gewaehlt={gewaehlt} onFertig={onFertig} />
         <Button variant="secondary" size="sm" onClick={onFertig}>
           <X />
           {t('verkauf.sammel.aufheben')}

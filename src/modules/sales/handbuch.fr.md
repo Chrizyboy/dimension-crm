@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-27
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -53,6 +53,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 1. Dans **Leads**, cocher les lignes.
 2. En bas, fixer statut, personne ou région pour toutes les lignes choisies.
+3. Supprimer : en bas **Mettre à la corbeille**, puis confirmer. Tous les leads sélectionnés vont dans la corbeille ; pendant 10 secondes, **Annuler** est possible.
 
 ### Planifier une tournée ou l’agenda
 
@@ -112,6 +113,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 27.12.2026 : Les leads sélectionnés peuvent être supprimés d’un coup en bas de la barre avec **Mettre à la corbeille**, avec confirmation et **Annuler**.
 - 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.
 - 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.

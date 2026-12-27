@@ -75,8 +75,8 @@ test('Mein Tag: Aufgabe anlegen, vergeben sehen, abhaken; Mail-Vorschau', async 
   await expect(aufgaben.getByText(`Später ${lauf}`)).toBeHidden()
 
   // Team heute und Wochenziele (Administration darf Ziele festlegen).
-  // Am Wochenende zeigt «Team heute» nur Eingeplante (team_heute), ohne Einsatz bleibt die Karte weg.
-  const wochentag = new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Zurich' }).format(new Date())
+  // Am Wochenende zeigt `team_heute` nur Eingeplante, die Karte bleibt dann ohne Einsatz leer und weg.
+  const wochentag = new Date().toLocaleDateString('en-US', { weekday: 'short', timeZone: 'Europe/Zurich' })
   if (!['Sat', 'Sun'].includes(wochentag)) await expect(page.getByTestId('tag-team')).toBeVisible()
   await page.getByTestId('tag-ziele').getByRole('button', { name: 'Ziele festlegen' }).click()
   await expect(page.getByRole('dialog', { name: 'Ziele festlegen' })).toBeVisible()

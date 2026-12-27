@@ -1256,7 +1256,13 @@
       "quelle": "Quelle",
       "stand": "Stand",
       "aufheben": "Auswahl aufheben",
-      "anwenden": "Ändern"
+      "anwenden": "Ändern",
+      "frageText_one": "Der gewählte Lead verschwindet aus allen Listen. Im Papierkorb (Menü oben rechts) lässt er sich jederzeit wiederherstellen.",
+      "frageText_other": "Die {{count}} gewählten Leads verschwinden aus allen Listen. Im Papierkorb (Menü oben rechts) lassen sie sich jederzeit wiederherstellen.",
+      "gelegt_one": "{{count}} Lead liegt im Papierkorb",
+      "gelegt_other": "{{count}} Leads liegen im Papierkorb",
+      "zurueck_one": "{{count}} Lead ist wieder da",
+      "zurueck_other": "{{count}} Leads sind wieder da"
     },
     "akte": {
       "titel": "Lead",
