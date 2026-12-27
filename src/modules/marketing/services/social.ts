@@ -14,7 +14,7 @@ function db() {
 }
 
 const FELDER =
-  'id, thema, idee, netzwerke, format, sprache, texte, bilder, status, geplant_am, veroeffentlicht_am, ergebnis, details, verfasst_von, erstellt_am, kampagne_id'
+  'id, thema, idee, netzwerke, format, sprache, texte, bilder, status, geplant_am, datum, zeit, veroeffentlicht_am, ergebnis, details, verfasst_von, erstellt_am, kampagne_id'
 
 /** Alle Posts (ohne Papierkorb), neueste zuerst. */
 export async function ladePosts(): Promise<SocialPost[]> {
@@ -40,6 +40,7 @@ export async function speicherePost(p: Partial<SocialPost> & { id?: string }): P
     bilder: (p.bilder ?? []) as never,
     details: (p.details ?? {}) as never,
     kampagne_id: p.kampagne_id ?? null,
+    ...(p.datum !== undefined ? { datum: p.datum, zeit: p.zeit ?? null } : {}),
   }
   if (p.id) {
     const { error } = await db().from('social_posts').update(werte).eq('id', p.id)

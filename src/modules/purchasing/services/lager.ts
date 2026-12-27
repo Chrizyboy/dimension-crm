@@ -294,7 +294,11 @@ export async function artikelEturnityMerken(artikelId: string, bezeichnung: stri
 
 /** «Bestand stimmt nicht» melden (gezählte Menge, wenn bekannt); die Glocke geht an die Administration. */
 export async function lagerBestandMelden(artikelId: string, menge: number | null, notiz: string | null): Promise<void> {
-  const { error } = await db().rpc('lager_bestand_melden', { p_artikel: artikelId, p_menge: menge, p_notiz: notiz })
+  const { error } = await db().rpc('lager_bestand_melden', {
+    p_artikel: artikelId,
+    p_menge: menge,
+    p_notiz: notiz,
+  } as never)
   if (error) throw error
 }
 

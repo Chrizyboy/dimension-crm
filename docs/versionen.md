@@ -6,6 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.43
+
+- Marketing › Werbung (Halora): was jede Werbung kostet und bringt, nach Bereich, Kampagne, Kanal, Suchbegriff, Anzeige und Zielseite. Google Ads kommt jeden Morgen automatisch, andere Kanäle einmal im Monat von Hand.
+- Marketing › Plan (Halora): Marketingplan 2027 mit Zielen, Ampel «Solarguide senken?», Aufgaben nach Monat (Chris und Loris auch in ihren Aufgaben), Kanälen, Budget und Herkunft je Lead.
+- Monatsprüfung mit Vorschlag nach fester Regel, Entscheid mit Grund und Verlauf je Kampagne. Aufträge gehen mit dem Deckungsbeitrag an Google zurück.
+- Marketing › Social Media (Halora): vorbereitete Beiträge per Datei einspielen, Loris plant und gibt frei (Andreas seine eigenen), Ablehnen mit Grund, Sperre bei [Platzhaltern]. Versand über Metricool, ausgeschaltet bis die Kanäle verbunden sind.
+
 ## 1.3.42
 
 - Leads: gewählte Leads lassen sich unten in der Auswahl-Leiste mit «In den Papierkorb» auf einmal löschen (mit Rückfrage und «Rückgängig»).

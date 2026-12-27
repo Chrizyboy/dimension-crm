@@ -12,10 +12,12 @@ export const ANSICHTEN = [
   'empfehlungen',
   'mediathek',
   'vorlagen',
+  'werbung',
+  'plan',
 ] as const
 export type Ansicht = (typeof ANSICHTEN)[number]
 /** Reiter wie im alten CRM V234 (Chris 03.12.2026); die übrigen Ansichten öffnen nur Links (Mein Tag, Glocke). */
-export const REITER_V234: readonly Ansicht[] = ['anschreiben', 'social', 'newsletter']
+export const REITER_V234: readonly Ansicht[] = ['anschreiben', 'social', 'newsletter', 'werbung', 'plan']
 
 export type Sprache = 'de' | 'fr'
 
@@ -154,7 +156,15 @@ export const NETZWERKE = ['instagram', 'facebook', 'linkedin'] as const
 export type Netzwerk = (typeof NETZWERKE)[number]
 export type PostSprache = 'de' | 'fr' | 'de_fr'
 export type PostStatus =
-  'idee' | 'entwurf' | 'zur_freigabe' | 'geplant' | 'wird_veroeffentlicht' | 'veroeffentlicht' | 'fehler' | 'erledigt'
+  | 'idee'
+  | 'entwurf'
+  | 'zur_freigabe'
+  | 'geplant'
+  | 'wird_veroeffentlicht'
+  | 'bei_metricool'
+  | 'veroeffentlicht'
+  | 'fehler'
+  | 'erledigt'
 export const FORMATE = ['quadrat', 'hoch', 'story', 'quer'] as const
 export type Format = (typeof FORMATE)[number]
 
@@ -169,6 +179,9 @@ export interface SocialPost {
   bilder: string[]
   status: PostStatus
   geplant_am: string | null
+  /** Vorgesehener Tag und Zeit (Zürich), solange noch nicht freigegeben. */
+  datum?: string | null
+  zeit?: string | null
   veroeffentlicht_am: string | null
   ergebnis: Partial<Record<Netzwerk, { ok: boolean; url?: string; fehler?: string }>>
   details: {
@@ -177,6 +190,13 @@ export interface SocialPost {
     canva?: { id: string; adresse: string }
     /** Ohne Verbindung zum Netzwerk: zur Zeit kommt die Glocke «Jetzt posten». */
     von_hand?: boolean
+    /** Absender in Metricool: «halora» (Firma) oder «andreas» (sein LinkedIn-Profil). */
+    marke?: string
+    /** Gut sichtbarer Hinweis, z. B. «Andreas ergänzt die Stelle in Klammern». */
+    hinweis?: string
+    /** Dateiname des Bildes aus dem Startpaket. */
+    bild_datei?: string
+    abgelehnt?: { grund: string; von: string | null; am: string }
   }
   kampagne_id?: string | null
   verfasst_von: string | null
@@ -419,4 +439,149 @@ export interface Empfehlung {
   neukunde: string | null
   projekt_id: string | null
   projekt_nummer: string | null
+}
+
+// ---- Werbe-Kontrolle (Reiter «Werbung», Entscheid 0069) ----
+
+/** Zeiträume der Übersicht. */
+export const WERBE_ZEITRAEUME = ['30t', '90t', '12m', 'jahr', 'alles'] as const
+export type WerbeZeitraum = (typeof WERBE_ZEITRAEUME)[number]
+
+/** Wonach die Tabelle gruppiert. */
+export const WERBE_GRUPPIERUNGEN = ['bereich', 'kampagne', 'kanal', 'keyword', 'anzeige', 'zielseite'] as const
+export type WerbeGruppierung = (typeof WERBE_GRUPPIERUNGEN)[number]
+
+export const WERBE_ENTSCHEIDE = ['erhoehen', 'gleich', 'umbauen', 'kuerzen', 'pausieren', 'starten'] as const
+export type WerbeEntscheid = (typeof WERBE_ENTSCHEIDE)[number]
+
+/** Eine Kampagne je Kanal und Bereich (Tabelle `werbe_kampagnen`). */
+export interface WerbeKampagne {
+  id: string
+  name: string
+  kanal: string
+  bereich: string
+  extern_id: string | null
+  status: 'geplant' | 'laeuft' | 'pausiert' | 'beendet'
+  tagesbudget_rappen: number
+  zielwert_rappen: number | null
+  saison_monate: number[]
+  start_ab: string | null
+  reihenfolge: number
+  notiz: string | null
+}
+
+/** Eine Anfrage mit Werbe-Kanal (Funktion `werbung_anfragen`). */
+export interface Werbeanfrage {
+  verkaufschance_id: string
+  nummer: string
+  eingang_am: string
+  kanal: string
+  werbe_kampagne_id: string | null
+  kampagne_ref: string
+  bereich: string | null
+  keyword: string | null
+  anzeige: string | null
+  zielseite: string | null
+  gclid: string | null
+  besichtigung_am: string | null
+  offerte_am: string | null
+  auftrag_am: string | null
+  verloren_am: string | null
+  betrag_rappen: number | null
+  deckungsbeitrag_rappen: number | null
+}
+
+/** Kosten je Monat und Ebene (Funktion `werbung_kosten`). */
+export interface Werbekosten {
+  monat: string
+  kanal: string
+  ebene: 'kampagne' | 'keyword' | 'anzeige'
+  kampagne_ref: string
+  kampagne_name: string | null
+  werbe_kampagne_id: string | null
+  bereich: string | null
+  anzeigengruppe: string | null
+  schluessel: string
+  keyword: string | null
+  anzeige: string | null
+  zielseite: string | null
+  impressionen: number
+  klicks: number
+  kosten_rappen: number
+  conversions: number
+}
+
+/** Eine Zeile der Tabelle bzw. die Summe der Kacheln. */
+export interface WerbeZeile {
+  schluessel: string
+  text: string
+  klicks: number
+  kosten_rappen: number
+  anfragen: number
+  besichtigungen: number
+  offerten: number
+  auftraege: number
+  db_rappen: number
+  anfragen_je_klick: number | null
+  kosten_je_anfrage: number | null
+  db_je_franken: number | null
+}
+
+export interface WerbeMonat extends WerbeZeile {
+  monat: string
+}
+
+export interface WerbeVorschlag {
+  art: WerbeEntscheid
+  /** Schlüssel des Grundes (werbekontrolle.vorschlag.*). */
+  grund: string
+  budget: number
+  von?: number
+  bis?: number
+}
+
+/** Ein Entscheid der Monatsprüfung (Funktion `werbung_entscheide`). */
+export interface WerbeEntscheidZeile {
+  id: string
+  werbe_kampagne_id: string
+  monat: string
+  budget_alt_rappen: number
+  budget_neu_rappen: number
+  vorschlag: string | null
+  entscheid: WerbeEntscheid
+  grund: string
+  zahlen: Partial<Pick<WerbeZeile, 'kosten_rappen' | 'anfragen' | 'kosten_je_anfrage' | 'db_je_franken'>>
+  entschieden_von: string | null
+  von_name: string | null
+  entschieden_am: string
+}
+
+/** Auftrag aus Werbung (Funktion `werbung_auftraege`). */
+export interface WerbeAuftrag {
+  verkaufschance_id: string
+  nummer: string
+  kunde: string | null
+  kanal: string
+  auftrag_am: string
+  projekt_id: string | null
+  projekt_nummer: string | null
+  betrag_rappen: number | null
+  deckungsbeitrag_rappen: number | null
+}
+
+/** Einstellung `werbung`: Bereiche und Kanäle als Daten. */
+export interface WerbeEinstellung {
+  bereiche: { id: string; de: string; fr: string; interesse: string[] }[]
+  kanaele: { id: string; de: string; fr: string; automatisch?: boolean; pro_lead_rappen?: number }[]
+  regel: { erhoehen_min_prozent: number; erhoehen_max_prozent: number; zielwert_faktor: number }
+}
+
+/** Metricool-Einstellung eines Mandats (ohne Schlüssel, der liegt nur auf dem Server). */
+export interface MetricoolEinstellung {
+  aktiv: boolean
+  user_id: string
+  marken: Record<string, string>
+  /** Wer ausser der Administration die Beiträge einer Marke freigibt (Person-ID). */
+  freigeber: Record<string, string>
+  freigabe_nur_admin?: boolean
 }

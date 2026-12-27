@@ -10,6 +10,8 @@ import { useVerkaufEinstellung } from '../hooks/useVerkauf'
 import { VERKAUF_STANDARD } from '../lib/einstellung'
 import { richtpreis } from '../lib/richtpreis'
 import type { Geschaeft } from '../types'
+import { HerkunftWahl } from './HerkunftWahl'
+import { useMandat } from '@/stores/mandat'
 import { LeereFelderBereich } from '@/components/shared/leereFelder'
 import { useLeerZeile } from '@/components/shared/leereZeile'
 
@@ -161,9 +163,15 @@ export function HerkunftBox({ g }: { g: Geschaeft }) {
   const { t } = useTranslation()
   const h = g.herkunft
   const kampagne = [h.utm_source, h.utm_medium, h.utm_campaign].filter(Boolean).join(' / ')
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   return (
     <Box titel={t('verkauf.herkunft.titel')}>
       <dl className="flex flex-col gap-1.5">
+        {halora && g.verkaufschanceId && (
+          <Wert label={t('verkauf.herkunft.code')}>
+            <HerkunftWahl verkaufschanceId={g.verkaufschanceId} />
+          </Wert>
+        )}
         <Wert label={t('verkauf.herkunft.eingang')}>
           {g.eingangZeit
             ? `${formatDatum(g.eingangZeit)} ${new Date(g.eingangZeit).toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' })}`

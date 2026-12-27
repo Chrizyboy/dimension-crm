@@ -32,7 +32,40 @@ const LEISTUNG: [RegExp, string][] = [
   [/batter|speicher/i, 'batterie'],
   [/w(ä|ae)rmepumpe|heizung/i, 'waermepumpe'],
   [/lade|wallbox|e-?auto/i, 'wallbox'],
+  [/klima/i, 'klima'],
+  [/dach/i, 'dach'],
 ]
+
+/** Werbe-Herkunft (Entscheid 0069): Klick-IDs von Google, utm_* und Einstieg. Leere Werte werden nicht gespeichert. */
+const HERKUNFT: [string, string[], number][] = [
+  ['gclid', ['gclid'], 200],
+  ['gbraid', ['gbraid'], 200],
+  ['wbraid', ['wbraid'], 200],
+  ['fbclid', ['fbclid'], 200],
+  ['utm_source', ['utm_source'], 100],
+  ['utm_medium', ['utm_medium'], 100],
+  ['utm_campaign', ['utm_campaign'], 100],
+  ['utm_term', ['utm_term'], 200],
+  ['utm_content', ['utm_content'], 100],
+  ['einstieg', ['einstieg', 'einstiegsseite', 'landing_page', 'landingpage'], 300],
+  ['referrer', ['referrer', 'referer'], 300],
+]
+
+/**
+ * Herkunft aus der Anfrage, flach oder im Objekt `herkunft`/`attribution` (der Website-Chat wählt). Die Website
+ * ersetzt eine ältere Herkunft, sobald in derselben Sitzung ein neuer Anzeigen-Klick kommt; hier wird nur übernommen.
+ */
+export function werbeHerkunft(k: Record<string, unknown>): Record<string, string> {
+  const verschachtelt = [k.herkunft, k.attribution].find((v) => v && typeof v === 'object' && !Array.isArray(v)) as
+    Record<string, unknown> | undefined
+  const quelle = { ...k, ...(verschachtelt ?? {}) }
+  const aus: Record<string, string> = {}
+  for (const [ziel, felder, max] of HERKUNFT) {
+    const w = felder.map((f) => text(quelle[f], max)).find(Boolean)
+    if (w) aus[ziel] = w
+  }
+  return aus
+}
 
 /** Interesse aus den Leistungen; was keiner Gruppe entspricht, kommt zurück für die Notiz. */
 export function leistungenZuordnen(leistungen: string[]): { interesse: string[]; weitere: string[] } {
@@ -79,7 +112,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     [text(k.adresse, 200), [text(k.plz, 4), text(k.ort, 100)].filter(Boolean).join(' ')].filter(Boolean).join(', ') ||
       undefined,
   )
-  const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch' }
+  const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch', ...werbeHerkunft(k) }
   if (seite) herkunft.seite = seite
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)

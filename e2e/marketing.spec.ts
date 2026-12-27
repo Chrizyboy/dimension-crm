@@ -189,6 +189,45 @@ test('Social Media: Post als Entwurf mit Prüfhinweisen, dann in den Papierkorb'
   await expect(page.getByText(`E2E ${lauf}`)).toHaveCount(0)
 })
 
+test('Social Media: Beiträge aus Datei einspielen, Platzhalter sperrt das Freigeben', async ({ page }) => {
+  await anmelden(page, 'admin@test.local')
+  await page.goto('/#/marketing?ansicht=social')
+  await page.getByRole('button', { name: 'Datei einspielen' }).click()
+  const d = page.getByRole('dialog')
+  const datei = {
+    beitraege: [
+      {
+        id: `e2e-${lauf}`,
+        datum: '2027-01-05T18:00:00+01:00',
+        kanaele: ['linkedin'],
+        thema: `Einspielen ${lauf}`,
+        hinweis: 'Andreas ergänzt den Satz',
+        texte: { linkedin: 'Wir haben Halora gegründet, weil [ein Satz von Andreas].' },
+      },
+    ],
+  }
+  await d.getByLabel('Datei (JSON)').setInputFiles({
+    name: 'social-media-daten.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(datei)),
+  })
+  await d.getByRole('button', { name: 'Einspielen' }).click()
+  await expect(d.getByText('1 Beiträge eingespielt')).toBeVisible()
+  await d.getByRole('button', { name: 'Schliessen' }).first().click()
+
+  await page
+    .getByRole('region', { name: 'Entwürfe' })
+    .getByRole('button', { name: new RegExp(`Einspielen ${lauf}`) })
+    .click()
+  const offen = page.getByRole('region', { name: 'Beitrag erstellen' })
+  await expect(offen.getByText('Andreas ergänzt den Satz')).toBeVisible()
+  await expect(offen.getByText(/eckigen Klammern/)).toBeVisible()
+  await expect(offen.getByRole('button', { name: 'Freigeben und planen' })).toBeDisabled()
+  expect(await verstoesse(page)).toEqual([])
+  await offen.getByRole('button', { name: 'In den Papierkorb' }).click()
+  await expect(page.getByText(`Einspielen ${lauf}`)).toHaveCount(0)
+})
+
 test('Newsletter: Entwurf mit Zielgruppe prüfen, dann in den Papierkorb', async ({ page }) => {
   await anmelden(page, 'verkauf@test.local')
   await page.goto('/#/marketing?ansicht=newsletter')

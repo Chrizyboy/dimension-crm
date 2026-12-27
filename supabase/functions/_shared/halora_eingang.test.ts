@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { haloraAnfrage, leistungenZuordnen } from './halora_eingang.ts'
+import { haloraAnfrage, leistungenZuordnen, werbeHerkunft } from './halora_eingang.ts'
 
 const BEISPIEL = {
   firma: 'Halora',
@@ -66,5 +66,42 @@ describe('leistungenZuordnen', () => {
       interesse: ['batterie', 'wallbox'],
       weitere: [],
     })
+  })
+})
+
+describe('Halora: Werbe-Herkunft (Entscheid 0069)', () => {
+  it('übernimmt Klick-ID, utm_* und Einstieg, leere Werte nicht', () => {
+    const r = haloraAnfrage({
+      ...BEISPIEL,
+      gclid: 'Cj0KCQ',
+      utm_source: 'google',
+      utm_medium: 'cpc',
+      utm_campaign: '123',
+      utm_term: 'solaranlage kosten',
+      utm_content: '',
+      einstieg: '/solarrechner/',
+    })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.herkunft).toMatchObject({
+      gclid: 'Cj0KCQ',
+      utm_source: 'google',
+      utm_campaign: '123',
+      utm_term: 'solaranlage kosten',
+      einstieg: '/solarrechner/',
+    })
+    expect(r.lead.herkunft).not.toHaveProperty('utm_content')
+  })
+
+  it('liest auch ein Objekt «herkunft»', () => {
+    expect(werbeHerkunft({ herkunft: { wbraid: 'W1', fbclid: 'F1', referrer: 'https://www.google.com/' } })).toEqual({
+      wbraid: 'W1',
+      fbclid: 'F1',
+      referrer: 'https://www.google.com/',
+    })
+  })
+
+  it('Klima und Dach werden Interessen', () => {
+    expect(leistungenZuordnen(['Klimaanlage', 'Dachsanierung']).interesse).toEqual(['klima', 'dach'])
   })
 })

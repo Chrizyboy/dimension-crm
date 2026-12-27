@@ -79,7 +79,7 @@ export async function auszugEinlesen(zeilen: KartenZeile[], datei: string): Prom
 
 /** Buchung mit einer Firmenkarten-Spese verbinden oder (spese null) lösen. */
 export async function buchungVerbinden(buchung: string, spese: string | null): Promise<void> {
-  const { error } = await db().rpc('firmenkarte_verbinden', { p_buchung: buchung, p_spese: spese })
+  const { error } = await db().rpc('firmenkarte_verbinden', { p_buchung: buchung, p_spese: spese } as never)
   if (error) throw error
 }
 
@@ -91,7 +91,7 @@ export async function buchungPerson(buchung: string, person: string): Promise<vo
 
 /** Ohne Beleg erledigen (Grund) oder mit grund null wieder öffnen. */
 export async function buchungErledigen(buchung: string, grund: string | null): Promise<void> {
-  const { error } = await db().rpc('firmenkarte_erledigen', { p_buchung: buchung, p_grund: grund })
+  const { error } = await db().rpc('firmenkarte_erledigen', { p_buchung: buchung, p_grund: grund } as never)
   if (error) throw error
 }
 

@@ -1704,7 +1704,9 @@
         "rueckruf": "Rappel",
         "kontakt": "Formulaire de contact",
         "report-email": "Résultat du calculateur"
-      }
+      },
+      "code": "Origine",
+      "unbekannt": "Détecter automatiquement"
     },
     "steuerung": {
       "zeitraum": "Période",
@@ -3456,7 +3458,20 @@
     "zeit_plan_angaben": "Veuillez choisir la personne, le jour et la cible.",
     "lager_code_vergeben": "Ce code appartient déjà à un autre article.",
     "lager_code_ungueltig": "Le code est trop court ou trop long.",
-    "lager_artikel_fehlt": "L’article n’existe plus."
+    "lager_artikel_fehlt": "L’article n’existe plus.",
+    "werbung_kein_recht": "Seules les personnes avec le droit Prix ou Finances voient les coûts publicitaires.",
+    "werbung_angaben_fehlen": "Indique le nom, le domaine et le montant.",
+    "werbung_grund_fehlt": "Indique un motif et un budget valable.",
+    "werbung_verdoppeln": "Ne jamais doubler en une fois : le nouveau budget doit rester sous le double.",
+    "werbung_kein_auftrag": "Aucune commande pour cette demande.",
+    "social_platzhalter": "Le texte contient encore un élément entre [crochets].",
+    "social_freigabe_admin": "Seuls Chris et Loris peuvent valider (Andreas ses propres publications).",
+    "social_grund_fehlt": "Veuillez indiquer un motif de refus.",
+    "social_datei": "Le fichier ne contient aucune publication.",
+    "marketingplan_herkunft": "Cette origine n’existe pas.",
+    "marketingplan_kein_recht": "Seule l’administration peut importer.",
+    "marketingplan_datei": "Le fichier n’est pas un plan marketing.",
+    "marketingplan_text_fehlt": "Veuillez saisir un texte."
   },
   "ausgang": {
     "knopf": {
@@ -8214,7 +8229,9 @@
       "newsletter": "Newsletter",
       "empfehlungen": "Recommandations",
       "mediathek": "Médiathèque",
-      "vorlagen": "Modèles"
+      "vorlagen": "Modèles",
+      "werbung": "Publicité",
+      "plan": "Plan"
     },
     "gruppe": {
       "interessent": "Intéressé",
@@ -8349,7 +8366,8 @@
         "fehler": "Erreur",
         "erledigt": "Classée",
         "idee": "Idée",
-        "zur_freigabe": "À valider"
+        "zur_freigabe": "À valider",
+        "bei_metricool": "Planifié dans Metricool"
       },
       "thema": "Thème",
       "idee": "Idée / contenu",
@@ -8397,7 +8415,12 @@
       "fehlerText": {
         "neu_verbinden": "Connexion expirée. Reconnecte-la plus haut sous « Connexions », puis valide à nouveau.",
         "nicht_eingerichtet": "Non connecté. Connecte-le plus haut sous « Connexions »."
-      }
+      },
+      "ablehnen": "Refuser",
+      "grund": "Pourquoi refusé ? (obligatoire)",
+      "abgelehntAm": "Refusé le {{datum}} :",
+      "platzhalter": "Le texte contient encore un élément entre [crochets]. Complétez-le avant de valider la publication.",
+      "zurueckholen": "Retirer de Metricool"
     },
     "verbindung": {
       "titel": "Connexions",
@@ -13242,6 +13265,17 @@
           "entwuerfe": "Aucun brouillon.",
           "vergangen": "Rien de publié pour l'instant."
         }
+      },
+      "vierzehn": "14 prochains jours : {{frei}} publications sur {{alle}} validées",
+      "ohneTag": "Sans date",
+      "einspielen": {
+        "knopf": "Importer un fichier",
+        "titel": "Importer des publications",
+        "text": "Choisissez social-media-daten.json et les images. Même ID = mise à jour tant que la publication n’est pas validée. Rien n’est publié.",
+        "datei": "Fichier (JSON)",
+        "bilder": "Images (sélection multiple)",
+        "los": "Importer",
+        "bericht": "{{beitraege}} publications importées, {{bilder}} images jointes, {{ohne}} images manquantes."
       }
     },
     "newsletter": {
@@ -13345,6 +13379,16 @@
       "dankeText": "E-mail de remerciement salon, texte",
       "dankePlatzhalter": "Variables : {Messe}, {Anrede}, {Absender}",
       "datenschutz": "Mention sous les e-mails mesurés"
+    },
+    "metricool": {
+      "an": "Envoie à Metricool",
+      "aus": "Désactivé",
+      "text": "Les publications validées partent via Metricool. La clé reste sur le serveur (secret METRICOOL_SCHLUESSEL). N’activer qu’une fois les canaux connectés dans Metricool.",
+      "user": "ID utilisateur Metricool",
+      "marke": "Marque {{marke}} (blogId)",
+      "freigeber": "Valide {{marke}} (en plus)",
+      "niemand": "Administration seulement",
+      "senden": "Envoyer les publications validées à Metricool"
     }
   },
   "zeit": {
@@ -13998,6 +14042,248 @@
       "anlagen_other": "{{count}} installations",
       "weitere_one": "1 autre entrée (tâche, document, historique …)",
       "weitere_other": "{{count}} autres entrées (tâches, documents, historique …)"
+    }
+  },
+  "werbekontrolle": {
+    "titel": "Publicité",
+    "keinRecht": "Seules les personnes avec le droit Prix ou Finances voient les coûts publicitaires.",
+    "erklaerung": "Ce que chaque publicité coûte et rapporte, par domaine et par canal. Google Ads arrive automatiquement chaque matin, les autres canaux se saisissent une fois par mois plus bas, dans les campagnes.",
+    "zeitraum": "Période",
+    "zeitraeume": {
+      "30t": "30 jours",
+      "90t": "90 jours",
+      "12m": "12 mois",
+      "jahr": "Cette année",
+      "alles": "Tout"
+    },
+    "kacheln": "Publicité sur la période",
+    "kachel": {
+      "kosten": "Coûts",
+      "anfragen": "Demandes",
+      "kostenJeAnfrage": "Coût par demande",
+      "db": "Marge des commandes",
+      "dbJeFranken": "Marge par franc publicitaire"
+    },
+    "tabelle": "D'où viennent les demandes",
+    "gruppierung": "Regrouper par",
+    "nach": {
+      "bereich": "Domaine",
+      "kampagne": "Campagne",
+      "kanal": "Canal",
+      "keyword": "Mot-clé",
+      "anzeige": "Annonce",
+      "zielseite": "Page de destination"
+    },
+    "spalte": {
+      "klicks": "Clics",
+      "kosten": "Coûts",
+      "anfragen": "Demandes",
+      "anfragenJeKlick": "Demandes par clic",
+      "kostenJeAnfrage": "Coût par demande",
+      "besichtigungen": "Visites",
+      "offerten": "Offres",
+      "auftraege": "Commandes",
+      "db": "Marge",
+      "dbJeFranken": "Marge par franc"
+    },
+    "ohneZuordnung": "(sans attribution)",
+    "leer": "Pas encore de coûts publicitaires ni de demandes issues de la publicité sur la période.",
+    "status": {
+      "geplant": "prévue",
+      "laeuft": "active",
+      "pausiert": "en pause",
+      "beendet": "terminée"
+    },
+    "entscheid": {
+      "erhoehen": "Augmenter le budget",
+      "gleich": "Laisser tel quel",
+      "umbauen": "Remanier",
+      "kuerzen": "Réduire",
+      "pausieren": "Mettre en pause",
+      "starten": "Démarrer"
+    },
+    "vorschlag": {
+      "lohnt": "Coût par demande sous la valeur cible et déjà des offres ou commandes : augmenter le budget de 20 à 30 % ({{von}} à {{bis}} par jour).",
+      "noch_kein_auftrag": "Le coût par demande est bon, mais encore aucune offre ni commande : laisser tel quel.",
+      "zu_teuer": "Coût par demande au-dessus de la valeur cible : remanier (mettre en pause les mots-clés chers, améliorer la page), réduire seulement ensuite.",
+      "zu_teuer_wieder": "Déjà remanié et toujours au-dessus de la valeur cible : réduire le budget de 20 %.",
+      "saison_aus": "Le mois prochain est hors saison : mettre en pause.",
+      "saison_an": "La saison commence : démarrer la campagne et fixer le budget journalier.",
+      "ohne_ziel": "Pas encore de valeur cible : fixer d'abord le coût maximal par demande.",
+      "ohne_daten": "Pas encore de coûts ni de demandes : laisser tel quel.",
+      "saison_ruht": "Hors saison : reste en pause."
+    },
+    "pruefung": {
+      "titel": "Contrôle mensuel",
+      "erklaerung": "En fin de mois, pour chaque campagne : vérifier la proposition selon la règle fixe, confirmer ou modifier et justifier brièvement. Reporte ensuite le nouveau budget journalier toi-même dans Google Ads. Ne jamais doubler en une fois.",
+      "keine": "Pas encore de campagnes.",
+      "budgetHeute": "Aujourd'hui {{betrag}} par jour",
+      "ziel": "Cible au plus {{betrag}} par demande",
+      "ohneZiel": "pas de valeur cible",
+      "zahlen": "Coûts {{kosten}}, {{anfragen}} demandes, {{kpa}} par demande, {{offerten}} offres, {{auftraege}} commandes, marge par franc {{dbjf}}",
+      "ohneZahlen": "ni coûts ni demandes",
+      "zielVorschlag": "Valeur cible proposée d'après vos commandes : au plus {{betrag}} par demande.",
+      "zielUebernehmen": "Reprendre la valeur cible",
+      "sommer": "En été, déplacer le budget de la pompe à chaleur vers la climatisation.",
+      "entschieden": "{{alt}} → {{neu}} par jour, {{wer}}, {{wann}}",
+      "aendern": "Modifier",
+      "entscheid": "Décision",
+      "budgetNeu": "Nouveau budget journalier (CHF)",
+      "grund": "Motif",
+      "speichern": "Enregistrer la décision"
+    },
+    "verlauf": {
+      "titel": "Évolution mois par mois",
+      "monat": "Mois",
+      "budget": "Budget journalier",
+      "entscheid": "Décision"
+    },
+    "auftraege": {
+      "titel": "Commandes issues de la publicité",
+      "erklaerung": "Le montant vient du contrat. Saisis la marge : elle compte dans la « marge par franc publicitaire » et est renvoyée à Google comme valeur pour les clics Google.",
+      "fehlt": "marge manquante",
+      "summe": "Montant de la commande CHF",
+      "db": "Marge CHF"
+    },
+    "kampagnen": {
+      "titel": "Campagnes",
+      "neu": "Nouvelle campagne",
+      "saison": "Mois {{monate}}",
+      "proTag": "{{betrag}}/jour",
+      "kosten": "Saisir les coûts",
+      "bearbeiten": "Modifier {{name}}",
+      "papierkorb": "Mettre à la corbeille",
+      "hinweis": "Dimension Work n'active rien dans Google et n'y modifie aucun budget. L'activation se fait seulement avec ton accord."
+    },
+    "kosten": {
+      "titel": "Coûts {{name}}",
+      "erklaerung": "Pour les canaux sans interface (Facebook/Instagram, imprimés, salons …), une fois par mois. 0 supprime la saisie.",
+      "monat": "Mois",
+      "betrag": "Coûts CHF",
+      "klicks": "Clics",
+      "klicksHinweis": "Facultatif, si connu."
+    },
+    "feld": {
+      "name": "Nom",
+      "kanal": "Canal",
+      "bereich": "Domaine",
+      "status": "État",
+      "statusHinweis": "« active » seulement quand la campagne est vraiment activée.",
+      "externId": "ID de campagne",
+      "externHinweis": "Google : ID de campagne de Google Ads. Autres : code dans utm_campaign. Vide = attribution par le nom.",
+      "budget": "Budget journalier CHF",
+      "budgetHinweis": "Modifié par le contrôle mensuel, avec motif.",
+      "ziel": "Valeur cible : au plus CHF par demande",
+      "zielHinweis": "Proposition : marge par commande × part des demandes qui deviennent commandes × 0,5.",
+      "saison": "Saison (mois)",
+      "saisonHinweis": "Vide = toute l'année, p. ex. 5, 6, 7, 8 pour mai à août.",
+      "start": "Début dès",
+      "notiz": "Note"
+    }
+  },
+  "marketingplan": {
+    "teil": "Partie du plan",
+    "teile": {
+      "uebersicht": "Aperçu",
+      "aufgaben": "Tâches",
+      "kanaele": "Canaux et budget"
+    },
+    "leer": {
+      "titel": "Plan marketing {{jahr}} pas encore importé",
+      "text": "Choisissez marketingplan-2027-daten.json avec «Importer le plan».",
+      "textOhne": "Chris ou Loris importent le plan."
+    },
+    "einspielen": {
+      "knopf": "Importer le plan",
+      "titel": "Importer le plan marketing",
+      "text": "Choisissez marketingplan-2027-daten.json. Une nouvelle importation met à jour tâches ouvertes, objectifs et budget ; le fait et l’état des canaux restent.",
+      "datei": "Fichier (JSON)",
+      "los": "Importer",
+      "bericht": "{{anzahl}} tâches importées. Celles de Chris et Loris figurent aussi dans leurs tâches."
+    },
+    "monat": "Mois {{monat}}",
+    "jahr": "Année {{jahr}} à ce jour",
+    "zahl": {
+      "solarguide": "Demandes Solarguide",
+      "eigene": "Demandes propres",
+      "ziel": "Objectif {{ziel}}",
+      "anteil": "Part propre",
+      "termine": "Rendez-vous",
+      "offerten": "Offres",
+      "auftraege": "Commandes",
+      "anfragenKurz": "Demandes"
+    },
+    "diagramm": {
+      "titel": "Demandes par mois",
+      "solarguide": "Plan Solarguide",
+      "ziel": "Objectif propre",
+      "ist": "Propres réelles"
+    },
+    "ampel": {
+      "titel": "Réduire Solarguide ?",
+      "ja": "Oui, toutes les règles remplies",
+      "nochNicht": "Pas encore",
+      "offen": "encore ouvert",
+      "hinweis": "Simple indication, Chris décide.",
+      "regel1": "Demandes propres à l’objectif deux mois de suite",
+      "regel2": "Coût par commande propre au plus comme Solarguide",
+      "regel3": "Rendez-vous sur place sous 7 jours"
+    },
+    "jeAuftrag": {
+      "titel": "Coût par commande par origine",
+      "herkunft": "Origine",
+      "kosten": "Coûts",
+      "jeAuftrag": "Par commande",
+      "gesamt": "Total",
+      "ohne": "Sans origine",
+      "sonstiges": "Autres coûts"
+    },
+    "jahresplan": "Plan annuel",
+    "aufgaben": {
+      "wer": "Qui",
+      "filter": "Filtre",
+      "nurOffen": "Ouvertes seulement",
+      "neu": "Ajouter une tâche",
+      "bearbeiten": "Modifier la tâche",
+      "stand": "{{erledigt}} sur {{alle}} faites",
+      "text": "Tâche",
+      "monat": "Mois",
+      "notiz": "Note",
+      "niemand": "Personne",
+      "echt": "Les tâches de Chris et Loris figurent aussi dans leurs tâches (Ma journée, cloche)."
+    },
+    "kanaele": {
+      "ohne_werbegeld": "Sans budget publicitaire",
+      "kostet_geld": "Payant",
+      "kanal": "Canal",
+      "wer": "Qui",
+      "start": "Début",
+      "ziel": "Objectif",
+      "ist": "Réel",
+      "stand": "État",
+      "sterne": "{{n}} étoiles sur 3",
+      "istWert": "{{anfragen}} sur {{ziel}} demandes",
+      "auftraege": "{{n}} commandes",
+      "nichtErkennbar": "non reconnaissable par l’origine",
+      "kosten": "Coûts"
+    },
+    "stand": {
+      "geplant": "Prévu",
+      "läuft": "En cours",
+      "pausiert": "En pause",
+      "erledigt": "Terminé",
+      "weglassen": "Abandonner"
+    },
+    "budget": {
+      "titel": "Budget",
+      "posten": "Poste",
+      "plan": "Plan",
+      "ist": "Réel",
+      "automatisch": "depuis Publicité",
+      "erfassen": "Saisir les coûts",
+      "erfassenText": "Coûts réels par mois en CHF.",
+      "summe": "Total",
+      "reserve": "Réserve {{betrag}}, seulement avec l’accord de Chris :"
     }
   }
 }

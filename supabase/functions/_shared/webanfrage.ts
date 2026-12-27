@@ -160,6 +160,11 @@ export function webAnfrage(k: Record<string, unknown>): WebPruefung {
   for (const [schluessel, feld, max] of [
     ['seite', 'page', 300],
     ['referrer', 'referrer', 300],
+    ['einstieg', 'landing', 300],
+    ['gclid', 'gclid', 200],
+    ['gbraid', 'gbraid', 200],
+    ['wbraid', 'wbraid', 200],
+    ['fbclid', 'fbclid', 200],
     ['utm_source', 'utm_source', 100],
     ['utm_medium', 'utm_medium', 100],
     ['utm_campaign', 'utm_campaign', 100],
