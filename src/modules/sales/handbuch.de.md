@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-27
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -53,6 +53,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 1. In **Leads** die Kästchen der Zeilen anklicken.
 2. Unten Stand, Person oder Region für alle gewählten setzen.
+3. Löschen: unten **In den Papierkorb**, dann bestätigen. Alle gewählten Leads liegen im Papierkorb; 10 Sekunden lang gibt es **Rückgängig**.
 
 ### Eine Route oder den Kalender planen
 
@@ -112,6 +113,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 27.12.2026: Gewählte Leads lassen sich unten in der Leiste mit **In den Papierkorb** auf einmal löschen, mit Rückfrage und **Rückgängig**.
 - 16.12.2026: In der Lead-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 09.12.2026: Der Bereich heisst überall **Leads**, auch unten in der Leiste am Handy.
 - 03.12.2026: Ruhiger über der Liste: sichtbar sind Suche und **Muri**/**Bulle**; **Gekauft**/**Gefunden** und Personen stehen unter **Filter**. **Nach Stand**/**Tabelle** ist ein kleiner Umschalter.

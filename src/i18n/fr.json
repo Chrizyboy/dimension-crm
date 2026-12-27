@@ -1256,7 +1256,13 @@
       "quelle": "Source",
       "stand": "Statut",
       "aufheben": "Annuler la sélection",
-      "anwenden": "Modifier"
+      "anwenden": "Modifier",
+      "frageText_one": "Le lead sélectionné disparaît de toutes les listes. Il peut être restauré à tout moment depuis la corbeille (menu en haut à droite).",
+      "frageText_other": "Les {{count}} leads sélectionnés disparaissent de toutes les listes. Ils peuvent être restaurés à tout moment depuis la corbeille (menu en haut à droite).",
+      "gelegt_one": "{{count}} lead est dans la corbeille",
+      "gelegt_other": "{{count}} leads sont dans la corbeille",
+      "zurueck_one": "{{count}} lead est de retour",
+      "zurueck_other": "{{count}} leads sont de retour"
     },
     "akte": {
       "titel": "Lead",

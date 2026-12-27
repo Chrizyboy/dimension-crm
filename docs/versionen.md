@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.42
+
+- Leads: gewählte Leads lassen sich unten in der Auswahl-Leiste mit «In den Papierkorb» auf einmal löschen (mit Rückfrage und «Rückgängig»).
+
 ## 1.3.41
 
 - Neue Offerten: **Richtofferte erstellen** rechnet die Richtofferte aus Dach, Verbrauch und den Preisen aus Eturnity (Preisliste und neuste Offerten) und macht das PDF in zwei Seiten. Prüfen, Checkliste abhaken, **Offerte anlegen**, dann wie gewohnt per Mail senden.
