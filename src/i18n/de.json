@@ -2244,7 +2244,20 @@
       "pruefenKnopf": "Prüfen",
       "versendet": "Versendet"
     },
-    "pdfEinlesen": "Offerten-PDFs einlesen"
+    "pdfEinlesen": "Offerten-PDFs einlesen",
+    "richt": {
+      "titel": "Schnell mit Eturnity",
+      "kunde": "Kunde",
+      "adresse": "Adresse",
+      "telefon": "Telefon",
+      "interesse": "Interesse",
+      "kopieren": "Angaben für Eturnity kopieren",
+      "kopiert": "Angaben kopiert, in Eturnity einfügen",
+      "eturnity": "Eturnity öffnen",
+      "ablegen": "Fertiges Eturnity-PDF hier ablegen",
+      "ablegenHinweis": "Die Offerte entsteht bei diesem Lead und öffnet sich zum Senden.",
+      "angelegt": "Offerte angelegt, jetzt prüfen und senden"
+    }
   },
   "werkvertraege": {
     "titel": "Werkverträge",
