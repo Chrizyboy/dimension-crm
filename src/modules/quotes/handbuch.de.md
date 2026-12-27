@@ -25,7 +25,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 1. Reiter **Neue Offerten** öffnen. Dort stehen alle Leads mit Stand «Offerte in Arbeit».
 2. Zeile anklicken und **Bearbeiten** wählen. Die anderen sehen jetzt «In Bearbeitung von …».
-3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst. Schneller, vor allem bei Richtofferten: im Eintrag unter **Schnell mit Eturnity** **Angaben für Eturnity kopieren**, in Eturnity einfügen und das fertige PDF auf **Fertiges Eturnity-PDF hier ablegen** ziehen. Die Offerte entsteht bei diesem Lead und öffnet sich zum Senden. Fasst Eturnity die Unterkonstruktion zu «K2 Systems» zusammen, danach den **K2-Base-Bericht** hineinziehen und **Auf den Greiferzettel übernehmen**.
+3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst. Richtofferten ohne Eturnity: im Eintrag **Richtofferte erstellen**. Dimension Work rechnet aus Dachfläche (sonnendach.ch), Verbrauch und den Preisen aus Eturnity (Preisliste, sonst jüngste Offerte) Module, Wechselrichter, Speicher, Zeilen mit «Warum», Förderung und Bandbreite. Angaben anpassen, **PDF ansehen**, Checkliste abhaken, **Offerte anlegen**: die Offerte entsteht bei diesem Lead mit dem PDF und öffnet sich zum Senden. Schon in Eturnity geplant? Das PDF unter **Richtofferte schnell** ablegen. Fasst Eturnity die Unterkonstruktion zu «K2 Systems» zusammen, danach den **K2-Base-Bericht** hineinziehen und **Auf den Greiferzettel übernehmen**.
 4. Fehlt eine Angabe vom Aussendienst: **Rückfrage** mit der Frage unter **Was fehlt noch?**.
 5. Fertig: **Zur Prüfung** an den Aussendienst.
 
@@ -92,6 +92,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
+- Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
 
 ## Häufige Fragen {#fragen}
 
@@ -105,7 +106,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
-- 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Schnell mit Eturnity**: **Angaben für Eturnity kopieren** (Kunde, Adresse, Telefon, Interesse, Kommentar, Hinweise), **Eturnity öffnen** und das fertige PDF direkt auf **Fertiges Eturnity-PDF hier ablegen** ziehen. Die Offerte öffnet sich danach zum Senden.
+- 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.
 - 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Den **K2-Base-Bericht** (PDF aus K2) unter **PDF-Werte übernehmen** hineinziehen: die Artikelliste ersetzt die Zeile «K2 Systems» der Stückliste, mit **Auf den Greiferzettel übernehmen** kommt jedes K2-Teil einzeln auf den Greiferzettel (auch beim Auftrag, dort neu reserviert). Montage und Anschluss zählen nicht mehr als Material.
 - 08.12.2026: Beim Hineinziehen der Eturnity-PDFs lässt sich ohne passenden Lead **Kunde wählen …**; die Offerte entsteht dann direkt beim Kunden. Nach **Ausführen** und in der Stückliste der Akte öffnet **Greiferzettel** im Lager, was an welchem Platz liegt und was zu bestellen ist.

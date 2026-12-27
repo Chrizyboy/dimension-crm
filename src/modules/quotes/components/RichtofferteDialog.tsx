@@ -1,0 +1,249 @@
+import { useQuery } from '@tanstack/react-query'
+import { FileCheck2, FileText } from 'lucide-react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
+import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogInhalt } from '@/components/ui/dialog'
+import { Textarea } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/schalter'
+import { useMwst } from '@/hooks/useMwst'
+import i18n from '@/i18n'
+import { formatDatum } from '@/lib/format'
+import { meldeFehler } from '@/services/fehler'
+import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
+import { melde } from '@/services/meldungen'
+import { useAnmeldung } from '@/stores/anmeldung'
+import { useMandat } from '@/stores/mandat'
+import { useOffertAenderung } from '../hooks/useOfferten'
+import {
+  checkliste,
+  eingabeAusLead,
+  moduleAusFlaeche,
+  rechneRichtofferte,
+  speicherAusVerbrauch,
+  type RoEingabe,
+} from '../lib/richtofferte'
+import { legeOfferteAn, legePdfAb } from '../services/offerten'
+import {
+  ladeOffertNummer,
+  ladeRichtofferteAbsender,
+  ladeRichtofferteGrundlage,
+  ladeRichtoffertePreise,
+} from '../services/richtofferte'
+import { richtoffertePdf } from '../services/richtoffertePdf'
+import type { Eingang } from '../types'
+import { RichtofferteAngaben } from './RichtofferteAngaben'
+import { RichtofferteErgebnis } from './RichtofferteErgebnis'
+
+/**
+ * «Richtofferte erstellen» (Chris 27.12.2026, Logik aus «Richtofferten Halora»): Dimension Work rechnet aus Dach,
+ * Verbrauch und echten Eturnity-Preisen, Andy prüft Zeilen, Annahmen und Checkliste, dann entsteht die Offerte mit
+ * dem PDF. Gesendet wird erst aus der Offerte über «Per Mail senden» (Ausgangskorb, Regel 6).
+ */
+export default function RichtofferteDialog({
+  eintrag: e,
+  onSchliessen,
+  onOffertOeffnen,
+}: {
+  eintrag: Eingang
+  onSchliessen: () => void
+  onOffertOeffnen: (id: string, standort: 'muri' | 'bulle') => void
+}) {
+  const { t } = useTranslation()
+  const mwst = useMwst()
+  const mandant = useMandat((z) => z.aktiv)
+  const ich = useAnmeldung((z) => z.ich)
+  const daten = useQuery({
+    queryKey: ['richtofferte', e.id],
+    queryFn: async () => {
+      const [grundlage, preise] = await Promise.all([ladeRichtofferteGrundlage(e.id), ladeRichtoffertePreise()])
+      return { grundlage, preise }
+    },
+    staleTime: 5 * 60_000,
+  })
+  // Eigene Änderungen von Andy; bis dahin gilt der Vorschlag aus dem Lead.
+  const [eigene, setEigene] = useState<RoEingabe | null>(null)
+  const [unabhaengigkeit, setUnabhaengigkeit] = useState('')
+  const [terminAb, setTerminAb] = useState('')
+  const [annahmen, setAnnahmen] = useState<string | null>(null)
+  const [erledigt, setErledigt] = useState<Set<string>>(new Set())
+  const [laeuft, setLaeuft] = useState<'pdf' | 'anlegen' | null>(null)
+
+  const leerLead = {
+    flaecheM2: null,
+    ertragKwh: null,
+    verbrauchKwh: null,
+    gebaeudeart: null,
+    interesse: [],
+    heizung: null,
+  }
+  const eingabe = eigene ?? (daten.data ? eingabeAusLead(daten.data.grundlage ?? leerLead, mwst) : null)
+
+  const ergebnis =
+    eingabe && daten.data ? rechneRichtofferte(eingabe, daten.data.preise.preise, daten.data.preise.regeln) : null
+  const sprache = daten.data?.grundlage?.sprache ?? e.sprache
+  const tk = i18n.getFixedT(sprache)
+  const vorschlagAnnahmen = ergebnis ? ergebnis.annahmen.map((a) => tk(a.k, a.w ?? {})).join('\n') : ''
+  const punkte = eingabe && ergebnis ? checkliste(eingabe, ergebnis) : []
+  const alleErledigt = punkte.every((p) => erledigt.has(p))
+  const leer = !ergebnis || ergebnis.exklRappen <= 0
+
+  async function pdf(nummer: string): Promise<Uint8Array> {
+    if (!eingabe || !ergebnis || !daten.data?.grundlage || !ich) throw new Error('Richtofferte unvollständig')
+    const absender = await ladeRichtofferteAbsender(mandant, e.standort, ich)
+    const kicker = [
+      eingabe.solar && ergebnis.kwp > 0 ? 'photovoltaik' : null,
+      ergebnis.speicherKwh > 0 ? 'speicher' : null,
+      eingabe.ladestation ? 'ladestation' : null,
+      eingabe.klima ? 'klima' : null,
+    ].flatMap((x) => (x ? [tk(`offerten.ro.kicker.${x}`)] : []))
+    return richtoffertePdf(
+      {
+        nummer,
+        datum: new Date(),
+        kunde: daten.data.grundlage,
+        absender,
+        ergebnis,
+        mwstProzent: mwst,
+        unabhaengigkeit,
+        annahmen: (annahmen ?? vorschlagAnnahmen).split('\n'),
+        kicker,
+        terminAb: terminAb ? formatDatum(terminAb) : null,
+      },
+      tk,
+    )
+  }
+
+  const anlegen = useOffertAenderung(async () => {
+    if (!ergebnis || !daten.data?.grundlage) throw new Error('Richtofferte unvollständig')
+    const id = await legeOfferteAn({
+      verkaufschance_id: e.id,
+      titel: tk('offerten.ro.pdf.titel'),
+      betrag_rappen: ergebnis.exklRappen,
+      ...(ergebnis.kwp > 0 ? { leistung_kwp: ergebnis.kwp, anzahl_module: ergebnis.module } : {}),
+      ...(ergebnis.speicherKwh > 0 ? { batterie: `${ergebnis.speicherKwh} kWh` } : {}),
+    })
+    const nummer = await ladeOffertNummer(id)
+    const bytes = await pdf(nummer)
+    const name = `${tk('offerten.ro.pdf.titel')}_${nummer}_${daten.data.grundlage.name}.pdf`.replace(/[^\w.\- ]+/g, '_')
+    await legePdfAb({ id, kontaktId: e.kontaktId }, new File([bytes as BlobPart], name, { type: 'application/pdf' }))
+    return id
+  })
+
+  async function zeigePdf() {
+    setLaeuft('pdf')
+    try {
+      const bytes = await pdf(t('offerten.ro.entwurf'))
+      window.open(URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' })), '_blank', 'noopener')
+    } catch (f) {
+      meldeFehler(f, 'offerten.richtofferte')
+    } finally {
+      setLaeuft(null)
+    }
+  }
+
+  async function erstelle() {
+    setLaeuft('anlegen')
+    try {
+      const id = await anlegen.mutateAsync(undefined)
+      melde('ok', zweisprachig('offerten.ro.angelegt'))
+      onOffertOeffnen(id, e.standort ?? 'muri')
+    } catch (f) {
+      const s = fachFehlerSchluessel(f)
+      if (!s) meldeFehler(f, 'offerten.richtofferte')
+      melde('kritisch', zweisprachig(s ?? 'fachfehler.allgemein'))
+    } finally {
+      setLaeuft(null)
+    }
+  }
+
+  return (
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (!o) onSchliessen()
+      }}
+    >
+      <DialogInhalt
+        art="seite"
+        breite="breit"
+        titel={t('offerten.ro.titel', { name: e.name })}
+        beschreibung={t('offerten.ro.beschreibung')}
+        fuss={
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            {!alleErledigt && !leer && (
+              <span className="text-muted-foreground text-xs">{t('offerten.ro.erstCheckliste')}</span>
+            )}
+            <Button variant="secondary" disabled={leer} laedt={laeuft === 'pdf'} onClick={() => void zeigePdf()}>
+              <FileText />
+              {t('offerten.ro.pdfAnsehen')}
+            </Button>
+            <Button disabled={leer || !alleErledigt} laedt={laeuft === 'anlegen'} onClick={() => void erstelle()}>
+              <FileCheck2 />
+              {t('offerten.ro.anlegen')}
+            </Button>
+          </div>
+        }
+      >
+        {daten.isError ? (
+          <Fehlerzustand details={String(daten.error)} onNochmal={() => void daten.refetch()} />
+        ) : !eingabe || !ergebnis || !daten.data ? (
+          <p className="text-muted-foreground text-sm">{t('offerten.ro.laedt')}</p>
+        ) : (
+          <div className="flex flex-col">
+            {!daten.data.grundlage?.flaecheM2 && (
+              <p className="bg-info-soft text-info mb-3 rounded-md p-3 text-sm">{t('offerten.ro.ohneDach')}</p>
+            )}
+            <RichtofferteAngaben
+              e={eingabe}
+              setze={(teil) => {
+                setEigene({ ...eingabe, ...teil })
+              }}
+              vorschlagModule={moduleAusFlaeche(eingabe, daten.data.preise.regeln)}
+              vorschlagSpeicher={speicherAusVerbrauch(eingabe)}
+              unabhaengigkeit={unabhaengigkeit}
+              setzeUnabhaengigkeit={setUnabhaengigkeit}
+              terminAb={terminAb}
+              setzeTerminAb={setTerminAb}
+            />
+            <RichtofferteErgebnis r={ergebnis} quellen={daten.data.preise} />
+            <AkteAbschnitt titel={t('offerten.ro.annahmen')}>
+              <Textarea
+                aria-label={t('offerten.ro.annahmen')}
+                rows={5}
+                value={annahmen ?? vorschlagAnnahmen}
+                onChange={(ev) => {
+                  setAnnahmen(ev.target.value)
+                }}
+              />
+              <p className="text-muted-foreground pt-1 text-xs">{t('offerten.ro.annahmenHinweis')}</p>
+            </AkteAbschnitt>
+            <AkteAbschnitt titel={t('offerten.ro.checkliste')}>
+              <ul className="flex flex-col gap-1.5">
+                {punkte.map((p) => (
+                  <li key={p}>
+                    <label className="flex items-start gap-2 text-sm">
+                      <Checkbox
+                        className="mt-0.5"
+                        checked={erledigt.has(p)}
+                        onCheckedChange={(an) => {
+                          const neu = new Set(erledigt)
+                          if (an === true) neu.add(p)
+                          else neu.delete(p)
+                          setErledigt(neu)
+                        }}
+                      />
+                      {t(p)}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </AkteAbschnitt>
+          </div>
+        )}
+      </DialogInhalt>
+    </Dialog>
+  )
+}
