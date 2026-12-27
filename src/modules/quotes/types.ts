@@ -72,6 +72,9 @@ export interface Eingang {
   plz: string | null
   ort: string | null
   strasse: string | null
+  telefon: string | null
+  /** Schlüssel aus der Auswahlliste «interesse» (pv, batterie …). */
+  interesse: string[]
   standort: 'muri' | 'bulle' | null
   sprache: 'de' | 'fr'
   terminAm: string | null

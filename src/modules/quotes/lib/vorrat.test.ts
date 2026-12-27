@@ -14,6 +14,8 @@ function eingang(x: Partial<Eingang>): Eingang {
     plz: null,
     ort: 'Wohlen',
     strasse: null,
+    telefon: null,
+    interesse: [],
     standort: 'muri',
     sprache: 'de',
     terminAm: '2026-10-26T09:00:00Z',
