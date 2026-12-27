@@ -54,6 +54,9 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 2. Texte mit **Mit KI schreiben** vorschlagen lassen und je Netzwerk prüfen, Bild als eigenes Foto oder aus Canva. Kundennamen und Adressen kommen nie in einen Post.
 3. **Zur Freigabe senden**. Die Administration setzt Datum und Zeit und gibt mit **Freigeben und planen** frei; **Jetzt veröffentlichen** sofort.
 4. Ohne Verbindung zum Netzwerk kommt zur geplanten Zeit die Glocke: von Hand posten und **Gepostet** klicken.
+5. Vorbereitete Beiträge holst du mit **Datei einspielen** (Datei social-media-daten.json und die Bilder). Gleiche ID aktualisiert den Beitrag, solange er nicht freigegeben ist. Oben steht **Nächste 14 Tage: x von y Beiträgen freigegeben**.
+6. Steht im Text noch etwas in [eckigen Klammern], lässt sich der Beitrag nicht freigeben. **Ablehnen** braucht immer einen Grund, der Beitrag geht zurück in die Entwürfe.
+7. Im Mandat Halora gehen freigegebene Beiträge über Metricool hinaus (Status **Bei Metricool eingeplant**). **Aus Metricool zurückholen** löscht ihn dort wieder. Ausgeschaltet bleibt alles im CRM.
 
 ### Einen Newsletter senden
 
@@ -101,7 +104,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 - Dimension Work schaltet in Google nichts ein und ändert dort kein Budget.
 - Werbe-Budget nie in einem Schritt verdoppeln; jede Änderung braucht einen Grund.
 - Newsletter nur an Kunden oder mit Einwilligung, jede Mail mit Abmelde-Link.
-- Posts gehen erst nach Freigabe durch die Administration raus.
+- Posts gehen erst nach Freigabe durch die Administration raus (Halora: Loris oder Chris, Andreas seine eigenen LinkedIn-Beiträge).
 - Kosten sieht nur, wer das Recht Preise oder Finanzen hat; zuordnen nur Finanzen.
 - Fotos für Werbung nur mit eingetragener Erlaubnis des Kunden.
 - Instagram braucht Bilder als JPEG.
@@ -127,6 +130,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 27.12.2026: Social Media für Halora: **Datei einspielen**, **Ablehnen** mit Grund, Sperre bei [Platzhaltern], Hinweis für die nächsten 14 Tage und Versand über Metricool (bleibt aus, bis die Kanäle verbunden sind).
 - 27.12.2026: Neuer Reiter **Werbung**: Kosten und Ergebnis je Bereich (Solar, Wärmepumpe, Klima, Dach) und Kanal, Monatsprüfung mit Entscheid-Protokoll, Aufträge mit Deckungsbeitrag, Rückmeldung an Google.
 - 03.12.2026: Über der Liste nur noch Suche und Gruppe; Sprache, Standort, Kontaktweg, Anlage, Kanton und **Abgemeldete zeigen** stehen unter **Filter**.
 - 03.12.2026: Reiter wie im alten CRM: **Kunden anschreiben**, **Social Media**, **Newsletter**. Die übrigen Ansichten sind ausgeblendet.

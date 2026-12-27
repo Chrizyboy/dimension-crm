@@ -10,6 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Marketing › Werbung (Halora): was jede Werbung kostet und bringt, nach Bereich, Kampagne, Kanal, Suchbegriff, Anzeige und Zielseite. Google Ads kommt jeden Morgen automatisch, andere Kanäle einmal im Monat von Hand.
 - Monatsprüfung mit Vorschlag nach fester Regel, Entscheid mit Grund und Verlauf je Kampagne. Aufträge gehen mit dem Deckungsbeitrag an Google zurück.
+- Marketing › Social Media (Halora): vorbereitete Beiträge per Datei einspielen, Loris plant und gibt frei (Andreas seine eigenen), Ablehnen mit Grund, Sperre bei [Platzhaltern]. Versand über Metricool, ausgeschaltet bis die Kanäle verbunden sind.
 
 ## 1.3.39
 

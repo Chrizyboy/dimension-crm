@@ -54,6 +54,9 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 2. Proposer les textes avec **Rédiger avec l’IA** et les vérifier par réseau, image en photo propre ou depuis Canva. Jamais de noms ni d’adresses de clients dans un post.
 3. **Envoyer pour validation**. L’administration fixe date et heure et valide avec **Approuver et planifier** ; **Publier maintenant** tout de suite.
 4. Sans connexion au réseau, la cloche sonne à l’heure prévue : publier à la main et cliquer **Publié**.
+5. Les publications préparées s’importent avec **Importer un fichier** (social-media-daten.json et les images). Même ID = mise à jour tant que la publication n’est pas validée. En haut : **14 prochains jours : x publications sur y validées**.
+6. Si le texte contient encore un élément entre [crochets], la validation est bloquée. **Refuser** exige toujours un motif, la publication retourne aux brouillons.
+7. Dans le mandat Halora, les publications validées partent via Metricool (statut **Planifié dans Metricool**). **Retirer de Metricool** la supprime là-bas. Désactivé, tout reste dans le CRM.
 
 ### Envoyer une newsletter
 
@@ -101,7 +104,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 - Dimension Work n'active rien dans Google et n'y modifie aucun budget.
 - Ne jamais doubler un budget publicitaire en une fois ; chaque changement demande un motif.
 - Newsletter seulement aux clients ou avec accord, chaque e-mail avec lien de désinscription.
-- Les posts ne partent qu’après validation par l’administration.
+- Les posts ne partent qu’après validation par l’administration (Halora : Loris ou Chris, Andreas ses propres publications LinkedIn).
 - Seuls les droits Prix ou Finances voient les coûts ; attribuer seulement Finances.
 - Photos pour la publicité seulement avec l’accord saisi du client.
 - Instagram demande des images JPEG.
@@ -127,6 +130,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 27.12.2026: Réseaux sociaux pour Halora : **Importer un fichier**, **Refuser** avec motif, blocage si [crochets], aperçu des 14 prochains jours et envoi via Metricool (désactivé tant que les canaux ne sont pas connectés).
 - 27.12.2026: Nouvel onglet **Publicité** : coûts et résultat par domaine (solaire, pompe à chaleur, climatisation, toiture) et canal, contrôle mensuel avec procès-verbal, commandes avec marge, retour à Google.
 - 03.12.2026: Au-dessus de la liste, seulement la recherche et le groupe ; langue, site, canal, installation, canton et **Afficher les désinscrits** sont sous **Filtres**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Écrire aux clients**, **Réseaux sociaux**, **Newsletter**. Les autres vues sont masquées.

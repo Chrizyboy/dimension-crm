@@ -155,7 +155,15 @@ export const NETZWERKE = ['instagram', 'facebook', 'linkedin'] as const
 export type Netzwerk = (typeof NETZWERKE)[number]
 export type PostSprache = 'de' | 'fr' | 'de_fr'
 export type PostStatus =
-  'idee' | 'entwurf' | 'zur_freigabe' | 'geplant' | 'wird_veroeffentlicht' | 'veroeffentlicht' | 'fehler' | 'erledigt'
+  | 'idee'
+  | 'entwurf'
+  | 'zur_freigabe'
+  | 'geplant'
+  | 'wird_veroeffentlicht'
+  | 'bei_metricool'
+  | 'veroeffentlicht'
+  | 'fehler'
+  | 'erledigt'
 export const FORMATE = ['quadrat', 'hoch', 'story', 'quer'] as const
 export type Format = (typeof FORMATE)[number]
 
@@ -170,6 +178,9 @@ export interface SocialPost {
   bilder: string[]
   status: PostStatus
   geplant_am: string | null
+  /** Vorgesehener Tag und Zeit (Zürich), solange noch nicht freigegeben. */
+  datum?: string | null
+  zeit?: string | null
   veroeffentlicht_am: string | null
   ergebnis: Partial<Record<Netzwerk, { ok: boolean; url?: string; fehler?: string }>>
   details: {
@@ -178,6 +189,13 @@ export interface SocialPost {
     canva?: { id: string; adresse: string }
     /** Ohne Verbindung zum Netzwerk: zur Zeit kommt die Glocke «Jetzt posten». */
     von_hand?: boolean
+    /** Absender in Metricool: «halora» (Firma) oder «andreas» (sein LinkedIn-Profil). */
+    marke?: string
+    /** Gut sichtbarer Hinweis, z. B. «Andreas ergänzt die Stelle in Klammern». */
+    hinweis?: string
+    /** Dateiname des Bildes aus dem Startpaket. */
+    bild_datei?: string
+    abgelehnt?: { grund: string; von: string | null; am: string }
   }
   kampagne_id?: string | null
   verfasst_von: string | null
@@ -555,4 +573,14 @@ export interface WerbeEinstellung {
   bereiche: { id: string; de: string; fr: string; interesse: string[] }[]
   kanaele: { id: string; de: string; fr: string; automatisch?: boolean; pro_lead_rappen?: number }[]
   regel: { erhoehen_min_prozent: number; erhoehen_max_prozent: number; zielwert_faktor: number }
+}
+
+/** Metricool-Einstellung eines Mandats (ohne Schlüssel, der liegt nur auf dem Server). */
+export interface MetricoolEinstellung {
+  aktiv: boolean
+  user_id: string
+  marken: Record<string, string>
+  /** Wer ausser der Administration die Beiträge einer Marke freigibt (Person-ID). */
+  freigeber: Record<string, string>
+  freigabe_nur_admin?: boolean
 }

@@ -3235,7 +3235,11 @@
     "werbung_angaben_fehlen": "Indique le nom, le domaine et le montant.",
     "werbung_grund_fehlt": "Indique un motif et un budget valable.",
     "werbung_verdoppeln": "Ne jamais doubler en une fois : le nouveau budget doit rester sous le double.",
-    "werbung_kein_auftrag": "Aucune commande pour cette demande."
+    "werbung_kein_auftrag": "Aucune commande pour cette demande.",
+    "social_platzhalter": "Le texte contient encore un élément entre [crochets].",
+    "social_freigabe_admin": "Seuls Chris et Loris peuvent valider (Andreas ses propres publications).",
+    "social_grund_fehlt": "Veuillez indiquer un motif de refus.",
+    "social_datei": "Le fichier ne contient aucune publication."
   },
   "ausgang": {
     "knopf": {
@@ -8129,7 +8133,8 @@
         "fehler": "Erreur",
         "erledigt": "Classée",
         "idee": "Idée",
-        "zur_freigabe": "À valider"
+        "zur_freigabe": "À valider",
+        "bei_metricool": "Planifié dans Metricool"
       },
       "thema": "Thème",
       "idee": "Idée / contenu",
@@ -8177,7 +8182,12 @@
       "fehlerText": {
         "neu_verbinden": "Connexion expirée. Reconnecte-la plus haut sous « Connexions », puis valide à nouveau.",
         "nicht_eingerichtet": "Non connecté. Connecte-le plus haut sous « Connexions »."
-      }
+      },
+      "ablehnen": "Refuser",
+      "grund": "Pourquoi refusé ? (obligatoire)",
+      "abgelehntAm": "Refusé le {{datum}} :",
+      "platzhalter": "Le texte contient encore un élément entre [crochets]. Complétez-le avant de valider la publication.",
+      "zurueckholen": "Retirer de Metricool"
     },
     "verbindung": {
       "titel": "Connexions",
@@ -13022,6 +13032,17 @@
           "entwuerfe": "Aucun brouillon.",
           "vergangen": "Rien de publié pour l'instant."
         }
+      },
+      "vierzehn": "14 prochains jours : {{frei}} publications sur {{alle}} validées",
+      "ohneTag": "Sans date",
+      "einspielen": {
+        "knopf": "Importer un fichier",
+        "titel": "Importer des publications",
+        "text": "Choisissez social-media-daten.json et les images. Même ID = mise à jour tant que la publication n’est pas validée. Rien n’est publié.",
+        "datei": "Fichier (JSON)",
+        "bilder": "Images (sélection multiple)",
+        "los": "Importer",
+        "bericht": "{{beitraege}} publications importées, {{bilder}} images jointes, {{ohne}} images manquantes."
       }
     },
     "newsletter": {
@@ -13125,6 +13146,16 @@
       "dankeText": "E-mail de remerciement salon, texte",
       "dankePlatzhalter": "Variables : {Messe}, {Anrede}, {Absender}",
       "datenschutz": "Mention sous les e-mails mesurés"
+    },
+    "metricool": {
+      "an": "Envoie à Metricool",
+      "aus": "Désactivé",
+      "text": "Les publications validées partent via Metricool. La clé reste sur le serveur (secret METRICOOL_SCHLUESSEL). N’activer qu’une fois les canaux connectés dans Metricool.",
+      "user": "ID utilisateur Metricool",
+      "marke": "Marque {{marke}} (blogId)",
+      "freigeber": "Valide {{marke}} (en plus)",
+      "niemand": "Administration seulement",
+      "senden": "Envoyer les publications validées à Metricool"
     }
   },
   "zeit": {

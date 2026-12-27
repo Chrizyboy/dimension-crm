@@ -1,11 +1,13 @@
 // Edge Function «social»: Social Media und Canva für die Seite «Marketing».
 // status: welche Dienste eingerichtet und verbunden sind · verbinden/trennen (nur Admins) · veroeffentlichen:
-// einen freigegebenen Post sofort posten · canva_neu / canva_holen: Bild in Canva gestalten und ins CRM holen.
+// einen freigegebenen Post sofort posten · metricool_zurueck: an Metricool übergebenen Post zurückholen ·
+// canva_neu / canva_holen: Bild in Canva gestalten und ins CRM holen.
 
 import { canvaHolen, canvaNeu } from '../_shared/canva.ts'
 import { dienst, gemessen } from '../_shared/datenbank.ts'
 import { starte, textFeld } from '../_shared/funktion.ts'
 import { DienstFehler } from '../_shared/http.ts'
+import { vonMetricoolZurueck } from '../_shared/metricool.ts'
 import { postsAbarbeiten } from '../_shared/posten.ts'
 import {
   SOCIAL_DIENSTE,
@@ -60,6 +62,13 @@ starte({
         `social_posts?id=eq.${id}&select=status,ergebnis`,
       )
       return { status: p?.status, ergebnis: p?.ergebnis }
+    },
+  },
+  metricool_zurueck: {
+    recht: 'basis',
+    f: async (e, ich) => {
+      await gemessen('metricool', 'zurueck', ich.id, () => vonMetricoolZurueck(textFeld(e, 'id')))
+      return {}
     },
   },
   canva_neu: {

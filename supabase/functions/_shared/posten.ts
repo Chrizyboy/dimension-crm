@@ -1,8 +1,10 @@
 // Posts veröffentlichen: Facebook-Seite und Instagram über die Graph-API von Meta, LinkedIn-Firmenseite über die
-// Posts-API. Nur für Posts, die eine Person freigegeben hat (social_freigeben), geholt mit social_beanspruchen.
+// Posts-API; ist für das Mandat Metricool eingeschaltet, übergibt metricool.ts den Post stattdessen an Metricool.
+// Nur für Posts, die eine Person freigegeben hat (social_freigeben), geholt mit social_beanspruchen.
 // Ein Netzwerk, das schon gepostet ist, wird nie ein zweites Mal gepostet. Schreibende Aufrufe ohne Wiederholung.
 
 import { dienst } from './datenbank.ts'
+import { anMetricool, metricoolEinstellung, type MetricoolPost } from './metricool.ts'
 import { DienstFehler, leseJson, rufe } from './http.ts'
 import { linkedinBasis, metaBasis, socialUngueltig, socialZugang, type KontoDaten } from './social_konten.ts'
 import { linkedinText, postZiele, type KontoSprache, type Netzwerk, type PostDaten } from './social_text.ts'
@@ -244,10 +246,12 @@ export async function postVeroeffentlichen(p: PostDaten): Promise<Partial<Record
 
 /** Fällige (oder einen bestimmten) Posts holen und veröffentlichen. Gibt zurück, wie viele es waren. */
 export async function postsAbarbeiten(id: string | null = null): Promise<{ posts: number; fehler: number }> {
-  const posts = await dienst.rpc<PostDaten[]>('social_beanspruchen', { p_id: id, p_limit: 5 })
+  const posts = await dienst.rpc<MetricoolPost[]>('social_beanspruchen', { p_id: id, p_limit: 5 })
   let fehler = 0
   for (const p of posts) {
-    const e = await postVeroeffentlichen(p)
+    // Mandat mit Metricool: übergeben (Metricool postet zur geplanten Zeit), sonst direkt posten.
+    const mc = await metricoolEinstellung(p.mandant)
+    const e = mc?.aktiv ? await anMetricool(p, mc) : await postVeroeffentlichen(p)
     if (Object.values(e).some((x) => !x.ok)) fehler++
   }
   return { posts: posts.length, fehler }

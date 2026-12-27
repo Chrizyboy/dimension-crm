@@ -3235,7 +3235,11 @@
     "werbung_angaben_fehlen": "Bitte Name, Bereich und Betrag angeben.",
     "werbung_grund_fehlt": "Bitte einen Grund und ein gültiges Budget angeben.",
     "werbung_verdoppeln": "Nie in einem Schritt verdoppeln: das neue Budget muss unter dem Doppelten liegen.",
-    "werbung_kein_auftrag": "Zu dieser Anfrage gibt es keinen Auftrag."
+    "werbung_kein_auftrag": "Zu dieser Anfrage gibt es keinen Auftrag.",
+    "social_platzhalter": "Im Text steht noch ein Platzhalter in [eckigen Klammern].",
+    "social_freigabe_admin": "Freigeben dürfen nur Chris und Loris (Andreas seine eigenen Beiträge).",
+    "social_grund_fehlt": "Bitte einen Grund für die Ablehnung angeben.",
+    "social_datei": "Die Datei enthält keine Beiträge."
   },
   "ausgang": {
     "knopf": {
@@ -8129,7 +8133,8 @@
         "fehler": "Fehler",
         "erledigt": "Erledigt",
         "idee": "Idee",
-        "zur_freigabe": "Zur Freigabe"
+        "zur_freigabe": "Zur Freigabe",
+        "bei_metricool": "Bei Metricool eingeplant"
       },
       "thema": "Thema",
       "idee": "Idee / Inhalt",
@@ -8177,7 +8182,12 @@
       "fehlerText": {
         "neu_verbinden": "Verbindung abgelaufen. Oben unter «Verbindungen» neu verbinden, dann nochmals freigeben.",
         "nicht_eingerichtet": "Nicht verbunden. Oben unter «Verbindungen» verbinden."
-      }
+      },
+      "ablehnen": "Ablehnen",
+      "grund": "Warum abgelehnt? (Pflicht)",
+      "abgelehntAm": "Abgelehnt am {{datum}}:",
+      "platzhalter": "Im Text steht noch etwas in [eckigen Klammern]. Erst ausfüllen, dann lässt sich der Beitrag freigeben.",
+      "zurueckholen": "Aus Metricool zurückholen"
     },
     "verbindung": {
       "titel": "Verbindungen",
@@ -13022,6 +13032,17 @@
           "entwuerfe": "Keine Entwürfe.",
           "vergangen": "Noch nichts veröffentlicht."
         }
+      },
+      "vierzehn": "Nächste 14 Tage: {{frei}} von {{alle}} Beiträgen freigegeben",
+      "ohneTag": "Ohne Tag",
+      "einspielen": {
+        "knopf": "Datei einspielen",
+        "titel": "Beiträge aus Datei einspielen",
+        "text": "Datei social-media-daten.json und die Bilder wählen. Gleiche ID aktualisiert den Beitrag, solange er nicht freigegeben ist. Es wird nichts veröffentlicht.",
+        "datei": "Datei (JSON)",
+        "bilder": "Bilder (mehrere wählen)",
+        "los": "Einspielen",
+        "bericht": "{{beitraege}} Beiträge eingespielt, {{bilder}} Bilder angehängt, {{ohne}} Bilder fehlen noch."
       }
     },
     "newsletter": {
@@ -13125,6 +13146,16 @@
       "dankeText": "Dankes-Mail Messe, Text",
       "dankePlatzhalter": "Platzhalter: {Messe}, {Anrede}, {Absender}",
       "datenschutz": "Hinweis unter gezählten Mails"
+    },
+    "metricool": {
+      "an": "Sendet an Metricool",
+      "aus": "Aus",
+      "text": "Freigegebene Beiträge gehen über Metricool hinaus. Der Schlüssel liegt nur auf dem Server (Secret METRICOOL_SCHLUESSEL). Erst einschalten, wenn die Kanäle in Metricool verbunden sind.",
+      "user": "Metricool User-ID",
+      "marke": "Marke {{marke}} (blogId)",
+      "freigeber": "Gibt {{marke}} frei (zusätzlich)",
+      "niemand": "Nur Administration",
+      "senden": "Freigegebene Beiträge an Metricool senden"
     }
   },
   "zeit": {

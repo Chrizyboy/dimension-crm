@@ -1,4 +1,4 @@
-import { CheckCheck, ExternalLink, Rocket, Save, Send, Trash2, Undo2 } from 'lucide-react'
+import { CheckCheck, ExternalLink, Rocket, Save, Send, Trash2, Undo2, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -10,9 +10,13 @@ import { Input, Textarea } from '@/components/ui/input'
 import { hatRecht } from '@/lib/rechte'
 import { melde } from '@/services/meldungen'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { useVorlagen } from '../hooks/useMarketing'
+import { useMetricool } from '../hooks/useMetricool'
+import { hatPlatzhalter } from '../lib/einspielen'
+import { ablehnen, vonMetricoolZurueck } from '../services/metricool'
 import {
   erledigt,
   freigeben,
@@ -27,6 +31,7 @@ import { NETZWERKE, type Netzwerk, type PostSprache, type SocialPost } from '../
 import { GepostetDialog } from './GepostetDialog'
 import { KampagneWahl } from './KampagneWahl'
 import { PostBild } from './PostBild'
+import { PostHinweise } from './PostHinweise'
 import { PostQuelle } from './PostQuelle'
 import { PostTexte } from './PostTexte'
 
@@ -46,8 +51,9 @@ const NEU: Omit<SocialPost, 'id' | 'erstellt_am'> = {
   verfasst_von: null,
 }
 
-/** Zeitpunkt in Zürich als Werte für Datum- und Zeit-Feld. */
-function lokal(iso: string | null): { datum: string; zeit: string } {
+/** Zeitpunkt in Zürich als Werte für Datum- und Zeit-Feld; ohne Termin der vorgesehene Tag aus dem Plan. */
+function lokal(iso: string | null, datum?: string | null, zeit?: string | null): { datum: string; zeit: string } {
+  if (!iso && datum) return { datum, zeit: (zeit ?? '09:00').slice(0, 5) }
   const d = iso ? new Date(iso) : new Date(Date.now() + 86_400_000)
   const s = d.toLocaleString('sv-SE', { timeZone: 'Europe/Zurich' })
   return { datum: s.slice(0, 10), zeit: iso ? s.slice(11, 16) : '09:00' }
@@ -79,17 +85,24 @@ export function PostEditor({
   const [p, setP] = useState<Omit<SocialPost, 'erstellt_am' | 'id'> & { id?: string }>(
     post ?? { ...NEU, ...vorlage, verfasst_von: ich?.kuerzel ?? null },
   )
-  const [plan, setPlan] = useState(lokal(post?.geplant_am ?? null))
+  const [plan, setPlan] = useState(lokal(post?.geplant_am ?? null, post?.datum, post?.zeit))
   const fest = !['idee', 'entwurf', 'zur_freigabe', 'fehler'].includes(p.status)
-  // Chris 2.11.: vorbereiten darf jede Person, freigeben und planen die Administration («zur Freigabe» mit Glocke)
-  const admin = hatRecht(ich, 'admin')
+  // Chris 2.11.: vorbereiten darf jede Person, freigeben und planen die Administration («zur Freigabe» mit Glocke).
+  // Chris 27.12.: Andreas gibt seine eigenen LinkedIn-Beiträge frei (Marke «andreas»); prüfen tut die Datenbank.
+  const mandat = useMandat((z) => z.aktiv)
+  const metricool = useMetricool().data?.[mandat]
+  const marke = p.details.marke
+  const admin = hatRecht(ich, 'admin') || (!!marke && !!ich && metricool?.freigeber[marke] === ich.id)
+  const platzhalter = hatPlatzhalter(p.texte)
+  const [grund, setGrund] = useState<string | null>(null)
   const [vonHand, setVonHand] = useState(false)
   const aendern = (a: Partial<SocialPost>) => {
     setP((x) => ({ ...x, ...a }))
   }
 
   async function sichern(): Promise<string | undefined> {
-    const id = await aus(() => speicherePost(p))
+    // Vorgesehener Tag bleibt am Beitrag, auch wenn noch niemand freigegeben hat (Loris plant und verschiebt).
+    const id = await aus(() => speicherePost(fest ? p : { ...p, datum: plan.datum, zeit: plan.zeit }))
     if (id) setP((x) => ({ ...x, id }))
     return id
   }
@@ -141,6 +154,30 @@ export function PostEditor({
           {t('werbung.social.gepostet')}
         </Button>
       )}
+      {p.id && p.status === 'zur_freigabe' && admin && grund === null && (
+        <Button
+          variant="ghost"
+          disabled={laeuft}
+          onClick={() => {
+            setGrund('')
+          }}
+        >
+          <X />
+          {t('marketing.post.ablehnen')}
+        </Button>
+      )}
+      {p.status === 'bei_metricool' && (
+        <Button
+          variant="secondary"
+          disabled={laeuft}
+          onClick={() =>
+            void status(vonMetricoolZurueck, { de: 'Aus Metricool zurückgeholt', fr: 'Retiré de Metricool' })
+          }
+        >
+          <Undo2 />
+          {t('marketing.post.zurueckholen')}
+        </Button>
+      )}
       {['geplant', 'fehler', 'zur_freigabe'].includes(p.status) && (
         <Button
           variant="secondary"
@@ -167,11 +204,11 @@ export function PostEditor({
           </Button>
           {admin ? (
             <>
-              <Button variant="secondary" disabled={laeuft} onClick={() => void planen(true)}>
+              <Button variant="secondary" disabled={laeuft || platzhalter} onClick={() => void planen(true)}>
                 <Rocket />
                 {t('marketing.post.jetzt')}
               </Button>
-              <Button laedt={laeuft} onClick={() => void planen(false)}>
+              <Button laedt={laeuft} disabled={platzhalter} onClick={() => void planen(false)}>
                 {t('marketing.post.planen')}
               </Button>
             </>
@@ -196,6 +233,17 @@ export function PostEditor({
   )
   const inhalt = (
     <div className="flex flex-col gap-4">
+      <PostHinweise
+        details={p.details}
+        platzhalter={platzhalter && !fest}
+        grund={grund}
+        laeuft={laeuft}
+        onGrund={setGrund}
+        onAblehnen={() => {
+          const id = p.id
+          if (id && grund) void status((x) => ablehnen(x, grund), { de: 'Abgelehnt', fr: 'Refusé' })
+        }}
+      />
       {Object.entries(p.ergebnis).length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {Object.entries(p.ergebnis).map(([n, e]) => (

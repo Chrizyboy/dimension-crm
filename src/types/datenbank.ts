@@ -11,10 +11,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      graphql: {
-        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }
-        Returns: Json
-      }
+      graphql: { Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
@@ -21178,19 +21175,11 @@ export type Database = {
           url: string
         }[]
       }
-      abwesenheit_entscheiden: {
-        Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }
-        Returns: undefined
-      }
+      abwesenheit_entscheiden: { Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }; Returns: undefined }
       abwesenheit_speichern: { Args: { p: Json }; Returns: string }
       abwesenheit_zurueckziehen: { Args: { p_id: string }; Returns: undefined }
       aendere_mein_konto: {
-        Args: {
-          p_darstellung?: string
-          p_profil: Json
-          p_sprache?: string
-          p_standort_id?: string
-        }
+        Args: { p_darstellung?: string; p_profil: Json; p_sprache?: string; p_standort_id?: string }
         Returns: undefined
       }
       anfrage_uebernehmen: { Args: { p: Json }; Returns: Json }
@@ -21198,34 +21187,22 @@ export type Database = {
       anlage_akte: { Args: { p_id: string }; Returns: Json }
       anmelde_sprache: { Args: { p_email: string; p_sprache: string }; Returns: undefined }
       anschreiben_ablehnen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
-      anschreiben_aendern: {
-        Args: { p_betreff: string; p_id: string; p_text: string }
-        Returns: undefined
-      }
+      anschreiben_aendern: { Args: { p_betreff: string; p_id: string; p_text: string }; Returns: undefined }
       anschreiben_antwort: { Args: { p_art: string; p_id: string }; Returns: undefined }
       anschreiben_bewilligen: { Args: { p_ids: string[] }; Returns: number }
       anschreiben_entwerfen: { Args: { p_art?: string; p_kontakt: string }; Returns: string }
       anschreiben_senden: { Args: { p_ids: string[] }; Returns: number }
       anschreiben_volltext: { Args: { p_id: string }; Returns: string }
-      artikel_archivieren: {
-        Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }
-        Returns: undefined
-      }
+      artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
       artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
-      artikel_eturnity_merken: {
-        Args: { p_artikel: string; p_bezeichnung: string }
-        Returns: undefined
-      }
+      artikel_eturnity_merken: { Args: { p_artikel: string; p_bezeichnung: string }; Returns: undefined }
       artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number
       }
       artikel_verwendung: { Args: { p_artikel: string }; Returns: Json }
-      artikel_zusammenfuehren: {
-        Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }
-        Returns: number
-      }
+      artikel_zusammenfuehren: { Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }; Returns: number }
       aufgabe_erledigen: { Args: { p_id: string; p_notiz?: string }; Returns: undefined }
       aufgaben_melden: { Args: { p_jetzt?: string }; Returns: number }
       aufgaben_team: {
@@ -21241,10 +21218,7 @@ export type Database = {
           ueberfaellig: number
         }[]
       }
-      auftraege_uebernehmen: {
-        Args: { p_fertig?: boolean; p_offerten: string[] }
-        Returns: number
-      }
+      auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       auftrag_erstellen: { Args: { p: Json; p_offerte: string }; Returns: string }
       ausgang_absender_ich: { Args: { p_id: string }; Returns: undefined }
       ausgang_aendern: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -21255,10 +21229,7 @@ export type Database = {
         Returns: undefined
       }
       ausgang_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
-      ausgang_freigeben: {
-        Args: { p_ids: string[]; p_sende_ab?: string; p_warten_s?: number }
-        Returns: number
-      }
+      ausgang_freigeben: { Args: { p_ids: string[]; p_sende_ab?: string; p_warten_s?: number }; Returns: number }
       ausgang_holen: {
         Args: { p_limit?: number }
         Returns: {
@@ -21323,10 +21294,7 @@ export type Database = {
       ausgang_zurueck: { Args: { p_an?: string; p_id: string; p_notiz: string }; Returns: string }
       ausgang_zurueckholen: { Args: { p_ids: string[] }; Returns: number }
       ausschreibung_einlesen: { Args: { p: Json }; Returns: Json }
-      ausschreibung_entscheiden: {
-        Args: { p_angaben?: Json; p_entscheid: string; p_id: string }
-        Returns: string
-      }
+      ausschreibung_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
       ausschreibung_erfassen: { Args: { p: Json }; Returns: string }
       ausschreibung_gng: { Args: { p_id: string }; Returns: Json }
       ausschreibung_mitbewerber: {
@@ -21343,10 +21311,7 @@ export type Database = {
         }[]
       }
       ausschreibungen_auswertung: { Args: { p_bis: string; p_von: string }; Returns: Json }
-      ausschreibungen_entscheiden: {
-        Args: { p_angaben?: Json; p_entscheid: string; p_ids: string[] }
-        Returns: number
-      }
+      ausschreibungen_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_ids: string[] }; Returns: number }
       ausschreibungen_pruefen: { Args: Record<PropertyKey, never>; Returns: Json }
       ausschreibungen_tagesbericht: { Args: Record<PropertyKey, never>; Returns: Json }
       ausschreibungen_trichter: {
@@ -21370,10 +21335,7 @@ export type Database = {
           strasse: string
         }[]
       }
-      ausweis_anforderung_speichern: {
-        Args: { p: Json; p_schluessel: string }
-        Returns: undefined
-      }
+      ausweis_anforderung_speichern: { Args: { p: Json; p_schluessel: string }; Returns: undefined }
       automation_aenderungen: {
         Args: { p_id: string }
         Returns: {
@@ -21431,10 +21393,7 @@ export type Database = {
         }[]
       }
       automation_probelauf: { Args: { p: Json; p_id: string; p_tabelle: string }; Returns: Json }
-      automation_schritt_wiederholen: {
-        Args: { p_lauf: string; p_schritt: number }
-        Returns: undefined
-      }
+      automation_schritt_wiederholen: { Args: { p_lauf: string; p_schritt: number }; Returns: undefined }
       automation_server_ergebnis: {
         Args: {
           p_ergebnis: string
@@ -21481,10 +21440,7 @@ export type Database = {
         }[]
       }
       bestellliste_erstellen: { Args: { p_offerte?: string; p_projekt?: string }; Returns: number }
-      bestellliste_nachbestellen: {
-        Args: { p_artikel: string; p_menge?: number }
-        Returns: undefined
-      }
+      bestellliste_nachbestellen: { Args: { p_artikel: string; p_menge?: number }; Returns: undefined }
       bestellliste_setzen: {
         Args: { p_bestellt?: boolean; p_eingetroffen?: boolean; p_id: string; p_menge?: number }
         Returns: undefined
@@ -21520,10 +21476,7 @@ export type Database = {
       bestellung_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       bestellung_vorlegen: { Args: { p_id: string }; Returns: undefined }
       bestellung_zuruecknehmen: { Args: { p_id: string }; Returns: undefined }
-      bestellungen_zusammenfassen: {
-        Args: { p_lagerort: string; p_lieferant: string }
-        Returns: string
-      }
+      bestellungen_zusammenfassen: { Args: { p_lagerort: string; p_lieferant: string }; Returns: string }
       bestellvorschlag: { Args: { p_projekt: string }; Returns: Json }
       betrieb_stand: { Args: Record<PropertyKey, never>; Returns: Json }
       bewertung_einschaetzen: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -21567,10 +21520,7 @@ export type Database = {
       eingang_hochladen: { Args: { p: Json; p_id: string }; Returns: string }
       eingang_speichern: { Args: { p: Json; p_id: string }; Returns: string }
       eingang_vergleich: { Args: { p_id: string }; Returns: Json }
-      eingang_visieren: {
-        Args: { p_bemerkung: string; p_id: string; p_ok: boolean }
-        Returns: string
-      }
+      eingang_visieren: { Args: { p_bemerkung: string; p_id: string; p_ok: boolean }; Returns: string }
       einkauf_darf_freigeben: { Args: { p_total_rappen: number }; Returns: boolean }
       einkauf_melden: { Args: Record<PropertyKey, never>; Returns: number }
       einsatz_verschieben: {
@@ -21588,24 +21538,15 @@ export type Database = {
       firmenkarte_person_setzen: { Args: { p_buchung: string; p_person: string }; Returns: number }
       firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string }; Returns: undefined }
       foto_titel_setzen: { Args: { p_dokument: string; p_titel: boolean }; Returns: undefined }
-      foto_werbung_setzen: {
-        Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }
-        Returns: undefined
-      }
+      foto_werbung_setzen: { Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }; Returns: undefined }
       fristen_melden: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_km_erinnern: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_kosten: { Args: { p_jahr: number }; Returns: Json }
       gesundheit: { Args: Record<PropertyKey, never>; Returns: Json }
       grossprojekt_akte_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
-      grossprojekt_anreichern: {
-        Args: { p: Json; p_id: string; p_meldung: string }
-        Returns: undefined
-      }
+      grossprojekt_anreichern: { Args: { p: Json; p_id: string; p_meldung: string }; Returns: undefined }
       grossprojekt_aus_suche: { Args: { p: Json; p_meldung?: string }; Returns: string }
-      grossprojekt_entscheiden: {
-        Args: { p_angaben?: Json; p_entscheid: string; p_id: string }
-        Returns: string
-      }
+      grossprojekt_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
       grossprojekt_in_vorrat: { Args: { p: Json; p_meldung?: string }; Returns: boolean }
       grossprojekt_pv_offen: { Args: { p_limit?: number }; Returns: Json }
       grossprojekt_pv_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -21620,29 +21561,17 @@ export type Database = {
         Returns: undefined
       }
       grossprojekt_recherche_zurueck: { Args: { p_id: string }; Returns: undefined }
-      grossprojekt_schritte_als_aufgaben: {
-        Args: { p_id: string; p_schritte: Json }
-        Returns: number
-      }
+      grossprojekt_schritte_als_aufgaben: { Args: { p_id: string; p_schritte: Json }; Returns: number }
       grossprojekt_speichern: { Args: { p: Json }; Returns: string }
-      grossprojekt_stufe_setzen: {
-        Args: { p_angaben?: Json; p_id: string; p_stufe: string }
-        Returns: undefined
-      }
+      grossprojekt_stufe_setzen: { Args: { p_angaben?: Json; p_id: string; p_stufe: string }; Returns: undefined }
       grossprojekt_suche_kachel_fertig: {
         Args: { p_gebaeude: number; p_kachel: string; p_kandidaten: number; p_treffer: number }
         Returns: undefined
       }
       grossprojekt_suche_naechste: { Args: { p_anzahl?: number }; Returns: Json }
       grossprojekt_suche_stand: { Args: Record<PropertyKey, never>; Returns: Json }
-      grossprojekt_verantwortlich_setzen: {
-        Args: { p_id: string; p_person: string }
-        Returns: undefined
-      }
-      grossprojekt_vermerken: {
-        Args: { p_art: string; p_id: string; p_text: string }
-        Returns: undefined
-      }
+      grossprojekt_verantwortlich_setzen: { Args: { p_id: string; p_person: string }; Returns: undefined }
+      grossprojekt_vermerken: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
       grossprojekt_vorrat_freigeben: { Args: Record<PropertyKey, never>; Returns: number }
       grossprojekte_melden: { Args: Record<PropertyKey, never>; Returns: Json }
       handbuch_bereich_setzen: { Args: { p_bereich: string; p_id: string }; Returns: undefined }
@@ -21683,29 +21612,17 @@ export type Database = {
           zuletzt: string
         }[]
       }
-      integration_geprueft: {
-        Args: { p_dienst: string; p_meldung: string; p_ok: boolean }
-        Returns: undefined
-      }
+      integration_geprueft: { Args: { p_dienst: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
       inventur_buchen: { Args: { p: Json; p_lagerort: string; p_notiz?: string }; Returns: number }
       k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
       kalender_abgleichen: {
         Args: { p_bis: string; p_eintraege: Json; p_person: string; p_von: string }
         Returns: number
       }
-      kalender_ersetzen: {
-        Args: { p_eintraege: Json; p_person: string; p_quelle: string }
-        Returns: number
-      }
-      kalkulation_freigabe_anfragen: {
-        Args: { p_kalk: string; p_notiz?: string }
-        Returns: undefined
-      }
+      kalender_ersetzen: { Args: { p_eintraege: Json; p_person: string; p_quelle: string }; Returns: number }
+      kalkulation_freigabe_anfragen: { Args: { p_kalk: string; p_notiz?: string }; Returns: undefined }
       kalkulation_freigabe_pruefen: { Args: { p_kalk: string }; Returns: Json }
-      kalkulation_freigeben: {
-        Args: { p_grund?: string; p_kalk: string; p_ok: boolean }
-        Returns: undefined
-      }
+      kalkulation_freigeben: { Args: { p_grund?: string; p_kalk: string; p_ok: boolean }; Returns: undefined }
       kalkulation_in_offerte: { Args: { p_kalk: string }; Returns: undefined }
       kampagnen_zahlen: {
         Args: Record<PropertyKey, never>
@@ -21742,10 +21659,7 @@ export type Database = {
         }[]
       }
       kennzahlen_monatsbericht_melden: { Args: Record<PropertyKey, never>; Returns: number }
-      kennzahlen_quellen_kosten: {
-        Args: { p_quelle: string; p_rappen: number }
-        Returns: undefined
-      }
+      kennzahlen_quellen_kosten: { Args: { p_quelle: string; p_rappen: number }; Returns: undefined }
       kennzahlen_ziele_setzen: { Args: { p_person: string; p_ziele: Json }; Returns: undefined }
       kennzahlen_zusatz: {
         Args: { p_bis: string; p_von: string }
@@ -21769,14 +21683,7 @@ export type Database = {
       ki_budget: { Args: { p_person: string }; Returns: Json }
       ki_entwuerfe_offen: { Args: { p_limit?: number }; Returns: Json }
       ki_entwurf_einsetzen: {
-        Args: {
-          p_betreff: string
-          p_id: string
-          p_meldung?: string
-          p_ok: boolean
-          p_text: string
-          p_vorher: string
-        }
+        Args: { p_betreff: string; p_id: string; p_meldung?: string; p_ok: boolean; p_text: string; p_vorher: string }
         Returns: string
       }
       ki_kontext: { Args: { p_id: string; p_tabelle: string }; Returns: Json }
@@ -21784,13 +21691,7 @@ export type Database = {
       ki_lead_statistik: { Args: { p_lead: string }; Returns: Json }
       ki_mein_budget: { Args: Record<PropertyKey, never>; Returns: Json }
       ki_zuordnung: {
-        Args: {
-          p_email: string
-          p_nachname: string
-          p_plz: string
-          p_telefon: string
-          p_vorname: string
-        }
+        Args: { p_email: string; p_nachname: string; p_plz: string; p_telefon: string; p_vorname: string }
         Returns: Json
       }
       kontakt_export: { Args: { p_kontakt: string }; Returns: Json }
@@ -21804,10 +21705,7 @@ export type Database = {
         Args: { p_buchungen: Json; p_konto: string; p_stand_am: string; p_stand_rappen: number }
         Returns: Json
       }
-      kreditor_pruefung: {
-        Args: { p_id: string; p_notiz?: string; p_schritt: string }
-        Returns: undefined
-      }
+      kreditor_pruefung: { Args: { p_id: string; p_notiz?: string; p_schritt: string }; Returns: undefined }
       kunde_mandant_setzen: { Args: { p_kontakt: string; p_mandant: string }; Returns: Json }
       kunden_zeitachse: {
         Args: { p_kontakt: string }
@@ -21831,31 +21729,19 @@ export type Database = {
         }[]
       }
       kurs_besucht: { Args: { p_id: string; p_personen?: string[] }; Returns: number }
-      kurs_entscheiden: {
-        Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }
-        Returns: undefined
-      }
+      kurs_entscheiden: { Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }; Returns: undefined }
       kurs_speichern: { Args: { p: Json; p_id: string }; Returns: string }
-      lager_bestand_melden: {
-        Args: { p_artikel: string; p_menge: number; p_notiz: string }
-        Returns: undefined
-      }
+      lager_bestand_melden: { Args: { p_artikel: string; p_menge: number; p_notiz: string }; Returns: undefined }
       lager_bestand_pruefen: { Args: { p_artikel: string; p_gezaehlt: number }; Returns: Json }
       lager_buchen: { Args: { p: Json }; Returns: undefined }
       lager_import: { Args: { p: Json; p_lagerort: string; p_probe?: boolean }; Returns: Json }
       lager_meldung_erledigt: { Args: { p_artikel: string }; Returns: undefined }
       lager_nachbestellen: { Args: { p_lagerort: string }; Returns: Json }
       lager_pruefen_offen: { Args: { p_artikel: string[] }; Returns: string[] }
-      lagerplatz_setzen: {
-        Args: { p_artikel: string; p_lagerort: string; p_platz: string }
-        Returns: undefined
-      }
+      lagerplatz_setzen: { Args: { p_artikel: string; p_lagerort: string; p_platz: string }; Returns: undefined }
       lead_anlegen: { Args: { p: Json }; Returns: string }
       lead_aus_website: { Args: { p: Json }; Returns: Json }
-      lead_dach_speichern: {
-        Args: { p: Json; p_meldung: string; p_objekt: string }
-        Returns: undefined
-      }
+      lead_dach_speichern: { Args: { p: Json; p_meldung: string; p_objekt: string }; Returns: undefined }
       lead_kontakt_erfassen: {
         Args: {
           p_angaben?: Json
@@ -21951,10 +21837,7 @@ export type Database = {
           kosten_rappen: number
         }[]
       }
-      marketing_einwilligung: {
-        Args: { p_datum: string; p_kontakt: string; p_quelle: string }
-        Returns: undefined
-      }
+      marketing_einwilligung: { Args: { p_datum: string; p_kontakt: string; p_quelle: string }; Returns: undefined }
       marketing_kosten_offen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22007,10 +21890,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      marketing_kosten_zuordnen: {
-        Args: { p_id: string; p_kampagne: string; p_kanal: string }
-        Returns: undefined
-      }
+      marketing_kosten_zuordnen: { Args: { p_id: string; p_kampagne: string; p_kanal: string }; Returns: undefined }
       marketing_quellen: {
         Args: { p_jahr: number }
         Returns: {
@@ -22022,18 +21902,12 @@ export type Database = {
         }[]
       }
       marketing_senden: { Args: { p: Json }; Returns: Json }
-      marketing_sperre: {
-        Args: { p_grund?: string; p_kontakt: string; p_sperre: boolean }
-        Returns: undefined
-      }
+      marketing_sperre: { Args: { p_grund?: string; p_kontakt: string; p_sperre: boolean }; Returns: undefined }
       marketing_vermerken: {
         Args: { p_art: string; p_betreff: string; p_details?: Json; p_kontakte: string[] }
         Returns: string
       }
-      marketing_zaehlen: {
-        Args: { p_art: string; p_ausgang: string; p_url?: string }
-        Returns: boolean
-      }
+      marketing_zaehlen: { Args: { p_art: string; p_ausgang: string; p_url?: string }; Returns: boolean }
       mediathek_fotos: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22058,12 +21932,10 @@ export type Database = {
       meine_microsoft_verbindung: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_mitarbeitenden: { Args: Record<PropertyKey, never>; Returns: string[] }
       meldung_erfassen: { Args: { p: Json }; Returns: string }
-      meldung_erledigen: {
-        Args: { p_id: string; p_notiz?: string; p_wieder?: boolean }
-        Returns: undefined
-      }
+      meldung_erledigen: { Args: { p_id: string; p_notiz?: string; p_wieder?: boolean }; Returns: undefined }
       messe_geloescht: { Args: { p_kennung: string; p_sids: string[] }; Returns: number }
       messe_lead_erfassen: { Args: { p: Json }; Returns: string }
+      metricool_einstellen: { Args: { p_mandant: string; p_wert: Json }; Returns: undefined }
       microsoft_verbindungen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22087,10 +21959,7 @@ export type Database = {
         }[]
       }
       monatsabschluss_stand: { Args: { p_monat: string }; Returns: Json }
-      ms_verbindung_genutzt: {
-        Args: { p_fehler: string; p_person: string; p_token: string }
-        Returns: undefined
-      }
+      ms_verbindung_genutzt: { Args: { p_fehler: string; p_person: string; p_token: string }; Returns: undefined }
       ms_verbindung_lesen: {
         Args: { p_person: string }
         Returns: {
@@ -22142,10 +22011,7 @@ export type Database = {
       }
       nachkalkulation: { Args: { p_projekt: string }; Returns: Json }
       nachtrag_speichern: { Args: { p: Json }; Returns: string }
-      nachtrag_status: {
-        Args: { p_grund?: string; p_id: string; p_status: string }
-        Returns: undefined
-      }
+      nachtrag_status: { Args: { p_grund?: string; p_id: string; p_status: string }; Returns: undefined }
       nachweise_melden: { Args: Record<PropertyKey, never>; Returns: number }
       netzbetreiber_fuer: {
         Args: { p_gemeinde?: string; p_plz: string }
@@ -22157,10 +22023,7 @@ export type Database = {
         }[]
       }
       netzbetreiber_stand: { Args: Record<PropertyKey, never>; Returns: Json }
-      netzbetreiber_verzeichnis_speichern: {
-        Args: { p_jahr: number; p_zeilen: Json }
-        Returns: number
-      }
+      netzbetreiber_verzeichnis_speichern: { Args: { p_jahr: number; p_zeilen: Json }; Returns: number }
       netzbetreiber_zuordnen: { Args: Record<PropertyKey, never>; Returns: Json }
       newsletter_empfaenger_fuer: {
         Args: { p_newsletter: string }
@@ -22191,10 +22054,7 @@ export type Database = {
       }
       offerte_angaben_setzen: { Args: { p: Json; p_offerte: string }; Returns: undefined }
       offerte_anlegen: { Args: { p: Json }; Returns: string }
-      offerte_entscheiden: {
-        Args: { p_angaben?: Json; p_offerte: string; p_ziel: string }
-        Returns: string
-      }
+      offerte_entscheiden: { Args: { p_angaben?: Json; p_offerte: string; p_ziel: string }; Returns: string }
       offerte_freigeben: { Args: { p_notiz?: string; p_offerte: string }; Returns: undefined }
       offerte_greiferzettel: {
         Args: { p_offerte: string }
@@ -22218,24 +22078,15 @@ export type Database = {
           zu_bestellen: number
         }[]
       }
-      offerte_nachfassen: {
-        Args: { p?: Json; p_ergebnis: string; p_offerte: string }
-        Returns: string
-      }
-      offerte_status_setzen: {
-        Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }
-        Returns: string
-      }
+      offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
+      offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
       offerte_werte_setzen: {
         Args: { p: Json; p_nur_leere?: boolean; p_offerte: string; p_quelle: string }
         Returns: undefined
       }
-      offerte_zurueck: {
-        Args: { p_grund: string; p_offerte: string; p_ziel: string }
-        Returns: undefined
-      }
+      offerte_zurueck: { Args: { p_grund: string; p_offerte: string; p_ziel: string }; Returns: undefined }
       papierkorb: {
         Args: { p_limit?: number }
         Returns: {
@@ -22261,13 +22112,7 @@ export type Database = {
       papierkorb_zurueckholen: { Args: { p_id: string; p_tabelle: string }; Returns: undefined }
       partner_akte: { Args: { p_kontakt: string }; Returns: Json }
       partner_dubletten: {
-        Args: {
-          p_email?: string
-          p_name: string
-          p_ohne?: string
-          p_telefon?: string
-          p_uid?: string
-        }
+        Args: { p_email?: string; p_name: string; p_ohne?: string; p_telefon?: string; p_uid?: string }
         Returns: {
           grund: string
           id: string
@@ -22329,16 +22174,10 @@ export type Database = {
         Args: { p_faellig: string; p_id: string; p_person: string; p_titel: string }
         Returns: string
       }
-      posteingang_aufnehmen: {
-        Args: { p_mails: Json; p_person: string; p_postfach: string }
-        Returns: number
-      }
+      posteingang_aufnehmen: { Args: { p_mails: Json; p_person: string; p_postfach: string }; Returns: number }
       posteingang_auswertung: { Args: { p_wochen?: number }; Returns: Json }
       posteingang_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
-      posteingang_liefertermin: {
-        Args: { p_bestellung: string; p_datum: string; p_id: string }
-        Returns: undefined
-      }
+      posteingang_liefertermin: { Args: { p_bestellung: string; p_datum: string; p_id: string }; Returns: undefined }
       posteingang_nachholen: {
         Args: {
           p_bis: string
@@ -22351,10 +22190,7 @@ export type Database = {
         }
         Returns: number
       }
-      posteingang_nachholen_stand: {
-        Args: { p_ordner: string; p_schluessel: string }
-        Returns: Json
-      }
+      posteingang_nachholen_stand: { Args: { p_ordner: string; p_schluessel: string }; Returns: Json }
       posteingang_nachholen_uebersicht: { Args: Record<PropertyKey, never>; Returns: Json }
       posteingang_notiz: { Args: { p_id: string; p_text: string }; Returns: string }
       posteingang_notizen_von: {
@@ -22370,10 +22206,7 @@ export type Database = {
       posteingang_regel_loeschen: { Args: { p_id: string }; Returns: undefined }
       posteingang_regel_speichern: { Args: { p: Json }; Returns: string }
       posteingang_seit: { Args: Record<PropertyKey, never>; Returns: string }
-      posteingang_setzen: {
-        Args: { p?: Json; p_aktion: string; p_id: string }
-        Returns: undefined
-      }
+      posteingang_setzen: { Args: { p?: Json; p_aktion: string; p_id: string }; Returns: undefined }
       posteingang_sortieren: { Args: { p: Json; p_id: string }; Returns: undefined }
       posteingang_team: { Args: Record<PropertyKey, never>; Returns: Json }
       posteingang_unsortiert: {
@@ -22403,10 +22236,7 @@ export type Database = {
         }
         Returns: Json
       }
-      preis_import_uebernehmen: {
-        Args: { p_import: string; p_neu?: Json; p_zeilen?: number[] }
-        Returns: Json
-      }
+      preis_import_uebernehmen: { Args: { p_import: string; p_neu?: Json; p_zeilen?: number[] }; Returns: Json }
       preis_import_verwerfen: { Args: { p_import: string }; Returns: undefined }
       preise_importieren: { Args: { p_pruefen?: boolean; p_zeilen: Json }; Returns: Json }
       preise_regeln: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -22444,29 +22274,14 @@ export type Database = {
           zu_bestellen: number
         }[]
       }
-      projekt_mangel_erledigen: {
-        Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }
-        Returns: undefined
-      }
-      projekt_mangel_speichern: {
-        Args: { p: Json; p_id: string; p_projekt: string }
-        Returns: string
-      }
+      projekt_mangel_erledigen: { Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }; Returns: undefined }
+      projekt_mangel_speichern: { Args: { p: Json; p_id: string; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
-      projekt_material_hinzufuegen: {
-        Args: { p_artikel: string; p_menge: number; p_projekt: string }
-        Returns: string
-      }
+      projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
       projekt_material_vorschlagen: { Args: { p_projekt: string }; Returns: number }
       projekt_ruesten: { Args: { p: Json; p_projekt: string }; Returns: number }
-      projekt_schritt_setzen: {
-        Args: { p: Json; p_projekt: string; p_schluessel: string }
-        Returns: undefined
-      }
-      projekt_vermerken: {
-        Args: { p_art: string; p_projekt: string; p_text: string }
-        Returns: string
-      }
+      projekt_schritt_setzen: { Args: { p: Json; p_projekt: string; p_schluessel: string }; Returns: undefined }
+      projekt_vermerken: { Args: { p_art: string; p_projekt: string; p_text: string }; Returns: string }
       projekt_zeitplan_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
       quellen_lauf: {
         Args: {
@@ -22491,20 +22306,14 @@ export type Database = {
       }
       rechnung_entwurf: { Args: { p: Json }; Returns: string }
       rechnung_mahnen: { Args: { p_id: string }; Returns: number }
-      rechnung_mahnsperre: {
-        Args: { p_bis: string; p_grund: string; p_id: string }
-        Returns: undefined
-      }
+      rechnung_mahnsperre: { Args: { p_bis: string; p_grund: string; p_id: string }; Returns: undefined }
       rechnung_notiz: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
       rechnung_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
       rechnung_stellen: { Args: { p_datum?: string; p_id: string }; Returns: string }
       rechnung_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       rechnung_verlauf: { Args: { p_id: string }; Returns: Json }
       rechnung_visieren: { Args: { p_bemerkung?: string; p_id: string }; Returns: undefined }
-      rechnung_zusage: {
-        Args: { p_bis: string; p_id: string; p_text: string }
-        Returns: undefined
-      }
+      rechnung_zusage: { Args: { p_bis: string; p_id: string; p_text: string }; Returns: undefined }
       rechnungen_heute: { Args: Record<PropertyKey, never>; Returns: Json }
       rechnungen_uebersicht: { Args: Record<PropertyKey, never>; Returns: Json }
       rechnungen_zum_visum: {
@@ -22578,12 +22387,7 @@ export type Database = {
       }
       ressource_reservierung_aufheben: { Args: { p_id: string }; Returns: undefined }
       ressource_schaden_setzen: {
-        Args: {
-          p_eintrag: string
-          p_erledigung?: string
-          p_kosten_rappen?: number
-          p_stand: string
-        }
+        Args: { p_eintrag: string; p_erledigung?: string; p_kosten_rappen?: number; p_stand: string }
         Returns: undefined
       }
       ressource_uebergeben: {
@@ -22598,14 +22402,8 @@ export type Database = {
         Returns: undefined
       }
       richtpreis: { Args: { p_kwp: number; p_speicher: boolean }; Returns: Json }
-      rueckmeldung_beantworten: {
-        Args: { p_antwort: string; p_id: string; p_status: string }
-        Returns: undefined
-      }
-      rueckmeldung_entscheiden: {
-        Args: { p_entscheid: string; p_id: string; p_notiz: string }
-        Returns: undefined
-      }
+      rueckmeldung_beantworten: { Args: { p_antwort: string; p_id: string; p_status: string }; Returns: undefined }
+      rueckmeldung_entscheiden: { Args: { p_entscheid: string; p_id: string; p_notiz: string }; Returns: undefined }
       rueckmeldung_melden: {
         Args: {
           p_bereich: string
@@ -22638,25 +22436,13 @@ export type Database = {
       seriennummern_erfassen: { Args: { p: Json; p_bestellung: string }; Returns: number }
       service_akte: { Args: { p_id: string }; Returns: Json }
       service_aus_website: { Args: { p: Json }; Returns: Json }
-      service_checkliste: {
-        Args: { p_erledigt: boolean; p_id: string; p_nr: number }
-        Returns: undefined
-      }
+      service_checkliste: { Args: { p_erledigt: boolean; p_id: string; p_nr: number }; Returns: undefined }
       service_checkliste_dazu: { Args: { p_id: string; p_text: string }; Returns: undefined }
       service_einsatz: {
-        Args: {
-          p_dauer: number
-          p_id: string
-          p_person: string
-          p_team: string[]
-          p_termin: string
-        }
+        Args: { p_dauer: number; p_id: string; p_person: string; p_team: string[]; p_termin: string }
         Returns: undefined
       }
-      service_eintrag: {
-        Args: { p_art: string; p_id: string; p_text: string }
-        Returns: undefined
-      }
+      service_eintrag: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
       service_eintrag_handy: {
         Args: { p_am?: string; p_art: string; p_eintrag: string; p_id: string; p_text: string }
         Returns: undefined
@@ -22665,35 +22451,19 @@ export type Database = {
       service_kunde_aus_meldung: { Args: { p_id: string }; Returns: string }
       service_leitstand: { Args: Record<PropertyKey, never>; Returns: Json }
       service_notiz: { Args: { p_id: string; p_text: string }; Returns: undefined }
-      service_seriennummer: {
-        Args: { p_id: string; p_nr: number; p_seriennummer: string }
-        Returns: undefined
-      }
-      service_termin_verschieben: {
-        Args: { p_datum: string; p_id: string; p_person?: string }
-        Returns: undefined
-      }
+      service_seriennummer: { Args: { p_id: string; p_nr: number; p_seriennummer: string }; Returns: undefined }
+      service_termin_verschieben: { Args: { p_datum: string; p_id: string; p_person?: string }; Returns: undefined }
       service_zuordnen: {
         Args: { p_anlage?: string; p_id: string; p_kontakt: string; p_objekt?: string }
         Returns: undefined
       }
       service_zuteilen: { Args: { p_fall: string; p_person: string }; Returns: undefined }
       setze_naechste_kundennummer: { Args: { p_naechste: number }; Returns: undefined }
-      setze_stand: {
-        Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }
-        Returns: string
-      }
+      setze_stand: { Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }; Returns: string }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { '': string }; Returns: string[] }
       sicherung_abschliessen: {
-        Args: {
-          p_anzahl?: Json
-          p_bytes?: number
-          p_fehler?: string
-          p_id: string
-          p_ok: boolean
-          p_pfad?: string
-        }
+        Args: { p_anzahl?: Json; p_bytes?: number; p_fehler?: string; p_id: string; p_ok: boolean; p_pfad?: string }
         Returns: undefined
       }
       sicherung_aufraeumen: {
@@ -22703,10 +22473,7 @@ export type Database = {
           pfad: string
         }[]
       }
-      sicherung_beginnen: {
-        Args: { p_art: string; p_person?: string; p_slot: string }
-        Returns: string
-      }
+      sicherung_beginnen: { Args: { p_art: string; p_person?: string; p_slot: string }; Returns: string }
       sicherung_einspielen: { Args: { p_lauf: string }; Returns: Json }
       sicherung_faellig: { Args: { p_jetzt?: string }; Returns: string }
       sicherung_offen: {
@@ -22726,10 +22493,7 @@ export type Database = {
         Returns: undefined
       }
       sicherung_sharepoint: { Args: { p_id: string; p_stand: Json }; Returns: undefined }
-      sicherung_tabelle: {
-        Args: { p_ab?: number; p_anzahl?: number; p_tabelle: string }
-        Returns: Json
-      }
+      sicherung_tabelle: { Args: { p_ab?: number; p_anzahl?: number; p_tabelle: string }; Returns: Json }
       sicherung_tabellen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22737,18 +22501,9 @@ export type Database = {
           tabelle: string
         }[]
       }
-      sicherung_teil: {
-        Args: { p_ab: number; p_anzahl: number; p_tabelle: string }
-        Returns: string
-      }
-      sicherung_wiederhergestellt: {
-        Args: { p_anzahl: Json; p_id: string; p_person: string }
-        Returns: undefined
-      }
-      sms_anfrage: {
-        Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }
-        Returns: number
-      }
+      sicherung_teil: { Args: { p_ab: number; p_anzahl: number; p_tabelle: string }; Returns: string }
+      sicherung_wiederhergestellt: { Args: { p_anzahl: Json; p_id: string; p_person: string }; Returns: undefined }
+      sms_anfrage: { Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }; Returns: number }
       sms_antwort: {
         Args: { p_id: number }
         Returns: {
@@ -22779,6 +22534,7 @@ export type Database = {
         Args: { p_automatisch?: boolean; p_datum: string; p_leads?: string[] }
         Returns: number
       }
+      social_ablehnen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       social_beanspruchen: {
         Args: { p_id?: string; p_limit?: number }
         Returns: {
@@ -22816,18 +22572,20 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      social_einspielen: {
+        Args: { p_posts: Json }
+        Returns: {
+          id: string
+          ohne_bild: boolean
+          schluessel: string
+        }[]
+      }
       social_ergebnis: { Args: { p_ergebnis: Json; p_id: string }; Returns: undefined }
       social_erledigt: { Args: { p_id: string }; Returns: undefined }
       social_freigeben: { Args: { p_id: string; p_zeitpunkt?: string }; Returns: undefined }
       social_gepostet: { Args: { p_id: string; p_links?: Json }; Returns: undefined }
       social_konto_genutzt: {
-        Args: {
-          p_ablauf: string
-          p_dienst: string
-          p_fehler: string
-          p_refresh: string
-          p_token: string
-        }
+        Args: { p_ablauf: string; p_dienst: string; p_fehler: string; p_refresh: string; p_token: string }
         Returns: undefined
       }
       social_konto_lesen: {
@@ -22852,6 +22610,8 @@ export type Database = {
         }
         Returns: undefined
       }
+      social_metricool_ergebnis: { Args: { p_ergebnis: Json; p_id: string }; Returns: undefined }
+      social_metricool_zurueck: { Args: { p_id: string }; Returns: undefined }
       social_verbindungen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22867,20 +22627,11 @@ export type Database = {
         }[]
       }
       social_von_hand_melden: { Args: Record<PropertyKey, never>; Returns: number }
-      social_zuordnung_setzen: {
-        Args: { p_konto: string; p_netzwerk: string; p_sprache: string }
-        Returns: undefined
-      }
+      social_zuordnung_setzen: { Args: { p_konto: string; p_netzwerk: string; p_sprache: string }; Returns: undefined }
       social_zur_freigabe: { Args: { p_id: string }; Returns: undefined }
       social_zurueckziehen: { Args: { p_id: string }; Returns: undefined }
       social_zustand_anlegen: {
-        Args: {
-          p_dienst: string
-          p_person: string
-          p_pruefwert: string
-          p_sprache: string
-          p_zustand: string
-        }
+        Args: { p_dienst: string; p_person: string; p_pruefwert: string; p_sprache: string; p_zustand: string }
         Returns: undefined
       }
       social_zustand_einloesen: {
@@ -22910,17 +22661,11 @@ export type Database = {
       spesen_rueckfrage: { Args: { p_id: string; p_text: string }; Returns: undefined }
       spesen_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       standort_fuer_plz: { Args: { p_plz: string }; Returns: string }
-      submission_checkliste: {
-        Args: { p_erledigt: boolean; p_id: string; p_schluessel: string }
-        Returns: Json
-      }
+      submission_checkliste: { Args: { p_erledigt: boolean; p_id: string; p_schluessel: string }; Returns: Json }
       submission_protokoll: { Args: { p_id: string; p_zeilen: Json }; Returns: number }
       submission_pruefen: { Args: { p_id: string }; Returns: undefined }
       submission_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
-      taetigkeit_anforderung_speichern: {
-        Args: { p: Json; p_schluessel: string }
-        Returns: undefined
-      }
+      taetigkeit_anforderung_speichern: { Args: { p: Json; p_schluessel: string }; Returns: undefined }
       tag_erinnern: { Args: { p_jetzt?: string }; Returns: number }
       tag_verschieben: { Args: { p_art: string; p_bis: string; p_id: string }; Returns: undefined }
       tagesfoto_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
@@ -22930,16 +22675,10 @@ export type Database = {
       team_heute: { Args: Record<PropertyKey, never>; Returns: Json }
       team_kurse: { Args: { p_jahr?: number }; Returns: Json }
       team_uebersicht: { Args: { p_tag?: string }; Returns: Json }
-      termin_link_buchen: {
-        Args: { p_beginn: string; p_notiz?: string; p_schluessel: string }
-        Returns: Json
-      }
+      termin_link_buchen: { Args: { p_beginn: string; p_notiz?: string; p_schluessel: string }; Returns: Json }
       termin_link_senden: { Args: { p_kanal?: string; p_verkaufschance: string }; Returns: Json }
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
-      termin_vermerken: {
-        Args: { p_person: string; p_text: string; p_verkaufschance: string }
-        Returns: undefined
-      }
+      termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
@@ -22958,17 +22697,11 @@ export type Database = {
       wartung_angebot_stand: { Args: { p_anlage: string; p_stand: string }; Returns: undefined }
       wartung_ankuendigen: { Args: { p_id: string }; Returns: string }
       wartung_ankuendigungen: { Args: Record<PropertyKey, never>; Returns: number }
-      wartung_erledigt: {
-        Args: { p_am?: string; p_id: string; p_notiz?: string }
-        Returns: string
-      }
+      wartung_erledigt: { Args: { p_am?: string; p_id: string; p_notiz?: string }; Returns: string }
       wartung_jahreslauf: { Args: Record<PropertyKey, never>; Returns: number }
       wartung_kuendigen: { Args: { p_am?: string; p_id: string }; Returns: string }
       wartung_kuendigung_zuruecknehmen: { Args: { p_id: string }; Returns: undefined }
-      wartung_laeuft_bis: {
-        Args: { p_jahre: number; p_start: string; p_stichtag?: string }
-        Returns: string
-      }
+      wartung_laeuft_bis: { Args: { p_jahre: number; p_start: string; p_stichtag?: string }; Returns: string }
       wartung_rechnung_erstellen: { Args: { p_id: string }; Returns: string }
       wartung_tarif: { Args: { p_kwp: number; p_paket: string }; Returns: number }
       wartung_termin_setzen: {
@@ -22980,13 +22713,7 @@ export type Database = {
       werbe_kampagne_speichern: { Args: { p: Json }; Returns: string }
       werbe_kosten_einlesen: { Args: { p_mandant: string; p_zeilen: Json }; Returns: Json }
       werbe_kosten_erfassen: {
-        Args: {
-          p_impressionen?: number
-          p_kampagne: string
-          p_klicks?: number
-          p_kosten: number
-          p_monat: string
-        }
+        Args: { p_impressionen?: number; p_kampagne: string; p_klicks?: number; p_kosten: number; p_monat: string }
         Returns: undefined
       }
       werbung_anfragen: {
@@ -23025,10 +22752,7 @@ export type Database = {
           verkaufschance_id: string
         }[]
       }
-      werbung_auftrag_setzen: {
-        Args: { p_betrag: number; p_db: number; p_verkaufschance: string }
-        Returns: undefined
-      }
+      werbung_auftrag_setzen: { Args: { p_betrag: number; p_db: number; p_verkaufschance: string }; Returns: undefined }
       werbung_entscheide: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -23126,26 +22850,14 @@ export type Database = {
       wetter_speichern: { Args: { p_lauf?: string; p_zeilen: Json }; Returns: number }
       wochenplan: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zahllauf_anlegen: {
-        Args: {
-          p_datum: string
-          p_firma: string
-          p_ids: string[]
-          p_konto: string
-          p_notiz?: string
-        }
+        Args: { p_datum: string; p_firma: string; p_ids: string[]; p_konto: string; p_notiz?: string }
         Returns: string
       }
       zahllauf_erledigt: { Args: { p_id: string }; Returns: undefined }
       zahllauf_freigeben: { Args: { p_id: string }; Returns: undefined }
       zahllauf_verwerfen: { Args: { p_id: string }; Returns: undefined }
       zahlungsplan_berechnen: {
-        Args: {
-          p_baubeginn?: string
-          p_kondition: string
-          p_sprache: string
-          p_unterzeichnet: string
-          p_wert: number
-        }
+        Args: { p_baubeginn?: string; p_kondition: string; p_sprache: string; p_unterzeichnet: string; p_wert: number }
         Returns: {
           betrag_rappen: number
           bezeichnung: string
@@ -23154,13 +22866,7 @@ export type Database = {
         }[]
       }
       zahlungsplan_vorschlag: {
-        Args: {
-          p_baubeginn?: string
-          p_sprache: string
-          p_unterzeichnet: string
-          p_wert: number
-          p_zahlung: Json
-        }
+        Args: { p_baubeginn?: string; p_sprache: string; p_unterzeichnet: string; p_wert: number; p_zahlung: Json }
         Returns: {
           betrag_rappen: number
           bezeichnung: string
@@ -23187,19 +22893,10 @@ export type Database = {
       zeiten_wochenblatt: { Args: { p_montag: string }; Returns: Json }
       zeiterfassung: { Args: { p_jahr: number; p_montag: string }; Returns: Json }
       zeitkonto_setzen: {
-        Args: {
-          p_ferien: number
-          p_jahr: number
-          p_notiz?: string
-          p_person: string
-          p_saldo_min: number
-        }
+        Args: { p_ferien: number; p_jahr: number; p_notiz?: string; p_person: string; p_saldo_min: number }
         Returns: undefined
       }
-      zeitplan_ergebnis: {
-        Args: { p_job: string; p_meldung: string; p_ok: boolean }
-        Returns: undefined
-      }
+      zeitplan_ergebnis: { Args: { p_job: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
       zeitplan_faellig: { Args: { p_job: string; p_minuten: number }; Returns: boolean }
       zeitplan_laeufe: {
         Args: Record<PropertyKey, never>
