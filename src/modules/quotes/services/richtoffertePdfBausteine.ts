@@ -1,0 +1,134 @@
+import type { PDFFont, PDFPage, RGB } from 'pdf-lib'
+import { HALORA_BUCHSTABEN } from '@/components/shared/haloraSchriftzug'
+import type { Mandant } from '@/lib/mandat'
+
+/**
+ * Zeichen-Bausteine der Richtofferte (A4, Helvetica). Farben im Halora-Stil der Übergabe Kap. 7 (Text #1d1d1f,
+ * Linien #e3e3e6, Flächen #f5f5f7, Gold #e8a317, Grün #1d7a3e), im Mandat Dimension in Marine/Orange.
+ */
+
+export const A4: [number, number] = [595.28, 841.89]
+export const RAND = 48
+export const BREITE = A4[0] - 2 * RAND
+
+type Farbe = readonly [number, number, number]
+const hex = (h: string): Farbe => [
+  parseInt(h.slice(1, 3), 16) / 255,
+  parseInt(h.slice(3, 5), 16) / 255,
+  parseInt(h.slice(5, 7), 16) / 255,
+]
+
+export interface Palette {
+  text: Farbe
+  grau: Farbe
+  linie: Farbe
+  flaeche: Farbe
+  akzent: Farbe
+  akzentText: Farbe
+  akzentFlaeche: Farbe
+  gruen: Farbe
+  dunkel: Farbe
+}
+
+export function palette(m: Mandant): Palette {
+  return m === 'halora'
+    ? {
+        text: hex('#1d1d1f'),
+        grau: hex('#6e6e73'),
+        linie: hex('#e3e3e6'),
+        flaeche: hex('#f5f5f7'),
+        akzent: hex('#e8a317'),
+        akzentText: hex('#946600'),
+        akzentFlaeche: hex('#fdf3dc'),
+        gruen: hex('#1d7a3e'),
+        dunkel: hex('#1d1d1f'),
+      }
+    : {
+        text: hex('#10263f'),
+        grau: hex('#5a6473'),
+        linie: hex('#e3e6ea'),
+        flaeche: hex('#f4f6f8'),
+        akzent: hex('#f7931e'),
+        akzentText: hex('#a35a00'),
+        akzentFlaeche: hex('#fef1e0'),
+        gruen: hex('#19733f'),
+        dunkel: hex('#10263f'),
+      }
+}
+
+/** Die Standardschrift kennt nur WinAnsi; andere Zeichen würden den PDF-Bau abbrechen. */
+export function sicher(text: string): string {
+  return text
+    .replace(/[\u2010-\u2014]/g, '-')
+    .replace(/\u202f|\u2009/g, ' ')
+    .replace(/[^\u0020-\u007e\u00a0-\u00ff\u2018-\u201e\u2020\u2022\u2026\u20ac]/g, '?')
+}
+
+/** Pfad eines Rechtecks mit runden Ecken (SVG, Ursprung oben links). */
+export function rundRechteck(b: number, h: number, r: number): string {
+  return `M${r} 0H${b - r}Q${b} 0 ${b} ${r}V${h - r}Q${b} ${h} ${b - r} ${h}H${r}Q0 ${h} 0 ${h - r}V${r}Q0 0 ${r} 0Z`
+}
+
+export interface Zeichner {
+  seite: PDFPage
+  normal: PDFFont
+  fett: PDFFont
+  farbe: (f: Farbe) => RGB
+  p: Palette
+}
+
+export interface Art {
+  groesse?: number
+  fett?: boolean
+  farbe?: Farbe
+  rechts?: boolean
+}
+
+/** Text an x/y (y = Grundlinie von unten). */
+export function schreibe(z: Zeichner, text: string, x: number, y: number, a: Art = {}) {
+  const f = a.fett ? z.fett : z.normal
+  const g = a.groesse ?? 9.5
+  const t = sicher(text)
+  const b = f.widthOfTextAtSize(t, g)
+  z.seite.drawText(t, { x: a.rechts ? x - b : x, y, size: g, font: f, color: z.farbe(a.farbe ?? z.p.text) })
+}
+
+/** Text mit Umbruch; gibt das y unter der letzten Zeile zurück. */
+export function absatz(z: Zeichner, text: string, x: number, y: number, breite: number, a: Art = {}): number {
+  const f = a.fett ? z.fett : z.normal
+  const g = a.groesse ?? 9.5
+  const zeilenabstand = g * 1.38
+  let zeile = ''
+  for (const wort of sicher(text).split(/\s+/)) {
+    const probe = zeile ? `${zeile} ${wort}` : wort
+    if (f.widthOfTextAtSize(probe, g) > breite && zeile) {
+      schreibe(z, zeile, x, y, a)
+      y -= zeilenabstand
+      zeile = wort
+    } else zeile = probe
+  }
+  if (zeile) {
+    schreibe(z, zeile, x, y, a)
+    y -= zeilenabstand
+  }
+  return y
+}
+
+export function linie(z: Zeichner, x1: number, x2: number, y: number, dicke = 0.6, f?: Farbe) {
+  z.seite.drawLine({ start: { x: x1, y }, end: { x: x2, y }, thickness: dicke, color: z.farbe(f ?? z.p.linie) })
+}
+
+/** Fläche mit runden Ecken; x/y = Ecke oben links. */
+export function kasten(z: Zeichner, x: number, yOben: number, b: number, h: number, f: Farbe, r = 14) {
+  z.seite.drawSvgPath(rundRechteck(b, h, r), { x, y: yOben, color: z.farbe(f) })
+}
+
+/** Schriftzug «hal◉ra» als Vektor (wie halora.ch), Höhe in Punkten; x/y = oben links. */
+export function haloraLogo(z: Zeichner, x: number, yOben: number, hoehe: number) {
+  const s = hoehe / 28.96
+  z.seite.drawSvgPath(HALORA_BUCHSTABEN, { x: x, y: yOben + 6.24 * s, scale: s, color: z.farbe(z.p.text) })
+  const cx = x + 64.08 * s
+  const cy = yOben - (24 - 6.24) * s
+  z.seite.drawCircle({ x: cx, y: cy, size: 8.96 * s, borderWidth: 3.08 * s, borderColor: z.farbe(z.p.text) })
+  z.seite.drawCircle({ x: cx, y: cy, size: 3.64 * s, color: z.farbe(z.p.akzent) })
+}
