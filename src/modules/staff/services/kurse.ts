@@ -23,7 +23,7 @@ export async function ladeKurse(jahr: number): Promise<KursJahr> {
 
 /** Kurs anlegen (id null) oder ändern; gibt die id zurück. Ohne Recht wird daraus ein Antrag. */
 export async function kursSpeichern(id: string | null, k: KursEingabe): Promise<string> {
-  const { data, error } = await db().rpc('kurs_speichern', { p_id: id, p: k as unknown as Json })
+  const { data, error } = await db().rpc('kurs_speichern', { p_id: id, p: k as unknown as Json } as never)
   if (error) throw error
   return data
 }

@@ -3230,7 +3230,12 @@
     "zeit_plan_angaben": "Bitte Person, Tag und Ziel wählen.",
     "lager_code_vergeben": "Dieser Code gehört schon zu einem anderen Artikel.",
     "lager_code_ungueltig": "Der Code ist zu kurz oder zu lang.",
-    "lager_artikel_fehlt": "Den Artikel gibt es nicht mehr."
+    "lager_artikel_fehlt": "Den Artikel gibt es nicht mehr.",
+    "werbung_kein_recht": "Werbekosten sehen nur Personen mit Recht Preise oder Finanzen.",
+    "werbung_angaben_fehlen": "Bitte Name, Bereich und Betrag angeben.",
+    "werbung_grund_fehlt": "Bitte einen Grund und ein gültiges Budget angeben.",
+    "werbung_verdoppeln": "Nie in einem Schritt verdoppeln: das neue Budget muss unter dem Doppelten liegen.",
+    "werbung_kein_auftrag": "Zu dieser Anfrage gibt es keinen Auftrag."
   },
   "ausgang": {
     "knopf": {
@@ -7988,7 +7993,8 @@
       "newsletter": "Newsletter",
       "empfehlungen": "Empfehlungen",
       "mediathek": "Mediathek",
-      "vorlagen": "Vorlagen"
+      "vorlagen": "Vorlagen",
+      "werbung": "Werbung"
     },
     "gruppe": {
       "interessent": "Interessent",
@@ -13772,6 +13778,143 @@
       "anlagen_other": "{{count}} Anlagen",
       "weitere_one": "1 weiterer Eintrag (Aufgabe, Dokument, Verlauf …)",
       "weitere_other": "{{count}} weitere Einträge (Aufgaben, Dokumente, Verlauf …)"
+    }
+  },
+  "werbekontrolle": {
+    "titel": "Werbung",
+    "keinRecht": "Werbekosten sehen nur Personen mit Recht Preise oder Finanzen.",
+    "erklaerung": "Was jede Werbung kostet und bringt, nach Bereich und Kanal. Google Ads kommt jeden Morgen automatisch, die übrigen Kanäle trägst du einmal im Monat unten bei den Kampagnen ein.",
+    "zeitraum": "Zeitraum",
+    "zeitraeume": {
+      "30t": "30 Tage",
+      "90t": "90 Tage",
+      "12m": "12 Monate",
+      "jahr": "Dieses Jahr",
+      "alles": "Alles"
+    },
+    "kacheln": "Werbung im Zeitraum",
+    "kachel": {
+      "kosten": "Kosten",
+      "anfragen": "Anfragen",
+      "kostenJeAnfrage": "Kosten je Anfrage",
+      "db": "Deckungsbeitrag aus Aufträgen",
+      "dbJeFranken": "Deckungsbeitrag je Werbefranken"
+    },
+    "tabelle": "Woher die Anfragen kommen",
+    "gruppierung": "Gruppieren nach",
+    "nach": {
+      "bereich": "Bereich",
+      "kampagne": "Kampagne",
+      "kanal": "Kanal",
+      "keyword": "Suchbegriff",
+      "anzeige": "Anzeige",
+      "zielseite": "Zielseite"
+    },
+    "spalte": {
+      "klicks": "Klicks",
+      "kosten": "Kosten",
+      "anfragen": "Anfragen",
+      "anfragenJeKlick": "Anfragen je Klick",
+      "kostenJeAnfrage": "Kosten je Anfrage",
+      "besichtigungen": "Besichtigungen",
+      "offerten": "Offerten",
+      "auftraege": "Aufträge",
+      "db": "Deckungsbeitrag",
+      "dbJeFranken": "DB je Franken"
+    },
+    "ohneZuordnung": "(ohne Zuordnung)",
+    "leer": "Im Zeitraum gibt es noch keine Werbekosten und keine Anfragen aus Werbung.",
+    "status": {
+      "geplant": "geplant",
+      "laeuft": "läuft",
+      "pausiert": "pausiert",
+      "beendet": "beendet"
+    },
+    "entscheid": {
+      "erhoehen": "Budget erhöhen",
+      "gleich": "Gleich lassen",
+      "umbauen": "Umbauen",
+      "kuerzen": "Kürzen",
+      "pausieren": "Pausieren",
+      "starten": "Starten"
+    },
+    "vorschlag": {
+      "lohnt": "Kosten je Anfrage unter dem Zielwert und schon Offerten oder Aufträge: Budget um 20 bis 30 % erhöhen ({{von}} bis {{bis}} pro Tag).",
+      "noch_kein_auftrag": "Kosten je Anfrage stimmen, aber noch keine Offerte und kein Auftrag: gleich lassen.",
+      "zu_teuer": "Kosten je Anfrage über dem Zielwert: umbauen (teure Suchbegriffe pausieren, Zielseite verbessern), erst danach kürzen.",
+      "zu_teuer_wieder": "Schon umgebaut und immer noch über dem Zielwert: Budget um 20 % kürzen.",
+      "saison_aus": "Nächsten Monat ausserhalb der Saison: pausieren.",
+      "saison_an": "Die Saison beginnt: Kampagne starten und Tagesbudget festlegen.",
+      "ohne_ziel": "Noch kein Zielwert: zuerst festlegen, wie viel eine Anfrage höchstens kosten darf.",
+      "ohne_daten": "Noch keine Kosten und keine Anfragen: gleich lassen.",
+      "saison_ruht": "Ausserhalb der Saison: bleibt pausiert."
+    },
+    "pruefung": {
+      "titel": "Monatsprüfung",
+      "erklaerung": "Am Monatsende je Kampagne: Vorschlag nach fester Regel prüfen, bestätigen oder ändern und kurz begründen. Das neue Tagesbudget trägst du danach selbst in Google Ads ein. Nie in einem Schritt verdoppeln.",
+      "keine": "Noch keine Kampagnen.",
+      "budgetHeute": "Heute {{betrag}} pro Tag",
+      "ziel": "Ziel höchstens {{betrag}} je Anfrage",
+      "ohneZiel": "kein Zielwert",
+      "zahlen": "Kosten {{kosten}}, {{anfragen}} Anfragen, {{kpa}} je Anfrage, {{offerten}} Offerten, {{auftraege}} Aufträge, DB je Franken {{dbjf}}",
+      "ohneZahlen": "keine Kosten und keine Anfragen",
+      "zielVorschlag": "Vorschlag Zielwert aus euren Aufträgen: höchstens {{betrag}} je Anfrage.",
+      "zielUebernehmen": "Zielwert übernehmen",
+      "sommer": "Im Sommer Geld von Wärmepumpe zu Klima verschieben.",
+      "entschieden": "{{alt}} → {{neu}} pro Tag, {{wer}}, {{wann}}",
+      "aendern": "Ändern",
+      "entscheid": "Entscheid",
+      "budgetNeu": "Neues Tagesbudget (CHF)",
+      "grund": "Grund",
+      "speichern": "Entscheid speichern"
+    },
+    "verlauf": {
+      "titel": "Verlauf Monat für Monat",
+      "monat": "Monat",
+      "budget": "Tagesbudget",
+      "entscheid": "Entscheid"
+    },
+    "auftraege": {
+      "titel": "Aufträge aus Werbung",
+      "erklaerung": "Auftragssumme kommt aus dem Vertrag. Trag den Deckungsbeitrag ein: er zählt im «DB je Werbefranken» und geht bei Google-Klicks als Wert an Google zurück.",
+      "fehlt": "Deckungsbeitrag fehlt",
+      "summe": "Auftragssumme CHF",
+      "db": "Deckungsbeitrag CHF"
+    },
+    "kampagnen": {
+      "titel": "Kampagnen",
+      "neu": "Neue Kampagne",
+      "saison": "Monate {{monate}}",
+      "proTag": "{{betrag}}/Tag",
+      "kosten": "Kosten eintragen",
+      "bearbeiten": "{{name}} bearbeiten",
+      "papierkorb": "In den Papierkorb",
+      "hinweis": "Dimension Work schaltet in Google nichts ein und ändert dort kein Budget. Eingeschaltet wird nur nach deinem Ja."
+    },
+    "kosten": {
+      "titel": "Kosten {{name}}",
+      "erklaerung": "Für Kanäle ohne Schnittstelle (Facebook/Instagram, Print, Messen …) einmal im Monat. 0 entfernt den Eintrag.",
+      "monat": "Monat",
+      "betrag": "Kosten CHF",
+      "klicks": "Klicks",
+      "klicksHinweis": "Freiwillig, falls bekannt."
+    },
+    "feld": {
+      "name": "Name",
+      "kanal": "Kanal",
+      "bereich": "Bereich",
+      "status": "Stand",
+      "statusHinweis": "«läuft» erst, wenn die Kampagne wirklich eingeschaltet ist.",
+      "externId": "Kampagnen-ID",
+      "externHinweis": "Google: Kampagnen-ID aus Google Ads. Andere: Kennzeichen in utm_campaign. Leer = Zuordnung über den Namen.",
+      "budget": "Tagesbudget CHF",
+      "budgetHinweis": "Ändert die Monatsprüfung mit Grund.",
+      "ziel": "Zielwert: höchstens CHF je Anfrage",
+      "zielHinweis": "Vorschlag: Deckungsbeitrag je Auftrag × Anteil Anfragen, die zum Auftrag werden × 0,5.",
+      "saison": "Saison (Monate)",
+      "saisonHinweis": "Leer = ganzes Jahr, z. B. 5, 6, 7, 8 für Mai bis August.",
+      "start": "Start ab",
+      "notiz": "Notiz"
     }
   }
 }

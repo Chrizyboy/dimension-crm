@@ -526,3 +526,8 @@ verify_jwt = false
 # Anmeldemail (Send Email Hook): Supabase Auth ruft signiert auf, kein Login. Prüft ANMELDEMAIL_HOOK_SECRET selbst.
 [functions.anmeldemail]
 verify_jwt = false
+
+# Werbe-Kontrolle: Kosten aus dem Google-Ads-Skript (Bearer WERBUNG_SCHLUESSEL) und CSV für Google (HTTP-Basic).
+# Von Server zu Server ohne Supabase-Login; die Function prüft ihre Schlüssel selbst (Entscheid 0069).
+[functions.werbung]
+verify_jwt = false

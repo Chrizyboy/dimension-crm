@@ -4,6 +4,8 @@ import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
+import { useAnmeldung } from '@/stores/anmeldung'
+import { kostenSichtbar } from '../lib/rechte'
 import { SOCIAL_BOARD } from '../lib/zusaetze'
 import { ANSICHTEN, REITER_V234, type Ansicht, type ZielFilter } from '../types'
 import { Anschreiben } from './Anschreiben'
@@ -18,6 +20,7 @@ import { Social } from './Social'
 import { SocialV234 } from './SocialV234'
 import { Uebersicht } from './Uebersicht'
 import { Vorlagen } from './Vorlagen'
+import { Werbung } from './Werbung'
 
 /**
  * Marketing (Phase 11, vollständig Entscheid 0056). Reiter wie V234: Kunden anschreiben, Social Media, Newsletter;
@@ -40,6 +43,7 @@ export default function Marketing({
   onKampagne: (id: string | null) => void
 }) {
   const { t } = useTranslation()
+  const darfKosten = kostenSichtbar(useAnmeldung((z) => z.ich))
   if (!supabase) {
     return (
       <div className="mx-auto w-full max-w-[110rem] px-4 py-6 sm:px-6">
@@ -58,7 +62,10 @@ export default function Marketing({
     empfehlungen: <Empfehlungen />,
     mediathek: <Mediathek />,
     vorlagen: <Vorlagen />,
+    werbung: <Werbung />,
   }
+  // «Werbung» zeigt Kosten: nur, wer Werbekosten sehen darf (wie die Datenbank).
+  const reiter = REITER_V234.filter((a) => a !== 'werbung' || darfKosten)
   return (
     <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
       <Seitenkopf titel={t('marketing.titel')} beschreibung={t('marketing.beschreibung')} />
@@ -69,7 +76,7 @@ export default function Marketing({
         }}
       >
         <ReiterListe className="wischzeile max-w-full overflow-x-auto">
-          {reiterWieAlt(REITER_V234, ansicht).map((a) => (
+          {reiterWieAlt(reiter, ansicht).map((a) => (
             <ReiterKnopf key={a} value={a}>
               {t(`marketing.ansicht.${a}`)}
             </ReiterKnopf>

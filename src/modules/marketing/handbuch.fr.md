@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-27
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -77,8 +77,20 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 1. Dans la liste, chez le contact : **Plus de publicité** ou **Autoriser à nouveau la publicité**.
 2. Si quelqu’un accepte oralement la newsletter : **Saisir l’accord**.
 
+### Contrôler la publicité et adapter le budget
+
+1. **Marketing** › **Publicité** : choisir la période. En haut : coûts, demandes, coût par demande, marge et **marge par franc publicitaire**.
+2. Basculer le tableau par **Domaine**, **Campagne**, **Canal**, **Mot-clé**, **Annonce** ou **Page de destination**. **(sans attribution)** : demandes issues de la publicité sans coût correspondant.
+3. En fin de mois, sous **Contrôle mensuel**, vérifier la proposition par campagne, saisir **Décision**, **Nouveau budget journalier** et **Motif**, puis **Enregistrer la décision**. Reporte ensuite le budget toi-même dans Google Ads.
+4. Sous **Commandes issues de la publicité**, saisir la **Marge**.
+5. Coûts Facebook/Instagram, flyers, journal, lettres ou salons : **Saisir les coûts** à la campagne (une fois par mois).
+
 ## Automatique {#automatisch}
 
+- Google Ads envoie chaque matin à 05:00 les coûts des 7 derniers jours (script dans le compte Google Ads) ; un nouvel envoi écrase.
+- Chaque demande garde l'ID de clic et les données utm du site, et ses étapes avec date : demande, visite, offre, commande ou perdue.
+- Solarguide coûte CHF 85 par lead : Dimension Work calcule les coûts d'après le nombre de leads.
+- Google récupère les commandes avec clic Google et marge via une adresse protégée (conversions de clics), sans noms.
 - Les nouveaux leads reçoivent leur campagne dans la base de données : code, salon le même jour, réponse à un e-mail dans les 60 jours ou source.
 - Ouvertures et clics sont comptés, sans adresse IP.
 - Les désinscriptions via le lien de l’e-mail posent tout de suite le blocage.
@@ -86,6 +98,8 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ## Règles {#regeln}
 
+- Dimension Work n'active rien dans Google et n'y modifie aucun budget.
+- Ne jamais doubler un budget publicitaire en une fois ; chaque changement demande un motif.
 - Newsletter seulement aux clients ou avec accord, chaque e-mail avec lien de désinscription.
 - Les posts ne partent qu’après validation par l’administration.
 - Seuls les droits Prix ou Finances voient les coûts ; attribuer seulement Finances.
@@ -94,6 +108,10 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 - Un compte d’entreprise par réseau et par langue (Instagram et LinkedIn en DE et FR, deux pages Facebook).
 
 ## Questions fréquentes {#fragen}
+
+### Pourquoi une demande figure sous (sans attribution) ?
+
+L'annonce n'a pas le suffixe avec `utm_campaign={campaignid}`, ou la campagne n'a pas d'**ID de campagne**. Saisir l'ID de Google Ads à la campagne.
 
 ### Pourquoi quelqu’un manque dans ma sélection ?
 
@@ -109,6 +127,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 27.12.2026: Nouvel onglet **Publicité** : coûts et résultat par domaine (solaire, pompe à chaleur, climatisation, toiture) et canal, contrôle mensuel avec procès-verbal, commandes avec marge, retour à Google.
 - 03.12.2026: Au-dessus de la liste, seulement la recherche et le groupe ; langue, site, canal, installation, canton et **Afficher les désinscrits** sont sous **Filtres**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Écrire aux clients**, **Réseaux sociaux**, **Newsletter**. Les autres vues sont masquées.
 - 03.12.2026: Réseaux sociaux et newsletter comme dans l’ancien CRM : publication créée directement sur la page avec Planifiées/Brouillons/Passées ; newsletter avec chiffres clés, À faire et segments.

@@ -11,7 +11,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      graphql: { Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }; Returns: Json }
+      graphql: {
+        Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
@@ -438,6 +441,7 @@ export type Database = {
           id: string
           kontakt_id: string | null
           mail_kennung: string | null
+          mandant: string
           offerte_id: string | null
           person_id: string | null
           projekt_id: string | null
@@ -462,6 +466,7 @@ export type Database = {
           id?: string
           kontakt_id?: string | null
           mail_kennung?: string | null
+          mandant?: string
           offerte_id?: string | null
           person_id?: string | null
           projekt_id?: string | null
@@ -485,6 +490,7 @@ export type Database = {
           id?: string
           kontakt_id?: string | null
           mail_kennung?: string | null
+          mandant?: string
           offerte_id?: string | null
           person_id?: string | null
           projekt_id?: string | null
@@ -549,6 +555,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'aktivitaeten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'aktivitaeten_offerte_id_fkey'
@@ -706,6 +719,136 @@ export type Database = {
         }
         Relationships: []
       }
+      anfrage_stufen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          am: string
+          betrag_rappen: number | null
+          deckungsbeitrag_rappen: number | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          mandant: string
+          projekt_id: string | null
+          stufe: string
+          verkaufschance_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          am: string
+          betrag_rappen?: number | null
+          deckungsbeitrag_rappen?: number | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          projekt_id?: string | null
+          stufe: string
+          verkaufschance_id: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          am?: string
+          betrag_rappen?: number | null
+          deckungsbeitrag_rappen?: number | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          projekt_id?: string | null
+          stufe?: string
+          verkaufschance_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'anfrage_stufen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'finanz_projekt_firma'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'materialplan'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_fahrplan'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_signale'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_stand'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'wartung_ohne_vertrag'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_eingang'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'anfrage_stufen_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'verkaufschancen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       anlagen: {
         Row: {
           alt_daten: Json | null
@@ -719,6 +862,7 @@ export type Database = {
           id: string
           komponenten: NonNullable<Json>
           leistung_kwp: number | null
+          mandant: string
           monitoring: Json | null
           naechste_kontrolle: string | null
           notiz: string | null
@@ -738,6 +882,7 @@ export type Database = {
           id?: string
           komponenten?: NonNullable<Json>
           leistung_kwp?: number | null
+          mandant?: string
           monitoring?: Json | null
           naechste_kontrolle?: string | null
           notiz?: string | null
@@ -756,6 +901,7 @@ export type Database = {
           id?: string
           komponenten?: NonNullable<Json>
           leistung_kwp?: number | null
+          mandant?: string
           monitoring?: Json | null
           naechste_kontrolle?: string | null
           notiz?: string | null
@@ -763,6 +909,13 @@ export type Database = {
           projekt_id?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'anlagen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'anlagen_objekt_id_fkey'
             columns: ['objekt_id']
@@ -864,6 +1017,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           kanal: string
+          mandant: string
           sprache: string
           status: string
           text: string
@@ -893,6 +1047,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kanal: string
+          mandant?: string
           sprache?: string
           status?: string
           text: string
@@ -921,6 +1076,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kanal?: string
+          mandant?: string
           sprache?: string
           status?: string
           text?: string
@@ -986,6 +1142,13 @@ export type Database = {
             referencedColumns: ['id']
           },
           {
+            foreignKeyName: 'anschreiben_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
             foreignKeyName: 'anschreiben_verkaufschance_id_fkey'
             columns: ['verkaufschance_id']
             isOneToOne: false
@@ -1034,6 +1197,64 @@ export type Database = {
         }
         Relationships: []
       }
+      arbeitsplan: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          notiz: string | null
+          person_id: string
+          posten: string
+          tag: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          notiz?: string | null
+          person_id: string
+          posten: string
+          tag: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          notiz?: string | null
+          person_id?: string
+          posten?: string
+          tag?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'arbeitsplan_person_id_fkey'
+            columns: ['person_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'arbeitsplan_person_id_fkey'
+            columns: ['person_id']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       artikel: {
         Row: {
           alt_daten: Json | null
@@ -1047,6 +1268,7 @@ export type Database = {
           einheit: string
           erstellt_am: string
           erstellt_von: string | null
+          eturnity_namen: string[]
           garantie_jahre: number | null
           geaendert_am: string
           geloescht_am: string | null
@@ -1054,9 +1276,8 @@ export type Database = {
           hersteller_gruppe: string | null
           id: string
           kategorie: string
-          lager_ekp_rappen: number | null
           lager_codes: string[]
-          eturnity_namen: string[]
+          lager_ekp_rappen: number | null
           leistung_w: number | null
           marge: number | null
           masse: string | null
@@ -1083,6 +1304,7 @@ export type Database = {
           einheit?: string
           erstellt_am?: string
           erstellt_von?: string | null
+          eturnity_namen?: string[]
           garantie_jahre?: number | null
           geaendert_am?: string
           geloescht_am?: string | null
@@ -1090,9 +1312,8 @@ export type Database = {
           hersteller_gruppe?: string | null
           id?: string
           kategorie: string
-          lager_ekp_rappen?: number | null
           lager_codes?: string[]
-          eturnity_namen?: string[]
+          lager_ekp_rappen?: number | null
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1118,6 +1339,7 @@ export type Database = {
           einheit?: string
           erstellt_am?: string
           erstellt_von?: string | null
+          eturnity_namen?: string[]
           garantie_jahre?: number | null
           geaendert_am?: string
           geloescht_am?: string | null
@@ -1125,9 +1347,8 @@ export type Database = {
           hersteller_gruppe?: string | null
           id?: string
           kategorie?: string
-          lager_ekp_rappen?: number | null
           lager_codes?: string[]
-          eturnity_namen?: string[]
+          lager_ekp_rappen?: number | null
           leistung_w?: number | null
           marge?: number | null
           masse?: string | null
@@ -1167,6 +1388,34 @@ export type Database = {
             foreignKeyName: 'artikel_nachfolger_id_fkey'
             columns: ['nachfolger_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'artikel_nachfolger_id_fkey'
+            columns: ['nachfolger_id']
+            isOneToOne: false
+            referencedRelation: 'preisliste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'artikel_zusammengefuehrt_in_fkey'
+            columns: ['zusammengefuehrt_in']
+            isOneToOne: false
+            referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'artikel_zusammengefuehrt_in_fkey'
+            columns: ['zusammengefuehrt_in']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'artikel_zusammengefuehrt_in_fkey'
+            columns: ['zusammengefuehrt_in']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -1188,6 +1437,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           lauf_id: string | null
+          mandant: string
           person_id: string | null
           quelle: string | null
           teilschritte: NonNullable<Json>
@@ -1213,6 +1463,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           lauf_id?: string | null
+          mandant?: string
           person_id?: string | null
           quelle?: string | null
           teilschritte?: NonNullable<Json>
@@ -1237,6 +1488,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           lauf_id?: string | null
+          mandant?: string
           person_id?: string | null
           quelle?: string | null
           teilschritte?: NonNullable<Json>
@@ -1267,6 +1519,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'automation_laeufe'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'aufgaben_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'aufgaben_person_id_fkey'
@@ -1396,6 +1655,7 @@ export type Database = {
           ki_auftrag: Json | null
           ki_status: string | null
           kontakt_id: string | null
+          mandant: string
           offerte_id: string | null
           projekt_id: string | null
           rueckgaengig_bis: string | null
@@ -1443,6 +1703,7 @@ export type Database = {
           ki_auftrag?: Json | null
           ki_status?: string | null
           kontakt_id?: string | null
+          mandant?: string
           offerte_id?: string | null
           projekt_id?: string | null
           rueckgaengig_bis?: string | null
@@ -1489,6 +1750,7 @@ export type Database = {
           ki_auftrag?: Json | null
           ki_status?: string | null
           kontakt_id?: string | null
+          mandant?: string
           offerte_id?: string | null
           projekt_id?: string | null
           rueckgaengig_bis?: string | null
@@ -1577,6 +1839,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'ausgangskorb_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'ausgangskorb_offerte_id_fkey'
@@ -1950,6 +2219,7 @@ export type Database = {
           korrigiert_am: string | null
           kriterien: NonNullable<Json>
           leistung_kwp: number | null
+          mandant: string
           nummer: string | null
           offerte_id: string | null
           ohne_protokoll: string | null
@@ -2036,6 +2306,7 @@ export type Database = {
           korrigiert_am?: string | null
           kriterien?: NonNullable<Json>
           leistung_kwp?: number | null
+          mandant?: string
           nummer?: string | null
           offerte_id?: string | null
           ohne_protokoll?: string | null
@@ -2121,6 +2392,7 @@ export type Database = {
           korrigiert_am?: string | null
           kriterien?: NonNullable<Json>
           leistung_kwp?: number | null
+          mandant?: string
           nummer?: string | null
           offerte_id?: string | null
           ohne_protokoll?: string | null
@@ -2188,6 +2460,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'ausschreibungen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'ausschreibungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'ausschreibungen_offerte_id_fkey'
@@ -2649,6 +2928,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           nummer: string
           person_id: string | null
           projekt_id: string | null
@@ -2670,6 +2950,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           nummer?: string
           person_id?: string | null
           projekt_id?: string | null
@@ -2690,6 +2971,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           nummer?: string
           person_id?: string | null
           projekt_id?: string | null
@@ -2712,6 +2994,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'personen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'baustellen_meldungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'baustellen_meldungen_person_id_fkey'
@@ -2971,6 +3260,13 @@ export type Database = {
             foreignKeyName: 'bestellpositionen_artikel_id_fkey'
             columns: ['artikel_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'bestellpositionen_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -3029,6 +3325,7 @@ export type Database = {
           lieferhinweis: string | null
           lieferscheine: string[]
           liefertermin: string | null
+          mandant: string
           nachgefragt_am: string | null
           notiz: string | null
           nummer: string
@@ -3070,6 +3367,7 @@ export type Database = {
           lieferhinweis?: string | null
           lieferscheine?: string[]
           liefertermin?: string | null
+          mandant?: string
           nachgefragt_am?: string | null
           notiz?: string | null
           nummer?: string
@@ -3110,6 +3408,7 @@ export type Database = {
           lieferhinweis?: string | null
           lieferscheine?: string[]
           liefertermin?: string | null
+          mandant?: string
           nachgefragt_am?: string | null
           notiz?: string | null
           nummer?: string
@@ -3175,6 +3474,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'lieferanten_kennzahlen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'bestellungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'bestellungen_projekt_id_fkey'
@@ -3272,6 +3578,7 @@ export type Database = {
           grund: string | null
           id: string
           kontakt_id: string
+          mandant: string
           ohne_ki: boolean
           projekt_id: string | null
           status: string
@@ -3294,6 +3601,7 @@ export type Database = {
           grund?: string | null
           id?: string
           kontakt_id: string
+          mandant?: string
           ohne_ki?: boolean
           projekt_id?: string | null
           status?: string
@@ -3315,6 +3623,7 @@ export type Database = {
           grund?: string | null
           id?: string
           kontakt_id?: string
+          mandant?: string
           ohne_ki?: boolean
           projekt_id?: string | null
           status?: string
@@ -3392,6 +3701,13 @@ export type Database = {
             referencedColumns: ['kontakt_id']
           },
           {
+            foreignKeyName: 'bewertungsanfragen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
             foreignKeyName: 'bewertungsanfragen_projekt_id_fkey'
             columns: ['projekt_id']
             isOneToOne: true
@@ -3464,6 +3780,7 @@ export type Database = {
           hochgeladen_von: string | null
           id: string
           kategorie: string | null
+          mandant: string
           mime_typ: string | null
           name: string
           ordner: string | null
@@ -3489,6 +3806,7 @@ export type Database = {
           hochgeladen_von?: string | null
           id?: string
           kategorie?: string | null
+          mandant?: string
           mime_typ?: string | null
           name: string
           ordner?: string | null
@@ -3513,6 +3831,7 @@ export type Database = {
           hochgeladen_von?: string | null
           id?: string
           kategorie?: string | null
+          mandant?: string
           mime_typ?: string | null
           name?: string
           ordner?: string | null
@@ -3523,7 +3842,15 @@ export type Database = {
           speicher_pfad?: string | null
           werbung_titel?: boolean
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'dokumente_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       eingangsrechnungen: {
         Row: {
@@ -3556,6 +3883,7 @@ export type Database = {
           kreditor_zahlung_id: string | null
           lieferant: string
           lieferant_id: string | null
+          mandant: string
           mwst_rappen: number | null
           nummer: string | null
           offen_rappen: number | null
@@ -3608,6 +3936,7 @@ export type Database = {
           kreditor_zahlung_id?: string | null
           lieferant: string
           lieferant_id?: string | null
+          mandant?: string
           mwst_rappen?: number | null
           nummer?: string | null
           offen_rappen?: number | null
@@ -3659,6 +3988,7 @@ export type Database = {
           kreditor_zahlung_id?: string | null
           lieferant?: string
           lieferant_id?: string | null
+          mandant?: string
           mwst_rappen?: number | null
           nummer?: string | null
           offen_rappen?: number | null
@@ -3764,6 +4094,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'lieferanten_kennzahlen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'eingangsrechnungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'eingangsrechnungen_projekt_id_fkey'
@@ -4026,6 +4363,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           notiz: string | null
           personen: string[]
           projekt_id: string
@@ -4045,6 +4383,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           personen?: string[]
           projekt_id: string
@@ -4063,6 +4402,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           personen?: string[]
           projekt_id?: string
@@ -4072,6 +4412,13 @@ export type Database = {
           von?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'einsaetze_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'einsaetze_projekt_id_fkey'
             columns: ['projekt_id']
@@ -4188,6 +4535,7 @@ export type Database = {
           gutschrift_am: string | null
           gutschrift_rappen: number | null
           id: string
+          mandant: string
           notiz: string | null
           projekt_id: string | null
           status: string
@@ -4207,6 +4555,7 @@ export type Database = {
           gutschrift_am?: string | null
           gutschrift_rappen?: number | null
           id?: string
+          mandant?: string
           notiz?: string | null
           projekt_id?: string | null
           status?: string
@@ -4225,6 +4574,7 @@ export type Database = {
           gutschrift_am?: string | null
           gutschrift_rappen?: number | null
           id?: string
+          mandant?: string
           notiz?: string | null
           projekt_id?: string | null
           status?: string
@@ -4286,6 +4636,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'empfehlungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'empfehlungen_projekt_id_fkey'
@@ -4374,6 +4731,7 @@ export type Database = {
           geprueft: boolean
           id: string
           kunde: string
+          mandant: string
           projekt_id: string | null
           quelle: string | null
           status: string
@@ -4395,6 +4753,7 @@ export type Database = {
           geprueft?: boolean
           id?: string
           kunde: string
+          mandant?: string
           projekt_id?: string | null
           quelle?: string | null
           status?: string
@@ -4415,6 +4774,7 @@ export type Database = {
           geprueft?: boolean
           id?: string
           kunde?: string
+          mandant?: string
           projekt_id?: string | null
           quelle?: string | null
           status?: string
@@ -4428,6 +4788,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'firmen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'erwartete_eingaenge_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'erwartete_eingaenge_projekt_id_fkey'
@@ -4502,6 +4869,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           offerte_id: string | null
           offertnummer: string | null
         }
@@ -4520,6 +4888,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           offerte_id?: string | null
           offertnummer?: string | null
         }
@@ -4537,10 +4906,18 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           offerte_id?: string | null
           offertnummer?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'eturnity_eingang_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'eturnity_eingang_offerte_id_fkey'
             columns: ['offerte_id']
@@ -4594,6 +4971,7 @@ export type Database = {
           leasing_rate_rappen: number | null
           leasing_vertrag: string | null
           leasinggeber: string | null
+          mandant: string
           marke_modell: string | null
           naechste_mfk: string | null
           naechster_reifenwechsel: string | null
@@ -4647,6 +5025,7 @@ export type Database = {
           leasing_rate_rappen?: number | null
           leasing_vertrag?: string | null
           leasinggeber?: string | null
+          mandant?: string
           marke_modell?: string | null
           naechste_mfk?: string | null
           naechster_reifenwechsel?: string | null
@@ -4699,6 +5078,7 @@ export type Database = {
           leasing_rate_rappen?: number | null
           leasing_vertrag?: string | null
           leasinggeber?: string | null
+          mandant?: string
           marke_modell?: string | null
           naechste_mfk?: string | null
           naechster_reifenwechsel?: string | null
@@ -4723,6 +5103,13 @@ export type Database = {
           vignette_bis?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'fahrzeuge_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'fahrzeuge_person_id_fkey'
             columns: ['person_id']
@@ -4755,6 +5142,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           schluessel: string
           wert: NonNullable<Json>
         }
@@ -4767,6 +5155,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           schluessel: string
           wert: NonNullable<Json>
         }
@@ -4778,10 +5167,19 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           schluessel?: string
           wert?: NonNullable<Json>
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'finanz_einstellungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       finanz_konten: {
         Row: {
@@ -4795,6 +5193,7 @@ export type Database = {
           geloescht_am: string | null
           iban: string | null
           id: string
+          mandant: string
           name: string
           notiz: string | null
           reihenfolge: number
@@ -4813,6 +5212,7 @@ export type Database = {
           geloescht_am?: string | null
           iban?: string | null
           id?: string
+          mandant?: string
           name: string
           notiz?: string | null
           reihenfolge?: number
@@ -4830,6 +5230,7 @@ export type Database = {
           geloescht_am?: string | null
           iban?: string | null
           id?: string
+          mandant?: string
           name?: string
           notiz?: string | null
           reihenfolge?: number
@@ -4843,6 +5244,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'firmen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'finanz_konten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
         ]
       }
@@ -4859,6 +5267,7 @@ export type Database = {
           iban: string | null
           id: string
           kuerzel: string
+          mandant: string
           mwst_nr: string | null
           name: string
           ort: string | null
@@ -4882,6 +5291,7 @@ export type Database = {
           iban?: string | null
           id?: string
           kuerzel: string
+          mandant?: string
           mwst_nr?: string | null
           name: string
           ort?: string | null
@@ -4904,6 +5314,7 @@ export type Database = {
           iban?: string | null
           id?: string
           kuerzel?: string
+          mandant?: string
           mwst_nr?: string | null
           name?: string
           ort?: string | null
@@ -4914,7 +5325,15 @@ export type Database = {
           uid_nr?: string | null
           zahlungsfrist_tage?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'firmen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       firmen_nachweise: {
         Row: {
@@ -5085,8 +5504,9 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           gruppe: string | null
-          konto: string | null
           id: string
+          konto: string | null
+          mandant: string
           notiz: string | null
           quelle: string | null
           rhythmus: string
@@ -5110,8 +5530,9 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           gruppe?: string | null
-          konto?: string | null
           id?: string
+          konto?: string | null
+          mandant?: string
           notiz?: string | null
           quelle?: string | null
           rhythmus: string
@@ -5134,8 +5555,9 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           gruppe?: string | null
-          konto?: string | null
           id?: string
+          konto?: string | null
+          mandant?: string
           notiz?: string | null
           quelle?: string | null
           rhythmus?: string
@@ -5150,6 +5572,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'firmen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'fixkosten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
         ]
       }
@@ -5170,6 +5599,7 @@ export type Database = {
           hersteller: string
           id: string
           komponente: string
+          mandant: string
           notiz: string | null
           rma_nummer: string | null
           seriennummer: string | null
@@ -5193,6 +5623,7 @@ export type Database = {
           hersteller: string
           id?: string
           komponente: string
+          mandant?: string
           notiz?: string | null
           rma_nummer?: string | null
           seriennummer?: string | null
@@ -5215,6 +5646,7 @@ export type Database = {
           hersteller?: string
           id?: string
           komponente?: string
+          mandant?: string
           notiz?: string | null
           rma_nummer?: string | null
           seriennummer?: string | null
@@ -5235,6 +5667,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'wartung_ohne_vertrag'
             referencedColumns: ['anlage_id']
+          },
+          {
+            foreignKeyName: 'garantiefaelle_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'garantiefaelle_service_fall_id_fkey'
@@ -5456,10 +5895,6 @@ export type Database = {
           egid: string | null
           egrid: string | null
           eignung: NonNullable<Json>
-          geschosse: number | null
-          grundflaeche_m2: number | null
-          pv_bestand_kw: number | null
-          pv_geprueft_am: string | null
           entschieden_am: string | null
           entschieden_von: string | null
           erstellt_am: string
@@ -5469,8 +5904,10 @@ export type Database = {
           geloescht_am: string | null
           gemeinde: string | null
           gemeldet_am: string | null
+          geschosse: number | null
           geschuetzt: boolean
           grund: string | null
+          grundflaeche_m2: number | null
           heizung: string | null
           heizung_jahr: number | null
           heizungsersatz: boolean
@@ -5479,6 +5916,7 @@ export type Database = {
           kontakte: NonNullable<Json>
           lage_e: number | null
           lage_n: number | null
+          mandant: string
           naechster_schritt: string | null
           naechster_schritt_am: string | null
           notiz: string | null
@@ -5488,6 +5926,8 @@ export type Database = {
           plz: string | null
           punkte: number
           punkte_details: NonNullable<Json>
+          pv_bestand_kw: number | null
+          pv_geprueft_am: string | null
           quell_id: string | null
           quell_url: string
           quelle: string
@@ -5533,11 +5973,7 @@ export type Database = {
           dachflaeche_m2?: number | null
           egid?: string | null
           egrid?: string | null
-          eignung?: Json
-          geschosse?: number | null
-          grundflaeche_m2?: number | null
-          pv_bestand_kw?: number | null
-          pv_geprueft_am?: string | null
+          eignung?: NonNullable<Json>
           entschieden_am?: string | null
           entschieden_von?: string | null
           erstellt_am?: string
@@ -5547,8 +5983,10 @@ export type Database = {
           geloescht_am?: string | null
           gemeinde?: string | null
           gemeldet_am?: string | null
+          geschosse?: number | null
           geschuetzt?: boolean
           grund?: string | null
+          grundflaeche_m2?: number | null
           heizung?: string | null
           heizung_jahr?: number | null
           heizungsersatz?: boolean
@@ -5557,6 +5995,7 @@ export type Database = {
           kontakte?: NonNullable<Json>
           lage_e?: number | null
           lage_n?: number | null
+          mandant?: string
           naechster_schritt?: string | null
           naechster_schritt_am?: string | null
           notiz?: string | null
@@ -5566,6 +6005,8 @@ export type Database = {
           plz?: string | null
           punkte?: number
           punkte_details?: NonNullable<Json>
+          pv_bestand_kw?: number | null
+          pv_geprueft_am?: string | null
           quell_id?: string | null
           quell_url: string
           quelle?: string
@@ -5610,11 +6051,7 @@ export type Database = {
           dachflaeche_m2?: number | null
           egid?: string | null
           egrid?: string | null
-          eignung?: Json
-          geschosse?: number | null
-          grundflaeche_m2?: number | null
-          pv_bestand_kw?: number | null
-          pv_geprueft_am?: string | null
+          eignung?: NonNullable<Json>
           entschieden_am?: string | null
           entschieden_von?: string | null
           erstellt_am?: string
@@ -5624,8 +6061,10 @@ export type Database = {
           geloescht_am?: string | null
           gemeinde?: string | null
           gemeldet_am?: string | null
+          geschosse?: number | null
           geschuetzt?: boolean
           grund?: string | null
+          grundflaeche_m2?: number | null
           heizung?: string | null
           heizung_jahr?: number | null
           heizungsersatz?: boolean
@@ -5634,6 +6073,7 @@ export type Database = {
           kontakte?: NonNullable<Json>
           lage_e?: number | null
           lage_n?: number | null
+          mandant?: string
           naechster_schritt?: string | null
           naechster_schritt_am?: string | null
           notiz?: string | null
@@ -5643,6 +6083,8 @@ export type Database = {
           plz?: string | null
           punkte?: number
           punkte_details?: NonNullable<Json>
+          pv_bestand_kw?: number | null
+          pv_geprueft_am?: string | null
           quell_id?: string | null
           quell_url?: string
           quelle?: string
@@ -5690,6 +6132,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'personen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'grossprojekte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'grossprojekte_standort_id_fkey'
@@ -6029,6 +6478,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           link: string | null
+          mandant: string
           ort: string | null
           person_id: string
           plz: string | null
@@ -6050,6 +6500,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           link?: string | null
+          mandant?: string
           ort?: string | null
           person_id: string
           plz?: string | null
@@ -6070,12 +6521,20 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           link?: string | null
+          mandant?: string
           ort?: string | null
           person_id?: string
           plz?: string | null
           quelle?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'kalender_eintraege_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'kalender_eintraege_person_id_fkey'
             columns: ['person_id']
@@ -6147,6 +6606,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           leistung_kwp: number | null
+          mandant: string
           netto_rappen: number | null
           notiz: string | null
           offerte_id: string | null
@@ -6170,6 +6630,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           leistung_kwp?: number | null
+          mandant?: string
           netto_rappen?: number | null
           notiz?: string | null
           offerte_id?: string | null
@@ -6192,6 +6653,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           leistung_kwp?: number | null
+          mandant?: string
           netto_rappen?: number | null
           notiz?: string | null
           offerte_id?: string | null
@@ -6204,6 +6666,13 @@ export type Database = {
           verkauf_rappen?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'kalkulationen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'kalkulationen_offerte_id_fkey'
             columns: ['offerte_id']
@@ -6242,6 +6711,7 @@ export type Database = {
           id: string
           kampagne_id: string | null
           kontakte: string[]
+          mandant: string
           newsletter_id: string | null
           versendet_am: string | null
           versendet_von: string | null
@@ -6261,6 +6731,7 @@ export type Database = {
           id?: string
           kampagne_id?: string | null
           kontakte?: string[]
+          mandant?: string
           newsletter_id?: string | null
           versendet_am?: string | null
           versendet_von?: string | null
@@ -6279,6 +6750,7 @@ export type Database = {
           id?: string
           kampagne_id?: string | null
           kontakte?: string[]
+          mandant?: string
           newsletter_id?: string | null
           versendet_am?: string | null
           versendet_von?: string | null
@@ -6290,6 +6762,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'marketing_kampagnen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'kampagnen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'kampagnen_newsletter_id_fkey'
@@ -6834,6 +7313,7 @@ export type Database = {
           id: string
           kontaktart: string
           kundennummer: number
+          mandant: string
           nachname: string | null
           notiz: string | null
           rechnungs_email: string | null
@@ -6868,6 +7348,7 @@ export type Database = {
           id?: string
           kontaktart?: string
           kundennummer?: number
+          mandant?: string
           nachname?: string | null
           notiz?: string | null
           rechnungs_email?: string | null
@@ -6901,6 +7382,7 @@ export type Database = {
           id?: string
           kontaktart?: string
           kundennummer?: number
+          mandant?: string
           nachname?: string | null
           notiz?: string | null
           rechnungs_email?: string | null
@@ -6927,6 +7409,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'personen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'kontakte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'kontakte_zusammengefuehrt_in_fkey'
@@ -7061,6 +7550,7 @@ export type Database = {
           id: string
           konto_id: string
           kreditor_id: string | null
+          mandant: string
           referenz: string | null
           text: string | null
         }
@@ -7079,6 +7569,7 @@ export type Database = {
           id?: string
           konto_id: string
           kreditor_id?: string | null
+          mandant?: string
           referenz?: string | null
           text?: string | null
         }
@@ -7096,6 +7587,7 @@ export type Database = {
           id?: string
           konto_id?: string
           kreditor_id?: string | null
+          mandant?: string
           referenz?: string | null
           text?: string | null
         }
@@ -7113,6 +7605,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'kreditor_zahlungen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'konto_buchungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
         ]
       }
@@ -7141,6 +7640,7 @@ export type Database = {
           kampagne_id: string | null
           kategorie: string | null
           lieferant_id: string | null
+          mandant: string
           marketing_kanal: string | null
           monat: string | null
           notiz: string | null
@@ -7184,6 +7684,7 @@ export type Database = {
           kampagne_id?: string | null
           kategorie?: string | null
           lieferant_id?: string | null
+          mandant?: string
           marketing_kanal?: string | null
           monat?: string | null
           notiz?: string | null
@@ -7226,6 +7727,7 @@ export type Database = {
           kampagne_id?: string | null
           kategorie?: string | null
           lieferant_id?: string | null
+          mandant?: string
           marketing_kanal?: string | null
           monat?: string | null
           notiz?: string | null
@@ -7314,6 +7816,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'lieferanten_kennzahlen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'kreditor_zahlungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'kreditor_zahlungen_projekt_id_fkey'
@@ -7502,6 +8011,7 @@ export type Database = {
           verkauf: boolean | null
           zustand: string | null
         }
+        ComputedFields: never
         Insert: {
           alt_daten?: Json | null
           alt_id?: string | null
@@ -7538,25 +8048,235 @@ export type Database = {
         }
         Relationships: []
       }
-      lagerbestand: {
+      lager_bestellliste: {
         Row: {
           alt_daten: Json | null
           alt_id: string | null
-          artikel_id: string
+          artikel_id: string | null
+          bestellt_am: string | null
+          bestellt_von: string | null
+          bezeichnung: string
+          eingetroffen_am: string | null
+          eingetroffen_von: string | null
+          einheit: string | null
           erstellt_am: string
           erstellt_von: string | null
           geaendert_am: string
           geloescht_am: string | null
           id: string
-          lagerort_id: string
+          mandant: string
+          menge: number | null
+          notiz: string | null
+          offerte_id: string | null
+          projekt_id: string | null
+          quelle: string
+          schluessel: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          artikel_id?: string | null
+          bestellt_am?: string | null
+          bestellt_von?: string | null
+          bezeichnung: string
+          eingetroffen_am?: string | null
+          eingetroffen_von?: string | null
+          einheit?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          menge?: number | null
+          notiz?: string | null
+          offerte_id?: string | null
+          projekt_id?: string | null
+          quelle: string
+          schluessel: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          artikel_id?: string | null
+          bestellt_am?: string | null
+          bestellt_von?: string | null
+          bezeichnung?: string
+          eingetroffen_am?: string | null
+          eingetroffen_von?: string | null
+          einheit?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          menge?: number | null
+          notiz?: string | null
+          offerte_id?: string | null
+          projekt_id?: string | null
+          quelle?: string
+          schluessel?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'lager_bestellliste_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'preisliste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_bestellt_von_fkey'
+            columns: ['bestellt_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_bestellt_von_fkey'
+            columns: ['bestellt_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_eingetroffen_von_fkey'
+            columns: ['eingetroffen_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_eingetroffen_von_fkey'
+            columns: ['eingetroffen_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_offerte_id_fkey'
+            columns: ['offerte_id']
+            isOneToOne: false
+            referencedRelation: 'offerten'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_offerte_id_fkey'
+            columns: ['offerte_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_eingang'
+            referencedColumns: ['offerte_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_offerte_id_fkey'
+            columns: ['offerte_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'finanz_projekt_firma'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'materialplan'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_fahrplan'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_signale'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_stand'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lager_bestellliste_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'wartung_ohne_vertrag'
+            referencedColumns: ['projekt_id']
+          },
+        ]
+      }
+      lagerbestand: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          artikel_id: string
           bereich: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
+          geprueft_am: string | null
+          geprueft_menge: number | null
+          geprueft_von: string | null
+          id: string
+          lagerort_id: string
           lagerplatz: string | null
           menge: number
           mindestmenge: number | null
           notiz: string | null
-          gemeldet_am: string | null
-          gemeldet_text: string | null
-          gemeldet_von: string | null
           reserviert: number
         }
         ComputedFields: never
@@ -7564,40 +8284,46 @@ export type Database = {
           alt_daten?: Json | null
           alt_id?: string | null
           artikel_id: string
+          bereich?: string | null
           erstellt_am?: string
           erstellt_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
+          geprueft_am?: string | null
+          geprueft_menge?: number | null
+          geprueft_von?: string | null
           id?: string
           lagerort_id: string
-          bereich?: string | null
           lagerplatz?: string | null
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
-          gemeldet_am?: string | null
-          gemeldet_text?: string | null
-          gemeldet_von?: string | null
           reserviert?: number
         }
         Update: {
           alt_daten?: Json | null
           alt_id?: string | null
           artikel_id?: string
+          bereich?: string | null
           erstellt_am?: string
           erstellt_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
+          gemeldet_am?: string | null
+          gemeldet_text?: string | null
+          gemeldet_von?: string | null
+          geprueft_am?: string | null
+          geprueft_menge?: number | null
+          geprueft_von?: string | null
           id?: string
           lagerort_id?: string
-          bereich?: string | null
           lagerplatz?: string | null
           menge?: number
           mindestmenge?: number | null
           notiz?: string | null
-          gemeldet_am?: string | null
-          gemeldet_text?: string | null
-          gemeldet_von?: string | null
           reserviert?: number
         }
         Relationships: [
@@ -7612,7 +8338,42 @@ export type Database = {
             foreignKeyName: 'lagerbestand_artikel_id_fkey'
             columns: ['artikel_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_gemeldet_von_fkey'
+            columns: ['gemeldet_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_gemeldet_von_fkey'
+            columns: ['gemeldet_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_geprueft_von_fkey'
+            columns: ['geprueft_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_geprueft_von_fkey'
+            columns: ['geprueft_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
             referencedColumns: ['id']
           },
           {
@@ -7689,6 +8450,13 @@ export type Database = {
             columns: ['artikel_id']
             isOneToOne: false
             referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lagerbewegungen_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
             referencedColumns: ['id']
           },
           {
@@ -7854,6 +8622,7 @@ export type Database = {
           geloescht_am: string | null
           gemeldet: Json | null
           id: string
+          mandant: string
           monat: string
           quelle: string
         }
@@ -7869,6 +8638,7 @@ export type Database = {
           geloescht_am?: string | null
           gemeldet?: Json | null
           id?: string
+          mandant?: string
           monat: string
           quelle: string
         }
@@ -7883,10 +8653,19 @@ export type Database = {
           geloescht_am?: string | null
           gemeldet?: Json | null
           id?: string
+          mandant?: string
           monat?: string
           quelle?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'lead_einkauf_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       leistungen: {
         Row: {
@@ -8142,6 +8921,13 @@ export type Database = {
             foreignKeyName: 'lieferantenpreise_artikel_id_fkey'
             columns: ['artikel_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lieferantenpreise_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -8160,6 +8946,31 @@ export type Database = {
             referencedColumns: ['id']
           },
         ]
+      }
+      mandanten: {
+        Row: {
+          email: string | null
+          name: string
+          reihenfolge: number
+          schluessel: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          email?: string | null
+          name: string
+          reihenfolge?: number
+          schluessel: string
+          website?: string | null
+        }
+        Update: {
+          email?: string | null
+          name?: string
+          reihenfolge?: number
+          schluessel?: string
+          website?: string | null
+        }
+        Relationships: []
       }
       marketing_ereignisse: {
         Row: {
@@ -8215,6 +9026,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           kennzeichen: string | null
+          mandant: string
           name: string
           notiz: string | null
           quelle: string | null
@@ -8240,6 +9052,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kennzeichen?: string | null
+          mandant?: string
           name: string
           notiz?: string | null
           quelle?: string | null
@@ -8264,6 +9077,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kennzeichen?: string | null
+          mandant?: string
           name?: string
           notiz?: string | null
           quelle?: string | null
@@ -8276,6 +9090,13 @@ export type Database = {
           ziel_leads?: number | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'marketing_kampagnen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'marketing_kampagnen_standort_id_fkey'
             columns: ['standort_id']
@@ -8356,6 +9177,7 @@ export type Database = {
           geloescht_am: string | null
           geplant_am: string | null
           id: string
+          mandant: string
           notiz: string | null
           positionen: NonNullable<Json>
           projekt_id: string | null
@@ -8376,6 +9198,7 @@ export type Database = {
           geloescht_am?: string | null
           geplant_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           positionen?: NonNullable<Json>
           projekt_id?: string | null
@@ -8395,6 +9218,7 @@ export type Database = {
           geloescht_am?: string | null
           geplant_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           positionen?: NonNullable<Json>
           projekt_id?: string | null
@@ -8408,6 +9232,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'firmen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'material_zahlungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'material_zahlungen_projekt_id_fkey'
@@ -8478,6 +9309,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           monat: string
           notiz: string | null
           offen: NonNullable<Json>
@@ -8493,6 +9325,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           monat: string
           notiz?: string | null
           offen?: NonNullable<Json>
@@ -8507,6 +9340,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           monat?: string
           notiz?: string | null
           offen?: NonNullable<Json>
@@ -8526,6 +9360,13 @@ export type Database = {
             referencedRelation: 'personen'
             referencedColumns: ['id']
           },
+          {
+            foreignKeyName: 'monatsabschluesse_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
         ]
       }
       mwst_abrechnungen: {
@@ -8541,6 +9382,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           notiz: string | null
           periode: string
         }
@@ -8557,6 +9399,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           periode: string
         }
@@ -8572,6 +9415,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           periode?: string
         }
@@ -8582,6 +9426,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'firmen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'mwst_abrechnungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
         ]
       }
@@ -8598,6 +9449,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           material: NonNullable<Json>
           nummer: string
           person_id: string | null
@@ -8620,6 +9472,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           material?: NonNullable<Json>
           nummer?: string
           person_id?: string | null
@@ -8641,6 +9494,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           material?: NonNullable<Json>
           nummer?: string
           person_id?: string | null
@@ -8651,6 +9505,13 @@ export type Database = {
           unterschrift_kunde?: Json | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'nachtraege_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'nachtraege_person_id_fkey'
             columns: ['person_id']
@@ -8786,6 +9647,7 @@ export type Database = {
           geplant_am: string | null
           id: string
           kampagne_id: string | null
+          mandant: string
           segment: Json | null
           status: string
           text_de: string | null
@@ -8808,6 +9670,7 @@ export type Database = {
           geplant_am?: string | null
           id?: string
           kampagne_id?: string | null
+          mandant?: string
           segment?: Json | null
           status?: string
           text_de?: string | null
@@ -8829,6 +9692,7 @@ export type Database = {
           geplant_am?: string | null
           id?: string
           kampagne_id?: string | null
+          mandant?: string
           segment?: Json | null
           status?: string
           text_de?: string | null
@@ -8844,6 +9708,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'marketing_kampagnen'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'newsletter_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
         ]
       }
@@ -8959,6 +9830,7 @@ export type Database = {
           kanton: string | null
           kontakt_id: string
           laenge: number | null
+          mandant: string
           netzbetreiber: string | null
           ort: string | null
           plz: string | null
@@ -8987,6 +9859,7 @@ export type Database = {
           kanton?: string | null
           kontakt_id: string
           laenge?: number | null
+          mandant?: string
           netzbetreiber?: string | null
           ort?: string | null
           plz?: string | null
@@ -9014,6 +9887,7 @@ export type Database = {
           kanton?: string | null
           kontakt_id?: string
           laenge?: number | null
+          mandant?: string
           netzbetreiber?: string | null
           ort?: string | null
           plz?: string | null
@@ -9066,6 +9940,13 @@ export type Database = {
             referencedColumns: ['kontakt_id']
           },
           {
+            foreignKeyName: 'objekte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
             foreignKeyName: 'objekte_region_id_fkey'
             columns: ['region_id']
             isOneToOne: false
@@ -9102,6 +9983,7 @@ export type Database = {
           konkurrenz: string | null
           kontakt_id: string
           leistung_kwp: number | null
+          mandant: string
           nachfass_ergebnis: string | null
           nachfass_schritt: number
           nachfassen: string | null
@@ -9154,6 +10036,7 @@ export type Database = {
           konkurrenz?: string | null
           kontakt_id: string
           leistung_kwp?: number | null
+          mandant?: string
           nachfass_ergebnis?: string | null
           nachfass_schritt?: number
           nachfassen?: string | null
@@ -9205,6 +10088,7 @@ export type Database = {
           konkurrenz?: string | null
           kontakt_id?: string
           leistung_kwp?: number | null
+          mandant?: string
           nachfass_ergebnis?: string | null
           nachfass_schritt?: number
           nachfassen?: string | null
@@ -9271,6 +10155,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'offerten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'offerten_objekt_id_fkey'
@@ -9538,7 +10429,6 @@ export type Database = {
           erstellt_am: string
           erstellt_von: string | null
           ferientage: number | null
-          zeit_ab: string | null
           funktion: string | null
           geaendert_am: string
           geburtsdatum: string | null
@@ -9567,6 +10457,7 @@ export type Database = {
           vertragsart: string | null
           vorgesetzt_id: string | null
           wochenstunden: number | null
+          zeit_ab: string | null
           zivilstand: string | null
         }
         ComputedFields: never
@@ -9583,7 +10474,6 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           ferientage?: number | null
-          zeit_ab?: string | null
           funktion?: string | null
           geaendert_am?: string
           geburtsdatum?: string | null
@@ -9612,6 +10502,7 @@ export type Database = {
           vertragsart?: string | null
           vorgesetzt_id?: string | null
           wochenstunden?: number | null
+          zeit_ab?: string | null
           zivilstand?: string | null
         }
         Update: {
@@ -9627,7 +10518,6 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           ferientage?: number | null
-          zeit_ab?: string | null
           funktion?: string | null
           geaendert_am?: string
           geburtsdatum?: string | null
@@ -9656,6 +10546,7 @@ export type Database = {
           vertragsart?: string | null
           vorgesetzt_id?: string | null
           wochenstunden?: number | null
+          zeit_ab?: string | null
           zivilstand?: string | null
         }
         Relationships: [
@@ -9892,10 +10783,10 @@ export type Database = {
       personen: {
         Row: {
           aktiv: boolean
-          austritt_am: string | null
           alt_daten: Json | null
           alt_id: string | null
           aussendienst: boolean
+          austritt_am: string | null
           auth_user_id: string | null
           bereiche: string[]
           darstellung: string | null
@@ -9907,8 +10798,10 @@ export type Database = {
           id: string
           kuerzel: string
           kurzzeichen: string | null
-          name: string
+          mandant_aktiv: string
+          mandate: string[]
           nachfolge_id: string | null
+          name: string
           profil: NonNullable<Json>
           rechte: string[]
           rolle: string
@@ -9919,10 +10812,10 @@ export type Database = {
         ComputedFields: never
         Insert: {
           aktiv?: boolean
-          austritt_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           aussendienst?: boolean
+          austritt_am?: string | null
           auth_user_id?: string | null
           bereiche?: string[]
           darstellung?: string | null
@@ -9934,8 +10827,10 @@ export type Database = {
           id?: string
           kuerzel: string
           kurzzeichen?: string | null
-          name: string
+          mandant_aktiv?: string
+          mandate?: string[]
           nachfolge_id?: string | null
+          name: string
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -9945,10 +10840,10 @@ export type Database = {
         }
         Update: {
           aktiv?: boolean
-          austritt_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           aussendienst?: boolean
+          austritt_am?: string | null
           auth_user_id?: string | null
           bereiche?: string[]
           darstellung?: string | null
@@ -9960,8 +10855,10 @@ export type Database = {
           id?: string
           kuerzel?: string
           kurzzeichen?: string | null
-          name?: string
+          mandant_aktiv?: string
+          mandate?: string[]
           nachfolge_id?: string | null
+          name?: string
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -9970,6 +10867,27 @@ export type Database = {
           zuletzt_aktiv?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'personen_mandant_aktiv_fkey'
+            columns: ['mandant_aktiv']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'personen_nachfolge_id_fkey'
+            columns: ['nachfolge_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'personen_nachfolge_id_fkey'
+            columns: ['nachfolge_id']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
           {
             foreignKeyName: 'personen_rolle_fk'
             columns: ['rolle']
@@ -10101,6 +11019,7 @@ export type Database = {
           ki_werte: NonNullable<Json>
           kontakt_id: string | null
           konversation_id: string | null
+          mandant: string
           nachfassen: boolean
           nummern: string[]
           offerte_id: string | null
@@ -10157,6 +11076,7 @@ export type Database = {
           ki_werte?: NonNullable<Json>
           kontakt_id?: string | null
           konversation_id?: string | null
+          mandant?: string
           nachfassen?: boolean
           nummern?: string[]
           offerte_id?: string | null
@@ -10212,6 +11132,7 @@ export type Database = {
           ki_werte?: NonNullable<Json>
           kontakt_id?: string | null
           konversation_id?: string | null
+          mandant?: string
           nachfassen?: boolean
           nummern?: string[]
           offerte_id?: string | null
@@ -10325,6 +11246,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'posteingang_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'posteingang_offerte_id_fkey'
@@ -10819,6 +11747,13 @@ export type Database = {
             foreignKeyName: 'preisverlauf_artikel_id_fkey'
             columns: ['artikel_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'preisverlauf_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -10885,6 +11820,13 @@ export type Database = {
             columns: ['artikel_id']
             isOneToOne: false
             referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'preisvorlage_positionen_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
             referencedColumns: ['id']
           },
           {
@@ -11315,6 +12257,13 @@ export type Database = {
             foreignKeyName: 'projekt_material_artikel_id_fkey'
             columns: ['artikel_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_material_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -11520,6 +12469,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           kontakt_id: string
+          mandant: string
           material_status: string | null
           nummer: string
           objekt_id: string | null
@@ -11555,6 +12505,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kontakt_id: string
+          mandant?: string
           material_status?: string | null
           nummer: string
           objekt_id?: string | null
@@ -11589,6 +12540,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           kontakt_id?: string
+          mandant?: string
           material_status?: string | null
           nummer?: string
           objekt_id?: string | null
@@ -11655,6 +12607,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'projekte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'projekte_objekt_id_fkey'
@@ -11886,6 +12845,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           material: NonNullable<Json>
           montage_fertig: boolean
           notiz_intern: string | null
@@ -11923,6 +12883,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           material?: NonNullable<Json>
           montage_fertig?: boolean
           notiz_intern?: string | null
@@ -11959,6 +12920,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           material?: NonNullable<Json>
           montage_fertig?: boolean
           notiz_intern?: string | null
@@ -11987,6 +12949,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'einsaetze'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'rapporte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'rapporte_person_id_fkey'
@@ -12178,6 +13147,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           notiz: string | null
           quelle: string
           rechnung_id: string
@@ -12193,6 +13163,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           quelle?: string
           rechnung_id: string
@@ -12207,11 +13178,19 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           quelle?: string
           rechnung_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'rechnung_zahlungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'rechnung_zahlungen_rechnung_id_fkey'
             columns: ['rechnung_id']
@@ -12261,6 +13240,7 @@ export type Database = {
           mahnsperre_bis: string | null
           mahnsperre_grund: string | null
           mahnstufe: number
+          mandant: string
           mwst_rappen: number
           mwst_satz: number
           netto_rappen: number
@@ -12318,6 +13298,7 @@ export type Database = {
           mahnsperre_bis?: string | null
           mahnsperre_grund?: string | null
           mahnstufe?: number
+          mandant?: string
           mwst_rappen?: number
           mwst_satz?: number
           netto_rappen?: number
@@ -12374,6 +13355,7 @@ export type Database = {
           mahnsperre_bis?: string | null
           mahnsperre_grund?: string | null
           mahnstufe?: number
+          mandant?: string
           mwst_rappen?: number
           mwst_satz?: number
           netto_rappen?: number
@@ -12454,6 +13436,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'rechnungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'rechnungen_projekt_id_fkey'
@@ -13156,6 +14145,7 @@ export type Database = {
           kategorie: string | null
           komponente: string | null
           kontakt_id: string | null
+          mandant: string
           meldung: Json | null
           nummer: string
           objekt_id: string | null
@@ -13197,6 +14187,7 @@ export type Database = {
           kategorie?: string | null
           komponente?: string | null
           kontakt_id?: string | null
+          mandant?: string
           meldung?: Json | null
           nummer: string
           objekt_id?: string | null
@@ -13237,6 +14228,7 @@ export type Database = {
           kategorie?: string | null
           komponente?: string | null
           kontakt_id?: string | null
+          mandant?: string
           meldung?: Json | null
           nummer?: string
           objekt_id?: string | null
@@ -13313,6 +14305,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'service_faelle_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'service_faelle_objekt_id_fkey'
@@ -13643,6 +14642,7 @@ export type Database = {
           id: string
           idee: string | null
           kampagne_id: string | null
+          mandant: string
           netzwerke: string[]
           sprache: string | null
           status: string
@@ -13671,6 +14671,7 @@ export type Database = {
           id?: string
           idee?: string | null
           kampagne_id?: string | null
+          mandant?: string
           netzwerke?: string[]
           sprache?: string | null
           status?: string
@@ -13698,6 +14699,7 @@ export type Database = {
           id?: string
           idee?: string | null
           kampagne_id?: string | null
+          mandant?: string
           netzwerke?: string[]
           sprache?: string | null
           status?: string
@@ -13729,6 +14731,13 @@ export type Database = {
             referencedRelation: 'marketing_kampagnen'
             referencedColumns: ['id']
           },
+          {
+            foreignKeyName: 'social_posts_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
         ]
       }
       spesen: {
@@ -13756,6 +14765,7 @@ export type Database = {
           km: number | null
           km_satz_rappen: number | null
           mail: Json | null
+          mandant: string
           mwst_rappen: number | null
           mwst_satz: number | null
           notiz: string | null
@@ -13798,6 +14808,7 @@ export type Database = {
           km?: number | null
           km_satz_rappen?: number | null
           mail?: Json | null
+          mandant?: string
           mwst_rappen?: number | null
           mwst_satz?: number | null
           notiz?: string | null
@@ -13839,6 +14850,7 @@ export type Database = {
           km?: number | null
           km_satz_rappen?: number | null
           mail?: Json | null
+          mandant?: string
           mwst_rappen?: number | null
           mwst_satz?: number | null
           notiz?: string | null
@@ -13877,6 +14889,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'dokumente'
             referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'spesen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'spesen_person_id_fkey'
@@ -13962,6 +14981,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           notiz: string | null
           personen: number
           titel: string
@@ -13979,6 +14999,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           personen?: number
           titel: string
@@ -13995,12 +15016,21 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           notiz?: string | null
           personen?: number
           titel?: string
           total_rappen?: number
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: 'spesen_auszahlungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       standorte: {
         Row: {
@@ -14499,6 +15529,7 @@ export type Database = {
           kommentar_kunde: string | null
           kontakt_id: string
           luftbild: Json | null
+          mandant: string
           notiz_intern: string | null
           nummer: string
           objekt_id: string | null
@@ -14554,6 +15585,7 @@ export type Database = {
           kommentar_kunde?: string | null
           kontakt_id: string
           luftbild?: Json | null
+          mandant?: string
           notiz_intern?: string | null
           nummer?: string
           objekt_id?: string | null
@@ -14608,6 +15640,7 @@ export type Database = {
           kommentar_kunde?: string | null
           kontakt_id?: string
           luftbild?: Json | null
+          mandant?: string
           notiz_intern?: string | null
           nummer?: string
           objekt_id?: string | null
@@ -14730,6 +15763,13 @@ export type Database = {
             referencedColumns: ['kontakt_id']
           },
           {
+            foreignKeyName: 'verkaufschancen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
             foreignKeyName: 'verkaufschancen_objekt_id_fkey'
             columns: ['objekt_id']
             isOneToOne: false
@@ -14793,6 +15833,7 @@ export type Database = {
           gesendet_am: string
           id: string
           kontakt_id: string
+          mandant: string
           notiz: string | null
           paket: string
           preis_netto_rappen: number | null
@@ -14811,6 +15852,7 @@ export type Database = {
           gesendet_am?: string
           id?: string
           kontakt_id: string
+          mandant?: string
           notiz?: string | null
           paket: string
           preis_netto_rappen?: number | null
@@ -14828,6 +15870,7 @@ export type Database = {
           gesendet_am?: string
           id?: string
           kontakt_id?: string
+          mandant?: string
           notiz?: string | null
           paket?: string
           preis_netto_rappen?: number | null
@@ -14904,6 +15947,13 @@ export type Database = {
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
           },
+          {
+            foreignKeyName: 'wartung_angebote_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
         ]
       }
       wartungsvertraege: {
@@ -14928,6 +15978,7 @@ export type Database = {
           laufzeit_jahre: number
           leistungen: NonNullable<Json>
           letzte_wartung: string | null
+          mandant: string
           naechste_wartung: string | null
           notiz: string | null
           nummer: string | null
@@ -14972,6 +16023,7 @@ export type Database = {
           laufzeit_jahre?: number
           leistungen?: NonNullable<Json>
           letzte_wartung?: string | null
+          mandant?: string
           naechste_wartung?: string | null
           notiz?: string | null
           nummer?: string | null
@@ -15015,6 +16067,7 @@ export type Database = {
           laufzeit_jahre?: number
           leistungen?: NonNullable<Json>
           letzte_wartung?: string | null
+          mandant?: string
           naechste_wartung?: string | null
           notiz?: string | null
           nummer?: string | null
@@ -15093,6 +16146,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'wartungsvertraege_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'wartungsvertraege_offerte_id_fkey'
@@ -15201,6 +16261,267 @@ export type Database = {
           },
         ]
       }
+      werbe_entscheide: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          budget_alt_rappen: number
+          budget_neu_rappen: number
+          entscheid: string
+          entschieden_am: string
+          entschieden_von: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          grund: string
+          id: string
+          mandant: string
+          monat: string
+          vorschlag: string | null
+          werbe_kampagne_id: string
+          zahlen: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          budget_alt_rappen: number
+          budget_neu_rappen: number
+          entscheid: string
+          entschieden_am?: string
+          entschieden_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          grund: string
+          id?: string
+          mandant?: string
+          monat: string
+          vorschlag?: string | null
+          werbe_kampagne_id: string
+          zahlen?: NonNullable<Json>
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          budget_alt_rappen?: number
+          budget_neu_rappen?: number
+          entscheid?: string
+          entschieden_am?: string
+          entschieden_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          grund?: string
+          id?: string
+          mandant?: string
+          monat?: string
+          vorschlag?: string | null
+          werbe_kampagne_id?: string
+          zahlen?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'werbe_entscheide_entschieden_von_fkey'
+            columns: ['entschieden_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'werbe_entscheide_entschieden_von_fkey'
+            columns: ['entschieden_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'werbe_entscheide_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'werbe_entscheide_werbe_kampagne_id_fkey'
+            columns: ['werbe_kampagne_id']
+            isOneToOne: false
+            referencedRelation: 'werbe_kampagnen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      werbe_kampagnen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bereich: string
+          erstellt_am: string
+          erstellt_von: string | null
+          extern_id: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kanal: string
+          mandant: string
+          name: string
+          notiz: string | null
+          reihenfolge: number
+          saison_monate: number[]
+          start_ab: string | null
+          status: string
+          tagesbudget_rappen: number
+          zielwert_rappen: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bereich: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          extern_id?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string
+          mandant?: string
+          name: string
+          notiz?: string | null
+          reihenfolge?: number
+          saison_monate?: number[]
+          start_ab?: string | null
+          status?: string
+          tagesbudget_rappen?: number
+          zielwert_rappen?: number | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bereich?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          extern_id?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string
+          mandant?: string
+          name?: string
+          notiz?: string | null
+          reihenfolge?: number
+          saison_monate?: number[]
+          start_ab?: string | null
+          status?: string
+          tagesbudget_rappen?: number
+          zielwert_rappen?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'werbe_kampagnen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
+      werbe_kosten: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          anzeige: string | null
+          anzeigengruppe: string | null
+          anzeigengruppe_ref: string
+          conversions: number
+          ebene: string
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          impressionen: number
+          kampagne_name: string | null
+          kampagne_ref: string
+          kanal: string
+          keyword: string | null
+          keyword_typ: string | null
+          klicks: number
+          kosten_rappen: number
+          mandant: string
+          schluessel: string
+          tag: string
+          von_hand: boolean
+          zielseite: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          anzeige?: string | null
+          anzeigengruppe?: string | null
+          anzeigengruppe_ref?: string
+          conversions?: number
+          ebene: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          impressionen?: number
+          kampagne_name?: string | null
+          kampagne_ref: string
+          kanal?: string
+          keyword?: string | null
+          keyword_typ?: string | null
+          klicks?: number
+          kosten_rappen?: number
+          mandant?: string
+          schluessel?: string
+          tag: string
+          von_hand?: boolean
+          zielseite?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          anzeige?: string | null
+          anzeigengruppe?: string | null
+          anzeigengruppe_ref?: string
+          conversions?: number
+          ebene?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          impressionen?: number
+          kampagne_name?: string | null
+          kampagne_ref?: string
+          kanal?: string
+          keyword?: string | null
+          keyword_typ?: string | null
+          klicks?: number
+          kosten_rappen?: number
+          mandant?: string
+          schluessel?: string
+          tag?: string
+          von_hand?: boolean
+          zielseite?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'werbe_kosten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
       werbemittel: {
         Row: {
           alt_daten: Json | null
@@ -15272,6 +16593,7 @@ export type Database = {
           id: string
           konditionen: number[]
           kontakt_id: string
+          mandant: string
           notiz: string | null
           nummer: string
           offerte_id: string | null
@@ -15299,6 +16621,7 @@ export type Database = {
           id?: string
           konditionen?: number[]
           kontakt_id: string
+          mandant?: string
           notiz?: string | null
           nummer: string
           offerte_id?: string | null
@@ -15325,6 +16648,7 @@ export type Database = {
           id?: string
           konditionen?: number[]
           kontakt_id?: string
+          mandant?: string
           notiz?: string | null
           nummer?: string
           offerte_id?: string | null
@@ -15392,6 +16716,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'verkauf_geschaefte'
             referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'werkvertraege_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
           },
           {
             foreignKeyName: 'werkvertraege_offerte_id_fkey'
@@ -15527,6 +16858,7 @@ export type Database = {
           geloescht_am: string | null
           id: string
           konto_id: string | null
+          mandant: string
           notiz: string | null
           status: string
           vorbereitet_von: string | null
@@ -15546,6 +16878,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           konto_id?: string | null
+          mandant?: string
           notiz?: string | null
           status?: string
           vorbereitet_von?: string | null
@@ -15564,6 +16897,7 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           konto_id?: string | null
+          mandant?: string
           notiz?: string | null
           status?: string
           vorbereitet_von?: string | null
@@ -15598,6 +16932,13 @@ export type Database = {
             referencedColumns: ['id']
           },
           {
+            foreignKeyName: 'zahllaeufe_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
             foreignKeyName: 'zahllaeufe_vorbereitet_von_fkey'
             columns: ['vorbereitet_von']
             isOneToOne: false
@@ -15629,6 +16970,7 @@ export type Database = {
           id: string
           mahnfrist: string | null
           mahnstufe: number
+          mandant: string
           projekt_id: string
           rechnung_am: string | null
           rechnung_nr: string | null
@@ -15652,6 +16994,7 @@ export type Database = {
           id?: string
           mahnfrist?: string | null
           mahnstufe?: number
+          mandant?: string
           projekt_id: string
           rechnung_am?: string | null
           rechnung_nr?: string | null
@@ -15674,6 +17017,7 @@ export type Database = {
           id?: string
           mahnfrist?: string | null
           mahnstufe?: number
+          mandant?: string
           projekt_id?: string
           rechnung_am?: string | null
           rechnung_nr?: string | null
@@ -15682,6 +17026,13 @@ export type Database = {
           verrechnen_ausgeloest_von?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: 'zahlungsplan_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'zahlungsplan_projekt_id_fkey'
             columns: ['projekt_id']
@@ -15756,6 +17107,7 @@ export type Database = {
       }
       zeiten: {
         Row: {
+          aenderungen: NonNullable<Json>
           alt_daten: Json | null
           alt_id: string | null
           art: string
@@ -15769,13 +17121,12 @@ export type Database = {
           geloescht_am: string | null
           id: string
           intern: string | null
+          nachgetragen_am: string | null
+          nachgetragen_von: string | null
           notiz: string | null
           pause_min: number
           pause_seit: string | null
-          nachgetragen_am: string | null
-          nachgetragen_von: string | null
-          aenderungen: Json
-          pausen: Json
+          pausen: NonNullable<Json>
           person_id: string
           projekt_id: string | null
           rapport_id: string | null
@@ -15786,6 +17137,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          aenderungen?: NonNullable<Json>
           alt_daten?: Json | null
           alt_id?: string | null
           art?: string
@@ -15799,13 +17151,12 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           intern?: string | null
+          nachgetragen_am?: string | null
+          nachgetragen_von?: string | null
           notiz?: string | null
           pause_min?: number
           pause_seit?: string | null
-          nachgetragen_am?: string | null
-          nachgetragen_von?: string | null
-          aenderungen?: Json
-          pausen?: Json
+          pausen?: NonNullable<Json>
           person_id: string
           projekt_id?: string | null
           rapport_id?: string | null
@@ -15815,6 +17166,7 @@ export type Database = {
           taetigkeit?: string | null
         }
         Update: {
+          aenderungen?: NonNullable<Json>
           alt_daten?: Json | null
           alt_id?: string | null
           art?: string
@@ -15828,13 +17180,12 @@ export type Database = {
           geloescht_am?: string | null
           id?: string
           intern?: string | null
+          nachgetragen_am?: string | null
+          nachgetragen_von?: string | null
           notiz?: string | null
           pause_min?: number
           pause_seit?: string | null
-          nachgetragen_am?: string | null
-          nachgetragen_von?: string | null
-          aenderungen?: Json
-          pausen?: Json
+          pausen?: NonNullable<Json>
           person_id?: string
           projekt_id?: string | null
           rapport_id?: string | null
@@ -15854,6 +17205,20 @@ export type Database = {
           {
             foreignKeyName: 'zeiten_freigegeben_von_fkey'
             columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'zeiten_nachgetragen_von_fkey'
+            columns: ['nachgetragen_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'zeiten_nachgetragen_von_fkey'
+            columns: ['nachgetragen_von']
             isOneToOne: false
             referencedRelation: 'personen'
             referencedColumns: ['id']
@@ -16169,6 +17534,32 @@ export type Database = {
           uid_nr: string | null
           webseite: string | null
           zuletzt: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      artikel_stamm: {
+        Row: {
+          archiviert_am: string | null
+          artikelnummer: string | null
+          bereich: string | null
+          bestand: number | null
+          einheit: string | null
+          ek_rappen: number | null
+          frei: number | null
+          hersteller_gruppe: string | null
+          id: string | null
+          in_preisliste: boolean | null
+          kategorie: string | null
+          lagerbestand_id: string | null
+          lagerplatz: string | null
+          lieferant: string | null
+          lieferanten: Json | null
+          mindestmenge: number | null
+          name: string | null
+          reserviert: number | null
+          vk_rappen: number | null
+          weitere_nummern: string[] | null
         }
         ComputedFields: never
         Relationships: []
@@ -17465,56 +18856,30 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
-      artikel_stamm: {
-        Row: {
-          archiviert_am: string | null
-          artikelnummer: string | null
-          bereich: string | null
-          bestand: number | null
-          einheit: string | null
-          ek_rappen: number | null
-          frei: number | null
-          hersteller_gruppe: string | null
-          id: string | null
-          in_preisliste: boolean | null
-          kategorie: string | null
-          lagerbestand_id: string | null
-          lagerplatz: string | null
-          lieferant: string | null
-          lieferanten: Json | null
-          mindestmenge: number | null
-          name: string | null
-          reserviert: number | null
-          vk_rappen: number | null
-          weitere_nummern: string[] | null
-        }
-        ComputedFields: never
-        Relationships: []
-      }
       lager_uebersicht: {
         Row: {
           artikel: string | null
           artikel_id: string | null
           artikelnummer: string | null
+          bereich: string | null
           einheit: string | null
           ekp_rappen: number | null
           frei: number | null
           geaendert_am: string | null
+          gemeldet_am: string | null
+          gemeldet_text: string | null
+          gemeldet_von: string | null
+          geprueft_am: string | null
           id: string | null
           kategorie: string | null
           lagerort: string | null
           lagerort_id: string | null
           lagerplatz: string | null
-          bereich: string | null
           lagerwert_rappen: number | null
           menge: number | null
           mindestmenge: number | null
           notiz: string | null
-          gemeldet_am: string | null
-          gemeldet_text: string | null
-          gemeldet_von: string | null
           pruefen: boolean | null
-          geprueft_am: string | null
           reserviert: number | null
           unter_mindest: boolean | null
           unterwegs: number | null
@@ -17527,6 +18892,13 @@ export type Database = {
             columns: ['artikel_id']
             isOneToOne: false
             referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'lagerbestand_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
             referencedColumns: ['id']
           },
           {
@@ -18361,6 +19733,13 @@ export type Database = {
             foreignKeyName: 'artikel_nachfolger_id_fkey'
             columns: ['nachfolger_id']
             isOneToOne: false
+            referencedRelation: 'artikel_stamm'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'artikel_nachfolger_id_fkey'
+            columns: ['nachfolger_id']
+            isOneToOne: false
             referencedRelation: 'preisliste'
             referencedColumns: ['id']
           },
@@ -18423,6 +19802,13 @@ export type Database = {
             columns: ['artikel_id']
             isOneToOne: false
             referencedRelation: 'artikel'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_material_artikel_id_fkey'
+            columns: ['artikel_id']
+            isOneToOne: false
+            referencedRelation: 'artikel_stamm'
             referencedColumns: ['id']
           },
           {
@@ -19792,11 +21178,19 @@ export type Database = {
           url: string
         }[]
       }
-      abwesenheit_entscheiden: { Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }; Returns: undefined }
+      abwesenheit_entscheiden: {
+        Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }
+        Returns: undefined
+      }
       abwesenheit_speichern: { Args: { p: Json }; Returns: string }
       abwesenheit_zurueckziehen: { Args: { p_id: string }; Returns: undefined }
       aendere_mein_konto: {
-        Args: { p_darstellung?: string; p_profil: Json; p_sprache?: string; p_standort_id?: string }
+        Args: {
+          p_darstellung?: string
+          p_profil: Json
+          p_sprache?: string
+          p_standort_id?: string
+        }
         Returns: undefined
       }
       anfrage_uebernehmen: { Args: { p: Json }; Returns: Json }
@@ -19804,109 +21198,34 @@ export type Database = {
       anlage_akte: { Args: { p_id: string }; Returns: Json }
       anmelde_sprache: { Args: { p_email: string; p_sprache: string }; Returns: undefined }
       anschreiben_ablehnen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
-      anschreiben_aendern: { Args: { p_betreff: string; p_id: string; p_text: string }; Returns: undefined }
+      anschreiben_aendern: {
+        Args: { p_betreff: string; p_id: string; p_text: string }
+        Returns: undefined
+      }
       anschreiben_antwort: { Args: { p_art: string; p_id: string }; Returns: undefined }
       anschreiben_bewilligen: { Args: { p_ids: string[] }; Returns: number }
       anschreiben_entwerfen: { Args: { p_art?: string; p_kontakt: string }; Returns: string }
       anschreiben_senden: { Args: { p_ids: string[] }; Returns: number }
       anschreiben_volltext: { Args: { p_id: string }; Returns: string }
-      artikel_archivieren: { Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }; Returns: undefined }
-      artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
-      artikel_zusammenfuehren: {
-        Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }
-        Returns: number
+      artikel_archivieren: {
+        Args: { p_artikel: string; p_grund: string; p_nachfolger?: string }
+        Returns: undefined
       }
       artikel_code_merken: { Args: { p_artikel: string; p_code: string }; Returns: undefined }
-      artikel_eturnity_merken: { Args: { p_artikel: string; p_bezeichnung: string }; Returns: undefined }
-      lager_bestand_melden: {
-        Args: { p_artikel: string; p_menge: number | null; p_notiz: string | null }
+      artikel_eturnity_merken: {
+        Args: { p_artikel: string; p_bezeichnung: string }
         Returns: undefined
       }
-      lager_meldung_erledigt: { Args: { p_artikel: string }; Returns: undefined }
-      offerte_greiferzettel: {
-        Args: { p_offerte: string }
-        Returns: {
-          nr: number
-          gruppe: string
-          bezeichnung: string
-          menge: number
-          einheit: string | null
-          artikel_id: string | null
-          artikelnummer: string | null
-          artikel: string | null
-          sicher: boolean
-          lagerort_id: string | null
-          lagerplatz: string | null
-          bestand: number | null
-          frei: number
-          reserviert: number
-          entnommen: number
-          zu_bestellen: number
-          gemeldet: boolean
-        }[]
-      }
-      projekt_greiferzettel: {
-        Args: { p_projekt: string }
-        Returns: {
-          nr: number
-          material_id: string
-          von_hand: boolean
-          gruppe: string
-          bezeichnung: string
-          menge: number
-          einheit: string | null
-          artikel_id: string | null
-          artikelnummer: string | null
-          artikel: string | null
-          sicher: boolean
-          lagerort_id: string | null
-          lagerplatz: string | null
-          bestand: number | null
-          frei: number
-          reserviert: number
-          entnommen: number
-          zu_bestellen: number
-          gemeldet: boolean
-        }[]
-      }
-      projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
-      projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
-      k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
-      bestellliste_erstellen: { Args: { p_offerte?: string; p_projekt?: string }; Returns: number }
-      bestellliste_setzen: {
-        Args: { p_id: string; p_bestellt?: boolean; p_eingetroffen?: boolean; p_menge?: number }
-        Returns: undefined
-      }
-      bestellliste_nachbestellen: { Args: { p_artikel: string; p_menge?: number }; Returns: undefined }
-      bestellliste: {
-        Args: { p_alle?: boolean }
-        Returns: {
-          id: string
-          quelle: string
-          offerte_id: string | null
-          projekt_id: string | null
-          nummer: string | null
-          kunde: string | null
-          artikel_id: string | null
-          artikelnummer: string | null
-          bezeichnung: string
-          menge: number | null
-          einheit: string | null
-          bestellt_am: string | null
-          bestellt_von: string | null
-          eingetroffen_am: string | null
-          eingetroffen_von: string | null
-          erstellt_am: string
-        }[]
-      }
-      lager_bestand_pruefen: { Args: { p_artikel: string; p_gezaehlt: number }; Returns: Json }
-      lager_pruefen_offen: { Args: { p_artikel: string[] }; Returns: string[] }
-      auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
+      artikel_preis_setzen: { Args: { p: Json; p_artikel: string }; Returns: undefined }
       artikel_preise_mehrfach: {
         Args: { p_ids: string[]; p_marge?: number; p_skonto?: number; p_standard?: boolean }
         Returns: number
       }
       artikel_verwendung: { Args: { p_artikel: string }; Returns: Json }
+      artikel_zusammenfuehren: {
+        Args: { p_behalten: string; p_doppelt?: boolean; p_weg: string }
+        Returns: number
+      }
       aufgabe_erledigen: { Args: { p_id: string; p_notiz?: string }; Returns: undefined }
       aufgaben_melden: { Args: { p_jetzt?: string }; Returns: number }
       aufgaben_team: {
@@ -19922,6 +21241,10 @@ export type Database = {
           ueberfaellig: number
         }[]
       }
+      auftraege_uebernehmen: {
+        Args: { p_fertig?: boolean; p_offerten: string[] }
+        Returns: number
+      }
       auftrag_erstellen: { Args: { p: Json; p_offerte: string }; Returns: string }
       ausgang_absender_ich: { Args: { p_id: string }; Returns: undefined }
       ausgang_aendern: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -19932,7 +21255,10 @@ export type Database = {
         Returns: undefined
       }
       ausgang_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
-      ausgang_freigeben: { Args: { p_ids: string[]; p_sende_ab?: string; p_warten_s?: number }; Returns: number }
+      ausgang_freigeben: {
+        Args: { p_ids: string[]; p_sende_ab?: string; p_warten_s?: number }
+        Returns: number
+      }
       ausgang_holen: {
         Args: { p_limit?: number }
         Returns: {
@@ -19963,6 +21289,7 @@ export type Database = {
           ki_auftrag: Json | null
           ki_status: string | null
           kontakt_id: string | null
+          mandant: string
           offerte_id: string | null
           projekt_id: string | null
           rueckgaengig_bis: string | null
@@ -19996,7 +21323,10 @@ export type Database = {
       ausgang_zurueck: { Args: { p_an?: string; p_id: string; p_notiz: string }; Returns: string }
       ausgang_zurueckholen: { Args: { p_ids: string[] }; Returns: number }
       ausschreibung_einlesen: { Args: { p: Json }; Returns: Json }
-      ausschreibung_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
+      ausschreibung_entscheiden: {
+        Args: { p_angaben?: Json; p_entscheid: string; p_id: string }
+        Returns: string
+      }
       ausschreibung_erfassen: { Args: { p: Json }; Returns: string }
       ausschreibung_gng: { Args: { p_id: string }; Returns: Json }
       ausschreibung_mitbewerber: {
@@ -20013,7 +21343,10 @@ export type Database = {
         }[]
       }
       ausschreibungen_auswertung: { Args: { p_bis: string; p_von: string }; Returns: Json }
-      ausschreibungen_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_ids: string[] }; Returns: number }
+      ausschreibungen_entscheiden: {
+        Args: { p_angaben?: Json; p_entscheid: string; p_ids: string[] }
+        Returns: number
+      }
       ausschreibungen_pruefen: { Args: Record<PropertyKey, never>; Returns: Json }
       ausschreibungen_tagesbericht: { Args: Record<PropertyKey, never>; Returns: Json }
       ausschreibungen_trichter: {
@@ -20037,7 +21370,10 @@ export type Database = {
           strasse: string
         }[]
       }
-      ausweis_anforderung_speichern: { Args: { p: Json; p_schluessel: string }; Returns: undefined }
+      ausweis_anforderung_speichern: {
+        Args: { p: Json; p_schluessel: string }
+        Returns: undefined
+      }
       automation_aenderungen: {
         Args: { p_id: string }
         Returns: {
@@ -20095,7 +21431,10 @@ export type Database = {
         }[]
       }
       automation_probelauf: { Args: { p: Json; p_id: string; p_tabelle: string }; Returns: Json }
-      automation_schritt_wiederholen: { Args: { p_lauf: string; p_schritt: number }; Returns: undefined }
+      automation_schritt_wiederholen: {
+        Args: { p_lauf: string; p_schritt: number }
+        Returns: undefined
+      }
       automation_server_ergebnis: {
         Args: {
           p_ergebnis: string
@@ -20120,6 +21459,36 @@ export type Database = {
       baustellen_mappe: { Args: { p_projekt: string }; Returns: Json }
       benachrichtigung_ausblenden: { Args: { p_id: string }; Returns: undefined }
       benachrichtigungen_gelesen: { Args: { p_ids?: string[] }; Returns: number }
+      bestellliste: {
+        Args: { p_alle?: boolean }
+        Returns: {
+          artikel_id: string
+          artikelnummer: string
+          bestellt_am: string
+          bestellt_von: string
+          bezeichnung: string
+          eingetroffen_am: string
+          eingetroffen_von: string
+          einheit: string
+          erstellt_am: string
+          id: string
+          kunde: string
+          menge: number
+          nummer: string
+          offerte_id: string
+          projekt_id: string
+          quelle: string
+        }[]
+      }
+      bestellliste_erstellen: { Args: { p_offerte?: string; p_projekt?: string }; Returns: number }
+      bestellliste_nachbestellen: {
+        Args: { p_artikel: string; p_menge?: number }
+        Returns: undefined
+      }
+      bestellliste_setzen: {
+        Args: { p_bestellt?: boolean; p_eingetroffen?: boolean; p_id: string; p_menge?: number }
+        Returns: undefined
+      }
       bestellung_ab_erfassen: { Args: { p: Json; p_id: string }; Returns: number }
       bestellung_bestellt: { Args: { p_datum?: string; p_id: string }; Returns: undefined }
       bestellung_freigeben: { Args: { p_id: string }; Returns: undefined }
@@ -20151,7 +21520,10 @@ export type Database = {
       bestellung_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       bestellung_vorlegen: { Args: { p_id: string }; Returns: undefined }
       bestellung_zuruecknehmen: { Args: { p_id: string }; Returns: undefined }
-      bestellungen_zusammenfassen: { Args: { p_lagerort: string; p_lieferant: string }; Returns: string }
+      bestellungen_zusammenfassen: {
+        Args: { p_lagerort: string; p_lieferant: string }
+        Returns: string
+      }
       bestellvorschlag: { Args: { p_projekt: string }; Returns: Json }
       betrieb_stand: { Args: Record<PropertyKey, never>; Returns: Json }
       bewertung_einschaetzen: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -20195,7 +21567,10 @@ export type Database = {
       eingang_hochladen: { Args: { p: Json; p_id: string }; Returns: string }
       eingang_speichern: { Args: { p: Json; p_id: string }; Returns: string }
       eingang_vergleich: { Args: { p_id: string }; Returns: Json }
-      eingang_visieren: { Args: { p_bemerkung: string; p_id: string; p_ok: boolean }; Returns: string }
+      eingang_visieren: {
+        Args: { p_bemerkung: string; p_id: string; p_ok: boolean }
+        Returns: string
+      }
       einkauf_darf_freigeben: { Args: { p_total_rappen: number }; Returns: boolean }
       einkauf_melden: { Args: Record<PropertyKey, never>; Returns: number }
       einsatz_verschieben: {
@@ -20208,23 +21583,32 @@ export type Database = {
       finanzen_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
       firmen_nachweis_speichern: { Args: { p: Json }; Returns: string }
       firmenkarte_einlesen: { Args: { p_datei?: string; p_zeilen: Json }; Returns: Json }
-      firmenkarte_erledigen: { Args: { p_buchung: string; p_grund: string | null }; Returns: undefined }
+      firmenkarte_erledigen: { Args: { p_buchung: string; p_grund: string }; Returns: undefined }
       firmenkarte_nachfordern: { Args: { p_ids: string[] }; Returns: number }
       firmenkarte_person_setzen: { Args: { p_buchung: string; p_person: string }; Returns: number }
-      firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string | null }; Returns: undefined }
+      firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string }; Returns: undefined }
       foto_titel_setzen: { Args: { p_dokument: string; p_titel: boolean }; Returns: undefined }
-      foto_werbung_setzen: { Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }; Returns: undefined }
+      foto_werbung_setzen: {
+        Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }
+        Returns: undefined
+      }
       fristen_melden: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_km_erinnern: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_kosten: { Args: { p_jahr: number }; Returns: Json }
       gesundheit: { Args: Record<PropertyKey, never>; Returns: Json }
       grossprojekt_akte_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
-      grossprojekt_anreichern: { Args: { p: Json; p_id: string; p_meldung: string }; Returns: undefined }
+      grossprojekt_anreichern: {
+        Args: { p: Json; p_id: string; p_meldung: string }
+        Returns: undefined
+      }
       grossprojekt_aus_suche: { Args: { p: Json; p_meldung?: string }; Returns: string }
+      grossprojekt_entscheiden: {
+        Args: { p_angaben?: Json; p_entscheid: string; p_id: string }
+        Returns: string
+      }
+      grossprojekt_in_vorrat: { Args: { p: Json; p_meldung?: string }; Returns: boolean }
       grossprojekt_pv_offen: { Args: { p_limit?: number }; Returns: Json }
       grossprojekt_pv_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
-      grossprojekt_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
-      grossprojekt_in_vorrat: { Args: { p: Json; p_meldung?: string }; Returns: boolean }
       grossprojekt_recherche_anfordern: { Args: { p_id: string }; Returns: undefined }
       grossprojekt_recherche_offen: { Args: { p_limit?: number }; Returns: Json }
       grossprojekt_recherche_speichern: {
@@ -20236,17 +21620,29 @@ export type Database = {
         Returns: undefined
       }
       grossprojekt_recherche_zurueck: { Args: { p_id: string }; Returns: undefined }
-      grossprojekt_schritte_als_aufgaben: { Args: { p_id: string; p_schritte: Json }; Returns: number }
+      grossprojekt_schritte_als_aufgaben: {
+        Args: { p_id: string; p_schritte: Json }
+        Returns: number
+      }
       grossprojekt_speichern: { Args: { p: Json }; Returns: string }
-      grossprojekt_stufe_setzen: { Args: { p_angaben?: Json; p_id: string; p_stufe: string }; Returns: undefined }
+      grossprojekt_stufe_setzen: {
+        Args: { p_angaben?: Json; p_id: string; p_stufe: string }
+        Returns: undefined
+      }
       grossprojekt_suche_kachel_fertig: {
         Args: { p_gebaeude: number; p_kachel: string; p_kandidaten: number; p_treffer: number }
         Returns: undefined
       }
       grossprojekt_suche_naechste: { Args: { p_anzahl?: number }; Returns: Json }
       grossprojekt_suche_stand: { Args: Record<PropertyKey, never>; Returns: Json }
-      grossprojekt_verantwortlich_setzen: { Args: { p_id: string; p_person: string }; Returns: undefined }
-      grossprojekt_vermerken: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
+      grossprojekt_verantwortlich_setzen: {
+        Args: { p_id: string; p_person: string }
+        Returns: undefined
+      }
+      grossprojekt_vermerken: {
+        Args: { p_art: string; p_id: string; p_text: string }
+        Returns: undefined
+      }
       grossprojekt_vorrat_freigeben: { Args: Record<PropertyKey, never>; Returns: number }
       grossprojekte_melden: { Args: Record<PropertyKey, never>; Returns: Json }
       handbuch_bereich_setzen: { Args: { p_bereich: string; p_id: string }; Returns: undefined }
@@ -20287,16 +21683,29 @@ export type Database = {
           zuletzt: string
         }[]
       }
-      integration_geprueft: { Args: { p_dienst: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
+      integration_geprueft: {
+        Args: { p_dienst: string; p_meldung: string; p_ok: boolean }
+        Returns: undefined
+      }
       inventur_buchen: { Args: { p: Json; p_lagerort: string; p_notiz?: string }; Returns: number }
+      k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
       kalender_abgleichen: {
         Args: { p_bis: string; p_eintraege: Json; p_person: string; p_von: string }
         Returns: number
       }
-      kalender_ersetzen: { Args: { p_eintraege: Json; p_person: string; p_quelle: string }; Returns: number }
-      kalkulation_freigabe_anfragen: { Args: { p_kalk: string; p_notiz?: string }; Returns: undefined }
+      kalender_ersetzen: {
+        Args: { p_eintraege: Json; p_person: string; p_quelle: string }
+        Returns: number
+      }
+      kalkulation_freigabe_anfragen: {
+        Args: { p_kalk: string; p_notiz?: string }
+        Returns: undefined
+      }
       kalkulation_freigabe_pruefen: { Args: { p_kalk: string }; Returns: Json }
-      kalkulation_freigeben: { Args: { p_grund?: string; p_kalk: string; p_ok: boolean }; Returns: undefined }
+      kalkulation_freigeben: {
+        Args: { p_grund?: string; p_kalk: string; p_ok: boolean }
+        Returns: undefined
+      }
       kalkulation_in_offerte: { Args: { p_kalk: string }; Returns: undefined }
       kampagnen_zahlen: {
         Args: Record<PropertyKey, never>
@@ -20333,7 +21742,10 @@ export type Database = {
         }[]
       }
       kennzahlen_monatsbericht_melden: { Args: Record<PropertyKey, never>; Returns: number }
-      kennzahlen_quellen_kosten: { Args: { p_quelle: string; p_rappen: number }; Returns: undefined }
+      kennzahlen_quellen_kosten: {
+        Args: { p_quelle: string; p_rappen: number }
+        Returns: undefined
+      }
       kennzahlen_ziele_setzen: { Args: { p_person: string; p_ziele: Json }; Returns: undefined }
       kennzahlen_zusatz: {
         Args: { p_bis: string; p_von: string }
@@ -20357,7 +21769,14 @@ export type Database = {
       ki_budget: { Args: { p_person: string }; Returns: Json }
       ki_entwuerfe_offen: { Args: { p_limit?: number }; Returns: Json }
       ki_entwurf_einsetzen: {
-        Args: { p_betreff: string; p_id: string; p_meldung?: string; p_ok: boolean; p_text: string; p_vorher: string }
+        Args: {
+          p_betreff: string
+          p_id: string
+          p_meldung?: string
+          p_ok: boolean
+          p_text: string
+          p_vorher: string
+        }
         Returns: string
       }
       ki_kontext: { Args: { p_id: string; p_tabelle: string }; Returns: Json }
@@ -20365,7 +21784,13 @@ export type Database = {
       ki_lead_statistik: { Args: { p_lead: string }; Returns: Json }
       ki_mein_budget: { Args: Record<PropertyKey, never>; Returns: Json }
       ki_zuordnung: {
-        Args: { p_email: string; p_nachname: string; p_plz: string; p_telefon: string; p_vorname: string }
+        Args: {
+          p_email: string
+          p_nachname: string
+          p_plz: string
+          p_telefon: string
+          p_vorname: string
+        }
         Returns: Json
       }
       kontakt_export: { Args: { p_kontakt: string }; Returns: Json }
@@ -20379,7 +21804,11 @@ export type Database = {
         Args: { p_buchungen: Json; p_konto: string; p_stand_am: string; p_stand_rappen: number }
         Returns: Json
       }
-      kreditor_pruefung: { Args: { p_id: string; p_notiz?: string; p_schritt: string }; Returns: undefined }
+      kreditor_pruefung: {
+        Args: { p_id: string; p_notiz?: string; p_schritt: string }
+        Returns: undefined
+      }
+      kunde_mandant_setzen: { Args: { p_kontakt: string; p_mandant: string }; Returns: Json }
       kunden_zeitachse: {
         Args: { p_kontakt: string }
         Returns: {
@@ -20402,15 +21831,31 @@ export type Database = {
         }[]
       }
       kurs_besucht: { Args: { p_id: string; p_personen?: string[] }; Returns: number }
-      kurs_entscheiden: { Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }; Returns: undefined }
-      kurs_speichern: { Args: { p: Json; p_id: string | null }; Returns: string }
+      kurs_entscheiden: {
+        Args: { p_bewilligt: boolean; p_grund?: string; p_id: string }
+        Returns: undefined
+      }
+      kurs_speichern: { Args: { p: Json; p_id: string }; Returns: string }
+      lager_bestand_melden: {
+        Args: { p_artikel: string; p_menge: number; p_notiz: string }
+        Returns: undefined
+      }
+      lager_bestand_pruefen: { Args: { p_artikel: string; p_gezaehlt: number }; Returns: Json }
       lager_buchen: { Args: { p: Json }; Returns: undefined }
       lager_import: { Args: { p: Json; p_lagerort: string; p_probe?: boolean }; Returns: Json }
+      lager_meldung_erledigt: { Args: { p_artikel: string }; Returns: undefined }
       lager_nachbestellen: { Args: { p_lagerort: string }; Returns: Json }
-      lagerplatz_setzen: { Args: { p_artikel: string; p_lagerort: string; p_platz: string }; Returns: undefined }
+      lager_pruefen_offen: { Args: { p_artikel: string[] }; Returns: string[] }
+      lagerplatz_setzen: {
+        Args: { p_artikel: string; p_lagerort: string; p_platz: string }
+        Returns: undefined
+      }
       lead_anlegen: { Args: { p: Json }; Returns: string }
       lead_aus_website: { Args: { p: Json }; Returns: Json }
-      lead_dach_speichern: { Args: { p: Json; p_meldung: string; p_objekt: string }; Returns: undefined }
+      lead_dach_speichern: {
+        Args: { p: Json; p_meldung: string; p_objekt: string }
+        Returns: undefined
+      }
       lead_kontakt_erfassen: {
         Args: {
           p_angaben?: Json
@@ -20470,6 +21915,11 @@ export type Database = {
       }
       mahnung_darf_freigeben: { Args: Record<PropertyKey, never>; Returns: boolean }
       mails_vermerken: { Args: { p_mails: Json; p_person: string }; Returns: number }
+      mandant_wechseln: { Args: { p_mandant: string }; Returns: string }
+      mandat_verschieben: {
+        Args: { p_id: string; p_mandant: string; p_probe?: boolean; p_tabelle: string }
+        Returns: Json
+      }
       marge_uebersicht: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -20501,7 +21951,10 @@ export type Database = {
           kosten_rappen: number
         }[]
       }
-      marketing_einwilligung: { Args: { p_datum: string; p_kontakt: string; p_quelle: string }; Returns: undefined }
+      marketing_einwilligung: {
+        Args: { p_datum: string; p_kontakt: string; p_quelle: string }
+        Returns: undefined
+      }
       marketing_kosten_offen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -20528,6 +21981,7 @@ export type Database = {
           kampagne_id: string | null
           kategorie: string | null
           lieferant_id: string | null
+          mandant: string
           marketing_kanal: string | null
           monat: string | null
           notiz: string | null
@@ -20553,7 +22007,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
-      marketing_kosten_zuordnen: { Args: { p_id: string; p_kampagne: string; p_kanal: string }; Returns: undefined }
+      marketing_kosten_zuordnen: {
+        Args: { p_id: string; p_kampagne: string; p_kanal: string }
+        Returns: undefined
+      }
       marketing_quellen: {
         Args: { p_jahr: number }
         Returns: {
@@ -20565,12 +22022,18 @@ export type Database = {
         }[]
       }
       marketing_senden: { Args: { p: Json }; Returns: Json }
-      marketing_sperre: { Args: { p_grund?: string; p_kontakt: string; p_sperre: boolean }; Returns: undefined }
+      marketing_sperre: {
+        Args: { p_grund?: string; p_kontakt: string; p_sperre: boolean }
+        Returns: undefined
+      }
       marketing_vermerken: {
         Args: { p_art: string; p_betreff: string; p_details?: Json; p_kontakte: string[] }
         Returns: string
       }
-      marketing_zaehlen: { Args: { p_art: string; p_ausgang: string; p_url?: string }; Returns: boolean }
+      marketing_zaehlen: {
+        Args: { p_art: string; p_ausgang: string; p_url?: string }
+        Returns: boolean
+      }
       mediathek_fotos: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -20591,10 +22054,14 @@ export type Database = {
       mein_tag: { Args: { p_bis: string; p_person?: string; p_von: string }; Returns: Json }
       mein_team_heute: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_anmeldung: { Args: Record<PropertyKey, never>; Returns: Json }
+      meine_mandate: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_microsoft_verbindung: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_mitarbeitenden: { Args: Record<PropertyKey, never>; Returns: string[] }
       meldung_erfassen: { Args: { p: Json }; Returns: string }
-      meldung_erledigen: { Args: { p_id: string; p_notiz?: string; p_wieder?: boolean }; Returns: undefined }
+      meldung_erledigen: {
+        Args: { p_id: string; p_notiz?: string; p_wieder?: boolean }
+        Returns: undefined
+      }
       messe_geloescht: { Args: { p_kennung: string; p_sids: string[] }; Returns: number }
       messe_lead_erfassen: { Args: { p: Json }; Returns: string }
       microsoft_verbindungen: {
@@ -20620,7 +22087,10 @@ export type Database = {
         }[]
       }
       monatsabschluss_stand: { Args: { p_monat: string }; Returns: Json }
-      ms_verbindung_genutzt: { Args: { p_fehler: string; p_person: string; p_token: string }; Returns: undefined }
+      ms_verbindung_genutzt: {
+        Args: { p_fehler: string; p_person: string; p_token: string }
+        Returns: undefined
+      }
       ms_verbindung_lesen: {
         Args: { p_person: string }
         Returns: {
@@ -20672,7 +22142,10 @@ export type Database = {
       }
       nachkalkulation: { Args: { p_projekt: string }; Returns: Json }
       nachtrag_speichern: { Args: { p: Json }; Returns: string }
-      nachtrag_status: { Args: { p_grund?: string; p_id: string; p_status: string }; Returns: undefined }
+      nachtrag_status: {
+        Args: { p_grund?: string; p_id: string; p_status: string }
+        Returns: undefined
+      }
       nachweise_melden: { Args: Record<PropertyKey, never>; Returns: number }
       netzbetreiber_fuer: {
         Args: { p_gemeinde?: string; p_plz: string }
@@ -20684,7 +22157,10 @@ export type Database = {
         }[]
       }
       netzbetreiber_stand: { Args: Record<PropertyKey, never>; Returns: Json }
-      netzbetreiber_verzeichnis_speichern: { Args: { p_jahr: number; p_zeilen: Json }; Returns: number }
+      netzbetreiber_verzeichnis_speichern: {
+        Args: { p_jahr: number; p_zeilen: Json }
+        Returns: number
+      }
       netzbetreiber_zuordnen: { Args: Record<PropertyKey, never>; Returns: Json }
       newsletter_empfaenger_fuer: {
         Args: { p_newsletter: string }
@@ -20715,23 +22191,57 @@ export type Database = {
       }
       offerte_angaben_setzen: { Args: { p: Json; p_offerte: string }; Returns: undefined }
       offerte_anlegen: { Args: { p: Json }; Returns: string }
-      offerte_entscheiden: { Args: { p_angaben?: Json; p_offerte: string; p_ziel: string }; Returns: string }
+      offerte_entscheiden: {
+        Args: { p_angaben?: Json; p_offerte: string; p_ziel: string }
+        Returns: string
+      }
       offerte_freigeben: { Args: { p_notiz?: string; p_offerte: string }; Returns: undefined }
-      offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
-      offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
+      offerte_greiferzettel: {
+        Args: { p_offerte: string }
+        Returns: {
+          artikel: string
+          artikel_id: string
+          artikelnummer: string
+          bestand: number
+          bezeichnung: string
+          einheit: string
+          entnommen: number
+          frei: number
+          gemeldet: boolean
+          gruppe: string
+          lagerort_id: string
+          lagerplatz: string
+          menge: number
+          nr: number
+          reserviert: number
+          sicher: boolean
+          zu_bestellen: number
+        }[]
+      }
+      offerte_nachfassen: {
+        Args: { p?: Json; p_ergebnis: string; p_offerte: string }
+        Returns: string
+      }
+      offerte_status_setzen: {
+        Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }
+        Returns: string
+      }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
       offerte_werte_setzen: {
         Args: { p: Json; p_nur_leere?: boolean; p_offerte: string; p_quelle: string }
         Returns: undefined
       }
-      offerte_zurueck: { Args: { p_grund: string; p_offerte: string; p_ziel: string }; Returns: undefined }
+      offerte_zurueck: {
+        Args: { p_grund: string; p_offerte: string; p_ziel: string }
+        Returns: undefined
+      }
       papierkorb: {
         Args: { p_limit?: number }
         Returns: {
-          bezeichnung: string | null
+          bezeichnung: string
           geloescht_am: string
-          geloescht_von: string | null
+          geloescht_von: string
           id: string
           tabelle: string
         }[]
@@ -20741,17 +22251,23 @@ export type Database = {
         Args: { p_grenze?: number }
         Returns: {
           geloescht_am: string
-          geloescht_von: string | null
+          geloescht_von: string
           id: string
           tabelle: string
-          titel: string | null
+          titel: string
         }[]
       }
       papierkorb_wiederherstellen: { Args: { p_id: string; p_tabelle: string }; Returns: boolean }
       papierkorb_zurueckholen: { Args: { p_id: string; p_tabelle: string }; Returns: undefined }
       partner_akte: { Args: { p_kontakt: string }; Returns: Json }
       partner_dubletten: {
-        Args: { p_email?: string; p_name: string; p_ohne?: string; p_telefon?: string; p_uid?: string }
+        Args: {
+          p_email?: string
+          p_name: string
+          p_ohne?: string
+          p_telefon?: string
+          p_uid?: string
+        }
         Returns: {
           grund: string
           id: string
@@ -20762,7 +22278,7 @@ export type Database = {
       }
       partner_fristen_melden: { Args: { p_heute?: string }; Returns: number }
       person_austritt_setzen: {
-        Args: { p_austritt: string | null; p_nachfolge?: string | null; p_person: string }
+        Args: { p_austritt: string; p_nachfolge?: string; p_person: string }
         Returns: undefined
       }
       person_mit_link_anlegen: {
@@ -20783,6 +22299,9 @@ export type Database = {
         }
         Returns: string
       }
+      plan_auswahl: { Args: Record<PropertyKey, never>; Returns: Json }
+      plan_einteilen: { Args: { p: Json }; Returns: undefined }
+      plan_entfernen: { Args: { p: Json }; Returns: undefined }
       plz_auskunft: {
         Args: { p_plz: string }
         Returns: {
@@ -20810,10 +22329,16 @@ export type Database = {
         Args: { p_faellig: string; p_id: string; p_person: string; p_titel: string }
         Returns: string
       }
-      posteingang_aufnehmen: { Args: { p_mails: Json; p_person: string; p_postfach: string }; Returns: number }
+      posteingang_aufnehmen: {
+        Args: { p_mails: Json; p_person: string; p_postfach: string }
+        Returns: number
+      }
       posteingang_auswertung: { Args: { p_wochen?: number }; Returns: Json }
       posteingang_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
-      posteingang_liefertermin: { Args: { p_bestellung: string; p_datum: string; p_id: string }; Returns: undefined }
+      posteingang_liefertermin: {
+        Args: { p_bestellung: string; p_datum: string; p_id: string }
+        Returns: undefined
+      }
       posteingang_nachholen: {
         Args: {
           p_bis: string
@@ -20826,7 +22351,10 @@ export type Database = {
         }
         Returns: number
       }
-      posteingang_nachholen_stand: { Args: { p_ordner: string; p_schluessel: string }; Returns: Json }
+      posteingang_nachholen_stand: {
+        Args: { p_ordner: string; p_schluessel: string }
+        Returns: Json
+      }
       posteingang_nachholen_uebersicht: { Args: Record<PropertyKey, never>; Returns: Json }
       posteingang_notiz: { Args: { p_id: string; p_text: string }; Returns: string }
       posteingang_notizen_von: {
@@ -20842,7 +22370,10 @@ export type Database = {
       posteingang_regel_loeschen: { Args: { p_id: string }; Returns: undefined }
       posteingang_regel_speichern: { Args: { p: Json }; Returns: string }
       posteingang_seit: { Args: Record<PropertyKey, never>; Returns: string }
-      posteingang_setzen: { Args: { p?: Json; p_aktion: string; p_id: string }; Returns: undefined }
+      posteingang_setzen: {
+        Args: { p?: Json; p_aktion: string; p_id: string }
+        Returns: undefined
+      }
       posteingang_sortieren: { Args: { p: Json; p_id: string }; Returns: undefined }
       posteingang_team: { Args: Record<PropertyKey, never>; Returns: Json }
       posteingang_unsortiert: {
@@ -20872,7 +22403,10 @@ export type Database = {
         }
         Returns: Json
       }
-      preis_import_uebernehmen: { Args: { p_import: string; p_neu?: Json; p_zeilen?: number[] }; Returns: Json }
+      preis_import_uebernehmen: {
+        Args: { p_import: string; p_neu?: Json; p_zeilen?: number[] }
+        Returns: Json
+      }
       preis_import_verwerfen: { Args: { p_import: string }; Returns: undefined }
       preise_importieren: { Args: { p_pruefen?: boolean; p_zeilen: Json }; Returns: Json }
       preise_regeln: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -20886,12 +22420,53 @@ export type Database = {
         Args: { p_kontakt: string; p_notiz?: string; p_projekt: string; p_rolle: string }
         Returns: string
       }
-      projekt_mangel_erledigen: { Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }; Returns: undefined }
-      projekt_mangel_speichern: { Args: { p: Json; p_id: string; p_projekt: string }; Returns: string }
+      projekt_greiferzettel: {
+        Args: { p_projekt: string }
+        Returns: {
+          artikel: string
+          artikel_id: string
+          artikelnummer: string
+          bestand: number
+          bezeichnung: string
+          einheit: string
+          entnommen: number
+          frei: number
+          gemeldet: boolean
+          gruppe: string
+          lagerort_id: string
+          lagerplatz: string
+          material_id: string
+          menge: number
+          nr: number
+          reserviert: number
+          sicher: boolean
+          von_hand: boolean
+          zu_bestellen: number
+        }[]
+      }
+      projekt_mangel_erledigen: {
+        Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }
+        Returns: undefined
+      }
+      projekt_mangel_speichern: {
+        Args: { p: Json; p_id: string; p_projekt: string }
+        Returns: string
+      }
+      projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
+      projekt_material_hinzufuegen: {
+        Args: { p_artikel: string; p_menge: number; p_projekt: string }
+        Returns: string
+      }
       projekt_material_vorschlagen: { Args: { p_projekt: string }; Returns: number }
       projekt_ruesten: { Args: { p: Json; p_projekt: string }; Returns: number }
-      projekt_schritt_setzen: { Args: { p: Json; p_projekt: string; p_schluessel: string }; Returns: undefined }
-      projekt_vermerken: { Args: { p_art: string; p_projekt: string; p_text: string }; Returns: string }
+      projekt_schritt_setzen: {
+        Args: { p: Json; p_projekt: string; p_schluessel: string }
+        Returns: undefined
+      }
+      projekt_vermerken: {
+        Args: { p_art: string; p_projekt: string; p_text: string }
+        Returns: string
+      }
       projekt_zeitplan_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
       quellen_lauf: {
         Args: {
@@ -20916,14 +22491,20 @@ export type Database = {
       }
       rechnung_entwurf: { Args: { p: Json }; Returns: string }
       rechnung_mahnen: { Args: { p_id: string }; Returns: number }
-      rechnung_mahnsperre: { Args: { p_bis: string; p_grund: string; p_id: string }; Returns: undefined }
+      rechnung_mahnsperre: {
+        Args: { p_bis: string; p_grund: string; p_id: string }
+        Returns: undefined
+      }
       rechnung_notiz: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
       rechnung_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
       rechnung_stellen: { Args: { p_datum?: string; p_id: string }; Returns: string }
       rechnung_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       rechnung_verlauf: { Args: { p_id: string }; Returns: Json }
       rechnung_visieren: { Args: { p_bemerkung?: string; p_id: string }; Returns: undefined }
-      rechnung_zusage: { Args: { p_bis: string; p_id: string; p_text: string }; Returns: undefined }
+      rechnung_zusage: {
+        Args: { p_bis: string; p_id: string; p_text: string }
+        Returns: undefined
+      }
       rechnungen_heute: { Args: Record<PropertyKey, never>; Returns: Json }
       rechnungen_uebersicht: { Args: Record<PropertyKey, never>; Returns: Json }
       rechnungen_zum_visum: {
@@ -20997,7 +22578,12 @@ export type Database = {
       }
       ressource_reservierung_aufheben: { Args: { p_id: string }; Returns: undefined }
       ressource_schaden_setzen: {
-        Args: { p_eintrag: string; p_erledigung?: string; p_kosten_rappen?: number; p_stand: string }
+        Args: {
+          p_eintrag: string
+          p_erledigung?: string
+          p_kosten_rappen?: number
+          p_stand: string
+        }
         Returns: undefined
       }
       ressource_uebergeben: {
@@ -21012,8 +22598,14 @@ export type Database = {
         Returns: undefined
       }
       richtpreis: { Args: { p_kwp: number; p_speicher: boolean }; Returns: Json }
-      rueckmeldung_beantworten: { Args: { p_antwort: string; p_id: string; p_status: string }; Returns: undefined }
-      rueckmeldung_entscheiden: { Args: { p_entscheid: string; p_id: string; p_notiz: string }; Returns: undefined }
+      rueckmeldung_beantworten: {
+        Args: { p_antwort: string; p_id: string; p_status: string }
+        Returns: undefined
+      }
+      rueckmeldung_entscheiden: {
+        Args: { p_entscheid: string; p_id: string; p_notiz: string }
+        Returns: undefined
+      }
       rueckmeldung_melden: {
         Args: {
           p_bereich: string
@@ -21046,13 +22638,25 @@ export type Database = {
       seriennummern_erfassen: { Args: { p: Json; p_bestellung: string }; Returns: number }
       service_akte: { Args: { p_id: string }; Returns: Json }
       service_aus_website: { Args: { p: Json }; Returns: Json }
-      service_checkliste: { Args: { p_erledigt: boolean; p_id: string; p_nr: number }; Returns: undefined }
-      service_checkliste_dazu: { Args: { p_id: string; p_text: string }; Returns: undefined }
-      service_einsatz: {
-        Args: { p_dauer: number; p_id: string; p_person: string; p_team: string[]; p_termin: string }
+      service_checkliste: {
+        Args: { p_erledigt: boolean; p_id: string; p_nr: number }
         Returns: undefined
       }
-      service_eintrag: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }
+      service_checkliste_dazu: { Args: { p_id: string; p_text: string }; Returns: undefined }
+      service_einsatz: {
+        Args: {
+          p_dauer: number
+          p_id: string
+          p_person: string
+          p_team: string[]
+          p_termin: string
+        }
+        Returns: undefined
+      }
+      service_eintrag: {
+        Args: { p_art: string; p_id: string; p_text: string }
+        Returns: undefined
+      }
       service_eintrag_handy: {
         Args: { p_am?: string; p_art: string; p_eintrag: string; p_id: string; p_text: string }
         Returns: undefined
@@ -21061,19 +22665,35 @@ export type Database = {
       service_kunde_aus_meldung: { Args: { p_id: string }; Returns: string }
       service_leitstand: { Args: Record<PropertyKey, never>; Returns: Json }
       service_notiz: { Args: { p_id: string; p_text: string }; Returns: undefined }
-      service_seriennummer: { Args: { p_id: string; p_nr: number; p_seriennummer: string }; Returns: undefined }
-      service_termin_verschieben: { Args: { p_datum: string; p_id: string; p_person?: string }; Returns: undefined }
+      service_seriennummer: {
+        Args: { p_id: string; p_nr: number; p_seriennummer: string }
+        Returns: undefined
+      }
+      service_termin_verschieben: {
+        Args: { p_datum: string; p_id: string; p_person?: string }
+        Returns: undefined
+      }
       service_zuordnen: {
         Args: { p_anlage?: string; p_id: string; p_kontakt: string; p_objekt?: string }
         Returns: undefined
       }
       service_zuteilen: { Args: { p_fall: string; p_person: string }; Returns: undefined }
       setze_naechste_kundennummer: { Args: { p_naechste: number }; Returns: undefined }
-      setze_stand: { Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }; Returns: string }
+      setze_stand: {
+        Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }
+        Returns: string
+      }
       show_limit: { Args: Record<PropertyKey, never>; Returns: number }
       show_trgm: { Args: { '': string }; Returns: string[] }
       sicherung_abschliessen: {
-        Args: { p_anzahl?: Json; p_bytes?: number; p_fehler?: string; p_id: string; p_ok: boolean; p_pfad?: string }
+        Args: {
+          p_anzahl?: Json
+          p_bytes?: number
+          p_fehler?: string
+          p_id: string
+          p_ok: boolean
+          p_pfad?: string
+        }
         Returns: undefined
       }
       sicherung_aufraeumen: {
@@ -21083,7 +22703,10 @@ export type Database = {
           pfad: string
         }[]
       }
-      sicherung_beginnen: { Args: { p_art: string; p_person?: string; p_slot: string }; Returns: string }
+      sicherung_beginnen: {
+        Args: { p_art: string; p_person?: string; p_slot: string }
+        Returns: string
+      }
       sicherung_einspielen: { Args: { p_lauf: string }; Returns: Json }
       sicherung_faellig: { Args: { p_jetzt?: string }; Returns: string }
       sicherung_offen: {
@@ -21118,8 +22741,14 @@ export type Database = {
         Args: { p_ab: number; p_anzahl: number; p_tabelle: string }
         Returns: string
       }
-      sicherung_wiederhergestellt: { Args: { p_anzahl: Json; p_id: string; p_person: string }; Returns: undefined }
-      sms_anfrage: { Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }; Returns: number }
+      sicherung_wiederhergestellt: {
+        Args: { p_anzahl: Json; p_id: string; p_person: string }
+        Returns: undefined
+      }
+      sms_anfrage: {
+        Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }
+        Returns: number
+      }
       sms_antwort: {
         Args: { p_id: number }
         Returns: {
@@ -21170,6 +22799,7 @@ export type Database = {
           id: string
           idee: string | null
           kampagne_id: string | null
+          mandant: string
           netzwerke: string[]
           sprache: string | null
           status: string
@@ -21191,7 +22821,13 @@ export type Database = {
       social_freigeben: { Args: { p_id: string; p_zeitpunkt?: string }; Returns: undefined }
       social_gepostet: { Args: { p_id: string; p_links?: Json }; Returns: undefined }
       social_konto_genutzt: {
-        Args: { p_ablauf: string; p_dienst: string; p_fehler: string; p_refresh: string; p_token: string }
+        Args: {
+          p_ablauf: string
+          p_dienst: string
+          p_fehler: string
+          p_refresh: string
+          p_token: string
+        }
         Returns: undefined
       }
       social_konto_lesen: {
@@ -21231,11 +22867,20 @@ export type Database = {
         }[]
       }
       social_von_hand_melden: { Args: Record<PropertyKey, never>; Returns: number }
-      social_zuordnung_setzen: { Args: { p_konto: string; p_netzwerk: string; p_sprache: string }; Returns: undefined }
+      social_zuordnung_setzen: {
+        Args: { p_konto: string; p_netzwerk: string; p_sprache: string }
+        Returns: undefined
+      }
       social_zur_freigabe: { Args: { p_id: string }; Returns: undefined }
       social_zurueckziehen: { Args: { p_id: string }; Returns: undefined }
       social_zustand_anlegen: {
-        Args: { p_dienst: string; p_person: string; p_pruefwert: string; p_sprache: string; p_zustand: string }
+        Args: {
+          p_dienst: string
+          p_person: string
+          p_pruefwert: string
+          p_sprache: string
+          p_zustand: string
+        }
         Returns: undefined
       }
       social_zustand_einloesen: {
@@ -21265,11 +22910,17 @@ export type Database = {
       spesen_rueckfrage: { Args: { p_id: string; p_text: string }; Returns: undefined }
       spesen_stornieren: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       standort_fuer_plz: { Args: { p_plz: string }; Returns: string }
-      submission_checkliste: { Args: { p_erledigt: boolean; p_id: string; p_schluessel: string }; Returns: Json }
+      submission_checkliste: {
+        Args: { p_erledigt: boolean; p_id: string; p_schluessel: string }
+        Returns: Json
+      }
       submission_protokoll: { Args: { p_id: string; p_zeilen: Json }; Returns: number }
       submission_pruefen: { Args: { p_id: string }; Returns: undefined }
       submission_speichern: { Args: { p: Json; p_id: string }; Returns: undefined }
-      taetigkeit_anforderung_speichern: { Args: { p: Json; p_schluessel: string }; Returns: undefined }
+      taetigkeit_anforderung_speichern: {
+        Args: { p: Json; p_schluessel: string }
+        Returns: undefined
+      }
       tag_erinnern: { Args: { p_jetzt?: string }; Returns: number }
       tag_verschieben: { Args: { p_art: string; p_bis: string; p_id: string }; Returns: undefined }
       tagesfoto_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
@@ -21279,10 +22930,16 @@ export type Database = {
       team_heute: { Args: Record<PropertyKey, never>; Returns: Json }
       team_kurse: { Args: { p_jahr?: number }; Returns: Json }
       team_uebersicht: { Args: { p_tag?: string }; Returns: Json }
-      termin_link_buchen: { Args: { p_beginn: string; p_notiz?: string; p_schluessel: string }; Returns: Json }
+      termin_link_buchen: {
+        Args: { p_beginn: string; p_notiz?: string; p_schluessel: string }
+        Returns: Json
+      }
       termin_link_senden: { Args: { p_kanal?: string; p_verkaufschance: string }; Returns: Json }
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
-      termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
+      termin_vermerken: {
+        Args: { p_person: string; p_text: string; p_verkaufschance: string }
+        Returns: undefined
+      }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
@@ -21301,11 +22958,17 @@ export type Database = {
       wartung_angebot_stand: { Args: { p_anlage: string; p_stand: string }; Returns: undefined }
       wartung_ankuendigen: { Args: { p_id: string }; Returns: string }
       wartung_ankuendigungen: { Args: Record<PropertyKey, never>; Returns: number }
-      wartung_erledigt: { Args: { p_am?: string; p_id: string; p_notiz?: string }; Returns: string }
+      wartung_erledigt: {
+        Args: { p_am?: string; p_id: string; p_notiz?: string }
+        Returns: string
+      }
       wartung_jahreslauf: { Args: Record<PropertyKey, never>; Returns: number }
       wartung_kuendigen: { Args: { p_am?: string; p_id: string }; Returns: string }
       wartung_kuendigung_zuruecknehmen: { Args: { p_id: string }; Returns: undefined }
-      wartung_laeuft_bis: { Args: { p_jahre: number; p_start: string; p_stichtag?: string }; Returns: string }
+      wartung_laeuft_bis: {
+        Args: { p_jahre: number; p_start: string; p_stichtag?: string }
+        Returns: string
+      }
       wartung_rechnung_erstellen: { Args: { p_id: string }; Returns: string }
       wartung_tarif: { Args: { p_kwp: number; p_paket: string }; Returns: number }
       wartung_termin_setzen: {
@@ -21313,6 +22976,149 @@ export type Database = {
         Returns: undefined
       }
       wartung_vorjahr: { Args: { p_vertrag: string }; Returns: Json }
+      werbe_kampagne_papierkorb: { Args: { p_id: string }; Returns: undefined }
+      werbe_kampagne_speichern: { Args: { p: Json }; Returns: string }
+      werbe_kosten_einlesen: { Args: { p_mandant: string; p_zeilen: Json }; Returns: Json }
+      werbe_kosten_erfassen: {
+        Args: {
+          p_impressionen?: number
+          p_kampagne: string
+          p_klicks?: number
+          p_kosten: number
+          p_monat: string
+        }
+        Returns: undefined
+      }
+      werbung_anfragen: {
+        Args: { p_bis: string; p_von: string }
+        Returns: {
+          anzeige: string
+          auftrag_am: string
+          bereich: string
+          besichtigung_am: string
+          betrag_rappen: number
+          deckungsbeitrag_rappen: number
+          eingang_am: string
+          gclid: string
+          kampagne_ref: string
+          kanal: string
+          keyword: string
+          nummer: string
+          offerte_am: string
+          verkaufschance_id: string
+          verloren_am: string
+          werbe_kampagne_id: string
+          zielseite: string
+        }[]
+      }
+      werbung_auftraege: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          auftrag_am: string
+          betrag_rappen: number
+          deckungsbeitrag_rappen: number
+          kanal: string
+          kunde: string
+          nummer: string
+          projekt_id: string
+          projekt_nummer: string
+          verkaufschance_id: string
+        }[]
+      }
+      werbung_auftrag_setzen: {
+        Args: { p_betrag: number; p_db: number; p_verkaufschance: string }
+        Returns: undefined
+      }
+      werbung_entscheide: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          budget_alt_rappen: number
+          budget_neu_rappen: number
+          entscheid: string
+          entschieden_am: string
+          entschieden_von: string
+          grund: string
+          id: string
+          monat: string
+          von_name: string
+          vorschlag: string
+          werbe_kampagne_id: string
+          zahlen: Json
+        }[]
+      }
+      werbung_entscheiden: {
+        Args: {
+          p_budget_neu: number
+          p_entscheid: string
+          p_grund: string
+          p_kampagne: string
+          p_monat: string
+          p_vorschlag: string
+          p_zahlen?: Json
+        }
+        Returns: string
+      }
+      werbung_kampagnen: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bereich: string
+          erstellt_am: string
+          erstellt_von: string | null
+          extern_id: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kanal: string
+          mandant: string
+          name: string
+          notiz: string | null
+          reihenfolge: number
+          saison_monate: number[]
+          start_ab: string | null
+          status: string
+          tagesbudget_rappen: number
+          zielwert_rappen: number | null
+        }[]
+        SetofOptions: {
+          from: '*'
+          to: 'werbe_kampagnen'
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      werbung_kosten: {
+        Args: { p_bis: string; p_von: string }
+        Returns: {
+          anzeige: string
+          anzeigengruppe: string
+          bereich: string
+          conversions: number
+          ebene: string
+          impressionen: number
+          kampagne_name: string
+          kampagne_ref: string
+          kanal: string
+          keyword: string
+          klicks: number
+          kosten_rappen: number
+          monat: string
+          schluessel: string
+          werbe_kampagne_id: string
+          zielseite: string
+        }[]
+      }
+      werbung_rueckmeldung: {
+        Args: { p_mandant: string }
+        Returns: {
+          conversion_name: string
+          conversion_time: string
+          gclid: string
+          waehrung: string
+          wert: number
+        }[]
+      }
       werkvertrag_anzahlungsrechnung: { Args: { p_werkvertrag: string }; Returns: string }
       werkvertrag_status: { Args: { p?: Json; p_id: string; p_ziel: string }; Returns: undefined }
       wetter_baustellen: { Args: Record<PropertyKey, never>; Returns: Json }
@@ -21320,14 +23126,26 @@ export type Database = {
       wetter_speichern: { Args: { p_lauf?: string; p_zeilen: Json }; Returns: number }
       wochenplan: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zahllauf_anlegen: {
-        Args: { p_datum: string; p_firma: string; p_ids: string[]; p_konto: string; p_notiz?: string }
+        Args: {
+          p_datum: string
+          p_firma: string
+          p_ids: string[]
+          p_konto: string
+          p_notiz?: string
+        }
         Returns: string
       }
       zahllauf_erledigt: { Args: { p_id: string }; Returns: undefined }
       zahllauf_freigeben: { Args: { p_id: string }; Returns: undefined }
       zahllauf_verwerfen: { Args: { p_id: string }; Returns: undefined }
       zahlungsplan_berechnen: {
-        Args: { p_baubeginn?: string; p_kondition: string; p_sprache: string; p_unterzeichnet: string; p_wert: number }
+        Args: {
+          p_baubeginn?: string
+          p_kondition: string
+          p_sprache: string
+          p_unterzeichnet: string
+          p_wert: number
+        }
         Returns: {
           betrag_rappen: number
           bezeichnung: string
@@ -21336,7 +23154,13 @@ export type Database = {
         }[]
       }
       zahlungsplan_vorschlag: {
-        Args: { p_baubeginn?: string; p_sprache: string; p_unterzeichnet: string; p_wert: number; p_zahlung: Json }
+        Args: {
+          p_baubeginn?: string
+          p_sprache: string
+          p_unterzeichnet: string
+          p_wert: number
+          p_zahlung: Json
+        }
         Returns: {
           betrag_rappen: number
           bezeichnung: string
@@ -21345,20 +23169,17 @@ export type Database = {
         }[]
       }
       zahlungsstand_projekte: { Args: { p_alle?: boolean }; Returns: Json }
+      zeit_kalender: { Args: { p_bis: string; p_von: string }; Returns: Json }
+      zeit_pause: { Args: { p: Json }; Returns: undefined }
+      zeit_plan: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zeit_speichern: { Args: { p: Json }; Returns: string }
       zeit_starten: { Args: { p: Json }; Returns: string }
       zeit_stoppen: { Args: { p: Json }; Returns: undefined }
-      zeit_pause: { Args: { p: Json }; Returns: undefined }
-      zeit_plan: { Args: { p_bis: string; p_von: string }; Returns: Json }
-      plan_auswahl: { Args: Record<PropertyKey, never>; Returns: Json }
-      plan_einteilen: { Args: { p: Json }; Returns: undefined }
-      plan_entfernen: { Args: { p: Json }; Returns: undefined }
-      zeit_weiter: { Args: { p: Json }; Returns: undefined }
-      zeit_kalender: { Args: { p_bis: string; p_von: string }; Returns: Json }
       zeit_tage: { Args: { p_bis: string; p_person: string; p_von: string }; Returns: Json }
       zeit_team: { Args: { p: Json }; Returns: number }
       zeit_team_starten: { Args: { p: Json }; Returns: number }
       zeit_team_stoppen: { Args: { p: Json }; Returns: number }
+      zeit_weiter: { Args: { p: Json }; Returns: undefined }
       zeiten_exportieren: { Args: { p_ids: string[] }; Returns: string }
       zeiten_pruefen: { Args: { p_ids: string[] }; Returns: number }
       zeiten_vergessen_melden: { Args: Record<PropertyKey, never>; Returns: number }
@@ -21366,10 +23187,19 @@ export type Database = {
       zeiten_wochenblatt: { Args: { p_montag: string }; Returns: Json }
       zeiterfassung: { Args: { p_jahr: number; p_montag: string }; Returns: Json }
       zeitkonto_setzen: {
-        Args: { p_ferien: number; p_jahr: number; p_notiz?: string; p_person: string; p_saldo_min: number }
+        Args: {
+          p_ferien: number
+          p_jahr: number
+          p_notiz?: string
+          p_person: string
+          p_saldo_min: number
+        }
         Returns: undefined
       }
-      zeitplan_ergebnis: { Args: { p_job: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
+      zeitplan_ergebnis: {
+        Args: { p_job: string; p_meldung: string; p_ok: boolean }
+        Returns: undefined
+      }
       zeitplan_faellig: { Args: { p_job: string; p_minuten: number }; Returns: boolean }
       zeitplan_laeufe: {
         Args: Record<PropertyKey, never>

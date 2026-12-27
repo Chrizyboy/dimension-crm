@@ -92,7 +92,7 @@ export async function setzeAustritt(id: string, austritt: string | null, nachfol
     p_person: id,
     p_austritt: austritt,
     p_nachfolge: austritt ? nachfolge : null,
-  })
+  } as never)
   if (error) throw error
 }
 

@@ -1,8 +1,13 @@
 import type { Database } from '@/types/datenbank'
 import { supabase } from './supabase'
 
-/** Ein Eintrag im Papierkorb, egal aus welchem Bereich. */
-export type PapierkorbEintrag = Database['public']['Functions']['papierkorb_liste']['Returns'][number]
+type Zeile = Database['public']['Functions']['papierkorb_liste']['Returns'][number]
+
+/** Ein Eintrag im Papierkorb, egal aus welchem Bereich. Titel und Person können fehlen (die erzeugten Typen kennen das nicht). */
+export type PapierkorbEintrag = Omit<Zeile, 'titel' | 'geloescht_von'> & {
+  titel: string | null
+  geloescht_von: string | null
+}
 
 function db() {
   if (!supabase) throw new Error('Keine Datenbank verbunden')

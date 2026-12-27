@@ -88,6 +88,10 @@ Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-
   `email`, `telefon`, `adresse`, `plz`, `ort`, `leistungen` (Solaranlage/Batterie/Wärmepumpe/Ladestation → Interesse,
   Weiteres in die Notiz), `kundenart` (Gewerbe → Gebäudeart gewerbe), `erreichbar`, `nachricht` (Kommentar des
   Kunden), `details`, `seite`, `dateien` (nur die Anzahl kommt in die Notiz). Zuordnung `_shared/halora_eingang.ts`.
+- Herkunft für die Werbe-Kontrolle (Entscheid 0069): Objekt `herkunft` mit `gclid`, `gbraid`, `wbraid`, `fbclid`,
+  `utm_source`, `utm_medium`, `utm_campaign` (bei Google die Kampagnen-ID), `utm_term`, `utm_content` (Anzeigen-ID),
+  `einstieg` (erste Seite), `referrer`. Nur gefüllte Felder, letzter Klick gewinnt, `gclid` unverändert. Flach im
+  Körper geht auch. Landet in `verkaufschancen.herkunft` (`werbeHerkunft` in `_shared/halora_eingang.ts`).
 - Ohne Mail und Telefon (reine Berechnung): `200 { ok: true, lead: false, grund: "ohne_kontakt" }`, damit die Website
   nicht wiederholt. Sonst Antworten wie oben (401 Schlüssel falsch, 503 Secret fehlt, 400 Nummer fehlt).
 - Einrichten (einmal, nach dem Doppelklick «Dimension Work aktualisieren»):

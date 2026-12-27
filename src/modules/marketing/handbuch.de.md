@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-27
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -77,8 +77,20 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 1. In der Liste beim Kontakt **Keine Werbung mehr** oder **Werbung wieder erlauben**.
 2. Sagt jemand mündlich Ja zum Newsletter: **Einwilligung erfassen**.
 
+### Werbung prüfen und das Budget anpassen
+
+1. **Marketing** › **Werbung**: Zeitraum wählen. Oben stehen Kosten, Anfragen, Kosten je Anfrage, Deckungsbeitrag und **Deckungsbeitrag je Werbefranken**.
+2. Die Tabelle umschalten nach **Bereich**, **Kampagne**, **Kanal**, **Suchbegriff**, **Anzeige** oder **Zielseite**. **(ohne Zuordnung)** sind Anfragen aus Werbung ohne passenden Kosteneintrag.
+3. Am Monatsende unter **Monatsprüfung** je Kampagne den Vorschlag prüfen, **Entscheid**, **Neues Tagesbudget** und **Grund** eintragen, **Entscheid speichern**. Das neue Budget trägst du danach selbst in Google Ads ein.
+4. Bei **Aufträge aus Werbung** den **Deckungsbeitrag** eintragen.
+5. Kosten von Facebook/Instagram, Flyer, Zeitung, Briefen oder Messen: bei der Kampagne **Kosten eintragen** (einmal im Monat).
+
 ## Läuft automatisch {#automatisch}
 
+- Google Ads schickt jeden Morgen um 05:00 die Kosten der letzten 7 Tage (Skript im Google-Ads-Konto); Neusenden überschreibt.
+- Jede Anfrage merkt sich Klick-ID und utm-Angaben der Website und ihre Stufen mit Datum: Anfrage, Besichtigung, Offerte, Auftrag oder verloren.
+- Solarguide kostet CHF 85 je Lead: die Kosten rechnet Dimension Work aus der Anzahl Leads.
+- Aufträge mit Google-Klick und Deckungsbeitrag holt Google über eine geschützte Adresse ab (Conversions aus Klicks), ohne Namen.
 - Neue Leads bekommen ihre Kampagne in der Datenbank: Kennzeichen, Messe am selben Tag, Antwort auf eine Mail innerhalb von 60 Tagen oder Quelle.
 - Öffnungen und Klicks werden gezählt, ohne IP-Adresse.
 - Abmeldungen über den Link in der Mail setzen die Werbesperre sofort.
@@ -86,6 +98,8 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 
 ## Regeln {#regeln}
 
+- Dimension Work schaltet in Google nichts ein und ändert dort kein Budget.
+- Werbe-Budget nie in einem Schritt verdoppeln; jede Änderung braucht einen Grund.
 - Newsletter nur an Kunden oder mit Einwilligung, jede Mail mit Abmelde-Link.
 - Posts gehen erst nach Freigabe durch die Administration raus.
 - Kosten sieht nur, wer das Recht Preise oder Finanzen hat; zuordnen nur Finanzen.
@@ -94,6 +108,10 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 - Ein Firmenkonto je Netzwerk und Sprache (Instagram und LinkedIn je DE und FR, zwei Facebook-Seiten).
 
 ## Häufige Fragen {#fragen}
+
+### Warum steht eine Anfrage unter (ohne Zuordnung)?
+
+Der Anzeige fehlt das Suffix mit `utm_campaign={campaignid}`, oder die Kampagne hat keine **Kampagnen-ID**. Bei der Kampagne die ID aus Google Ads eintragen.
 
 ### Warum fehlt jemand in meiner Auswahl?
 
@@ -109,6 +127,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 27.12.2026: Neuer Reiter **Werbung**: Kosten und Ergebnis je Bereich (Solar, Wärmepumpe, Klima, Dach) und Kanal, Monatsprüfung mit Entscheid-Protokoll, Aufträge mit Deckungsbeitrag, Rückmeldung an Google.
 - 03.12.2026: Über der Liste nur noch Suche und Gruppe; Sprache, Standort, Kontaktweg, Anlage, Kanton und **Abgemeldete zeigen** stehen unter **Filter**.
 - 03.12.2026: Reiter wie im alten CRM: **Kunden anschreiben**, **Social Media**, **Newsletter**. Die übrigen Ansichten sind ausgeblendet.
 - 03.12.2026: Social Media und Newsletter aufgebaut wie im alten CRM: Beitrag direkt auf der Seite erstellen mit Geplant/Entwürfe/Vergangene; Newsletter mit Kennzahlen, Zu erledigen und Segmenten.

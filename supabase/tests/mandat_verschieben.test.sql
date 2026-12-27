@@ -46,8 +46,8 @@ create temp table t_zeit on commit drop as select public.zeiterfassung(2026, '20
 
 -- Probe: nur zählen
 select is(public.mandat_verschieben('projekte', '00000000-0000-0000-0000-00000000be06', 'halora', true) -> 'zaehler',
-  '{"projekte": 1, "offerten": 1, "verkaufschancen": 1, "rechnungen": 1, "aufgaben": 1, "objekte": 1}'::jsonb,
-  'Probe zählt die ganze Kette mit Gebäude');
+  '{"projekte": 1, "offerten": 1, "verkaufschancen": 1, "rechnungen": 1, "aufgaben": 1, "objekte": 1, "anfrage_stufen": 1}'::jsonb,
+  'Probe zählt die ganze Kette mit Gebäude und Stufen der Anfrage');
 select is(public.mandat_verschieben('projekte', '00000000-0000-0000-0000-00000000be06', 'halora', true) -> 'kopiert'
           -> 0 ->> 'name', 'Shpresa Mvtest', 'Probe meldet: Kunde wird kopiert (hat noch einen Lead)');
 select is((select mandant from public.projekte where id = '00000000-0000-0000-0000-00000000be06'), 'dimension',
