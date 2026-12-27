@@ -9117,6 +9117,205 @@ export type Database = {
           },
         ]
       }
+      marketing_plaene: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          daten: NonNullable<Json>
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          jahr: number
+          mandant: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          daten?: NonNullable<Json>
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr: number
+          mandant?: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          daten?: NonNullable<Json>
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr?: number
+          mandant?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'marketing_plaene_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
+      marketing_plan_aufgaben: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          aufgabe_id: string | null
+          erledigt_am: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          jahr: number
+          mandant: string
+          monat: number
+          notiz: string | null
+          reihenfolge: number
+          text: string
+          wer: string | null
+          wer_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          aufgabe_id?: string | null
+          erledigt_am?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr: number
+          mandant?: string
+          monat: number
+          notiz?: string | null
+          reihenfolge?: number
+          text: string
+          wer?: string | null
+          wer_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          aufgabe_id?: string | null
+          erledigt_am?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr?: number
+          mandant?: string
+          monat?: number
+          notiz?: string | null
+          reihenfolge?: number
+          text?: string
+          wer?: string | null
+          wer_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'marketing_plan_aufgaben_aufgabe_id_fkey'
+            columns: ['aufgabe_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'marketing_plan_aufgaben_aufgabe_id_fkey'
+            columns: ['aufgabe_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'marketing_plan_aufgaben_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'marketing_plan_aufgaben_wer_id_fkey'
+            columns: ['wer_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'marketing_plan_aufgaben_wer_id_fkey'
+            columns: ['wer_id']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      marketing_plan_kosten: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          jahr: number
+          mandant: string
+          monat: number
+          posten: string
+          rappen: number
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr: number
+          mandant?: string
+          monat: number
+          posten: string
+          rappen?: number
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          jahr?: number
+          mandant?: string
+          monat?: number
+          posten?: string
+          rappen?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'marketing_plan_kosten_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
       marketing_zielgruppen: {
         Row: {
           alt_daten: Json | null
@@ -15520,6 +15719,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           herkunft: NonNullable<Json>
+          herkunft_code: string | null
           id: string
           interesse: string[]
           kampagne_id: string | null
@@ -15576,6 +15776,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           herkunft?: NonNullable<Json>
+          herkunft_code?: string | null
           id?: string
           interesse?: string[]
           kampagne_id?: string | null
@@ -15631,6 +15832,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           herkunft?: NonNullable<Json>
+          herkunft_code?: string | null
           id?: string
           interesse?: string[]
           kampagne_id?: string | null
@@ -21742,6 +21944,7 @@ export type Database = {
       lead_anlegen: { Args: { p: Json }; Returns: string }
       lead_aus_website: { Args: { p: Json }; Returns: Json }
       lead_dach_speichern: { Args: { p: Json; p_meldung: string; p_objekt: string }; Returns: undefined }
+      lead_herkunft_setzen: { Args: { p_code: string; p_id: string }; Returns: undefined }
       lead_kontakt_erfassen: {
         Args: {
           p_angaben?: Json
@@ -21829,6 +22032,19 @@ export type Database = {
         }[]
       }
       marketing_abmelden: { Args: { p_schluessel: string }; Returns: string }
+      marketing_aufgabe_loeschen: { Args: { p_id: string }; Returns: undefined }
+      marketing_aufgabe_speichern: {
+        Args: {
+          p_erledigt: boolean
+          p_id: string
+          p_jahr: number
+          p_monat: number
+          p_notiz: string
+          p_text: string
+          p_wer_id: string
+        }
+        Returns: string
+      }
       marketing_budget: {
         Args: { p_jahr: number }
         Returns: {
@@ -21838,6 +22054,7 @@ export type Database = {
         }[]
       }
       marketing_einwilligung: { Args: { p_datum: string; p_kontakt: string; p_quelle: string }; Returns: undefined }
+      marketing_kanal_stand: { Args: { p_jahr: number; p_kanal: string; p_stand: string }; Returns: undefined }
       marketing_kosten_offen: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -21890,6 +22107,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      marketing_kosten_setzen: {
+        Args: { p_jahr: number; p_monat: number; p_posten: string; p_rappen: number }
+        Returns: undefined
+      }
       marketing_kosten_zuordnen: { Args: { p_id: string; p_kampagne: string; p_kanal: string }; Returns: undefined }
       marketing_quellen: {
         Args: { p_jahr: number }
@@ -21908,6 +22129,31 @@ export type Database = {
         Returns: string
       }
       marketing_zaehlen: { Args: { p_art: string; p_ausgang: string; p_url?: string }; Returns: boolean }
+      marketingplan_einspielen: { Args: { p_daten: Json }; Returns: number }
+      marketingplan_kosten: {
+        Args: { p_jahr: number }
+        Returns: {
+          kanal: string
+          monat: number
+          rappen: number
+        }[]
+      }
+      marketingplan_zahlen: {
+        Args: { p_jahr: number }
+        Returns: {
+          anfragen: number
+          auftraege: number
+          auftragswert_rappen: number
+          code: string
+          kontakt_minuten: number
+          kontakt_n: number
+          monat: number
+          offerten: number
+          termin_n: number
+          termin_tage: number
+          termine: number
+        }[]
+      }
       mediathek_fotos: {
         Args: Record<PropertyKey, never>
         Returns: {
