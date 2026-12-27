@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-27
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -25,7 +25,7 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 1. Ouvrir l’onglet **Nouvelles offres**. Tous les leads au statut « Offre en préparation » y figurent.
 2. Cliquer la ligne et choisir **Traiter**. Les autres voient « En traitement par … ».
-3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent. Si Eturnity regroupe la sous-construction en « K2 Systems », glisser ensuite le **rapport K2 Base** et **Reprendre dans la liste de prélèvement**.
+3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent. Plus rapide, surtout pour les offres indicatives : dans l’entrée, sous **Rapide avec Eturnity**, **Copier les données pour Eturnity**, les coller dans Eturnity et glisser le PDF terminé sur **Déposer ici le PDF Eturnity terminé**. L’offre est créée pour ce lead et s’ouvre pour l’envoi. Si Eturnity regroupe la sous-construction en « K2 Systems », glisser ensuite le **rapport K2 Base** et **Reprendre dans la liste de prélèvement**.
 4. S’il manque une information du service externe : **Question** sous **Que manque-t-il ?**.
 5. Terminé : **À valider** au service externe.
 
@@ -105,6 +105,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Rapide avec Eturnity** : **Copier les données pour Eturnity** (client, adresse, téléphone, intérêt, commentaire, remarques), **Ouvrir Eturnity** et glisser le PDF terminé directement sur **Déposer ici le PDF Eturnity terminé**. L’offre s’ouvre ensuite pour l’envoi.
 - 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Glisser le **rapport K2 Base** (PDF de K2) dans **Reprendre les valeurs du PDF** : sa liste d’articles remplace la ligne « K2 Systems », et **Reprendre dans la liste de prélèvement** met chaque pièce K2 sur le bon de prélèvement (aussi pour la commande, réservée à nouveau). Montage et raccordement ne comptent plus comme matériel.
 - 08.12.2026 : En glissant les PDF Eturnity, sans lead correspondant on peut **Choisir un client …** ; l’offre est alors créée directement chez le client. Après **Exécuter** et dans la liste de matériel du dossier, **Bon de prélèvement** ouvre dans le stock ce qui se trouve à quel emplacement et ce qu’il faut commander.

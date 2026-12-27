@@ -16,6 +16,7 @@ import { useUi } from '@/stores/ui'
 import { useOffertAenderung } from '../hooks/useOfferten'
 import { STATUS_TON } from '../lib/status'
 import { setzeEingangStatus } from '../services/offerten'
+import { RichtofferteSchnell } from './RichtofferteSchnell'
 import type { Eingang } from '../types'
 
 const EingangStatusDialog = lazy(() => import('./EingangStatusDialog'))
@@ -146,6 +147,7 @@ export default function EingangAkte({
                 {t('offerten.akte.lead')}
               </Button>
             </Knopfleiste>
+            {!e.offerteId && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <AkteAbschnitt titel={t('offerten.eingang.angaben')}>
               <dl>
                 <Angabe label={t('offerten.spalte.termin')}>

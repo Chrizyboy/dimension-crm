@@ -2246,7 +2246,20 @@
       "pruefenKnopf": "Vérifier",
       "versendet": "Envoyée"
     },
-    "pdfEinlesen": "Importer des offres PDF"
+    "pdfEinlesen": "Importer des offres PDF",
+    "richt": {
+      "titel": "Rapide avec Eturnity",
+      "kunde": "Client",
+      "adresse": "Adresse",
+      "telefon": "Téléphone",
+      "interesse": "Intérêt",
+      "kopieren": "Copier les données pour Eturnity",
+      "kopiert": "Données copiées, à coller dans Eturnity",
+      "eturnity": "Ouvrir Eturnity",
+      "ablegen": "Déposer ici le PDF Eturnity terminé",
+      "ablegenHinweis": "L'offre est créée pour ce lead et s'ouvre pour l'envoi.",
+      "angelegt": "Offre créée, à vérifier et envoyer"
+    }
   },
   "werkvertraege": {
     "titel": "Contrats d’entreprise",

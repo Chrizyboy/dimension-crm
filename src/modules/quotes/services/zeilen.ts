@@ -179,6 +179,8 @@ export function eingangAusZeile(z: EingangZeile): Eingang {
     plz: z.plz,
     ort: z.ort,
     strasse: z.strasse,
+    telefon: z.telefon,
+    interesse: z.interesse ?? [],
     standort: standortVon(z.standort),
     sprache: z.sprache === 'fr' ? 'fr' : 'de',
     terminAm: z.termin_am,
