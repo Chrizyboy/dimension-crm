@@ -42,8 +42,14 @@ export function linkedinText(text: string): string {
 /** Sprache eines Kontos: Dimension Solaire hat bei Instagram und LinkedIn je ein deutsches und ein französisches. */
 export type KontoSprache = 'de' | 'fr'
 
-/** Welches Konto (Seiten-ID bzw. Organisation) je Netzwerk für Deutsch und Französisch gilt. */
-export type Zuordnung = Partial<Record<Netzwerk, Partial<Record<KontoSprache, string>>>>
+/** Schlüssel einer Zuordnung: Sprache bei Dimension, sonst das Mandat (Halora hat je Netzwerk ein Konto). */
+export type ZuordnungsSchluessel = KontoSprache | 'halora'
+
+/** Welches Konto (Seiten-ID bzw. Organisation) je Netzwerk für Deutsch, Französisch bzw. Halora gilt. */
+export type Zuordnung = Partial<Record<Netzwerk, Partial<Record<ZuordnungsSchluessel, string>>>>
+
+/** Konten von Halora am Namen erkennen, damit sie nie als Dimension-Konto vorgeschlagen werden. */
+export const istHaloraKonto = (name: string) => /halora/i.test(name)
 
 /** Ein Ziel beim Posten: Konto, Text und unter welchem Teil das Ergebnis steht (null = nur ein Konto). */
 export interface PostZiel {
@@ -62,7 +68,13 @@ export function postZiele(
   n: Netzwerk,
   zuordnung: Zuordnung,
   erstes: string | null,
+  mandant = 'dimension',
 ): PostZiel[] {
+  // Anderes Mandat (Halora): nur sein zugeordnetes Konto, nie ein Rückfall auf ein Dimension-Konto
+  if (mandant !== 'dimension') {
+    const konto = zuordnung[n]?.[mandant as ZuordnungsSchluessel]
+    return konto ? [{ konto, text: postText(p, n), teil: null }] : []
+  }
   const de = zuordnung[n]?.de ?? erstes
   const fr = zuordnung[n]?.fr ?? de
   if (!de || !fr) return []
@@ -78,13 +90,16 @@ export function postZiele(
 
 /**
  * Vorschlag, welches Konto deutsch und welches französisch ist, nach dem Namen («GmbH», «Muri», «de» bzw.
- * «Sàrl», «Bulle», «fr»). Die Administration kann es danach in Marketing › Verbindungen ändern.
+ * «Sàrl», «Bulle», «fr»); Konten mit «Halora» im Namen werden die Seite von Halora. Die Administration kann es danach in Marketing › Verbindungen ändern.
  */
-export function sprachVorschlag(konten: { id: string; name: string }[]): Partial<Record<KontoSprache, string>> {
+export function sprachVorschlag(alle: { id: string; name: string }[]): Partial<Record<ZuordnungsSchluessel, string>> {
+  const halora = alle.find((k) => istHaloraKonto(k.name))?.id
+  const mit = halora ? { halora } : {}
+  const konten = alle.filter((k) => !istHaloraKonto(k.name))
   const finde = (muster: RegExp) => konten.find((k) => muster.test(k.name))?.id
   const fr = finde(/s[àa]rl|bulle|fran[cç]|(^|[\s._-])fr($|[\s._-])/i)
   const de = finde(/gmbh|muri|deutsch|(^|[\s._-])(de|ch-de)($|[\s._-])/i) ?? konten.find((k) => k.id !== fr)?.id
   const erstes = konten[0]?.id
-  if (!erstes) return {}
-  return { de: de ?? fr ?? erstes, fr: fr ?? de ?? erstes }
+  if (!erstes) return mit
+  return { ...mit, de: de ?? fr ?? erstes, fr: fr ?? de ?? erstes }
 }

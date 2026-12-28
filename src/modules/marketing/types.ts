@@ -217,7 +217,7 @@ export interface SocialVerbindung {
   /** Verbundene Seiten (Meta, mit Instagram-Konto falls verknüpft) bzw. Firmenseiten (LinkedIn). */
   konten: SocialKonto[]
   /** Welches Konto je Netzwerk deutsch und welches französisch ist (Seiten-ID bzw. Organisation). */
-  zuordnung: Partial<Record<'facebook' | 'instagram' | 'linkedin', Partial<Record<'de' | 'fr', string>>>>
+  zuordnung: Partial<Record<'facebook' | 'instagram' | 'linkedin', Partial<Record<'de' | 'fr' | 'halora', string>>>>
 }
 
 /** Eine verbundene Facebook-Seite (mit Instagram) oder LinkedIn-Firmenseite. */

@@ -23,3 +23,7 @@ Metricool plant und veröffentlicht für Facebook, Instagram und LinkedIn (auch 
 ## Nachtrag 28.12.2026: LinkedIn von Hand
 
 Chris: LinkedIn läuft nicht über Metricool. Bis LinkedIn den Zugang zur Community Management API bewilligt, gibt Loris den Beitrag im CRM frei und postet von Hand (Text kopieren, Bild herunterladen, «Auf LinkedIn öffnen», «Gepostet»). Danach postet das CRM selbst, Anmeldung einmal im CRM, Erneuerung etwa alle zwei Monate. Facebook bleibt bei Metricool.
+
+## Nachtrag 28.12.2026: Facebook und Instagram direkt über Meta
+
+Chris will den bezahlten Metricool-Plan nicht (Karte «Direkt über Meta»). Halora postet Facebook und Instagram über die bestehende Meta-Verbindung des CRM (eine Anmeldung bringt alle Seiten). Welche Seite zu Halora gehört, steht in `konto.zuordnung.<netz>.halora` (Vorschlag beim Verbinden nach dem Namen «Halora», ändern nur Administration). Halora-Beiträge gehen nie an eine Dimension-Seite und umgekehrt; ohne zugeordnete Seite geht das Netzwerk von Hand. LinkedIn bleibt von Hand. Metricool bleibt eingebaut, aber ausgeschaltet.

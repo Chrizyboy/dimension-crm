@@ -46,8 +46,9 @@ verknüpft sein (deutsches Instagram ↔ deutsche Seite, französisches ↔ fran
 
 ```
 npx supabase secrets set META_APP_ID=… META_APP_SECRET=…
-# freiwillig, wenn das Konto mehrere Seiten verwaltet:
-npx supabase secrets set META_SEITE_ID=<ID der Seite Dimension Solaire>
+# Business-App (Dimension Work, seit 28.12.2026): Konfiguration aus Facebook Login for Business › Konfigurationen
+npx supabase secrets set META_CONFIG_ID=…
+# META_SEITE_ID nicht setzen, sobald Halora und Dimension posten: es beschränkt auf eine einzige Seite.
 ```
 
 ### 1.3 Verbinden

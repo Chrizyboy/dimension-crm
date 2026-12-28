@@ -56,7 +56,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 4. Sans connexion au réseau, la cloche sonne à l’heure prévue : publier à la main et cliquer **Publié**.
 5. Les publications préparées s’importent avec **Importer un fichier** (social-media-daten.json et les images). Même ID = mise à jour tant que la publication n’est pas validée. En haut : **14 prochains jours : x publications sur y validées**.
 6. Si le texte contient encore un élément entre [crochets], la validation est bloquée. **Refuser** exige toujours un motif, la publication retourne aux brouillons.
-7. Dans le mandat Halora, les publications validées partent via Metricool (statut **Planifié dans Metricool**). **Retirer de Metricool** la supprime là-bas. Désactivé, tout reste dans le CRM.
+7. Dans le mandat Halora, Facebook et Instagram partent directement du CRM, à l’heure prévue. À configurer une fois (administration) : sous **Connexions**, **Facebook et Instagram**, cliquer **Connecter** puis choisir la page Halora par réseau. Les pages Dimension ne reçoivent jamais de publication Halora. Si Metricool est activé, tout passe par Metricool (statut **Planifié dans Metricool**, **Retirer de Metricool**).
 8. LinkedIn (Halora) ne passe pas par Metricool : après la validation, la publication affiche **Publier sur LinkedIn à la main**. **Copier le texte**, **Télécharger l’image**, **Ouvrir sur LinkedIn**, y publier puis cliquer **Publié** (saisir le lien). À l’heure prévue, la cloche «Publier maintenant» sonne.
 
 ### Envoyer une newsletter
@@ -139,6 +139,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 28.12.2026: Halora publie Facebook et Instagram directement depuis le CRM (sans Metricool) : choisir la page Halora sous **Connexions**.
 - 28.12.2026: LinkedIn chez Halora à la main : après validation, copier le texte, télécharger l’image, **Ouvrir sur LinkedIn** et **Publié**. Facebook reste chez Metricool.
 - 28.12.2026: Réseaux sociaux : image ou vidéo en grand dans la publication et en vignette dans la liste ; joindre et lire des vidéos, via Metricool (Reel sur Instagram).
 - 27.12.2026: Nouvel onglet **Plan** (Halora) : plan marketing avec objectifs, tâches par mois, canaux, budget et origine par lead.

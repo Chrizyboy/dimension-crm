@@ -8463,9 +8463,11 @@
       "fehlgeschlagen": "La connexion a échoué ({{code}})",
       "sprache": {
         "de": "Allemand",
-        "fr": "Français"
+        "fr": "Français",
+        "halora": "Halora"
       },
-      "keinKonto": "{{netz}} : aucun compte trouvé."
+      "keinKonto": "{{netz}} : aucun compte trouvé.",
+      "seiteWaehlen": "Choisir la page"
     },
     "newsletter": {
       "zahlen": "Chiffres clés",
