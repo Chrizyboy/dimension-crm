@@ -58,7 +58,7 @@ export async function socialAnmeldeAdresse(d: SocialDienst, personId: string, sp
     // Business-Apps melden mit einer Konfiguration aus «Facebook Login for Business» an (Berechtigungen dort),
     // ältere Apps mit scope
     const konfiguration = env('META_CONFIG_ID')
-    const art = konfiguration
+    const art: Record<string, string> = konfiguration
       ? { config_id: konfiguration, override_default_response_type: 'true' }
       : { scope: BEREICHE.meta }
     return `${metaLogin()}?${new URLSearchParams({ ...gemeinsam, client_id: brauche('META_APP_ID'), ...art })}`
