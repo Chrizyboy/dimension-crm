@@ -2305,6 +2305,7 @@
         "unabhaengigkeit": "Autonomie",
         "unabhaengigkeitHinweis": "p. ex. «~60–70 %», vide = pas dans le PDF",
         "terminAb": "Visite sur place dès le",
+        "terminFrei": "Libre selon l’agenda : {{name}}, {{zeit}}",
         "weitere": "Autres positions",
         "weitereText": "Texte",
         "weitereChf": "CHF hors TVA",

@@ -2305,6 +2305,7 @@
         "unabhaengigkeit": "Unabhängigkeit",
         "unabhaengigkeitHinweis": "z. B. «~60–70 %», leer = nicht im PDF",
         "terminAb": "Termin vor Ort ab",
+        "terminFrei": "Frei laut Kalender: {{name}}, {{zeit}} Uhr",
         "weitere": "Weitere Positionen",
         "weitereText": "Text",
         "weitereChf": "CHF exkl. MWST",

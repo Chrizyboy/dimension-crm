@@ -31,6 +31,7 @@ import {
   ladeRichtofferteAbsender,
   ladeRichtofferteGrundlage,
   ladeRichtoffertePreise,
+  ladeRichtofferteTermin,
 } from '../services/richtofferte'
 import { richtoffertePdf } from '../services/richtoffertePdf'
 import type { Eingang } from '../types'
@@ -66,7 +67,19 @@ export default function RichtofferteDialog({
   // Eigene Änderungen von Andy; bis dahin gilt der Vorschlag aus dem Lead.
   const [eigene, setEigene] = useState<RoEingabe | null>(null)
   const [unabhaengigkeit, setUnabhaengigkeit] = useState('')
-  const [terminAb, setTerminAb] = useState('')
+  // «Termin vor Ort ab» schlägt der Kalender vor (erster freier Termin von Chris oder Loris, Chris 28.12.2026);
+  // null = noch nicht angefasst, dann gilt der Vorschlag. Fehlt die Funktion (Cloud noch alt), bleibt das Feld leer.
+  const [eigenerTermin, setTerminAb] = useState<string | null>(null)
+  const termin = useQuery({
+    queryKey: ['richtofferte-termin'],
+    queryFn: ladeRichtofferteTermin,
+    staleTime: 5 * 60_000,
+    retry: false,
+  })
+  const vorschlagTermin = termin.data
+    ? new Date(termin.data.beginn).toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
+    : ''
+  const terminAb = eigenerTermin ?? vorschlagTermin
   const [annahmen, setAnnahmen] = useState<string | null>(null)
   const [erledigt, setErledigt] = useState<Set<string>>(new Set())
   const [laeuft, setLaeuft] = useState<'pdf' | 'anlegen' | null>(null)
@@ -207,6 +220,7 @@ export default function RichtofferteDialog({
               setzeUnabhaengigkeit={setUnabhaengigkeit}
               terminAb={terminAb}
               setzeTerminAb={setTerminAb}
+              terminVorschlag={eigenerTermin === null && termin.data ? termin.data : null}
             />
             <RichtofferteErgebnis r={ergebnis} quellen={daten.data.preise} />
             <AkteAbschnitt titel={t('offerten.ro.annahmen')}>

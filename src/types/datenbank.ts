@@ -22648,6 +22648,7 @@ export type Database = {
         Returns: undefined
       }
       richtpreis: { Args: { p_kwp: number; p_speicher: boolean }; Returns: Json }
+      richtofferte_termin_ab: { Args: Record<PropertyKey, never>; Returns: Json }
       rueckmeldung_beantworten: { Args: { p_antwort: string; p_id: string; p_status: string }; Returns: undefined }
       rueckmeldung_entscheiden: { Args: { p_entscheid: string; p_id: string; p_notiz: string }; Returns: undefined }
       rueckmeldung_melden: {
