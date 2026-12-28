@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input'
 import { useAktion } from '../hooks/useAktion'
 import { bildFuer, dateiLesen } from '../lib/einspielen'
 import { bildSetzen, einspielen } from '../services/metricool'
-import { bildHochladen } from '../services/social'
+import { MEDIEN_ANNEHMEN } from '../lib/medien'
+import { medienHochladen } from '../services/medien'
 
 /**
  * «Datei einspielen» (Chris 27.12.2026): die vorbereiteten Beiträge aus social-media-daten.json samt Bildern ins
@@ -40,7 +41,7 @@ export function EinspielenDialog({ onSchliessen }: { onSchliessen: () => void })
           if (b?.bild) ohne++
           continue
         }
-        await bildSetzen(a.id, await bildHochladen(a.id, datei))
+        await bildSetzen(a.id, await medienHochladen(a.id, datei))
         mitBild++
       }
       return { beitraege: antwort.length, bilder: mitBild, ohne }
@@ -87,7 +88,7 @@ export function EinspielenDialog({ onSchliessen }: { onSchliessen: () => void })
               <Input
                 id="einspielen-bilder"
                 type="file"
-                accept="image/*"
+                accept={MEDIEN_ANNEHMEN}
                 multiple
                 onChange={(e) => {
                   setBilder(Array.from(e.target.files ?? []))

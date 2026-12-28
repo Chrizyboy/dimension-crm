@@ -9,7 +9,13 @@ describe('Metricool', () => {
   }
 
   it('baut je Netzwerk einen Beitrag mit Zürcher Ortszeit', () => {
-    const k = metricoolKoerper(post, 'facebook', 'Europe/Zurich', 'https://bild', new Date('2027-01-01T00:00:00Z'))
+    const k = metricoolKoerper(
+      post,
+      'facebook',
+      'Europe/Zurich',
+      { url: 'https://bild', video: false },
+      new Date('2027-01-01T00:00:00Z'),
+    )
     expect(k).toMatchObject({
       text: 'Hallo Muri',
       providers: [{ network: 'facebook' }],
@@ -19,6 +25,14 @@ describe('Metricool', () => {
       draft: false,
       facebookData: { type: 'POST' },
     })
+  })
+
+  it('schickt ein Video auf Instagram als Reel', () => {
+    const video = { url: 'https://video', video: true }
+    const ig = metricoolKoerper(post, 'instagram', 'Europe/Zurich', video, new Date('2027-01-01T00:00:00Z'))
+    expect(ig).toMatchObject({ media: ['https://video'], instagramData: { type: 'REEL' } })
+    const fb = metricoolKoerper(post, 'facebook', 'Europe/Zurich', video, new Date('2027-01-01T00:00:00Z'))
+    expect(fb).toMatchObject({ media: ['https://video'], facebookData: { type: 'POST' } })
   })
 
   it('verschiebt vergangene Zeiten auf in 5 Minuten', () => {

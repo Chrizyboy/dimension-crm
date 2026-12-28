@@ -38,15 +38,22 @@ export function lokaleZeit(zeit: Date, zone: string): string {
   return `${teile.year}-${teile.month}-${teile.day}T${teile.hour}:${teile.minute}:${teile.second}`
 }
 
+/** Foto oder Video, das Metricool selbst abholt. */
+export interface MetricoolMedium {
+  url: string
+  video: boolean
+}
+
 /**
  * Körper für POST /api/v2/scheduler/posts. Liegt die geplante Zeit schon zurück (oder in den nächsten 5 Minuten),
- * plant Metricool in 5 Minuten, weil vergangene Zeiten abgelehnt werden.
+ * plant Metricool in 5 Minuten, weil vergangene Zeiten abgelehnt werden. Ein Video geht auf Instagram als Reel,
+ * weil Instagram Videos nur so im Feed zeigt.
  */
 export function metricoolKoerper(
   p: Pick<PostDaten, 'sprache' | 'texte'> & { geplant_am: string | null },
   n: Netzwerk,
   zone: string,
-  bild: string | null,
+  medium: MetricoolMedium | null,
   jetzt = new Date(),
 ): Record<string, unknown> {
   const frueh = jetzt.getTime() + 5 * 60_000
@@ -54,7 +61,7 @@ export function metricoolKoerper(
   const zeit = new Date(Math.max(geplant, frueh))
   const daten: Record<Netzwerk, Record<string, unknown>> = {
     facebook: { facebookData: { type: 'POST' } },
-    instagram: { instagramData: { type: 'POST' } },
+    instagram: { instagramData: { type: medium?.video ? 'REEL' : 'POST' } },
     linkedin: { linkedinData: { type: 'post', previewIncluded: true } },
   }
   return {
@@ -63,7 +70,7 @@ export function metricoolKoerper(
     publicationDate: { dateTime: lokaleZeit(zeit, zone), timezone: zone },
     autoPublish: true,
     draft: false,
-    media: bild ? [bild] : [],
+    media: medium ? [medium.url] : [],
     ...daten[n],
   }
 }

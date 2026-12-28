@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2026-12-28
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -51,7 +51,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 ### Einen Social-Media-Post planen
 
 1. Reiter **Social Media**: links **Beitrag erstellen** mit Thema, Woher kommt die Idee (z. B. verbaute Anlage), Netzwerken und Sprache. Rechts stehen **Geplant**, **Entwürfe** und **Vergangene**; ein Klick lädt den Beitrag links, **Neuen Beitrag beginnen** leert das Formular.
-2. Texte mit **Mit KI schreiben** vorschlagen lassen und je Netzwerk prüfen, Bild als eigenes Foto oder aus Canva. Kundennamen und Adressen kommen nie in einen Post.
+2. Texte mit **Mit KI schreiben** vorschlagen lassen und je Netzwerk prüfen, mit **Foto oder Video** ein eigenes Bild oder Video (bis 50 MB) anhängen oder aus Canva holen. Das erste wird gross gezeigt und gepostet, Videos lassen sich abspielen; in der Liste rechts steht ein Bildchen. Kundennamen und Adressen kommen nie in einen Post.
 3. **Zur Freigabe senden**. Die Administration setzt Datum und Zeit und gibt mit **Freigeben und planen** frei; **Jetzt veröffentlichen** sofort.
 4. Ohne Verbindung zum Netzwerk kommt zur geplanten Zeit die Glocke: von Hand posten und **Gepostet** klicken.
 5. Vorbereitete Beiträge holst du mit **Datei einspielen** (Datei social-media-daten.json und die Bilder). Gleiche ID aktualisiert den Beitrag, solange er nicht freigegeben ist. Oben steht **Nächste 14 Tage: x von y Beiträgen freigegeben**.
@@ -115,7 +115,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 - Posts gehen erst nach Freigabe durch die Administration raus (Halora: Loris oder Chris, Andreas seine eigenen LinkedIn-Beiträge).
 - Kosten sieht nur, wer das Recht Preise oder Finanzen hat; zuordnen nur Finanzen.
 - Fotos für Werbung nur mit eingetragener Erlaubnis des Kunden.
-- Instagram braucht Bilder als JPEG.
+- Instagram braucht Bilder als JPEG. Videos gehen nur über Metricool (auf Instagram als Reel), höchstens 50 MB.
 - Ein Firmenkonto je Netzwerk und Sprache (Instagram und LinkedIn je DE und FR, zwei Facebook-Seiten).
 
 ## Häufige Fragen {#fragen}
@@ -138,6 +138,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 28.12.2026: Social Media: Bild oder Video gross im Beitrag und als Bildchen in der Liste; Videos anhängen und abspielen, über Metricool (Instagram als Reel).
 - 27.12.2026: Neuer Reiter **Plan** (Halora): Marketingplan mit Zielen, Aufgaben nach Monat, Kanälen, Budget und Herkunft je Lead.
 - 27.12.2026: Social Media für Halora: **Datei einspielen**, **Ablehnen** mit Grund, Sperre bei [Platzhaltern], Hinweis für die nächsten 14 Tage und Versand über Metricool (bleibt aus, bis die Kanäle verbunden sind).
 - 27.12.2026: Neuer Reiter **Werbung**: Kosten und Ergebnis je Bereich (Solar, Wärmepumpe, Klima, Dach) und Kanal, Monatsprüfung mit Entscheid-Protokoll, Aufträge mit Deckungsbeitrag, Rückmeldung an Google.

@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import { Download, ImagePlus, Palette, X } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -6,12 +5,17 @@ import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
 import { useAktion } from '../hooks/useAktion'
 import { useVerbindungen } from '../hooks/useMarketing'
-import { bildAdressen, bildHochladen, canvaHolen, canvaNeu } from '../services/social'
+import { useMedien } from '../hooks/useMedien'
+import { MEDIEN_ANNEHMEN } from '../lib/medien'
+import { medienHochladen } from '../services/medien'
+import { canvaHolen, canvaNeu } from '../services/social'
 import { FORMATE, type Format, type SocialPost } from '../types'
+import { MediumAnsicht } from './MediumAnsicht'
 
 /**
- * Bild zum Post (V233 «Bild über Canva»): Format wählen, eigenes Foto hochladen oder in Canva mit dem Markenkit
- * gestalten und als PNG zurückholen. Das erste Bild wird gepostet. braucheId legt den Entwurf an, falls nötig.
+ * Bild oder Video zum Post (V233 «Bild über Canva»): Format wählen, eigenes Foto oder Video hochladen oder in Canva
+ * mit dem Markenkit gestalten und als PNG zurückholen. Das erste wird gepostet und gross gezeigt, damit man beim
+ * Freigeben sieht, was rausgeht (Chris 28.12.2026). braucheId legt den Entwurf an, falls nötig.
  */
 export function PostBild({
   post,
@@ -30,18 +34,14 @@ export function PostBild({
   const verbindungen = useVerbindungen()
   const canva = verbindungen.data?.find((v) => v.dienst === 'canva')
   const canvaBereit = Boolean(canva?.verbunden && !canva.fehler)
-  const adressen = useQuery({
-    queryKey: ['marketing', 'bilder', post.bilder],
-    queryFn: () => bildAdressen(post.bilder),
-    enabled: post.bilder.length > 0,
-    staleTime: 5 * 60_000,
-  })
+  const medien = useMedien(post.bilder)
+  const erstes = post.bilder[0]
   const format: Format = post.format ?? 'quadrat'
 
   async function hochladen(f: File) {
     const id = await braucheId()
     if (!id) return
-    const dok = await aus(() => bildHochladen(id, f))
+    const dok = await aus(() => medienHochladen(id, f))
     if (dok) onAenderung({ bilder: [...post.bilder, dok] })
   }
   async function inCanva() {
@@ -93,7 +93,7 @@ export function PostBild({
         <input
           ref={datei}
           type="file"
-          accept="image/*"
+          accept={MEDIEN_ANNEHMEN}
           className="hidden"
           aria-label={t('marketing.post.foto')}
           onChange={(e) => {
@@ -106,24 +106,26 @@ export function PostBild({
       {!canvaBereit && !fest && (
         <p className="text-muted-foreground text-xs">{t('marketing.post.canvaNichtVerbunden')}</p>
       )}
-      {post.bilder.length > 0 && (
+      {erstes && (
+        <figure className="flex w-full max-w-md min-w-0 flex-col gap-1">
+          <MediumAnsicht
+            gross
+            medium={medien.data?.[erstes]}
+            alt={t('marketing.post.bildNr', { nr: 1 })}
+            className="bg-muted max-h-[28rem] w-full rounded-lg border object-contain"
+          />
+          <figcaption className="text-muted-foreground text-xs">{t('marketing.post.wirdGepostet')}</figcaption>
+        </figure>
+      )}
+      {post.bilder.length > 1 || (post.bilder.length === 1 && !fest) ? (
         <ul className="flex flex-wrap gap-2">
           {post.bilder.map((b, i) => (
             <li key={b} className="relative">
-              {adressen.data?.[b] ? (
-                <img
-                  src={adressen.data[b]}
-                  alt={t('marketing.post.bildNr', { nr: i + 1 })}
-                  className="size-24 rounded-md border object-cover"
-                />
-              ) : (
-                <div className="bg-muted size-24 rounded-md border" />
-              )}
-              {i === 0 && (
-                <span className="bg-primary text-primary-foreground absolute bottom-1 left-1 rounded px-1 text-xs">
-                  {t('marketing.post.wirdGepostet')}
-                </span>
-              )}
+              <MediumAnsicht
+                medium={medien.data?.[b]}
+                alt={t('marketing.post.bildNr', { nr: i + 1 })}
+                className={`size-16 rounded-md border object-cover ${i === 0 ? 'ring-primary ring-2' : ''}`}
+              />
               {!fest && (
                 <button
                   type="button"
@@ -139,7 +141,7 @@ export function PostBild({
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
     </div>
   )
 }

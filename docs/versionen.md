@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.44
+
+- Social Media: das Bild oder Video eines Beitrags erscheint gross, in der Liste mit Bildchen. Videos (bis 50 MB) lassen sich anhängen und abspielen; über Metricool gehen sie raus, auf Instagram als Reel.
+
 ## 1.3.43
 
 - Marketing › Werbung (Halora): was jede Werbung kostet und bringt, nach Bereich, Kampagne, Kanal, Suchbegriff, Anzeige und Zielseite. Google Ads kommt jeden Morgen automatisch, andere Kanäle einmal im Monat von Hand.
