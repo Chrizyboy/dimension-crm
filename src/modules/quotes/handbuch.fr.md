@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2026-12-28
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -106,6 +106,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 28.12.2026 : Le PDF de l’offre indicative ressemble maintenant aux offres Halora d’Eturnity : titre à gauche, logo à droite, coûts en tableau encadré, en-tête de tableau noir, date et numéro en bas. En plus une photo en haut, « Votre maison peut faire plus » avec images et un appel clair « Fixer une visite sur place » avec téléphone.
 - 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Offre indicative rapide** : **Créer l'offre indicative** calcule l’offre avec les vrais prix Eturnity et crée le PDF (style Halora ou Dimension, deux pages). Ou déposer directement le PDF Eturnity terminé.
 - 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Glisser le **rapport K2 Base** (PDF de K2) dans **Reprendre les valeurs du PDF** : sa liste d’articles remplace la ligne « K2 Systems », et **Reprendre dans la liste de prélèvement** met chaque pièce K2 sur le bon de prélèvement (aussi pour la commande, réservée à nouveau). Montage et raccordement ne comptent plus comme matériel.

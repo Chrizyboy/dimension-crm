@@ -1,10 +1,11 @@
-import type { PDFFont, PDFPage, RGB } from 'pdf-lib'
+import type { PDFDocument, PDFFont, PDFImage, PDFPage, RGB } from 'pdf-lib'
 import { HALORA_BUCHSTABEN } from '@/components/shared/haloraSchriftzug'
 import type { Mandant } from '@/lib/mandat'
 
 /**
- * Zeichen-Bausteine der Richtofferte (A4, Helvetica). Farben im Halora-Stil der Übergabe Kap. 7 (Text #1d1d1f,
- * Linien #e3e3e6, Flächen #f5f5f7, Gold #e8a317, Grün #1d7a3e), im Mandat Dimension in Marine/Orange.
+ * Zeichen-Bausteine der Richtofferte (A4, Helvetica). Farben und Aufbau wie die Halora-Offerten aus Eturnity
+ * (Chris 28.12.2026: Kopf mit Titel links und Logo rechts, Tabellen mit Rahmen, schwarzer Tabellenkopf), im Mandat
+ * Dimension in Marine/Orange.
  */
 
 export const A4: [number, number] = [595.28, 841.89]
@@ -75,6 +76,8 @@ export interface Zeichner {
   fett: PDFFont
   farbe: (f: Farbe) => RGB
   p: Palette
+  /** pdf-lib selbst (erst beim Erstellen geladen), für Ausschnitte beim Bild. */
+  lib: typeof import('pdf-lib')
 }
 
 export interface Art {
@@ -131,4 +134,44 @@ export function haloraLogo(z: Zeichner, x: number, yOben: number, hoehe: number)
   const cy = yOben - (24 - 6.24) * s
   z.seite.drawCircle({ x: cx, y: cy, size: 8.96 * s, borderWidth: 3.08 * s, borderColor: z.farbe(z.p.text) })
   z.seite.drawCircle({ x: cx, y: cy, size: 3.64 * s, color: z.farbe(z.p.akzent) })
+}
+
+/** Breite des Halora-Schriftzugs bei gegebener Höhe (Seitenverhältnis wie halora.ch). */
+export const haloraLogoBreite = (hoehe: number) => (hoehe / 28.96) * 115.72
+
+/** Gefülltes Rechteck; x/y = Ecke oben links. */
+export function flaeche(z: Zeichner, x: number, yOben: number, b: number, h: number, f: Farbe) {
+  z.seite.drawRectangle({ x, y: yOben - h, width: b, height: h, color: z.farbe(f) })
+}
+
+/** Dünner Rahmen wie in den Tabellen der Halora-Offerten; x/y = Ecke oben links. */
+export function rahmen(z: Zeichner, x: number, yOben: number, b: number, h: number) {
+  z.seite.drawRectangle({ x, y: yOben - h, width: b, height: h, borderColor: z.farbe(z.p.linie), borderWidth: 0.8 })
+}
+
+/** Fotos aus der Halora-Offerte (public/richtofferte), Chris 28.12.2026: «etwas grafischer». */
+export const BILD_DACH = './richtofferte/dach.jpg'
+export const LEISTUNGEN = ['solar', 'waermepumpe', 'klima', 'dach'] as const
+
+/** Lädt ein JPEG für das PDF; ohne Bild (offline, Test) null, das PDF entsteht dann ohne Foto. */
+export async function ladeJpg(doc: PDFDocument, pfad: string): Promise<PDFImage | null> {
+  try {
+    const antwort = await fetch(pfad)
+    if (!antwort.ok) return null
+    return await doc.embedJpg(await antwort.arrayBuffer())
+  } catch {
+    return null
+  }
+}
+
+/** Bild in einen Rahmen einpassen und zuschneiden (wie CSS object-fit: cover); x/y = Ecke oben links. */
+export function bildFuellend(z: Zeichner, bild: PDFImage, x: number, yOben: number, b: number, h: number) {
+  const s = Math.max(b / bild.width, h / bild.height)
+  const bw = bild.width * s
+  const bh = bild.height * s
+  // Ausschnitt setzen, Bild zentriert zeichnen: was über den Rahmen ragt, wird abgeschnitten.
+  const { pushGraphicsState, rectangle, clip, endPath, popGraphicsState } = z.lib
+  z.seite.pushOperators(pushGraphicsState(), rectangle(x, yOben - h, b, h), clip(), endPath())
+  z.seite.drawImage(bild, { x: x - (bw - b) / 2, y: yOben - h - (bh - h) / 2, width: bw, height: bh })
+  z.seite.pushOperators(popGraphicsState())
 }

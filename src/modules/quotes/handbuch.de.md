@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2026-12-28
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -106,6 +106,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.
 - 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Den **K2-Base-Bericht** (PDF aus K2) unter **PDF-Werte übernehmen** hineinziehen: die Artikelliste ersetzt die Zeile «K2 Systems» der Stückliste, mit **Auf den Greiferzettel übernehmen** kommt jedes K2-Teil einzeln auf den Greiferzettel (auch beim Auftrag, dort neu reserviert). Montage und Anschluss zählen nicht mehr als Material.
