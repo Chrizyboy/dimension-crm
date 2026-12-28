@@ -2,7 +2,7 @@ import { CalendarClock, Hand } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { formatDatumZeit } from '@/lib/format'
-import { sortierZeit } from '../lib/socialPlan'
+import { handOffen, sortierZeit } from '../lib/socialPlan'
 import { postText } from '../lib/texte'
 import type { Medium } from '../services/medien'
 import type { SocialPost } from '../types'
@@ -42,7 +42,7 @@ export function PostZeile({
             {t(`marketing.post.status.${p.status}`)}
           </Badge>
           {p.details.marke === 'andreas' && <Badge ton="neutral">Andreas</Badge>}
-          {p.details.von_hand && p.status === 'geplant' && (
+          {((p.details.von_hand && p.status === 'geplant') || handOffen(p).length > 0) && (
             <Badge ton="warnung">
               <Hand className="size-3" aria-hidden="true" />
               {t('werbung.social.vonHand')}

@@ -196,7 +196,11 @@ export async function zurFreigabe(id: string) {
 }
 
 /** Von Hand gepostet: veröffentlicht, mit dem Link je Netzwerk (darf leer sein). */
-export async function gepostet(id: string, links: Partial<Record<string, string>>) {
-  const { error } = await db().rpc('social_gepostet', { p_id: id, p_links: links as never })
+export async function gepostet(id: string, links: Partial<Record<string, string>>, netz?: string) {
+  const { error } = await db().rpc('social_gepostet', {
+    p_id: id,
+    p_links: links as never,
+    ...(netz ? { p_netz: netz } : {}),
+  })
   if (error) throw error
 }

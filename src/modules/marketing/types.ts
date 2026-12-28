@@ -190,6 +190,8 @@ export interface SocialPost {
     canva?: { id: string; adresse: string }
     /** Ohne Verbindung zum Netzwerk: zur Zeit kommt die Glocke «Jetzt posten». */
     von_hand?: boolean
+    /** Netzwerke, die von Hand gepostet werden (Halora: LinkedIn neben Metricool, Chris 28.12.2026). */
+    hand?: Netzwerk[]
     /** Absender in Metricool: «halora» (Firma) oder «andreas» (sein LinkedIn-Profil). */
     marke?: string
     /** Gut sichtbarer Hinweis, z. B. «Andreas ergänzt die Stelle in Klammern». */
@@ -584,4 +586,7 @@ export interface MetricoolEinstellung {
   /** Wer ausser der Administration die Beiträge einer Marke freigibt (Person-ID). */
   freigeber: Record<string, string>
   freigabe_nur_admin?: boolean
+  /** Netzwerke, die trotz Metricool von Hand gehen, und die Seite zum Öffnen je Absender. */
+  von_hand?: Netzwerk[]
+  seiten?: Partial<Record<Netzwerk, Record<string, string>>>
 }

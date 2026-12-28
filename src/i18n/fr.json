@@ -13279,7 +13279,13 @@
         "bilder": "Images et vidéos (sélection multiple)",
         "los": "Importer",
         "bericht": "{{beitraege}} publications importées, {{bilder}} images jointes, {{ohne}} images manquantes."
-      }
+      },
+      "vonHandPosten": "Publier sur {{netz}} à la main",
+      "vonHandSchritte": "Copier le texte, télécharger l’image, ouvrir la page et y publier. Ensuite cliquer «Publié» et saisir le lien.",
+      "textKopieren": "Copier le texte",
+      "kopiert": "Copié",
+      "bildLaden": "Télécharger l’image",
+      "oeffnen": "Ouvrir sur {{netz}}"
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} ouverts · {{geklickt}} cliqués · {{abgemeldet}} désinscrits · {{leads}} leads",

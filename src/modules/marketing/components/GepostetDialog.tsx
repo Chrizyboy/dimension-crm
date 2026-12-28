@@ -6,13 +6,22 @@ import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
 import { useAktion } from '../hooks/useAktion'
 import { gepostet } from '../services/social'
-import type { SocialPost } from '../types'
+import type { Netzwerk, SocialPost } from '../types'
 
 /**
  * «Von Hand gepostet» (solange Meta und LinkedIn nicht verbunden sind): Links der Beiträge eintragen, der Post gilt
  * dann als veröffentlicht und erscheint mit Link im Kalender und in der Kampagne.
  */
-export function GepostetDialog({ post, onSchliessen }: { post: SocialPost; onSchliessen: () => void }) {
+export function GepostetDialog({
+  post,
+  netz,
+  onSchliessen,
+}: {
+  post: SocialPost
+  /** Nur dieses Netzwerk vermerken (z. B. LinkedIn, während Facebook bei Metricool liegt). */
+  netz?: Netzwerk
+  onSchliessen: () => void
+}) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
   const [links, setLinks] = useState<Record<string, string>>({})
@@ -32,7 +41,7 @@ export function GepostetDialog({ post, onSchliessen }: { post: SocialPost; onSch
             laedt={laeuft}
             disabled={falsch}
             onClick={() =>
-              void aus(() => gepostet(post.id, Object.fromEntries(Object.entries(links).filter(([, l]) => l))), {
+              void aus(() => gepostet(post.id, Object.fromEntries(Object.entries(links).filter(([, l]) => l)), netz), {
                 de: 'Als veröffentlicht vermerkt',
                 fr: 'Marqué comme publié',
               }).then(onSchliessen)
@@ -43,7 +52,7 @@ export function GepostetDialog({ post, onSchliessen }: { post: SocialPost; onSch
         }
       >
         <div className="flex flex-col gap-3">
-          {post.netzwerke.map((n) => (
+          {(netz ? [netz] : post.netzwerke).map((n) => (
             <Feld
               key={n}
               id={`link-${n}`}

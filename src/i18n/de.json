@@ -13279,7 +13279,13 @@
         "bilder": "Bilder und Videos (mehrere wählen)",
         "los": "Einspielen",
         "bericht": "{{beitraege}} Beiträge eingespielt, {{bilder}} Bilder angehängt, {{ohne}} Bilder fehlen noch."
-      }
+      },
+      "vonHandPosten": "{{netz}} von Hand posten",
+      "vonHandSchritte": "Text kopieren, Bild herunterladen, Seite öffnen und dort posten. Danach «Gepostet» klicken und den Link eintragen.",
+      "textKopieren": "Text kopieren",
+      "kopiert": "Kopiert",
+      "bildLaden": "Bild herunterladen",
+      "oeffnen": "Auf {{netz}} öffnen"
     },
     "newsletter": {
       "ergebnis": "{{geoeffnet}} geöffnet · {{geklickt}} geklickt · {{abgemeldet}} abgemeldet · {{leads}} Leads",

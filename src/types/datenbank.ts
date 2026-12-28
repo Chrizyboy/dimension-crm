@@ -22829,7 +22829,7 @@ export type Database = {
       social_ergebnis: { Args: { p_ergebnis: Json; p_id: string }; Returns: undefined }
       social_erledigt: { Args: { p_id: string }; Returns: undefined }
       social_freigeben: { Args: { p_id: string; p_zeitpunkt?: string }; Returns: undefined }
-      social_gepostet: { Args: { p_id: string; p_links?: Json }; Returns: undefined }
+      social_gepostet: { Args: { p_id: string; p_links?: Json; p_netz?: string }; Returns: undefined }
       social_konto_genutzt: {
         Args: { p_ablauf: string; p_dienst: string; p_fehler: string; p_refresh: string; p_token: string }
         Returns: undefined

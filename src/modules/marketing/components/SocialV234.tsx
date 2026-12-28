@@ -57,7 +57,7 @@ export function SocialV234() {
           {t('werbung.social.vierzehn', { frei: vierzehn.frei, alle: vierzehn.alle })}
         </p>
       )}
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <PostEditor key={`${offen?.id ?? 'neu'}-${String(runde)}`} inline post={offen} onSchliessen={neu} />
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap gap-2">
