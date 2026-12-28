@@ -1,5 +1,4 @@
 import { verkleinern } from '@/lib/bild'
-import { dokumentAdresse } from '@/services/dokumente'
 import { rufeFunktion } from '@/services/integrationen'
 import { supabase } from '@/services/supabase'
 import type { Format, Referenzanlage, SocialPost, SocialVerbindung } from '../types'
@@ -153,15 +152,6 @@ export async function bildHochladen(postId: string, datei: File): Promise<string
     .single()
   if (error) throw error
   return data.id
-}
-
-/** Adressen zum Anzeigen der Bilder (kurz gültig). */
-export async function bildAdressen(ids: string[]): Promise<Record<string, string>> {
-  if (!ids.length) return {}
-  const { data, error } = await db().from('dokumente').select('id, sharepoint_url, speicher_pfad').in('id', ids)
-  if (error) throw error
-  const paare = await Promise.all(data.map(async (d) => [d.id, (await dokumentAdresse(d)) ?? ''] as const))
-  return Object.fromEntries(paare)
 }
 
 /** Verbaute Anlagen als Vorlage: Ort, Leistung, Module, Wechselrichter, Batterie, Datum, nie der Name. */

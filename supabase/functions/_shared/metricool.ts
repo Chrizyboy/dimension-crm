@@ -3,7 +3,7 @@
 
 import { dienst } from './datenbank.ts'
 import { DienstFehler, leseJson, rufe } from './http.ts'
-import { metricoolFehlt, metricoolKoerper, type MetricoolEinstellung } from './metricool_post.ts'
+import { metricoolFehlt, metricoolKoerper, type MetricoolEinstellung, type MetricoolMedium } from './metricool_post.ts'
 import type { NetzErgebnis } from './posten.ts'
 import type { Netzwerk, PostDaten } from './social_text.ts'
 import { brauche, env } from './umgebung.ts'
@@ -49,15 +49,16 @@ async function senden(url: string, methode: 'POST' | 'DELETE', koerper?: unknown
   return daten
 }
 
-/** Erstes Bild als Adresse, die Metricool selbst abholen kann (7 Tage gültig). */
-async function bildAdresse(p: PostDaten): Promise<string | null> {
+/** Erstes Foto oder Video als Adresse, die Metricool selbst abholen kann (7 Tage gültig). */
+async function bildAdresse(p: PostDaten): Promise<MetricoolMedium | null> {
   const id = p.bilder[0]
   if (!id) return null
-  const [d] = await dienst.lies<{ speicher_pfad: string | null }[]>(
-    `dokumente?id=eq.${id}&geloescht_am=is.null&select=speicher_pfad`,
+  const [d] = await dienst.lies<{ speicher_pfad: string | null; mime_typ: string | null }[]>(
+    `dokumente?id=eq.${id}&geloescht_am=is.null&select=speicher_pfad,mime_typ`,
   )
   if (!d?.speicher_pfad) throw new DienstFehler('bild_fehlt', 404, 'Bild fehlt')
-  return dienst.signiert('dokumente', d.speicher_pfad, 7 * 24 * 3600)
+  const url = await dienst.signiert('dokumente', d.speicher_pfad, 7 * 24 * 3600)
+  return { url, video: Boolean(d.mime_typ?.startsWith('video/')) }
 }
 
 /** Einen freigegebenen Post an Metricool übergeben: je Netzwerk ein geplanter Beitrag, IDs im Ergebnis. */
@@ -65,7 +66,7 @@ export async function anMetricool(p: MetricoolPost, e: MetricoolEinstellung | un
   const marke = p.details.marke ?? p.mandant
   const fehlt = metricoolFehlt(e, marke)
   const ergebnis: Partial<Record<Netzwerk, NetzErgebnis>> = {}
-  let bild: string | null = null
+  let bild: MetricoolMedium | null = null
   try {
     if (fehlt) throw new DienstFehler(`metricool_${fehlt}`, 409, fehlt)
     bild = await bildAdresse(p)

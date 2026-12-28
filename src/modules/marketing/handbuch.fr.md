@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2026-12-28
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -51,7 +51,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 ### Planifier un post
 
 1. Onglet **Réseaux sociaux** : à gauche **Créer une publication** avec thème, origine de l’idée (p. ex. installation réalisée), réseaux et langue. À droite **Planifiées**, **Brouillons** et **Passées** ; un clic charge la publication à gauche, **Nouvelle publication** vide le formulaire.
-2. Proposer les textes avec **Rédiger avec l’IA** et les vérifier par réseau, image en photo propre ou depuis Canva. Jamais de noms ni d’adresses de clients dans un post.
+2. Proposer les textes avec **Rédiger avec l’IA** et les vérifier par réseau, joindre avec **Photo ou vidéo** une image ou une vidéo (50 Mo max.) ou la reprendre de Canva. La première s’affiche en grand et est publiée, les vidéos se lisent ; la liste à droite montre une vignette. Jamais de noms ni d’adresses de clients dans un post.
 3. **Envoyer pour validation**. L’administration fixe date et heure et valide avec **Approuver et planifier** ; **Publier maintenant** tout de suite.
 4. Sans connexion au réseau, la cloche sonne à l’heure prévue : publier à la main et cliquer **Publié**.
 5. Les publications préparées s’importent avec **Importer un fichier** (social-media-daten.json et les images). Même ID = mise à jour tant que la publication n’est pas validée. En haut : **14 prochains jours : x publications sur y validées**.
@@ -115,7 +115,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 - Les posts ne partent qu’après validation par l’administration (Halora : Loris ou Chris, Andreas ses propres publications LinkedIn).
 - Seuls les droits Prix ou Finances voient les coûts ; attribuer seulement Finances.
 - Photos pour la publicité seulement avec l’accord saisi du client.
-- Instagram demande des images JPEG.
+- Instagram demande des images JPEG. Les vidéos passent uniquement par Metricool (en Reel sur Instagram), 50 Mo max.
 - Un compte d’entreprise par réseau et par langue (Instagram et LinkedIn en DE et FR, deux pages Facebook).
 
 ## Questions fréquentes {#fragen}
@@ -138,6 +138,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 28.12.2026: Réseaux sociaux : image ou vidéo en grand dans la publication et en vignette dans la liste ; joindre et lire des vidéos, via Metricool (Reel sur Instagram).
 - 27.12.2026: Nouvel onglet **Plan** (Halora) : plan marketing avec objectifs, tâches par mois, canaux, budget et origine par lead.
 - 27.12.2026: Réseaux sociaux pour Halora : **Importer un fichier**, **Refuser** avec motif, blocage si [crochets], aperçu des 14 prochains jours et envoi via Metricool (désactivé tant que les canaux ne sont pas connectés).
 - 27.12.2026: Nouvel onglet **Publicité** : coûts et résultat par domaine (solaire, pompe à chaleur, climatisation, toiture) et canal, contrôle mensuel avec procès-verbal, commandes avec marge, retour à Google.

@@ -1,21 +1,20 @@
-import { CalendarClock, FileUp, Hand, Plus, RefreshCw } from 'lucide-react'
+import { FileUp, Plus, RefreshCw } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
-import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
-import { formatDatumZeit } from '@/lib/format'
 import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useMandat } from '@/stores/mandat'
 import { usePosts } from '../hooks/useMarketing'
+import { useMedien } from '../hooks/useMedien'
 import { naechsteTage, sortierZeit } from '../lib/socialPlan'
-import { postText } from '../lib/texte'
 import type { PostStatus, SocialPost } from '../types'
 import { EinspielenDialog } from './EinspielenDialog'
 import { MetricoolKarte } from './MetricoolKarte'
 import { PostEditor } from './PostEditor'
+import { PostZeile } from './PostZeile'
 import { Verbindungen } from './Verbindungen'
 
 const LISTEN: { id: 'geplant' | 'entwuerfe' | 'vergangen'; status: PostStatus[] }[] = [
@@ -41,6 +40,7 @@ export function SocialV234() {
     'admin',
   )
   const mandat = useMandat((z) => z.aktiv)
+  const medien = useMedien((posts.data ?? []).flatMap((p) => p.bilder.slice(0, 1)))
   if (posts.error) return <Fehlerzustand details={String(posts.error)} onNochmal={() => void posts.refetch()} />
   const zeit = sortierZeit
   const vierzehn = naechsteTage(posts.data ?? [], 14)
@@ -103,41 +103,14 @@ export function SocialV234() {
                     <ul className="glas divide-y overflow-hidden rounded-xl">
                       {liste.map((p) => (
                         <li key={p.id}>
-                          <button
-                            type="button"
-                            onClick={() => {
+                          <PostZeile
+                            post={p}
+                            medium={p.bilder[0] ? medien.data?.[p.bilder[0]] : undefined}
+                            aktiv={offen?.id === p.id}
+                            onOeffnen={() => {
                               setOffen(p)
                             }}
-                            aria-current={offen?.id === p.id ? 'true' : undefined}
-                            className="hover:bg-muted/40 focus-visible:ring-ring aria-[current]:bg-muted/50 flex w-full flex-col gap-1 px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset"
-                          >
-                            <span className="flex flex-wrap items-center gap-1.5 text-sm font-medium">
-                              {p.thema || t('marketing.post.ohneThema')}
-                              <Badge
-                                ton={p.status === 'fehler' ? 'kritisch' : p.status === 'geplant' ? 'ok' : 'neutral'}
-                              >
-                                {t(`marketing.post.status.${p.status}`)}
-                              </Badge>
-                              {p.details.marke === 'andreas' && <Badge ton="neutral">Andreas</Badge>}
-                              {p.details.von_hand && p.status === 'geplant' && (
-                                <Badge ton="warnung">
-                                  <Hand className="size-3" aria-hidden="true" />
-                                  {t('werbung.social.vonHand')}
-                                </Badge>
-                              )}
-                            </span>
-                            <span className="text-muted-foreground zahlen flex items-center gap-1 text-xs">
-                              <CalendarClock className="size-3.5" aria-hidden="true" />
-                              {p.geplant_am || p.datum ? formatDatumZeit(zeit(p)) : t('werbung.social.ohneTag')}
-                              {' · '}
-                              {p.netzwerke.map((n) => t(`marketing.netzwerk.${n}`)).join(', ')}
-                            </span>
-                            <span className="text-muted-foreground line-clamp-1 text-xs">
-                              {(p.netzwerke[0] && postText(p, p.netzwerke[0])) ||
-                                p.idee ||
-                                t('marketing.post.ohneText')}
-                            </span>
-                          </button>
+                          />
                         </li>
                       ))}
                     </ul>

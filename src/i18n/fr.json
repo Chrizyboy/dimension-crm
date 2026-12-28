@@ -3471,7 +3471,9 @@
     "marketingplan_herkunft": "Cette origine n’existe pas.",
     "marketingplan_kein_recht": "Seule l’administration peut importer.",
     "marketingplan_datei": "Le fichier n’est pas un plan marketing.",
-    "marketingplan_text_fehlt": "Veuillez saisir un texte."
+    "marketingplan_text_fehlt": "Veuillez saisir un texte.",
+    "social_video_gross": "La vidéo dépasse 50 Mo. Merci de l’exporter plus courte ou plus légère.",
+    "social_medium_art": "Seulement des photos ou vidéos (MP4, MOV, WebM)."
   },
   "ausgang": {
     "knopf": {
@@ -3824,7 +3826,8 @@
       "uid_register": "Le registre IDE ne répond pas. Réessaie plus tard ou saisis à la main.",
       "elcom": "Les données ElCom (LINDAS) sont inaccessibles.",
       "elcom_leer": "L’ElCom n’a pas encore publié de données pour cette année.",
-      "geo_admin": "geo.admin.ch ne répond pas."
+      "geo_admin": "geo.admin.ch ne répond pas.",
+      "video_nur_metricool": "Les vidéos passent uniquement par Metricool."
     }
   },
   "verbindungen": {
@@ -8387,12 +8390,12 @@
       },
       "anlage": "Installation (sans nom)",
       "anlageWaehlen": "Choisir l’installation",
-      "foto": "Propre photo",
+      "foto": "Photo ou vidéo",
       "inCanva": "Créer dans Canva",
       "ausCanva": "Reprendre l’image de Canva",
-      "canvaNichtVerbunden": "Canva n’est pas connecté. Les propres photos fonctionnent toujours.",
-      "bildNr": "Image {{nr}}",
-      "bildEntfernen": "Retirer l’image",
+      "canvaNichtVerbunden": "Canva n’est pas connecté. Les propres photos et vidéos fonctionnent toujours.",
+      "bildNr": "Image ou vidéo {{nr}}",
+      "bildEntfernen": "Retirer",
       "wirdGepostet": "sera publiée",
       "zeichen": "{{anzahl}} / {{max}} caractères",
       "hinweis": {
@@ -13273,7 +13276,7 @@
         "titel": "Importer des publications",
         "text": "Choisissez social-media-daten.json et les images. Même ID = mise à jour tant que la publication n’est pas validée. Rien n’est publié.",
         "datei": "Fichier (JSON)",
-        "bilder": "Images (sélection multiple)",
+        "bilder": "Images et vidéos (sélection multiple)",
         "los": "Importer",
         "bericht": "{{beitraege}} publications importées, {{bilder}} images jointes, {{ohne}} images manquantes."
       }

@@ -45,6 +45,8 @@ async function bildLesen(p: PostDaten): Promise<Bild | null> {
   if (!id) return null
   const [d] = await dienst.lies<Bild[]>(`dokumente?id=eq.${id}&geloescht_am=is.null&select=speicher_pfad,mime_typ`)
   if (!d?.speicher_pfad) throw new DienstFehler('bild_fehlt', 404, 'Bild fehlt')
+  // Direkt zu Meta/LinkedIn gehen nur Bilder; Videos plant Metricool (Entscheid 0070)
+  if (d.mime_typ?.startsWith('video/')) throw new DienstFehler('video_nur_metricool', 409, 'Video nur über Metricool')
   return d
 }
 
