@@ -1,4 +1,4 @@
-﻿# Facebook und Instagram direkt aus dem CRM (Chris 28.12.2026): App-ID, Login-Konfiguration und App-Geheimcode der
+# Facebook und Instagram direkt aus dem CRM (Chris 28.12.2026): App-ID, Login-Konfiguration und App-Geheimcode der
 # Meta-App als Supabase-Secrets setzen (META_APP_ID, META_CONFIG_ID, META_APP_SECRET).
 #
 # Aufruf (PowerShell, kein Admin nötig), IDs kommen als Argumente, damit sie nicht in Git stehen:
