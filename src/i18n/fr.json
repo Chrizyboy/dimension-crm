@@ -2468,11 +2468,23 @@
         "annahmen": "Hypothèses de cette estimation",
         "optionenHinweis": "Montage et TVA inclus.",
         "keineOptionen": "Aucune option.",
-        "naechster": "Prochaine étape : visite sur place dès le {{datum}}",
-        "naechsterOhne": "Prochaine étape : visite sur place",
+        "naechster": "Fixez maintenant une visite sur place, dès le {{datum}}",
+        "naechsterOhne": "Fixez maintenant une visite sur place",
         "naechsterText": "Nous contrôlons le toit, le compteur et le tableau, puis nous vous établissons une offre ferme à prix fixe.",
         "kosten": "Coûts",
-        "foerderung": "Subventions"
+        "foerderung": "Subventions",
+        "aufrufTitel": "Votre prochaine étape : fixer une visite sur place",
+        "aufrufText": "Appelez {{person}} : {{tel}}. Ou répondez simplement à ce mail.",
+        "aufrufOhneTel": "Répondez simplement à ce mail, nous vous contactons pour un rendez-vous.",
+        "leistungenTitel": "Votre maison peut faire plus",
+        "leistung": {
+          "solar": "Installation solaire",
+          "waermepumpe": "Pompe à chaleur",
+          "klima": "Climatisation",
+          "dach": "Toiture"
+        },
+        "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse en 1 jour ouvrable",
+        "ruf": "Appelez-nous"
       }
     }
   },

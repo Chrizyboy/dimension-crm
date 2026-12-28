@@ -6,11 +6,15 @@ import {
   A4,
   BREITE,
   RAND,
+  BILD_DACH,
+  LEISTUNGEN,
   absatz,
+  bildFuellend,
   flaeche,
   haloraLogo,
   haloraLogoBreite,
   kasten,
+  ladeJpg,
   linie,
   palette,
   rahmen,
@@ -51,7 +55,8 @@ const zahl = (n: number) =>
  * pdf-lib wird erst beim Erstellen geladen.
  */
 export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Promise<Uint8Array> {
-  const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
+  const lib = await import('pdf-lib')
+  const { PDFDocument, StandardFonts, rgb } = lib
   const doc = await PDFDocument.create()
   const tx = (x: Text) => t(x.k, x.w ?? {})
   const p = (k: string, w?: Record<string, unknown>) => t(`offerten.ro.pdf.${k}`, w ?? {})
@@ -66,6 +71,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     fett,
     farbe: (f) => rgb(f[0], f[1], f[2]),
     p: pal,
+    lib,
   })
   const r = d.ergebnis
   const rechts = RAND + BREITE
@@ -106,27 +112,36 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   await kopf(s1, p('titel'))
   if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 764, { groesse: 7.5, farbe: pal.grau })
 
-  let y = 730
-  const links = [d.kunde.name, d.kunde.strasse ?? '', ortZeile].filter(Boolean)
-  const kontakt = [d.absender.personTelefon ?? d.absender.telefon, d.absender.email].filter(Boolean)
-  const rechtsBlock = [d.absender.firma, d.absender.person, firmaZeile, ...kontakt].filter(Boolean)
-  schreibe(s1, p('fuer'), RAND, y, { groesse: 7.5, farbe: pal.grau })
-  schreibe(s1, p('ansprechpartner'), RAND + 260, y, { groesse: 7.5, farbe: pal.grau })
-  for (let i = 0; i < Math.max(links.length, rechtsBlock.length); i++) {
-    y -= 13
-    if (links[i]) schreibe(s1, links[i] ?? '', RAND, y, { fett: i === 0, groesse: 9 })
-    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0, groesse: 9 })
-  }
-
-  y -= 32
   const headline =
     r.kwp > 0
       ? d.kunde.strasse
         ? p('headline', { strasse: d.kunde.strasse })
         : p('headlineOhne')
       : p('headlineAndere')
-  y = absatz(s1, headline, RAND, y, BREITE - 60, { groesse: 16, fett: true }) - 2
-  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE - 40, { groesse: 9 }) - 12
+  // Foto mit Überschrift wie die Titelseite der Offerte; ohne Foto nur die Überschrift.
+  let y = 752
+  const dach = await ladeJpg(doc, BILD_DACH)
+  if (dach) {
+    const h = 132
+    bildFuellend(s1, dach, RAND, y, BREITE, h)
+    absatz(s1, headline, RAND + 18, y - 38, 250, { groesse: 17, fett: true, farbe: [1, 1, 1] })
+    y -= h + 22
+  } else {
+    y = absatz(s1, headline, RAND, y - 16, BREITE - 60, { groesse: 16, fett: true }) - 8
+  }
+
+  const links = [d.kunde.name, d.kunde.strasse ?? '', ortZeile].filter(Boolean)
+  const kontakt = [d.absender.personTelefon ?? d.absender.telefon, d.absender.email].filter(Boolean)
+  const rechtsBlock = [`${d.absender.person}, ${d.absender.firma}`, firmaZeile, kontakt.join(' · ')].filter(Boolean)
+  schreibe(s1, p('fuer'), RAND, y, { groesse: 7.5, farbe: pal.grau })
+  schreibe(s1, p('ansprechpartner'), RAND + 260, y, { groesse: 7.5, farbe: pal.grau })
+  for (let i = 0; i < Math.max(links.length, rechtsBlock.length); i++) {
+    y -= 12
+    if (links[i]) schreibe(s1, links[i] ?? '', RAND, y, { fett: i === 0, groesse: 9 })
+    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0, groesse: 9 })
+  }
+  y -= 22
+  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE, { groesse: 9 }) - 10
 
   // Kennzahlen: nur, was es gibt.
   const kz: [string, string, string][] = []
@@ -203,7 +218,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     y,
     { groesse: 7.5, farbe: pal.grau },
   )
-  y -= 18
+  y -= 14
 
   // Gewünschte Extras (Klima) mit eigenem Preis, nie im Total.
   const klima = r.optionen.filter((o) => o.text.k.includes('klima'))
@@ -219,9 +234,21 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
         : chf(o.vonRappen, true)
       schreibe(s1, o.ab ? p('ab', { betrag }) : betrag, rechts - 12, yy, { fett: true, groesse: 9, rechts: true })
     })
-    y -= 68
+    y -= 64
   }
-  absatz(s1, p('fussnote'), RAND, Math.max(y, 60), BREITE, { groesse: 7, farbe: pal.grau })
+  // Aufruf: der Kunde soll den Termin vor Ort abmachen wollen.
+  const tel = d.absender.personTelefon ?? d.absender.telefon
+  const aufrufY = y - 2
+  flaeche(s1, RAND, aufrufY, BREITE, 40, pal.akzent)
+  schreibe(s1, p('aufrufTitel'), RAND + 14, aufrufY - 16, { fett: true, groesse: 10.5, farbe: pal.dunkel })
+  schreibe(
+    s1,
+    tel ? p('aufrufText', { person: d.absender.person, tel }) : p('aufrufOhneTel'),
+    RAND + 14,
+    aufrufY - 30,
+    { groesse: 8.5, farbe: pal.dunkel },
+  )
+  absatz(s1, p('fussnote'), RAND, aufrufY - 52, BREITE, { groesse: 7, farbe: pal.grau })
   fuss(s1, 1)
 
   // ---------- Seite 2 ----------
@@ -287,18 +314,37 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     yr -= 6
   }
 
-  // Nächster Schritt im dunklen Kasten, über dem Fuss.
-  const kastenY = Math.min(Math.min(yl, yr) - 16, 140)
-  kasten(s2, RAND, kastenY, BREITE, 74, pal.dunkel, 8)
+  // «Ihr Haus kann mehr»: Fotos der Leistungen wie in der Offerte, nur wenn Platz ist.
+  const kastenY = 128
+  let yb = Math.min(yl, yr) - 14
+  const bilder = await Promise.all(LEISTUNGEN.map((k) => ladeJpg(doc, `./richtofferte/leistung-${k}.jpg`)))
+  const bw = (BREITE - 3 * 10) / 4
+  const bh = bw * 0.5
+  if (bilder.every(Boolean) && yb - (bh + 34) > kastenY + 6) {
+    schreibe(s2, p('leistungenTitel'), RAND, yb - 2, { fett: true, groesse: 10 })
+    yb -= 14
+    LEISTUNGEN.forEach((k, i) => {
+      const x = RAND + i * (bw + 10)
+      const bild = bilder[i]
+      if (bild) bildFuellend(s2, bild, x, yb, bw, bh)
+      schreibe(s2, p(`leistung.${k}`), x, yb - bh - 12, { fett: true, groesse: 8.5 })
+    })
+  }
+
+  // Aufruf im dunklen Kasten über dem Fuss: Termin vor Ort abmachen.
+  kasten(s2, RAND, kastenY, BREITE, 86, pal.dunkel, 8)
   schreibe(s2, d.terminAb ? p('naechster', { datum: d.terminAb }) : p('naechsterOhne'), RAND + 20, kastenY - 26, {
     fett: true,
-    groesse: 12,
+    groesse: 13,
     farbe: weiss,
   })
-  absatz(s2, p('naechsterText'), RAND + 20, kastenY - 42, 330, { groesse: 8.5, farbe: [0.85, 0.85, 0.87] })
-  schreibe(s2, d.absender.person, rechts - 20, kastenY - 30, { fett: true, groesse: 9.5, farbe: weiss, rechts: true })
-  const tel = d.absender.personTelefon ?? d.absender.telefon
-  if (tel) schreibe(s2, tel, rechts - 20, kastenY - 45, { fett: true, groesse: 9.5, farbe: pal.akzent, rechts: true })
+  absatz(s2, p('naechsterText'), RAND + 20, kastenY - 43, 320, { groesse: 8.5, farbe: [0.85, 0.85, 0.87] })
+  schreibe(s2, p('versprechen'), RAND + 20, kastenY - 74, { groesse: 8, farbe: pal.akzent, fett: true })
+  schreibe(s2, p('ruf'), rechts - 20, kastenY - 26, { groesse: 8, farbe: [0.75, 0.75, 0.78], rechts: true })
+  schreibe(s2, d.absender.person, rechts - 20, kastenY - 42, { fett: true, groesse: 10, farbe: weiss, rechts: true })
+  if (tel) schreibe(s2, tel, rechts - 20, kastenY - 58, { fett: true, groesse: 12, farbe: pal.akzent, rechts: true })
+  if (d.absender.email)
+    schreibe(s2, d.absender.email, rechts - 20, kastenY - 72, { groesse: 8.5, farbe: weiss, rechts: true })
   fuss(s2, 2)
 
   return doc.save()
