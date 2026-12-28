@@ -2470,7 +2470,9 @@
         "keineOptionen": "Keine Optionen.",
         "naechster": "Nächster Schritt: Termin vor Ort ab {{datum}}",
         "naechsterOhne": "Nächster Schritt: Termin vor Ort",
-        "naechsterText": "Wir prüfen Dach, Zähler und Verteiler und erstellen Ihnen danach eine verbindliche Offerte mit Fixpreis."
+        "naechsterText": "Wir prüfen Dach, Zähler und Verteiler und erstellen Ihnen danach eine verbindliche Offerte mit Fixpreis.",
+        "kosten": "Kosten",
+        "foerderung": "Förderungen"
       }
     }
   },

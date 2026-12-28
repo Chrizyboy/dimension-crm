@@ -7,10 +7,13 @@ import {
   BREITE,
   RAND,
   absatz,
+  flaeche,
   haloraLogo,
+  haloraLogoBreite,
   kasten,
   linie,
   palette,
+  rahmen,
   schreibe,
   sicher,
   type Zeichner,
@@ -42,8 +45,9 @@ const zahl = (n: number) =>
     .replace(/[\u2019\u202f]/g, "'")
 
 /**
- * Richtofferte als PDF, 2 Seiten A4 wie die Referenz Fässler (Übergabe Kap. 7): Seite 1 Kennzahlen und
- * Kostenschätzung mit «Ihre Investition», Seite 2 alle Positionen, Optionen, Annahmen und nächster Schritt.
+ * Richtofferte als PDF, 2 Seiten A4 wie die Referenz Fässler (Übergabe Kap. 7) im Design der Halora-Offerten
+ * (Chris 28.12.2026): Seite 1 Kennzahlen und Kostenübersicht mit «Ihre Investition», Seite 2 alle Positionen,
+ * Optionen, Annahmen und nächster Schritt.
  * pdf-lib wird erst beim Erstellen geladen.
  */
 export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Promise<Uint8Array> {
@@ -70,62 +74,59 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     .filter(Boolean)
     .join(', ')
 
-  const kopf = async (z: Zeichner, klein: boolean) => {
-    if (d.absender.mandant === 'halora') haloraLogo(z, RAND, 806, klein ? 18 : 26)
-    else {
-      const bild = await fetch(`./logo/logo-hell-${d.kunde.sprache}.png`).then((x) => (x.ok ? x.arrayBuffer() : null))
-      if (bild) {
-        const png = await doc.embedPng(bild)
-        const h = klein ? 20 : 28
-        z.seite.drawImage(png, { x: RAND, y: 806 - h, width: (png.width / png.height) * h, height: h })
-      } else schreibe(z, d.absender.firma, RAND, 790, { groesse: 14, fett: true })
+  const kicker = d.kicker.join(' · ') || p('titel')
+  // Kopf wie die Halora-Offerten: kleine Zeile und Titel links, Logo rechts.
+  const kopf = async (z: Zeichner, titel: string) => {
+    schreibe(z, kicker, RAND, 800, { groesse: 8.5, farbe: pal.grau })
+    schreibe(z, titel, RAND, 779, { groesse: 19 })
+    if (d.absender.mandant === 'halora') {
+      const h = 22
+      haloraLogo(z, rechts - haloraLogoBreite(h), 803, h)
+      return
     }
+    const bild = await fetch(`./logo/logo-hell-${d.kunde.sprache}.png`).then((x) => (x.ok ? x.arrayBuffer() : null))
+    if (bild) {
+      const png = await doc.embedPng(bild)
+      const h = 26
+      const b = (png.width / png.height) * h
+      z.seite.drawImage(png, { x: rechts - b, y: 803 - h, width: b, height: h })
+    } else schreibe(z, d.absender.firma, rechts, 785, { groesse: 13, fett: true, rechts: true })
   }
+  // Fuss wie die Halora-Offerten: Datum, Nummer, Seite.
   const fuss = (z: Zeichner, seite: number) => {
-    linie(z, RAND, rechts, 46)
-    schreibe(z, [d.absender.firma, firmaZeile, d.absender.email].filter(Boolean).join(' · '), RAND, 32, {
-      groesse: 7.5,
-      farbe: pal.grau,
-    })
-    schreibe(z, p('seite', { n: seite }), rechts, 32, { groesse: 7.5, farbe: pal.grau, rechts: true })
+    const g = { groesse: 7.5, farbe: pal.grau }
+    schreibe(z, formatDatum(d.datum), RAND, 30, g)
+    const nr = sicher(d.nummer)
+    schreibe(z, nr, RAND + BREITE / 2 - z.normal.widthOfTextAtSize(nr, 7.5) / 2, 30, g)
+    schreibe(z, p('seite', { n: seite }), rechts, 30, { ...g, rechts: true })
   }
 
   // ---------- Seite 1 ----------
   const s1 = neueSeite()
-  await kopf(s1, false)
-  if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 768, { groesse: 7.5, farbe: pal.grau })
-  schreibe(s1, p('titel'), rechts, 800, { fett: true, groesse: 10, rechts: true })
-  schreibe(s1, `${d.absender.ort ?? ''}, ${formatDatum(d.datum)}`, rechts, 787, {
-    groesse: 8.5,
-    rechts: true,
-    farbe: pal.grau,
-  })
-  schreibe(s1, p('nummer', { nummer: d.nummer }), rechts, 775, { groesse: 8.5, rechts: true, farbe: pal.grau })
+  await kopf(s1, p('titel'))
+  if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 764, { groesse: 7.5, farbe: pal.grau })
 
-  let y = 735
+  let y = 730
+  const links = [d.kunde.name, d.kunde.strasse ?? '', ortZeile].filter(Boolean)
+  const kontakt = [d.absender.personTelefon ?? d.absender.telefon, d.absender.email].filter(Boolean)
+  const rechtsBlock = [d.absender.firma, d.absender.person, firmaZeile, ...kontakt].filter(Boolean)
   schreibe(s1, p('fuer'), RAND, y, { groesse: 7.5, farbe: pal.grau })
   schreibe(s1, p('ansprechpartner'), RAND + 260, y, { groesse: 7.5, farbe: pal.grau })
-  const links = [d.kunde.name, d.kunde.strasse ?? '', ortZeile].filter(Boolean)
-  const kontakt = [d.absender.personTelefon ?? d.absender.telefon, d.absender.email].filter(Boolean).join(' · ')
-  const rechtsBlock = [`${d.absender.person}, ${d.absender.firma}`, firmaZeile, kontakt].filter(Boolean)
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < Math.max(links.length, rechtsBlock.length); i++) {
     y -= 13
-    if (links[i]) schreibe(s1, links[i] ?? '', RAND, y, { fett: i === 0 })
-    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0 })
+    if (links[i]) schreibe(s1, links[i] ?? '', RAND, y, { fett: i === 0, groesse: 9 })
+    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0, groesse: 9 })
   }
 
-  y -= 34
-  s1.seite.drawCircle({ x: RAND + 4, y: y + 3, size: 3.5, color: s1.farbe(pal.akzent) })
-  schreibe(s1, d.kicker.join(' · '), RAND + 14, y, { groesse: 8.5, farbe: pal.grau })
-  y -= 30
+  y -= 32
   const headline =
     r.kwp > 0
       ? d.kunde.strasse
         ? p('headline', { strasse: d.kunde.strasse })
         : p('headlineOhne')
       : p('headlineAndere')
-  y = absatz(s1, headline, RAND, y, BREITE - 60, { groesse: 21, fett: true }) - 4
-  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE - 40, { groesse: 9.5 }) - 14
+  y = absatz(s1, headline, RAND, y, BREITE - 60, { groesse: 16, fett: true }) - 2
+  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE - 40, { groesse: 9 }) - 12
 
   // Kennzahlen: nur, was es gibt.
   const kz: [string, string, string][] = []
@@ -141,110 +142,132 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   else if (d.kunde.verbrauchKwh && !r.ertragKwh)
     kz.push([p('kzVerbrauchTitel'), `${zahl(d.kunde.verbrauchKwh)} kWh`, ''])
   if (kz.length > 0) {
-    linie(s1, RAND, rechts, y + 6)
-    const w = BREITE / 4
+    const n = Math.min(kz.length, 4)
+    const w = (BREITE - (n - 1) * 8) / n
     kz.slice(0, 4).forEach(([titel, wert, unter], i) => {
-      const x = RAND + i * w
-      schreibe(s1, titel, x, y - 8, { groesse: 7.5, farbe: pal.grau })
-      schreibe(s1, wert, x, y - 26, { groesse: 15, fett: true })
-      if (unter) schreibe(s1, unter, x, y - 39, { groesse: 7.5, farbe: pal.grau })
+      const x = RAND + i * (w + 8)
+      rahmen(s1, x, y, w, 52)
+      schreibe(s1, titel, x + 10, y - 14, { groesse: 7.5, farbe: pal.grau })
+      schreibe(s1, wert, x + 10, y - 31, { groesse: 13, fett: true })
+      if (unter) schreibe(s1, unter, x + 10, y - 44, { groesse: 7, farbe: pal.grau })
     })
-    y -= 52
-    linie(s1, RAND, rechts, y)
-    y -= 18
+    y -= 66
   }
 
-  // Kostenschätzung im grauen Kasten.
-  const zeilen = r.bloecke.length + 4
-  const hKasten = 40 + zeilen * 17 + 54
-  kasten(s1, RAND, y, BREITE, hKasten, pal.flaeche, 16)
-  let ky = y - 24
-  schreibe(s1, p('kostenschaetzung'), RAND + 16, ky, { groesse: 11, fett: true })
-  ky -= 22
-  const kzeile = (l: string, w: string, a: { fett?: boolean; gruen?: boolean } = {}) => {
-    const farbe = a.gruen ? pal.gruen : pal.text
-    schreibe(s1, l, RAND + 16, ky, { fett: !!a.fett, farbe })
-    schreibe(s1, w, rechts - 16, ky, { fett: !!a.fett, farbe, rechts: true })
-    linie(s1, RAND + 16, rechts - 16, ky - 6)
-    ky -= 17
+  // Kostenübersicht als Tabelle mit Rahmen und Spalte links, wie «Angebotsübersicht» der Offerten.
+  const ZH = 19
+  const LABEL = 118
+  const abschnitt = (
+    label: string | null,
+    zeilen: { l: string; w: string; fett?: boolean; hell?: boolean; gruen?: boolean }[],
+  ) => {
+    const h = zeilen.length * ZH
+    const x0 = label ? RAND + LABEL : RAND
+    zeilen.forEach((z, i) => {
+      const yo = y - i * ZH
+      if (z.hell) flaeche(s1, x0, yo, rechts - x0, ZH, pal.flaeche)
+      if (i > 0) linie(s1, x0, rechts, yo)
+      const farbe = z.gruen ? pal.gruen : pal.text
+      schreibe(s1, z.l, x0 + 10, yo - 13, { groesse: 9, fett: !!z.fett, farbe })
+      schreibe(s1, z.w, rechts - 10, yo - 13, { groesse: 9, fett: !!z.fett, farbe, rechts: true })
+    })
+    if (label) {
+      schreibe(s1, label, RAND + 10, y - 13, { groesse: 9 })
+      s1.seite.drawLine({
+        start: { x: x0, y },
+        end: { x: x0, y: y - h },
+        thickness: 0.8,
+        color: s1.farbe(pal.linie),
+      })
+    }
+    rahmen(s1, RAND, y, BREITE, h)
+    y -= h + 8
   }
-  for (const b of r.bloecke) kzeile(tx(b.titel), chf(blockSumme(b)))
-  kzeile(p('mwst', { satz: d.mwstProzent }), chf(r.mwstRappen))
-  kzeile(p('totalInkl'), chf(r.inklRappen), { fett: true })
-  if (r.eivRappen > 0) kzeile(p('eiv'), `– ${chf(r.eivRappen)}`, { gruen: true })
-  ky -= 12
-  schreibe(s1, p('investition'), RAND + 16, ky, { fett: true, groesse: 10.5 })
-  schreibe(s1, chf(r.investitionRappen, true), rechts - 16, ky - 6, { fett: true, groesse: 22, rechts: true })
+  abschnitt(p('kosten'), [
+    ...r.bloecke.map((b) => ({ l: tx(b.titel), w: chf(blockSumme(b)) })),
+    { l: p('totalExkl'), w: chf(r.exklRappen) },
+    { l: p('mwst', { satz: d.mwstProzent }), w: chf(r.mwstRappen) },
+    { l: p('totalInkl'), w: chf(r.inklRappen), fett: true, hell: true },
+  ])
+  if (r.eivRappen > 0) abschnitt(p('foerderung'), [{ l: p('eiv'), w: `– ${chf(r.eivRappen)}`, gruen: true }])
+  // Investition gross, Bandbreite darunter.
+  flaeche(s1, RAND, y, BREITE, 30, pal.flaeche)
+  rahmen(s1, RAND, y, BREITE, 30)
+  schreibe(s1, p('investition'), RAND + 10, y - 19, { groesse: 10.5, fett: true })
+  schreibe(s1, chf(r.investitionRappen, true), rechts - 10, y - 21, { groesse: 16, fett: true, rechts: true })
+  y -= 42
   schreibe(
     s1,
     p('bandbreite', { von: chf(r.bandbreite[0], true), bis: chf(r.bandbreite[1], true).replace('CHF ', '') }),
-    RAND + 16,
-    ky - 14,
-    {
-      groesse: 7.5,
-      farbe: pal.grau,
-    },
+    RAND,
+    y,
+    { groesse: 7.5, farbe: pal.grau },
   )
-  y -= hKasten + 14
+  y -= 18
 
-  // Gewünschte Extras (Klima) als goldene Box, mit eigenem Preis, nie im Total.
+  // Gewünschte Extras (Klima) mit eigenem Preis, nie im Total.
   const klima = r.optionen.filter((o) => o.text.k.includes('klima'))
   if (klima.length > 0) {
-    kasten(s1, RAND, y, BREITE, 62, pal.akzentFlaeche, 16)
-    schreibe(s1, p('klimaTitel'), RAND + 18, y - 22, { fett: true, groesse: 11 })
-    absatz(s1, p('klimaText'), RAND + 18, y - 36, 200, { groesse: 8, farbe: pal.grau })
+    flaeche(s1, RAND, y, BREITE, 56, pal.akzentFlaeche)
+    schreibe(s1, p('klimaTitel'), RAND + 12, y - 19, { fett: true, groesse: 10 })
+    absatz(s1, p('klimaText'), RAND + 12, y - 33, 210, { groesse: 7.5, farbe: pal.grau })
     klima.forEach((o, i) => {
-      const yy = y - 24 - i * 16
+      const yy = y - 20 - i * 16
       schreibe(s1, tx(o.text), RAND + 270, yy, { groesse: 8.5 })
       const betrag = o.bisRappen
         ? `${chf(o.vonRappen, true)}–${chf(o.bisRappen, true).replace('CHF ', '')}`
         : chf(o.vonRappen, true)
-      schreibe(s1, o.ab ? p('ab', { betrag }) : betrag, rechts - 18, yy, { fett: true, groesse: 9, rechts: true })
+      schreibe(s1, o.ab ? p('ab', { betrag }) : betrag, rechts - 12, yy, { fett: true, groesse: 9, rechts: true })
     })
-    y -= 76
+    y -= 68
   }
-  absatz(s1, p('fussnote'), RAND, Math.max(y, 70), BREITE, { groesse: 7, farbe: pal.grau })
+  absatz(s1, p('fussnote'), RAND, Math.max(y, 60), BREITE, { groesse: 7, farbe: pal.grau })
   fuss(s1, 1)
 
   // ---------- Seite 2 ----------
   const s2 = neueSeite()
-  await kopf(s2, true)
-  schreibe(s2, `${p('titel')} · ${d.kunde.name}${d.kunde.ort ? `, ${d.kunde.ort}` : ''}`, rechts, 795, {
-    groesse: 8,
-    farbe: pal.grau,
-    rechts: true,
-  })
-  y = 755
-  schreibe(s2, p('detail'), RAND, y, { groesse: 15, fett: true })
-  y -= 22
-  schreibe(s2, p('position'), RAND, y, { groesse: 7.5, farbe: pal.grau })
-  schreibe(s2, p('chfExkl'), rechts, y, { groesse: 7.5, farbe: pal.grau, rechts: true })
-  y -= 8
-  linie(s2, RAND, rechts, y, 1.6, pal.text)
-  y -= 14
-  const tzeile = (l: string, w: string, a: { fett?: boolean } = {}) => {
-    schreibe(s2, l.length > 95 ? `${l.slice(0, 94)}…` : l, RAND + 4, y, { groesse: 8.5, fett: !!a.fett })
-    schreibe(s2, w, rechts - 4, y, { groesse: 8.5, fett: !!a.fett, rechts: true })
-    linie(s2, RAND, rechts, y - 5)
-    y -= 15
+  await kopf(s2, p('detail'))
+  y = 750
+  // Schwarzer Tabellenkopf wie «Detaillierte Kosten».
+  const weiss = [1, 1, 1] as const
+  flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
+  schreibe(s2, p('position'), RAND + 10, y - 13.5, { groesse: 8.5, farbe: weiss })
+  schreibe(s2, p('chfExkl'), rechts - 10, y - 13.5, { groesse: 8.5, farbe: weiss, rechts: true })
+  y -= 20
+  const TH = 17
+  const tabelleOben = y
+  const tzeile = (l: string, w: string, a: { gruppe?: boolean; fett?: boolean; summe?: boolean } = {}) => {
+    if (a.gruppe) flaeche(s2, RAND, y, BREITE, TH, pal.flaeche)
+    else linie(s2, RAND, rechts, y)
+    const x = a.gruppe || a.fett || a.summe ? RAND + 10 : RAND + 20
+    schreibe(s2, l.length > 92 ? `${l.slice(0, 91)}…` : l, x, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett })
+    schreibe(s2, w, rechts - 10, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett, rechts: true })
+    y -= TH
   }
   const betrag = (rappen: number) => formatChf(rappen)
   for (const b of r.bloecke) {
-    tzeile(tx(b.titel), betrag(blockSumme(b)), { fett: true })
+    tzeile(tx(b.titel), betrag(blockSumme(b)), { gruppe: true })
     for (const x of b.positionen) tzeile(tx(x.text), betrag(x.rappen))
   }
-  y -= 4
-  tzeile(p('totalExkl'), betrag(r.exklRappen), { fett: true })
-  tzeile(p('mwst', { satz: d.mwstProzent }), betrag(r.mwstRappen))
-  tzeile(p('totalInkl'), betrag(r.inklRappen), { fett: true })
+  rahmen(s2, RAND, tabelleOben, BREITE, tabelleOben - y)
+  // Summen wie die letzte Seite der Detailkosten: Total inkl. in Schwarz.
+  y -= 10
+  const summenOben = y
+  tzeile(p('totalExkl'), chf(r.exklRappen), { fett: true })
+  tzeile(p('mwst', { satz: d.mwstProzent }), chf(r.mwstRappen), { summe: true })
+  flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
+  schreibe(s2, p('totalInkl'), RAND + 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss })
+  schreibe(s2, chf(r.inklRappen), rechts - 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss, rechts: true })
+  y -= 20
+  rahmen(s2, RAND, summenOben, BREITE, summenOben - y)
 
   // Optionen links, Annahmen rechts.
-  y -= 20
+  y -= 26
   const spalte = BREITE / 2 - 12
   let yl = y
   let yr = y
-  schreibe(s2, p('optionen'), RAND, yl, { fett: true, groesse: 10.5 })
-  schreibe(s2, p('annahmen'), RAND + spalte + 24, yr, { fett: true, groesse: 10.5 })
+  schreibe(s2, p('optionen'), RAND, yl, { fett: true, groesse: 10 })
+  schreibe(s2, p('annahmen'), RAND + spalte + 24, yr, { fett: true, groesse: 10 })
   yl -= 18
   yr -= 18
   const andere = r.optionen.filter((o) => !o.text.k.includes('klima'))
@@ -265,9 +288,8 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   }
 
   // Nächster Schritt im dunklen Kasten, über dem Fuss.
-  const kastenY = Math.min(Math.min(yl, yr) - 16, 150)
-  kasten(s2, RAND, kastenY, BREITE, 74, pal.dunkel, 18)
-  const weiss = [1, 1, 1] as const
+  const kastenY = Math.min(Math.min(yl, yr) - 16, 140)
+  kasten(s2, RAND, kastenY, BREITE, 74, pal.dunkel, 8)
   schreibe(s2, d.terminAb ? p('naechster', { datum: d.terminAb }) : p('naechsterOhne'), RAND + 20, kastenY - 26, {
     fett: true,
     groesse: 12,

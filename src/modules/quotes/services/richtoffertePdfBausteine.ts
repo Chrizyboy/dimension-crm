@@ -3,8 +3,9 @@ import { HALORA_BUCHSTABEN } from '@/components/shared/haloraSchriftzug'
 import type { Mandant } from '@/lib/mandat'
 
 /**
- * Zeichen-Bausteine der Richtofferte (A4, Helvetica). Farben im Halora-Stil der Übergabe Kap. 7 (Text #1d1d1f,
- * Linien #e3e3e6, Flächen #f5f5f7, Gold #e8a317, Grün #1d7a3e), im Mandat Dimension in Marine/Orange.
+ * Zeichen-Bausteine der Richtofferte (A4, Helvetica). Farben und Aufbau wie die Halora-Offerten aus Eturnity
+ * (Chris 28.12.2026: Kopf mit Titel links und Logo rechts, Tabellen mit Rahmen, schwarzer Tabellenkopf), im Mandat
+ * Dimension in Marine/Orange.
  */
 
 export const A4: [number, number] = [595.28, 841.89]
@@ -131,4 +132,17 @@ export function haloraLogo(z: Zeichner, x: number, yOben: number, hoehe: number)
   const cy = yOben - (24 - 6.24) * s
   z.seite.drawCircle({ x: cx, y: cy, size: 8.96 * s, borderWidth: 3.08 * s, borderColor: z.farbe(z.p.text) })
   z.seite.drawCircle({ x: cx, y: cy, size: 3.64 * s, color: z.farbe(z.p.akzent) })
+}
+
+/** Breite des Halora-Schriftzugs bei gegebener Höhe (Seitenverhältnis wie halora.ch). */
+export const haloraLogoBreite = (hoehe: number) => (hoehe / 28.96) * 115.72
+
+/** Gefülltes Rechteck; x/y = Ecke oben links. */
+export function flaeche(z: Zeichner, x: number, yOben: number, b: number, h: number, f: Farbe) {
+  z.seite.drawRectangle({ x, y: yOben - h, width: b, height: h, color: z.farbe(f) })
+}
+
+/** Dünner Rahmen wie in den Tabellen der Halora-Offerten; x/y = Ecke oben links. */
+export function rahmen(z: Zeichner, x: number, yOben: number, b: number, h: number) {
+  z.seite.drawRectangle({ x, y: yOben - h, width: b, height: h, borderColor: z.farbe(z.p.linie), borderWidth: 0.8 })
 }
