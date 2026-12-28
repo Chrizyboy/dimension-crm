@@ -12,7 +12,7 @@ import { brauche, env } from './umgebung.ts'
 export type MetricoolPost = PostDaten & {
   mandant: string
   geplant_am: string | null
-  details: { marke?: string }
+  details: { marke?: string; hand?: Netzwerk[] }
 }
 
 const basis = () => (env('METRICOOL_URL') ?? 'https://app.metricool.com').replace(/\/$/, '')
@@ -72,10 +72,13 @@ export async function anMetricool(p: MetricoolPost, e: MetricoolEinstellung | un
     bild = await bildAdresse(p)
   } catch (f) {
     const code = f instanceof DienstFehler ? f.code : 'intern'
-    for (const n of p.netzwerke) if (!p.ergebnis[n]?.ok) ergebnis[n] = { ok: false, fehler: code }
+    for (const n of p.netzwerke)
+      if (!p.ergebnis[n]?.ok && !p.details.hand?.includes(n)) ergebnis[n] = { ok: false, fehler: code }
   }
+  // Netzwerke von Hand (Halora: LinkedIn, Chris 28.12.2026) gehen nicht an Metricool
+  const vonHand = new Set(p.details.hand ?? [])
   for (const n of p.netzwerke) {
-    if (p.ergebnis[n]?.ok || ergebnis[n]) continue
+    if (p.ergebnis[n]?.ok || ergebnis[n] || vonHand.has(n)) continue
     try {
       const d = await senden(adresse(e!, marke), 'POST', metricoolKoerper(p, n, e?.zeitzone ?? 'Europe/Zurich', bild))
       ergebnis[n] = { ok: true, id: String(d?.data?.id ?? d?.id ?? '') }

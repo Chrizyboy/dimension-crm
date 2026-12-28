@@ -1,4 +1,4 @@
-import type { SocialPost } from '../types'
+import type { Netzwerk, SocialPost } from '../types'
 
 /** Ordnet Beiträge nach ihrem Zeitpunkt: veröffentlicht, geplant, vorgesehener Tag; ohne Tag ans Ende. */
 export function sortierZeit(
@@ -25,4 +25,13 @@ export function naechsteTage(
   })
   const frei = drin.filter((p) => ['geplant', 'wird_veroeffentlicht', 'bei_metricool'].includes(p.status)).length
   return { frei, alle: drin.length }
+}
+
+/**
+ * Netzwerke, die nach der Freigabe noch von Hand zu posten sind (z. B. LinkedIn bei Halora, solange das CRM nicht
+ * selbst postet). Leer, wenn der Beitrag nicht freigegeben ist oder schon alles gepostet wurde.
+ */
+export function handOffen(p: Pick<SocialPost, 'status' | 'details' | 'ergebnis'>): Netzwerk[] {
+  if (p.status !== 'geplant' && p.status !== 'bei_metricool') return []
+  return (p.details.hand ?? []).filter((n) => !p.ergebnis[n]?.ok)
 }

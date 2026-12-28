@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { naechsteTage, sortierZeit } from './socialPlan'
+import { handOffen, naechsteTage, sortierZeit } from './socialPlan'
 
 const basis = {
   veroeffentlicht_am: null,
@@ -28,5 +28,14 @@ describe('Social-Plan', () => {
       jetzt,
     )
     expect(r).toEqual({ frei: 1, alle: 2 })
+  })
+})
+
+describe('handOffen', () => {
+  it('nennt nur freigegebene, noch nicht gepostete Netzwerke von Hand', () => {
+    const p = { details: { hand: ['linkedin' as const] }, ergebnis: {} }
+    expect(handOffen({ ...p, status: 'bei_metricool' })).toEqual(['linkedin'])
+    expect(handOffen({ ...p, status: 'entwurf' })).toEqual([])
+    expect(handOffen({ ...p, status: 'geplant', ergebnis: { linkedin: { ok: true } } })).toEqual([])
   })
 })

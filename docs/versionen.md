@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.45
+
+- Social Media Halora: LinkedIn geht nicht über Metricool. Nach der Freigabe zeigt der Beitrag Text und Bild zum Kopieren, «Auf LinkedIn öffnen» und «Gepostet». Facebook läuft weiter über Metricool.
+
 ## 1.3.44
 
 - Social Media: das Bild oder Video eines Beitrags erscheint gross, in der Liste mit Bildchen. Videos (bis 50 MB) lassen sich anhängen und abspielen; über Metricool gehen sie raus, auf Instagram als Reel.

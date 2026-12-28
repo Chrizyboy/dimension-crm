@@ -57,6 +57,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 5. Vorbereitete Beiträge holst du mit **Datei einspielen** (Datei social-media-daten.json und die Bilder). Gleiche ID aktualisiert den Beitrag, solange er nicht freigegeben ist. Oben steht **Nächste 14 Tage: x von y Beiträgen freigegeben**.
 6. Steht im Text noch etwas in [eckigen Klammern], lässt sich der Beitrag nicht freigeben. **Ablehnen** braucht immer einen Grund, der Beitrag geht zurück in die Entwürfe.
 7. Im Mandat Halora gehen freigegebene Beiträge über Metricool hinaus (Status **Bei Metricool eingeplant**). **Aus Metricool zurückholen** löscht ihn dort wieder. Ausgeschaltet bleibt alles im CRM.
+8. LinkedIn (Halora) geht nicht über Metricool: nach der Freigabe steht im Beitrag **LinkedIn von Hand posten**. **Text kopieren**, **Bild herunterladen**, **Auf LinkedIn öffnen**, dort posten und **Gepostet** klicken (Link eintragen). Zur geplanten Zeit kommt die Glocke «Jetzt posten».
 
 ### Einen Newsletter senden
 
@@ -138,6 +139,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 28.12.2026: LinkedIn bei Halora von Hand: nach der Freigabe Text kopieren, Bild herunterladen, **Auf LinkedIn öffnen** und **Gepostet**. Facebook bleibt bei Metricool.
 - 28.12.2026: Social Media: Bild oder Video gross im Beitrag und als Bildchen in der Liste; Videos anhängen und abspielen, über Metricool (Instagram als Reel).
 - 27.12.2026: Neuer Reiter **Plan** (Halora): Marketingplan mit Zielen, Aufgaben nach Monat, Kanälen, Budget und Herkunft je Lead.
 - 27.12.2026: Social Media für Halora: **Datei einspielen**, **Ablehnen** mit Grund, Sperre bei [Platzhaltern], Hinweis für die nächsten 14 Tage und Versand über Metricool (bleibt aus, bis die Kanäle verbunden sind).

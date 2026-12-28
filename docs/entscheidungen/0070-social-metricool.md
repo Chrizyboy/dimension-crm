@@ -19,3 +19,7 @@ Metricool plant und veröffentlicht für Facebook, Instagram und LinkedIn (auch 
 - Schlüssel nur als Supabase-Secret `METRICOOL_SCHLUESSEL`, nie in der App.
 - Bilder gehen als signierte Links (7 Tage) an Metricool.
 - Später: Kalender Woche/Monat mit Ziehen, Bildablage mit Einverständnis, Zahlen aus Metricool, Status «veröffentlicht» aus Metricool abholen.
+
+## Nachtrag 28.12.2026: LinkedIn von Hand
+
+Chris: LinkedIn läuft nicht über Metricool. Bis LinkedIn den Zugang zur Community Management API bewilligt, gibt Loris den Beitrag im CRM frei und postet von Hand (Text kopieren, Bild herunterladen, «Auf LinkedIn öffnen», «Gepostet»). Danach postet das CRM selbst, Anmeldung einmal im CRM, Erneuerung etwa alle zwei Monate. Facebook bleibt bei Metricool.

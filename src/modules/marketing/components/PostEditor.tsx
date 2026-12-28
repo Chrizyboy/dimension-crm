@@ -32,6 +32,7 @@ import { GepostetDialog } from './GepostetDialog'
 import { KampagneWahl } from './KampagneWahl'
 import { PostBild } from './PostBild'
 import { PostHinweise } from './PostHinweise'
+import { VonHandPosten } from './VonHandPosten'
 import { PostQuelle } from './PostQuelle'
 import { PostTexte } from './PostTexte'
 
@@ -143,7 +144,7 @@ export function PostEditor({
           {t('marketing.post.erledigt')}
         </Button>
       )}
-      {post && p.status === 'geplant' && p.details.von_hand && (
+      {post && p.status === 'geplant' && p.details.von_hand && !p.details.hand?.length && (
         <Button
           disabled={laeuft}
           onClick={() => {
@@ -244,6 +245,7 @@ export function PostEditor({
           if (id && grund) void status((x) => ablehnen(x, grund), { de: 'Abgelehnt', fr: 'Refusé' })
         }}
       />
+      {post && <VonHandPosten post={post} seiten={metricool?.seiten} mandant={mandat} onFertig={onSchliessen} />}
       {Object.entries(p.ergebnis).length > 0 && (
         <ul className="flex flex-wrap gap-2">
           {Object.entries(p.ergebnis).map(([n, e]) => (
