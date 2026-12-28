@@ -2468,9 +2468,23 @@
         "annahmen": "Annahmen dieser Schätzung",
         "optionenHinweis": "Inkl. Montage und MWST.",
         "keineOptionen": "Keine Optionen.",
-        "naechster": "Nächster Schritt: Termin vor Ort ab {{datum}}",
-        "naechsterOhne": "Nächster Schritt: Termin vor Ort",
-        "naechsterText": "Wir prüfen Dach, Zähler und Verteiler und erstellen Ihnen danach eine verbindliche Offerte mit Fixpreis."
+        "naechster": "Jetzt Termin vor Ort vereinbaren, ab {{datum}}",
+        "naechsterOhne": "Jetzt Termin vor Ort vereinbaren",
+        "naechsterText": "Wir prüfen Dach, Zähler und Verteiler und erstellen Ihnen danach eine verbindliche Offerte mit Fixpreis.",
+        "kosten": "Kosten",
+        "foerderung": "Förderungen",
+        "aufrufTitel": "Ihr nächster Schritt: Termin vor Ort vereinbaren",
+        "aufrufText": "Rufen Sie {{person}} an: {{tel}}. Oder antworten Sie einfach auf diese Mail.",
+        "aufrufOhneTel": "Antworten Sie einfach auf diese Mail, wir melden uns für einen Termin.",
+        "leistungenTitel": "Ihr Haus kann mehr",
+        "leistung": {
+          "solar": "Solaranlage",
+          "waermepumpe": "Wärmepumpe",
+          "klima": "Klimaanlage",
+          "dach": "Dach"
+        },
+        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort in 1 Arbeitstag",
+        "ruf": "Rufen Sie uns an"
       }
     }
   },
