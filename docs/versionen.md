@@ -9,6 +9,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 ## 1.3.47
 
 - Richtofferte: «Termin vor Ort ab» schlägt den ersten freien Termin aus dem Kalender von Chris und Loris vor (Outlook, Abwesenheiten, gebuchte Besichtigungen, über beide Mandate).
+- Richtofferte: das Titelbild passt zur Auswahl (Solar, Wärmepumpe, Ladestation und Kombinationen), dieselben Bilder wie der Rechner auf halora.ch.
 
 ## 1.3.46
 

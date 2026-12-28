@@ -124,6 +124,11 @@ export default function RichtofferteDialog({
         annahmen: (annahmen ?? vorschlagAnnahmen).split('\n'),
         kicker,
         terminAb: terminAb ? formatDatum(terminAb) : null,
+        auswahl: {
+          solar: eingabe.solar && ergebnis.kwp > 0,
+          waermepumpe: eingabe.waermepumpe,
+          ladestation: eingabe.ladestation,
+        },
       },
       tk,
     )

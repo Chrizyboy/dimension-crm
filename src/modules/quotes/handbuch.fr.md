@@ -106,7 +106,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
-- 28.12.2026 : « Visite sur place dès le » de l’offre indicative se remplit seule avec la première visite libre dans l’agenda de Chris et Loris (Outlook, absences, visites réservées). En dessous figure qui est libre et quand ; la date reste modifiable.
+- 28.12.2026 : « Visite sur place dès le » de l’offre indicative se remplit seule avec la première visite libre dans l’agenda de Chris et Loris (Outlook, absences, visites réservées). En dessous figure qui est libre et quand ; la date reste modifiable. La photo de titre suit la sélection : les mêmes 7 images que le calculateur de halora.ch (solaire, pompe à chaleur, borne et chaque combinaison).
 - 28.12.2026 : Le PDF de l’offre indicative ressemble maintenant aux offres Halora d’Eturnity : titre à gauche, logo à droite, coûts en tableau encadré, en-tête de tableau noir, date et numéro en bas. En plus une photo en haut, « Votre maison peut faire plus » avec images et un appel clair « Fixer une visite sur place » avec téléphone.
 - 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Offre indicative rapide** : **Créer l'offre indicative** calcule l’offre avec les vrais prix Eturnity et crée le PDF (style Halora ou Dimension, deux pages). Ou déposer directement le PDF Eturnity terminé.
 - 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.

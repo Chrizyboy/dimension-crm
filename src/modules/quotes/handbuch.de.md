@@ -106,7 +106,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
-- 28.12.2026: «Termin vor Ort ab» in der Richtofferte füllt sich selbst mit dem ersten freien Besichtigungstermin aus dem Kalender von Chris und Loris (Outlook, Abwesenheiten, gebuchte Besichtigungen). Darunter steht, wer wann frei ist; das Datum lässt sich ändern.
+- 28.12.2026: «Termin vor Ort ab» in der Richtofferte füllt sich selbst mit dem ersten freien Besichtigungstermin aus dem Kalender von Chris und Loris (Outlook, Abwesenheiten, gebuchte Besichtigungen). Darunter steht, wer wann frei ist; das Datum lässt sich ändern. Das Titelbild passt zur Auswahl: dieselben 7 Bilder wie der Rechner auf halora.ch (Solar, Wärmepumpe, Ladestation und jede Kombination).
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.
 - 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
