@@ -55,7 +55,13 @@ export async function socialAnmeldeAdresse(d: SocialDienst, personId: string, sp
   })
   const gemeinsam = { response_type: 'code', redirect_uri: socialRueckruf(), state: zustand }
   if (d === 'meta') {
-    return `${metaLogin()}?${new URLSearchParams({ ...gemeinsam, client_id: brauche('META_APP_ID'), scope: BEREICHE.meta })}`
+    // Business-Apps melden mit einer Konfiguration aus «Facebook Login for Business» an (Berechtigungen dort),
+    // ältere Apps mit scope
+    const konfiguration = env('META_CONFIG_ID')
+    const art = konfiguration
+      ? { config_id: konfiguration, override_default_response_type: 'true' }
+      : { scope: BEREICHE.meta }
+    return `${metaLogin()}?${new URLSearchParams({ ...gemeinsam, client_id: brauche('META_APP_ID'), ...art })}`
   }
   if (d === 'linkedin') {
     const q = new URLSearchParams({ ...gemeinsam, client_id: brauche('LINKEDIN_CLIENT_ID'), scope: BEREICHE.linkedin })
