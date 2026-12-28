@@ -6,6 +6,7 @@ import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte
 import { formatDatum } from '@/lib/format'
 import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { useSocialStatus, useVerbindungen } from '../hooks/useMarketing'
@@ -22,6 +23,7 @@ export function Verbindungen() {
   const ich = useAnmeldung((z) => z.ich)
   const sprache = useUi((z) => z.sprache)
   const admin = hatRecht(ich, 'admin')
+  const mandant = useMandat((z) => z.aktiv)
   const { data } = useVerbindungen()
   const status = useSocialStatus()
   const { laeuft, aus } = useAktion()
@@ -62,7 +64,7 @@ export function Verbindungen() {
                       ? t('marketing.verbindung.nichtEingerichtet')
                       : t(`marketing.verbindung.wozu.${v.dienst}`)}
                 </p>
-                <KontoSprachen v={v} admin={admin} />
+                <KontoSprachen v={v} admin={admin} mandant={mandant} />
                 {admin && (
                   <div className="mt-auto flex gap-2">
                     <Button

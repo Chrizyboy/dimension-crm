@@ -79,3 +79,28 @@ describe('sprachVorschlag', () => {
     expect(sprachVorschlag([])).toEqual({})
   })
 })
+
+describe('Halora getrennt von Dimension', () => {
+  const texte = { facebook: { de: 'Hallo' } }
+  const z = { facebook: { de: 'ds-de', fr: 'ds-fr', halora: 'hal' } }
+  it('Halora-Post nur an die Halora-Seite, ohne Rückfall', () => {
+    expect(postZiele({ sprache: 'de', texte }, 'facebook', z, 'ds-de', 'halora')).toEqual([
+      { konto: 'hal', text: 'Hallo', teil: null },
+    ])
+    expect(postZiele({ sprache: 'de', texte }, 'facebook', {}, 'ds-de', 'halora')).toEqual([])
+  })
+  it('Dimension-Post nie an Halora', () => {
+    expect(postZiele({ sprache: 'de', texte }, 'facebook', z, 'ds-de')).toEqual([
+      { konto: 'ds-de', text: 'Hallo', teil: null },
+    ])
+  })
+  it('Vorschlag: Halora-Seite wird Halora, nie Deutsch oder Französisch', () => {
+    expect(sprachVorschlag([{ id: 'h', name: 'Halora Energie' }])).toEqual({ halora: 'h' })
+    expect(
+      sprachVorschlag([
+        { id: 'h', name: 'Halora Energie' },
+        { id: 'd', name: 'Dimension Solaire GmbH' },
+      ]),
+    ).toEqual({ halora: 'h', de: 'd', fr: 'd' })
+  })
+})

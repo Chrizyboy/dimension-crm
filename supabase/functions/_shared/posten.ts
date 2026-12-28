@@ -7,7 +7,14 @@ import { dienst } from './datenbank.ts'
 import { anMetricool, metricoolEinstellung, type MetricoolPost } from './metricool.ts'
 import { DienstFehler, leseJson, rufe } from './http.ts'
 import { linkedinBasis, metaBasis, socialUngueltig, socialZugang, type KontoDaten } from './social_konten.ts'
-import { linkedinText, postZiele, type KontoSprache, type Netzwerk, type PostDaten } from './social_text.ts'
+import {
+  istHaloraKonto,
+  linkedinText,
+  postZiele,
+  type KontoSprache,
+  type Netzwerk,
+  type PostDaten,
+} from './social_text.ts'
 
 /** Ergebnis je Netzwerk (landet in social_posts.ergebnis). */
 export interface NetzErgebnis {
@@ -29,8 +36,15 @@ function metaSeite(token: string, konto: KontoDaten, seite: string) {
 
 /** Konten eines Netzwerks, aus denen gewählt werden kann (erstes = Standard, wenn nichts zugeordnet ist). */
 function erstesKonto(n: Netzwerk, konto: KontoDaten): string | null {
-  if (n === 'linkedin') return konto.organisationen?.[0]?.id ?? konto.organisation ?? null
-  const seiten = konto.seiten ?? (konto.seite_id ? [{ id: konto.seite_id, instagram_id: konto.instagram_id }] : [])
+  // Seiten eines anderen Mandats (Halora) kommen für Dimension nie in Frage
+  const fremd = new Set([konto.zuordnung?.[n]?.halora].filter(Boolean))
+  const frei = <T extends { id: string; name?: string }>(x: T) => !fremd.has(x.id) && !istHaloraKonto(x.name ?? '')
+  if (n === 'linkedin') {
+    return konto.organisationen?.filter(frei)[0]?.id ?? (konto.organisationen ? null : (konto.organisation ?? null))
+  }
+  const seiten = (
+    konto.seiten ?? (konto.seite_id ? [{ id: konto.seite_id, instagram_id: konto.instagram_id }] : [])
+  ).filter(frei)
   return (n === 'instagram' ? seiten.find((x) => x.instagram_id) : seiten[0])?.id ?? null
 }
 
@@ -187,9 +201,9 @@ function fehlerCode(f: unknown): string {
  * Ein Netzwerk posten: an das deutsche, das französische oder (bei «DE + FR» mit zwei Konten) an beide Konten.
  * Ein Konto, das beim letzten Versuch schon gepostet hat, wird übersprungen.
  */
-async function netzwerkPosten(p: PostDaten, n: Netzwerk, bild: Bild | null): Promise<NetzErgebnis> {
+async function netzwerkPosten(p: MetricoolPost, n: Netzwerk, bild: Bild | null): Promise<NetzErgebnis> {
   const { konto } = await socialZugang(n === 'linkedin' ? 'linkedin' : 'meta')
-  const ziele = postZiele(p, n, konto.zuordnung ?? {}, erstesKonto(n, konto))
+  const ziele = postZiele(p, n, konto.zuordnung ?? {}, erstesKonto(n, konto), p.mandant)
   if (!ziele.length) throw new DienstFehler(n === 'instagram' ? 'kein_instagram' : 'keine_seite', 409, n)
   const sende = (z: (typeof ziele)[number]) =>
     n === 'facebook'
@@ -224,18 +238,19 @@ async function netzwerkPosten(p: PostDaten, n: Netzwerk, bild: Bild | null): Pro
 }
 
 /** Einen beanspruchten Post auf allen noch offenen Netzwerken veröffentlichen und das Ergebnis eintragen. */
-export async function postVeroeffentlichen(p: PostDaten): Promise<Partial<Record<Netzwerk, NetzErgebnis>>> {
+export async function postVeroeffentlichen(p: MetricoolPost): Promise<Partial<Record<Netzwerk, NetzErgebnis>>> {
   const ergebnis: Partial<Record<Netzwerk, NetzErgebnis>> = {}
+  // Netzwerke von Hand (Halora: LinkedIn) postet eine Person, nie der Server
+  const offen = p.netzwerke.filter((n) => !p.ergebnis[n]?.ok && !p.details.hand?.includes(n))
   let bild: Bild | null = null
   try {
     bild = await bildLesen(p)
   } catch (f) {
-    for (const n of p.netzwerke) if (!p.ergebnis[n]?.ok) ergebnis[n] = { ok: false, fehler: fehlerCode(f) }
+    for (const n of offen) ergebnis[n] = { ok: false, fehler: fehlerCode(f) }
     await dienst.rpc('social_ergebnis', { p_id: p.id, p_ergebnis: ergebnis })
     return ergebnis
   }
-  for (const n of p.netzwerke) {
-    if (p.ergebnis[n]?.ok) continue
+  for (const n of offen) {
     try {
       ergebnis[n] = await netzwerkPosten(p, n, bild)
     } catch (f) {

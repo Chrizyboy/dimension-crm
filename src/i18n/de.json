@@ -8449,9 +8449,11 @@
       "fehlgeschlagen": "Verbindung fehlgeschlagen ({{code}})",
       "sprache": {
         "de": "Deutsch",
-        "fr": "Französisch"
+        "fr": "Französisch",
+        "halora": "Halora"
       },
-      "keinKonto": "{{netz}}: kein Konto gefunden."
+      "keinKonto": "{{netz}}: kein Konto gefunden.",
+      "seiteWaehlen": "Seite wählen"
     },
     "newsletter": {
       "zahlen": "Kennzahlen",

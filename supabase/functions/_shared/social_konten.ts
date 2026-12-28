@@ -7,7 +7,7 @@
 import { dienst } from './datenbank.ts'
 import { DienstFehler, leseJson, rufe } from './http.ts'
 import { entschluessle, pkceChallenge, verschluessle, zufall } from './krypto.ts'
-import { sprachVorschlag, type Zuordnung } from './social_text.ts'
+import { sprachVorschlag, type Zuordnung, type ZuordnungsSchluessel } from './social_text.ts'
 import { brauche, env } from './umgebung.ts'
 
 /** Die drei Dienste. */
@@ -244,7 +244,7 @@ export function zuordnungBehalten(neu: KontoDaten, alt: KontoDaten | undefined):
   const z: Zuordnung = structuredClone(neu.zuordnung ?? {})
   for (const [netz, sprachen] of Object.entries(alt?.zuordnung ?? {})) {
     for (const [sprache, id] of Object.entries(sprachen ?? {})) {
-      if (id && ids.has(id)) (z[netz as keyof Zuordnung] ??= {})[sprache as 'de' | 'fr'] = id
+      if (id && ids.has(id)) (z[netz as keyof Zuordnung] ??= {})[sprache as ZuordnungsSchluessel] = id
     }
   }
   return { ...neu, zuordnung: z }
