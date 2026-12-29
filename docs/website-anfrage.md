@@ -89,6 +89,13 @@ Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-
   Weiteres in die Notiz), `kundenart` (Gewerbe → Gebäudeart gewerbe), `erreichbar`, `nachricht` (Kommentar des
   Kunden), `details`, `seite`, `dateien` (nur die Anzahl kommt in die Notiz). Zuordnung `_shared/halora_eingang.ts`.
   Achtung: `firma` ist der Absender («Halora»), die Firma des Kunden steht in `firmenname` (oder `unternehmen`).
+- Werte des Rechners: Objekt `rechner` (nur Felder mit Wert). Übernommen werden nur Zahlen in sinnvollen Grenzen und
+  feste Auswahlwerte (`_shared/halora_rechner.ts`): `verbrauch_kwh` ans Gebäude (`objekte.verbrauch_kwh`),
+  `dachflaeche_m2`, `ertrag_kwh`, `egid`, `kwp`, `module`, `ertrag_kwh_pro_kwp` in `objekte.dach.website`; dazu als
+  lesbare Zeilen in der internen Notiz: Anlage, Verbrauch (`haushalt_kwh`, `waermepumpe` und `eauto` je `neu` =
+  «kommt dazu» oder `basis` = «schon im Verbrauch», `eauto_kwh`, `eauto_km`, `ladestationen`, `speicher_kwh`) und
+  Ergebnis als Richtwert (`investition_chf`, `netto_chf`, `amortisation_jahre`, `eigenverbrauch_pct`,
+  `strompreis_chf_kwh`, `preise_exkl_mwst`). Alle anderen Felder des Objekts werden heute übergangen.
 - Einstiege «Kauf prüfen» und «Contracting prüfen» des Rechners für Betriebe: `grossprojekt` (true/false) und
   `anliegen` (`kauf` oder `contracting`, alles andere wird verworfen) gehen als `herkunft.grossprojekt = 'ja'` und
   `herkunft.anliegen` mit, `annahmen_version` (Stand der Rechner-Annahmen) als `herkunft.annahmen_version`. Bei

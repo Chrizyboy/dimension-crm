@@ -5,6 +5,7 @@
 
 import type { WebLead, WebPruefung } from './webanfrage.ts'
 import { adresseTeilen, nameTeilen } from './webanfrage.ts'
+import { rechnerWerte } from './halora_rechner.ts'
 
 const text = (v: unknown, max: number): string | undefined => {
   if (typeof v !== 'string' && typeof v !== 'number') return undefined
@@ -106,6 +107,8 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
   // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
   const annahmen = text(k.annahmen_version, 40)
+  // Werte des Rechners einzeln (Objekt «rechner»): Verbrauch und Dach ans Gebäude, der Rest lesbar in die Notiz.
+  const rechner = rechnerWerte(k)
 
   const notiz = [
     `Formular: ${formular}`,
@@ -116,6 +119,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
       ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
       : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
+    ...rechner.zeilen,
     annahmen ? `Rechner-Annahmen: ${annahmen}` : '',
     dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
     `Website-Referenz: ${nummer}`,
@@ -158,7 +162,8 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
       notiz_intern: [...notiz, erreichbar ? `Erreichbar: ${erreichbar}` : ''].filter(Boolean).join('\n'),
     },
     herkunft,
-    dach: {},
+    dach: rechner.dach,
+    ...(rechner.verbrauch_kwh ? { verbrauch_kwh: rechner.verbrauch_kwh } : {}),
   }
   return { art: 'ok', lead }
 }

@@ -26,7 +26,14 @@ export interface WebLead {
     notiz_intern?: string
   }
   herkunft: Record<string, string>
-  dach: { flaeche_m2?: number; ertrag_kwh?: number; egid?: string }
+  dach: {
+    flaeche_m2?: number
+    ertrag_kwh?: number
+    egid?: string
+    kwp?: number
+    module?: number
+    ertrag_kwh_pro_kwp?: number
+  }
   verbrauch_kwh?: number
 }
 
