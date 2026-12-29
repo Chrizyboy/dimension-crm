@@ -11,6 +11,11 @@ insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000098a1
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
   ('00000000-0000-0000-0000-0000000098b1', 'gp_web_h', 'Web Halora', '00000000-0000-0000-0000-0000000098a1', 'admin', '{admin}', '{dimension,halora}', 'halora');
 
+-- Wer bewilligt, steht in den Einstellungen. Der Test setzt die eigene Person, damit er nicht von den Personen
+-- abhängt, die in der Datenbank gerade vorhanden sind.
+update public.einstellungen set wert = wert || '{"bewilligen": ["gp_web_h"], "bewilligen_vertretung": []}'
+ where schluessel = 'grossprojekte';
+
 -- ---------- Halora: neue Firma fragt über «Contracting prüfen» an ----------
 insert into t values ('neu', public.lead_aus_website('{"mandant": "halora", "kennung": "web:H-GPWEB1", "quelle": "webseite",
     "quelle_text": "halora.ch", "sprache": "de",
@@ -32,8 +37,9 @@ select is((select g.verkaufschance_id from public.grossprojekte g where g.id = (
 select ok((select g.kontakte @> '[{"email": "carla@kuehlhaus-beispiel.test", "rolle": "andere"}]'
              from public.grossprojekte g where g.id = (select (wert ->> 'grossprojekt_id')::uuid from t where name = 'neu')),
   'die anfragende Person steht bei den Kontakten');
-select ok((select count(*) >= 1 from public.benachrichtigungen
-            where titel_de = 'Neue Anfrage über die Website, bitte entscheiden: Kühlhaus Beispiel AG' and popup),
+select is((select count(*)::int from public.benachrichtigungen
+            where person_id = '00000000-0000-0000-0000-0000000098b1'
+              and titel_de = 'Neue Anfrage über die Website, bitte entscheiden: Kühlhaus Beispiel AG' and popup), 1,
   'Glocke an die Personen, die bewilligen');
 select is((select herkunft ->> 'anliegen' from public.verkaufschancen where id = (select (wert ->> 'verkaufschance_id')::uuid from t where name = 'neu')),
   'contracting', 'Anliegen steht auch in der Herkunft des Leads');
