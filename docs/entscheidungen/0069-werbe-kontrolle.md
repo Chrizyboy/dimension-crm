@@ -45,4 +45,3 @@ Lead mehr aus, die Website zählt sie nur. Der Zeitplan holt stündlich `GET htt
 Abfrage noch nicht live ist (404/405), meldet der Lauf das ohne Fehler. Die App liest nur `website_zahlen()` (Recht wie
 Werbekosten) und rechnet in `lib/rechnerZahlen.ts` den Weg (geöffnet → gestartet → Ergebnis → PDF → Bericht → Beratung →
 Anfrage), die Abbruch-Schritte und die Quellen; Karte «Rechner auf halora.ch» im Reiter Werbung, nur im Mandat Halora.
-Anfragen mit `annahmen_version` merken diese in der Herkunft und in der Notiz.
