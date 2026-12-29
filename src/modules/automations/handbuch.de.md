@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-29
 rollen: administration
 ---
 
@@ -66,6 +66,7 @@ Neue Auslöser baut die Entwicklung in der Datenbank. Über **Fehler melden** im
 
 ## Neu {#neu}
 
+- 29.12.2026: Nachrichten für Datensätze im Mandat Halora nennen Halora Energie, info@halora.ch und www.halora.ch statt Dimension Solaire. Die Vorlagen bleiben dieselben, getauscht wird beim Erstellen der Nachricht. SMS-Schritte überspringen Schweizer Festnetznummern («Keine Handynummer»).
 - 03.12.2026: Kein eigener Reiter mehr oben: Einstellungen › Mein Konto › **Automationen** › **Zum Modul**.
 - 27.11.2026: Automationen haben keinen eigenen Eintrag mehr: **Einstellungen** (unten in der Seitenleiste) öffnen, oben **Automationen** wählen.
 - 13.11.2026: Die Übersicht öffnet wieder, auch wenn schon Automationen gelaufen sind.

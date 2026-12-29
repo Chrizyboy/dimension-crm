@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-29
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -82,6 +82,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 29.12.2026 : Dans la chronologie, **E-mail envoyé** n’apparaît que si l’e-mail est vraiment parti. Ce qui attend dans la corbeille d’envoi s’appelle **E-mail en attente de validation** ou **E-mail validé, pas encore envoyé** ; ce qui a été rejeté n’apparaît pas.
 - 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 15.12.2026 : Deux mandats. En haut, le bouton de mandat passe de **Dimension Solaire** à **Halora Energie** ; chacun ne montre que ses clients. Nouveau dans la fiche client : **Déplacer vers Halora Energie**.
 - 02.12.2026 : Sous **Affaires**, les contrats d'entreprise apparaissent aussi ; le total des commandes compte le contrat signé si le projet n'a pas de valeur.

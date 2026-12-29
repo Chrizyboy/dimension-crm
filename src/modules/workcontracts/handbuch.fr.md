@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-29
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -80,6 +80,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 29.12.2026 : Dans le mandat Halora, Halora Energie est la partie contractante des nouveaux mandats (jusqu’ici la société du site de Muri, d’où l’absence des données de société dans le document). Les contrats déjà envoyés ou signés restent inchangés.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : document repris 1:1 de l’offre (cocher les options, seules celles non commandées apparaissent comme options), au choix **Confirmation de commande** sans signature du client, **Objectifs du client**, **Date de montage** et **Remarques**, liste de contrôle avant l’envoi et **Avancement de la commande** dans le dossier.
 - 19.11.2026 : contrats d’entreprise et contrats d’entretien forment une seule entrée **Contrats** dans la barre latérale (comme dans l’ancien CRM) ; en haut, on passe de **Contrats d’entreprise** à **Contrats d’entretien**.

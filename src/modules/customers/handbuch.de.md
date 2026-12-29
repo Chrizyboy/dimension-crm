@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-29
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -82,6 +82,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 29.12.2026: In der Zeitachse steht **Mail gesendet** nur noch, wenn die Mail wirklich draussen ist. Was im Ausgangskorb liegt, heisst **Mail wartet auf Freigabe** oder **Mail freigegeben, noch nicht gesendet**; Verworfenes erscheint nicht.
 - 16.12.2026: In der Kundenakte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 15.12.2026: Zwei Mandate. Oben wechselt der Mandat-Knopf zwischen **Dimension Solaire** und **Halora Energie**; jedes zeigt nur seine Kunden. In der Kundenakte neu **Zu Halora Energie verschieben**.
 - 02.12.2026: Unter **Geschäfte** stehen jetzt auch die Werkverträge, «Aufträge total» zählt den unterschriebenen Werkvertrag, wenn am Projekt kein Wert steht.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2026-12-29
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -80,6 +80,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 29.12.2026: Im Mandat Halora ist Halora Energie die Vertragspartnerin neuer Aufträge (bisher die Firma des Standorts Muri, im Dokument fehlten darum die Firmenangaben). Bereits versandte und unterschriebene Verträge bleiben unverändert.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Dokument 1:1 aus der Offerte (Optionen ankreuzen, nur nicht bestellte erscheinen als Optionen), wahlweise **Auftragsbestätigung** ohne Unterschrift des Kunden, **Kundenziele**, **Montagetermin** und **Bemerkungen**, Prüfliste vor dem Versand und **Stand des Auftrags** in der Akte.
 - 19.11.2026: Werkverträge und Wartungsverträge sind in der Seitenleiste ein Eintrag **Verträge** (wie im alten CRM); oben wechselt man zwischen **Werkverträge** und **Wartungsverträge**.

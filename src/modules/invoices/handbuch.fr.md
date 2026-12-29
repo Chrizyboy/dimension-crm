@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-29
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 29.12.2026 : Dans le mandat Halora, les nouvelles factures portent la société Halora Energie. Les factures émises par Dimension Solaire avant le transfert réapparaissent dans la liste et gardent leur société. Les brouillons sont passés à Halora Energie.
 - 03.12.2026 : nouveau champ **Adresse justificatifs AbaNinja (DeepBox)** dans Réglages › Sociétés et banque. Les factures fournisseurs validées y partent en PDF.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Filtres comme V234 : **Tous · Muri · Bulle** et **Planifiées · Émises · En retard · Payées** (cliquer à nouveau affiche tout). Finances est de nouveau une entrée propre, les frais sont sous Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
