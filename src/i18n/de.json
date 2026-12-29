@@ -14225,6 +14225,33 @@
       "saisonHinweis": "Leer = ganzes Jahr, z. B. 5, 6, 7, 8 für Mai bis August.",
       "start": "Start ab",
       "notiz": "Notiz"
+    },
+    "rechner": {
+      "titel": "Rechner auf halora.ch",
+      "erklaerung": "Berechnungen ohne Kontaktangaben schicken keine Mail mehr, die Website zählt sie nur. Die Zahlen kommen stündlich.",
+      "stand": "Letzter Tag mit Zahlen: {{datum}}.",
+      "leerTitel": "Noch keine Rechner-Zahlen",
+      "leer": "Sobald halora.ch die Zahlen liefert, erscheinen sie hier von selbst.",
+      "weg": "Weg vom Öffnen bis zur Anfrage",
+      "vonGeoeffnet": "{{anteil}} der Geöffneten",
+      "abbruch": "Wo abgebrochen wird",
+      "offerte": "Schritte im Offert-Formular",
+      "ohneSchritt": "(ohne Angabe)",
+      "nachQuelle": "Nach Quelle",
+      "quelleSpalte": "Quelle",
+      "aufrufe": "Seitenaufrufe im Zeitraum: {{anzahl}}",
+      "quelle": {
+        "direkt": "Direkt / ohne Angabe"
+      },
+      "schritt": {
+        "rechner_offen": "Rechner geöffnet",
+        "rechner_start": "Gestartet",
+        "rechner_ergebnis": "Ergebnis gesehen",
+        "rechner_pdf": "PDF geladen",
+        "rechner_bericht": "Bericht angefordert",
+        "beratung_klick": "Beratung geklickt",
+        "anfrage_gesendet": "Anfrage gesendet"
+      }
     }
   },
   "marketingplan": {

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-29
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -88,6 +88,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 3. Am Monatsende unter **Monatsprüfung** je Kampagne den Vorschlag prüfen, **Entscheid**, **Neues Tagesbudget** und **Grund** eintragen, **Entscheid speichern**. Das neue Budget trägst du danach selbst in Google Ads ein.
 4. Bei **Aufträge aus Werbung** den **Deckungsbeitrag** eintragen.
 5. Kosten von Facebook/Instagram, Flyer, Zeitung, Briefen oder Messen: bei der Kampagne **Kosten eintragen** (einmal im Monat).
+6. Halora: Die Karte **Rechner auf halora.ch** zeigt, wie viele den Rechner geöffnet, ein Ergebnis gesehen, den Bericht angefordert und eine Anfrage gesendet haben, wo abgebrochen wird und aus welcher Quelle. Berechnungen ohne Kontakt schicken keine Mail mehr.
 
 ### Den Marketingplan führen (Halora)
 
@@ -99,6 +100,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 
 ## Läuft automatisch {#automatisch}
 
+- Stündlich holt Dimension Work die Rechner-Zahlen von halora.ch (letzte 35 Tage, Neusenden überschreibt). Solange die Website sie noch nicht liefert, bleibt die Karte leer.
 - Google Ads schickt jeden Morgen um 05:00 die Kosten der letzten 7 Tage (Skript im Google-Ads-Konto); Neusenden überschreibt.
 - Jede Anfrage merkt sich Klick-ID und utm-Angaben der Website und ihre Stufen mit Datum: Anfrage, Besichtigung, Offerte, Auftrag oder verloren.
 - Solarguide kostet CHF 85 je Lead: die Kosten rechnet Dimension Work aus der Anzahl Leads.
@@ -139,6 +141,7 @@ Unter **Social Media** steht beim Post der Fehler. Meist ist die Verbindung abge
 
 ## Neu {#neu}
 
+- 29.12.2026: Karte **Rechner auf halora.ch** in **Werbung**: Rechner-Berechnungen werden nur noch gezählt (geöffnet, Ergebnis, Bericht, Anfrage, Abbruch-Schritt), keine interne Mail mehr.
 - 28.12.2026: Halora postet Facebook und Instagram direkt aus dem CRM (ohne Metricool): unter **Verbindungen** die Seite von Halora wählen.
 - 28.12.2026: LinkedIn bei Halora von Hand: nach der Freigabe Text kopieren, Bild herunterladen, **Auf LinkedIn öffnen** und **Gepostet**. Facebook bleibt bei Metricool.
 - 28.12.2026: Social Media: Bild oder Video gross im Beitrag und als Bildchen in der Liste; Videos anhängen und abspielen, über Metricool (Instagram als Reel).

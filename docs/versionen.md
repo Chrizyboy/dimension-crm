@@ -15,6 +15,10 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Nach dem Dossier an Youdera erinnert Dimension Work ans Nachfragen. Das Dossier geht nur mit dem Einverständnis des Kunden raus.
 - Die Leistung in der Pipeline nennt, woher die Zahl kommt (Vertrag, Rechner, auf den Verbrauch ausgelegt, Schätzung vom Dach).
 
+## 1.3.50
+
+- Werbung (Halora): neue Karte «Rechner auf halora.ch». Rechner-Berechnungen ohne Kontakt schicken keine Mail mehr, sie werden nur gezählt: geöffnet, Ergebnis, Bericht, Anfrage und wo abgebrochen wird, je Quelle.
+
 ## 1.3.49
 
 - Halora: Nachrichten und SMS aus dem CRM nennen jetzt Halora Energie statt Dimension Solaire. Neue Aufträge und Rechnungen laufen auf Halora Energie; früher gestellte Rechnungen erscheinen wieder in der Liste.
