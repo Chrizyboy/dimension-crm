@@ -1026,7 +1026,10 @@
       "dokument": "Dokument",
       "aenderung": "Daten geändert",
       "mail_ein": "Mail erhalten",
-      "mail_aus": "Mail gesendet"
+      "mail_aus": "Mail gesendet",
+      "mail_wartet": "Mail wartet auf Freigabe",
+      "mail_freigegeben": "Mail freigegeben, noch nicht gesendet",
+      "mail_fehler": "Mail nicht gesendet (Fehler)"
     },
     "feld": {
       "vorname": "Vorname",

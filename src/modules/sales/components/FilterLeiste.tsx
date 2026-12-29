@@ -6,6 +6,7 @@ import { Filterchips } from '@/components/shared/Filterchips'
 import { MehrfachFilter } from '@/components/shared/MehrfachFilter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { useTaste } from '@/hooks/useTaste'
+import { useMandat } from '@/stores/mandat'
 import { useAussendienst, useRegionen } from '../hooks/useVerkauf'
 import { herkunftVon, passtZuFilter } from '../lib/geschaeft'
 import { LEERER_FILTER, type Geschaeft, type VerkaufFilter } from '../types'
@@ -44,6 +45,9 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
   const suchfeld = useRef<HTMLInputElement>(null)
   useTaste('/', () => suchfeld.current?.focus(), true, t('kuerzel.suche'))
   const gefiltert = JSON.stringify(filter) !== JSON.stringify(LEERER_FILTER)
+  // Halora hat keinen Standort Bulle: der Knopf bleibt weg, ausser es gibt dort doch ein Geschäft oder er ist gewählt.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
+  const zeigeBulle = !halora || filter.standorte.includes('bulle') || (basis ?? []).some((g) => g.standort === 'bulle')
   const eins = (liste: string[]) => liste[0] ?? ALLE
   const setze = (feld: keyof Omit<VerkaufFilter, 'suche'>) => (w: string[]) => {
     onChange({ ...filter, [feld]: w })
@@ -107,7 +111,7 @@ export function FilterLeiste({ filter, onChange, anzahl, zusatz, basis, istAnbie
             optionen={[
               mitZahl('standorte', ALLE, t('verkauf.alle')),
               mitZahl('standorte', 'muri', 'Muri'),
-              mitZahl('standorte', 'bulle', 'Bulle'),
+              ...(zeigeBulle ? [mitZahl('standorte', 'bulle', 'Bulle')] : []),
             ]}
             gewaehlt={[eins(filter.standorte)]}
             onChange={(w) => {

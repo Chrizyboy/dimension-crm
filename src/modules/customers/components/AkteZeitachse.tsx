@@ -5,6 +5,7 @@ import {
   Gavel,
   Hammer,
   History,
+  Hourglass,
   Inbox,
   Mail,
   MessageSquare,
@@ -12,6 +13,7 @@ import {
   Paperclip,
   Phone,
   Send,
+  TriangleAlert,
   Users,
   Wrench,
   type LucideIcon,
@@ -46,6 +48,9 @@ const ICONS: Record<string, LucideIcon> = {
   dokument: Paperclip,
   'mail:ein': Inbox,
   'mail:aus': Send,
+  'mail:wartet': Hourglass,
+  'mail:freigegeben': Hourglass,
+  'mail:fehler': TriangleAlert,
 }
 
 const FILTER = ['alle', 'kontakte', 'mails', 'geschaeft', 'dokumente', 'aenderungen'] as const
@@ -72,12 +77,29 @@ function loeschbar(e: Zeitachseneintrag): boolean {
   return e.bezugTabelle === 'aktivitaeten' && e.art !== 'aktivitaet:aenderung' && Boolean(e.bezugId)
 }
 
+/**
+ * Art einer Mail in der Zeitachse. «Gesendet» steht nur, wenn sie wirklich draussen ist: Was im Ausgangskorb noch auf
+ * die Freigabe oder den Versand wartet, heisst auch so; Verworfenes erscheint nicht.
+ */
+function mailArt(m: Mailzeile): string | null {
+  if (m.richtung === 'ein') return 'mail:ein'
+  if (m.status === 'verworfen') return null
+  if (m.status === 'fehler') return 'mail:fehler'
+  if (m.status === 'wartet') return 'mail:wartet'
+  if (m.status === 'freigegeben' || m.status === 'wird_gesendet') return 'mail:freigegeben'
+  return 'mail:aus'
+}
+
 /** Mischt Mails als Einträge in die Zeitachse, neueste zuerst. */
 function mitMails(eintraege: Zeitachseneintrag[] | undefined, mails: Mailzeile[] | undefined) {
   if (!eintraege || !mails?.length) return eintraege
-  const alsEintrag = mails.map<Zeitachseneintrag>((m) => ({
+  const sichtbar = mails.flatMap((m) => {
+    const art = mailArt(m)
+    return art ? [{ m, art }] : []
+  })
+  const alsEintrag = sichtbar.map<Zeitachseneintrag>(({ m, art }) => ({
     zeitpunkt: m.zeitpunkt,
-    art: `mail:${m.richtung}`,
+    art,
     text: m.betreff,
     daten: {},
     bezugTabelle: m.richtung === 'ein' ? 'posteingang' : 'ausgangskorb',
