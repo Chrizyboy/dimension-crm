@@ -103,8 +103,9 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   // schickt `grossprojekt` (true/false) und `anliegen`. Nur diese zwei Anliegen gelten, alles andere wird verworfen.
   const grossprojekt = k.grossprojekt === true || /^(true|ja|1)$/i.test(text(k.grossprojekt, 10) ?? '')
   const anliegen = ['kauf', 'contracting'].find((a) => a === text(k.anliegen, 20)?.toLowerCase())
-  const annahmen = text(k.annahmen_version, 20)
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
+  // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
+  const annahmen = text(k.annahmen_version, 40)
 
   const notiz = [
     `Formular: ${formular}`,
@@ -115,6 +116,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
       ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
       : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
+    annahmen ? `Rechner-Annahmen: ${annahmen}` : '',
     dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
     `Website-Referenz: ${nummer}`,
   ].filter(Boolean)
@@ -125,9 +127,9 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   )
   const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch', ...werbeHerkunft(k) }
   if (seite) herkunft.seite = seite
+  if (annahmen && /^[\w.-]+$/.test(annahmen)) herkunft.annahmen_version = annahmen
   if (grossprojekt) herkunft.grossprojekt = 'ja'
   if (anliegen) herkunft.anliegen = anliegen
-  if (annahmen && /^[\w.-]+$/.test(annahmen)) herkunft.annahmen_version = annahmen
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)

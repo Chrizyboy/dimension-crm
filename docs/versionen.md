@@ -6,7 +6,7 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.50
+## 1.3.51
 
 - Grossprojekte (Halora): Jedes bewilligte Projekt hat einen nächsten Schritt mit Datum. Dimension Work schlägt ihn bei jedem Wechsel der Stufe vor und erinnert, wenn er überfällig ist. «Mein Tag» zeigt zuerst, was heute fällig ist.
 - Schreibt eine Firma über die Website, die schon als Grossprojekt läuft, entsteht kein zweiter Lead mehr: Die Anfrage hängt am Projekt und die Glocke läutet.
