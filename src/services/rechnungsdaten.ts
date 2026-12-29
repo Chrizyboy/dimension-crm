@@ -37,7 +37,9 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
   if (z.error) throw z.error
   const liste = l.data as unknown as Rechnung
   const [f, k, o] = await Promise.all([
-    db().from('firmen').select(FIRMA_SPALTEN).eq('id', liste.firma_id).single(),
+    // Über die Funktion statt direkt: Eine vor dem Umzug gestellte Rechnung trägt die Firma des anderen Mandats,
+    // und die ist nur für den Beleg lesbar (Entscheid 0068).
+    db().rpc('firma_fuer_beleg', { p_firma: liste.firma_id }),
     db().from('kontakte').select('anrede, email').eq('id', liste.kontakt_id).single(),
     db()
       .from('objekte')
@@ -49,6 +51,7 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
       .maybeSingle(),
   ])
   if (f.error) throw f.error
+  if (!f.data) throw new Error('Firma der Rechnung nicht gefunden')
   // Abweichende Rechnungsadresse (Verwaltung) geht vor; ohne Adresse dort bleibt die des Kunden.
   const an = liste.rechnung_an ?? {}
   const eigeneAdresse = Boolean(an.strasse || an.ort)
@@ -72,7 +75,7 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
       bemerkung: r.data.visum_bemerkung,
       name: r.data.visum_von_person?.name ?? null,
     },
-    firma_daten: f.data,
+    firma_daten: f.data as unknown as RechnungVoll['firma_daten'],
     empfaenger,
     zahlungen: z.data as Zahlung[],
   }
