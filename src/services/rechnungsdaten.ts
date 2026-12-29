@@ -14,6 +14,19 @@ function db() {
 export const FIRMA_SPALTEN =
   'id, kuerzel, name, strasse, plz, ort, sprache, mwst_nr, uid_nr, iban, bank, telefon, email, zahlungsfrist_tage'
 
+/**
+ * Firmenangaben für einen Beleg. Über die Funktion statt direkt: Eine vor dem Umzug gestellte Rechnung trägt die
+ * Firma des anderen Mandats, und die ist nur für den Beleg lesbar (Entscheid 0072). Kennt die Datenbank die Funktion
+ * noch nicht (App vor dem Cloud-Update), liest die App wie bisher direkt.
+ */
+async function ladeFirmaFuerBeleg(firmaId: string): Promise<RechnungVoll['firma_daten']> {
+  const r = await db().rpc('firma_fuer_beleg', { p_firma: firmaId })
+  if (!r.error && r.data) return r.data as unknown as RechnungVoll['firma_daten']
+  const f = await db().from('firmen').select(FIRMA_SPALTEN).eq('id', firmaId).single()
+  if (f.error) throw f.error
+  return f.data
+}
+
 /** Eine Rechnung mit Positionen, Firma, Empfänger-Adresse und Zahlungen. */
 export async function ladeRechnung(id: string): Promise<RechnungVoll> {
   const [l, r, z] = await Promise.all([
@@ -37,7 +50,7 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
   if (z.error) throw z.error
   const liste = l.data as unknown as Rechnung
   const [f, k, o] = await Promise.all([
-    db().from('firmen').select(FIRMA_SPALTEN).eq('id', liste.firma_id).single(),
+    ladeFirmaFuerBeleg(liste.firma_id),
     db().from('kontakte').select('anrede, email').eq('id', liste.kontakt_id).single(),
     db()
       .from('objekte')
@@ -48,7 +61,6 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
       .limit(1)
       .maybeSingle(),
   ])
-  if (f.error) throw f.error
   // Abweichende Rechnungsadresse (Verwaltung) geht vor; ohne Adresse dort bleibt die des Kunden.
   const an = liste.rechnung_an ?? {}
   const eigeneAdresse = Boolean(an.strasse || an.ort)
@@ -72,7 +84,7 @@ export async function ladeRechnung(id: string): Promise<RechnungVoll> {
       bemerkung: r.data.visum_bemerkung,
       name: r.data.visum_von_person?.name ?? null,
     },
-    firma_daten: f.data,
+    firma_daten: f,
     empfaenger,
     zahlungen: z.data as Zahlung[],
   }

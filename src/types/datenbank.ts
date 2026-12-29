@@ -21733,6 +21733,7 @@ export type Database = {
       empfehlungs_code: { Args: { p_kontakt: string }; Returns: string }
       eturnity_zuordnen: { Args: { p_eingang: string; p_offerte: string }; Returns: undefined }
       finanzen_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
+      firma_fuer_beleg: { Args: { p_firma: string }; Returns: Json }
       firmen_nachweis_speichern: { Args: { p: Json }; Returns: string }
       firmenkarte_einlesen: { Args: { p_datei?: string; p_zeilen: Json }; Returns: Json }
       firmenkarte_erledigen: { Args: { p_buchung: string; p_grund: string }; Returns: undefined }

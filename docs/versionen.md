@@ -6,6 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.49
+
+- Halora: Nachrichten und SMS aus dem CRM nennen jetzt Halora Energie statt Dimension Solaire. Neue Aufträge und Rechnungen laufen auf Halora Energie; früher gestellte Rechnungen erscheinen wieder in der Liste.
+- Empfehlungen: Die Gutschrift von CHF 200 wird beim Erstellen des Auftrags vorgemerkt (bisher blieb sie aus).
+- Leads: Die Aufgabe «Erstkontakt» erledigt sich mit dem ersten Anruf von selbst. Kein SMS-Entwurf mehr an Festnetznummern.
+- Kundenakte: «Mail gesendet» steht nur noch, wenn die Mail wirklich draussen ist; sonst «wartet auf Freigabe».
+
 ## 1.3.48
 
 - Social Media Halora: Facebook und Instagram posten direkt aus dem CRM, ohne Metricool. Einmal unter «Verbindungen» mit Meta verbinden und die Seite von Halora wählen; LinkedIn bleibt von Hand.

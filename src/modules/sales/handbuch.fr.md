@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2026-12-29
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -113,6 +113,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 29.12.2026 : La tâche « Premier contact sous 24 h » se termine d’elle-même dès que le premier appel, e-mail ou SMS est saisi. Après « pas atteint », le brouillon de SMS n’est créé que pour un numéro de portable, pas pour un numéro fixe suisse. Dans le mandat Halora, le bouton **Bulle** n’apparaît plus sous Site, et le SMS mentionne Halora Energie.
 - 27.12.2026 : Les leads sélectionnés peuvent être supprimés d’un coup en bas de la barre avec **Mettre à la corbeille**, avec confirmation et **Annuler**.
 - 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.

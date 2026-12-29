@@ -1026,7 +1026,10 @@
       "dokument": "Document",
       "aenderung": "Données modifiées",
       "mail_ein": "E-mail reçu",
-      "mail_aus": "E-mail envoyé"
+      "mail_aus": "E-mail envoyé",
+      "mail_wartet": "E-mail en attente de validation",
+      "mail_freigegeben": "E-mail validé, pas encore envoyé",
+      "mail_fehler": "E-mail non envoyé (erreur)"
     },
     "feld": {
       "vorname": "Prénom",
