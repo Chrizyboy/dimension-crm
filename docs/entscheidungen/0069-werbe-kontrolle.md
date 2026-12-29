@@ -35,3 +35,14 @@ monatlich von Hand, je Bereich Solar/Wärmepumpe/Klima/Dach.
 
 - Neue Tabellen haben ein Mandat; Konfiguration in `einstellungen.werbung` (Bereiche, Kanäle, Regel).
 - Einrichten: `docs/werbung.md`.
+
+## Nachtrag 29.12.2026: Rechner-Zahlen von halora.ch
+
+Chris hat in der Rechner-Prüfung (Punkt 13) entschieden: Berechnungen ohne Kontakt lösen keine interne Mail und keinen
+Lead mehr aus, die Website zählt sie nur. Der Zeitplan holt stündlich `GET https://www.halora.ch/api/zahlen/?von=…&bis=…`
+(Bearer = `HALORA_WEBSITE_SCHLUESSEL`, derselbe Schlüssel wie der Webhook) für die letzten 35 Tage und schreibt sie über
+`website_zahlen_einlesen` in `website_zahlen` (Mandat Halora; der Zeitraum der Antwort ersetzt die Tage darin). Solange die
+Abfrage noch nicht live ist (404/405), meldet der Lauf das ohne Fehler. Die App liest nur `website_zahlen()` (Recht wie
+Werbekosten) und rechnet in `lib/rechnerZahlen.ts` den Weg (geöffnet → gestartet → Ergebnis → PDF → Bericht → Beratung →
+Anfrage), die Abbruch-Schritte und die Quellen; Karte «Rechner auf halora.ch» im Reiter Werbung, nur im Mandat Halora.
+Anfragen mit `annahmen_version` merken diese in der Herkunft und in der Notiz.

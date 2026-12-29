@@ -98,12 +98,15 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const seite = text(k.seite, 300)
   const kundenart = text(k.kundenart, 40)
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
+  // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
+  const annahmen = text(k.annahmen_version, 40)
 
   const notiz = [
     `Formular: ${formular}`,
     weitere.length ? `Weitere Leistungen: ${weitere.join(', ')}` : '',
     kundenart ? `Kundenart: ${kundenart}` : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
+    annahmen ? `Rechner-Annahmen: ${annahmen}` : '',
     dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
     `Website-Referenz: ${nummer}`,
   ].filter(Boolean)
@@ -114,6 +117,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   )
   const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch', ...werbeHerkunft(k) }
   if (seite) herkunft.seite = seite
+  if (annahmen) herkunft.annahmen_version = annahmen
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)

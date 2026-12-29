@@ -58,6 +58,13 @@ describe('haloraAnfrage', () => {
     const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'Gewerbe' })
     expect(r.art === 'ok' && r.lead.objekt.gebaeudeart).toBe('gewerbe')
   })
+
+  it('merkt den Stand der Rechner-Annahmen', () => {
+    const r = haloraAnfrage({ ...BEISPIEL, annahmen_version: '2026-12-29' })
+    if (r.art !== 'ok') throw new Error('kein Lead')
+    expect(r.lead.herkunft).toMatchObject({ annahmen_version: '2026-12-29' })
+    expect(r.lead.lead.notiz_intern).toContain('Rechner-Annahmen: 2026-12-29')
+  })
 })
 
 describe('leistungenZuordnen', () => {
