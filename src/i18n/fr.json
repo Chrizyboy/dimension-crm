@@ -11148,7 +11148,8 @@
       "simap": "simap",
       "amtsblatt": "Feuille officielle",
       "hand": "Saisie manuelle",
-      "suche": "Recherche de toits"
+      "suche": "Recherche de toits",
+      "website": "Demande du site web"
     },
     "feld": {
       "dachflaeche": "Surface de toit",

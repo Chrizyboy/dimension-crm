@@ -97,12 +97,23 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const dateien = Array.isArray(k.dateien) ? k.dateien.length : 0
   const seite = text(k.seite, 300)
   const kundenart = text(k.kundenart, 40)
+  // Achtung: `firma` ist bei der Halora-Website der Absender («Halora»), nie die Firma des Kunden.
+  const firma = text(k.firmenname, 160) ?? text(k.unternehmen, 160)
+  // Einstiege «Kauf prüfen» und «Contracting prüfen» des Solarrechners für Betriebe (Entscheid 0073): Die Website
+  // schickt `grossprojekt` (true/false) und `anliegen`. Nur diese zwei Anliegen gelten, alles andere wird verworfen.
+  const grossprojekt = k.grossprojekt === true || /^(true|ja|1)$/i.test(text(k.grossprojekt, 10) ?? '')
+  const anliegen = ['kauf', 'contracting'].find((a) => a === text(k.anliegen, 20)?.toLowerCase())
+  const annahmen = text(k.annahmen_version, 20)
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
 
   const notiz = [
     `Formular: ${formular}`,
     weitere.length ? `Weitere Leistungen: ${weitere.join(', ')}` : '',
     kundenart ? `Kundenart: ${kundenart}` : '',
+    firma ? `Firma: ${firma}` : '',
+    grossprojekt
+      ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
+      : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
     dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
     `Website-Referenz: ${nummer}`,
@@ -114,6 +125,9 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   )
   const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch', ...werbeHerkunft(k) }
   if (seite) herkunft.seite = seite
+  if (grossprojekt) herkunft.grossprojekt = 'ja'
+  if (anliegen) herkunft.anliegen = anliegen
+  if (annahmen && /^[\w.-]+$/.test(annahmen)) herkunft.annahmen_version = annahmen
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)
@@ -126,8 +140,16 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     eingang_am:
       eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
     sprache: 'de',
-    kontakt: { ...nameTeilen(text(k.name, 160)), ...(email ? { email } : {}), ...(telefon ? { telefon } : {}) },
-    objekt: { ...adresse, ...(/gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}) },
+    kontakt: {
+      ...nameTeilen(text(k.name, 160)),
+      ...(firma ? { firma } : {}),
+      ...(email ? { email } : {}),
+      ...(telefon ? { telefon } : {}),
+    },
+    objekt: {
+      ...adresse,
+      ...(grossprojekt || /gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}),
+    },
     lead: {
       interesse,
       ...(nachricht ? { kommentar_kunde: nachricht } : {}),

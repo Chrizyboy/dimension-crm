@@ -15,7 +15,7 @@ export interface WebLead {
   art: 'neu'
   eingang_am: string
   sprache: 'de' | 'fr'
-  kontakt: { vorname?: string; nachname?: string; email?: string; telefon?: string }
+  kontakt: { vorname?: string; nachname?: string; firma?: string; email?: string; telefon?: string }
   objekt: { strasse?: string; plz?: string; ort?: string; gebaeudeart?: string; eigentum?: string }
   lead: {
     interesse: string[]

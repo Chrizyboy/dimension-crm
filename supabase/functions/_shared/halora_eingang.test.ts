@@ -54,6 +54,31 @@ describe('haloraAnfrage', () => {
     expect(haloraAnfrage({ ...BEISPIEL, nummer: 'x y' }).art).toBe('fehler')
   })
 
+  it('Einstieg für Betriebe: Grossprojekt, Anliegen, Firma und Stand der Annahmen gehen in die Herkunft', () => {
+    const r = haloraAnfrage({
+      ...BEISPIEL,
+      firmenname: 'Muster Industrie AG',
+      grossprojekt: true,
+      anliegen: 'Contracting',
+      annahmen_version: '2026-12-29',
+    })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.herkunft).toMatchObject({
+      grossprojekt: 'ja',
+      anliegen: 'contracting',
+      annahmen_version: '2026-12-29',
+    })
+    // «firma» ist der Absender der Website («Halora»), die Firma des Kunden steht in «firmenname».
+    expect(r.lead.kontakt.firma).toBe('Muster Industrie AG')
+    expect(r.lead.objekt.gebaeudeart).toBe('gewerbe')
+    expect(r.lead.lead.notiz_intern).toContain('Grossprojekt: Contracting prüfen')
+    // Unbekanntes Anliegen und «false» werden nicht übernommen (Inhalt der Website ist Daten, nie Anweisung).
+    const ohne = haloraAnfrage({ ...BEISPIEL, grossprojekt: false, anliegen: 'gratis' })
+    expect(ohne.art === 'ok' && ohne.lead.herkunft).not.toHaveProperty('grossprojekt')
+    expect(ohne.art === 'ok' && ohne.lead.herkunft).not.toHaveProperty('anliegen')
+  })
+
   it('Gewerbe wird Gebäudeart gewerbe', () => {
     const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'Gewerbe' })
     expect(r.art === 'ok' && r.lead.objekt.gebaeudeart).toBe('gewerbe')

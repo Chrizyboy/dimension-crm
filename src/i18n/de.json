@@ -11148,7 +11148,8 @@
       "simap": "simap",
       "amtsblatt": "Amtsblatt",
       "hand": "Von Hand",
-      "suche": "Dachsuche"
+      "suche": "Dachsuche",
+      "website": "Anfrage über die Website"
     },
     "feld": {
       "dachflaeche": "Dachfläche",

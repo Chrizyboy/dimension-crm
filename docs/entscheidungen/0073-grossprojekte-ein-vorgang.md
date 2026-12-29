@@ -34,6 +34,14 @@ unbemerkt. Chris hat am 29.12.2026 per Karte entschieden: «Ja, Schritt 1 bauen�
   Auslegung auf den Verbrauch, Dachschätzung) und sagen, woher sie kommt (`kwpMitQuelle`). Das gilt für beide
   Mandate: Die Summe der Pipeline nimmt jetzt die Auslegung auf den Verbrauch, wo es eine gibt.
 
+## Nachtrag 29.12.2026: Einstiege «Kauf prüfen» und «Contracting prüfen»
+
+Der Solarrechner für Betriebe auf halora.ch schickt `grossprojekt` und `anliegen` mit. Aus so einer Anfrage entsteht
+zum Lead ein Grossprojekt «zu prüfen» (`intern.gp_aus_anfrage`): Titel ist der Firmenname, Dach und Verbrauch kommen
+aus dem Rechner, der Lead hängt daran (mit Uhr, die Firma hat ja angefragt) und wird beim Bewilligen übernommen.
+Gibt es zur Firma schon ein Grossprojekt, greift die Regel von oben. Bekannte Person mit abgeschlossenem Lead: Das
+Grossprojekt entsteht ohne Lead, die Bewilligung legt einen neuen an. Migration `20261120041858_grossprojekt_aus_website`.
+
 ## Folgen
 
 - Keine neue Stufe, kein neuer Bereich: Die sechs Stufen bleiben.
