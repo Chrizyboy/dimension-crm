@@ -590,3 +590,13 @@ export interface MetricoolEinstellung {
   von_hand?: Netzwerk[]
   seiten?: Partial<Record<Netzwerk, Record<string, string>>>
 }
+
+/** Tagessumme der Website halora.ch (Rechner, Anfragen), aus `website_zahlen()` (Chris 29.12.2026). */
+export interface WebsiteZahl {
+  quelle: string
+  ereignis: string
+  teil: string
+  anzahl: number
+  besucher: number
+  letzter_tag: string | null
+}

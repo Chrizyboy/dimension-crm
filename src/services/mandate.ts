@@ -18,11 +18,11 @@ export interface MeineMandate {
  */
 async function rufe(name: string, argumente?: Record<string, unknown>): Promise<unknown> {
   if (!supabase) throw new Error('nicht_verbunden')
-  const rpc = supabase.rpc.bind(supabase) as unknown as (
-    f: string,
-    a?: Record<string, unknown>,
-  ) => PromiseLike<{ data: unknown; error: Error | null }>
-  const { data, error } = await rpc(name, argumente)
+  // Ohne `bind`: dessen Typ wird mit den vielen erzeugten Funktionen zu tief (TS2589).
+  const client = supabase as unknown as {
+    rpc: (f: string, a?: Record<string, unknown>) => PromiseLike<{ data: unknown; error: Error | null }>
+  }
+  const { data, error } = await client.rpc(name, argumente)
   if (error) throw error
   return data
 }

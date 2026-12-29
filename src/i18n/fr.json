@@ -14207,6 +14207,33 @@
       "saisonHinweis": "Vide = toute l'année, p. ex. 5, 6, 7, 8 pour mai à août.",
       "start": "Début dès",
       "notiz": "Note"
+    },
+    "rechner": {
+      "titel": "Calculateur sur halora.ch",
+      "erklaerung": "Les calculs sans coordonnées n’envoient plus d’e-mail, le site les compte seulement. Les chiffres arrivent toutes les heures.",
+      "stand": "Dernier jour avec chiffres : {{datum}}.",
+      "leerTitel": "Pas encore de chiffres du calculateur",
+      "leer": "Dès que halora.ch fournit les chiffres, ils apparaissent ici automatiquement.",
+      "weg": "Parcours de l’ouverture à la demande",
+      "vonGeoeffnet": "{{anteil}} des ouvertures",
+      "abbruch": "Où l’on abandonne",
+      "offerte": "Étapes du formulaire d’offre",
+      "ohneSchritt": "(sans indication)",
+      "nachQuelle": "Par source",
+      "quelleSpalte": "Source",
+      "aufrufe": "Pages vues sur la période : {{anzahl}}",
+      "quelle": {
+        "direkt": "Direct / sans indication"
+      },
+      "schritt": {
+        "rechner_offen": "Calculateur ouvert",
+        "rechner_start": "Commencé",
+        "rechner_ergebnis": "Résultat vu",
+        "rechner_pdf": "PDF téléchargé",
+        "rechner_bericht": "Rapport demandé",
+        "beratung_klick": "Conseil cliqué",
+        "anfrage_gesendet": "Demande envoyée"
+      }
     }
   },
   "marketingplan": {

@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.50
+
+- Werbung (Halora): neue Karte «Rechner auf halora.ch». Rechner-Berechnungen ohne Kontakt schicken keine Mail mehr, sie werden nur gezählt: geöffnet, Ergebnis, Bericht, Anfrage und wo abgebrochen wird, je Quelle.
+
 ## 1.3.49
 
 - Halora: Nachrichten und SMS aus dem CRM nennen jetzt Halora Energie statt Dimension Solaire. Neue Aufträge und Rechnungen laufen auf Halora Energie; früher gestellte Rechnungen erscheinen wieder in der Liste.

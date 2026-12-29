@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-29
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -88,6 +88,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 3. En fin de mois, sous **Contrôle mensuel**, vérifier la proposition par campagne, saisir **Décision**, **Nouveau budget journalier** et **Motif**, puis **Enregistrer la décision**. Reporte ensuite le budget toi-même dans Google Ads.
 4. Sous **Commandes issues de la publicité**, saisir la **Marge**.
 5. Coûts Facebook/Instagram, flyers, journal, lettres ou salons : **Saisir les coûts** à la campagne (une fois par mois).
+6. Halora : la carte **Calculateur sur halora.ch** montre combien ont ouvert le calculateur, vu un résultat, demandé le rapport et envoyé une demande, où l'on abandonne et de quelle source. Les calculs sans coordonnées n'envoient plus d'e-mail.
 
 ### Suivre le plan marketing (Halora)
 
@@ -99,6 +100,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ## Automatique {#automatisch}
 
+- Toutes les heures, Dimension Work récupère les chiffres du calculateur de halora.ch (35 derniers jours, un nouvel envoi écrase). Tant que le site ne les fournit pas, la carte reste vide.
 - Google Ads envoie chaque matin à 05:00 les coûts des 7 derniers jours (script dans le compte Google Ads) ; un nouvel envoi écrase.
 - Chaque demande garde l'ID de clic et les données utm du site, et ses étapes avec date : demande, visite, offre, commande ou perdue.
 - Solarguide coûte CHF 85 par lead : Dimension Work calcule les coûts d'après le nombre de leads.
@@ -139,6 +141,7 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 29.12.2026: carte **Calculateur sur halora.ch** dans **Publicité** : les calculs sont seulement comptés (ouvert, résultat, rapport, demande, étape d'abandon), plus d'e-mail interne.
 - 28.12.2026: Halora publie Facebook et Instagram directement depuis le CRM (sans Metricool) : choisir la page Halora sous **Connexions**.
 - 28.12.2026: LinkedIn chez Halora à la main : après validation, copier le texte, télécharger l’image, **Ouvrir sur LinkedIn** et **Publié**. Facebook reste chez Metricool.
 - 28.12.2026: Réseaux sociaux : image ou vidéo en grand dans la publication et en vignette dans la liste ; joindre et lire des vidéos, via Metricool (Reel sur Instagram).

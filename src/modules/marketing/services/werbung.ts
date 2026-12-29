@@ -7,6 +7,7 @@ import type {
   WerbeEntscheidZeile,
   WerbeKampagne,
   Werbekosten,
+  WebsiteZahl,
 } from '../types'
 
 /**
@@ -108,4 +109,11 @@ export async function werbungEntscheiden(e: {
     p_zahlen: e.zahlen,
   } as never)
   if (error) throw error
+}
+
+/** Rechner-Zahlen der Website im Zeitraum (nur Halora liefert welche; leer, solange die Website nichts schickt). */
+export async function ladeWebsiteZahlen(von: string, bis: string): Promise<WebsiteZahl[]> {
+  const { data, error } = await db().rpc('website_zahlen', { p_von: von, p_bis: bis })
+  if (error) throw error
+  return data
 }

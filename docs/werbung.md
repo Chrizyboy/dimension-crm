@@ -39,6 +39,12 @@ Google Ads › Ziele › Conversions › «Neue Conversion-Aktion» › Import �
 Marketing › Werbung › Kampagnen: je Google-Kampagne die Kampagnen-ID eintragen (`extern_id`), damit Kosten und
 Anfragen zusammenfinden. Andere Kanäle einmal im Monat bei der Kampagne «Kosten eintragen».
 
+## 6. Rechner-Zahlen von halora.ch
+
+Nichts einzutragen: der Zeitplan holt stündlich `GET https://www.halora.ch/api/zahlen/?von=…&bis=…` mit dem
+bestehenden Secret `HALORA_WEBSITE_SCHLUESSEL` (auf Cloudflare `CRM_WEBHOOK_TOKEN`). Solange die Website die Abfrage noch
+nicht hat, steht im Zeitplan «noch nicht live» und die Karte «Rechner auf halora.ch» bleibt leer.
+
 ## Prüfen
 
 Test-Kostenzeile: `curl -X POST …/werbung -H "Authorization: Bearer $WERBUNG_SCHLUESSEL" -d '{"zeilen":[…]}'`.

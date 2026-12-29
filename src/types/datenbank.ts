@@ -16460,6 +16460,66 @@ export type Database = {
           },
         ]
       }
+      website_zahlen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          anzahl: number
+          besucher: number
+          ereignis: string
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          mandant: string
+          quelle: string
+          tag: string
+          teil: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          anzahl?: number
+          besucher?: number
+          ereignis: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          quelle?: string
+          tag: string
+          teil?: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          anzahl?: number
+          besucher?: number
+          ereignis?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          quelle?: string
+          tag?: string
+          teil?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'website_zahlen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
       werbe_entscheide: {
         Row: {
           alt_daten: Json | null
@@ -19887,6 +19947,28 @@ export type Database = {
           },
         ]
       }
+      pg_all_foreign_keys: {
+        Row: {
+          fk_columns: unknown[] | null
+          fk_constraint_name: unknown
+          fk_schema_name: unknown
+          fk_table_name: unknown
+          fk_table_oid: unknown
+          is_deferrable: boolean | null
+          is_deferred: boolean | null
+          match_type: string | null
+          on_delete: string | null
+          on_update: string | null
+          pk_columns: unknown[] | null
+          pk_constraint_name: unknown
+          pk_index_name: unknown
+          pk_schema_name: unknown
+          pk_table_name: unknown
+          pk_table_oid: unknown
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       preisliste: {
         Row: {
           archiv_grund: string | null
@@ -20839,6 +20921,25 @@ export type Database = {
           },
         ]
       }
+      tap_funky: {
+        Row: {
+          args: string | null
+          is_definer: boolean | null
+          is_strict: boolean | null
+          is_visible: boolean | null
+          kind: unknown
+          langoid: unknown
+          name: unknown
+          oid: unknown
+          owner: unknown
+          returns: string | null
+          returns_set: boolean | null
+          schema: unknown
+          volatility: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       verkauf_geschaefte: {
         Row: {
           angebot_am: string | null
@@ -21336,6 +21437,22 @@ export type Database = {
       }
     }
     Functions: {
+      _cleanup: { Args: Record<PropertyKey, never>; Returns: boolean }
+      _contract_on: { Args: { '': string }; Returns: unknown }
+      _currtest: { Args: Record<PropertyKey, never>; Returns: number }
+      _db_privs: { Args: Record<PropertyKey, never>; Returns: unknown[] }
+      _extensions: { Args: Record<PropertyKey, never>; Returns: unknown[] }
+      _get: { Args: { '': string }; Returns: number }
+      _get_latest: { Args: { '': string }; Returns: number[] }
+      _get_note: { Args: { '': string }; Returns: string }
+      _is_verbose: { Args: Record<PropertyKey, never>; Returns: boolean }
+      _prokind: { Args: { p_oid: unknown }; Returns: unknown }
+      _query: { Args: { '': string }; Returns: string }
+      _refine_vol: { Args: { '': string }; Returns: string }
+      _retval: { Args: { '': string }; Returns: string }
+      _table_privs: { Args: Record<PropertyKey, never>; Returns: unknown[] }
+      _temptypes: { Args: { '': string }; Returns: string }
+      _todo: { Args: Record<PropertyKey, never>; Returns: string }
       abaninja_abgleich_anwenden: { Args: { p: Json }; Returns: Json }
       ablage_dateien_offen: {
         Args: { p_limit?: number }
@@ -21692,9 +21809,36 @@ export type Database = {
           sprache: string
         }[]
       }
+      col_is_null:
+        | {
+            Args: { column_name: unknown; description?: string; schema_name: unknown; table_name: unknown }
+            Returns: string
+          }
+        | { Args: { column_name: unknown; description?: string; table_name: unknown }; Returns: string }
+      col_not_null:
+        | {
+            Args: { column_name: unknown; description?: string; schema_name: unknown; table_name: unknown }
+            Returns: string
+          }
+        | { Args: { column_name: unknown; description?: string; table_name: unknown }; Returns: string }
       darf_abwesenheit_erfassen: { Args: { p_person: string }; Returns: boolean }
+      diag:
+        | {
+            Args: { msg: unknown }
+            Returns: {
+              error: true
+            } & 'Could not choose the best candidate function between: public.diag(msg => text), public.diag(msg => anyelement). Try renaming the parameters or the function itself in the database so function overloading can be resolved'
+          }
+        | {
+            Args: { msg: string }
+            Returns: {
+              error: true
+            } & 'Could not choose the best candidate function between: public.diag(msg => text), public.diag(msg => anyelement). Try renaming the parameters or the function itself in the database so function overloading can be resolved'
+          }
+      diag_test_name: { Args: { '': string }; Returns: string }
       dienste_pruefen: { Args: { p_extern?: Json }; Returns: number }
       dienste_zustand: { Args: Record<PropertyKey, never>; Returns: Json }
+      do_tap: { Args: Record<PropertyKey, never>; Returns: string[] } | { Args: { '': string }; Returns: string[] }
       dossier_kontakt_speichern: { Args: { p: Json }; Returns: string }
       eingang_ablage_ergebnis: {
         Args: {
@@ -21732,7 +21876,10 @@ export type Database = {
       empfehlung_ausbezahlt: { Args: { p_id: string }; Returns: undefined }
       empfehlungs_code: { Args: { p_kontakt: string }; Returns: string }
       eturnity_zuordnen: { Args: { p_eingang: string; p_offerte: string }; Returns: undefined }
+      fail: { Args: Record<PropertyKey, never>; Returns: string } | { Args: { '': string }; Returns: string }
       finanzen_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
+      findfuncs: { Args: { '': string }; Returns: string[] }
+      finish: { Args: { exception_on_failure?: boolean }; Returns: string[] }
       firma_fuer_beleg: { Args: { p_firma: string }; Returns: Json }
       firmen_nachweis_speichern: { Args: { p: Json }; Returns: string }
       firmenkarte_einlesen: { Args: { p_datei?: string; p_zeilen: Json }; Returns: Json }
@@ -21740,6 +21887,7 @@ export type Database = {
       firmenkarte_nachfordern: { Args: { p_ids: string[] }; Returns: number }
       firmenkarte_person_setzen: { Args: { p_buchung: string; p_person: string }; Returns: number }
       firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string }; Returns: undefined }
+      format_type_string: { Args: { '': string }; Returns: string }
       foto_titel_setzen: { Args: { p_dokument: string; p_titel: boolean }; Returns: undefined }
       foto_werbung_setzen: { Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }; Returns: undefined }
       fristen_melden: { Args: { p_heute?: string }; Returns: number }
@@ -21799,6 +21947,7 @@ export type Database = {
         }
         Returns: string
       }
+      has_unique: { Args: { '': string }; Returns: string }
       helpdesk_abschliessen: {
         Args: { p_antwort: string; p_ergebnis: string; p_id: string; p_version: string }
         Returns: Json
@@ -21815,8 +21964,11 @@ export type Database = {
           zuletzt: string
         }[]
       }
+      in_todo: { Args: Record<PropertyKey, never>; Returns: boolean }
       integration_geprueft: { Args: { p_dienst: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
       inventur_buchen: { Args: { p: Json; p_lagerort: string; p_notiz?: string }; Returns: number }
+      is_empty: { Args: { '': string }; Returns: string }
+      isnt_empty: { Args: { '': string }; Returns: string }
       k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
       kalender_abgleichen: {
         Args: { p_bis: string; p_eintraege: Json; p_person: string; p_von: string }
@@ -21980,6 +22132,7 @@ export type Database = {
         }[]
       }
       leads_erstkontakt_melden: { Args: Record<PropertyKey, never>; Returns: number }
+      lives_ok: { Args: { '': string }; Returns: string }
       mahnlauf_vorschlag: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22289,6 +22442,8 @@ export type Database = {
           vorname: string
         }[]
       }
+      no_plan: { Args: Record<PropertyKey, never>; Returns: boolean[] }
+      num_failed: { Args: Record<PropertyKey, never>; Returns: number }
       objekt_heizung_setzen: { Args: { p_heizung: string; p_id: string }; Returns: undefined }
       objekte_heizung_offen: {
         Args: { p_limit?: number }
@@ -22334,6 +22489,7 @@ export type Database = {
         Returns: undefined
       }
       offerte_zurueck: { Args: { p_grund: string; p_offerte: string; p_ziel: string }; Returns: undefined }
+      os_name: { Args: Record<PropertyKey, never>; Returns: string }
       papierkorb: {
         Args: { p_limit?: number }
         Returns: {
@@ -22369,6 +22525,7 @@ export type Database = {
         }[]
       }
       partner_fristen_melden: { Args: { p_heute?: string }; Returns: number }
+      pass: { Args: Record<PropertyKey, never>; Returns: string } | { Args: { '': string }; Returns: string }
       person_austritt_setzen: {
         Args: { p_austritt: string; p_nachfolge?: string; p_person: string }
         Returns: undefined
@@ -22391,6 +22548,9 @@ export type Database = {
         }
         Returns: string
       }
+      pg_version: { Args: Record<PropertyKey, never>; Returns: string }
+      pg_version_num: { Args: Record<PropertyKey, never>; Returns: number }
+      pgtap_version: { Args: Record<PropertyKey, never>; Returns: number }
       plan_auswahl: { Args: Record<PropertyKey, never>; Returns: Json }
       plan_einteilen: { Args: { p: Json }; Returns: undefined }
       plan_entfernen: { Args: { p: Json }; Returns: undefined }
@@ -22679,6 +22839,7 @@ export type Database = {
       }
       runde_5_rappen: { Args: { p_rappen: number }; Returns: number }
       runde_franken: { Args: { p_rappen: number }; Returns: number }
+      runtests: { Args: Record<PropertyKey, never>; Returns: string[] } | { Args: { '': string }; Returns: string[] }
       sammelbestellung: { Args: { p_lieferant?: string }; Returns: Json }
       seriennummern_erfassen: { Args: { p: Json; p_bestellung: string }; Returns: number }
       service_akte: { Args: { p_id: string }; Returns: Json }
@@ -22750,6 +22911,7 @@ export type Database = {
       }
       sicherung_teil: { Args: { p_ab: number; p_anzahl: number; p_tabelle: string }; Returns: string }
       sicherung_wiederhergestellt: { Args: { p_anzahl: Json; p_id: string; p_person: string }; Returns: undefined }
+      skip: { Args: { '': string }; Returns: string } | { Args: { how_many: number; why: string }; Returns: string }
       sms_anfrage: { Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }; Returns: number }
       sms_antwort: {
         Args: { p_id: number }
@@ -22926,6 +23088,15 @@ export type Database = {
       termin_link_senden: { Args: { p_kanal?: string; p_verkaufschance: string }; Returns: Json }
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
       termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
+      throws_ok: { Args: { '': string }; Returns: string }
+      todo:
+        | { Args: { how_many: number }; Returns: boolean[] }
+        | { Args: { how_many: number; why: string }; Returns: boolean[] }
+        | { Args: { why: string }; Returns: boolean[] }
+        | { Args: { how_many: number; why: string }; Returns: boolean[] }
+      todo_end: { Args: Record<PropertyKey, never>; Returns: boolean[] }
+      todo_start:
+        { Args: Record<PropertyKey, never>; Returns: boolean[] } | { Args: { '': string }; Returns: boolean[] }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
@@ -22956,6 +23127,21 @@ export type Database = {
         Returns: undefined
       }
       wartung_vorjahr: { Args: { p_vertrag: string }; Returns: Json }
+      website_zahlen: {
+        Args: { p_bis: string; p_von: string }
+        Returns: {
+          anzahl: number
+          besucher: number
+          ereignis: string
+          letzter_tag: string
+          quelle: string
+          teil: string
+        }[]
+      }
+      website_zahlen_einlesen: {
+        Args: { p_bis: string; p_mandant: string; p_tage: Json; p_von: string }
+        Returns: number
+      }
       werbe_kampagne_papierkorb: { Args: { p_id: string }; Returns: undefined }
       werbe_kampagne_speichern: { Args: { p: Json }; Returns: string }
       werbe_kosten_einlesen: { Args: { p_mandant: string; p_zeilen: Json }; Returns: Json }
@@ -23173,7 +23359,9 @@ export type Database = {
       [_ in never]: never
     }
     CompositeTypes: {
-      [_ in never]: never
+      _time_trial_type: {
+        a_time: number | null
+      }
     }
   }
 }
