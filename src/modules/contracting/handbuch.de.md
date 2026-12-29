@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2026-12-29
 rollen: geschaeftsleitung, verkauf
 ---
 
@@ -76,6 +76,9 @@ Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohn
 - Treffer kommen erst in einen Vorrat; pro Woche gehen nur die besten in die Liste.
 - Eigentümer, Ansprechperson und Schritte recherchiert die KI im Hintergrund.
 - Starke Treffer meldet die Glocke einmal, die Karte auf Mein Tag zeigt die besten.
+- Im Mandat Halora führt jedes bewilligte Projekt einen nächsten Schritt mit Datum: Beim Bewilligen und bei jedem Wechsel der Stufe schlägt Dimension Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person, und das Projekt steht auf Mein Tag unter **Heute fällig**.
+- Schreibt dieselbe Firma über die Website, hängt die Anfrage am bestehenden Grossprojekt: kein zweiter Lead, die Glocke läutet, der nächste Schritt heisst «Anfrage über die Website beantworten».
+- Nach dem Senden des Dossiers setzt Dimension Work «Antwort erwartet bis» und erinnert ans Nachfragen bei Youdera. Bei **Vertrag** oder **Verloren** schliessen sich offene Aufgaben des Projekts.
 
 ## Häufige Fragen {#fragen}
 
@@ -101,6 +104,7 @@ Youdera finanziert und besitzt die Anlage, wir bauen und warten sie. Der Rechner
 
 ## Neu {#neu}
 
+- 29.12.2026: Im Mandat Halora ist ein Grossprojekt ein Vorgang von der Bewilligung bis zum Vertrag: nächster Schritt mit Datum als Pflicht, **Heute fällig** auf Mein Tag, Website-Anfragen derselben Firma am bestehenden Projekt, Erinnerung an Youdera, Dossier nur mit Einverständnis des Kunden. Die Leistung nennt, woher die Zahl kommt («auf den Verbrauch ausgelegt»). Im Mandat Dimension bleibt alles wie bisher.
 - 27.11.2026: Grossprojekte haben keinen eigenen Eintrag mehr: **Ausschreibungen** öffnen, oben **Grossprojekte** wählen.
 - 19.11.2026: «Zu entscheiden» zeigt einen Ladefehler als Fehler mit «Nochmals versuchen» statt als «Nichts zu prüfen».
 - 19.11.2026: **Warum und wie** in jeder Akte: Youdera-Prüfung mit Ampel (Kunde, Youdera, Dimension), Anlage passend zum Verbrauch, Ersparnis, Verkaufsblatt und Grundbuch-Link. Dächer mit bestehender PV fallen heraus.

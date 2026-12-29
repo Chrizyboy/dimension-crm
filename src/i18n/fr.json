@@ -1302,7 +1302,11 @@
       "keinVerlauf": "Aucun contact saisi.",
       "verlaufV233": "Historique de l’ancien CRM",
       "keineDateien": "Aucun fichier.",
-      "zurueck": "Retour aux leads"
+      "zurueck": "Retour aux leads",
+      "grossprojekt": {
+        "text": "Fait partie du grand projet {{nummer}} {{name}}. La prochaine étape y est gérée.",
+        "oeffnen": "Ouvrir le grand projet"
+      }
     },
     "besichtigung": {
       "datum": "Visité le",
@@ -1652,7 +1656,8 @@
       "vertagt": "Reporté : {{grund}}",
       "wiedervorlage": "Reprendre le {{datum}}.",
       "aus": "Clos : {{grund}}",
-      "gewonnen": "Gagné. La suite se passe dans le projet."
+      "gewonnen": "Gagné. La suite se passe dans le projet.",
+      "imGrossprojekt": "Pas d’appel nécessaire d’ici : la prochaine étape figure dans le grand projet."
     },
     "dach": {
       "titel": "Toit et bâtiment",
@@ -3490,7 +3495,8 @@
     "marketingplan_datei": "Le fichier n’est pas un plan marketing.",
     "marketingplan_text_fehlt": "Veuillez saisir un texte.",
     "social_video_gross": "La vidéo dépasse 50 Mo. Merci de l’exporter plus courte ou plus légère.",
-    "social_medium_art": "Seulement des photos ou vidéos (MP4, MOV, WebM)."
+    "social_medium_art": "Seulement des photos ou vidéos (MP4, MOV, WebM).",
+    "grossprojekt_einverstaendnis_fehlt": "L’accord du client pour transmettre les données manque. Merci de le cocher d’abord sous « Documents »."
   },
   "ausgang": {
     "knopf": {
@@ -11275,7 +11281,9 @@
       "titel": "Grands projets",
       "alle_one": "{{count}} à examiner",
       "alle_other": "{{count}} à examiner",
-      "nichts": "Aucun grand projet n’attend de décision."
+      "nichts": "Aucun grand projet n’attend de décision.",
+      "faellig": "À faire aujourd’hui",
+      "entscheiden": "À décider"
     },
     "suche": {
       "titel": "Recherche de toits",
@@ -11419,7 +11427,8 @@
         "angebotAm": "Offre reçue le",
         "preis": "Prix (ct./kWh)",
         "laufzeit": "Durée (ans)",
-        "notiz": "Note sur Youdera"
+        "notiz": "Note sur Youdera",
+        "antwortBis": "Réponse attendue jusqu’au"
       },
       "kontakte": "Qui décide",
       "person": "Personne",
@@ -11433,7 +11442,8 @@
         "email": "E-mail",
         "rolle": "Rôle"
       },
-      "parzelleEgid": "Parcelle · EGID"
+      "parzelleEgid": "Parcelle · EGID",
+      "schrittPflicht": "Chaque projet en cours a besoin d’une prochaine étape avec une date. Ainsi rien ne reste en suspens."
     },
     "rolle": {
       "entscheider": "Décideur",
@@ -11556,7 +11566,8 @@
       "dossier": {
         "betreff": "Demande contracting {{nummer}} : {{name}}",
         "text": "Bonjour à tous\n\nEn annexe le dossier pour {{name}} à {{gemeinde}} : objet, installation, consommation, interlocuteurs, documents et visite. Dimension Solaire se charge de la construction et de la maintenance.\n\nPouvez-vous nous envoyer une offre avec prix par kWh et durée ? S’il manque quelque chose, nous revenons vers vous.\n\nMerci et meilleures salutations"
-      }
+      },
+      "einverstaendnisPflicht": "L’accord du client pour transmettre les données manque. Cochez-le sous « Documents » dès qu’il est là. Avant, le dossier ne part pas chez le partenaire."
     },
     "besichtigung": {
       "titel": "Visite sur place",
@@ -11674,6 +11685,12 @@
         "parzelle": "Parcelle",
         "egrid": "EGRID"
       }
+    },
+    "kwpQuelle": {
+      "vertrag": "contrat",
+      "rechner": "calculateur",
+      "eignung": "dimensionné sur la consommation",
+      "schaetzung": "estimation du toit"
     }
   },
   "team": {

@@ -6,6 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.50
+
+- Grossprojekte (Halora): Jedes bewilligte Projekt hat einen nächsten Schritt mit Datum. Dimension Work schlägt ihn bei jedem Wechsel der Stufe vor und erinnert, wenn er überfällig ist. «Mein Tag» zeigt zuerst, was heute fällig ist.
+- Schreibt eine Firma über die Website, die schon als Grossprojekt läuft, entsteht kein zweiter Lead mehr: Die Anfrage hängt am Projekt und die Glocke läutet.
+- Nach dem Dossier an Youdera erinnert Dimension Work ans Nachfragen. Das Dossier geht nur mit dem Einverständnis des Kunden raus.
+- Die Leistung in der Pipeline nennt, woher die Zahl kommt (Vertrag, Rechner, auf den Verbrauch ausgelegt, Schätzung vom Dach).
+
 ## 1.3.49
 
 - Halora: Nachrichten und SMS aus dem CRM nennen jetzt Halora Energie statt Dimension Solaire. Neue Aufträge und Rechnungen laufen auf Halora Energie; früher gestellte Rechnungen erscheinen wieder in der Liste.

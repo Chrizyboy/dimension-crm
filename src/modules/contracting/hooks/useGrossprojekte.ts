@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
+import { useMandat } from '@/stores/mandat'
 import { ladeGrossprojekte, ladePersonen, ladeRegeln, ladeSucheStand, ladeVerlauf } from '../services/grossprojekte'
 
 const mitDb = supabase !== null
@@ -28,4 +29,13 @@ export const usePersonen = () =>
 export function useNeuLaden() {
   const qc = useQueryClient()
   return () => qc.invalidateQueries({ queryKey: ['grossprojekte'] })
+}
+
+/**
+ * Gilt im aktiven Mandat der Ablauf «kein Fall bleibt liegen» (Entscheid 0073)? Die Datenbank entscheidet nach
+ * derselben Einstellung; die Oberfläche zeigt damit nur die passenden Hinweise und Sperren.
+ */
+export function useAutomatik(): boolean {
+  const mandat = useMandat((z) => z.aktiv)
+  return (useRegeln().data?.pipeline?.automatik?.mandate ?? []).includes(mandat)
 }

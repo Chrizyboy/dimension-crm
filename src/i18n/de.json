@@ -1302,7 +1302,11 @@
       "keinVerlauf": "Noch kein Kontakt erfasst.",
       "verlaufV233": "Verlauf aus dem bisherigen CRM",
       "keineDateien": "Keine Dateien.",
-      "zurueck": "Zurück zu Leads"
+      "zurueck": "Zurück zu Leads",
+      "grossprojekt": {
+        "text": "Gehört zum Grossprojekt {{nummer}} {{name}}. Der nächste Schritt wird dort geführt.",
+        "oeffnen": "Grossprojekt öffnen"
+      }
     },
     "besichtigung": {
       "datum": "Besichtigt am",
@@ -1652,7 +1656,8 @@
       "vertagt": "Vertagt: {{grund}}",
       "wiedervorlage": "Wieder vorlegen am {{datum}}.",
       "aus": "Abgeschlossen: {{grund}}",
-      "gewonnen": "Gewonnen. Weiter geht es im Projekt."
+      "gewonnen": "Gewonnen. Weiter geht es im Projekt.",
+      "imGrossprojekt": "Kein Anruf von hier aus nötig: Der nächste Schritt steht im Grossprojekt."
     },
     "dach": {
       "titel": "Dach und Gebäude",
@@ -3490,7 +3495,8 @@
     "marketingplan_datei": "Die Datei ist kein Marketingplan.",
     "marketingplan_text_fehlt": "Bitte einen Text eingeben.",
     "social_video_gross": "Das Video ist grösser als 50 MB. Bitte kürzer oder kleiner exportieren.",
-    "social_medium_art": "Nur Fotos oder Videos (MP4, MOV, WebM)."
+    "social_medium_art": "Nur Fotos oder Videos (MP4, MOV, WebM).",
+    "grossprojekt_einverstaendnis_fehlt": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Bitte zuerst unter «Unterlagen» abhaken."
   },
   "ausgang": {
     "knopf": {
@@ -11275,7 +11281,9 @@
       "titel": "Grossprojekte",
       "alle_one": "{{count}} zu prüfen",
       "alle_other": "{{count}} zu prüfen",
-      "nichts": "Kein Grossprojekt wartet auf einen Entscheid."
+      "nichts": "Kein Grossprojekt wartet auf einen Entscheid.",
+      "faellig": "Heute fällig",
+      "entscheiden": "Zum Entscheiden"
     },
     "suche": {
       "titel": "Dachsuche",
@@ -11419,7 +11427,8 @@
         "angebotAm": "Angebot erhalten am",
         "preis": "Preis (Rp./kWh)",
         "laufzeit": "Laufzeit (Jahre)",
-        "notiz": "Notiz zu Youdera"
+        "notiz": "Notiz zu Youdera",
+        "antwortBis": "Antwort erwartet bis"
       },
       "kontakte": "Wer entscheidet",
       "person": "Person",
@@ -11433,7 +11442,8 @@
         "email": "E-Mail",
         "rolle": "Rolle"
       },
-      "parzelleEgid": "Parzelle · EGID"
+      "parzelleEgid": "Parzelle · EGID",
+      "schrittPflicht": "Jedes Projekt in Arbeit braucht einen nächsten Schritt mit Datum. So bleibt nichts liegen."
     },
     "rolle": {
       "entscheider": "Entscheider",
@@ -11556,7 +11566,8 @@
       "dossier": {
         "betreff": "Contracting-Anfrage {{nummer}}: {{name}}",
         "text": "Hallo zusammen\n\nIm Anhang das Dossier für {{name}} in {{gemeinde}} mit Objekt, Anlage, Verbrauch, Ansprechpersonen, Unterlagen und Besichtigung. Bau und Wartung übernimmt Dimension Solaire.\n\nKönnt ihr uns ein Angebot mit Preis pro kWh und Laufzeit schicken? Fehlt etwas, melden wir uns gleich.\n\nBesten Dank und freundliche Grüsse"
-      }
+      },
+      "einverstaendnisPflicht": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Hake es unter «Unterlagen» ab, sobald es vorliegt. Vorher geht das Dossier nicht an den Partner."
     },
     "besichtigung": {
       "titel": "Besichtigung vor Ort",
@@ -11674,6 +11685,12 @@
         "parzelle": "Parzelle",
         "egrid": "EGRID"
       }
+    },
+    "kwpQuelle": {
+      "vertrag": "Vertrag",
+      "rechner": "Rechner",
+      "eignung": "auf den Verbrauch ausgelegt",
+      "schaetzung": "Schätzung vom Dach"
     }
   },
   "team": {

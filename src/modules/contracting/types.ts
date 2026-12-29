@@ -41,6 +41,8 @@ export interface YouderaStand {
   preis_rp?: number | undefined
   laufzeit_jahre?: number | undefined
   notiz?: string | undefined
+  /** Bis wann wir die Antwort erwarten; die Datenbank setzt es beim Senden des Dossiers. */
+  antwort_bis?: string | undefined
 }
 
 /** Ein Punkt der Besichtigung: in Ordnung oder Problem, mit Notiz. */
@@ -72,6 +74,8 @@ export interface PipelineRegeln {
   besichtigung?: ListenPunkt[]
   /** Mail-Adresse von Youdera für das Dossier (leer = beim Senden eintragen). */
   youdera_mail?: string
+  /** Mandate, in denen Schritt 1 gilt (Entscheid 0073): nächster Schritt je Stufe, Frist beim Partner, Sperren. */
+  automatik?: { mandate?: string[] }
 }
 export type ContractingArt = 'pv' | 'waerme' | 'beides'
 

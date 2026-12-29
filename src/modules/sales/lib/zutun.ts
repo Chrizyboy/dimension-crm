@@ -30,8 +30,10 @@ const OFFERIERT = new Set(['offeriert', 'nachfassen', 'vertagt'])
  * Die Arbeitsliste des Verkaufs: «Jetzt» (neue Anfragen ohne Anruf, mit der 15-Minuten-Uhr), «Heute»
  * (Rückrufe, Termine, Nachfassen, Wiedervorlagen, liegengebliebene Leads) und «Diese Woche».
  * Übernommene Leads aus V233 zählen nicht für die Uhr, sie wären alle «zu spät».
+ * Mit `einVorgang` (Entscheid 0073) bleiben neue Leads aus einem eigenen Grossprojekt-Fund draussen: ihr nächster
+ * Schritt steht im Grossprojekt, niemand wartet auf einen Anruf innert 15 Minuten.
  */
-export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufEinstellung): ZuTun {
+export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufEinstellung, einVorgang = false): ZuTun {
   const heute = heuteIso(jetzt)
   const jetztListe: ZuTunEintrag[] = []
   const heuteListe: ZuTunEintrag[] = []
@@ -54,6 +56,7 @@ export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufE
     }
     switch (g.stand) {
       case 'lead_neu': {
+        if (einVorgang && g.quelle === 'grossprojekt') break
         if (!g.erstkontaktAm && !g.uebernommen && g.eingangZeit) {
           const minuten = arbeitsminuten(new Date(g.eingangZeit), jetzt, e)
           const ton =

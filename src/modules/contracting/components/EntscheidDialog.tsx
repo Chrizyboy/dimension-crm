@@ -5,6 +5,7 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { useAktion } from '../hooks/useAktion'
+import { useAutomatik } from '../hooks/useGrossprojekte'
 import { entscheiden } from '../services/grossprojekte'
 
 /** In drei Monaten (Standard für «Beobachten»), als JJJJ-MM-TT. */
@@ -32,9 +33,11 @@ export function EntscheidDialog({
   const [grund, setGrund] = useState('')
   const [datum, setDatum] = useState(inDreiMonaten)
   const [fehler, setFehler] = useState<string>()
+  // Wo Entscheid 0073 gilt, meldet sich die Wiedervorlage mit dem Grund. Ohne Grund weiss dann niemand, worauf gewartet wurde.
+  const grundPflicht = useAutomatik() || art === 'verwerfen'
 
   async function ok() {
-    if (art === 'verwerfen' && !grund.trim()) {
+    if (grundPflicht && !grund.trim()) {
       setFehler(t('pruefung.pflicht'))
       return
     }
@@ -79,7 +82,7 @@ export function EntscheidDialog({
               />
             </Feld>
           )}
-          <Feld id="gp-grund" label={t('grossprojekte.entscheid.grund')} fehler={fehler} pflicht={art === 'verwerfen'}>
+          <Feld id="gp-grund" label={t('grossprojekte.entscheid.grund')} fehler={fehler} pflicht={grundPflicht}>
             <Textarea
               id="gp-grund"
               rows={3}
