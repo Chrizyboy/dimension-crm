@@ -26,7 +26,7 @@ export function VertragPortal({ w }: { w: Werkvertrag }) {
   return (
     <AkteAbschnitt titel={t('portalFassung.titel')}>
       <p className="text-muted-foreground pb-2 text-sm">{t('portalFassung.text')}</p>
-      <PortalFassungen art="werkvertrag" bezugId={w.id} erzeuge={erzeuge} />
+      <PortalFassungen art="werkvertrag" bezugId={w.id} erzeuge={erzeuge} kontaktId={w.kontaktId} />
     </AkteAbschnitt>
   )
 }

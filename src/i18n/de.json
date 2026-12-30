@@ -974,8 +974,18 @@
         "titel": "Fragen und Meldungen aus dem Portal",
         "offen_one": "{{count}} offen",
         "offen_other": "{{count}} offen",
-        "art": { "frage": "Frage", "nachricht": "Nachricht", "stoerung": "Störung", "mangel": "Mangel" },
-        "stand": { "offen": "offen", "in_arbeit": "in Arbeit", "beantwortet": "beantwortet", "erledigt": "erledigt" },
+        "art": {
+          "frage": "Frage",
+          "nachricht": "Nachricht",
+          "stoerung": "Störung",
+          "mangel": "Mangel"
+        },
+        "stand": {
+          "offen": "offen",
+          "in_arbeit": "in Arbeit",
+          "beantwortet": "beantwortet",
+          "erledigt": "erledigt"
+        },
         "ueberfaellig": "überfällig",
         "von": "{{am}} von {{name}}",
         "zugesagt": "Antwort zugesagt bis {{am}}",
@@ -14559,6 +14569,14 @@
     "weg": {
       "portal": "im Portal",
       "papier": "auf Papier"
-    }
+    },
+    "unterzeichnerDazu": "Weitere Person unterschreibt",
+    "unterzeichnerText": "Der Vertrag gilt erst als unterschrieben, wenn alle eingetragenen Personen unterzeichnet haben.",
+    "unterzeichnerWer": "Wer unterschreibt mit?",
+    "unterzeichnerKeine": "Niemand sonst hat Zugang zu diesem Gebäude. Lade die Person zuerst in der Kundenakte im Abschnitt «Kundenportal» unter «Personen» ein.",
+    "unterzeichnerEintragen": "Eintragen",
+    "unterzeichnerGesetzt": "Die Person ist eingetragen. Sie sieht den Vertrag in ihrem Portal.",
+    "unterzeichnerEntfernen": "{{name}} muss nicht unterschreiben",
+    "unterzeichnerEntfernt": "{{name}} muss nicht mehr unterschreiben."
   }
 }

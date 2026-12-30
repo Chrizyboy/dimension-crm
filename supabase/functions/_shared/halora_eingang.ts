@@ -146,6 +146,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   if (grossprojekt) herkunft.grossprojekt = 'ja'
   if (anliegen) herkunft.anliegen = anliegen
   if (bestehend) herkunft.bestehende_anlage = bestehend
+  if (rechner.neubau) herkunft.neubau = 'ja'
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)

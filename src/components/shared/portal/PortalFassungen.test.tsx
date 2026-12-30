@@ -11,6 +11,9 @@ const dienst = vi.hoisted(() => ({
   fassungFreigeben: vi.fn(),
   fassungZurueckziehen: vi.fn(),
   fassungAdresse: vi.fn(),
+  ladeUnterzeichnerKandidaten: vi.fn(),
+  unterzeichnerSetzen: vi.fn(),
+  unterzeichnerEntfernen: vi.fn(),
 }))
 vi.mock('@/services/portalFassungen', async (original) => ({
   ...(await original<typeof import('@/services/portalFassungen')>()),
@@ -37,11 +40,16 @@ const ALT: PortalFassung = {
   zurueckgezogen_grund: 'Ersetzt durch Fassung 2',
 }
 
-function zeige(erzeuge?: () => Promise<Blob>) {
+function zeige(erzeuge?: () => Promise<Blob>, kontaktId?: string) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
   return render(
     <QueryClientProvider client={qc}>
-      <PortalFassungen art="offerte" bezugId="o1" {...(erzeuge ? { erzeuge } : {})} />
+      <PortalFassungen
+        art={kontaktId ? 'werkvertrag' : 'offerte'}
+        bezugId="o1"
+        {...(erzeuge ? { erzeuge } : {})}
+        {...(kontaktId ? { kontaktId } : {})}
+      />
     </QueryClientProvider>,
   )
 }
@@ -77,8 +85,15 @@ describe('PortalFassungen', () => {
       {
         ...GUELTIG,
         portal_unterschriften: [
-          { name: 'Peter Probe', status: 'unterzeichnet', weg: 'portal', unterzeichnet_am: '2026-12-30T09:00:00Z' },
-          { name: 'Alt Eintrag', status: 'entfallen', weg: null, unterzeichnet_am: null },
+          {
+            id: 'u1',
+            zugang_id: 'z1',
+            name: 'Peter Probe',
+            status: 'unterzeichnet',
+            weg: 'portal',
+            unterzeichnet_am: '2026-12-30T09:00:00Z',
+          },
+          { id: 'u0', zugang_id: 'z0', name: 'Alt Eintrag', status: 'entfallen', weg: null, unterzeichnet_am: null },
         ],
       },
     ])
@@ -94,7 +109,9 @@ describe('PortalFassungen', () => {
     dienst.ladeFassungen.mockResolvedValue([
       {
         ...GUELTIG,
-        portal_unterschriften: [{ name: 'Anna Probe', status: 'offen', weg: null, unterzeichnet_am: null }],
+        portal_unterschriften: [
+          { id: 'u2', zugang_id: 'z2', name: 'Anna Probe', status: 'offen', weg: null, unterzeichnet_am: null },
+        ],
       },
     ])
     zeige()
@@ -144,5 +161,60 @@ describe('PortalFassungen', () => {
     await waitFor(() => {
       expect(dienst.fassungZurueckziehen).toHaveBeenCalledWith('f2', 'Falscher Preis')
     })
+  })
+  it('Werkvertrag: weitere Person eintragen und eine offene wieder herausnehmen', async () => {
+    const offen = (id: string, name: string) => ({
+      id,
+      zugang_id: `z-${id}`,
+      name,
+      status: 'offen',
+      weg: null,
+      unterzeichnet_am: null,
+    })
+    dienst.ladeFassungen.mockResolvedValue([{ ...GUELTIG, portal_unterschriften: [offen('a', 'Anna Probe')] }])
+    dienst.ladeUnterzeichnerKandidaten.mockResolvedValue([
+      { zugang_id: 'z-a', name: 'Anna Probe' },
+      { zugang_id: 'z-b', name: 'Bruno Probe' },
+    ])
+    dienst.unterzeichnerSetzen.mockResolvedValue(undefined)
+    dienst.unterzeichnerEntfernen.mockResolvedValue(undefined)
+    const nutzer = userEvent.setup()
+    zeige(undefined, 'k1')
+    // Eine einzige Person bleibt immer stehen: kein Knopf zum Herausnehmen.
+    expect(await screen.findByText('Anna Probe: Unterschrift offen')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /muss nicht unterschreiben/ })).not.toBeInTheDocument()
+
+    await nutzer.click(screen.getByRole('button', { name: 'Weitere Person unterschreibt' }))
+    // Wer schon eingetragen ist, steht nicht mehr zur Wahl.
+    expect(await screen.findByRole('radio', { name: 'Bruno Probe' })).toBeInTheDocument()
+    expect(screen.queryByRole('radio', { name: 'Anna Probe' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Eintragen' })).toBeDisabled()
+    dienst.ladeFassungen.mockResolvedValue([
+      { ...GUELTIG, portal_unterschriften: [offen('a', 'Anna Probe'), offen('b', 'Bruno Probe')] },
+    ])
+    await nutzer.click(screen.getByRole('radio', { name: 'Bruno Probe' }))
+    await nutzer.click(screen.getByRole('button', { name: 'Eintragen' }))
+    await waitFor(() => {
+      expect(dienst.unterzeichnerSetzen).toHaveBeenCalledWith('f2', 'z-b')
+    })
+
+    await nutzer.click(await screen.findByRole('button', { name: 'Bruno Probe muss nicht unterschreiben' }))
+    await waitFor(() => {
+      expect(dienst.unterzeichnerEntfernen).toHaveBeenCalledWith('b')
+    })
+  })
+
+  it('Offerte: niemand lässt sich eintragen', async () => {
+    dienst.ladeFassungen.mockResolvedValue([
+      {
+        ...GUELTIG,
+        portal_unterschriften: [
+          { id: 'u2', zugang_id: 'z2', name: 'Anna Probe', status: 'offen', weg: null, unterzeichnet_am: null },
+        ],
+      },
+    ])
+    zeige()
+    expect(await screen.findByText('Anna Probe: Unterschrift offen')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Weitere Person unterschreibt' })).not.toBeInTheDocument()
   })
 })

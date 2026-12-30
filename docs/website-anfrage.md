@@ -96,6 +96,9 @@ Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-
   «kommt dazu» oder `basis` = «schon im Verbrauch», `eauto_kwh`, `eauto_km`, `ladestationen`, `speicher_kwh`) und
   Ergebnis als Richtwert (`investition_chf`, `netto_chf`, `amortisation_jahre`, `eigenverbrauch_pct`,
   `strompreis_chf_kwh`, `preise_exkl_mwst`). Alle anderen Felder des Objekts werden heute übergangen.
+- Neubau (Energierechner, 30.12.2026): `neubau` (`true` oder «ja»), im Objekt `rechner` oder direkt in der Anfrage.
+  Der Lead entsteht normal, auch ohne Standort; «Neubau: ja» steht in der internen Notiz und als
+  `herkunft.neubau = 'ja'`.
 - Steht auf dem Dach schon eine Solaranlage, schickt das Offertformular `bestehende_anlage_weg` (`erweiterung` oder
   `speicher`, alles andere wird verworfen): Der Lead entsteht normal, der Wunsch steht in der Notiz und als
   `herkunft.bestehende_anlage`.

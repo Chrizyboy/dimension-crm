@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.53
+
+- Halora: Anfragen aus dem Energierechner für einen Neubau tragen «Neubau: ja» in der internen Notiz des Leads.
+- Kundenportal Halora (noch aus): In der Vertrags-Akte lässt sich eine weitere Person eintragen, die den Werkvertrag unterzeichnet.
+- Halora-Werkvertrag: Ziffer 12.3 der AGB nennt 5 Jahre Gewährleistung ab Abnahme (Deutsch und Französisch). Dimension Solaire unverändert.
+
 ## 1.3.52
 
 - Halora: Werkvertrag und Rechnung lauten im Mandat Halora auf die Halora Energie AG, Aarauerstrasse 7, 5630 Muri, und sehen aus wie die Unterlagen für Hünenberg (Halora-Briefblatt, Kästen, Tabellen, AGB zweispaltig, QR-Zahlteil). Bei Dimension Solaire bleibt alles gleich.

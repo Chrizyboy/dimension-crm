@@ -17,6 +17,8 @@ export interface RechnerDach {
 export interface RechnerWerte {
   dach: RechnerDach
   verbrauch_kwh?: number
+  /** Der Kunde plant einen Neubau (Energierechner, Feld `neubau`): Standort und heutiger Verbrauch können fehlen. */
+  neubau?: true
   zeilen: string[]
 }
 
@@ -33,6 +35,10 @@ const wahl = <T extends string>(v: unknown, erlaubt: readonly T[]): T | undefine
   typeof v === 'string' ? erlaubt.find((e) => e === v.trim().toLowerCase()) : undefined
 const tausender = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "'")
 const dazu = { neu: 'kommt dazu', basis: 'schon im Verbrauch' } as const
+/** Ja/Nein-Feld der Website: nur eindeutige Ja-Werte zählen. */
+const ja = (v: unknown): boolean =>
+  v === true || v === 1 || (typeof v === 'string' && /^(ja|true|1|yes|oui)$/i.test(v.trim()))
+const NEUBAU = 'Neubau: ja (Standort und heutiger Verbrauch können fehlen)'
 
 /**
  * Liest das Objekt `rechner` einer Anfrage. Fehlt es oder ist es kein Objekt, kommt alles leer zurück, die Anfrage
@@ -43,7 +49,9 @@ export function rechnerWerte(k: Record<string, unknown>): RechnerWerte {
     k.rechner && typeof k.rechner === 'object' && !Array.isArray(k.rechner)
       ? (k.rechner as Record<string, unknown>)
       : null
-  if (!r) return { dach: {}, zeilen: [] }
+  // `neubau` steht je nach Formular im Objekt `rechner` oder direkt in der Anfrage.
+  const neubau = ja(k.neubau) || ja(r?.neubau)
+  if (!r) return { dach: {}, ...(neubau ? { neubau: true as const } : {}), zeilen: neubau ? [NEUBAU] : [] }
 
   const kwp = zahl(r.kwp, 0.1, 100000)
   const module = zahl(r.module, 1, 500000)
@@ -102,7 +110,9 @@ export function rechnerWerte(k: Record<string, unknown>): RechnerWerte {
   return {
     dach,
     ...(verbrauch ? { verbrauch_kwh: Math.round(verbrauch) } : {}),
+    ...(neubau ? { neubau: true as const } : {}),
     zeilen: [
+      neubau ? NEUBAU : '',
       anlage.length ? `Rechner Anlage: ${anlage.join(', ')}` : '',
       strom.length ? `Rechner Verbrauch: ${strom.join(', ')}` : '',
       geld.length ? `Rechner Ergebnis (Richtwert der Website): ${geld.join(', ')}` : '',

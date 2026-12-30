@@ -46,8 +46,11 @@ Andreas Meyer oder Chris Rosenberg.
 ## Offen
 
 - Telefon (+41 56 675 87 45) und Mail (info@halora.ch) stammen von halora.ch; Chris bestätigt sie mit dem Beispiel-PDF.
-- Der Wortlaut der AGB ist derselbe wie bei Dimension. Ziffer 12.3 («2 Jahre Werkgarantie») gehört wegen des
-  Baumängelrechts seit 1.1.2026 zum Anwalt, für beide Mandate.
+- Der Wortlaut der AGB ist derselbe wie bei Dimension, mit einer Ausnahme: Ziffer 12.3 lautet im Halora-Vertrag
+  «Die Gewährleistung für das Werk beträgt 5 Jahre ab Abnahme. Es gelten die Bestimmungen von Ziffer 15.»
+  (Chris 30.12.2026, `AGB_EIGEN` in `lib/vertragspartei.ts`, Deutsch und Französisch). Bei Dimension bleibt
+  «2 Jahre Werkgarantie». Die Prüfung der AGB durch den Anwalt (Baumängelrecht seit 1.1.2026, auch Ziffer 15.4
+  und 15.5) bleibt für beide Mandate offen.
 - Die Antwort von AbaNinja mit Positionen konnte nicht am echten Dienst geprüft werden (in der Cloud-Sandbox
   gesperrt). Gelesen werden dieselben Feldnamen wie beim Anlegen (`positions`, `productDescription`, `quantity`,
   `singlePrice`, `vat.percentage`, `pricesIncludeVat`). Liefert AbaNinja sie in der Liste nicht oder anders, bleibt
