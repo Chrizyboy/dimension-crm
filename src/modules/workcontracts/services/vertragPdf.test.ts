@@ -15,6 +15,15 @@ describe('Werkvertrag-PDF', () => {
     }
   })
 
+  it('Mandat Halora: Schriftzug als Vektor, Halora Energie AG als Verfasserin', async () => {
+    const e = { ...EINSTELLUNG, firma: 'Halora Energie AG', marke: 'halora' as const }
+    const bytes = await werkvertragPdf(vertragInhalt({ ...BEISPIEL, sprache: 'de' }, e))
+    const { PDFDocument } = await import('pdf-lib')
+    const doc = await PDFDocument.load(bytes)
+    expect(doc.getAuthor()).toBe('Halora Energie AG')
+    expect(doc.getPageCount()).toBeGreaterThanOrEqual(4)
+  })
+
   it('setzt die eigene Unterschrift in den Kasten', async () => {
     // 1×1-PNG genügt: geprüft wird, dass das Bild eingebettet wird.
     const png = Uint8Array.from(

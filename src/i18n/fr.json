@@ -2771,7 +2771,8 @@
     "einstellung": {
       "titel": "Réglages",
       "beschreibung": "S’applique à tous les nouveaux contrats (administration seulement).",
-      "unterzeichner": "Signe pour Dimension Solaire",
+      "firma": "Partie au contrat (raison sociale)",
+      "unterzeichner": "Signe pour la société",
       "ansprechperson": "Interlocuteur dans le contrat",
       "email": "E-mail dans le contrat",
       "adresse": "Adresse dans le contrat",

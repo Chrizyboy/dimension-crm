@@ -14,7 +14,7 @@ import { speichereEinstellung } from '../services/werkvertraege'
 import type { WerkvertragEinstellung } from '../types'
 
 /**
- * Einstellungen der Werkverträge (nur Administration): wer für Dimension Solaire unterschreibt, Ansprechperson,
+ * Einstellungen der Werkverträge (nur Administration), je Mandat: Vertragspartei, wer für sie unterschreibt, Ansprechperson,
  * Telefon (deutscher und französischer Vertrag), Mail und Adresse, und welche Zahlungsbedingung bei PV und bei Batterien vorgeschlagen wird.
  */
 export default function EinstellungDialog({
@@ -52,7 +52,9 @@ export default function EinstellungDialog({
     }
   }
 
-  const feld = (k: 'unterzeichner' | 'ansprechperson' | 'telefon_de' | 'telefon_fr' | 'email' | 'adresse') => (
+  const feld = (
+    k: 'firma' | 'unterzeichner' | 'ansprechperson' | 'telefon_de' | 'telefon_fr' | 'email' | 'adresse',
+  ) => (
     <Feld id={`wv-${k}`} label={t(`werkvertraege.einstellung.${k}`)} className={k === 'adresse' ? 'sm:col-span-2' : ''}>
       <Input
         id={`wv-${k}`}
@@ -85,6 +87,7 @@ export default function EinstellungDialog({
         }
       >
         <div className="grid gap-4 sm:grid-cols-2">
+          {feld('firma')}
           {feld('unterzeichner')}
           {feld('ansprechperson')}
           {feld('telefon_de')}

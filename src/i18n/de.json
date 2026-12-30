@@ -2771,7 +2771,8 @@
     "einstellung": {
       "titel": "Einstellungen",
       "beschreibung": "Gilt für alle neuen Werkverträge (nur Administration).",
-      "unterzeichner": "Unterschreibt für Dimension Solaire",
+      "firma": "Vertragspartei (Firmenname im Vertrag)",
+      "unterzeichner": "Unterschreibt für die Firma",
       "ansprechperson": "Ansprechperson im Vertrag",
       "email": "E-Mail im Vertrag",
       "adresse": "Adresse im Vertrag",

@@ -1,6 +1,8 @@
 import { supabase } from '@/services/supabase'
 import type { Database, Json } from '@/types/datenbank'
 import { alleSeiten } from '@/services/seiten'
+import { useMandat } from '@/stores/mandat'
+import { einstellungFuerMandat, einstellungZumSpeichern } from '../lib/vertragspartei'
 import { ladePositionen } from './auftragsdaten'
 import {
   WERKVERTRAG_STATUS,
@@ -295,18 +297,27 @@ const EINSTELLUNG_STANDARD: WerkvertragEinstellung = {
   kondition_batterie: '70_30',
 }
 
-/** Einstellung «werkvertrag» (Unterzeichner, Ansprechperson, Standard-Bedingungen). */
-export async function ladeEinstellung(): Promise<WerkvertragEinstellung> {
+/** Roher Wert der Einstellung «werkvertrag» (gemeinsame Angaben und die Blöcke je Mandat). */
+async function ladeEinstellungRoh(): Promise<unknown> {
   const { data, error } = await db().from('einstellungen').select('wert').eq('schluessel', 'werkvertrag').maybeSingle()
   if (error) throw error
-  return { ...EINSTELLUNG_STANDARD, ...((data?.wert ?? {}) as Partial<WerkvertragEinstellung>) }
+  return data?.wert
 }
 
-/** Einstellung ändern (nur Administration; die Datenbank prüft das). */
+/**
+ * Einstellung «werkvertrag» für das aktive Mandat (Vertragspartei, Unterzeichner, Ansprechperson,
+ * Standard-Bedingungen). Im Mandat Halora lautet der Vertrag auf die Halora Energie AG.
+ */
+export async function ladeEinstellung(): Promise<WerkvertragEinstellung> {
+  return einstellungFuerMandat(EINSTELLUNG_STANDARD, await ladeEinstellungRoh(), useMandat.getState().aktiv)
+}
+
+/** Einstellung ändern (nur Administration; die Datenbank prüft das). Angaben eines Mandats bleiben bei ihm. */
 export async function speichereEinstellung(e: WerkvertragEinstellung): Promise<void> {
+  const wert = einstellungZumSpeichern(await ladeEinstellungRoh(), e, useMandat.getState().aktiv)
   const { error } = await db()
     .from('einstellungen')
-    .update({ wert: e as unknown as NonNullable<Json> })
+    .update({ wert: wert })
     .eq('schluessel', 'werkvertrag')
   if (error) throw error
 }

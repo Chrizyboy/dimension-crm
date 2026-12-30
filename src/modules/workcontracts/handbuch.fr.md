@@ -73,7 +73,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 ## Automatique {#automatisch}
 
 - Le plan de paiement génère ensuite les factures des tranches dans le chapitre [Factures](kapitel:invoices).
-- Texte, signataire et téléphone par langue viennent des paramètres.
+- Texte, signataire et téléphone par langue viennent des paramètres. Partie au contrat, adresse, téléphone, e-mail et signataire valent par mandat : dans le mandat Halora, Dimension Solaire n’apparaît jamais dans le contrat.
 - Portail client (Halora, dès que la signature est activée) : quand tout le monde a signé dans le portail, Halora Work passe le contrat à **Signé**, l’inscrit dans l’historique du client et l’annonce dans la cloche.
 
 ## Règles {#regeln}
@@ -101,6 +101,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Dans le mandat Halora, le contrat d’entreprise est établi au nom de **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, avec le logo Halora en haut à droite et les CG de Halora Energie AG. Chris Rosenberg signe ; la personne qui envoie le contrat avec sa propre signature enregistrée (par exemple Andreas Meyer) signe elle-même. L’administration modifie ces données dans le mandat Halora sous **Paramètres**, champ **Partie au contrat (raison sociale)**. Rien ne change pour Dimension Solaire.
 - 30.12.2026 : Justificatif dans le portail client (Halora) : une fois le contrat confirmé, le client peut y télécharger **Confirmation en PDF**. On y trouve le contrat, la version, qui a confirmé quand et le texte confirmé. Rien ne change dans Halora Work, l’état reste visible dans la section **Portail client**.
 - 30.12.2026 : Signature dans le portail client (Halora, interrupteur séparé, encore désactivé) : le client confirme le contrat validé avec un code. Le dossier de contrat montre dans la section **Portail client** qui a signé et qui est en attente.
 - 30.12.2026 : Section **Portail client** dans le dossier de contrat (Halora, dès que le portail est activé) : **Valider pour le portail** fige le contrat en version fixe, **Retirer** l’enlève à nouveau.

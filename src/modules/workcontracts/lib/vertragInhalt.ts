@@ -2,8 +2,7 @@ import { formatChf, formatDatum } from '@/lib/format'
 import type { OffertPosition, Werkvertrag, WerkvertragEinstellung } from '../types'
 import { aufteilen, positionText } from './positionen'
 import { zielText } from './ziele'
-import { AGB_DE } from './agbDe'
-import { AGB_FR } from './agbFr'
+import { agbFuer, FIRMA_STANDARD } from './vertragspartei'
 
 /** Ein Stück Text, wahlweise fett. */
 export interface Teil {
@@ -48,6 +47,9 @@ export interface VertragInhalt {
   unterschrift: string
   firmaOrtDatum: string
   firmaUnterschrift: string
+  /** Name der Vertragspartei (für die Angaben zur Datei) und welches Logo im Kopf steht. */
+  firma: string
+  marke: 'dimension' | 'halora'
   unterzeichner: string
   /** Eigene Unterschrift der Person, die aus dem CRM unterschreibt (PNG); sonst bleibt der Kasten leer. */
   unterschriftBild?: Uint8Array
@@ -116,6 +118,9 @@ export function vertragInhalt(
   const T = (de: string, f: string) => (fr ? f : de)
   const d = (s: string) => (fr ? `${s} :` : `${s}:`)
   const a = w.angaben
+  const firma = e.firma?.trim() || FIRMA_STANDARD
+  // Ein Mandat mit eigener Marke nennt nur seine eigenen Kontaktangaben, nie die der Firma am Auftrag.
+  const eigen = e.marke === 'halora'
   const ab = a.art === 'auftragsbestaetigung'
   const pv = (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0
   const nurBatterie = !pv && !!w.batterie
@@ -192,7 +197,7 @@ export function vertragInhalt(
     titel: ab
       ? T('Auftragsbestätigung', 'Confirmation de commande')
       : T('Werkvertrag zwischen', 'Contrat d’entreprise entre'),
-    parteien: `Dimension Solaire   &   ${w.name}`,
+    parteien: `${firma}   &   ${w.name}`,
     gegenstand: a.gegenstand?.trim() || vorschlagGegenstand(w),
     kundeTitel: T('Auftraggeber (Kunde):', 'Maître d’ouvrage (client) :'),
     kunde: [
@@ -203,11 +208,17 @@ export function vertragInhalt(
     ],
     unternehmerTitel: T('Auftragnehmer (Installateur):', 'Entrepreneur (installateur) :'),
     unternehmer: [
-      [d(T('Firma', 'Société')), 'Dimension Solaire'],
+      [d(T('Firma', 'Société')), firma],
       [d(T('Adresse', 'Adresse')), e.adresse],
-      [d(T('Ansprechperson', 'Interlocuteur')), a.ansprechperson?.trim() || e.ansprechperson],
-      [d(T('Telefon', 'Téléphone')), (fr ? e.telefon_fr : e.telefon_de) ?? w.firma.telefon ?? ''],
-      [d('E-mail'), e.email ?? w.firma.email ?? ''],
+      [
+        d(T('Ansprechperson', 'Interlocuteur')),
+        a.ansprechperson?.trim() || e.ansprechperson || (eigen ? e.unterzeichner : ''),
+      ],
+      [
+        d(T('Telefon', 'Téléphone')),
+        (fr ? e.telefon_fr : e.telefon_de) ?? (eigen ? e.telefon_de : w.firma.telefon) ?? '',
+      ],
+      [d('E-mail'), e.email ?? (eigen ? '' : w.firma.email) ?? ''],
     ],
     abschnitt1: ab
       ? T('1. Bestätigter Auftrag', '1. Commande confirmée')
@@ -225,8 +236,8 @@ export function vertragInhalt(
         : []),
       {
         text: T(
-          `Die Dimension Solaire verpflichtet sich, ${nurBatterie ? 'einen ' : 'eine '}`,
-          `Dimension Solaire s’engage à planifier, livrer et installer ${nurBatterie ? 'un ' : 'une '}`,
+          `Die ${firma} verpflichtet sich, ${nurBatterie ? 'einen ' : 'eine '}`,
+          `${firma} s’engage à planifier, livrer et installer ${nurBatterie ? 'un ' : 'une '}`,
         ),
       },
       {
@@ -259,8 +270,8 @@ export function vertragInhalt(
               ? [
                   {
                     text: T(
-                      `Die Dimension Solaire liefert, konfiguriert und nimmt ${nurBatterie ? 'den ' : 'die '}${anlage} so in Betrieb, dass folgende Funktionen erfüllt sind:`,
-                      `Dimension Solaire livre, configure et met en service ${nurBatterie ? 'le ' : 'l’'}${anlage} de manière à remplir les fonctions suivantes :`,
+                      `Die ${firma} liefert, konfiguriert und nimmt ${nurBatterie ? 'den ' : 'die '}${anlage} so in Betrieb, dass folgende Funktionen erfüllt sind:`,
+                      `${firma} livre, configure et met en service ${nurBatterie ? 'le ' : 'l’'}${anlage} de manière à remplir les fonctions suivantes :`,
                     ),
                   },
                 ]
@@ -318,10 +329,12 @@ export function vertragInhalt(
     name: d(T('Name', 'Nom')),
     unterschrift: d(T('Unterschrift', 'Signature')),
     firmaOrtDatum: `${d(T('Ort, Datum', 'Lieu, date'))} ${ort}${w.erstelltDatum ? `, ${formatDatum(w.erstelltDatum)}` : ''}`,
-    firmaUnterschrift: d(T('Unterschrift Dimension Solaire', 'Signature Dimension Solaire')),
+    firmaUnterschrift: d(T(`Unterschrift ${firma}`, `Signature ${firma}`)),
+    firma,
+    marke: eigen ? 'halora' : 'dimension',
     unterzeichner: e.unterzeichner,
-    agbTitel: T('AGBs der Dimension Solaire', 'CG de Dimension Solaire'),
-    agb: fr ? AGB_FR : AGB_DE,
+    agbTitel: T(`AGBs der ${firma}`, `CG de ${firma}`),
+    agb: agbFuer(firma, fr),
     agbSchluss: ab
       ? T(
           'Diese AGB sind Bestandteil der vom Kunden unterzeichneten Offerte.',
