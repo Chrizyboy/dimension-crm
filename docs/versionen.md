@@ -11,6 +11,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Kundenportal Halora, Fundament: In der Kundenakte gibt es den Abschnitt «Kundenportal» mit «Ins Portal einladen», «So sieht es der Kunde», «Zugang sperren» und «Protokoll». Er erscheint erst, wenn das Portal eingeschaltet ist; bis dahin ändert sich nichts.
 - Die Einladung geht wie jede Mail über den Ausgangskorb und braucht eine Freigabe.
 - Was im Portal unter «Bisher erledigt» steht, füllt sich von selbst aus Halora Work (Termin, Offerte, Werkvertrag, Gesuche, Material, Montage, Inbetriebnahme).
+- Offerte und Werkvertrag lassen sich in ihrer Akte «Fürs Portal freigeben»: Jede Freigabe ist eine feste Fassung, die sich nur zurückziehen lässt. Auch das erscheint erst mit eingeschaltetem Portal.
 
 ## 1.3.51
 

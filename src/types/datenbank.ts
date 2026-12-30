@@ -23031,10 +23031,25 @@ export type Database = {
       }
       plz_gemeinden_speichern: { Args: { p_zeilen: Json }; Returns: number }
       portal_abmelden: { Args: { p_token: string }; Returns: undefined }
+      portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
       portal_anmelden: { Args: { p_code: string; p_email: string; p_mandant: string }; Returns: Json }
       portal_code_anfordern: { Args: { p_email: string; p_mandant: string }; Returns: Json }
+      portal_dokument: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_einladen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }
       portal_entsperren: { Args: { p_zugang: string }; Returns: undefined }
+      portal_fassung_freigeben: {
+        Args: {
+          p_annahme_bis?: string
+          p_art: string
+          p_bezug: string
+          p_bytes: number
+          p_pfad: string
+          p_sha256: string
+          p_titel?: string
+        }
+        Returns: Json
+      }
+      portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       portal_protokoll: {
         Args: { p_zugang: string }
         Returns: {

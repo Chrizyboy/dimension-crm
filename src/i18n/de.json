@@ -965,6 +965,13 @@
         "code_falsch": "Falscher Code eingegeben",
         "angemeldet": "Angemeldet",
         "abgemeldet": "Abgemeldet"
+      },
+      "dokumente": "Dokumente",
+      "keineDokumente": "Noch kein Dokument freigegeben.",
+      "fristVorbei": "Frist abgelaufen am {{datum}}",
+      "dokument": {
+        "offerte": "Offerte",
+        "werkvertrag": "Werkvertrag"
       }
     },
     "betreuung": {
@@ -3564,7 +3571,18 @@
     "marketingplan_text_fehlt": "Bitte einen Text eingeben.",
     "social_video_gross": "Das Video ist grösser als 50 MB. Bitte kürzer oder kleiner exportieren.",
     "social_medium_art": "Nur Fotos oder Videos (MP4, MOV, WebM).",
-    "grossprojekt_einverstaendnis_fehlt": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Bitte zuerst unter «Unterlagen» abhaken."
+    "grossprojekt_einverstaendnis_fehlt": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Bitte zuerst unter «Unterlagen» abhaken.",
+    "fassung_art_unbekannt": "Diese Art von Dokument kann nicht ins Portal.",
+    "fassung_bezug_unbekannt": "Die Offerte oder der Vertrag wurde nicht gefunden.",
+    "fassung_nicht_berechtigt": "Werkverträge fürs Portal freigeben dürfen nur die dafür bestimmten Personen.",
+    "fassung_datei_fehlt": "Die Datei ist nicht angekommen. Bitte nochmals versuchen.",
+    "fassung_datei_vergeben": "Diese Datei ist schon eine Fassung. Bitte nochmals freigeben.",
+    "fassung_frist_vorbei": "Die Frist zur Annahme liegt in der Vergangenheit. Bitte zuerst die Gültigkeit anpassen.",
+    "fassung_grund_fehlt": "Bitte einen Grund angeben.",
+    "fassung_unbekannt": "Diese Fassung gibt es nicht (mehr).",
+    "fassung_kein_pdf": "Das ist kein PDF. Bitte ein PDF wählen.",
+    "fassung_zu_gross": "Das PDF ist grösser als 20 MB.",
+    "portal_dokument_unbekannt": "Dieses Dokument ist im Portal nicht (mehr) sichtbar."
   },
   "ausgang": {
     "knopf": {
@@ -14426,5 +14444,34 @@
       "summe": "Summe",
       "reserve": "Reserve {{betrag}}, nur mit Chris’ Freigabe:"
     }
+  },
+  "portalFassung": {
+    "titel": "Kundenportal",
+    "text": "Was du hier freigibst, sieht der Kunde in seinem Portal.",
+    "keine": "Noch nichts fürs Portal freigegeben.",
+    "fassung": "Fassung {{n}}",
+    "sichtbar": "Im Portal sichtbar",
+    "zurueckgezogen": "Zurückgezogen",
+    "ansehen": "Ansehen",
+    "freigegebenAm": "freigegeben am {{datum}}",
+    "annahmeBis": "annehmbar bis {{datum}}",
+    "grundZeile": "Grund: {{grund}}",
+    "freigeben": "Fürs Portal freigeben",
+    "neueFassung": "Neue Fassung freigeben",
+    "freigebenTextDatei": "Wähle das PDF genau so, wie der Kunde es sehen soll.",
+    "freigebenTextErzeugt": "Der jetzige Stand wird als PDF festgehalten, genau so sieht ihn der Kunde.",
+    "fest": "Eine freigegebene Fassung lässt sich nicht mehr ändern, nur zurückziehen.",
+    "ersetzt": "Die bisherige Fassung {{n}} wird dabei zurückgezogen.",
+    "datei": "PDF",
+    "dateiHinweis": "Nur PDF, höchstens 20 MB.",
+    "freigegeben": "Fassung {{n}} ist fürs Portal freigegeben.",
+    "zurueckziehen": "Zurückziehen",
+    "zurueckziehenTitel": "Fassung {{n}} zurückziehen",
+    "zurueckziehenText": "Der Kunde sieht diese Fassung danach nicht mehr.",
+    "grund": "Grund",
+    "grundHinweis": "Steht im Verlauf des Kunden, der Kunde selbst sieht ihn nicht.",
+    "zurueckgezogenMeldung": "Die Fassung ist zurückgezogen.",
+    "fruehere": "Frühere Fassungen ({{n}})",
+    "zurueckgezogenAm": "zurückgezogen am {{datum}}"
   }
 }

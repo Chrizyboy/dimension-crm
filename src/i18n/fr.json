@@ -965,6 +965,13 @@
         "code_falsch": "Code erroné saisi",
         "angemeldet": "Connecté",
         "abgemeldet": "Déconnecté"
+      },
+      "dokumente": "Documents",
+      "keineDokumente": "Aucun document validé pour l’instant.",
+      "fristVorbei": "Délai échu le {{datum}}",
+      "dokument": {
+        "offerte": "Offre",
+        "werkvertrag": "Contrat d’entreprise"
       }
     },
     "betreuung": {
@@ -3564,7 +3571,18 @@
     "marketingplan_text_fehlt": "Veuillez saisir un texte.",
     "social_video_gross": "La vidéo dépasse 50 Mo. Merci de l’exporter plus courte ou plus légère.",
     "social_medium_art": "Seulement des photos ou vidéos (MP4, MOV, WebM).",
-    "grossprojekt_einverstaendnis_fehlt": "L’accord du client pour transmettre les données manque. Merci de le cocher d’abord sous « Documents »."
+    "grossprojekt_einverstaendnis_fehlt": "L’accord du client pour transmettre les données manque. Merci de le cocher d’abord sous « Documents ».",
+    "fassung_art_unbekannt": "Ce type de document ne peut pas aller dans le portail.",
+    "fassung_bezug_unbekannt": "L’offre ou le contrat est introuvable.",
+    "fassung_nicht_berechtigt": "Seules les personnes désignées peuvent valider des contrats pour le portail.",
+    "fassung_datei_fehlt": "Le fichier n’est pas arrivé. Merci de réessayer.",
+    "fassung_datei_vergeben": "Ce fichier est déjà une version. Merci de valider à nouveau.",
+    "fassung_frist_vorbei": "Le délai d’acceptation est dépassé. Merci d’adapter d’abord la validité.",
+    "fassung_grund_fehlt": "Merci d’indiquer un motif.",
+    "fassung_unbekannt": "Cette version n’existe pas (plus).",
+    "fassung_kein_pdf": "Ce n’est pas un PDF. Merci de choisir un PDF.",
+    "fassung_zu_gross": "Le PDF dépasse 20 Mo.",
+    "portal_dokument_unbekannt": "Ce document n’est pas (plus) visible dans le portail."
   },
   "ausgang": {
     "knopf": {
@@ -14426,5 +14444,34 @@
       "summe": "Total",
       "reserve": "Réserve {{betrag}}, seulement avec l’accord de Chris :"
     }
+  },
+  "portalFassung": {
+    "titel": "Portail client",
+    "text": "Ce que tu valides ici, le client le voit dans son portail.",
+    "keine": "Rien n’est encore validé pour le portail.",
+    "fassung": "Version {{n}}",
+    "sichtbar": "Visible dans le portail",
+    "zurueckgezogen": "Retirée",
+    "ansehen": "Voir",
+    "freigegebenAm": "validée le {{datum}}",
+    "annahmeBis": "acceptable jusqu’au {{datum}}",
+    "grundZeile": "Motif : {{grund}}",
+    "freigeben": "Valider pour le portail",
+    "neueFassung": "Valider une nouvelle version",
+    "freigebenTextDatei": "Choisis le PDF exactement tel que le client doit le voir.",
+    "freigebenTextErzeugt": "L’état actuel est figé en PDF, c’est exactement ce que voit le client.",
+    "fest": "Une version validée ne peut plus être modifiée, seulement retirée.",
+    "ersetzt": "La version {{n}} actuelle est retirée en même temps.",
+    "datei": "PDF",
+    "dateiHinweis": "PDF uniquement, 20 Mo au maximum.",
+    "freigegeben": "La version {{n}} est validée pour le portail.",
+    "zurueckziehen": "Retirer",
+    "zurueckziehenTitel": "Retirer la version {{n}}",
+    "zurueckziehenText": "Le client ne voit plus cette version ensuite.",
+    "grund": "Motif",
+    "grundHinweis": "Figure dans l’historique du client, le client lui-même ne le voit pas.",
+    "zurueckgezogenMeldung": "La version est retirée.",
+    "fruehere": "Versions précédentes ({{n}})",
+    "zurueckgezogenAm": "retirée le {{datum}}"
   }
 }

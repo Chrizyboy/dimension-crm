@@ -24,6 +24,7 @@ import { werkvertragPdf } from '../services/vertragPdf'
 import type { Werkvertrag, WerkvertragStatus } from '../types'
 import { AuftragStand } from './AuftragStand'
 import { SendenDialog } from './SendenDialog'
+import { VertragPortal } from './VertragPortal'
 import { Zahlungsplan } from './Zahlungsplan'
 
 const StatusDialog = lazy(() => import('./StatusDialog'))
@@ -207,6 +208,7 @@ export default function VertragAkte({
                 onFertig={onSchliessen}
               />
             </Knopfleiste>
+            <VertragPortal w={w} />
             <AkteAbschnitt titel={t('werkvertraege.akte.angaben')}>
               <dl>
                 <Angabe label={t('werkvertraege.akte.betrag')}>

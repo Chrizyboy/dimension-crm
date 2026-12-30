@@ -49,6 +49,15 @@ export interface PortalSicht {
     preise: boolean
   }[]
   erledigt: { art: string; am: string; text: string | null }[]
+  /** Freigegebene Offerten und Werkverträge, nur die gültige Fassung; `offen` = die Frist zur Annahme läuft noch. */
+  dokumente?: {
+    id: string
+    art: string
+    titel: string | null
+    fassung: number
+    annahme_bis: string | null
+    offen: boolean
+  }[]
 }
 
 /** Eine Zeile des Protokolls: wer hat wann was mit dem Zugang gemacht. */

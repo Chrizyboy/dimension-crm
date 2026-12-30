@@ -7,10 +7,12 @@ export type PortalAnfrage =
   | { art: 'anmelden'; email: string; code: string }
   | { art: 'sicht'; token: string }
   | { art: 'abmelden'; token: string }
+  | { art: 'dokument'; token: string; fassung: string }
   | { art: 'fehler'; fehler: string }
 
 const MAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s.]{2,}$/
 const TOKEN = /^[A-Za-z0-9_-]{40,64}$/
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 
 /** Liest und prüft den Körper. Unbekanntes wird abgewiesen, nie weitergereicht. */
 export function portalAnfrage(k: unknown): PortalAnfrage {
@@ -25,9 +27,13 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'anmelden', email, code }
   }
-  if (o.aktion === 'sicht' || o.aktion === 'abmelden') {
+  if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'dokument') {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    if (o.aktion === 'dokument') {
+      const fassung = text(o.fassung).toLowerCase()
+      return UUID.test(fassung) ? { art: 'dokument', token, fassung } : { art: 'fehler', fehler: 'dokument' }
+    }
     return { art: o.aktion, token }
   }
   return { art: 'fehler', fehler: 'aktion' }

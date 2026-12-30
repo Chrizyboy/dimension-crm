@@ -54,10 +54,20 @@ Deno.serve(async (req) => {
       await dienst.rpc('portal_abmelden', { p_token: a.token })
       return antwort(200, { ok: true })
     }
+    if (a.art === 'dokument') {
+      // Die Datei selbst geht nie durch diese Funktion: der Portal-Server bekommt einen Link, der nach einer Minute
+      // erlischt, und leitet die Kundin dorthin. Das Öffnen hat die Datenbank schon protokolliert.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_dokument', {
+        p_token: a.token,
+        p_fassung: a.fassung,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('portal', d.pfad, 60) })
+    }
     return antwort(200, { ok: true, sicht: await dienst.rpc('portal_sicht', { p_token: a.token }) })
   } catch (f) {
-    if ((f as { code?: unknown } | null)?.code === 'portal.sitzung')
-      return antwort(401, { ok: false, fehler: 'sitzung' })
+    const code = (f as { code?: unknown } | null)?.code
+    if (code === 'portal.sitzung') return antwort(401, { ok: false, fehler: 'sitzung' })
+    if (code === 'portal.dokument_unbekannt') return antwort(404, { ok: false, fehler: 'dokument' })
     return fehlerAntwort(f)
   }
 })

@@ -16,14 +16,15 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 4 KB.
 
-| `aktion`   | Felder                          | Antwort                                                                                                    |
-| ---------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `code`     | `email`                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                  |
-| `anmelden` | `email`, `code` (sechs Ziffern) | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                   |
-| `sicht`    | `token`                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[] } }` oder 401 `sitzung` |
-| `abmelden` | `token`                         | `{ "ok": true }`                                                                                           |
+| `aktion`   | Felder                          | Antwort                                                                                                                 |
+| ---------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `code`     | `email`                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                               |
+| `anmelden` | `email`, `code` (sechs Ziffern) | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                |
+| `sicht`    | `token`                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[] } }` oder 401 `sitzung` |
+| `abmelden` | `token`                         | `{ "ok": true }`                                                                                                        |
+| `dokument` | `token`, `fassung` (UUID)       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                            |
 
-Fehler: 400 (`email`, `code`, `sitzung`, `aktion`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `aktion`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
@@ -58,8 +59,31 @@ eingeschaltetem Portal, hält nie einen Ablauf auf, nimmt den Satz zurück, wenn
 
 Noch ohne Auslöser: `unterlagen_erhalten` (kommt mit dem Hochladen im Portal) und `nachgefragt`.
 
+## Offerte und Werkvertrag als feste Fassung
+
+Was der Kunde im Portal liest und später unterschreibt, ist immer eine **feste Fassung** in `dokument_fassungen`:
+PDF im privaten Speicher `portal` (Ordner = Mandat, nur anlegen und lesen, nie ändern), Prüfsumme SHA-256, Grösse,
+wer wann freigegeben hat und bis wann die Fassung annehmbar ist.
+
+- Freigeben nur über `portal_fassung_freigeben` (Offert-Akte und Vertrags-Akte, Abschnitt «Kundenportal»; gemeinsamer
+  Baustein `src/components/shared/portal/`, Dienst `src/services/portalFassungen.ts`). Die App legt die Datei ab und
+  rechnet die Prüfsumme, die Datenbank prüft Recht, Datei und Frist, zählt die Fassung hoch und zieht die bisher
+  gültige zurück («Ersetzt durch Fassung n»). Es gibt je Dokument höchstens eine gültige Fassung.
+- Werkverträge gibt nur die Administration frei oder wer als Kürzel in `einstellungen.portal.vertrag_freigabe` steht.
+- Annahmefrist: angegebenes Datum, sonst «Gültig bis» der Offerte, sonst heute + `einstellungen.portal.annahme_tage`
+  (30), jeweils bis Tagesende Zürich.
+- Zurückziehen nur über `portal_fassung_zurueckziehen` mit Grund. Beides steht im Verlauf des Kunden.
+- Der Kunde sieht nur freigegebene, nicht zurückgezogene Fassungen seiner Gebäude und nur mit einer Rolle, die Preise
+  sehen darf (`intern.portal_dokumente_fuer`). Die Kundensicht nennt nie Pfad oder Prüfsumme; die Datei gibt es nur
+  über `portal_dokument` (prüft Sitzung und Sichtbarkeit, vermerkt `dokument_geoeffnet` im Protokoll) und einen Link,
+  der nach einer Minute erlischt.
+- Die Akten zeigen den Abschnitt nur, wenn `portal_aktiv()` wahr ist (`usePortalAktiv`).
+
+Noch offen (nächster Teil): Unterschrift mit erneutem Code, Nachweise, Papierweg.
+
 ## Regeln
 
+- Fassungen nie von Hand in `dokument_fassungen` schreiben und nie ändern; neue Fassung statt Korrektur.
 - Einladung immer über `portal_einladen` (Ausgangskorb, Freigabe). Nie einen Zugang von Hand in die Tabelle schreiben.
 - Sperren nur über `portal_sperren` mit Grund. Es wirkt sofort.
 - Was die Kundin sieht, rechnet nur `intern.portal_sicht_fuer`. Neue Angaben dort ergänzen, nie im Portal-Server.

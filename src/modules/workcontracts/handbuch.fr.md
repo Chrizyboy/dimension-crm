@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -32,6 +32,15 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
 
+### Valider le contrat pour le portail client (Halora)
+
+La section **Portail client** du dossier de contrat n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir le contrat, dans la section **Portail client**, cliquer sur **Valider pour le portail** et confirmer.
+2. Halora Work fige l’état actuel en PDF (le même PDF que **Imprimer**). C’est cette version que voit le client.
+3. Après une modification de la commande : **Valider une nouvelle version**. La précédente est retirée automatiquement.
+4. **Retirer** enlève le contrat du portail ; le motif est obligatoire.
+
 ### Noter la signature
 
 1. Seulement pour le contrat d’entreprise (le client ne signe pas une confirmation de commande). Quand le contrat revient signé : **Signé**, saisir la date, joindre le PDF signé.
@@ -63,6 +72,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Les tranches propres doivent faire 100 % ensemble.
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
+- Seule l’administration ou une personne désignée peut valider des contrats pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
 
 ## Questions fréquentes {#fragen}
 
@@ -80,6 +90,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Section **Portail client** dans le dossier de contrat (Halora, dès que le portail est activé) : **Valider pour le portail** fige le contrat en version fixe, **Retirer** l’enlève à nouveau.
 - 29.12.2026 : Dans le mandat Halora, Halora Energie est la partie contractante des nouveaux mandats (jusqu’ici la société du site de Muri, d’où l’absence des données de société dans le document). Les contrats déjà envoyés ou signés restent inchangés.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : document repris 1:1 de l’offre (cocher les options, seules celles non commandées apparaissent comme options), au choix **Confirmation de commande** sans signature du client, **Objectifs du client**, **Date de montage** et **Remarques**, liste de contrôle avant l’envoi et **Avancement de la commande** dans le dossier.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -32,6 +32,15 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
 2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
 
+### Den Werkvertrag fürs Kundenportal freigeben (Halora)
+
+Der Abschnitt **Kundenportal** in der Vertrags-Akte erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Vertrag öffnen, im Abschnitt **Kundenportal** auf **Fürs Portal freigeben** und bestätigen.
+2. Halora Work hält den jetzigen Stand als PDF fest (dasselbe PDF wie **Drucken**). Diese Fassung sieht der Kunde.
+3. Nach einer Änderung am Auftrag: **Neue Fassung freigeben**. Die bisherige wird von selbst zurückgezogen.
+4. **Zurückziehen** nimmt den Vertrag aus dem Portal; der Grund ist Pflicht.
+
 ### Unterschrift festhalten
 
 1. Nur beim Werkvertrag (eine Auftragsbestätigung unterschreibt der Kunde nicht). Kommt der Vertrag unterschrieben zurück: **Unterschrieben**, Datum eintragen, unterschriebenes PDF anhängen.
@@ -63,6 +72,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Eigene Raten müssen zusammen 100 % ergeben.
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
+- Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
 
 ## Häufige Fragen {#fragen}
 
@@ -80,6 +90,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 30.12.2026: Abschnitt **Kundenportal** in der Vertrags-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben** hält den Vertrag als feste Fassung fest, **Zurückziehen** nimmt ihn wieder heraus.
 - 29.12.2026: Im Mandat Halora ist Halora Energie die Vertragspartnerin neuer Aufträge (bisher die Firma des Standorts Muri, im Dokument fehlten darum die Firmenangaben). Bereits versandte und unterschriebene Verträge bleiben unverändert.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Dokument 1:1 aus der Offerte (Optionen ankreuzen, nur nicht bestellte erscheinen als Optionen), wahlweise **Auftragsbestätigung** ohne Unterschrift des Kunden, **Kundenziele**, **Montagetermin** und **Bemerkungen**, Prüfliste vor dem Versand und **Stand des Auftrags** in der Akte.

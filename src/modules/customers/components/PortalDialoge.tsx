@@ -101,6 +101,25 @@ export function PortalVorschauDialog({ zugangId, onSchliessen }: DialogProps) {
             ))}
           </section>
           <section className="flex flex-col gap-2">
+            <h3 className="font-semibold">{t('kundenseite.portal.dokumente')}</h3>
+            {(s.dokumente ?? []).length === 0 && (
+              <p className="text-muted-foreground">{t('kundenseite.portal.keineDokumente')}</p>
+            )}
+            {(s.dokumente ?? []).map((d) => (
+              <div key={d.id} className="flex flex-wrap items-center gap-2">
+                <span>{d.titel ?? t(`kundenseite.portal.dokument.${d.art}`)}</span>
+                <Badge>{t('portalFassung.fassung', { n: d.fassung })}</Badge>
+                {d.annahme_bis && (
+                  <Badge ton={d.offen ? 'ok' : 'warnung'}>
+                    {t(d.offen ? 'portalFassung.annahmeBis' : 'kundenseite.portal.fristVorbei', {
+                      datum: formatDatum(d.annahme_bis),
+                    })}
+                  </Badge>
+                )}
+              </div>
+            ))}
+          </section>
+          <section className="flex flex-col gap-2">
             <h3 className="font-semibold">{t('kundenseite.portal.erledigt')}</h3>
             {s.erledigt.length === 0 && <p className="text-muted-foreground">{t('kundenseite.portal.nochNichts')}</p>}
             {s.erledigt.map((e) => (

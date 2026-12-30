@@ -22,6 +22,9 @@ insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values
   ('00000000-0000-0000-0000-0000000099d1', '00000000-0000-0000-0000-0000000099c1', 'Sonnenweg 8', '5630', 'Muri', 'halora'),
   ('00000000-0000-0000-0000-0000000099d2', '00000000-0000-0000-0000-0000000099c1', 'Ferienweg 2', '6390', 'Engelberg', 'halora');
 
+-- Der Test beginnt immer mit ausgeschaltetem Portal, auch wenn es in der Datenbank schon an ist.
+update public.einstellungen set wert = wert || '{"aktiv": false}' where schluessel = 'portal';
+
 -- ---------- Aus Halora Work ----------
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000099a1", "role": "authenticated"}', true);

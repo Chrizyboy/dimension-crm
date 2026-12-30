@@ -56,3 +56,14 @@ Abläufen, Offerte und Werkvertrag im Portal (Stufe 1). Vor dem Einschalten brau
 
 Neue Fachtabellen mit eigenen Datensätzen stehen in `intern.mandatstabellen()`. Die Migration endet mit
 `intern.mandatslogik_einrichten()`. Test: `supabase/tests/portal_fundament.test.sql`, `_shared/portal.test.ts`.
+
+## Nachtrag 30.12.2026: Offerte und Werkvertrag als feste Fassung
+
+Der Kunde soll im Portal genau das lesen und später unterschreiben, was Halora freigegeben hat. Darum ist jede
+Freigabe eine unveränderliche Fassung (Datei im Speicher `portal`, Prüfsumme, Zeit, Person, Annahmefrist). Eine
+Korrektur ist immer eine neue Fassung; die alte bleibt als «zurückgezogen» nachweisbar. Schreiben geht nur über
+`portal_fassung_freigeben` und `portal_fassung_zurueckziehen` (die Tabelle hat keine Schreib-Regeln mehr für die App).
+Werkverträge gibt nur die Administration frei oder wer in `einstellungen.portal.vertrag_freigabe` steht, weil der
+Vertrag bindet. Die Datei verlässt den Speicher nur über einen Link von einer Minute, den der Portal-Server nach
+geprüfter Sitzung holt; jedes Öffnen steht im Protokoll. Verworfen: das PDF bei jedem Öffnen neu erzeugen (dann wäre
+nicht belegbar, was der Kunde gesehen hat) und ein öffentlicher Link in der Mail (jeder mit dem Link sähe die Preise).

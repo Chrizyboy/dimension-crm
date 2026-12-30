@@ -30,7 +30,22 @@ describe('portalAnfrage', () => {
     expect(portalAnfrage({ aktion: 'sicht', token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
     expect(portalAnfrage({ aktion: 'sicht', token: `${TOKEN}' or 1=1` }).art).toBe('fehler')
   })
-  it('kennt nur vier Aktionen', () => {
+  it('nimmt für ein Dokument nur Sitzung und die Kennung der Fassung', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000AB'
+    expect(portalAnfrage({ aktion: 'dokument', token, fassung })).toEqual({
+      art: 'dokument',
+      token,
+      fassung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'dokument', token, fassung: '../halora/offerte.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
+  it('kennt nur die festen Aktionen', () => {
     expect(portalAnfrage({ aktion: 'loeschen' })).toEqual({ art: 'fehler', fehler: 'aktion' })
     expect(portalAnfrage(null)).toEqual({ art: 'fehler', fehler: 'aktion' })
   })

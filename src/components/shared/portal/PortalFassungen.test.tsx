@@ -1,0 +1,118 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import '@/i18n'
+import type { PortalFassung } from '@/services/portalFassungen'
+import { PortalFassungen } from './PortalFassungen'
+
+const dienst = vi.hoisted(() => ({
+  ladeFassungen: vi.fn(),
+  fassungFreigeben: vi.fn(),
+  fassungZurueckziehen: vi.fn(),
+  fassungAdresse: vi.fn(),
+}))
+vi.mock('@/services/portalFassungen', async (original) => ({
+  ...(await original<typeof import('@/services/portalFassungen')>()),
+  ...dienst,
+}))
+vi.mock('@/services/meldungen', () => ({ melde: vi.fn() }))
+
+const GUELTIG: PortalFassung = {
+  id: 'f2',
+  fassung: 2,
+  titel: 'Offerte 200123',
+  bytes: 1000,
+  speicher_pfad: 'halora/offerte/o1/f2.pdf',
+  freigegeben_am: '2026-12-30T08:00:00Z',
+  annahme_bis: '2027-01-29T22:59:59Z',
+  zurueckgezogen_am: null,
+  zurueckgezogen_grund: null,
+}
+const ALT: PortalFassung = {
+  ...GUELTIG,
+  id: 'f1',
+  fassung: 1,
+  zurueckgezogen_am: '2026-12-30T08:00:00Z',
+  zurueckgezogen_grund: 'Ersetzt durch Fassung 2',
+}
+
+function zeige(erzeuge?: () => Promise<Blob>) {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  return render(
+    <QueryClientProvider client={qc}>
+      <PortalFassungen art="offerte" bezugId="o1" {...(erzeuge ? { erzeuge } : {})} />
+    </QueryClientProvider>,
+  )
+}
+
+describe('PortalFassungen', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    dienst.fassungFreigeben.mockResolvedValue({ fassung: 1 })
+    dienst.fassungZurueckziehen.mockResolvedValue(undefined)
+  })
+
+  it('zeigt ohne Fassung den Hinweis und den Knopf zum Freigeben', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    zeige()
+    expect(await screen.findByText('Noch nichts fürs Portal freigegeben.')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Fürs Portal freigeben' })).toBeInTheDocument()
+  })
+
+  it('zeigt die gültige Fassung als sichtbar und die alte mit Grund', async () => {
+    dienst.ladeFassungen.mockResolvedValue([GUELTIG, ALT])
+    zeige()
+    expect(await screen.findByText('Im Portal sichtbar')).toBeInTheDocument()
+    expect(screen.getByText('Frühere Fassungen (1)')).toBeInTheDocument()
+    expect(screen.getByText('Zurückgezogen')).toBeInTheDocument()
+    expect(screen.getByText(/Grund: Ersetzt durch Fassung 2/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Neue Fassung freigeben' })).toBeInTheDocument()
+    // Zurückziehen gibt es nur bei der gültigen Fassung.
+    expect(screen.getAllByRole('button', { name: 'Zurückziehen' })).toHaveLength(1)
+  })
+
+  it('gibt eine gewählte Datei erst nach der Rückfrage frei', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    const user = userEvent.setup()
+    zeige()
+    await user.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    const los = screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1)
+    expect(los).toBeDisabled()
+    const datei = new File(['%PDF-1.7'], 'Offerte.pdf', { type: 'application/pdf' })
+    await user.upload(screen.getByLabelText(/PDF/), datei)
+    expect(dienst.fassungFreigeben).not.toHaveBeenCalled()
+    await user.click(los as HTMLElement)
+    await waitFor(() => {
+      expect(dienst.fassungFreigeben).toHaveBeenCalledWith('offerte', 'o1', datei, expect.any(String))
+    })
+  })
+
+  it('hält den Werkvertrag ohne Dateiwahl als PDF fest', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    const pdf = new Blob(['%PDF-1.7'], { type: 'application/pdf' })
+    const erzeuge = vi.fn().mockResolvedValue(pdf)
+    const user = userEvent.setup()
+    zeige(erzeuge)
+    await user.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    expect(screen.queryByLabelText(/PDF/)).not.toBeInTheDocument()
+    await user.click(screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1) as HTMLElement)
+    await waitFor(() => {
+      expect(dienst.fassungFreigeben).toHaveBeenCalledWith('offerte', 'o1', pdf, expect.any(String))
+    })
+  })
+
+  it('zieht nur mit Grund zurück', async () => {
+    dienst.ladeFassungen.mockResolvedValue([GUELTIG])
+    const user = userEvent.setup()
+    zeige()
+    await user.click(await screen.findByRole('button', { name: 'Zurückziehen' }))
+    const los = screen.getAllByRole('button', { name: 'Zurückziehen' }).at(-1) as HTMLElement
+    expect(los).toBeDisabled()
+    await user.type(screen.getByLabelText(/Grund/), 'Falscher Preis')
+    await user.click(los)
+    await waitFor(() => {
+      expect(dienst.fassungZurueckziehen).toHaveBeenCalledWith('f2', 'Falscher Preis')
+    })
+  })
+})
