@@ -42,8 +42,12 @@ export function zeigeHilfe(ctx, teil = '') {
       t.zugang,
       null,
       h('p', null, fuelle(t.angemeldet, { name: anrede(ctx.sicht.person) })),
-      h('p', { klasse: 'leise' }, zeichen('schild'), ' ', t.sicher),
-      abmelden,
+      h(
+        'div',
+        { klasse: 'zeile-knoepfe' },
+        h('a', { klasse: 'knopf dunkel', href: '#zugang' }, zeichen('person'), ctx.t.zugang.verwalten),
+        abmelden,
+      ),
     ),
   ]
 }

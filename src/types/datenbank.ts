@@ -23376,6 +23376,7 @@ export type Database = {
       }
       plz_gemeinden_speichern: { Args: { p_zeilen: Json }; Returns: number }
       portal_abmelden: { Args: { p_token: string }; Returns: undefined }
+      portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
       portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
       portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
       portal_anliegen_erfassen: {
@@ -23401,6 +23402,11 @@ export type Database = {
         Returns: Json
       }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
+      portal_person_einladen: {
+        Args: { p_email: string; p_nachname: string; p_objekt: string; p_rolle: string; p_vorname: string }
+        Returns: Json
+      }
+      portal_personen: { Args: { p_kontakt: string }; Returns: Json }
       portal_protokoll: {
         Args: { p_zugang: string }
         Returns: {
@@ -23413,6 +23419,7 @@ export type Database = {
       }
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
+      portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }
       portal_stand: { Args: { p_kontakt: string }; Returns: Json }
       portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
       portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }

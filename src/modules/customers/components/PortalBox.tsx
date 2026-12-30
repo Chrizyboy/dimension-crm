@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from '@tanstack/react-router'
-import { Eye, History, Lock, LockOpen, Send } from 'lucide-react'
+import { Eye, History, Lock, LockOpen, Send, Users } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
@@ -13,8 +13,9 @@ import { melde } from '@/services/meldungen'
 import { ladePortalStand, portalEinladen, portalEntsperren, type PortalZugang } from '../services/portal'
 import { Box } from './Box'
 import { PortalProtokollDialog, PortalSperrenDialog, PortalVorschauDialog } from './PortalDialoge'
+import { PortalPersonenDialog, type PortalGebaeude } from './PortalPersonen'
 
-type Offen = 'vorschau' | 'sperren' | 'protokoll' | null
+type Offen = 'vorschau' | 'sperren' | 'protokoll' | 'personen' | null
 
 /** Wort und Farbe zum Stand des Zugangs; die Einladung zählt erst als verschickt, wenn die Mail draussen ist. */
 function standVon(z: PortalZugang): {
@@ -33,7 +34,15 @@ function standVon(z: PortalZugang): {
  * Kundenportal in der Kundenakte (Entscheid 0074): einladen, Stand sehen, «So sieht es der Kunde», sperren.
  * Erscheint nur, wenn das Portal im Mandat eingeschaltet ist. Die Einladung geht über den Ausgangskorb.
  */
-export function PortalBox({ kontaktId, email }: { kontaktId: string; email: string | null }) {
+export function PortalBox({
+  kontaktId,
+  email,
+  gebaeude = [],
+}: {
+  kontaktId: string
+  email: string | null
+  gebaeude?: PortalGebaeude[]
+}) {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const qc = useQueryClient()
@@ -163,6 +172,16 @@ export function PortalBox({ kontaktId, email }: { kontaktId: string; email: stri
           size="sm"
           variant="ghost"
           onClick={() => {
+            setOffen('personen')
+          }}
+        >
+          <Users />
+          {t('kundenseite.portal.personen.knopf')}
+        </Button>
+        <Button
+          size="sm"
+          variant="ghost"
+          onClick={() => {
             setOffen('protokoll')
           }}
         >
@@ -184,6 +203,15 @@ export function PortalBox({ kontaktId, email }: { kontaktId: string; email: stri
           onSchliessen={() => {
             setOffen(null)
             neuLaden()
+          }}
+        />
+      )}
+      {offen === 'personen' && (
+        <PortalPersonenDialog
+          kontaktId={kontaktId}
+          gebaeude={gebaeude}
+          onSchliessen={() => {
+            setOffen(null)
           }}
         />
       )}

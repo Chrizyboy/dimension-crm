@@ -13,6 +13,8 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/anmelden': { aktion: 'anmelden', sitzung: false, felder: ['email', 'code'] },
   '/api/sicht': { aktion: 'sicht', sitzung: true, felder: [] },
   '/api/abmelden': { aktion: 'abmelden', sitzung: true, felder: [] },
+  '/api/abmelden-alle': { aktion: 'abmelden_alle', sitzung: true, felder: [] },
+  '/api/sprache': { aktion: 'sprache', sitzung: true, felder: ['sprache'] },
   '/api/dokument': { aktion: 'dokument', sitzung: true, felder: ['fassung'] },
   '/api/unterschrift-code': {
     aktion: 'unterschrift_code',
@@ -85,6 +87,8 @@ function antworte(aktion: string, r: EdgeAntwort): Response {
     return json(200, { ok: true }, setzeSitzung(r.daten.token, bis))
   }
   if (aktion === 'abmelden') return json(200, { ok: true }, loescheSitzung())
+  // Überall abmelden: Das eigene Cookie verschwindet nur, wenn die Datenbank es wirklich getan hat.
+  if (aktion === 'abmelden_alle' && r.status === 200) return json(200, { ok: true }, loescheSitzung())
   // Kennt die Datenbank die Sitzung nicht mehr (abgelaufen, gesperrt, entzogen), verschwindet auch das Cookie.
   if (r.status === 401 && r.daten.fehler === 'sitzung')
     return json(401, { ok: false, fehler: 'sitzung' }, loescheSitzung())

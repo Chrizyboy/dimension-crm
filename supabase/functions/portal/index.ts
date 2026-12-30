@@ -58,6 +58,14 @@ Deno.serve(async (req) => {
       })
       return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
     }
+    if (a.art === 'abmelden_alle') {
+      await dienst.rpc('portal_abmelden_alle', { p_token: a.token })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'sprache') {
+      await dienst.rpc('portal_sprache_setzen', { p_token: a.token, p_sprache: a.sprache })
+      return antwort(200, { ok: true, sprache: a.sprache })
+    }
     if (a.art === 'abmelden') {
       await dienst.rpc('portal_abmelden', { p_token: a.token })
       return antwort(200, { ok: true })

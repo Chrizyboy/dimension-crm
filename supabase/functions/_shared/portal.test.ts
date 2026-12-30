@@ -130,6 +130,20 @@ describe('portalAnfrage', () => {
     expect(portalAnfrage({ ...gut, fassung: 'irgendwas' })).toEqual({ art: 'fehler', fehler: 'dokument' })
   })
 
+  it('stellt die Sprache nur auf Deutsch oder Französisch und meldet überall nur mit Sitzung ab', () => {
+    expect(portalAnfrage({ aktion: 'sprache', token: TOKEN, sprache: 'fr' })).toEqual({
+      art: 'sprache',
+      token: TOKEN,
+      sprache: 'fr',
+    })
+    expect(portalAnfrage({ aktion: 'sprache', token: TOKEN, sprache: 'en' })).toEqual({
+      art: 'fehler',
+      fehler: 'sprache',
+    })
+    expect(portalAnfrage({ aktion: 'abmelden_alle', token: TOKEN })).toEqual({ art: 'abmelden_alle', token: TOKEN })
+    expect(portalAnfrage({ aktion: 'abmelden_alle', token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
   it('kennt nur die festen Aktionen', () => {
     expect(portalAnfrage({ aktion: 'loeschen' })).toEqual({ art: 'fehler', fehler: 'aktion' })
     expect(portalAnfrage(null)).toEqual({ art: 'fehler', fehler: 'aktion' })

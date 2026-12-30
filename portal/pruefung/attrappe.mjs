@@ -18,6 +18,7 @@ export const welt = {
   codeAngefordert: false,
   gesperrt: false,
   anliegen: [],
+  sprache: 'de',
   zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
 }
 
@@ -29,6 +30,7 @@ export function zuruecksetzen() {
     codeAngefordert: false,
     gesperrt: false,
     anliegen: [],
+    sprache: 'de',
     zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
   })
 }
@@ -36,7 +38,28 @@ export function zuruecksetzen() {
 function sicht() {
   const fertig = !!welt.unterzeichnet
   return {
-    person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: 'de' },
+    person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: welt.sprache },
+    zugang: { email: EMAIL, sprache: welt.sprache, geraete: welt.sitzungen.size },
+    personen: [
+      {
+        objekt_id: GEBAEUDE,
+        name: 'Hans Meier',
+        rolle: 'eigentuemer',
+        rolle_text: welt.sprache === 'fr' ? 'Propriétaire' : 'Eigentümerin oder Eigentümer',
+        unterschreiben: true,
+        ich: true,
+        angemeldet: true,
+      },
+      {
+        objekt_id: GEBAEUDE,
+        name: 'Sandra Meier',
+        rolle: 'mitbewohner',
+        rolle_text: welt.sprache === 'fr' ? 'Cohabitant' : 'Mitbewohnerin oder Mitbewohner',
+        unterschreiben: false,
+        ich: false,
+        angemeldet: false,
+      },
+    ],
     absender: 'Halora Energie',
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
     anliegen: [...welt.anliegen].reverse(),
@@ -132,6 +155,12 @@ export function antworte(schluessel, a) {
   }
   if (!welt.sitzungen.has(a.token) || welt.gesperrt) return [401, { ok: false, fehler: 'sitzung' }]
   if (a.aktion === 'abmelden') return (welt.sitzungen.delete(a.token), [200, { ok: true }])
+  if (a.aktion === 'abmelden_alle') return (welt.sitzungen.clear(), [200, { ok: true }])
+  if (a.aktion === 'sprache') {
+    if (a.sprache !== 'de' && a.sprache !== 'fr') return [400, { ok: false, fehler: 'sprache' }]
+    welt.sprache = a.sprache
+    return [200, { ok: true, sprache: a.sprache }]
+  }
   if (a.aktion === 'dokument')
     return a.fassung === FASSUNG || a.fassung === OFFERTE
       ? [200, { ok: true, titel: 'Dokument', url: `http://127.0.0.1:${PORT}/datei/${a.fassung}.pdf` }]

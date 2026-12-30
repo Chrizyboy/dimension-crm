@@ -956,6 +956,20 @@
         "aktiv": "Dernière connexion : {{am}}.",
         "gesperrt": "Bloqué le {{am}}. Motif : {{grund}}"
       },
+      "personen": {
+        "knopf": "Personnes",
+        "titel": "Personnes ayant accès",
+        "text": "Qui voit les bâtiments de ce client dans le portail. Une autre personne reçoit sa propre invitation via la corbeille d’envoi.",
+        "leer": "Personne pour l’instant.",
+        "neu": "Inviter une autre personne",
+        "vorname": "Prénom",
+        "nachname": "Nom",
+        "email": "Adresse e-mail",
+        "rolle": "Rôle",
+        "einladen": "Inviter",
+        "rolleGesetzt": "Cette personne a déjà un accès et voit désormais aussi ce bâtiment",
+        "ohneGebaeude": "Saisir d’abord un bâtiment chez le client."
+      },
       "meldungen": {
         "titel": "Questions et demandes du portail",
         "offen_one": "{{count}} ouverte",
@@ -973,6 +987,11 @@
         "antwortVon": "Réponse de {{name}} le {{am}}"
       },
       "was": {
+        "anliegen": "Question ou demande écrite",
+        "anliegen_beantwortet": "Demande traitée",
+        "sprache": "Langue modifiée",
+        "abgemeldet_alle": "Déconnecté de tous les appareils",
+        "person_eingeladen": "Invité pour un bâtiment",
         "eingeladen": "Invitation préparée",
         "gesperrt": "Accès bloqué",
         "entsperrt": "Accès rétabli",
@@ -3564,6 +3583,7 @@
     "portal_mail_vergeben": "Un accès existe déjà avec cette adresse e-mail chez un autre client.",
     "portal_objekt_unbekannt": "Ce bâtiment n’existe pas (plus).",
     "portal_rolle_unbekannt": "Ce rôle n’existe pas.",
+    "portal_name_fehlt": "Veuillez indiquer le nom.",
     "portal_anliegen_beantwortet": "Cette demande a déjà une réponse. Une réponse ne peut plus être modifiée.",
     "portal_anliegen_unbekannt": "Cette demande n’existe pas (ou plus).",
     "portal_anliegen_text": "Veuillez écrire une réponse de 4000 caractères au maximum.",

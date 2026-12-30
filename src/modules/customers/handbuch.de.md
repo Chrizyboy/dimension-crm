@@ -56,6 +56,13 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 4. **Zugang sperren** meldet den Kunden sofort ab, zum Beispiel nach einem Hausverkauf. Der Grund ist Pflicht. **Wieder freigeben** hebt die Sperre auf.
 5. **Protokoll** zeigt, wer wann eingeladen, gesperrt oder sich angemeldet hat.
 
+### Weitere Person ins Portal einladen (Halora)
+
+1. In der Kundenakte im Abschnitt **Kundenportal** auf **Personen**. Das Fenster zeigt, wer die Gebäude dieses Kunden im Portal sieht.
+2. Unter **Weitere Person einladen** Vorname, Nachname, Mail-Adresse und **Rolle** eintragen (zum Beispiel Mitbewohnerin oder Verwaltung), bei mehreren Gebäuden das Gebäude wählen, dann **Einladen**.
+3. Die Person wird als Kontakt angelegt (oder der bestehende mit dieser Mail-Adresse verwendet) und steht beim Kunden unter den Ansprechpersonen. Die Einladung liegt im Ausgangskorb und geht mit der Freigabe hinaus.
+4. Wünscht der Kunde im Portal selbst eine weitere Person, kommt das als Nachricht mit Name, Mail-Adresse und gewünschtem Recht: danach wie oben einladen und die Nachricht beantworten.
+
 ### Fragen und Meldungen aus dem Portal beantworten (Halora)
 
 1. Schreibt der Kunde im Portal eine Frage oder Nachricht, bekommt die zuständige Person eine Aufgabe und eine Glocke. In der Kundenakte steht sie rechts unter **Fragen und Meldungen aus dem Portal**, mit dem Tag, bis zu dem wir eine Antwort zugesagt haben.
@@ -84,6 +91,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 - **Werbesperre** heisst: keine Serien-Mails, kein Newsletter.
 - **Daten exportieren (DSG)** gibt einem Kunden auf Wunsch alle seine Daten.
 - Eine Antwort ins Kundenportal lässt sich nicht mehr ändern. Jede Meldung hat genau eine Antwort; Weiteres schreibt der Kunde als neue Nachricht.
+- Aus dem Portal heraus wird niemand eingeladen: Der Kunde kann eine weitere Person nur wünschen, die Einladung gibt immer jemand von Halora frei.
 - Im Kundenportal sieht der Kunde nie Marge, Einkaufspreise oder interne Notizen. Er meldet sich mit seiner Mail-Adresse und einem Code an, ohne Passwort.
 
 ## Häufige Fragen {#fragen}
@@ -102,6 +110,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: Im Abschnitt **Kundenportal** neu **Personen**: sehen, wer Zugang hat, und **Weitere Person einladen**. Im Portal wählt der Kunde seine Sprache und kann sich auf allen Geräten abmelden.
 - 30.12.2026: **Fragen und Meldungen aus dem Portal** in der Kundenakte: lesen, mit **Antworten** direkt ins Portal antworten. Störungen und Mängel aus dem Portal sind Service-Fälle.
 - 30.12.2026: **So sieht es der Kunde** zeigt **Ihre Vorhaben** mit Station, Rückmeldetag und zuständiger Person.
 - 30.12.2026: Abschnitt **Kundenportal** in der Kundenakte (Halora, sobald das Portal eingeschaltet ist): **Ins Portal einladen**, **So sieht es der Kunde**, **Zugang sperren** und **Protokoll**. Die Einladung geht über den Ausgangskorb.

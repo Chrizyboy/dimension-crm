@@ -165,3 +165,50 @@ export async function portalMeldungBeantworten(id: string, antwort: string): Pro
   const { error } = await db().rpc('portal_anliegen_beantworten', { p_id: id, p_antwort: antwort })
   if (error) throw error
 }
+
+/** Eine Person mit Zugang zu einem Gebäude des Kunden. */
+export interface PortalPerson {
+  zugang_id: string
+  kontakt_id: string
+  name: string
+  email: string
+  status: PortalStatus
+  rolle: string
+  objekt_id: string
+  adresse: string
+  letzte_anmeldung_am: string | null
+  /** Der Kunde selbst (nicht eine weitere Person am Gebäude). */
+  eigen: boolean
+}
+
+/** Lädt, wer Zugang zu den Gebäuden dieses Kunden hat, der Kunde selbst zuerst. */
+export async function ladePortalPersonen(kontaktId: string): Promise<PortalPerson[]> {
+  const { data, error } = await db().rpc('portal_personen', { p_kontakt: kontaktId })
+  if (error) throw error
+  return (data as unknown as PortalPerson[] | null) ?? []
+}
+
+/** Angaben für die Einladung einer weiteren Person zu einem Gebäude. */
+export interface PortalPersonEingabe {
+  objektId: string
+  vorname: string
+  nachname: string
+  email: string
+  rolle: string
+}
+
+/**
+ * Lädt eine weitere Person zu einem Gebäude ein (Partnerin, Mitbewohner, Verwaltung). Die Mail liegt danach im
+ * Ausgangskorb. Hat die Person schon einen Zugang, bekommt sie nur die Rolle dazu: dann ist `mail` falsch.
+ */
+export async function portalPersonEinladen(e: PortalPersonEingabe): Promise<{ mail: boolean }> {
+  const { data, error } = await db().rpc('portal_person_einladen', {
+    p_objekt: e.objektId,
+    p_vorname: e.vorname,
+    p_nachname: e.nachname,
+    p_email: e.email,
+    p_rolle: e.rolle,
+  })
+  if (error) throw error
+  return { mail: !!(data as { ausgang_id?: string | null } | null)?.ausgang_id }
+}

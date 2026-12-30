@@ -956,6 +956,20 @@
         "aktiv": "Zuletzt angemeldet: {{am}}.",
         "gesperrt": "Gesperrt am {{am}}. Grund: {{grund}}"
       },
+      "personen": {
+        "knopf": "Personen",
+        "titel": "Personen mit Zugang",
+        "text": "Wer die Gebäude dieses Kunden im Portal sieht. Eine weitere Person bekommt eine eigene Einladung über den Ausgangskorb.",
+        "leer": "Noch niemand.",
+        "neu": "Weitere Person einladen",
+        "vorname": "Vorname",
+        "nachname": "Nachname",
+        "email": "Mail-Adresse",
+        "rolle": "Rolle",
+        "einladen": "Einladen",
+        "rolleGesetzt": "Die Person hat schon einen Zugang und sieht jetzt auch dieses Gebäude",
+        "ohneGebaeude": "Zuerst ein Gebäude beim Kunden erfassen."
+      },
       "meldungen": {
         "titel": "Fragen und Meldungen aus dem Portal",
         "offen_one": "{{count}} offen",
@@ -973,6 +987,11 @@
         "antwortVon": "Antwort von {{name}} am {{am}}"
       },
       "was": {
+        "anliegen": "Frage oder Meldung geschrieben",
+        "anliegen_beantwortet": "Meldung beantwortet",
+        "sprache": "Sprache geändert",
+        "abgemeldet_alle": "Auf allen Geräten abgemeldet",
+        "person_eingeladen": "Zu einem Gebäude eingeladen",
         "eingeladen": "Einladung vorbereitet",
         "gesperrt": "Zugang gesperrt",
         "entsperrt": "Zugang wieder freigegeben",
@@ -3564,6 +3583,7 @@
     "portal_mail_vergeben": "Mit dieser Mail-Adresse gibt es schon einen Zugang bei einem anderen Kunden.",
     "portal_objekt_unbekannt": "Dieses Gebäude gibt es nicht (mehr).",
     "portal_rolle_unbekannt": "Diese Rolle gibt es nicht.",
+    "portal_name_fehlt": "Bitte den Nachnamen angeben.",
     "portal_anliegen_beantwortet": "Diese Meldung ist schon beantwortet. Eine Antwort lässt sich nicht ändern.",
     "portal_anliegen_unbekannt": "Diese Meldung gibt es nicht (mehr).",
     "portal_anliegen_text": "Bitte eine Antwort mit höchstens 4000 Zeichen schreiben.",

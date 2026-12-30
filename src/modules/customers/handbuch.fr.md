@@ -56,6 +56,13 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 4. **Bloquer l’accès** déconnecte le client tout de suite, par exemple après la vente de la maison. Le motif est obligatoire. **Rétablir l’accès** lève le blocage.
 5. **Journal** montre qui a invité, bloqué ou s’est connecté, et quand.
 
+### Inviter une autre personne au portail (Halora)
+
+1. Dans la fiche client, section **Portail client**, cliquer sur **Personnes**. La fenêtre montre qui voit les bâtiments de ce client dans le portail.
+2. Sous **Inviter une autre personne**, saisir prénom, nom, adresse e-mail et **Rôle** (par exemple cohabitant ou gérance), choisir le bâtiment s’il y en a plusieurs, puis **Inviter**.
+3. La personne est créée comme contact (ou le contact existant avec cette adresse e-mail est utilisé) et figure chez le client parmi les interlocuteurs. L’invitation se trouve dans la corbeille d’envoi et part avec la validation.
+4. Si le client demande lui-même une autre personne dans le portail, cela arrive comme message avec nom, adresse e-mail et droit souhaité : inviter ensuite comme ci-dessus et répondre au message.
+
 ### Répondre aux questions et demandes du portail (Halora)
 
 1. Quand le client écrit une question ou un message dans le portail, la personne responsable reçoit une tâche et une notification. Dans la fiche client, elle figure à droite sous **Questions et demandes du portail**, avec la date jusqu’à laquelle nous avons promis une réponse.
@@ -84,6 +91,7 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 - **Blocage publicitaire** : ni e-mails en série, ni newsletter.
 - **Exporter les données (LPD)** remet au client, sur demande, toutes ses données.
 - Une réponse envoyée dans le portail client ne peut plus être modifiée. Chaque demande a exactement une réponse ; pour la suite, le client écrit un nouveau message.
+- Personne n’est invité depuis le portail : le client peut seulement demander une autre personne, l’invitation est toujours validée par quelqu’un de Halora.
 - Dans le portail client, le client ne voit jamais la marge, les prix d’achat ni les notes internes. Il se connecte avec son adresse e-mail et un code, sans mot de passe.
 
 ## Questions fréquentes {#fragen}
@@ -102,6 +110,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Dans la section **Portail client**, nouveau **Personnes** : voir qui a accès et **Inviter une autre personne**. Dans le portail, le client choisit sa langue et peut se déconnecter de tous les appareils.
 - 30.12.2026 : **Questions et demandes du portail** dans la fiche client : lire et répondre directement dans le portail avec **Répondre**. Les pannes et défauts signalés dans le portail sont des cas de service.
 - 30.12.2026 : **Ce que voit le client** montre **Vos projets** avec l’étape, la date de réponse et le responsable.
 - 30.12.2026 : Section **Portail client** dans la fiche client (Halora, dès que le portail est activé) : **Inviter au portail**, **Ce que voit le client**, **Bloquer l’accès** et **Journal**. L’invitation passe par la corbeille d’envoi.

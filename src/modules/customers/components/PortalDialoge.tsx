@@ -19,8 +19,8 @@ interface DialogProps {
   onSchliessen: () => void
 }
 
-/** Rahmen der drei Fenster: schliesst bei Klick daneben, zeigt Laden und Fehler in einfachen Worten. */
-function Fenster({
+/** Rahmen der Portal-Fenster: schliesst bei Klick daneben, zeigt Laden und Fehler in einfachen Worten. */
+export function Fenster({
   titel,
   beschreibung,
   fuss,

@@ -2,9 +2,11 @@
 // kommen dagegen aus der Datenbank (einstellungen.portal.phasen), nicht von hier.
 
 import { ANLIEGEN } from './texte-anliegen.js'
+import { ZUGANG } from './texte-zugang.js'
 
 const DE = {
   anliegen: ANLIEGEN.de,
+  zugang: ZUGANG.de,
   sprung: 'Zum Inhalt springen',
   laden: 'Einen Moment bitte …',
   reiter: { start: 'Start', unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
@@ -125,6 +127,7 @@ const DE = {
 
 const FR = {
   anliegen: ANLIEGEN.fr,
+  zugang: ZUGANG.fr,
   sprung: 'Aller au contenu',
   laden: 'Un instant, s’il vous plaît …',
   reiter: { start: 'Accueil', unterlagen: 'Documents', hilfe: 'Aide' },

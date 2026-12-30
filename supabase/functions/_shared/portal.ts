@@ -7,6 +7,8 @@ export type PortalAnfrage =
   | { art: 'anmelden'; email: string; code: string }
   | { art: 'sicht'; token: string }
   | { art: 'abmelden'; token: string }
+  | { art: 'abmelden_alle'; token: string }
+  | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
   | { art: 'unterschreiben'; token: string; fassung: string; code: string }
@@ -44,10 +46,16 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'anmelden', email, code }
   }
-  if (o.aktion === 'sicht' || o.aktion === 'abmelden') {
+  if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'abmelden_alle') {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
     return { art: o.aktion, token }
+  }
+  if (o.aktion === 'sprache') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    if (o.sprache !== 'de' && o.sprache !== 'fr') return { art: 'fehler', fehler: 'sprache' }
+    return { art: 'sprache', token, sprache: o.sprache }
   }
   if (o.aktion === 'dokument' || o.aktion === 'unterschrift_code' || o.aktion === 'unterschreiben') {
     const token = text(o.token)

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { meldungenTests } from './portalMeldungen'
+import { zugangTests } from './portalZugang'
 import { ATTRAPPE, EMAIL, anmelden, zustand } from './portalHilfen'
 
 // Kundenportal «Mein Halora» (Ordner portal/): Oberfläche und Portal-Server gegen die Attrappe der Edge Function
@@ -196,3 +197,4 @@ test.describe('Kundenportal am PC', () => {
 })
 
 meldungenTests()
+zugangTests()

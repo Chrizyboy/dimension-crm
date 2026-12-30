@@ -160,6 +160,21 @@ describe('Portal-Server: Schnittstelle', () => {
     expect(gesehen).toHaveLength(1)
   })
 
+  it('löscht beim Abmelden auf allen Geräten das Cookie erst, wenn die Datenbank es bestätigt', async () => {
+    const gut = edge(200, { ok: true })
+    const r = await behandleApi(anfrage('/api/abmelden-alle', {}, { cookie: `${COOKIE}=${TOKEN}` }), env, gut.abruf)
+    expect(gut.gesehen[0]?.koerper).toEqual({ aktion: 'abmelden_alle', token: TOKEN })
+    expect(r.headers.get('set-cookie')).toContain('Max-Age=0')
+    const stoerung = edge(500, { ok: false, fehler: 'intern' })
+    const s = await behandleApi(
+      anfrage('/api/abmelden-alle', {}, { cookie: `${COOKIE}=${TOKEN}` }),
+      env,
+      stoerung.abruf,
+    )
+    expect(s.status).toBe(500)
+    expect(s.headers.get('set-cookie')).toBeNull()
+  })
+
   it('lehnt zu grosse Körper ab und meldet fehlende Einrichtung', async () => {
     const { abruf, gesehen } = edge(200, { ok: true })
     const gross = await behandleApi(anfrage('/api/code', { email: 'x'.repeat(13000) }), env, abruf)

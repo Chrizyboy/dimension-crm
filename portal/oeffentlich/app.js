@@ -9,13 +9,22 @@ import { zeigeStart } from './start.js'
 import { texte } from './texte.js'
 import { zeigeUnterlagen } from './unterlagen.js'
 import { zeigeVertrag } from './vertrag.js'
+import { zeigeZugang } from './zugang.js'
 
 const REITER = [
   ['start', 'haus'],
   ['unterlagen', 'ordner'],
   ['hilfe', 'hilfe'],
 ]
-const SEITEN = { start: zeigeStart, unterlagen: zeigeUnterlagen, vertrag: zeigeVertrag, hilfe: zeigeHilfe }
+const SEITEN = {
+  start: zeigeStart,
+  unterlagen: zeigeUnterlagen,
+  vertrag: zeigeVertrag,
+  hilfe: zeigeHilfe,
+  zugang: zeigeZugang,
+}
+/** Unterseiten gehören zu einem Reiter, der dabei markiert bleibt. */
+const GEHOERT_ZU = { vertrag: 'unterlagen', zugang: 'hilfe' }
 
 /** Sprache vor der Anmeldung: gemerkte Wahl, sonst die Sprache des Browsers. Danach gilt die Sprache der Person. */
 function startSprache() {
@@ -29,7 +38,9 @@ function startSprache() {
   return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'de'
 }
 
-const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '' }
+const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '', geladen: 0 }
+/** Nach so vielen Millisekunden holt ein Seitenwechsel den Stand neu (zweites Gerät, Antwort von Halora). */
+const FRISCH_MS = 30_000
 const el = (id) => document.getElementById(id)
 
 /** Was eine Seite vom Rahmen braucht. */
@@ -84,6 +95,7 @@ const ctx = {
 async function lade() {
   const r = await ruf('sicht')
   if (r.status === 200 && r.daten.sicht) {
+    zustand.geladen = Date.now()
     zustand.sicht = r.daten.sicht
     zustand.sprache = r.daten.sicht.person?.sprache === 'fr' ? 'fr' : 'de'
     zustand.hinweis = ''
@@ -112,7 +124,7 @@ function zeichneReiter(seite) {
         'a',
         {
           href: `#${name}`,
-          'aria-current': name === seite || (seite === 'vertrag' && name === 'unterlagen') ? 'page' : null,
+          'aria-current': name === seite || GEHOERT_ZU[seite] === name ? 'page' : null,
         },
         zeichen(bild),
         h('span', null, ctx.t.reiter[name]),
@@ -154,6 +166,10 @@ function zeichne() {
   zustand.zuletzt = schluessel
 }
 
-window.addEventListener('hashchange', zeichne)
+window.addEventListener('hashchange', async () => {
+  // Wer länger auf einer Seite war, bekommt beim Wechsel den neuen Stand statt des alten.
+  if (zustand.sicht && Date.now() - zustand.geladen > FRISCH_MS) await lade()
+  zeichne()
+})
 await lade()
 zeichne()

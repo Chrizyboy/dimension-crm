@@ -16,18 +16,20 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 12 KB.
 
-| `aktion`            | Felder                                                                                                                                         | Antwort                                                                                                                                                    |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`              | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                  |
-| `anmelden`          | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                   |
-| `sicht`             | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[] } }` oder 401 `sitzung` |
-| `abmelden`          | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                           |
-| `dokument`          | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                               |
-| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                   |
-| `unterschreiben`    | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                  |
-| `anliegen`          | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                          |
+| `aktion`            | Felder                                                                                                                                         | Antwort                                                                                                                                                                        |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `code`              | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                      |
+| `anmelden`          | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                       |
+| `sicht`             | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[] } }` oder 401 `sitzung` |
+| `abmelden`          | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                               |
+| `dokument`          | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                   |
+| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                       |
+| `unterschreiben`    | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                      |
+| `anliegen`          | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                              |
+| `sprache`           | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                    |
+| `abmelden_alle`     | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                          |
 
-Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
@@ -169,6 +171,21 @@ stellt bei einem Dokument eine Frage dazu. Daraus wird in der Datenbank genau ei
   Inhalt (Vorlage `portal.anliegen.antwort_mail`); der Klick auf «Antwort senden» ist die Freigabe dieser Mail.
 
 Geprüft in `supabase/tests/portal_anliegen.test.sql` und im Browser (`e2e/portalMeldungen.ts`).
+
+## Mein Zugang und weitere Personen
+
+- Im Portal (Seite «Ihr Zugang»): Sprache wählen (`portal_sprache_setzen`, gilt für Portal und Mails), abmelden, auf
+  allen Geräten abmelden (`portal_abmelden_alle`, beendet jede Sitzung des Zugangs). Die Sicht liefert `zugang`
+  (Adresse, Sprache, Anzahl angemeldeter Geräte) und `personen[]`: wer am eigenen Gebäude Zugang hat, nur Name und
+  Rolle, ohne Adresse; gesperrte Zugänge fehlen.
+- Eine weitere Person lädt nie das Portal ein. Wer am Gebäude Verträge bestätigen darf, kann sie wünschen: Das geht
+  als Nachricht (`portal_anliegen`) an Halora.
+- In der Kundenakte unter **Personen**: `portal_personen(kontakt)` zeigt alle Zugänge an den Gebäuden des Kunden,
+  `portal_person_einladen(objekt, vorname, nachname, email, rolle)` findet oder legt den Kontakt an, hängt ihn als
+  zweite Person an den Haushalt (`kontakt_zugehoerigkeiten`) und ruft `portal_einladen`: Die Mail wartet im
+  Ausgangskorb. Hat die Person schon einen Zugang, bekommt sie nur die Rolle an diesem Gebäude dazu.
+
+Geprüft in `supabase/tests/portal_mein_zugang.test.sql` und im Browser (`e2e/portalZugang.ts`).
 
 ## Regeln
 

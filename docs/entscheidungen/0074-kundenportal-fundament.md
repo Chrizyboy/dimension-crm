@@ -108,3 +108,13 @@ für jede Fassung gilt.
 - Eine Antwort ist endgültig. Korrigieren hiesse, dem Kunden nachträglich etwas anderes zu zeigen, als er gelesen hat.
 - Die Benachrichtigungs-Mail enthält die Antwort nicht (Inhalte bleiben im Portal) und ist mit dem Klick freigegeben,
   weil die Person die Antwort eben selbst geschrieben hat.
+
+## Nachtrag 30.12.2026: Mein Zugang und weitere Personen
+
+- Die Kundin sieht, wer an ihrem Gebäude Zugang hat (Name und Rolle). Das schafft Vertrauen und zeigt ihr sofort, wenn
+  jemand nach einem Auszug noch drin ist.
+- Einladen bleibt bei Halora: Eine Einladung ist eine Mail nach aussen und gibt Einsicht in Verträge. Das Portal nimmt
+  nur den Wunsch entgegen; ein Mensch prüft und gibt frei.
+- Die weitere Person ist ein eigener Kontakt mit eigener Mail-Adresse und eigener Rolle je Gebäude, nie ein geteiltes
+  Login. Nur so ist nachweisbar, wer was gesehen und bestätigt hat.
+- «Auf allen Geräten abmelden» statt einer Geräteliste: Das Portal speichert keine Angaben zum Gerät.
