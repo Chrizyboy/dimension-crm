@@ -38,6 +38,14 @@ Gebaut wird in Stufen. Stufe 0 ist das Fundament in der Datenbank, noch ohne sic
 - **Protokoll.** `intern.portal_protokoll` hält fest, wer wann eingeladen, sich angemeldet oder gesperrt wurde, ohne
   IP-Adresse und ohne Gerätekennung. Lesen in Halora Work über `portal_protokoll`.
 
+## Nachtrag 30.12.2026: Ereignisse von selbst
+
+Die festen Ereignisse entstehen über Trigger aus den Abläufen (Termin, Offerte, Werkvertrag, Gesuch, Netzanmeldung,
+Material, Montage, Inbetriebnahme), nur im Mandat mit eingeschaltetem Portal. Das Portal hält nie einen Ablauf auf
+(Fehler beim Vermerken werden nur gewarnt), und ein zurückgenommener Schritt nimmt auch den Satz beim Kunden zurück.
+«Werkvertrag unterzeichnet» folgt dem Stand des Werkvertrags, nicht `projekte.unterzeichnet_am`, weil der Auftrag
+dieses Datum schon vor der Unterschrift setzt. Tabelle der Auslöser: `docs/kundenportal.md`.
+
 ## Noch nicht in dieser Stufe
 
 Die Portal-App selbst, die Knöpfe in Halora Work (einladen, Vorschau), das Auslösen der Ereignisse aus den

@@ -69,6 +69,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 
 - Mails aus Outlook mit dem Kunden landen in der Zeitachse.
 - Der Stand des Kunden folgt seinem weitesten Geschäft (Lead, Offeriert, In Bau, Verbaut …).
+- Kundenportal (Halora, sobald eingeschaltet): Termin, Offerte, Werkvertrag, Gesuch bei der Gemeinde, Anmeldung beim Netzbetreiber, Material, Montage und Inbetriebnahme erscheinen beim Kunden von selbst unter **Bisher erledigt**, sobald der Schritt in Halora Work erledigt ist. Wird ein Schritt zurückgenommen, verschwindet auch der Satz.
 
 ## Regeln {#regeln}
 

@@ -69,6 +69,7 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 
 - Les e-mails Outlook avec le client arrivent dans la chronologie.
 - Le statut du client suit son affaire la plus avancée (lead, offre envoyée, chantier, construit …).
+- Portail client (Halora, dès qu’il est activé) : rendez-vous, offre, contrat d’entreprise, demande à la commune, annonce au gestionnaire de réseau, matériel, montage et mise en service apparaissent d’eux-mêmes chez le client sous **Déjà fait**, dès que l’étape est terminée dans Halora Work. Si une étape est annulée, la phrase disparaît aussi.
 
 ## Règles {#regeln}
 

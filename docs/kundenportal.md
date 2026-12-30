@@ -40,6 +40,24 @@ Kundenakte, Abschnitt «Kundenportal» (`src/modules/customers/components/Portal
 Eigentümer), «So sieht es der Kunde» (`portal_vorschau`), «Zugang sperren»/«Wieder freigeben», «Protokoll».
 Der Stand «Eingeladen» gilt erst, wenn die Mail im Ausgangskorb gesendet ist.
 
+## Ereignisse von selbst
+
+Migration `…_portal_ereignisse_ausloesen`: Trigger `zz_portal` melden über `intern.portal_melde` (nur im Mandat mit
+eingeschaltetem Portal, hält nie einen Ablauf auf, nimmt den Satz zurück, wenn der Schritt zurückgenommen wird):
+
+| Ereignis                | Auslöser im CRM                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------- |
+| `termin_bestaetigt`     | `verkaufschancen.termin_am` gesetzt (ein Satz je Termin-Tag)                     |
+| `offerte_bereit`        | `offerten.status` wird `offeriert` (zurück nur bei «in Arbeit»)                  |
+| `vertrag_unterzeichnet` | `werkvertraege.status` wird `unterschrieben` (nicht `projekte.unterzeichnet_am`) |
+| `gesuch_eingereicht`    | Schritt `gemeinde` eingereicht oder erledigt                                     |
+| `netz_angemeldet`       | Schritt `netz` eingereicht oder erledigt                                         |
+| `material_bestellt`     | `projekte.material_status` wird `bestellt`                                       |
+| `montage_fertig`        | `projekte.bau_status` wird `ibn` oder `fertig`                                   |
+| `in_betrieb`            | `anlagen.ibn_am` gesetzt                                                         |
+
+Noch ohne Auslöser: `unterlagen_erhalten` (kommt mit dem Hochladen im Portal) und `nachgefragt`.
+
 ## Regeln
 
 - Einladung immer über `portal_einladen` (Ausgangskorb, Freigabe). Nie einen Zugang von Hand in die Tabelle schreiben.
