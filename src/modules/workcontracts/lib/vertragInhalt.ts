@@ -337,7 +337,7 @@ export function vertragInhalt(
     marke: eigen ? 'halora' : 'dimension',
     unterzeichner: e.unterzeichner,
     agbTitel: T(`AGBs der ${firma}`, `CG de ${firma}`),
-    agb: agbFuer(firma, fr),
+    agb: agbFuer(firma, fr, eigen ? 'halora' : undefined),
     agbSchluss: ab
       ? T(
           'Diese AGB sind Bestandteil der vom Kunden unterzeichneten Offerte.',

@@ -55,6 +55,28 @@ describe('Vertragspartei je Mandat', () => {
     }
   })
 
+  it('Halora: Ziffer 12.3 nennt 5 Jahre Gewährleistung ab Abnahme, Dimension bleibt bei der Vorlage', () => {
+    const absatz = (agb: ReturnType<typeof agbFuer>) => agb.flatMap(([, a]) => a).filter((a) => a.startsWith('12.3.'))
+    const halora = einstellungFuerMandat(EINSTELLUNG, WERT, 'halora')
+    expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'de' }, halora).agb)).toEqual([
+      '12.3. Die Gewährleistung für das Werk beträgt 5 Jahre ab Abnahme. Es gelten die Bestimmungen von Ziffer 15.',
+    ])
+    expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'fr' }, halora).agb)).toEqual([
+      '12.3. La garantie pour les défauts de l’ouvrage est de 5 ans dès la réception. Les dispositions du chiffre 15 s’appliquent.',
+    ])
+    // Nur diese eine Ziffer weicht ab: gleich viele Abschnitte und Absätze wie in der Vorlage.
+    const v = vertragInhalt({ ...BEISPIEL, sprache: 'de' }, halora).agb
+    const vorlage = agbFuer('Halora Energie AG', false)
+    expect(v.map(([t, a]) => [t, a.length])).toEqual(vorlage.map(([t, a]) => [t, a.length]))
+    expect(v.flatMap(([, a]) => a).filter((a, i) => a !== vorlage.flatMap(([, b]) => b)[i])).toHaveLength(1)
+
+    const dimension = einstellungFuerMandat(EINSTELLUNG, WERT, 'dimension')
+    expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'de' }, dimension).agb)).toEqual([
+      '12.3. Die Werkgarantie beläuft sich gemäss Obligationenrecht auf 2 Jahre nach Inbetriebnahme.',
+    ])
+    expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'fr' }, dimension).agb)[0]).toContain('2 ans')
+  })
+
   it('Halora-Briefblatt: Kopf, Parteien und UID erst, wenn sie eingetragen ist', () => {
     const e = einstellungFuerMandat(EINSTELLUNG, WERT, 'halora')
     const ohne = vertragInhalt({ ...BEISPIEL, sprache: 'de', anrede: 'Frau' }, e).blatt

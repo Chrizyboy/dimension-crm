@@ -10,6 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Halora: Anfragen aus dem Energierechner für einen Neubau tragen «Neubau: ja» in der internen Notiz des Leads.
 - Kundenportal Halora (noch aus): In der Vertrags-Akte lässt sich eine weitere Person eintragen, die den Werkvertrag unterzeichnet.
+- Halora-Werkvertrag: Ziffer 12.3 der AGB nennt 5 Jahre Gewährleistung ab Abnahme (Deutsch und Französisch). Dimension Solaire unverändert.
 
 ## 1.3.52
 

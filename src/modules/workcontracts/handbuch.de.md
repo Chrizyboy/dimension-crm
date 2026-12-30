@@ -101,6 +101,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.
 - 30.12.2026: Kundenportal (Halora, noch aus): Im Abschnitt **Kundenportal** der Vertrags-Akte trägst du mit **Weitere Person unterschreibt** eine zweite Person ein, die schon Zugang zum Gebäude hat. Der Vertrag gilt erst als unterschrieben, wenn alle Eingetragenen unterzeichnet haben.
 - 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, und sieht aus wie der Vertrag für Hünenberg: Halora-Briefblatt mit Schriftzug oben links, Kästen **Unternehmerin** und **Besteller**, nummerierte Abschnitte, Zahlungsplan als Tabelle, die AGB zweispaltig am Schluss. Der Kunde unterschreibt einmal und nimmt damit auch die AGB an. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die UID erscheint, sobald sie unter Einstellungen › **Firmen & Bank** eingetragen ist. Bei Dimension Solaire bleibt alles gleich.
 - 30.12.2026: Beleg im Kundenportal (Halora): Hat der Kunde den Werkvertrag bestätigt, kann er dort **Bestätigung als PDF** herunterladen. Darauf stehen Vertrag, Fassung, wer wann bestätigt hat und der bestätigte Wortlaut. In Halora Work ändert sich nichts, der Stand steht weiter im Abschnitt **Kundenportal**.

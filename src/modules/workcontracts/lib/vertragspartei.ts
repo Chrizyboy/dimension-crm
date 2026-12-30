@@ -51,9 +51,39 @@ export function einstellungZumSpeichern(wert: unknown, e: WerkvertragEinstellung
   return { ...alt, ...gemeinsam, mandate: { ...alt.mandate, [mandant]: { ...alt.mandate[mandant], ...eigen } } }
 }
 
-/** AGB in der Sprache des Vertrags, mit dem Namen der Vertragspartei statt «Dimension Solaire». */
-export function agbFuer(firma: string, fr: boolean): readonly (readonly [string, readonly string[]])[] {
+/**
+ * Ziffern der AGB, die ein Mandat mit eigener Marke anders fasst als die Vorlage Muri (Schlüssel = Ziffer).
+ * Halora 12.3: 5 Jahre Gewährleistung ab Abnahme statt «2 Jahre Werkgarantie» (Chris 30.12.2026, Entscheid 0075);
+ * das deckt sich mit Ziffer 15.5 und dem Baumängelrecht seit 1.1.2026. Dimension behält den alten Wortlaut.
+ */
+const AGB_EIGEN: Record<'halora', Record<'de' | 'fr', Record<string, string>>> = {
+  halora: {
+    de: {
+      '12.3.':
+        '12.3. Die Gewährleistung für das Werk beträgt 5 Jahre ab Abnahme. Es gelten die Bestimmungen von Ziffer 15.',
+    },
+    fr: {
+      '12.3.':
+        '12.3. La garantie pour les défauts de l’ouvrage est de 5 ans dès la réception. Les dispositions du chiffre 15 s’appliquent.',
+    },
+  },
+}
+
+/**
+ * AGB in der Sprache des Vertrags, mit dem Namen der Vertragspartei statt «Dimension Solaire». Ein Mandat mit
+ * eigener Marke bekommt zusätzlich seine abweichenden Ziffern (`AGB_EIGEN`).
+ */
+export function agbFuer(
+  firma: string,
+  fr: boolean,
+  marke?: 'halora',
+): readonly (readonly [string, readonly string[]])[] {
   const agb = fr ? AGB_FR : AGB_DE
-  if (firma === FIRMA_STANDARD) return agb
-  return agb.map(([titel, absaetze]) => [titel, absaetze.map((a) => a.replaceAll(FIRMA_STANDARD, firma))] as const)
+  if (firma === FIRMA_STANDARD && !marke) return agb
+  const eigen = marke ? AGB_EIGEN[marke][fr ? 'fr' : 'de'] : {}
+  const ziffer = (absatz: string) => absatz.slice(0, absatz.indexOf(' '))
+  return agb.map(
+    ([titel, absaetze]) =>
+      [titel, absaetze.map((a) => eigen[ziffer(a)] ?? a.replaceAll(FIRMA_STANDARD, firma))] as const,
+  )
 }
