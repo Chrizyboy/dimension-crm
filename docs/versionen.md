@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.52
+
+- Kundenportal Halora, Fundament: In der Kundenakte gibt es den Abschnitt «Kundenportal» mit «Ins Portal einladen», «So sieht es der Kunde», «Zugang sperren» und «Protokoll». Er erscheint erst, wenn das Portal eingeschaltet ist; bis dahin ändert sich nichts.
+- Die Einladung geht wie jede Mail über den Ausgangskorb und braucht eine Freigabe.
+
 ## 1.3.51
 
 - Grossprojekte (Halora): Jedes bewilligte Projekt hat einen nächsten Schritt mit Datum. Dimension Work schlägt ihn bei jedem Wechsel der Stufe vor und erinnert, wenn er überfällig ist. «Mein Tag» zeigt zuerst, was heute fällig ist.

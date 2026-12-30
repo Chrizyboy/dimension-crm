@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -46,6 +46,16 @@ Alle Haushalte und Firmen mit Stand, letztem Kontakt und allen Geschäften. Die 
 2. Offerten- und Projektdateien liegen in SharePoint; der Link führt direkt in den Ordner.
 3. Fotos und PDFs aus dem alten CRM stehen hier beim Kunden, auch die von seinen Leads und Offerten. **Ordner im alten CRM-Backup** öffnet den Kundenordner, den das alte CRM in SharePoint angelegt hat.
 
+### Kunden ins Kundenportal einladen (Halora)
+
+Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Kundenakte öffnen, rechts im Abschnitt **Kundenportal** auf **Ins Portal einladen**. Der Kunde braucht eine Mail-Adresse.
+2. Die Einladung liegt im Ausgangskorb und geht erst mit der Freigabe hinaus. Bis dahin steht **Einladung wartet auf Freigabe**.
+3. **So sieht es der Kunde** zeigt, was der Kunde nach der Anmeldung sieht: seine Gebäude, seine Ansprechperson und was schon erledigt ist.
+4. **Zugang sperren** meldet den Kunden sofort ab, zum Beispiel nach einem Hausverkauf. Der Grund ist Pflicht. **Wieder freigeben** hebt die Sperre auf.
+5. **Protokoll** zeigt, wer wann eingeladen, gesperrt oder sich angemeldet hat.
+
 ### Kundenblatt drucken
 
 1. **Weitere Aktionen**, **Kundenblatt drucken**: alle wichtigen Angaben auf einer A4-Seite.
@@ -65,6 +75,7 @@ Alle Haushalte und Firmen mit Stand, letztem Kontakt und allen Geschäften. Die 
 - Nichts wird hart gelöscht. **In den Papierkorb** legt den Kunden weg; im [Adressbuch](kapitel:contacts) unter **Papierkorb** holt man ihn zurück.
 - **Werbesperre** heisst: keine Serien-Mails, kein Newsletter.
 - **Daten exportieren (DSG)** gibt einem Kunden auf Wunsch alle seine Daten.
+- Im Kundenportal sieht der Kunde nie Marge, Einkaufspreise oder interne Notizen. Er meldet sich mit seiner Mail-Adresse und einem Code an, ohne Passwort.
 
 ## Häufige Fragen {#fragen}
 
@@ -82,6 +93,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: Abschnitt **Kundenportal** in der Kundenakte (Halora, sobald das Portal eingeschaltet ist): **Ins Portal einladen**, **So sieht es der Kunde**, **Zugang sperren** und **Protokoll**. Die Einladung geht über den Ausgangskorb.
 - 29.12.2026: In der Zeitachse steht **Mail gesendet** nur noch, wenn die Mail wirklich draussen ist. Was im Ausgangskorb liegt, heisst **Mail wartet auf Freigabe** oder **Mail freigegeben, noch nicht gesendet**; Verworfenes erscheint nicht.
 - 16.12.2026: In der Kundenakte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 15.12.2026: Zwei Mandate. Oben wechselt der Mandat-Knopf zwischen **Dimension Solaire** und **Halora Energie**; jedes zeigt nur seine Kunden. In der Kundenakte neu **Zu Halora Energie verschieben**.

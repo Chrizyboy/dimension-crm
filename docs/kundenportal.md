@@ -33,6 +33,13 @@ Fehler: 400 (`email`, `code`, `sitzung`, `aktion`), 401 `schluessel`, 413 `zu_gr
 2. Denselben `PORTAL_SCHLUESSEL` als Geheimnis beim Portal-Server hinterlegen, nie im Browser-Code.
 3. In `einstellungen.portal` die Adresse prüfen (`url.halora`) und `aktiv` auf `true` stellen (nur Administration).
 
+## In Halora Work
+
+Kundenakte, Abschnitt «Kundenportal» (`src/modules/customers/components/PortalBox.tsx`, erscheint nur, wenn
+`portal_stand(kontakt).an` wahr ist): «Ins Portal einladen» (`portal_einladen`, alle Gebäude des Kunden, Rolle
+Eigentümer), «So sieht es der Kunde» (`portal_vorschau`), «Zugang sperren»/«Wieder freigeben», «Protokoll».
+Der Stand «Eingeladen» gilt erst, wenn die Mail im Ausgangskorb gesendet ist.
+
 ## Regeln
 
 - Einladung immer über `portal_einladen` (Ausgangskorb, Freigabe). Nie einen Zugang von Hand in die Tabelle schreiben.

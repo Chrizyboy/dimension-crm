@@ -25,9 +25,9 @@ insert into public.einstellungen (schluessel, wert) values ('portal', '{
   "codes_pro_stunde": 5,
   "sitzung_tage": 30,
   "einladung": {
-    "de": {"betreff": "Ihr Zugang zu «Mein {absender}»",
+    "de": {"betreff": "Ihr persönlicher Zugang bei {absender}",
            "text": "Guten Tag {name}\n\nWir haben für Sie einen persönlichen Zugang eingerichtet. Dort sehen Sie jederzeit, wo Ihr Projekt steht, was als Nächstes kommt und wer bei uns für Sie zuständig ist.\n\n{link}\n\nSie melden sich mit dieser Mail-Adresse an und erhalten jedes Mal einen Code per Mail. Ein Passwort brauchen Sie nicht.\n\nFreundliche Grüsse\n{person}\n{absender}"},
-    "fr": {"betreff": "Votre accès à « Mein {absender} »",
+    "fr": {"betreff": "Votre accès personnel chez {absender}",
            "text": "Bonjour {name}\n\nNous avons ouvert pour vous un accès personnel. Vous y voyez à tout moment où en est votre projet, la prochaine étape et votre interlocuteur chez nous.\n\n{link}\n\nVous vous connectez avec cette adresse e-mail et recevez chaque fois un code par e-mail. Aucun mot de passe n''est nécessaire.\n\nMeilleures salutations\n{person}\n{absender}"}
   },
   "ereignisse": {
@@ -328,6 +328,27 @@ end
 $$;
 revoke execute on function public.portal_einladen(uuid, uuid, text) from public, anon;
 grant execute on function public.portal_einladen(uuid, uuid, text) to authenticated;
+
+/**
+ * Stand des Portals für eine Kundin oder einen Kunden, für die Kundenakte: ist das Portal im Mandat eingeschaltet,
+ * gibt es einen Zugang, und wartet die Einladung noch im Ausgangskorb?
+ */
+create or replace function public.portal_stand(p_kontakt uuid) returns jsonb
+language sql stable security invoker set search_path = '' as $$
+  select jsonb_build_object(
+    'an', intern.portal_an(k.mandant),
+    'zugang', (
+      select jsonb_build_object('id', z.id, 'status', z.status, 'email', z.email, 'eingeladen_am', z.eingeladen_am,
+               'erste_anmeldung_am', z.erste_anmeldung_am, 'letzte_anmeldung_am', z.letzte_anmeldung_am,
+               'gesperrt_am', z.gesperrt_am, 'gesperrt_grund', z.gesperrt_grund,
+               'einladung', (select a.status from public.ausgangskorb a where a.id = z.einladung_ausgang_id))
+        from public.portal_zugaenge z
+       where z.kontakt_id = k.id and z.geloescht_am is null
+       order by z.erstellt_am limit 1))
+    from public.kontakte k where k.id = p_kontakt and k.geloescht_am is null
+$$;
+revoke execute on function public.portal_stand(uuid) from public, anon;
+grant execute on function public.portal_stand(uuid) to authenticated;
 
 /** Sperrt einen Zugang sofort (Widerruf): alle Sitzungen und offenen Codes enden. Grund ist Pflicht. */
 create or replace function public.portal_sperren(p_zugang uuid, p_grund text)

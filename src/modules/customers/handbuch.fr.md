@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -46,6 +46,16 @@ Tous les ménages et entreprises avec statut, dernier contact et toutes les affa
 2. Les fichiers d’offres et de projets sont dans SharePoint ; le lien mène directement au dossier.
 3. Les photos et PDF de l’ancien CRM figurent ici chez le client, y compris ceux de ses leads et offres. **Dossier de l'ancienne sauvegarde CRM** ouvre le dossier client que l’ancien CRM a créé dans SharePoint.
 
+### Inviter un client au portail client (Halora)
+
+La section **Portail client** n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir la fiche client, à droite dans la section **Portail client**, cliquer sur **Inviter au portail**. Le client doit avoir une adresse e-mail.
+2. L’invitation est dans la corbeille d’envoi et ne part qu’après validation. D’ici là s’affiche **Invitation en attente de validation**.
+3. **Ce que voit le client** montre ce que le client voit après la connexion : ses bâtiments, son interlocuteur et ce qui est déjà fait.
+4. **Bloquer l’accès** déconnecte le client tout de suite, par exemple après la vente de la maison. Le motif est obligatoire. **Rétablir l’accès** lève le blocage.
+5. **Journal** montre qui a invité, bloqué ou s’est connecté, et quand.
+
 ### Imprimer la fiche client
 
 1. **Autres actions**, **Imprimer la fiche client** : toutes les données importantes sur une page A4.
@@ -65,6 +75,7 @@ Tous les ménages et entreprises avec statut, dernier contact et toutes les affa
 - Rien n’est supprimé définitivement. **Mettre à la corbeille** range le client ; dans le [Carnet d’adresses](kapitel:contacts) sous **Corbeille**, on le récupère.
 - **Blocage publicitaire** : ni e-mails en série, ni newsletter.
 - **Exporter les données (LPD)** remet au client, sur demande, toutes ses données.
+- Dans le portail client, le client ne voit jamais la marge, les prix d’achat ni les notes internes. Il se connecte avec son adresse e-mail et un code, sans mot de passe.
 
 ## Questions fréquentes {#fragen}
 
@@ -82,6 +93,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Section **Portail client** dans la fiche client (Halora, dès que le portail est activé) : **Inviter au portail**, **Ce que voit le client**, **Bloquer l’accès** et **Journal**. L’invitation passe par la corbeille d’envoi.
 - 29.12.2026 : Dans la chronologie, **E-mail envoyé** n’apparaît que si l’e-mail est vraiment parti. Ce qui attend dans la corbeille d’envoi s’appelle **E-mail en attente de validation** ou **E-mail validé, pas encore envoyé** ; ce qui a été rejeté n’apparaît pas.
 - 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 15.12.2026 : Deux mandats. En haut, le bouton de mandat passe de **Dimension Solaire** à **Halora Energie** ; chacun ne montre que ses clients. Nouveau dans la fiche client : **Déplacer vers Halora Energie**.

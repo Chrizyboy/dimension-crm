@@ -2,7 +2,7 @@
 -- Rollen je Gebäude, feste Ereignisse, unveränderliche Fassungen, Mandate.
 -- Ausführen: npm run db:test
 begin;
-select plan(38);
+select plan(40);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -47,6 +47,11 @@ select ok((select a.status = 'wartet' and a.art = 'portal_einladung' and a.kanal
              and a.text like '%Guten Tag Peter Meier%' and a.text not like '%Dimension%' and a.text not like '%{%'
              from public.ausgangskorb a where a.id = (select (wert ->> 'ausgang_id')::uuid from t where name = 'ein')),
   'die Einladung wartet im Ausgangskorb auf die Freigabe, Absender Halora, ohne offene Platzhalter');
+select ok((select s -> 'an' = 'true'::jsonb and s -> 'zugang' ->> 'status' = 'eingeladen' and s -> 'zugang' ->> 'einladung' = 'wartet'
+             from public.portal_stand('00000000-0000-0000-0000-0000000099c1') s),
+  'die Kundenakte sieht: Portal an, Zugang eingeladen, Einladung wartet auf Freigabe');
+select ok((select s -> 'zugang' = 'null'::jsonb from public.portal_stand('00000000-0000-0000-0000-0000000099c4') s),
+  'ohne Zugang meldet der Stand keinen');
 select throws_ok($$ select public.portal_einladen('00000000-0000-0000-0000-0000000099c2') $$, 'P0001', 'portal.mail_vergeben',
   'eine zweite Person mit derselben Mail-Adresse bekommt keinen eigenen Zugang');
 select throws_ok($$ select public.portal_einladen('00000000-0000-0000-0000-0000000099c4') $$, 'P0001', 'ausgang.empfaenger_fehlt',
