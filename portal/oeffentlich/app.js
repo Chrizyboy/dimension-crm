@@ -89,6 +89,8 @@ async function lade() {
     zustand.hinweis = ''
     return
   }
+  // Kurz ohne Verbindung: Was schon geladen ist, bleibt stehen. Niemand soll deswegen bei der Anmeldung landen.
+  if (r.status === 0 && zustand.sicht) return
   zustand.sicht = null
   if (r.status !== 401 && r.daten.angemeldet !== false) zustand.hinweis = ctx.fehlerText(r)
 }

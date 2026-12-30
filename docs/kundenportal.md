@@ -14,19 +14,20 @@ mit. Im Browser liegt nie ein Schlüssel.
 ## Vertrag der Edge Function
 
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
-Körper JSON, höchstens 4 KB.
+Körper JSON, höchstens 12 KB.
 
-| `aktion`            | Felder                                                          | Antwort                                                                                                                              |
-| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `code`              | `email`                                                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                            |
-| `anmelden`          | `email`, `code` (sechs Ziffern)                                 | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                             |
-| `sicht`             | `token`                                                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[] } }` oder 401 `sitzung` |
-| `abmelden`          | `token`                                                         | `{ "ok": true }`                                                                                                                     |
-| `dokument`          | `token`, `fassung` (UUID)                                       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                         |
-| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`) | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)             |
-| `unterschreiben`    | `token`, `fassung`, `code`                                      | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                            |
+| `aktion`            | Felder                                                                                                                                         | Antwort                                                                                                                                                    |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`              | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                  |
+| `anmelden`          | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                   |
+| `sicht`             | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[] } }` oder 401 `sitzung` |
+| `abmelden`          | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                           |
+| `dokument`          | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                               |
+| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                   |
+| `unterschreiben`    | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                  |
+| `anliegen`          | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                          |
 
-Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
@@ -144,6 +145,30 @@ geben ihn als `vorgaenge[]` mit, beide über `intern.portal_sicht_ganz`.
   Nie Beträge: die stehen nur im freigegebenen Dokument.
 - Gibt es einen Werkvertrag, zählt für «bestätigt» nur sein Stand, nicht `projekte.unterzeichnet_am` (das setzt
   `auftrag_erstellen` schon beim Anlegen).
+
+## Fragen und Meldungen
+
+Die Kundin schreibt im Portal unter «Hilfe» eine Frage oder Nachricht, meldet eine Störung oder einen Mangel, oder
+stellt bei einem Dokument eine Frage dazu. Daraus wird in der Datenbank genau ein Vorgang (`portal_anliegen_erfassen`):
+
+- **Eine Meldung, ein Vorgang.** Das Gerät vergibt die Kennung, bevor es sendet, und behält sie, bis die Meldung
+  angekommen ist (auch über ein Neuladen). Kommt dieselbe Kennung nochmals (Doppelklick, Funkloch, zweites Gerät),
+  antwortet die Datenbank gleich und legt nichts Neues an.
+- Frage und Nachricht: eine Aufgabe mit Bezug zum Kunden für die zuständige Person (Projektleitung am Gebäude, sonst
+  Betreuung; ohne beides die Administration), fällig nach `einstellungen.portal.anliegen.antwort_arbeitstage`
+  Arbeitstagen, dazu eine Glocke. Diesen Tag nennt das Portal der Kundin als Zusage; ist er vorbei, sagt es das.
+- Störung und Mangel: ein Service-Fall (Kategorie `stoerung` bzw. `reklamation`, Quelle `portal`). Er geht wie jeder
+  Service-Fall an die Verteilung. Kunde des Falls ist, wem das Gebäude gehört; wer gemeldet hat, steht als Person vor
+  Ort. Im Portal sehen alle Personen am Gebäude denselben Stand (aus dem Service-Fall, mit Termin).
+- Wer was melden darf, entscheidet `intern.portal_darf_melden`: Störung mit einer Rolle am Gebäude, sobald es dort ein
+  Projekt oder eine Anlage gibt; Mangel nur, wer auch Verträge bestätigen darf, und erst ab Bau. Die Sicht liefert das
+  je Gebäude in `melden[]`.
+- Bremse: `einstellungen.portal.anliegen.pro_tag` Meldungen je Zugang und Tag.
+- Antwort aus der Kundenakte (`portal_anliegen_beantworten`): genau eine je Meldung, nie überschrieben. Sie erledigt
+  die Aufgabe, steht im Verlauf des Kunden und im Protokoll des Zugangs. Die Kundin bekommt eine kurze Mail ohne den
+  Inhalt (Vorlage `portal.anliegen.antwort_mail`); der Klick auf «Antwort senden» ist die Freigabe dieser Mail.
+
+Geprüft in `supabase/tests/portal_anliegen.test.sql` und im Browser (`e2e/portalMeldungen.ts`).
 
 ## Regeln
 

@@ -76,6 +76,7 @@ function zeile(ctx, d, meldung) {
         ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
         : null,
       oeffnen,
+      h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
     ),
   )
 }

@@ -93,3 +93,18 @@ für jede Fassung gilt.
   (Termin + `offerten.ziel_arbeitstage`) ist ein Versprechen an den Kunden und darum abschaltbar; überfällig wird
   ehrlich gesagt.
 - Zuständig ist für den Kunden die Person, die er kennt: Projektleitung im Auftrag, davor die Betreuung des Kunden.
+
+## Nachtrag 30.12.2026: Fragen und Meldungen
+
+- Der Kunde schreibt im Portal, nicht per Mail: So steht jede Frage beim Kunden in Halora Work, hat eine zuständige
+  Person, einen zugesagten Tag und eine Antwort, die alle sehen.
+- Kein neues Postfach und kein neuer Ablauf im CRM. Frage und Nachricht sind eine gewöhnliche Aufgabe, Störung und
+  Mangel ein gewöhnlicher Service-Fall. Die Tabelle `portal_anliegen` hält nur fest, was die Kundin schrieb, was daraus
+  wurde und was wir geantwortet haben.
+- Die Kennung der Meldung kommt vom Gerät. Damit ist «zweimal gesendet» für die Datenbank dieselbe Meldung; das Portal
+  muss nichts über Verbindungsabbrüche wissen.
+- Zusage «Antwort in zwei Arbeitstagen» und Bremse «zehn Meldungen pro Tag» sind Werte in
+  `einstellungen.portal.anliegen` (Annahme, mit Chris zu bestätigen).
+- Eine Antwort ist endgültig. Korrigieren hiesse, dem Kunden nachträglich etwas anderes zu zeigen, als er gelesen hat.
+- Die Benachrichtigungs-Mail enthält die Antwort nicht (Inhalte bleiben im Portal) und ist mit dem Klick freigegeben,
+  weil die Person die Antwort eben selbst geschrieben hat.

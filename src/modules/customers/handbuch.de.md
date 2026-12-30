@@ -56,6 +56,12 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 4. **Zugang sperren** meldet den Kunden sofort ab, zum Beispiel nach einem Hausverkauf. Der Grund ist Pflicht. **Wieder freigeben** hebt die Sperre auf.
 5. **Protokoll** zeigt, wer wann eingeladen, gesperrt oder sich angemeldet hat.
 
+### Fragen und Meldungen aus dem Portal beantworten (Halora)
+
+1. Schreibt der Kunde im Portal eine Frage oder Nachricht, bekommt die zuständige Person eine Aufgabe und eine Glocke. In der Kundenakte steht sie rechts unter **Fragen und Meldungen aus dem Portal**, mit dem Tag, bis zu dem wir eine Antwort zugesagt haben.
+2. **Antworten**, Text schreiben, **Antwort senden**. Die Antwort steht danach im Portal, die Aufgabe ist erledigt, und der Kunde bekommt eine kurze Mail, dass eine Antwort bereitliegt (ohne den Inhalt).
+3. Eine Störung oder ein Mangel aus dem Portal ist ein Service-Fall: der Titel führt in die Fall-Akte. Der Kunde sieht im Portal den Stand des Falls und den Termin.
+
 ### Kundenblatt drucken
 
 1. **Weitere Aktionen**, **Kundenblatt drucken**: alle wichtigen Angaben auf einer A4-Seite.
@@ -77,6 +83,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 - Nichts wird hart gelöscht. **In den Papierkorb** legt den Kunden weg; im [Adressbuch](kapitel:contacts) unter **Papierkorb** holt man ihn zurück.
 - **Werbesperre** heisst: keine Serien-Mails, kein Newsletter.
 - **Daten exportieren (DSG)** gibt einem Kunden auf Wunsch alle seine Daten.
+- Eine Antwort ins Kundenportal lässt sich nicht mehr ändern. Jede Meldung hat genau eine Antwort; Weiteres schreibt der Kunde als neue Nachricht.
 - Im Kundenportal sieht der Kunde nie Marge, Einkaufspreise oder interne Notizen. Er meldet sich mit seiner Mail-Adresse und einem Code an, ohne Passwort.
 
 ## Häufige Fragen {#fragen}
@@ -95,6 +102,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: **Fragen und Meldungen aus dem Portal** in der Kundenakte: lesen, mit **Antworten** direkt ins Portal antworten. Störungen und Mängel aus dem Portal sind Service-Fälle.
 - 30.12.2026: **So sieht es der Kunde** zeigt **Ihre Vorhaben** mit Station, Rückmeldetag und zuständiger Person.
 - 30.12.2026: Abschnitt **Kundenportal** in der Kundenakte (Halora, sobald das Portal eingeschaltet ist): **Ins Portal einladen**, **So sieht es der Kunde**, **Zugang sperren** und **Protokoll**. Die Einladung geht über den Ausgangskorb.
 - 29.12.2026: In der Zeitachse steht **Mail gesendet** nur noch, wenn die Mail wirklich draussen ist. Was im Ausgangskorb liegt, heisst **Mail wartet auf Freigabe** oder **Mail freigegeben, noch nicht gesendet**; Verworfenes erscheint nicht.

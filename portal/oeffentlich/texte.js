@@ -1,7 +1,10 @@
 // Alle Wörter der Oberfläche, Deutsch und Französisch mit denselben Schlüsseln. Sätze zum Stand eines Vorhabens
 // kommen dagegen aus der Datenbank (einstellungen.portal.phasen), nicht von hier.
 
+import { ANLIEGEN } from './texte-anliegen.js'
+
 const DE = {
+  anliegen: ANLIEGEN.de,
   sprung: 'Zum Inhalt springen',
   laden: 'Einen Moment bitte …',
   reiter: { start: 'Start', unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
@@ -121,6 +124,7 @@ const DE = {
 }
 
 const FR = {
+  anliegen: ANLIEGEN.fr,
   sprung: 'Aller au contenu',
   laden: 'Un instant, s’il vous plaît …',
   reiter: { start: 'Accueil', unterlagen: 'Documents', hilfe: 'Aide' },

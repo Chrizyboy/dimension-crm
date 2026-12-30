@@ -10,7 +10,22 @@ export type PortalAnfrage =
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
   | { art: 'unterschreiben'; token: string; fassung: string; code: string }
+  | {
+      art: 'anliegen'
+      token: string
+      id: string
+      was: AnliegenArt
+      text: string
+      objekt: string | null
+      fassung: string | null
+    }
   | { art: 'fehler'; fehler: string }
+
+/** Was eine Kundin im Portal melden kann. Die Datenbank kennt dieselben Arten (portal_anliegen). */
+export const ANLIEGEN_ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel'] as const
+export type AnliegenArt = (typeof ANLIEGEN_ARTEN)[number]
+/** Längste Meldung aus dem Portal. Die Datenbank liesse mehr zu; so bleibt die Anfrage klein. */
+export const ANLIEGEN_MAX = 2000
 
 const MAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s.]{2,}$/
 const TOKEN = /^[A-Za-z0-9_-]{40,64}$/
@@ -53,6 +68,27 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     const code = text(o.code).replace(/[\s-]/g, '')
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'unterschreiben', token, fassung, code }
+  }
+  if (o.aktion === 'anliegen') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    // Die ID kommt vom Gerät: dieselbe Meldung zweimal gesendet bleibt ein Vorgang.
+    const id = text(o.id).toLowerCase()
+    if (!UUID.test(id)) return { art: 'fehler', fehler: 'anliegen' }
+    const was = ANLIEGEN_ARTEN.find((a) => a === o.was)
+    if (!was) return { art: 'fehler', fehler: 'art' }
+    const inhalt = text(o.text)
+    if (inhalt.length < 2 || inhalt.length > ANLIEGEN_MAX) return { art: 'fehler', fehler: 'text' }
+    const wahl = (w: unknown): string | null | false => {
+      if (w === undefined || w === null || w === '') return null
+      const s = text(w).toLowerCase()
+      return UUID.test(s) ? s : false
+    }
+    const objekt = wahl(o.objekt)
+    const fassung = wahl(o.fassung)
+    if (objekt === false) return { art: 'fehler', fehler: 'objekt' }
+    if (fassung === false) return { art: 'fehler', fehler: 'dokument' }
+    return { art: 'anliegen', token, id, was, text: inhalt, objekt, fassung }
   }
   return { art: 'fehler', fehler: 'aktion' }
 }

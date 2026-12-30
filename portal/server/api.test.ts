@@ -144,9 +144,25 @@ describe('Portal-Server: Schnittstelle', () => {
     expect(await r.json()).toEqual({ ok: false, fehler: 'nicht_eingerichtet' })
   })
 
+  it('gibt eine Meldung mit der Kennung vom Gerät weiter und nimmt das Token nur aus dem Cookie', async () => {
+    const { abruf, gesehen } = edge(200, { ok: true, rueckmeldung_bis: '2027-01-21', nummer: null })
+    const meldung = { id: '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11', was: 'frage', text: 'Ist der Speicher dabei?' }
+    const r = await behandleApi(
+      anfrage('/api/anliegen', { ...meldung, token: 'fremd', kontakt: 'x' }, { cookie: `${COOKIE}=${TOKEN}` }),
+      env,
+      abruf,
+    )
+    expect(r.status).toBe(200)
+    expect(await r.json()).toEqual({ ok: true, rueckmeldung_bis: '2027-01-21', nummer: null })
+    expect(gesehen[0]?.koerper).toEqual({ aktion: 'anliegen', ...meldung, token: TOKEN })
+    const ohne = await behandleApi(anfrage('/api/anliegen', meldung), env, abruf)
+    expect(ohne.status).toBe(401)
+    expect(gesehen).toHaveLength(1)
+  })
+
   it('lehnt zu grosse Körper ab und meldet fehlende Einrichtung', async () => {
     const { abruf, gesehen } = edge(200, { ok: true })
-    const gross = await behandleApi(anfrage('/api/code', { email: 'x'.repeat(5000) }), env, abruf)
+    const gross = await behandleApi(anfrage('/api/code', { email: 'x'.repeat(13000) }), env, abruf)
     expect(gross.status).toBe(413)
     expect(gesehen).toHaveLength(0)
     const leer = await behandleApi(anfrage('/api/code', { email: 'a@b.ch' }), {}, abruf)

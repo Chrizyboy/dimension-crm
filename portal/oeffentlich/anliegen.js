@@ -1,0 +1,214 @@
+// Fragen und Meldungen an Halora: Frage, Nachricht, Störung oder Mangel. Jede Meldung bekommt hier im Gerät eine
+// Kennung, bevor sie gesendet wird. Kommt sie zweimal an (Doppelklick, Funkloch, zweites Gerät), erkennt die
+// Datenbank sie daran und legt nichts doppelt an.
+
+import { ruf } from './api.js'
+import { adresse, h, karte, tagLang } from './bausteine.js'
+import { anliegenListe } from './anliegenListe.js'
+import { fuelle } from './texte.js'
+
+const MERK = 'mh_entwurf'
+const LAENGE = 2000
+/** Der Satz nach dem Senden. Er steht einmal über dem Formular, bis die Seite neu gezeichnet wird. */
+let dank = ''
+
+/** Angefangene Meldung aus dem Gerät lesen: So bleibt nach einem Neuladen derselbe Text mit derselben Kennung. */
+function lese() {
+  try {
+    const e = JSON.parse(sessionStorage.getItem(MERK) ?? 'null')
+    return e && typeof e.id === 'string' && typeof e.text === 'string' ? e : null
+  } catch {
+    return null
+  }
+}
+
+/** Angefangene Meldung merken oder (ohne Wert) vergessen. Ohne Speicher gilt sie nur bis zum Neuladen. */
+function merke(entwurf) {
+  try {
+    if (entwurf) sessionStorage.setItem(MERK, JSON.stringify(entwurf))
+    else sessionStorage.removeItem(MERK)
+  } catch {
+    // Privater Modus ohne Speicher: kein Fehler für die Kundin.
+  }
+}
+
+/** Was die Person an welchem Gebäude melden darf. Das entscheidet die Datenbank, hier wird nur angezeigt. */
+function erlaubt(sicht, art) {
+  const ids = (sicht.melden ?? []).filter((m) => m[art]).map((m) => m.objekt_id)
+  return (sicht.gebaeude ?? []).filter((g) => ids.includes(g.id))
+}
+
+/** Satz zu einer Ablehnung des Servers. */
+function grund(ctx, r) {
+  const g = ctx.t.anliegen.gruende
+  if (r.status === 0) return g.verbindung
+  if (r.status === 429) return g.gebremst
+  if (r.status === 403) return g.berechtigung
+  if (r.status === 400 && r.daten.fehler === 'text') return g.text
+  if (r.status === 404 && r.daten.fehler === 'dokument') return g.dokument
+  return ctx.fehlerText(r)
+}
+
+/**
+ * Formular «Wie können wir helfen?».
+ * @param {any} ctx
+ * @param {string} fassung Kennung eines Dokuments, wenn die Frage dazu gehört, sonst leer
+ * @returns {HTMLElement}
+ */
+export function anliegenFormular(ctx, fassung) {
+  const t = ctx.t.anliegen
+  const dokument = (ctx.sicht.dokumente ?? []).find((d) => d.id === fassung) ?? null
+  const arten = ['nachricht', 'stoerung', 'mangel'].filter((a) => a === 'nachricht' || erlaubt(ctx.sicht, a).length)
+  const alt = lese()
+  const entwurf = {
+    id: alt?.id ?? crypto.randomUUID(),
+    wahl: !dokument && arten.includes(alt?.wahl) ? alt.wahl : 'nachricht',
+    text: alt?.text ?? '',
+    objekt: alt?.objekt ?? '',
+  }
+
+  const meldung = h('p', { klasse: 'meldung', role: 'alert' })
+  const hilfe = h('p', { klasse: 'leise', id: 'a-hilfe' })
+  const gefahr = h('p', { klasse: 'notiz ernst' }, t.gefahr)
+  const marke = h('label', { for: 'a-text' })
+  const text = h('textarea', { id: 'a-text', rows: 5, maxlength: LAENGE, 'aria-describedby': 'a-hilfe' })
+  text.value = entwurf.text
+  const haus = h('select', { id: 'a-haus' })
+  const hausFeld = h('div', { klasse: 'feld' }, h('label', { for: 'a-haus' }, t.gebaeude), haus)
+  const senden = h('button', { type: 'submit', klasse: 'knopf haupt' }, t.senden)
+
+  /** Passt Beschriftung, Hinweis und Gebäudewahl an die gewählte Art an. */
+  const stelleEin = () => {
+    marke.textContent = t.feld[entwurf.wahl]
+    hilfe.textContent = t.hilfe[entwurf.wahl]
+    gefahr.hidden = entwurf.wahl !== 'stoerung'
+    const haeuser = entwurf.wahl === 'nachricht' ? [] : erlaubt(ctx.sicht, entwurf.wahl)
+    if (!haeuser.some((g) => g.id === entwurf.objekt)) entwurf.objekt = haeuser[0]?.id ?? ''
+    haus.replaceChildren(
+      ...haeuser.map((g) => h('option', { value: g.id, selected: g.id === entwurf.objekt }, adresse(g))),
+    )
+    hausFeld.hidden = haeuser.length < 2
+  }
+  stelleEin()
+
+  const wahl =
+    arten.length > 1 && !dokument
+      ? h(
+          'fieldset',
+          { klasse: 'wahl' },
+          h('legend', null, t.worum),
+          arten.map((a) =>
+            h(
+              'label',
+              null,
+              h('input', {
+                type: 'radio',
+                name: 'a-art',
+                value: a,
+                checked: a === entwurf.wahl,
+                onchange: () => {
+                  entwurf.wahl = a
+                  stelleEin()
+                  merke(entwurf)
+                },
+              }),
+              h('span', null, t.arten[a]),
+            ),
+          ),
+        )
+      : null
+  text.addEventListener('input', () => {
+    entwurf.text = text.value
+    merke(entwurf.text.trim() ? entwurf : null)
+  })
+  haus.addEventListener('change', () => {
+    entwurf.objekt = haus.value
+    merke(entwurf)
+  })
+
+  const formular = h(
+    'form',
+    { novalidate: true },
+    dokument
+      ? h(
+          'p',
+          { klasse: 'notiz gold' },
+          h(
+            'span',
+            null,
+            fuelle(t.zuDokument, { titel: dokument.titel ?? '' }),
+            ' ',
+            h('a', { href: '#hilfe' }, t.ohneDokument),
+          ),
+        )
+      : null,
+    wahl,
+    gefahr,
+    hausFeld,
+    h('div', { klasse: 'feld' }, marke, text, hilfe),
+    meldung,
+    senden,
+  )
+  formular.addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (senden.disabled) return
+    const inhalt = text.value.trim()
+    if (inhalt.length < 2) return ((meldung.textContent = t.gruende.leer), text.focus())
+    senden.disabled = true
+    meldung.textContent = ''
+    merke({ ...entwurf, text: inhalt })
+    const r = await ruf('anliegen', {
+      id: entwurf.id,
+      was: dokument ? 'frage' : entwurf.wahl,
+      text: inhalt,
+      objekt: dokument || entwurf.wahl === 'nachricht' ? null : entwurf.objekt || null,
+      fassung: dokument?.id ?? null,
+    })
+    if (r.status === 401) return ctx.abgelaufen()
+    if (r.status !== 200) {
+      // Dieselbe Kennung bleibt: Ein zweiter Versuch ist für die Datenbank dieselbe Meldung.
+      meldung.textContent = grund(ctx, r)
+      senden.textContent = t.nochmal
+      senden.disabled = false
+      return
+    }
+    merke(null)
+    const bis = tagLang(r.daten.rueckmeldung_bis, ctx.sprache)
+    dank = [
+      bis ? fuelle(t.dankBis, { tag: bis }) : t.dank,
+      r.daten.nummer ? fuelle(t.dankNummer, { nummer: r.daten.nummer }) : '',
+    ]
+      .filter(Boolean)
+      .join(' ')
+    if (location.hash !== '#hilfe') history.replaceState(null, '', '#hilfe')
+    await ctx.neuLaden()
+  })
+
+  const gesagt = dank
+  dank = ''
+  return karte(
+    t.titel,
+    { id: 'anliegen' },
+    gesagt ? h('p', { klasse: 'notiz gut', role: 'status', id: 'a-dank' }, gesagt) : null,
+    formular,
+  )
+}
+
+/**
+ * Karte «Ihre Fragen und Meldungen».
+ * @param {any} ctx
+ * @param {{ kurz?: boolean }} [wie] kurz = nur was noch läuft oder beantwortet ist, höchstens drei (für die Startseite)
+ * @returns {HTMLElement | null}
+ */
+export function anliegenKarte(ctx, wie = {}) {
+  const t = ctx.t.anliegen
+  const alle = ctx.sicht.anliegen ?? []
+  const liste = wie.kurz ? alle.filter((a) => a.stand !== 'erledigt').slice(0, 3) : alle
+  if (wie.kurz && !liste.length) return null
+  return karte(
+    t.liste,
+    { klasse: 'karte meldungen' },
+    liste.length ? anliegenListe(ctx, liste) : h('p', { klasse: 'leise' }, t.leer),
+    wie.kurz ? h('a', { klasse: 'knopf klein', href: '#hilfe' }, t.alle) : null,
+  )
+}

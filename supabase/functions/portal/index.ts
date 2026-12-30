@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
   if (!schluessel || !absender) return antwort(503, { ok: false, fehler: 'nicht_eingerichtet' })
   const gesendet = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '').trim()
   if (!gleich(gesendet, schluessel)) return antwort(401, { ok: false, fehler: 'schluessel' })
-  if (Number(req.headers.get('content-length') ?? 0) > 4_000) return antwort(413, { ok: false, fehler: 'zu_gross' })
+  if (Number(req.headers.get('content-length') ?? 0) > 12_000) return antwort(413, { ok: false, fehler: 'zu_gross' })
   try {
     const a = portalAnfrage(await koerperLesen(req).catch(() => ({})))
     if (a.art === 'fehler') return antwort(400, { ok: false, fehler: a.fehler })
@@ -100,6 +100,15 @@ Deno.serve(async (req) => {
       })
       return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
     }
+    if (a.art === 'anliegen') {
+      // Frage, Nachricht, Störung oder Mangel. Die Datenbank macht daraus genau einen Vorgang, auch bei Wiederholung.
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string; nummer?: string | null }>(
+        'portal_anliegen_erfassen',
+        { p_token: a.token, p_id: a.id, p_art: a.was, p_text: a.text, p_objekt: a.objekt, p_fassung: a.fassung },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
+    }
     return antwort(200, { ok: true, sicht: await dienst.rpc('portal_sicht', { p_token: a.token }) })
   } catch (f) {
     const code = (f as { code?: unknown } | null)?.code
@@ -109,6 +118,9 @@ Deno.serve(async (req) => {
     if (code === 'portal.erklaerung_fehlt') return antwort(400, { ok: false, fehler: 'erklaerung' })
     if (code === 'portal.unterschrift_aus') return antwort(403, { ok: false, fehler: 'unterschrift_aus' })
     if (code === 'portal.nicht_berechtigt') return antwort(403, { ok: false, fehler: 'berechtigung' })
+    if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
+    if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
+    if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
     return fehlerAntwort(f)
   }
 })

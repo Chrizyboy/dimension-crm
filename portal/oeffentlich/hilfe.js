@@ -1,5 +1,6 @@
-// Hilfe und Kontakt, dazu der eigene Zugang mit «Abmelden».
+// Hilfe und Kontakt: Frage oder Meldung schreiben, die bisherigen ansehen, dazu der eigene Zugang mit «Abmelden».
 
+import { anliegenFormular, anliegenKarte } from './anliegen.js'
 import { ruf } from './api.js'
 import { anrede, h, karte, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
@@ -7,9 +8,10 @@ import { fuelle } from './texte.js'
 /**
  * Seite «Hilfe».
  * @param {any} ctx
+ * @param {string} [teil] Kennung eines Dokuments, wenn jemand «Frage stellen» bei einem Dokument gewählt hat
  * @returns {Node[]}
  */
-export function zeigeHilfe(ctx) {
+export function zeigeHilfe(ctx, teil = '') {
   const t = ctx.t.hilfe
   const p = ctx.sicht.ansprechperson
   const abmelden = h('button', { type: 'button', klasse: 'knopf' }, t.abmelden)
@@ -21,6 +23,8 @@ export function zeigeHilfe(ctx) {
   })
   return [
     h('h1', { klasse: 'seitentitel' }, t.titel),
+    anliegenFormular(ctx, teil),
+    anliegenKarte(ctx),
     karte(
       t.person,
       null,

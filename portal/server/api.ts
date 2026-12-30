@@ -4,8 +4,8 @@
 import { rufeEdge, type Abruf, type EdgeAntwort, type Umgebung } from './edge.ts'
 import { json, leseSitzung, loescheSitzung, setzeSitzung } from './kopf.ts'
 
-/** Grösster Körper einer Anfrage, gleich wie in der Edge Function. */
-const HOECHSTENS_BYTES = 4_000
+/** Grösster Körper einer Anfrage, gleich wie in der Edge Function (eine Meldung hat bis 2000 Zeichen). */
+const HOECHSTENS_BYTES = 12_000
 
 /** Pfad → Aktion der Edge Function und ob es dafür eine Sitzung braucht. */
 const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] }> = {
@@ -20,6 +20,8 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
     felder: ['fassung', 'zustimmung', 'berechtigung'],
   },
   '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
+  // Frage, Nachricht, Störung oder Mangel. «id» kommt vom Gerät, damit eine Wiederholung nichts doppelt anlegt.
+  '/api/anliegen': { aktion: 'anliegen', sitzung: true, felder: ['id', 'was', 'text', 'objekt', 'fassung'] },
 }
 
 /**
@@ -31,7 +33,7 @@ function vonUns(req: Request): boolean {
   return herkunft === new URL(req.url).origin && req.headers.get('x-mein-halora') === '1'
 }
 
-/** Liest den Körper als JSON-Objekt, höchstens 4 KB. `null`, wenn er zu gross oder kein Objekt ist. */
+/** Liest den Körper als JSON-Objekt, höchstens 12 KB. `null`, wenn er zu gross oder kein Objekt ist. */
 async function leseKoerper(req: Request): Promise<Record<string, unknown> | null> {
   const text = await req.text().catch(() => '')
   if (new TextEncoder().encode(text).length > HOECHSTENS_BYTES) return null

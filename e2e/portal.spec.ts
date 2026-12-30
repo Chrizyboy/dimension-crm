@@ -1,30 +1,12 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { meldungenTests } from './portalMeldungen'
+import { ATTRAPPE, EMAIL, anmelden, zustand } from './portalHilfen'
 
 // Kundenportal «Mein Halora» (Ordner portal/): Oberfläche und Portal-Server gegen die Attrappe der Edge Function
 // (portal/pruefung/attrappe.mjs, erfundene Daten). Die Regeln der Datenbank prüfen die pgTAP-Tests portal_*.
 // Die Attrappe hat einen gemeinsamen Zustand, darum laufen diese Tests nacheinander.
 test.describe.configure({ mode: 'serial' })
-
-const ATTRAPPE = 'http://127.0.0.1:8799'
-const EMAIL = 'hans.meier@test.local'
-
-interface Zustand {
-  sitzungen: number
-  zaehler: { unterschreiben: number; abschluss: number; code: number }
-}
-
-const zustand = async (): Promise<Zustand> => (await (await fetch(`${ATTRAPPE}/zustand`)).json()) as Zustand
-
-/** Meldet die erfundene Testperson an (Code aus der Attrappe). */
-async function anmelden(page: Page) {
-  await page.goto('/')
-  await page.getByLabel('Ihre E-Mail-Adresse').fill(EMAIL)
-  await page.getByRole('button', { name: 'Code senden' }).click()
-  await page.getByLabel(/Code aus der E-Mail/).fill('123456')
-  await page.getByRole('button', { name: 'Anmelden' }).click()
-  await expect(page.getByText('Wo wir stehen')).toBeVisible()
-}
 
 /** Geht bis zum Feld für den Bestätigungscode des Werkvertrags. */
 async function bisZumCode(page: Page) {
@@ -212,3 +194,5 @@ test.describe('Kundenportal am PC', () => {
     expect((await zustand()).sitzungen).toBe(1)
   })
 })
+
+meldungenTests()

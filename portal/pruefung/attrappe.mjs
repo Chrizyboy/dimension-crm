@@ -8,6 +8,8 @@ export const CODE = '123456'
 export const SMS_CODE = '654321'
 const FASSUNG = '11111111-1111-4111-8111-111111111111'
 const OFFERTE = '22222222-2222-4222-8222-222222222222'
+const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
+const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
 
 /** Zustand der Attrappe. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
 export const welt = {
@@ -15,7 +17,8 @@ export const welt = {
   unterzeichnet: null,
   codeAngefordert: false,
   gesperrt: false,
-  zaehler: { unterschreiben: 0, abschluss: 0, code: 0 },
+  anliegen: [],
+  zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
 }
 
 /** Setzt die Attrappe zurück (zwischen zwei Tests). */
@@ -25,7 +28,8 @@ export function zuruecksetzen() {
     unterzeichnet: null,
     codeAngefordert: false,
     gesperrt: false,
-    zaehler: { unterschreiben: 0, abschluss: 0, code: 0 },
+    anliegen: [],
+    zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
   })
 }
 
@@ -35,9 +39,11 @@ function sicht() {
     person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: 'de' },
     absender: 'Halora Energie',
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
+    anliegen: [...welt.anliegen].reverse(),
+    melden: [{ objekt_id: GEBAEUDE, stoerung: true, mangel: true }],
     gebaeude: [
       {
-        id: 'g1',
+        id: GEBAEUDE,
         strasse: 'Sonnenweg 8',
         plz: '5630',
         ort: 'Muri',
@@ -147,12 +153,55 @@ export function antworte(schluessel, a) {
     welt.zaehler.abschluss++
     return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
   }
+  if (a.aktion === 'anliegen') {
+    welt.zaehler.anliegen++
+    if (!ARTEN.includes(a.was)) return [400, { ok: false, fehler: 'art' }]
+    if (typeof a.text !== 'string' || a.text.trim().length < 2) return [400, { ok: false, fehler: 'text' }]
+    // Dieselbe Kennung zweimal: dieselbe Antwort, aber kein zweiter Vorgang.
+    let eintrag = welt.anliegen.find((x) => x.id === a.id)
+    if (!eintrag) {
+      const service = a.was === 'stoerung' || a.was === 'mangel'
+      eintrag = {
+        id: a.id,
+        art: a.was,
+        text: a.text.trim(),
+        am: new Date().toISOString(),
+        fassung_id: a.fassung ?? null,
+        objekt_id: a.objekt ?? null,
+        ich: true,
+        von: 'Hans Meier',
+        stand: 'offen',
+        nummer: service ? `S-2027-00${welt.anliegen.length + 1}` : null,
+        termin_am: null,
+        rueckmeldung_bis: '2027-01-21',
+        ueberfaellig: false,
+        antwort: null,
+        beantwortet_am: null,
+        beantwortet_von: null,
+      }
+      welt.anliegen.push(eintrag)
+      welt.zaehler.vorgaenge++
+    }
+    return [200, { ok: true, rueckmeldung_bis: eintrag.rueckmeldung_bis, nummer: eintrag.nummer }]
+  }
   return [200, { ok: true, sicht: sicht() }]
+}
+
+/** Für die Tests: Halora beantwortet die neueste Meldung (im CRM macht das die zuständige Person). */
+export function beantworte() {
+  const a = welt.anliegen.at(-1)
+  if (!a) return
+  Object.assign(a, {
+    stand: 'beantwortet',
+    antwort: 'Ja, der Speicher ist im Preis enthalten.',
+    beantwortet_am: new Date().toISOString(),
+    beantwortet_von: 'Loris Pisciotta',
+  })
 }
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich: /zustand (lesen), /zuruecksetzen und /sperren für die Tests. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren und /antworten. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -163,6 +212,7 @@ export function starte() {
       if (req.url === '/zustand') return sende(200, { ...welt, sitzungen: welt.sitzungen.size })
       if (req.url === '/zuruecksetzen') return (zuruecksetzen(), sende(200, { ok: true }))
       if (req.url === '/sperren') return ((welt.gesperrt = true), sende(200, { ok: true }))
+      if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
       if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
       let text = ''
       for await (const teil of req) text += teil

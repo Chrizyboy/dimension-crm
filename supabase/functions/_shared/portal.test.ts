@@ -102,6 +102,34 @@ describe('portalAnfrage', () => {
     expect(mail?.html).not.toMatch(/href=|https?:/)
   })
 
+  it('nimmt eine Meldung nur mit Kennung vom Gerät, bekannter Art und Text in vernünftiger Länge', () => {
+    const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+    const gut = {
+      aktion: 'anliegen',
+      token: TOKEN,
+      id: id.toUpperCase(),
+      was: 'stoerung',
+      text: '  Der Wechselrichter blinkt rot. ',
+    }
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'anliegen',
+      token: TOKEN,
+      id,
+      was: 'stoerung',
+      text: 'Der Wechselrichter blinkt rot.',
+      objekt: null,
+      fassung: null,
+    })
+    expect(portalAnfrage({ ...gut, objekt: id, fassung: id })).toMatchObject({ objekt: id, fassung: id })
+    expect(portalAnfrage({ ...gut, token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: 'x' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, was: 'bestellung' })).toEqual({ art: 'fehler', fehler: 'art' })
+    expect(portalAnfrage({ ...gut, text: ' x ' })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, text: 'a'.repeat(2001) })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, objekt: 'irgendwas' })).toEqual({ art: 'fehler', fehler: 'objekt' })
+    expect(portalAnfrage({ ...gut, fassung: 'irgendwas' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+  })
+
   it('kennt nur die festen Aktionen', () => {
     expect(portalAnfrage({ aktion: 'loeschen' })).toEqual({ art: 'fehler', fehler: 'aktion' })
     expect(portalAnfrage(null)).toEqual({ art: 'fehler', fehler: 'aktion' })

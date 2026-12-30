@@ -956,6 +956,22 @@
         "aktiv": "Zuletzt angemeldet: {{am}}.",
         "gesperrt": "Gesperrt am {{am}}. Grund: {{grund}}"
       },
+      "meldungen": {
+        "titel": "Fragen und Meldungen aus dem Portal",
+        "offen_one": "{{count}} offen",
+        "offen_other": "{{count}} offen",
+        "art": { "frage": "Frage", "nachricht": "Nachricht", "stoerung": "Störung", "mangel": "Mangel" },
+        "stand": { "offen": "offen", "in_arbeit": "in Arbeit", "beantwortet": "beantwortet", "erledigt": "erledigt" },
+        "ueberfaellig": "überfällig",
+        "von": "{{am}} von {{name}}",
+        "zugesagt": "Antwort zugesagt bis {{am}}",
+        "antworten": "Antworten",
+        "antwort": "Antwort an den Kunden",
+        "hinweis": "Die Antwort steht danach im Portal und lässt sich nicht mehr ändern. Der Kunde bekommt eine kurze Mail ohne den Inhalt.",
+        "senden": "Antwort senden",
+        "gesendet": "Antwort steht im Portal",
+        "antwortVon": "Antwort von {{name}} am {{am}}"
+      },
       "was": {
         "eingeladen": "Einladung vorbereitet",
         "gesperrt": "Zugang gesperrt",
@@ -3548,6 +3564,9 @@
     "portal_mail_vergeben": "Mit dieser Mail-Adresse gibt es schon einen Zugang bei einem anderen Kunden.",
     "portal_objekt_unbekannt": "Dieses Gebäude gibt es nicht (mehr).",
     "portal_rolle_unbekannt": "Diese Rolle gibt es nicht.",
+    "portal_anliegen_beantwortet": "Diese Meldung ist schon beantwortet. Eine Antwort lässt sich nicht ändern.",
+    "portal_anliegen_unbekannt": "Diese Meldung gibt es nicht (mehr).",
+    "portal_anliegen_text": "Bitte eine Antwort mit höchstens 4000 Zeichen schreiben.",
     "portal_url_fehlt": "Die Adresse des Kundenportals fehlt in den Einstellungen.",
     "portal_zugang_unbekannt": "Diesen Zugang gibt es nicht (mehr).",
     "team_taetigkeit_unbekannt": "Diese Tätigkeit gibt es nicht (mehr).",

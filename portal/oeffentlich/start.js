@@ -1,6 +1,7 @@
 // Startseite: wo steht mein Vorhaben, wann höre ich wieder von Halora, wer ist zuständig. Alle Angaben kommen
 // fertig aus der Datenbank; die Seite verspricht nichts, was dort nicht steht.
 
+import { anliegenKarte } from './anliegen.js'
 import { h, karte, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
 
@@ -105,6 +106,7 @@ export function zeigeStart(ctx) {
     ...(vorgaenge.length
       ? vorgaenge.map((v, i) => vorhaben(ctx, v, i))
       : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, t.leer))]),
+    anliegenKarte(ctx, { kurz: true }),
     erledigt(
       t,
       (ctx.sicht.erledigt ?? []).filter((e) => e.text),

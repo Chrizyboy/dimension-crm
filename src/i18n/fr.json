@@ -956,6 +956,22 @@
         "aktiv": "Dernière connexion : {{am}}.",
         "gesperrt": "Bloqué le {{am}}. Motif : {{grund}}"
       },
+      "meldungen": {
+        "titel": "Questions et demandes du portail",
+        "offen_one": "{{count}} ouverte",
+        "offen_other": "{{count}} ouvertes",
+        "art": { "frage": "Question", "nachricht": "Message", "stoerung": "Panne", "mangel": "Défaut" },
+        "stand": { "offen": "ouvert", "in_arbeit": "en cours", "beantwortet": "répondu", "erledigt": "terminé" },
+        "ueberfaellig": "en retard",
+        "von": "{{am}} par {{name}}",
+        "zugesagt": "réponse promise jusqu’au {{am}}",
+        "antworten": "Répondre",
+        "antwort": "Réponse au client",
+        "hinweis": "La réponse apparaît ensuite dans le portail et ne peut plus être modifiée. Le client reçoit un court e-mail sans le contenu.",
+        "senden": "Envoyer la réponse",
+        "gesendet": "La réponse est dans le portail",
+        "antwortVon": "Réponse de {{name}} le {{am}}"
+      },
       "was": {
         "eingeladen": "Invitation préparée",
         "gesperrt": "Accès bloqué",
@@ -3548,6 +3564,9 @@
     "portal_mail_vergeben": "Un accès existe déjà avec cette adresse e-mail chez un autre client.",
     "portal_objekt_unbekannt": "Ce bâtiment n’existe pas (plus).",
     "portal_rolle_unbekannt": "Ce rôle n’existe pas.",
+    "portal_anliegen_beantwortet": "Cette demande a déjà une réponse. Une réponse ne peut plus être modifiée.",
+    "portal_anliegen_unbekannt": "Cette demande n’existe pas (ou plus).",
+    "portal_anliegen_text": "Veuillez écrire une réponse de 4000 caractères au maximum.",
     "portal_url_fehlt": "L’adresse du portail client manque dans les réglages.",
     "portal_zugang_unbekannt": "Cet accès n’existe pas (plus).",
     "team_taetigkeit_unbekannt": "Cette activité n’existe pas (plus).",
