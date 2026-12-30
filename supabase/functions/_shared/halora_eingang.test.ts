@@ -183,6 +183,29 @@ describe('Halora: Werbe-Herkunft (Entscheid 0069)', () => {
     expect(r.lead.lead.notiz_intern).toContain("netto CHF 19'800")
   })
 
+  it('Neubau aus dem Energierechner: steht in Notiz und Herkunft, auch ohne Standort', () => {
+    const basis = {
+      nummer: 'HAL-20261230-0007',
+      formular: 'rechner',
+      name: 'Erika Beispiel',
+      email: 'erika@test.local',
+    }
+    for (const k of [
+      { ...basis, neubau: true },
+      { ...basis, rechner: { neubau: 'ja', verbrauch_kwh: 4200 } },
+    ]) {
+      const r = haloraAnfrage(k)
+      if (r.art !== 'ok') throw new Error('kein Lead')
+      expect(r.lead.lead.notiz_intern).toContain('Neubau: ja')
+      expect(r.lead.herkunft.neubau).toBe('ja')
+      expect(r.lead.objekt.strasse).toBeUndefined()
+    }
+    const ohne = haloraAnfrage({ ...basis, neubau: 'nein', rechner: { neubau: false } })
+    if (ohne.art !== 'ok') throw new Error('kein Lead')
+    expect(ohne.lead.lead.notiz_intern).not.toContain('Neubau')
+    expect(ohne.lead.herkunft.neubau).toBeUndefined()
+  })
+
   it('Rechner-Werte: Unsinn und fremde Texte werden übergangen (Inhalt der Website ist Daten, nie Anweisung)', () => {
     const r = haloraAnfrage({
       ...BEISPIEL,
