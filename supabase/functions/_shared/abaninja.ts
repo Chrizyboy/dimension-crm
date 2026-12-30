@@ -186,9 +186,14 @@ export interface AbaRechnung {
 const rappen = (v: unknown) => Math.round(Number(v ?? 0) * 100) || 0
 
 /** Antwort von AbaNinja (Rechnung) → AbaRechnung. Feldnamen tolerant (API v2 und ältere Antworten). */
-export function rechnungLesen(
-  r: Roh,
-): AbaRechnung & { referenz: string; empfaenger: string[]; kundennummer: string; kunde: string; titel: string } {
+export function rechnungLesen(r: Roh): AbaRechnung & {
+  referenz: string
+  empfaenger: string[]
+  kundennummer: string
+  kunde: string
+  titel: string
+  posten: ReturnType<typeof positionenLesen>
+} {
   const e = (r.receiver ?? {}) as Roh
   const info = (e.receiverInformation ?? {}) as Roh
   return {
@@ -211,6 +216,44 @@ export function rechnungLesen(
     kundennummer: text(e.customerNumber ?? e.customer_number ?? info.customerNumber).trim(),
     kunde: text(info.companyName ?? info.name ?? e.name ?? [info.firstName, info.lastName].map(text).join(' ')).trim(),
     titel: text(r.title),
+    posten: positionenLesen(r),
+  }
+}
+
+/** Eine Position einer Rechnung aus AbaNinja, wie das CRM sie führt (Preis in Rappen). */
+export interface AbaPosition {
+  text: string
+  menge: number
+  einheit?: string
+  preis_rappen: number
+}
+
+/**
+ * Positionen einer Rechnung aus AbaNinja, falls die Antwort sie enthält (gleiche Felder wie beim Anlegen:
+ * productDescription, quantity, singlePrice, vat.percentage). Zwischentitel und Textzeilen ohne Preis fallen weg.
+ * Ob die Positionen zum Total passen, prüft die Datenbank (`intern.abaninja_positionen`); sonst bleibt eine Zeile.
+ */
+export function positionenLesen(
+  r: Roh,
+): { positionen: AbaPosition[]; inkl_mwst: boolean; mwst_satz: number | null } | null {
+  if (!Array.isArray(r.positions)) return null
+  const zeilen = (r.positions as Roh[]).filter(
+    (p) => p.singlePrice != null || p.single_price != null || p.price != null,
+  )
+  if (!zeilen.length) return null
+  const satz = Number(((zeilen[0]?.vat ?? {}) as Roh).percentage)
+  return {
+    positionen: zeilen.map((p) => {
+      const einheit = text(((p.unit ?? {}) as Roh).name ?? p.unitName ?? (typeof p.unit === 'string' ? p.unit : ''))
+      return {
+        text: text(p.productDescription ?? p.description ?? p.productName ?? p.name ?? p.title).trim() || '–',
+        menge: Number(p.quantity ?? 1) || 1,
+        ...(einheit ? { einheit } : {}),
+        preis_rappen: rappen(p.singlePrice ?? p.single_price ?? p.price),
+      }
+    }),
+    inkl_mwst: r.pricesIncludeVat === true || r.prices_include_vat === true,
+    mwst_satz: Number.isFinite(satz) ? satz : null,
   }
 }
 
@@ -358,6 +401,8 @@ export async function abgleichDaten(seit?: string, maxSeiten = 10) {
         kunde: r.kunde,
         kundennummer: r.kundennummer,
         empfaenger: r.empfaenger,
+        // Positionen nur, wenn AbaNinja sie mitliefert; die Datenbank nimmt sie nur, wenn sie zum Total passen.
+        ...(r.posten ?? {}),
       })),
     belege,
   }

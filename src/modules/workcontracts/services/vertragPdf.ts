@@ -1,5 +1,4 @@
 import type { PDFFont, PDFImage, PDFPage } from 'pdf-lib'
-import { HALORA_LOGO_PFAD, HALORA_LOGO_RING, HALORA_LOGO_VERHAELTNIS } from '@/lib/haloraLogo'
 import { sicher } from '@/services/zahlteil'
 import type { Teil, VertragInhalt } from '../lib/vertragInhalt'
 
@@ -58,21 +57,18 @@ export async function werkvertragPdf(v: VertragInhalt): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(`${v.titel} ${v.parteien}`))
-  doc.setAuthor(sicher(v.firma))
+  doc.setAuthor('Dimension Solaire')
   const s: Schriften = {
     normal: await doc.embedFont(StandardFonts.Helvetica),
     fett: await doc.embedFont(StandardFonts.HelveticaBold),
   }
   const schwarz = rgb(0, 0, 0)
-  // Mandat Halora: Schriftzug als Vektor (keine Datei nötig). Sonst das Logo der Dimension Solaire als Bild.
   let logo: PDFImage | null = null
-  if (v.marke !== 'halora') {
-    try {
-      const roh = await fetch(`./logo/logo-hell-${v.sprache}.png`).then((x) => (x.ok ? x.arrayBuffer() : null))
-      if (roh) logo = await doc.embedPng(new Uint8Array(roh))
-    } catch {
-      // Ohne Logo bleibt der Vertrag gültig.
-    }
+  try {
+    const roh = await fetch(`./logo/logo-hell-${v.sprache}.png`).then((x) => (x.ok ? x.arrayBuffer() : null))
+    if (roh) logo = await doc.embedPng(new Uint8Array(roh))
+  } catch {
+    // Ohne Logo bleibt der Vertrag gültig.
   }
 
   let seite: PDFPage = doc.addPage([W, H])
@@ -350,23 +346,7 @@ export async function werkvertragPdf(v: VertragInhalt): Promise<Uint8Array> {
 
   // Kopf und Fuss auf jeder Seite
   doc.getPages().forEach((p, i) => {
-    if (v.marke === 'halora') {
-      // Gleiche Stelle wie das Bild-Logo: oben rechts, rechtsbündig am Satzspiegel.
-      const h = 9 * MM
-      const m = h / 28.96
-      const tinte = rgb(0.114, 0.114, 0.122)
-      const x = W - 23 * MM - h * HALORA_LOGO_VERHAELTNIS
-      const y = H - 14 * MM + 6.24 * m
-      p.drawSvgPath(HALORA_LOGO_PFAD, { x, y, scale: m, color: tinte })
-      const mitte = { x: x + HALORA_LOGO_RING.x * m, y: y - HALORA_LOGO_RING.y * m }
-      p.drawCircle({
-        ...mitte,
-        size: HALORA_LOGO_RING.radius * m,
-        borderWidth: HALORA_LOGO_RING.strich * m,
-        borderColor: tinte,
-      })
-      p.drawCircle({ ...mitte, size: HALORA_LOGO_RING.punkt * m, color: rgb(0.91, 0.64, 0.09) })
-    } else if (logo) {
+    if (logo) {
       const h = 14 * MM
       const b = Math.min(79 * MM, (logo.width / logo.height) * h)
       p.drawImage(logo, { x: W - 23 * MM - b, y: H - 11.5 * MM - h, width: b, height: h })
