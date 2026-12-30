@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatChf, formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useEinVorgang } from '@/hooks/useGrossprojektVorgang'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useJetzt } from '../hooks/useJetzt'
 import { useVerkaufEinstellung } from '../hooks/useVerkauf'
@@ -156,6 +157,7 @@ export default function ZuTun({ geschaefte, onOeffnen }: { geschaefte: Geschaeft
   const jetzt = useJetzt()
   const ich = useAnmeldung((z) => z.ich?.id ?? null)
   const einstellung = useVerkaufEinstellung().data ?? VERKAUF_STANDARD
+  const einVorgang = useEinVorgang()
   const habeEigene = ich !== null && geschaefte.some((g) => gehoertZu(g, ich))
   const [nurMeine, setNurMeine] = useState(true)
   const [ergebnis, setErgebnis] = useState<Geschaeft | null>(null)
@@ -166,8 +168,9 @@ export default function ZuTun({ geschaefte, onOeffnen }: { geschaefte: Geschaeft
         geschaefte.filter((g) => gehoertZu(g, meine)),
         jetzt,
         einstellung,
+        einVorgang,
       ),
-    [geschaefte, meine, jetzt, einstellung],
+    [geschaefte, meine, jetzt, einstellung, einVorgang],
   )
   const z = liste.zahlen
   const leer = z.anrufen + z.heute + liste.woche.length === 0

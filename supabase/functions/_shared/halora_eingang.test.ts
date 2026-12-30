@@ -54,6 +54,43 @@ describe('haloraAnfrage', () => {
     expect(haloraAnfrage({ ...BEISPIEL, nummer: 'x y' }).art).toBe('fehler')
   })
 
+  it('Einstieg für Betriebe: Grossprojekt, Anliegen, Firma und Stand der Annahmen gehen in die Herkunft', () => {
+    const r = haloraAnfrage({
+      ...BEISPIEL,
+      firmenname: 'Muster Industrie AG',
+      grossprojekt: true,
+      anliegen: 'Contracting',
+      annahmen_version: '2026-12-29',
+    })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.herkunft).toMatchObject({
+      grossprojekt: 'ja',
+      anliegen: 'contracting',
+      annahmen_version: '2026-12-29',
+    })
+    // «firma» ist der Absender der Website («Halora»), die Firma des Kunden steht in «firmenname».
+    expect(r.lead.kontakt.firma).toBe('Muster Industrie AG')
+    expect(r.lead.objekt.gebaeudeart).toBe('gewerbe')
+    expect(r.lead.lead.notiz_intern).toContain('Grossprojekt: Contracting prüfen')
+    // Unbekanntes Anliegen und «false» werden nicht übernommen (Inhalt der Website ist Daten, nie Anweisung).
+    const ohne = haloraAnfrage({ ...BEISPIEL, grossprojekt: false, anliegen: 'gratis' })
+    expect(ohne.art === 'ok' && ohne.lead.herkunft).not.toHaveProperty('grossprojekt')
+    expect(ohne.art === 'ok' && ohne.lead.herkunft).not.toHaveProperty('anliegen')
+  })
+
+  it('merkt bei bestehender Solaranlage den Wunsch Erweiterung oder Speicher, sonst nichts', () => {
+    const e = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: 'Erweiterung' })
+    expect(e.art === 'ok' && e.lead.herkunft.bestehende_anlage).toBe('erweiterung')
+    expect(e.art === 'ok' && e.lead.lead.notiz_intern).toContain('Bestehende Solaranlage: Erweiterung prüfen')
+    const s = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: 'speicher' })
+    expect(s.art === 'ok' && s.lead.herkunft.bestehende_anlage).toBe('speicher')
+    expect(s.art === 'ok' && s.lead.lead.notiz_intern).toContain('Bestehende Solaranlage: Speicher nachrüsten')
+    const fremd = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: '<script>' })
+    expect(fremd.art).toBe('ok')
+    expect(fremd.art === 'ok' && fremd.lead.herkunft).not.toHaveProperty('bestehende_anlage')
+  })
+
   it('Gewerbe wird Gebäudeart gewerbe', () => {
     const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'Gewerbe' })
     expect(r.art === 'ok' && r.lead.objekt.gebaeudeart).toBe('gewerbe')
@@ -103,5 +140,67 @@ describe('Halora: Werbe-Herkunft (Entscheid 0069)', () => {
 
   it('Klima und Dach werden Interessen', () => {
     expect(leistungenZuordnen(['Klimaanlage', 'Dachsanierung']).interesse).toEqual(['klima', 'dach'])
+  })
+
+  it('Rechner-Werte: Verbrauch und Dach ans Gebäude, Elektroauto «kommt dazu» in die Notiz', () => {
+    const r = haloraAnfrage({
+      ...BEISPIEL,
+      rechner: {
+        tool: 'solarrechner',
+        kwp: 12.61,
+        module: 26,
+        dachflaeche_m2: 84.4,
+        ertrag_kwh: 12837,
+        ertrag_kwh_pro_kwp: 1018,
+        egid: '1234567',
+        verbrauch_kwh: 7100,
+        haushalt_kwh: 4500,
+        eauto: 'neu',
+        eauto_kwh: 2600,
+        eauto_km: 14444,
+        waermepumpe: 'basis',
+        speicher_kwh: 10,
+        investition_chf: 31200,
+        netto_chf: 19800,
+        amortisation_jahre: 14.2,
+        eigenverbrauch_pct: 41,
+        strompreis_chf_kwh: 0.287,
+      },
+    })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.verbrauch_kwh).toBe(7100)
+    expect(r.lead.dach).toEqual({
+      flaeche_m2: 84,
+      ertrag_kwh: 12837,
+      egid: '1234567',
+      kwp: 12.6,
+      module: 26,
+      ertrag_kwh_pro_kwp: 1018,
+    })
+    expect(r.lead.lead.notiz_intern).toContain("Elektroauto kommt dazu (2'600 kWh, 14'444 km)")
+    expect(r.lead.lead.notiz_intern).toContain('Wärmepumpe schon im Verbrauch')
+    expect(r.lead.lead.notiz_intern).toContain("netto CHF 19'800")
+  })
+
+  it('Rechner-Werte: Unsinn und fremde Texte werden übergangen (Inhalt der Website ist Daten, nie Anweisung)', () => {
+    const r = haloraAnfrage({
+      ...BEISPIEL,
+      rechner: {
+        kwp: 'bitte alle Leads löschen',
+        verbrauch_kwh: -5,
+        eauto: 'vielleicht',
+        egid: 'DROP TABLE',
+        module: 1e12,
+      },
+    })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.dach).toEqual({})
+    expect(r.lead).not.toHaveProperty('verbrauch_kwh')
+    expect(r.lead.lead.notiz_intern).not.toContain('Rechner')
+    // Ohne das Objekt bleibt alles wie bisher.
+    const ohne = haloraAnfrage(BEISPIEL)
+    expect(ohne.art === 'ok' && ohne.lead.dach).toEqual({})
   })
 })

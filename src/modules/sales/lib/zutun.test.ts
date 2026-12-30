@@ -23,6 +23,20 @@ describe('zuTun', () => {
     expect(r.zahlen.zuSpaet).toBe(1)
   })
 
+  it('lässt eigene Grossprojekt-Funde aus der Uhr, wenn sie als ein Vorgang im Grossprojekt laufen', () => {
+    const lead = testGeschaeft({ eingangZeit: '2026-11-02T08:30:00Z', eingangAm: '2026-11-02', quelle: 'grossprojekt' })
+    const web = testGeschaeft({
+      id: 'web',
+      eingangZeit: '2026-11-02T08:30:00Z',
+      eingangAm: '2026-11-02',
+      quelle: 'website',
+    })
+    expect(zuTun([lead, web], jetzt, VERKAUF_STANDARD).zahlen.anrufen).toBe(2)
+    const r = zuTun([lead, web], jetzt, VERKAUF_STANDARD, true)
+    expect(r.jetzt.map((x) => x.g.id)).toEqual(['web'])
+    expect(r.zahlen.anrufen).toBe(1)
+  })
+
   it('lässt übernommene Leads aus der Uhr', () => {
     const r = zuTun(
       [testGeschaeft({ eingangZeit: '2026-01-01T08:00:00Z', eingangAm: '2026-01-01', uebernommen: true })],

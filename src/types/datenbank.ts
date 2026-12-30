@@ -5933,6 +5933,7 @@ export type Database = {
           recherche_stand: string | null
           rechnung: NonNullable<Json>
           schaetzung: NonNullable<Json>
+          schritt_gemeldet_am: string | null
           sprache: string
           stand: string
           standort_id: string | null
@@ -6012,6 +6013,7 @@ export type Database = {
           recherche_stand?: string | null
           rechnung?: NonNullable<Json>
           schaetzung?: NonNullable<Json>
+          schritt_gemeldet_am?: string | null
           sprache?: string
           stand?: string
           standort_id?: string | null
@@ -6090,6 +6092,7 @@ export type Database = {
           recherche_stand?: string | null
           rechnung?: NonNullable<Json>
           schaetzung?: NonNullable<Json>
+          schritt_gemeldet_am?: string | null
           sprache?: string
           stand?: string
           standort_id?: string | null

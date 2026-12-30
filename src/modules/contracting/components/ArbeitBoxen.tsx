@@ -7,8 +7,8 @@ import { Input } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
-import { useRegeln } from '../hooks/useGrossprojekte'
-import { heuteIso, ueberfaellig } from '../lib/pipeline'
+import { useAutomatik, useRegeln } from '../hooks/useGrossprojekte'
+import { heuteIso, inArbeit, ueberfaellig } from '../lib/pipeline'
 import { akteSetzen } from '../services/grossprojekte'
 import type { Grossprojekt, YouderaStand } from '../types'
 import { Box, Zeile } from './Box'
@@ -16,7 +16,8 @@ import { DossierSenden } from './Versand'
 
 /**
  * Nächster Schritt mit Datum: Jedes offene Grossprojekt hat genau einen, damit nichts liegen bleibt. Rot, wenn das
- * Datum vorbei ist. Speichern schreibt ihn auch in den Verlauf.
+ * Datum vorbei ist. Speichern schreibt ihn auch in den Verlauf. Wo der Ablauf von Entscheid 0073 gilt, lässt sich
+ * der Schritt eines Projekts in Arbeit nur ersetzen, nicht leeren, und er braucht ein Datum.
  */
 export function SchrittBox({ g }: { g: Grossprojekt }) {
   const { t } = useTranslation()
@@ -25,6 +26,8 @@ export function SchrittBox({ g }: { g: Grossprojekt }) {
   const [am, setAm] = useState(g.naechster_schritt_am ?? '')
   const geaendert = text.trim() !== (g.naechster_schritt ?? '') || am !== (g.naechster_schritt_am ?? '')
   const spaet = ueberfaellig(g, heuteIso())
+  const pflicht = useAutomatik() && inArbeit(g)
+  const unvollstaendig = pflicht && (!text.trim() || !am)
   return (
     <Box
       titel={t('grossprojekte.projekt.schritt')}
@@ -33,6 +36,8 @@ export function SchrittBox({ g }: { g: Grossprojekt }) {
           <Badge ton={spaet ? 'kritisch' : 'neutral'}>
             {spaet ? t('grossprojekte.projekt.ueberfaellig') : formatDatum(g.naechster_schritt_am)}
           </Badge>
+        ) : pflicht && !g.naechster_schritt ? (
+          <Badge ton="warnung">{t('grossprojekte.pipeline.ohneSchritt')}</Badge>
         ) : null
       }
     >
@@ -54,7 +59,7 @@ export function SchrittBox({ g }: { g: Grossprojekt }) {
           }}
         />
         <Button
-          disabled={!geaendert}
+          disabled={!geaendert || unvollstaendig}
           laedt={laeuft}
           onClick={() =>
             void aus(
@@ -69,6 +74,7 @@ export function SchrittBox({ g }: { g: Grossprojekt }) {
           {t('allgemein.speichern')}
         </Button>
       </div>
+      {unvollstaendig && <p className="text-muted-foreground text-xs">{t('grossprojekte.projekt.schrittPflicht')}</p>}
     </Box>
   )
 }
@@ -126,6 +132,7 @@ export function YouderaBox({ g }: { g: Grossprojekt }) {
   }
   const zahl = (s: string) => (s === '' ? undefined : Number(s))
   const geaendert = JSON.stringify(y) !== JSON.stringify(g.youdera)
+  const wartet = !!y.antwort_bis && !y.angebot_am
   return (
     <Box
       titel="Youdera"
@@ -149,6 +156,13 @@ export function YouderaBox({ g }: { g: Grossprojekt }) {
             />
           </span>
         </Zeile>
+        {wartet && (
+          <Zeile label={t('grossprojekte.projekt.youdera.antwortBis')}>
+            <Badge ton={(y.antwort_bis ?? '') < heuteIso() ? 'kritisch' : 'neutral'}>
+              {formatDatum(y.antwort_bis ?? '')}
+            </Badge>
+          </Zeile>
+        )}
         <Zeile label={t('grossprojekte.projekt.youdera.angebotAm')}>
           <Input
             type="date"

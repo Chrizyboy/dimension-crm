@@ -113,6 +113,8 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 29.12.2026: Bei Anfragen über den Rechner von halora.ch stehen die Werte des Kunden in der Notiz des Leads: Anlage, Verbrauch, ob Wärmepumpe oder Elektroauto «dazukommt», und das Ergebnis als Richtwert. Verbrauch und Dach stehen zudem am Gebäude.
+- 29.12.2026: Gehört ein Lead zu einem Grossprojekt, steht das oben in der Lead-Akte mit **Grossprojekt öffnen**. Im Mandat Halora stehen solche Leads nicht mehr unter «Jetzt anrufen»: der nächste Schritt wird im Grossprojekt geführt.
 - 29.12.2026: Die Aufgabe «Erstkontakt innert 24 h» ist von selbst erledigt, sobald der erste Anruf, die erste Mail oder SMS erfasst ist. Nach «nicht erreicht» entsteht der SMS-Entwurf nur noch bei einer Handynummer, nicht bei einer Schweizer Festnetznummer. Im Mandat Halora fehlt beim Standort der Knopf **Bulle**, und die SMS nennt Halora Energie.
 - 27.12.2026: Gewählte Leads lassen sich unten in der Leiste mit **In den Papierkorb** auf einmal löschen, mit Rückfrage und **Rückgängig**.
 - 16.12.2026: In der Lead-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.

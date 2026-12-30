@@ -21,7 +21,8 @@ export interface MailVorschlag {
 
 /**
  * Mail mit einem PDF der Akte: zuerst ansehen, dann senden. «Senden» ist die Freigabe (Regel 6), die Mail geht über
- * den Ausgangskorb aus dem eigenen Postfach. Ein Hinweis (z. B. fehlendes Einverständnis) steht oben.
+ * den Ausgangskorb aus dem eigenen Postfach. Ein Hinweis (z. B. fehlendes Einverständnis) steht oben; mit `gesperrt`
+ * bleibt «Senden» aus, bis das Fehlende da ist.
  */
 export function MailPdfDialog({
   g,
@@ -29,6 +30,7 @@ export function MailPdfDialog({
   vorschlag,
   erzeuge,
   hinweis,
+  gesperrt,
   onGesendet,
   onSchliessen,
 }: {
@@ -37,6 +39,8 @@ export function MailPdfDialog({
   vorschlag: MailVorschlag
   erzeuge: () => Promise<Uint8Array>
   hinweis?: string | undefined
+  /** Senden nicht möglich (der Hinweis sagt, was fehlt); ansehen geht weiter. */
+  gesperrt?: boolean | undefined
   onGesendet?: () => Promise<unknown>
   onSchliessen: () => void
 }) {
@@ -118,7 +122,11 @@ export function MailPdfDialog({
               <FileText />
               {t('grossprojekte.mail.ansehen')}
             </Button>
-            <Button laedt={laeuft} disabled={!m.an.trim() || !m.betreff.trim()} onClick={() => void senden()}>
+            <Button
+              laedt={laeuft}
+              disabled={gesperrt === true || !m.an.trim() || !m.betreff.trim()}
+              onClick={() => void senden()}
+            >
               <Send />
               {t('grossprojekte.mail.senden')}
             </Button>

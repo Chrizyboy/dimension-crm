@@ -38,6 +38,7 @@ import { AutomatischGeplant } from '@/components/shared/automatik/AutomatischGep
 import { KiKnopf } from '@/components/shared/ki/KiKnopf'
 import { KiLeadBewertung } from '@/components/shared/ki/KiLeadBewertung'
 import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
+import { GrossprojektHinweis } from './GrossprojektHinweis'
 import { LeadAngaben } from './LeadAngaben'
 import { OutlookTermin } from './OutlookTermin'
 import { besichtigungStand, type Besichtigung } from '../lib/besichtigung'
@@ -125,6 +126,7 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
       <header className="flex flex-col gap-3">
         {zurueck}
         <Auftragskette art="lead" id={g.id} />
+        <GrossprojektHinweis leadId={g.verkaufschanceId ?? null} />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1.5">
             <h1 className="text-xl font-semibold text-balance">
