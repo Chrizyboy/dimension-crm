@@ -975,7 +975,29 @@
       "dokument": {
         "offerte": "Offerte",
         "werkvertrag": "Werkvertrag"
-      }
+      },
+      "vorhaben": "Ihre Vorhaben",
+      "keineVorhaben": "Noch kein Vorhaben sichtbar.",
+      "vorhabenOhneTitel": "Ihr Vorhaben",
+      "stationVon": "Station {{n}} von 6: {{name}}",
+      "allesErledigt": "Alle sechs Stationen erledigt",
+      "station": {
+        "0": "Beratung",
+        "1": "Offerte",
+        "2": "Vertrag",
+        "3": "Vorbereitung",
+        "4": "Montage",
+        "5": "Übergabe"
+      },
+      "rueck": {
+        "treffen": "Wir sehen uns am {{datum}}",
+        "melden": "Wir melden uns am {{datum}}",
+        "spaetestens": "Wir melden uns spätestens am {{datum}}",
+        "montage": "Montage ab {{datum}}",
+        "ueberfaellig": "Rückmeldung überfällig seit {{datum}}"
+      },
+      "zustaendig": "Zuständig: {{name}}",
+      "ohneZustaendig": "Niemand zuständig eingetragen"
     },
     "betreuung": {
       "titel": "Betreuung und Rechnung",

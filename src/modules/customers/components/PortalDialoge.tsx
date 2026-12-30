@@ -12,6 +12,7 @@ import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { ladePortalProtokoll, ladePortalVorschau, portalSperren } from '../services/portal'
+import { PortalVorhaben } from './PortalVorhaben'
 
 interface DialogProps {
   zugangId: string
@@ -88,6 +89,7 @@ export function PortalVorschauDialog({ zugangId, onSchliessen }: DialogProps) {
                 : t('kundenseite.portal.ohneAnsprechperson')}
             </p>
           </div>
+          <PortalVorhaben vorgaenge={s.vorgaenge ?? []} />
           <section className="flex flex-col gap-2">
             <h3 className="font-semibold">{t('kundenseite.portal.gebaeude')}</h3>
             {s.gebaeude.length === 0 && <p className="text-muted-foreground">{t('kundenseite.portal.keinGebaeude')}</p>}

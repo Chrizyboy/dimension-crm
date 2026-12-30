@@ -52,7 +52,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 
 1. Kundenakte öffnen, rechts im Abschnitt **Kundenportal** auf **Ins Portal einladen**. Der Kunde braucht eine Mail-Adresse.
 2. Die Einladung liegt im Ausgangskorb und geht erst mit der Freigabe hinaus. Bis dahin steht **Einladung wartet auf Freigabe**.
-3. **So sieht es der Kunde** zeigt, was der Kunde nach der Anmeldung sieht: seine Gebäude, seine Ansprechperson und was schon erledigt ist.
+3. **So sieht es der Kunde** zeigt, was der Kunde nach der Anmeldung sieht: unter **Ihre Vorhaben** die Station (Beratung, Offerte, Vertrag, Vorbereitung, Montage, Übergabe), den Satz dazu, wann wir uns sehen oder melden und wer zuständig ist; dazu seine Gebäude, seine Dokumente und was schon erledigt ist. Steht dort **Rückmeldung überfällig**, sieht das auch der Kunde: bitte gleich melden.
 4. **Zugang sperren** meldet den Kunden sofort ab, zum Beispiel nach einem Hausverkauf. Der Grund ist Pflicht. **Wieder freigeben** hebt die Sperre auf.
 5. **Protokoll** zeigt, wer wann eingeladen, gesperrt oder sich angemeldet hat.
 
@@ -70,6 +70,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 - Mails aus Outlook mit dem Kunden landen in der Zeitachse.
 - Der Stand des Kunden folgt seinem weitesten Geschäft (Lead, Offeriert, In Bau, Verbaut …).
 - Kundenportal (Halora, sobald eingeschaltet): Termin, Offerte, Werkvertrag, Gesuch bei der Gemeinde, Anmeldung beim Netzbetreiber, Material, Montage und Inbetriebnahme erscheinen beim Kunden von selbst unter **Bisher erledigt**, sobald der Schritt in Halora Work erledigt ist. Wird ein Schritt zurückgenommen, verschwindet auch der Satz.
+- Kundenportal: Die Station unter **Ihre Vorhaben** folgt dem Stand in Halora Work (Termin, Offerte, Werkvertrag, Bautermin, Inbetriebnahme). Solange die Offerte in Arbeit ist, sagt das Portal «Wir melden uns spätestens am …»: das ist der Termin plus unser Ziel von fünf Arbeitstagen für die Offerte. Nach dem Senden gilt das nächste Nachfassen, vor der Montage der Baubeginn.
 
 ## Regeln {#regeln}
 
@@ -94,6 +95,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: **So sieht es der Kunde** zeigt **Ihre Vorhaben** mit Station, Rückmeldetag und zuständiger Person.
 - 30.12.2026: Abschnitt **Kundenportal** in der Kundenakte (Halora, sobald das Portal eingeschaltet ist): **Ins Portal einladen**, **So sieht es der Kunde**, **Zugang sperren** und **Protokoll**. Die Einladung geht über den Ausgangskorb.
 - 29.12.2026: In der Zeitachse steht **Mail gesendet** nur noch, wenn die Mail wirklich draussen ist. Was im Ausgangskorb liegt, heisst **Mail wartet auf Freigabe** oder **Mail freigegeben, noch nicht gesendet**; Verworfenes erscheint nicht.
 - 16.12.2026: In der Kundenakte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.

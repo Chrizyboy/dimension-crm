@@ -975,7 +975,29 @@
       "dokument": {
         "offerte": "Offre",
         "werkvertrag": "Contrat d’entreprise"
-      }
+      },
+      "vorhaben": "Vos projets",
+      "keineVorhaben": "Aucun projet visible pour l’instant.",
+      "vorhabenOhneTitel": "Votre projet",
+      "stationVon": "Étape {{n}} sur 6 : {{name}}",
+      "allesErledigt": "Les six étapes sont terminées",
+      "station": {
+        "0": "Conseil",
+        "1": "Offre",
+        "2": "Contrat",
+        "3": "Préparation",
+        "4": "Montage",
+        "5": "Remise"
+      },
+      "rueck": {
+        "treffen": "Rendez-vous le {{datum}}",
+        "melden": "Nous vous contactons le {{datum}}",
+        "spaetestens": "Nous vous contactons au plus tard le {{datum}}",
+        "montage": "Montage dès le {{datum}}",
+        "ueberfaellig": "Réponse en retard depuis le {{datum}}"
+      },
+      "zustaendig": "Responsable : {{name}}",
+      "ohneZustaendig": "Aucun responsable saisi"
     },
     "betreuung": {
       "titel": "Suivi et facturation",

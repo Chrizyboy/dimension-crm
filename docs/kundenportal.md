@@ -16,15 +16,15 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 4 KB.
 
-| `aktion`            | Felder                                                          | Antwort                                                                                                                  |
-| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `code`              | `email`                                                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                |
-| `anmelden`          | `email`, `code` (sechs Ziffern)                                 | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                 |
-| `sicht`             | `token`                                                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[] } }` oder 401 `sitzung`  |
-| `abmelden`          | `token`                                                         | `{ "ok": true }`                                                                                                         |
-| `dokument`          | `token`, `fassung` (UUID)                                       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                             |
-| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`) | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`) |
-| `unterschreiben`    | `token`, `fassung`, `code`                                      | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                |
+| `aktion`            | Felder                                                          | Antwort                                                                                                                              |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `code`              | `email`                                                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                            |
+| `anmelden`          | `email`, `code` (sechs Ziffern)                                 | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                             |
+| `sicht`             | `token`                                                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[] } }` oder 401 `sitzung` |
+| `abmelden`          | `token`                                                         | `{ "ok": true }`                                                                                                                     |
+| `dokument`          | `token`, `fassung` (UUID)                                       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                         |
+| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`) | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)             |
+| `unterschreiben`    | `token`, `fassung`, `code`                                      | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                            |
 
 Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
@@ -106,6 +106,44 @@ darin unterschreibt.
 
 Noch offen: Beleg als PDF für den Kunden, Erfassen der Papierunterschrift mit Foto, Widerrufs-Zustände, Offerte im
 Portal annehmen. Vor dem Einschalten: die sechs Punkte für den Anwalt (`portal-konzept-werkvertrag`).
+
+## Startseite: wo steht mein Vorhaben
+
+Migration `…_portal_startseite`: `intern.portal_vorgaenge_fuer(zugang)` rechnet je Vorhaben (Anfrage mit bester
+Offerte, Werkvertrag, Projekt, Anlage; dazu Projekte ohne Anfrage) den Stand. `portal_sicht` und `portal_vorschau`
+geben ihn als `vorgaenge[]` mit, beide über `intern.portal_sicht_ganz`.
+
+| Feld           | Inhalt                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------- |
+| `station`      | 0 Beratung, 1 Offerte, 2 Vertrag, 3 Vorbereitung, 4 Montage, 5 Übergabe; 6 = alles erledigt              |
+| `phase`        | siehe unten                                                                                              |
+| `satz`         | Wortlaut aus `einstellungen.portal.phasen.<phase>.<sprache>` (ohne Datum)                                |
+| `rueckmeldung` | `{ art: treffen, melden oder montage, am, spaetestens?, ueberfaellig? }` oder `null`                     |
+| `zustaendig`   | `{ name }`: Projektleitung, sonst Betreuung des Kunden, sonst wer die Anfrage führt, sonst wer offeriert |
+| `titel`        | Titel des Projekts, sonst der Offerte, sonst das Interesse der Anfrage (Auswahlliste `interesse`)        |
+
+| Phase               | Wann                                                                         | Rückmeldung                                               |
+| ------------------- | ---------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `anfrage`           | Anfrage ohne Termin                                                          | keine                                                     |
+| `termin_vereinbart` | `termin_am` in der Zukunft                                                   | `treffen` am Termin                                       |
+| `offerte_in_arbeit` | Stufe `zur_offerte`, Offerte in Arbeit oder Termin vorbei                    | `melden`, spätestens Termin + `offerten.ziel_arbeitstage` |
+| `offerte_gesendet`  | Offerte `offeriert`, nicht fürs Portal freigegeben                           | `melden` am `nachfassen_am` (wenn künftig)                |
+| `offerte_bereit`    | Offerte `offeriert` und gültige Fassung im Portal                            | wie oben                                                  |
+| `vertrag_in_arbeit` | Offerte angenommen oder Auftrag angelegt                                     | keine                                                     |
+| `vertrag_bereit`    | gültige Fassung des Werkvertrags im Portal                                   | keine                                                     |
+| `vorbereitung`      | Werkvertrag `unterschrieben` (ohne Werkvertrag: `projekte.unterzeichnet_am`) | keine                                                     |
+| `montage_geplant`   | `bau_status` `terminiert`, Baubeginn in der Zukunft                          | `montage` am Baubeginn                                    |
+| `montage`           | `terminiert`, Baubeginn erreicht                                             | keine                                                     |
+| `abnahme`           | `bau_status` `ibn`                                                           | keine                                                     |
+| `in_betrieb`        | `anlagen.ibn_am` gesetzt oder `bau_status` `fertig`                          | keine                                                     |
+
+- Das Portal verspricht nur Daten, die im CRM stehen. Der Tag für die Offerte ist eine Zusage: abschaltbar über
+  `einstellungen.portal.rueckmeldung.offerte`. Ist er vorbei, steht `ueberfaellig: true` und das Portal sagt das
+  ehrlich, statt ein altes Datum zu zeigen.
+- Nicht sichtbar: verlorene Offerten, Anfragen «kein Interesse», Vorhaben an Gebäuden ohne gültige Rolle des Zugangs.
+  Nie Beträge: die stehen nur im freigegebenen Dokument.
+- Gibt es einen Werkvertrag, zählt für «bestätigt» nur sein Stand, nicht `projekte.unterzeichnet_am` (das setzt
+  `auftrag_erstellen` schon beim Anlegen).
 
 ## Regeln
 

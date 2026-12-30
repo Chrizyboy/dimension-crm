@@ -13,6 +13,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Was im Portal unter «Bisher erledigt» steht, füllt sich von selbst aus Halora Work (Termin, Offerte, Werkvertrag, Gesuche, Material, Montage, Inbetriebnahme).
 - Offerte und Werkvertrag lassen sich in ihrer Akte «Fürs Portal freigeben»: Jede Freigabe ist eine feste Fassung, die sich nur zurückziehen lässt. Auch das erscheint erst mit eingeschaltetem Portal.
 - Vorbereitet und noch ausgeschaltet: Der Kunde kann den Werkvertrag im Portal mit einem Code per SMS verbindlich bestätigen. Die Vertrags-Akte zeigt dann, wer unterzeichnet hat.
+- «So sieht es der Kunde» zeigt neu «Ihre Vorhaben»: an welcher der sechs Stationen jedes Vorhaben steht, den Satz dazu, wann wir uns sehen oder melden und wer zuständig ist. Halora Work rechnet das aus Anfrage, Offerte, Werkvertrag und Projekt.
 
 ## 1.3.51
 

@@ -79,3 +79,17 @@ Schalter und ist aus, bis die rechtlichen Punkte (Schriftform-Vorbehalt in den A
 sind. Die Offerte wird im Portal vorerst nur gezeigt; annehmen bleibt beim Werkvertrag, weil «Angenommen» im CRM
 weitere Abläufe auslöst. Verworfen: der Abschluss schon bei der ersten von mehreren Unterschriften und ein Code, der
 für jede Fassung gilt.
+
+## Nachtrag 30.12.2026: Startseite aus dem CRM gerechnet
+
+- Wo ein Vorhaben steht, rechnet eine Stelle in der Datenbank (`intern.portal_vorgaenge_fuer`), nicht die Portal-App
+  und nicht der Verlauf «Bisher erledigt». So zeigen Portal und «So sieht es der Kunde» immer dasselbe, und ein
+  zurückgenommener Schritt im CRM stellt auch die Startseite zurück.
+- Sechs Stationen für alle Gewerke (Beratung, Offerte, Vertrag, Vorbereitung, Montage, Übergabe). Der feinere Fahrplan
+  je Gewerk folgt mit Stufe 2.
+- Wortlaut der Sätze als Daten in `einstellungen.portal.phasen` (Deutsch und Französisch), nie mit garantierten
+  Prozentwerten oder Zusagen, die das CRM nicht kennt.
+- Rückmeldetag: nur aus Daten des CRM (Termin, nächstes Nachfassen, Baubeginn). Der Tag für die Offerte
+  (Termin + `offerten.ziel_arbeitstage`) ist ein Versprechen an den Kunden und darum abschaltbar; überfällig wird
+  ehrlich gesagt.
+- Zuständig ist für den Kunden die Person, die er kennt: Projektleitung im Auftrag, davor die Betreuung des Kunden.

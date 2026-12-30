@@ -52,7 +52,7 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 
 1. Ouvrir la fiche client, à droite dans la section **Portail client**, cliquer sur **Inviter au portail**. Le client doit avoir une adresse e-mail.
 2. L’invitation est dans la corbeille d’envoi et ne part qu’après validation. D’ici là s’affiche **Invitation en attente de validation**.
-3. **Ce que voit le client** montre ce que le client voit après la connexion : ses bâtiments, son interlocuteur et ce qui est déjà fait.
+3. **Ce que voit le client** montre ce que le client voit après la connexion : sous **Vos projets** l’étape (conseil, offre, contrat, préparation, montage, remise), la phrase correspondante, la date à laquelle nous nous voyons ou le contactons et le responsable ; en plus ses bâtiments, ses documents et ce qui est déjà fait. Si **Réponse en retard** s’affiche, le client le voit aussi : merci de le contacter tout de suite.
 4. **Bloquer l’accès** déconnecte le client tout de suite, par exemple après la vente de la maison. Le motif est obligatoire. **Rétablir l’accès** lève le blocage.
 5. **Journal** montre qui a invité, bloqué ou s’est connecté, et quand.
 
@@ -70,6 +70,7 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 - Les e-mails Outlook avec le client arrivent dans la chronologie.
 - Le statut du client suit son affaire la plus avancée (lead, offre envoyée, chantier, construit …).
 - Portail client (Halora, dès qu’il est activé) : rendez-vous, offre, contrat d’entreprise, demande à la commune, annonce au gestionnaire de réseau, matériel, montage et mise en service apparaissent d’eux-mêmes chez le client sous **Déjà fait**, dès que l’étape est terminée dans Halora Work. Si une étape est annulée, la phrase disparaît aussi.
+- Portail client : l’étape sous **Vos projets** suit l’état dans Halora Work (rendez-vous, offre, contrat d’entreprise, date du chantier, mise en service). Tant que l’offre est en préparation, le portail dit « Nous vous contactons au plus tard le … » : c’est le rendez-vous plus notre objectif de cinq jours ouvrables pour l’offre. Après l’envoi, c’est la prochaine relance qui compte, avant le montage le début du chantier.
 
 ## Règles {#regeln}
 
@@ -94,6 +95,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : **Ce que voit le client** montre **Vos projets** avec l’étape, la date de réponse et le responsable.
 - 30.12.2026 : Section **Portail client** dans la fiche client (Halora, dès que le portail est activé) : **Inviter au portail**, **Ce que voit le client**, **Bloquer l’accès** et **Journal**. L’invitation passe par la corbeille d’envoi.
 - 29.12.2026 : Dans la chronologie, **E-mail envoyé** n’apparaît que si l’e-mail est vraiment parti. Ce qui attend dans la corbeille d’envoi s’appelle **E-mail en attente de validation** ou **E-mail validé, pas encore envoyé** ; ce qui a été rejeté n’apparaît pas.
 - 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.

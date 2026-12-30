@@ -58,6 +58,24 @@ export interface PortalSicht {
     annahme_bis: string | null
     offen: boolean
   }[]
+  /**
+   * Die Vorhaben mit ihrem Stand für die Startseite: `station` 0 bis 5 ist die laufende Station, 6 heisst alles
+   * erledigt. `rueckmeldung` sagt, wann wir uns sehen oder melden; `ueberfaellig`, wenn der zugesagte Tag vorbei ist.
+   */
+  vorgaenge?: {
+    id: string
+    titel: string | null
+    station: number
+    phase: string
+    satz: string | null
+    rueckmeldung: {
+      art: 'treffen' | 'melden' | 'montage'
+      am: string
+      spaetestens?: boolean
+      ueberfaellig?: boolean
+    } | null
+    zustaendig: { name: string } | null
+  }[]
 }
 
 /** Eine Zeile des Protokolls: wer hat wann was mit dem Zugang gemacht. */
