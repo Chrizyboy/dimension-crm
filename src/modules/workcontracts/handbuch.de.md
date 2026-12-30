@@ -46,6 +46,15 @@ Der Abschnitt **Kundenportal** in der Vertrags-Akte erscheint erst, wenn das Por
 1. Nur beim Werkvertrag (eine Auftragsbestätigung unterschreibt der Kunde nicht). Kommt der Vertrag unterschrieben zurück: **Unterschrieben**, Datum eintragen, unterschriebenes PDF anhängen.
 2. Das Projekt geht damit in die Bauplanung, siehe [Projekte & Montage](kapitel:projects).
 
+### Unterschrift im Kundenportal (Halora)
+
+Ist die Unterschrift im Portal eingeschaltet, bestätigt der Kunde den freigegebenen Werkvertrag selbst: Er hakt zwei Erklärungen an, erhält einen Code per SMS und schliesst damit verbindlich ab.
+
+- Im Abschnitt **Kundenportal** steht je Person **Unterschrift offen** oder **unterzeichnet am … (im Portal)**.
+- Haben alle unterzeichnet, steht der Vertrag von selbst auf **Unterschrieben**, du bekommst eine Meldung in der Glocke.
+- Unterschreibt der Kunde lieber auf Papier, hältst du das wie bisher mit **Unterschrieben** fest. Im Portal steht dann «auf Papier».
+- Müssen zwei Personen unterschreiben (zum Beispiel ein Ehepaar), braucht jede einen eigenen Zugang zum Portal.
+
 ### Auftrag ändern oder stornieren
 
 1. Vor der Unterschrift: **Auftrag ändern** und neu erstellen.
@@ -65,6 +74,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 
 - Der Zahlungsplan erzeugt später die Rechnungen der Raten im Kapitel [Rechnungen](kapitel:invoices).
 - Text, Unterzeichner und Telefon je Sprache kommen aus den Einstellungen.
+- Kundenportal (Halora, sobald die Unterschrift eingeschaltet ist): Haben alle im Portal unterzeichnet, setzt Halora Work den Vertrag auf **Unterschrieben**, schreibt es in den Verlauf des Kunden und meldet es in der Glocke.
 
 ## Regeln {#regeln}
 
@@ -73,6 +83,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
 - Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
+- Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
 
 ## Häufige Fragen {#fragen}
 
@@ -90,6 +101,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 30.12.2026: Unterschrift im Kundenportal (Halora, eigener Schalter, noch aus): Der Kunde bestätigt den freigegebenen Werkvertrag mit einem Code. Die Vertrags-Akte zeigt im Abschnitt **Kundenportal**, wer unterzeichnet hat und wer noch offen ist.
 - 30.12.2026: Abschnitt **Kundenportal** in der Vertrags-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben** hält den Vertrag als feste Fassung fest, **Zurückziehen** nimmt ihn wieder heraus.
 - 29.12.2026: Im Mandat Halora ist Halora Energie die Vertragspartnerin neuer Aufträge (bisher die Firma des Standorts Muri, im Dokument fehlten darum die Firmenangaben). Bereits versandte und unterschriebene Verträge bleiben unverändert.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

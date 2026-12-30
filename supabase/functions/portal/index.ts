@@ -5,12 +5,20 @@
 // Das Mandat folgt aus dem Schlüssel (Start: nur Halora), nie aus dem Inhalt (Entscheid 0068).
 // Alle Regeln (Code, Versuche, Bremse, Sperre, was jemand sieht) stehen in der Datenbank (portal_*).
 // Der Anmeldecode geht sofort per Mail hinaus, ohne Ausgangskorb: er hat keinen Inhalt zum Freigeben und ist nach
-// zehn Minuten wertlos. Die Einladung dagegen wartet wie alles andere auf die Freigabe.
+// zehn Minuten wertlos. Dasselbe gilt für den Bestätigungscode der Unterschrift (SMS als zweiter Weg). Die Einladung dagegen wartet wie alles andere auf die Freigabe.
 
 import { antwort, CORS, fehlerAntwort } from '../_shared/antwort.ts'
 import { dienst } from '../_shared/datenbank.ts'
 import { sendeAlsApp } from '../_shared/graph_app.ts'
-import { baueCodeMail, portalAnfrage, type CodeAuftrag } from '../_shared/portal.ts'
+import { smsSenden } from '../_shared/aspsms.ts'
+import {
+  baueCodeMail,
+  baueUnterschriftMail,
+  baueUnterschriftSms,
+  portalAnfrage,
+  type CodeAuftrag,
+  type UnterschriftAuftrag,
+} from '../_shared/portal.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
 import { env, gleich } from '../_shared/umgebung.ts'
 
@@ -63,11 +71,44 @@ Deno.serve(async (req) => {
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('portal', d.pfad, 60) })
     }
+    if (a.art === 'unterschrift_code') {
+      // Schritt 2: beide Erklärungen sind angehakt, der Bestätigungscode geht über den zweiten Weg (SMS) hinaus.
+      const auftrag = await dienst.rpc<UnterschriftAuftrag>('portal_unterschrift_code', {
+        p_token: a.token,
+        p_fassung: a.fassung,
+        p_erklaerungen: { zustimmung: a.zustimmung, berechtigung: a.berechtigung },
+      })
+      if (!auftrag.senden) return antwort(409, { ok: false, fehler: auftrag.grund ?? 'nicht_moeglich' })
+      const sms = baueUnterschriftSms(auftrag)
+      const mail = baueUnterschriftMail(auftrag)
+      try {
+        if (sms) await smsSenden(sms.an, sms.text, sms.absender)
+        else if (!mail || !(await sendeAlsApp(absender, mail))) throw new Error('versand')
+      } catch {
+        // Nur die Art des Fehlers protokollieren, nie Nummer, Adresse oder Code. Nie von selbst nochmals senden.
+        console.error('portal: Versand des Bestätigungscodes gescheitert')
+        return antwort(502, { ok: false, fehler: 'versand' })
+      }
+      return antwort(200, { ok: true, kanal: auftrag.kanal, an: auftrag.an_kurz, gueltig_min: auftrag.gueltig_min })
+    }
+    if (a.art === 'unterschreiben') {
+      // Schritt 3: Die Datenbank prüft den Code und schliesst ab, genau einmal.
+      const r = await dienst.rpc<{ ok: boolean; stand?: string; unterzeichner?: unknown }>('portal_unterschreiben', {
+        p_token: a.token,
+        p_fassung: a.fassung,
+        p_code: a.code,
+      })
+      return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
+    }
     return antwort(200, { ok: true, sicht: await dienst.rpc('portal_sicht', { p_token: a.token }) })
   } catch (f) {
     const code = (f as { code?: unknown } | null)?.code
     if (code === 'portal.sitzung') return antwort(401, { ok: false, fehler: 'sitzung' })
     if (code === 'portal.dokument_unbekannt') return antwort(404, { ok: false, fehler: 'dokument' })
+    if (code === 'portal.frist_vorbei') return antwort(409, { ok: false, fehler: 'frist' })
+    if (code === 'portal.erklaerung_fehlt') return antwort(400, { ok: false, fehler: 'erklaerung' })
+    if (code === 'portal.unterschrift_aus') return antwort(403, { ok: false, fehler: 'unterschrift_aus' })
+    if (code === 'portal.nicht_berechtigt') return antwort(403, { ok: false, fehler: 'berechtigung' })
     return fehlerAntwort(f)
   }
 })

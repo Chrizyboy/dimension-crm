@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { baueCodeMail, portalAnfrage } from './portal'
+import { baueCodeMail, portalAnfrage, baueUnterschriftMail, baueUnterschriftSms } from './portal'
 
 const TOKEN = 'a'.repeat(43)
 
@@ -43,6 +43,63 @@ describe('portalAnfrage', () => {
       fehler: 'dokument',
     })
     expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
+  it('zählt für die Unterschrift nur echte Häkchen und sechs Ziffern', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000ab'
+    expect(
+      portalAnfrage({ aktion: 'unterschrift_code', token, fassung, zustimmung: true, berechtigung: 'ja' }),
+    ).toEqual({
+      art: 'unterschrift_code',
+      token,
+      fassung,
+      zustimmung: true,
+      berechtigung: false,
+    })
+    expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '123 456' })).toEqual({
+      art: 'unterschreiben',
+      token,
+      fassung,
+      code: '123456',
+    })
+    expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '12345' })).toEqual({
+      art: 'fehler',
+      fehler: 'code',
+    })
+  })
+
+  it('baut die SMS nur für eine Schweizer Handynummer und nur mit dem Code im Text', () => {
+    const auftrag = {
+      senden: true,
+      kanal: 'sms' as const,
+      an: '+41795550123',
+      code: '482915',
+      text: 'Halora Energie: Ihr Code für den Werkvertrag 200004 lautet 482915.',
+      sms_absender: 'Halora',
+    }
+    expect(baueUnterschriftSms(auftrag)).toEqual({ an: '+41795550123', text: auftrag.text, absender: 'Halora' })
+    expect(baueUnterschriftSms({ ...auftrag, an: '+41565550120' })).toBeNull()
+    expect(baueUnterschriftSms({ ...auftrag, text: 'ohne Code' })).toBeNull()
+    expect(baueUnterschriftMail(auftrag)).toBeNull()
+  })
+
+  it('baut die Mail mit dem Bestätigungscode ohne Link', () => {
+    const mail = baueUnterschriftMail({
+      senden: true,
+      kanal: 'mail',
+      an: 'anna@beispiel.test',
+      code: '482915',
+      sprache: 'de',
+      name: 'Anna <b>Probe</b>',
+      absender: 'Halora Energie',
+      gueltig_min: 10,
+    })
+    expect(mail?.betreff).toBe('Ihr Bestätigungscode für den Werkvertrag bei Halora')
+    expect(mail?.html).toContain('482 915')
+    expect(mail?.html).toContain('verbindlich')
+    expect(mail?.html).not.toContain('<b>Probe</b>')
+    expect(mail?.html).not.toMatch(/href=|https?:/)
   })
 
   it('kennt nur die festen Aktionen', () => {

@@ -8,6 +8,8 @@ export type PortalAnfrage =
   | { art: 'sicht'; token: string }
   | { art: 'abmelden'; token: string }
   | { art: 'dokument'; token: string; fassung: string }
+  | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
+  | { art: 'unterschreiben'; token: string; fassung: string; code: string }
   | { art: 'fehler'; fehler: string }
 
 const MAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s.]{2,}$/
@@ -27,14 +29,30 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'anmelden', email, code }
   }
-  if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'dokument') {
+  if (o.aktion === 'sicht' || o.aktion === 'abmelden') {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
-    if (o.aktion === 'dokument') {
-      const fassung = text(o.fassung).toLowerCase()
-      return UUID.test(fassung) ? { art: 'dokument', token, fassung } : { art: 'fehler', fehler: 'dokument' }
-    }
     return { art: o.aktion, token }
+  }
+  if (o.aktion === 'dokument' || o.aktion === 'unterschrift_code' || o.aktion === 'unterschreiben') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    const fassung = text(o.fassung).toLowerCase()
+    if (!UUID.test(fassung)) return { art: 'fehler', fehler: 'dokument' }
+    if (o.aktion === 'dokument') return { art: 'dokument', token, fassung }
+    if (o.aktion === 'unterschrift_code') {
+      // Nur ein echtes «true» zählt als Häkchen, kein Text und keine Zahl.
+      return {
+        art: 'unterschrift_code',
+        token,
+        fassung,
+        zustimmung: o.zustimmung === true,
+        berechtigung: o.berechtigung === true,
+      }
+    }
+    const code = text(o.code).replace(/[\s-]/g, '')
+    if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
+    return { art: 'unterschreiben', token, fassung, code }
   }
   return { art: 'fehler', fehler: 'aktion' }
 }
@@ -78,12 +96,60 @@ function sicher(s: string): string {
  */
 export function baueCodeMail(a: CodeAuftrag): { an: string; betreff: string; html: string } | null {
   if (!a.senden || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
-  const t = TEXTE[a.sprache === 'fr' ? 'fr' : 'de']
+  return codeMail(a, TEXTE[a.sprache === 'fr' ? 'fr' : 'de'])
+}
+
+/** Antwort der Datenbank auf «Bestätigungscode anfordern» (portal_unterschrift_code). */
+export interface UnterschriftAuftrag extends CodeAuftrag {
+  grund?: string
+  kanal?: 'sms' | 'mail'
+  an_kurz?: string
+  nummer?: string
+  text?: string
+  sms_absender?: string
+}
+
+const TEXTE_UNTERSCHRIFT = {
+  de: {
+    betreff: (a: string) => `Ihr Bestätigungscode für den Werkvertrag bei ${a}`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: 'Mit diesem Code schliessen Sie Ihren Werkvertrag verbindlich ab:',
+    gueltig: (m: number) => `Der Code gilt ${m} Minuten, nur einmal und nur für diese Fassung des Vertrags.`,
+    fuss: 'Haben Sie keinen Code angefordert? Dann müssen Sie nichts tun, ohne den Code wird nichts abgeschlossen. Wir fragen Sie nie am Telefon nach diesem Code.',
+  },
+  fr: {
+    betreff: (a: string) => `Votre code de confirmation pour le contrat chez ${a}`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: 'Avec ce code, vous concluez votre contrat d’entreprise de manière ferme :',
+    gueltig: (m: number) =>
+      `Le code est valable ${m} minutes, une seule fois et uniquement pour cette version du contrat.`,
+    fuss: 'Vous n’avez pas demandé de code ? Vous n’avez rien à faire, rien n’est conclu sans ce code. Nous ne vous demandons jamais ce code par téléphone.',
+  },
+}
+
+/** Mail mit dem Bestätigungscode für die Unterschrift (wenn der Kanal «mail» eingestellt ist). Ohne Link. */
+export function baueUnterschriftMail(a: UnterschriftAuftrag): { an: string; betreff: string; html: string } | null {
+  if (!a.senden || a.kanal !== 'mail' || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
+  return codeMail(a, TEXTE_UNTERSCHRIFT[a.sprache === 'fr' ? 'fr' : 'de'])
+}
+
+/** SMS mit dem Bestätigungscode: Nummer, Text und Absender kommen fertig aus der Datenbank. */
+export function baueUnterschriftSms(a: UnterschriftAuftrag): { an: string; text: string; absender: string } | null {
+  if (!a.senden || a.kanal !== 'sms' || !a.an || !a.code || !a.text) return null
+  if (!/^\+417[5-9]\d{7}$/.test(a.an) || !a.text.includes(a.code)) return null
+  return { an: a.an, text: a.text.slice(0, 300), absender: a.sms_absender || 'Halora' }
+}
+
+type CodeTexte = (typeof TEXTE)['de']
+
+/** Gemeinsames Gerüst der Mails mit einem Code. */
+function codeMail(a: CodeAuftrag, t: CodeTexte): { an: string; betreff: string; html: string } {
   const absender = sicher(a.absender || 'Halora Energie')
   const marke = absender.split(' ')[0] ?? absender
-  const code = `${a.code.slice(0, 3)} ${a.code.slice(3)}`
+  const zahl = a.code ?? ''
+  const code = `${zahl.slice(0, 3)} ${zahl.slice(3)}`
   return {
-    an: a.an,
+    an: a.an ?? '',
     betreff: t.betreff(marke),
     html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">

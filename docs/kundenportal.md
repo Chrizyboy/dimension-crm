@@ -16,15 +16,17 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 4 KB.
 
-| `aktion`   | Felder                          | Antwort                                                                                                                 |
-| ---------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `code`     | `email`                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                               |
-| `anmelden` | `email`, `code` (sechs Ziffern) | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                |
-| `sicht`    | `token`                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[] } }` oder 401 `sitzung` |
-| `abmelden` | `token`                         | `{ "ok": true }`                                                                                                        |
-| `dokument` | `token`, `fassung` (UUID)       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                            |
+| `aktion`            | Felder                                                          | Antwort                                                                                                                  |
+| ------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `code`              | `email`                                                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                |
+| `anmelden`          | `email`, `code` (sechs Ziffern)                                 | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                 |
+| `sicht`             | `token`                                                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[] } }` oder 401 `sitzung`  |
+| `abmelden`          | `token`                                                         | `{ "ok": true }`                                                                                                         |
+| `dokument`          | `token`, `fassung` (UUID)                                       | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                             |
+| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`) | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`) |
+| `unterschreiben`    | `token`, `fassung`, `code`                                      | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                |
 
-Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `aktion`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
@@ -79,7 +81,31 @@ wer wann freigegeben hat und bis wann die Fassung annehmbar ist.
   der nach einer Minute erlischt.
 - Die Akten zeigen den Abschnitt nur, wenn `portal_aktiv()` wahr ist (`usePortalAktiv`).
 
-Noch offen (nächster Teil): Unterschrift mit erneutem Code, Nachweise, Papierweg.
+## Unterschrift im Portal
+
+Eigener Schalter `einstellungen.portal.unterschrift.aktiv` (Standard **aus**; `arten` = `werkvertrag`, `kanal` = `sms`
+oder `mail`, Wortlaut der zwei Erklärungen und der SMS als Daten). Das Portal kann laufen, ohne dass schon jemand
+darin unterschreibt.
+
+- Wer eine Fassung bestätigen muss, steht in `portal_unterschriften` (eine Zeile je Person und Fassung). Beim
+  Freigeben entsteht sie für jeden Zugang des Kunden, dessen Rolle unterschreiben darf; weitere Personen (Ehepartner
+  mit eigenem Kontakt und Zugang) über `portal_unterzeichner_setzen`, wieder heraus über `portal_unterzeichner_entfernen`.
+- Ablauf: `portal_unterschrift_code` (beide Erklärungen angehakt, Frist offen, Rolle darf unterschreiben) gibt dem
+  Server Empfänger und Code; `portal_unterschreiben` prüft den Code und bestätigt. Der Code gilt für diese Person, diese
+  Fassung, einmal, zehn Minuten; der Kanal SMS verlangt eine Schweizer Handynummer am Kontakt (sonst Papierweg).
+- Abgeschlossen ist erst, wenn **alle** Zeilen der Fassung unterzeichnet sind (`intern.portal_fassung_stand`: offen,
+  teil, unterzeichnet). Dann setzt `intern.portal_abschluss_pruefen` den Werkvertrag auf «unterschrieben», schreibt in
+  den Verlauf des Kunden und läutet die Glocke, genau einmal. Dieselbe Anfrage zweimal gibt dieselbe Antwort.
+- Papierweg: Wer den Werkvertrag im CRM von Hand auf «Unterschrieben» setzt, schliesst die offenen Zeilen mit Weg
+  `papier`. Eine spätere Bestätigung im Portal ändert nichts mehr.
+- Nachweis je Zeile: Wortlaut und Sprache der Erklärungen, Zeit, Kanal, Prüfsumme der Fassung. Nie der Code, keine
+  IP-Adresse. Eine unterzeichnete Zeile lässt sich nicht ändern (`unterschrift.fest`), eine abgeschlossene Fassung
+  nicht zurückziehen oder ersetzen (`fassung.unterzeichnet`).
+- Der Bestätigungscode geht wie der Anmeldecode sofort hinaus (SMS über ASPSMS, sonst Mail), ohne Ausgangskorb, und
+  wird bei einem Fehler nie von selbst nochmals gesendet.
+
+Noch offen: Beleg als PDF für den Kunden, Erfassen der Papierunterschrift mit Foto, Widerrufs-Zustände, Offerte im
+Portal annehmen. Vor dem Einschalten: die sechs Punkte für den Anwalt (`portal-konzept-werkvertrag`).
 
 ## Regeln
 

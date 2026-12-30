@@ -13,6 +13,8 @@ import {
   fassungFreigeben,
   fassungZurueckziehen,
   gueltigeFassung,
+  istAbgeschlossen,
+  unterzeichner,
   ladeFassungen,
   type FassungArt,
   type PortalFassung,
@@ -79,6 +81,8 @@ export function PortalFassungen({
           <span className="font-medium">{t('portalFassung.fassung', { n: f.fassung })}</span>
           {f.zurueckgezogen_am ? (
             <Badge ton="neutral">{t('portalFassung.zurueckgezogen')}</Badge>
+          ) : istAbgeschlossen(f) ? (
+            <Badge ton="ok">{t('portalFassung.abgeschlossen')}</Badge>
           ) : (
             <Badge ton="ok" punkt>
               {t('portalFassung.sichtbar')}
@@ -94,6 +98,21 @@ export function PortalFassungen({
             ` · ${t('portalFassung.zurueckgezogenAm', { datum: formatDatum(f.zurueckgezogen_am) })}`}
           {f.zurueckgezogen_grund && ` · ${t('portalFassung.grundZeile', { grund: f.zurueckgezogen_grund })}`}
         </p>
+        {!f.zurueckgezogen_am && unterzeichner(f).length > 0 && (
+          <ul className="text-xs">
+            {unterzeichner(f).map((u) => (
+              <li key={u.name} className={u.status === 'unterzeichnet' ? 'text-ok' : 'text-muted-foreground'}>
+                {u.status === 'unterzeichnet' && u.unterzeichnet_am
+                  ? t('portalFassung.unterzeichnetAm', {
+                      name: u.name,
+                      datum: formatDatum(u.unterzeichnet_am),
+                      weg: t(`portalFassung.weg.${u.weg === 'papier' ? 'papier' : 'portal'}`),
+                    })
+                  : t('portalFassung.unterschriftOffen', { name: u.name })}
+              </li>
+            ))}
+          </ul>
+        )}
         <div className="flex flex-wrap gap-1">
           {f.speicher_pfad && (
             <Button size="sm" variant="ghost" onClick={() => void ansehen(f)}>
@@ -101,7 +120,7 @@ export function PortalFassungen({
               {t('portalFassung.ansehen')}
             </Button>
           )}
-          {!f.zurueckgezogen_am && (
+          {!f.zurueckgezogen_am && !istAbgeschlossen(f) && (
             <Button
               size="sm"
               variant="ghost"
@@ -141,18 +160,20 @@ export function PortalFassungen({
           </ul>
         </details>
       )}
-      <div>
-        <Button
-          size="sm"
-          variant={gueltig ? 'secondary' : 'primary'}
-          onClick={() => {
-            setOffen('freigeben')
-          }}
-        >
-          <Globe />
-          {t(gueltig ? 'portalFassung.neueFassung' : 'portalFassung.freigeben')}
-        </Button>
-      </div>
+      {!(gueltig && istAbgeschlossen(gueltig)) && (
+        <div>
+          <Button
+            size="sm"
+            variant={gueltig ? 'secondary' : 'primary'}
+            onClick={() => {
+              setOffen('freigeben')
+            }}
+          >
+            <Globe />
+            {t(gueltig ? 'portalFassung.neueFassung' : 'portalFassung.freigeben')}
+          </Button>
+        </div>
+      )}
       {offen === 'freigeben' && (
         <FreigebenDialog
           mitDatei={!erzeuge}

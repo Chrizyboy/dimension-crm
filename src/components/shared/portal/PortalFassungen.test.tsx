@@ -72,6 +72,36 @@ describe('PortalFassungen', () => {
     expect(screen.getAllByRole('button', { name: 'Zurückziehen' })).toHaveLength(1)
   })
 
+  it('zeigt, wer unterzeichnet hat, und lässt eine abgeschlossene Fassung stehen', async () => {
+    dienst.ladeFassungen.mockResolvedValue([
+      {
+        ...GUELTIG,
+        portal_unterschriften: [
+          { name: 'Peter Probe', status: 'unterzeichnet', weg: 'portal', unterzeichnet_am: '2026-12-30T09:00:00Z' },
+          { name: 'Alt Eintrag', status: 'entfallen', weg: null, unterzeichnet_am: null },
+        ],
+      },
+    ])
+    zeige()
+    expect(await screen.findByText('Unterzeichnet')).toBeInTheDocument()
+    expect(screen.getByText('Peter Probe: unterzeichnet am 30.12.2026 (im Portal)')).toBeInTheDocument()
+    expect(screen.queryByText(/Alt Eintrag/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Zurückziehen' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Neue Fassung freigeben' })).not.toBeInTheDocument()
+  })
+
+  it('zeigt eine offene Unterschrift', async () => {
+    dienst.ladeFassungen.mockResolvedValue([
+      {
+        ...GUELTIG,
+        portal_unterschriften: [{ name: 'Anna Probe', status: 'offen', weg: null, unterzeichnet_am: null }],
+      },
+    ])
+    zeige()
+    expect(await screen.findByText('Anna Probe: Unterschrift offen')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Zurückziehen' })).toBeInTheDocument()
+  })
+
   it('gibt eine gewählte Datei erst nach der Rückfrage frei', async () => {
     dienst.ladeFassungen.mockResolvedValue([])
     const user = userEvent.setup()

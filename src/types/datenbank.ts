@@ -11577,6 +11577,154 @@ export type Database = {
           },
         ]
       }
+      portal_unterschriften: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          erfasst_von: string | null
+          erklaerungen: Json | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fassung_id: string
+          funktion: string
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kanal: string | null
+          kontakt_id: string
+          mandant: string
+          name: string
+          sha256: string | null
+          status: string
+          unterzeichnet_am: string | null
+          weg: string | null
+          zugang_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erfasst_von?: string | null
+          erklaerungen?: Json | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id: string
+          funktion?: string
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string | null
+          kontakt_id: string
+          mandant?: string
+          name: string
+          sha256?: string | null
+          status?: string
+          unterzeichnet_am?: string | null
+          weg?: string | null
+          zugang_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erfasst_von?: string | null
+          erklaerungen?: Json | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id?: string
+          funktion?: string
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string | null
+          kontakt_id?: string
+          mandant?: string
+          name?: string
+          sha256?: string | null
+          status?: string
+          unterzeichnet_am?: string | null
+          weg?: string | null
+          zugang_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_unterschriften_erfasst_von_fkey'
+            columns: ['erfasst_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_erfasst_von_fkey'
+            columns: ['erfasst_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_fassung_id_fkey'
+            columns: ['fassung_id']
+            isOneToOne: false
+            referencedRelation: 'dokument_fassungen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       portal_zugaenge: {
         Row: {
           alt_daten: Json | null
@@ -23063,6 +23211,13 @@ export type Database = {
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
       portal_stand: { Args: { p_kontakt: string }; Returns: Json }
+      portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
+      portal_unterzeichner_setzen: {
+        Args: { p_fassung: string; p_funktion?: string; p_zugang: string }
+        Returns: string
+      }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }
       posteingang_aufgabe: {

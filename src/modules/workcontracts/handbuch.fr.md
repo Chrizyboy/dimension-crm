@@ -46,6 +46,15 @@ La section **Portail client** du dossier de contrat n’apparaît que lorsque le
 1. Seulement pour le contrat d’entreprise (le client ne signe pas une confirmation de commande). Quand le contrat revient signé : **Signé**, saisir la date, joindre le PDF signé.
 2. Le projet passe ainsi à la planification, voir [Projets & montage](kapitel:projects).
 
+### Signature dans le portail client (Halora)
+
+Si la signature dans le portail est activée, le client confirme lui-même le contrat validé : il coche deux déclarations, reçoit un code par SMS et conclut ainsi de manière ferme.
+
+- Dans la section **Portail client**, chaque personne est marquée **signature en attente** ou **signé le … (dans le portail)**.
+- Quand tout le monde a signé, le contrat passe automatiquement à **Signé**, tu reçois un message dans la cloche.
+- Si le client préfère signer sur papier, tu le notes comme d’habitude avec **Signé**. Le portail indique alors « sur papier ».
+- Si deux personnes doivent signer (par exemple un couple), chacune a besoin de son propre accès au portail.
+
 ### Modifier ou annuler la commande
 
 1. Avant la signature : **Modifier la commande** et recréer.
@@ -65,6 +74,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 
 - Le plan de paiement génère ensuite les factures des tranches dans le chapitre [Factures](kapitel:invoices).
 - Texte, signataire et téléphone par langue viennent des paramètres.
+- Portail client (Halora, dès que la signature est activée) : quand tout le monde a signé dans le portail, Halora Work passe le contrat à **Signé**, l’inscrit dans l’historique du client et l’annonce dans la cloche.
 
 ## Règles {#regeln}
 
@@ -73,6 +83,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
 - Seule l’administration ou une personne désignée peut valider des contrats pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
+- Une version signée dans le portail ne peut être ni retirée ni remplacée. Une modification ultérieure est un avenant.
 
 ## Questions fréquentes {#fragen}
 
@@ -90,6 +101,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Signature dans le portail client (Halora, interrupteur séparé, encore désactivé) : le client confirme le contrat validé avec un code. Le dossier de contrat montre dans la section **Portail client** qui a signé et qui est en attente.
 - 30.12.2026 : Section **Portail client** dans le dossier de contrat (Halora, dès que le portail est activé) : **Valider pour le portail** fige le contrat en version fixe, **Retirer** l’enlève à nouveau.
 - 29.12.2026 : Dans le mandat Halora, Halora Energie est la partie contractante des nouveaux mandats (jusqu’ici la société du site de Muri, d’où l’absence des données de société dans le document). Les contrats déjà envoyés ou signés restent inchangés.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

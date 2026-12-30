@@ -19,6 +19,16 @@ export interface PortalFassung {
   annahme_bis: string | null
   zurueckgezogen_am: string | null
   zurueckgezogen_grund: string | null
+  /** Wer diese Fassung bestätigen muss oder bestätigt hat (nur bei Dokumenten, die unterschrieben werden). */
+  portal_unterschriften?: FassungUnterschrift[]
+}
+
+/** Eine Person, die eine Fassung unterzeichnen muss: offen, unterzeichnet (im Portal oder auf Papier) oder entfallen. */
+export interface FassungUnterschrift {
+  name: string
+  status: string
+  weg: string | null
+  unterzeichnet_am: string | null
 }
 
 /** Grösste Datei fürs Portal. Offerten aus Eturnity liegen weit darunter. */
@@ -37,7 +47,7 @@ export async function ladeFassungen(art: FassungArt, bezugId: string): Promise<P
   const { data, error } = await db()
     .from('dokument_fassungen')
     .select(
-      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund',
+      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund, portal_unterschriften(name, status, weg, unterzeichnet_am)',
     )
     .eq('art', art)
     .eq('bezug_id', bezugId)
@@ -50,6 +60,17 @@ export async function ladeFassungen(art: FassungArt, bezugId: string): Promise<P
 /** Die Fassung, die der Kunde gerade sieht: freigegeben und nicht zurückgezogen (es gibt höchstens eine). */
 export function gueltigeFassung(liste: PortalFassung[]): PortalFassung | null {
   return liste.find((f) => f.freigegeben_am && !f.zurueckgezogen_am) ?? null
+}
+
+/** Personen, die für diese Fassung zählen (ohne entfallene). */
+export function unterzeichner(f: PortalFassung): FassungUnterschrift[] {
+  return (f.portal_unterschriften ?? []).filter((u) => u.status !== 'entfallen')
+}
+
+/** Abgeschlossen: Alle, die müssen, haben unterzeichnet. Eine solche Fassung bleibt und lässt sich nicht zurückziehen. */
+export function istAbgeschlossen(f: PortalFassung): boolean {
+  const alle = unterzeichner(f)
+  return alle.length > 0 && alle.every((u) => u.status === 'unterzeichnet')
 }
 
 /** Prüfsumme der Datei (SHA-256, hexadezimal): Sie belegt später, welche Fassung der Kunde gesehen hat. */

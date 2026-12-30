@@ -964,7 +964,10 @@
         "code_gebremst": "Trop de codes demandés, freiné",
         "code_falsch": "Code erroné saisi",
         "angemeldet": "Connecté",
-        "abgemeldet": "Déconnecté"
+        "abgemeldet": "Déconnecté",
+        "dokument_geoeffnet": "Document ouvert",
+        "unterschrift_code": "Code de confirmation demandé pour la signature",
+        "unterzeichnet": "Contrat confirmé de manière ferme"
       },
       "dokumente": "Documents",
       "keineDokumente": "Aucun document validé pour l’instant.",
@@ -3582,7 +3585,9 @@
     "fassung_unbekannt": "Cette version n’existe pas (plus).",
     "fassung_kein_pdf": "Ce n’est pas un PDF. Merci de choisir un PDF.",
     "fassung_zu_gross": "Le PDF dépasse 20 Mo.",
-    "portal_dokument_unbekannt": "Ce document n’est pas (plus) visible dans le portail."
+    "portal_dokument_unbekannt": "Ce document n’est pas (plus) visible dans le portail.",
+    "fassung_unterzeichnet": "Cette version est signée et reste telle quelle.",
+    "unterschrift_fest": "Une signature donnée ne peut plus être modifiée."
   },
   "ausgang": {
     "knopf": {
@@ -14472,6 +14477,13 @@
     "grundHinweis": "Figure dans l’historique du client, le client lui-même ne le voit pas.",
     "zurueckgezogenMeldung": "La version est retirée.",
     "fruehere": "Versions précédentes ({{n}})",
-    "zurueckgezogenAm": "retirée le {{datum}}"
+    "zurueckgezogenAm": "retirée le {{datum}}",
+    "abgeschlossen": "Signé",
+    "unterzeichnetAm": "{{name}} : signé le {{datum}} ({{weg}})",
+    "unterschriftOffen": "{{name}} : signature en attente",
+    "weg": {
+      "portal": "dans le portail",
+      "papier": "sur papier"
+    }
   }
 }

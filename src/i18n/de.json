@@ -964,7 +964,10 @@
         "code_gebremst": "Zu viele Codes angefordert, gebremst",
         "code_falsch": "Falscher Code eingegeben",
         "angemeldet": "Angemeldet",
-        "abgemeldet": "Abgemeldet"
+        "abgemeldet": "Abgemeldet",
+        "dokument_geoeffnet": "Dokument geöffnet",
+        "unterschrift_code": "Bestätigungscode für die Unterschrift angefordert",
+        "unterzeichnet": "Vertrag verbindlich bestätigt"
       },
       "dokumente": "Dokumente",
       "keineDokumente": "Noch kein Dokument freigegeben.",
@@ -3582,7 +3585,9 @@
     "fassung_unbekannt": "Diese Fassung gibt es nicht (mehr).",
     "fassung_kein_pdf": "Das ist kein PDF. Bitte ein PDF wählen.",
     "fassung_zu_gross": "Das PDF ist grösser als 20 MB.",
-    "portal_dokument_unbekannt": "Dieses Dokument ist im Portal nicht (mehr) sichtbar."
+    "portal_dokument_unbekannt": "Dieses Dokument ist im Portal nicht (mehr) sichtbar.",
+    "fassung_unterzeichnet": "Diese Fassung ist unterzeichnet und bleibt, wie sie ist.",
+    "unterschrift_fest": "Eine geleistete Unterschrift lässt sich nicht mehr ändern."
   },
   "ausgang": {
     "knopf": {
@@ -14472,6 +14477,13 @@
     "grundHinweis": "Steht im Verlauf des Kunden, der Kunde selbst sieht ihn nicht.",
     "zurueckgezogenMeldung": "Die Fassung ist zurückgezogen.",
     "fruehere": "Frühere Fassungen ({{n}})",
-    "zurueckgezogenAm": "zurückgezogen am {{datum}}"
+    "zurueckgezogenAm": "zurückgezogen am {{datum}}",
+    "abgeschlossen": "Unterzeichnet",
+    "unterzeichnetAm": "{{name}}: unterzeichnet am {{datum}} ({{weg}})",
+    "unterschriftOffen": "{{name}}: Unterschrift offen",
+    "weg": {
+      "portal": "im Portal",
+      "papier": "auf Papier"
+    }
   }
 }

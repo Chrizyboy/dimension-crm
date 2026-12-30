@@ -67,3 +67,15 @@ Werkverträge gibt nur die Administration frei oder wer in `einstellungen.portal
 Vertrag bindet. Die Datei verlässt den Speicher nur über einen Link von einer Minute, den der Portal-Server nach
 geprüfter Sitzung holt; jedes Öffnen steht im Protokoll. Verworfen: das PDF bei jedem Öffnen neu erzeugen (dann wäre
 nicht belegbar, was der Kunde gesehen hat) und ein öffentlicher Link in der Mail (jeder mit dem Link sähe die Preise).
+
+## Nachtrag 30.12.2026: Unterschrift mit Code
+
+Der Kunde bestätigt den freigegebenen Werkvertrag im Portal in zwei Schritten: Erklärungen anhaken, dann ein Code über
+einen zweiten Weg (SMS, weil die Anmeldung schon über die Mail läuft). Kein gemaltes Unterschriftsbild: Es belegt
+nichts, der Code an die hinterlegte Nummer schon. Abgeschlossen ist erst, wenn alle eingetragenen Personen bestätigt
+haben; dann setzt die Datenbank den Werkvertrag auf «unterschrieben», genau einmal. Papier bleibt gleichwertig: Wer im
+CRM «Unterschrieben» erfasst, schliesst die offenen Zeilen mit Weg «papier». Die Unterschrift hat einen eigenen
+Schalter und ist aus, bis die rechtlichen Punkte (Schriftform-Vorbehalt in den AGB, Widerruf, Vertretung) geklärt
+sind. Die Offerte wird im Portal vorerst nur gezeigt; annehmen bleibt beim Werkvertrag, weil «Angenommen» im CRM
+weitere Abläufe auslöst. Verworfen: der Abschluss schon bei der ersten von mehreren Unterschriften und ein Code, der
+für jede Fassung gilt.
