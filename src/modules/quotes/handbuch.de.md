@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-30
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -60,6 +60,16 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 1. Offerte öffnen, **Neue Version**, neues PDF hineinziehen und kurz notieren, was geändert wurde.
 2. Alle Versionen bleiben unter **Versionen** sichtbar.
 
+### Die Offerte fürs Kundenportal freigeben (Halora)
+
+Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Offerte öffnen, rechts im Abschnitt **Kundenportal** auf **Fürs Portal freigeben**.
+2. Das PDF wählen, genau so, wie der Kunde es sehen soll (die Offerte aus Eturnity), und bestätigen.
+3. Der Kunde sieht diese Fassung in seinem Portal, annehmbar bis zum Datum **Gültig bis** der Offerte.
+4. Ändert sich etwas: **Neue Fassung freigeben**. Die bisherige Fassung wird dabei von selbst zurückgezogen.
+5. Soll der Kunde die Offerte nicht mehr sehen: **Zurückziehen** und den Grund eintragen.
+
 ### Auswerten
 
 1. Reiter **Auswertung**: Zeitraum 30, 90 oder 365 Tage wählen.
@@ -93,6 +103,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
 - Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
+- Fürs Kundenportal freigegebene Fassungen lassen sich **nicht ändern**, nur zurückziehen (mit Grund). Der Kunde sieht immer nur die gültige Fassung.
 
 ## Häufige Fragen {#fragen}
 
@@ -106,6 +117,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.
 - 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.

@@ -3762,6 +3762,101 @@ export type Database = {
           },
         ]
       }
+      dokument_fassungen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          annahme_bis: string | null
+          art: string
+          bezug_id: string
+          bezug_tabelle: string
+          bytes: number | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fassung: number
+          freigegeben_am: string | null
+          freigegeben_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          mandant: string
+          sha256: string | null
+          speicher_pfad: string | null
+          titel: string | null
+          zurueckgezogen_am: string | null
+          zurueckgezogen_grund: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          annahme_bis?: string | null
+          art: string
+          bezug_id: string
+          bezug_tabelle: string
+          bytes?: number | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung: number
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          sha256?: string | null
+          speicher_pfad?: string | null
+          titel?: string | null
+          zurueckgezogen_am?: string | null
+          zurueckgezogen_grund?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          annahme_bis?: string | null
+          art?: string
+          bezug_id?: string
+          bezug_tabelle?: string
+          bytes?: number | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung?: number
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          mandant?: string
+          sha256?: string | null
+          speicher_pfad?: string | null
+          titel?: string | null
+          zurueckgezogen_am?: string | null
+          zurueckgezogen_grund?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'dokument_fassungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'dokument_fassungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'dokument_fassungen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
+      }
       dokumente: {
         Row: {
           alt_daten: Json | null
@@ -11190,6 +11285,1089 @@ export type Database = {
           plz?: string
         }
         Relationships: []
+      }
+      portal_anliegen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          antwort: string | null
+          art: string
+          aufgabe_id: string | null
+          beantwortet_am: string | null
+          beantwortet_von: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fassung_id: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          objekt_id: string | null
+          rueckmeldung_bis: string | null
+          service_fall_id: string | null
+          text: string
+          zugang_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          antwort?: string | null
+          art: string
+          aufgabe_id?: string | null
+          beantwortet_am?: string | null
+          beantwortet_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id: string
+          kontakt_id: string
+          mandant?: string
+          objekt_id?: string | null
+          rueckmeldung_bis?: string | null
+          service_fall_id?: string | null
+          text: string
+          zugang_id: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          antwort?: string | null
+          art?: string
+          aufgabe_id?: string | null
+          beantwortet_am?: string | null
+          beantwortet_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          objekt_id?: string | null
+          rueckmeldung_bis?: string | null
+          service_fall_id?: string | null
+          text?: string
+          zugang_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_anliegen_aufgabe_id_fkey'
+            columns: ['aufgabe_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_aufgabe_id_fkey'
+            columns: ['aufgabe_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_beantwortet_von_fkey'
+            columns: ['beantwortet_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_beantwortet_von_fkey'
+            columns: ['beantwortet_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_fassung_id_fkey'
+            columns: ['fassung_id']
+            isOneToOne: false
+            referencedRelation: 'dokument_fassungen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'objekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_faelle'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_termine'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_ereignisse: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          am: string
+          art: string
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          gewerk: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          objekt_id: string | null
+          projekt_id: string | null
+          schluessel: string
+          verkaufschance_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          am?: string
+          art: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          gewerk?: string | null
+          id?: string
+          kontakt_id: string
+          mandant?: string
+          objekt_id?: string | null
+          projekt_id?: string | null
+          schluessel: string
+          verkaufschance_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          am?: string
+          art?: string
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          gewerk?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          objekt_id?: string | null
+          projekt_id?: string | null
+          schluessel?: string
+          verkaufschance_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'objekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'finanz_projekt_firma'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'materialplan'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_fahrplan'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_signale'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekt_stand'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'projekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_projekt_id_fkey'
+            columns: ['projekt_id']
+            isOneToOne: false
+            referencedRelation: 'wartung_ohne_vertrag'
+            referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_eingang'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_ereignisse_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'verkaufschancen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_rollen: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          grossprojekt_id: string | null
+          gueltig_bis: string | null
+          id: string
+          mandant: string
+          objekt_id: string | null
+          rolle: string
+          zugang_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          grossprojekt_id?: string | null
+          gueltig_bis?: string | null
+          id?: string
+          mandant?: string
+          objekt_id?: string | null
+          rolle: string
+          zugang_id: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          grossprojekt_id?: string | null
+          gueltig_bis?: string | null
+          id?: string
+          mandant?: string
+          objekt_id?: string | null
+          rolle?: string
+          zugang_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_rollen_grossprojekt_id_fkey'
+            columns: ['grossprojekt_id']
+            isOneToOne: false
+            referencedRelation: 'grossprojekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_rollen_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_rollen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_rollen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'objekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_rollen_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_rollen_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_termine: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bestaetigt_am: string | null
+          bestaetigt_von: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          termin_am: string
+          verkaufschance_id: string
+          verschieben_anliegen_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bestaetigt_am?: string | null
+          bestaetigt_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id: string
+          mandant?: string
+          termin_am: string
+          verkaufschance_id: string
+          verschieben_anliegen_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bestaetigt_am?: string | null
+          bestaetigt_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          termin_am?: string
+          verkaufschance_id?: string
+          verschieben_anliegen_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_termine_bestaetigt_von_fkey'
+            columns: ['bestaetigt_von']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_termine_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_termine_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_eingang'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'verkaufschancen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_verschieben_anliegen_id_fkey'
+            columns: ['verschieben_anliegen_id']
+            isOneToOne: false
+            referencedRelation: 'portal_anliegen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_unterschriften: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          erfasst_von: string | null
+          erklaerungen: Json | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fassung_id: string
+          funktion: string
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kanal: string | null
+          kontakt_id: string
+          mandant: string
+          name: string
+          sha256: string | null
+          status: string
+          unterzeichnet_am: string | null
+          weg: string | null
+          zugang_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erfasst_von?: string | null
+          erklaerungen?: Json | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id: string
+          funktion?: string
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string | null
+          kontakt_id: string
+          mandant?: string
+          name: string
+          sha256?: string | null
+          status?: string
+          unterzeichnet_am?: string | null
+          weg?: string | null
+          zugang_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          erfasst_von?: string | null
+          erklaerungen?: Json | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fassung_id?: string
+          funktion?: string
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kanal?: string | null
+          kontakt_id?: string
+          mandant?: string
+          name?: string
+          sha256?: string | null
+          status?: string
+          unterzeichnet_am?: string | null
+          weg?: string | null
+          zugang_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_unterschriften_erfasst_von_fkey'
+            columns: ['erfasst_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_erfasst_von_fkey'
+            columns: ['erfasst_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_fassung_id_fkey'
+            columns: ['fassung_id']
+            isOneToOne: false
+            referencedRelation: 'dokument_fassungen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_unterschriften_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_uploads: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          art: string
+          bytes: number
+          dokument_id: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fertig_am: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          name: string
+          objekt_id: string | null
+          pfad: string
+          stand: string
+          typ: string
+          zugang_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          art: string
+          bytes: number
+          dokument_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fertig_am?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id: string
+          kontakt_id: string
+          mandant?: string
+          name: string
+          objekt_id?: string | null
+          pfad: string
+          stand?: string
+          typ: string
+          zugang_id: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          art?: string
+          bytes?: number
+          dokument_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fertig_am?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          name?: string
+          objekt_id?: string | null
+          pfad?: string
+          stand?: string
+          typ?: string
+          zugang_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_uploads_dokument_id_fkey'
+            columns: ['dokument_id']
+            isOneToOne: false
+            referencedRelation: 'dokumente'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'objekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
+      portal_zugaenge: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          eingeladen_am: string | null
+          eingeladen_von: string | null
+          einladung_ausgang_id: string | null
+          email: string
+          erste_anmeldung_am: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          gesperrt_am: string | null
+          gesperrt_grund: string | null
+          gesperrt_von: string | null
+          id: string
+          kontakt_id: string
+          letzte_anmeldung_am: string | null
+          mandant: string
+          sprache: string
+          status: string
+          telefon: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          eingeladen_am?: string | null
+          eingeladen_von?: string | null
+          einladung_ausgang_id?: string | null
+          email: string
+          erste_anmeldung_am?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          gesperrt_am?: string | null
+          gesperrt_grund?: string | null
+          gesperrt_von?: string | null
+          id?: string
+          kontakt_id: string
+          letzte_anmeldung_am?: string | null
+          mandant?: string
+          sprache?: string
+          status?: string
+          telefon?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          eingeladen_am?: string | null
+          eingeladen_von?: string | null
+          einladung_ausgang_id?: string | null
+          email?: string
+          erste_anmeldung_am?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          gesperrt_am?: string | null
+          gesperrt_grund?: string | null
+          gesperrt_von?: string | null
+          id?: string
+          kontakt_id?: string
+          letzte_anmeldung_am?: string | null
+          mandant?: string
+          sprache?: string
+          status?: string
+          telefon?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_zugaenge_eingeladen_von_fkey'
+            columns: ['eingeladen_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_eingeladen_von_fkey'
+            columns: ['eingeladen_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_einladung_ausgang_id_fkey'
+            columns: ['einladung_ausgang_id']
+            isOneToOne: false
+            referencedRelation: 'ausgang_ansicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_einladung_ausgang_id_fkey'
+            columns: ['einladung_ausgang_id']
+            isOneToOne: false
+            referencedRelation: 'ausgangskorb'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_gesperrt_von_fkey'
+            columns: ['gesperrt_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_gesperrt_von_fkey'
+            columns: ['gesperrt_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_zugaenge_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+        ]
       }
       posteingang: {
         Row: {
@@ -19950,28 +21128,6 @@ export type Database = {
           },
         ]
       }
-      pg_all_foreign_keys: {
-        Row: {
-          fk_columns: unknown[] | null
-          fk_constraint_name: unknown
-          fk_schema_name: unknown
-          fk_table_name: unknown
-          fk_table_oid: unknown
-          is_deferrable: boolean | null
-          is_deferred: boolean | null
-          match_type: string | null
-          on_delete: string | null
-          on_update: string | null
-          pk_columns: unknown[] | null
-          pk_constraint_name: unknown
-          pk_index_name: unknown
-          pk_schema_name: unknown
-          pk_table_name: unknown
-          pk_table_oid: unknown
-        }
-        ComputedFields: never
-        Relationships: []
-      }
       preisliste: {
         Row: {
           archiv_grund: string | null
@@ -20924,25 +22080,6 @@ export type Database = {
           },
         ]
       }
-      tap_funky: {
-        Row: {
-          args: string | null
-          is_definer: boolean | null
-          is_strict: boolean | null
-          is_visible: boolean | null
-          kind: unknown
-          langoid: unknown
-          name: unknown
-          oid: unknown
-          owner: unknown
-          returns: string | null
-          returns_set: boolean | null
-          schema: unknown
-          volatility: string | null
-        }
-        ComputedFields: never
-        Relationships: []
-      }
       verkauf_geschaefte: {
         Row: {
           angebot_am: string | null
@@ -21440,22 +22577,6 @@ export type Database = {
       }
     }
     Functions: {
-      _cleanup: { Args: Record<PropertyKey, never>; Returns: boolean }
-      _contract_on: { Args: { '': string }; Returns: unknown }
-      _currtest: { Args: Record<PropertyKey, never>; Returns: number }
-      _db_privs: { Args: Record<PropertyKey, never>; Returns: unknown[] }
-      _extensions: { Args: Record<PropertyKey, never>; Returns: unknown[] }
-      _get: { Args: { '': string }; Returns: number }
-      _get_latest: { Args: { '': string }; Returns: number[] }
-      _get_note: { Args: { '': string }; Returns: string }
-      _is_verbose: { Args: Record<PropertyKey, never>; Returns: boolean }
-      _prokind: { Args: { p_oid: unknown }; Returns: unknown }
-      _query: { Args: { '': string }; Returns: string }
-      _refine_vol: { Args: { '': string }; Returns: string }
-      _retval: { Args: { '': string }; Returns: string }
-      _table_privs: { Args: Record<PropertyKey, never>; Returns: unknown[] }
-      _temptypes: { Args: { '': string }; Returns: string }
-      _todo: { Args: Record<PropertyKey, never>; Returns: string }
       abaninja_abgleich_anwenden: { Args: { p: Json }; Returns: Json }
       ablage_dateien_offen: {
         Args: { p_limit?: number }
@@ -21812,36 +22933,9 @@ export type Database = {
           sprache: string
         }[]
       }
-      col_is_null:
-        | {
-            Args: { column_name: unknown; description?: string; schema_name: unknown; table_name: unknown }
-            Returns: string
-          }
-        | { Args: { column_name: unknown; description?: string; table_name: unknown }; Returns: string }
-      col_not_null:
-        | {
-            Args: { column_name: unknown; description?: string; schema_name: unknown; table_name: unknown }
-            Returns: string
-          }
-        | { Args: { column_name: unknown; description?: string; table_name: unknown }; Returns: string }
       darf_abwesenheit_erfassen: { Args: { p_person: string }; Returns: boolean }
-      diag:
-        | {
-            Args: { msg: unknown }
-            Returns: {
-              error: true
-            } & 'Could not choose the best candidate function between: public.diag(msg => text), public.diag(msg => anyelement). Try renaming the parameters or the function itself in the database so function overloading can be resolved'
-          }
-        | {
-            Args: { msg: string }
-            Returns: {
-              error: true
-            } & 'Could not choose the best candidate function between: public.diag(msg => text), public.diag(msg => anyelement). Try renaming the parameters or the function itself in the database so function overloading can be resolved'
-          }
-      diag_test_name: { Args: { '': string }; Returns: string }
       dienste_pruefen: { Args: { p_extern?: Json }; Returns: number }
       dienste_zustand: { Args: Record<PropertyKey, never>; Returns: Json }
-      do_tap: { Args: Record<PropertyKey, never>; Returns: string[] } | { Args: { '': string }; Returns: string[] }
       dossier_kontakt_speichern: { Args: { p: Json }; Returns: string }
       eingang_ablage_ergebnis: {
         Args: {
@@ -21879,10 +22973,7 @@ export type Database = {
       empfehlung_ausbezahlt: { Args: { p_id: string }; Returns: undefined }
       empfehlungs_code: { Args: { p_kontakt: string }; Returns: string }
       eturnity_zuordnen: { Args: { p_eingang: string; p_offerte: string }; Returns: undefined }
-      fail: { Args: Record<PropertyKey, never>; Returns: string } | { Args: { '': string }; Returns: string }
       finanzen_erinnern: { Args: Record<PropertyKey, never>; Returns: number }
-      findfuncs: { Args: { '': string }; Returns: string[] }
-      finish: { Args: { exception_on_failure?: boolean }; Returns: string[] }
       firma_fuer_beleg: { Args: { p_firma: string }; Returns: Json }
       firmen_nachweis_speichern: { Args: { p: Json }; Returns: string }
       firmenkarte_einlesen: { Args: { p_datei?: string; p_zeilen: Json }; Returns: Json }
@@ -21890,7 +22981,6 @@ export type Database = {
       firmenkarte_nachfordern: { Args: { p_ids: string[] }; Returns: number }
       firmenkarte_person_setzen: { Args: { p_buchung: string; p_person: string }; Returns: number }
       firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string }; Returns: undefined }
-      format_type_string: { Args: { '': string }; Returns: string }
       foto_titel_setzen: { Args: { p_dokument: string; p_titel: boolean }; Returns: undefined }
       foto_werbung_setzen: { Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }; Returns: undefined }
       fristen_melden: { Args: { p_heute?: string }; Returns: number }
@@ -21950,7 +23040,6 @@ export type Database = {
         }
         Returns: string
       }
-      has_unique: { Args: { '': string }; Returns: string }
       helpdesk_abschliessen: {
         Args: { p_antwort: string; p_ergebnis: string; p_id: string; p_version: string }
         Returns: Json
@@ -21967,11 +23056,8 @@ export type Database = {
           zuletzt: string
         }[]
       }
-      in_todo: { Args: Record<PropertyKey, never>; Returns: boolean }
       integration_geprueft: { Args: { p_dienst: string; p_meldung: string; p_ok: boolean }; Returns: undefined }
       inventur_buchen: { Args: { p: Json; p_lagerort: string; p_notiz?: string }; Returns: number }
-      is_empty: { Args: { '': string }; Returns: string }
-      isnt_empty: { Args: { '': string }; Returns: string }
       k2_liste_uebernehmen: { Args: { p_offerte: string; p_positionen: Json }; Returns: number }
       kalender_abgleichen: {
         Args: { p_bis: string; p_eintraege: Json; p_person: string; p_von: string }
@@ -22135,7 +23221,6 @@ export type Database = {
         }[]
       }
       leads_erstkontakt_melden: { Args: Record<PropertyKey, never>; Returns: number }
-      lives_ok: { Args: { '': string }; Returns: string }
       mahnlauf_vorschlag: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -22445,8 +23530,6 @@ export type Database = {
           vorname: string
         }[]
       }
-      no_plan: { Args: Record<PropertyKey, never>; Returns: boolean[] }
-      num_failed: { Args: Record<PropertyKey, never>; Returns: number }
       objekt_heizung_setzen: { Args: { p_heizung: string; p_id: string }; Returns: undefined }
       objekte_heizung_offen: {
         Args: { p_limit?: number }
@@ -22492,7 +23575,6 @@ export type Database = {
         Returns: undefined
       }
       offerte_zurueck: { Args: { p_grund: string; p_offerte: string; p_ziel: string }; Returns: undefined }
-      os_name: { Args: Record<PropertyKey, never>; Returns: string }
       papierkorb: {
         Args: { p_limit?: number }
         Returns: {
@@ -22528,7 +23610,6 @@ export type Database = {
         }[]
       }
       partner_fristen_melden: { Args: { p_heute?: string }; Returns: number }
-      pass: { Args: Record<PropertyKey, never>; Returns: string } | { Args: { '': string }; Returns: string }
       person_austritt_setzen: {
         Args: { p_austritt: string; p_nachfolge?: string; p_person: string }
         Returns: undefined
@@ -22551,9 +23632,6 @@ export type Database = {
         }
         Returns: string
       }
-      pg_version: { Args: Record<PropertyKey, never>; Returns: string }
-      pg_version_num: { Args: Record<PropertyKey, never>; Returns: number }
-      pgtap_version: { Args: Record<PropertyKey, never>; Returns: number }
       plan_auswahl: { Args: Record<PropertyKey, never>; Returns: Json }
       plan_einteilen: { Args: { p: Json }; Returns: undefined }
       plan_entfernen: { Args: { p: Json }; Returns: undefined }
@@ -22579,6 +23657,79 @@ export type Database = {
         }[]
       }
       plz_gemeinden_speichern: { Args: { p_zeilen: Json }; Returns: number }
+      portal_abmelden: { Args: { p_token: string }; Returns: undefined }
+      portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
+      portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
+      portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
+      portal_anliegen_erfassen: {
+        Args: { p_art: string; p_fassung?: string; p_id: string; p_objekt?: string; p_text: string; p_token: string }
+        Returns: Json
+      }
+      portal_anliegen_liste: { Args: { p_kontakt: string }; Returns: Json }
+      portal_anmelden: { Args: { p_code: string; p_email: string; p_mandant: string }; Returns: Json }
+      portal_beleg: { Args: { p_fassung: string; p_token: string }; Returns: Json }
+      portal_code_anfordern: { Args: { p_email: string; p_mandant: string }; Returns: Json }
+      portal_dokument: { Args: { p_fassung: string; p_token: string }; Returns: Json }
+      portal_einladen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }
+      portal_entsperren: { Args: { p_zugang: string }; Returns: undefined }
+      portal_fassung_freigeben: {
+        Args: {
+          p_annahme_bis?: string
+          p_art: string
+          p_bezug: string
+          p_bytes: number
+          p_pfad: string
+          p_sha256: string
+          p_titel?: string
+        }
+        Returns: Json
+      }
+      portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
+      portal_person_einladen: {
+        Args: { p_email: string; p_nachname: string; p_objekt: string; p_rolle: string; p_vorname: string }
+        Returns: Json
+      }
+      portal_personen: { Args: { p_kontakt: string }; Returns: Json }
+      portal_protokoll: {
+        Args: { p_zugang: string }
+        Returns: {
+          am: string
+          details: Json
+          person: string
+          von: string
+          was: string
+        }[]
+      }
+      portal_sicht: { Args: { p_token: string }; Returns: Json }
+      portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
+      portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }
+      portal_stand: { Args: { p_kontakt: string }; Returns: Json }
+      portal_termin_bestaetigen: { Args: { p_am: string; p_termin: string; p_token: string }; Returns: Json }
+      portal_termin_verschieben: {
+        Args: { p_am: string; p_id: string; p_termin: string; p_text: string; p_token: string }
+        Returns: Json
+      }
+      portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
+      portal_unterzeichner_setzen: {
+        Args: { p_fassung: string; p_funktion?: string; p_zugang: string }
+        Returns: string
+      }
+      portal_upload_abschliessen: { Args: { p_id: string; p_token: string }; Returns: Json }
+      portal_upload_beginnen: {
+        Args: {
+          p_art: string
+          p_bytes: number
+          p_id: string
+          p_name: string
+          p_objekt?: string
+          p_token: string
+          p_typ: string
+        }
+        Returns: Json
+      }
+      portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }
       posteingang_aufgabe: {
         Args: { p_faellig: string; p_id: string; p_person: string; p_titel: string }
@@ -22842,7 +23993,6 @@ export type Database = {
       }
       runde_5_rappen: { Args: { p_rappen: number }; Returns: number }
       runde_franken: { Args: { p_rappen: number }; Returns: number }
-      runtests: { Args: Record<PropertyKey, never>; Returns: string[] } | { Args: { '': string }; Returns: string[] }
       sammelbestellung: { Args: { p_lieferant?: string }; Returns: Json }
       seriennummern_erfassen: { Args: { p: Json; p_bestellung: string }; Returns: number }
       service_akte: { Args: { p_id: string }; Returns: Json }
@@ -22914,7 +24064,6 @@ export type Database = {
       }
       sicherung_teil: { Args: { p_ab: number; p_anzahl: number; p_tabelle: string }; Returns: string }
       sicherung_wiederhergestellt: { Args: { p_anzahl: Json; p_id: string; p_person: string }; Returns: undefined }
-      skip: { Args: { '': string }; Returns: string } | { Args: { how_many: number; why: string }; Returns: string }
       sms_anfrage: { Args: { p_inhalt: Json; p_url: string; p_zeitlimit_ms?: number }; Returns: number }
       sms_antwort: {
         Args: { p_id: number }
@@ -23091,15 +24240,6 @@ export type Database = {
       termin_link_senden: { Args: { p_kanal?: string; p_verkaufschance: string }; Returns: Json }
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
       termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
-      throws_ok: { Args: { '': string }; Returns: string }
-      todo:
-        | { Args: { how_many: number }; Returns: boolean[] }
-        | { Args: { how_many: number; why: string }; Returns: boolean[] }
-        | { Args: { why: string }; Returns: boolean[] }
-        | { Args: { how_many: number; why: string }; Returns: boolean[] }
-      todo_end: { Args: Record<PropertyKey, never>; Returns: boolean[] }
-      todo_start:
-        { Args: Record<PropertyKey, never>; Returns: boolean[] } | { Args: { '': string }; Returns: boolean[] }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
@@ -23362,9 +24502,7 @@ export type Database = {
       [_ in never]: never
     }
     CompositeTypes: {
-      _time_trial_type: {
-        a_time: number | null
-      }
+      [_ in never]: never
     }
   }
 }

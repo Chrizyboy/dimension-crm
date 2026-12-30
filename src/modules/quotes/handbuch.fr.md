@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-30
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -60,6 +60,16 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 1. Ouvrir l’offre, **Nouvelle version**, glisser le nouveau PDF et noter brièvement ce qui a changé.
 2. Toutes les versions restent visibles sous **Versions**.
 
+### Valider l’offre pour le portail client (Halora)
+
+La section **Portail client** du dossier d’offre n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir l’offre, à droite dans la section **Portail client**, cliquer sur **Valider pour le portail**.
+2. Choisir le PDF exactement tel que le client doit le voir (l’offre d’Eturnity) et confirmer.
+3. Le client voit cette version dans son portail, acceptable jusqu’à la date **Valable jusqu’au** de l’offre.
+4. En cas de changement : **Valider une nouvelle version**. La version précédente est alors retirée automatiquement.
+5. Si le client ne doit plus voir l’offre : **Retirer** et indiquer le motif.
+
 ### Analyser
 
 1. Onglet **Analyse** : choisir la période 30, 90 ou 365 jours.
@@ -93,6 +103,7 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 - Le montant de l’offre est **hors TVA**. Contrat d’entreprise et valeur du contrat sont TTC.
 - Prix d’achat, marge et calcul seulement avec le droit **Prix**.
 - Une **offre indicative** est sans engagement (fourchette, hypothèses). Elle part au client seulement après la check-list et via **Envoyer par e-mail**.
+- Les versions validées pour le portail client ne peuvent **pas être modifiées**, seulement retirées (avec motif). Le client ne voit que la version valable.
 
 ## Questions fréquentes {#fragen}
 
@@ -106,6 +117,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Section **Portail client** dans le dossier d’offre (Halora, dès que le portail est activé) : **Valider pour le portail**, **Voir**, **Retirer**. Chaque validation est une version figée.
 - 28.12.2026 : Le PDF de l’offre indicative ressemble maintenant aux offres Halora d’Eturnity : titre à gauche, logo à droite, coûts en tableau encadré, en-tête de tableau noir, date et numéro en bas. En plus une photo en haut, « Votre maison peut faire plus » avec images et un appel clair « Fixer une visite sur place » avec téléphone.
 - 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Offre indicative rapide** : **Créer l'offre indicative** calcule l’offre avec les vrais prix Eturnity et crée le PDF (style Halora ou Dimension, deux pages). Ou déposer directement le PDF Eturnity terminé.
 - 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.

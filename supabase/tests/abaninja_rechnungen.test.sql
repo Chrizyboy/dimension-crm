@@ -2,7 +2,7 @@
 -- Kunde über AbaNinja-UUID oder Kundennummer, bezahlt/teilbezahlt/offen, Entwürfe und Unbekannte nicht, nicht doppelt,
 -- keine Automation, Storno aus AbaNinja und Zahlung beim nächsten Abgleich. Ausführen: npm run db:test
 begin;
-select plan(14);
+select plan(19);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000061a1', 'p61-bh@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, sprache) values
@@ -59,6 +59,28 @@ select is((select status from public.rechnungen where abaninja_uuid = 'inv-p61-1
 select public.abaninja_abgleich_anwenden($j${"rechnungen": [
   {"uuid": "inv-p61-2", "nummer": "RE-P61-2", "status": "cancelled", "total_rappen": 9900, "offen_rappen": 0}]}$j$::jsonb);
 select is((select status from public.rechnungen where abaninja_uuid = 'inv-p61-2'), 'storniert', 'Storno aus AbaNinja übernommen');
+
+-- Positionen aus AbaNinja (30.12.2026): übernommen, wenn sie auf den Rappen zum Total passen; sonst eine Zeile.
+select public.abaninja_abgleich_anwenden($j${"rechnungen": [
+  {"uuid": "inv-p61-5", "nummer": "RE-P61-5", "status": "open", "total_rappen": 108100, "offen_rappen": 108100,
+   "titel": "Service 961201", "empfaenger": ["aba-p61-1"], "inkl_mwst": false, "mwst_satz": 8.1,
+   "positionen": [{"text": "Montage", "menge": 2, "preis_rappen": 25050},
+                  {"text": "Material", "menge": 1, "einheit": "Stk", "preis_rappen": 49900}]},
+  {"uuid": "inv-p61-6", "nummer": "RE-P61-6", "status": "open", "total_rappen": 50000, "offen_rappen": 50000,
+   "titel": "Passt nicht", "empfaenger": ["aba-p61-1"], "inkl_mwst": true,
+   "positionen": [{"text": "Zeile", "menge": 1, "preis_rappen": 49000}]},
+  {"uuid": "inv-p61-7", "nummer": "RE-P61-7", "status": "open", "total_rappen": 30000, "offen_rappen": 30000,
+   "titel": "Unlesbar", "empfaenger": ["aba-p61-1"], "positionen": [{"text": "Zeile", "preis_rappen": "abc"}]}
+]}$j$::jsonb);
+select is((select jsonb_array_length(positionen) from public.rechnungen where abaninja_uuid = 'inv-p61-5'), 2,
+  'Positionen aus AbaNinja übernommen');
+select is((select total_rappen || '/' || netto_rappen || '/' || inkl_mwst from public.rechnungen where abaninja_uuid = 'inv-p61-5'),
+  '108100/100000/false', 'Total wie in AbaNinja, netto aus den Positionen');
+select is((select positionen -> 1 ->> 'einheit' from public.rechnungen where abaninja_uuid = 'inv-p61-5'), 'Stk', 'Einheit bleibt');
+select is((select (positionen -> 0 ->> 'preis_rappen') || '/' || total_rappen from public.rechnungen where abaninja_uuid = 'inv-p61-6'),
+  '50000/50000', 'Positionen, die nicht zum Total passen: eine Zeile mit dem Total');
+select is((select total_rappen from public.rechnungen where abaninja_uuid = 'inv-p61-7'), 30000::bigint,
+  'unlesbare Positionen brechen den Abgleich nicht ab');
 
 select * from finish();
 rollback;

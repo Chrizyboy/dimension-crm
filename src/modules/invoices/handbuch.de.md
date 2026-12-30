@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -153,6 +153,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
+- 30.12.2026: Im Mandat Halora heisst die Firma auf Rechnungen **Halora Energie AG**, und das PDF (**PDF**, **Per Mail**, Mahnung) steht auf dem Halora-Briefblatt wie die Akontorechnung für Hünenberg: Schriftzug oben links, Kasten **Rechnung an**, Positionen als Tabelle, QR-Zahlteil unten. **Abgleich AbaNinja** übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, jetzt auch die Positionen, wenn sie auf den Rappen zum Total passen; sonst bleibt wie bisher eine Zeile mit dem Total. So erscheint auch eine AbaNinja-Rechnung über **PDF** im Halora-Format. Schon übernommene Rechnungen ändern sich nicht. Bei Dimension Solaire bleibt das PDF gleich.
 - 29.12.2026: Im Mandat Halora tragen neue Rechnungen die Firma Halora Energie. Rechnungen, die vor dem Umzug von Dimension Solaire gestellt wurden, erscheinen wieder in der Liste und behalten ihre Firma. Entwürfe wurden auf Halora Energie umgestellt.
 - 03.12.2026: Neues Feld **Beleg-Adresse AbaNinja (DeepBox)** unter Einstellungen › Firmen & Bank. Freigegebene Lieferantenrechnungen gehen als PDF dorthin.
 - 03.12.2026: Reiter wie im alten CRM: **Aus dem CRM** und **AbaNinja**, dahinter **Eingangsrechnungen**. Filter wie V234: **Alle · Muri · Bulle** und **Geplant · Gestellt · Überfällig · Bezahlt** (nochmals klicken zeigt wieder alle). Finanzen ist wieder ein eigener Punkt in der Leiste, Spesen stehen unter Mein Tag.

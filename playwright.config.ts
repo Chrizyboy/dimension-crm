@@ -7,6 +7,9 @@ const executablePath = process.env.PW_CHROMIUM
 const MIT_DATENBANK =
   /(anmeldung|kunden|verkauf|offerten|integrationen|ausschreibungen|projekte|einkauf|baustelle|finanzen|marketing|automationen|ki|heute|handbuch|betrieb|ressourcen|grossprojekte|monteur|posteingang|aufgaben|ausgangskorb|zeiterfassung)\.spec/
 
+/** Tests des Kundenportals: laufen gegen den Portal-Server, nicht gegen die App. */
+const PORTAL = /portal\.spec/
+
 /**
  * Zwei Fassungen der App:
  * - Port 4173 ohne Datenbank (Vorschau): prüft Rahmen, Navigation und Bedienung ohne Anmeldung.
@@ -30,10 +33,18 @@ export default defineConfig({
   projects: [
     {
       name: 'desktop',
-      testIgnore: MIT_DATENBANK,
+      testIgnore: [MIT_DATENBANK, PORTAL],
       use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
-    { name: 'handy', testIgnore: MIT_DATENBANK, use: { ...devices['Pixel 7'] } },
+    { name: 'handy', testIgnore: [MIT_DATENBANK, PORTAL], use: { ...devices['Pixel 7'] } },
+    {
+      // Kundenportal «Mein Halora» (Ordner portal/): eigener kleiner Server mit erfundenen Daten, ohne Supabase.
+      // Die Tests setzen die Bildschirmgrösse selbst und laufen nacheinander (gemeinsamer Zustand der Attrappe).
+      name: 'portal',
+      testMatch: PORTAL,
+      fullyParallel: false,
+      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:8788' },
+    },
     {
       name: 'anmeldung',
       testMatch: /anmeldung\.spec/,
@@ -189,6 +200,13 @@ export default defineConfig({
       command: 'npx vite build --outDir dist-db && npx vite preview --outDir dist-db --port 4174',
       port: 4174,
       timeout: 300_000,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      // Portal-Server des Kundenportals mit Attrappe der Edge Function (Ports 8788 und 8799).
+      command: 'node --experimental-strip-types portal/dev.mjs --attrappe',
+      port: 8788,
+      timeout: 60_000,
       reuseExistingServer: !process.env.CI,
     },
   ],

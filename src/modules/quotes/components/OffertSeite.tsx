@@ -10,6 +10,7 @@ import { ChanceBox } from './ChanceBox'
 import { KundeBox } from './KundeBox'
 import { NaechsterSchrittBox } from './NaechsterSchrittBox'
 import { OffertAngaben } from './OffertAngaben'
+import { OffertPortalBox } from './OffertPortalBox'
 import { OffertKopf } from './OffertKopf'
 import { OffertSchritte } from './OffertSchritte'
 import { OffertVerlauf } from './OffertVerlauf'
@@ -67,6 +68,7 @@ export default function OffertSeite({ o, onZurueck }: { o: Offerte | null; onZur
         <div className="order-first flex flex-col gap-4 lg:order-none">
           <NaechsterSchrittBox o={o} />
           <ChanceBox o={o} />
+          <OffertPortalBox o={o} />
           <OffertAngaben o={o} />
         </div>
       </div>

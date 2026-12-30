@@ -18,6 +18,10 @@ const MM = 72 / 25.4
 
 /** PDF-Bytes. mahnstufe > 0 macht eine Mahnung mit offener Summe und Mahnfrist. */
 export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0): Promise<Uint8Array> {
+  // Firma im Mandat Halora: eigenes Briefblatt wie die Akontorechnung Hünenberg, gleiche Zahlen.
+  if (r.firma_daten.mandant === 'halora') {
+    return (await import('./rechnungPdfHalora')).rechnungPdfHalora(r, t, mahnstufe)
+  }
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   const titel = mahnstufe

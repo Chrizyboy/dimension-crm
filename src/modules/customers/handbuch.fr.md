@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -46,6 +46,29 @@ Tous les ménages et entreprises avec statut, dernier contact et toutes les affa
 2. Les fichiers d’offres et de projets sont dans SharePoint ; le lien mène directement au dossier.
 3. Les photos et PDF de l’ancien CRM figurent ici chez le client, y compris ceux de ses leads et offres. **Dossier de l'ancienne sauvegarde CRM** ouvre le dossier client que l’ancien CRM a créé dans SharePoint.
 
+### Inviter un client au portail client (Halora)
+
+La section **Portail client** n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir la fiche client, à droite dans la section **Portail client**, cliquer sur **Inviter au portail**. Le client doit avoir une adresse e-mail.
+2. L’invitation est dans la corbeille d’envoi et ne part qu’après validation. D’ici là s’affiche **Invitation en attente de validation**.
+3. **Ce que voit le client** montre ce que le client voit après la connexion : sous **Vos projets** l’étape (conseil, offre, contrat, préparation, montage, remise), la phrase correspondante, la date à laquelle nous nous voyons ou le contactons et le responsable ; en plus ses bâtiments, ses documents et ce qui est déjà fait. Si **Réponse en retard** s’affiche, le client le voit aussi : merci de le contacter tout de suite.
+4. **Bloquer l’accès** déconnecte le client tout de suite, par exemple après la vente de la maison. Le motif est obligatoire. **Rétablir l’accès** lève le blocage.
+5. **Journal** montre qui a invité, bloqué ou s’est connecté, et quand.
+
+### Inviter une autre personne au portail (Halora)
+
+1. Dans la fiche client, section **Portail client**, cliquer sur **Personnes**. La fenêtre montre qui voit les bâtiments de ce client dans le portail.
+2. Sous **Inviter une autre personne**, saisir prénom, nom, adresse e-mail et **Rôle** (par exemple cohabitant ou gérance), choisir le bâtiment s’il y en a plusieurs, puis **Inviter**.
+3. La personne est créée comme contact (ou le contact existant avec cette adresse e-mail est utilisé) et figure chez le client parmi les interlocuteurs. L’invitation se trouve dans la corbeille d’envoi et part avec la validation.
+4. Si le client demande lui-même une autre personne dans le portail, cela arrive comme message avec nom, adresse e-mail et droit souhaité : inviter ensuite comme ci-dessus et répondre au message.
+
+### Répondre aux questions et demandes du portail (Halora)
+
+1. Quand le client écrit une question ou un message dans le portail, la personne responsable reçoit une tâche et une notification. Dans la fiche client, elle figure à droite sous **Questions et demandes du portail**, avec la date jusqu’à laquelle nous avons promis une réponse.
+2. **Répondre**, écrire le texte, **Envoyer la réponse**. La réponse apparaît ensuite dans le portail, la tâche est terminée et le client reçoit un court e-mail l’informant qu’une réponse l’attend (sans le contenu).
+3. Une panne ou un défaut signalé dans le portail est un cas de service : le titre mène au dossier du cas. Le client voit dans le portail l’état du cas et le rendez-vous.
+
 ### Imprimer la fiche client
 
 1. **Autres actions**, **Imprimer la fiche client** : toutes les données importantes sur une page A4.
@@ -59,12 +82,17 @@ Tous les ménages et entreprises avec statut, dernier contact et toutes les affa
 
 - Les e-mails Outlook avec le client arrivent dans la chronologie.
 - Le statut du client suit son affaire la plus avancée (lead, offre envoyée, chantier, construit …).
+- Portail client (Halora, dès qu’il est activé) : rendez-vous, offre, contrat d’entreprise, demande à la commune, annonce au gestionnaire de réseau, matériel, montage et mise en service apparaissent d’eux-mêmes chez le client sous **Déjà fait**, dès que l’étape est terminée dans Halora Work. Si une étape est annulée, la phrase disparaît aussi.
+- Portail client : l’étape sous **Vos projets** suit l’état dans Halora Work (rendez-vous, offre, contrat d’entreprise, date du chantier, mise en service). Tant que l’offre est en préparation, le portail dit « Nous vous contactons au plus tard le … » : c’est le rendez-vous plus notre objectif de cinq jours ouvrables pour l’offre. Après l’envoi, c’est la prochaine relance qui compte, avant le montage le début du chantier.
 
 ## Règles {#regeln}
 
 - Rien n’est supprimé définitivement. **Mettre à la corbeille** range le client ; dans le [Carnet d’adresses](kapitel:contacts) sous **Corbeille**, on le récupère.
 - **Blocage publicitaire** : ni e-mails en série, ni newsletter.
 - **Exporter les données (LPD)** remet au client, sur demande, toutes ses données.
+- Une réponse envoyée dans le portail client ne peut plus être modifiée. Chaque demande a exactement une réponse ; pour la suite, le client écrit un nouveau message.
+- Personne n’est invité depuis le portail : le client peut seulement demander une autre personne, l’invitation est toujours validée par quelqu’un de Halora.
+- Dans le portail client, le client ne voit jamais la marge, les prix d’achat ni les notes internes. Il se connecte avec son adresse e-mail et un code, sans mot de passe.
 
 ## Questions fréquentes {#fragen}
 
@@ -82,6 +110,11 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Le client peut envoyer dans le portail sa **facture d’électricité, des photos et d’autres documents**. Ils se trouvent sous **Documents** dans le dossier **Du client (portail client)**, la personne responsable reçoit une notification.
+- 30.12.2026 : Dans la section **Portail client**, nouveau **Personnes** : voir qui a accès et **Inviter une autre personne**. Dans le portail, le client choisit sa langue et peut se déconnecter de tous les appareils.
+- 30.12.2026 : **Questions et demandes du portail** dans la fiche client : lire et répondre directement dans le portail avec **Répondre**. Les pannes et défauts signalés dans le portail sont des cas de service.
+- 30.12.2026 : **Ce que voit le client** montre **Vos projets** avec l’étape, la date de réponse et le responsable.
+- 30.12.2026 : Section **Portail client** dans la fiche client (Halora, dès que le portail est activé) : **Inviter au portail**, **Ce que voit le client**, **Bloquer l’accès** et **Journal**. L’invitation passe par la corbeille d’envoi.
 - 29.12.2026 : Dans la chronologie, **E-mail envoyé** n’apparaît que si l’e-mail est vraiment parti. Ce qui attend dans la corbeille d’envoi s’appelle **E-mail en attente de validation** ou **E-mail validé, pas encore envoyé** ; ce qui a été rejeté n’apparaît pas.
 - 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 15.12.2026 : Deux mandats. En haut, le bouton de mandat passe de **Dimension Solaire** à **Halora Energie** ; chacun ne montre que ses clients. Nouveau dans la fiche client : **Déplacer vers Halora Energie**.

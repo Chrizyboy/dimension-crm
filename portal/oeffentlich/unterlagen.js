@@ -1,0 +1,128 @@
+// Unterlagen: die freigegebenen Fassungen von Offerte und Werkvertrag. Die Datei selbst kommt über einen Link, der
+// nach einer Minute erlischt; die Datenbank vermerkt jedes Öffnen.
+
+import { ruf } from './api.js'
+import { adresse, h, karte, marke, tagKurz, zeichen } from './bausteine.js'
+import { hochladenKarte } from './hochladen.js'
+import { fuelle } from './texte.js'
+
+/**
+ * Öffnet ein Dokument im selben Fenster (so blockiert kein Browser ein neues Fenster).
+ * @returns {Promise<string>} Fehlertext oder leer
+ */
+export async function oeffneDokument(ctx, fassung) {
+  const r = await ruf('dokument', { fassung })
+  if (r.status === 401) return (ctx.abgelaufen(), '')
+  if (r.status === 404) return ctx.t.unterlagen.nichtDa
+  if (r.status !== 200 || typeof r.daten.url !== 'string') return ctx.fehlerText(r)
+  let adr
+  try {
+    adr = new URL(r.daten.url)
+  } catch {
+    return ctx.fehlerText(r)
+  }
+  // Nur Web-Adressen: nie ein Skript oder eine andere Art von Link ausführen.
+  if (adr.protocol !== 'https:' && adr.protocol !== 'http:') return ctx.fehlerText(r)
+  location.assign(adr.href)
+  return ''
+}
+
+/** Stand der Bestätigung als Marke, oder nichts, wenn dieses Dokument nicht bestätigt wird. */
+function standMarke(t, u) {
+  if (!u) return null
+  if (u.stand === 'unterzeichnet' || u.ich === 'unterzeichnet') return marke(t.unterzeichnet, 'gut')
+  if (u.kann) return marke(t.wartetSie, 'laeuft')
+  return u.stand === 'teil' || u.stand === 'offen' ? marke(t.wartetAndere, 'offen') : null
+}
+
+/** Eine Zeile mit Titel, Fassung, Frist und den Knöpfen. */
+function zeile(ctx, d, meldung) {
+  const t = ctx.t.unterlagen
+  const frist = d.annahme_bis ? (d.offen ? fuelle(t.bis, { tag: tagKurz(d.annahme_bis) }) : t.vorbei) : ''
+  const fertig = d.unterschrift?.stand === 'unterzeichnet'
+  const oeffnen = h(
+    'button',
+    {
+      type: 'button',
+      klasse: 'knopf klein',
+      onclick: async () => {
+        oeffnen.disabled = true
+        meldung.textContent = await oeffneDokument(ctx, d.id)
+        oeffnen.disabled = false
+      },
+    },
+    zeichen('datei'),
+    t.oeffnen,
+  )
+  return h(
+    'li',
+    null,
+    h(
+      'div',
+      { klasse: 'zeile-text' },
+      h('strong', null, d.titel || (d.art === 'werkvertrag' ? ctx.t.unterlagen.vertraege : ctx.t.unterlagen.offerten)),
+      h(
+        'small',
+        null,
+        [fuelle(t.fassung, { n: d.fassung, tag: tagKurz(d.freigegeben_am) }), fertig ? '' : frist]
+          .filter(Boolean)
+          .join(' · '),
+      ),
+      standMarke(t, d.unterschrift),
+    ),
+    h(
+      'div',
+      { klasse: 'zeile-knoepfe' },
+      d.unterschrift?.kann
+        ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
+        : null,
+      oeffnen,
+      h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
+    ),
+  )
+}
+
+/**
+ * Seite «Unterlagen».
+ * @param {any} ctx
+ * @returns {Node[]}
+ */
+export function zeigeUnterlagen(ctx) {
+  const t = ctx.t.unterlagen
+  const alle = ctx.sicht.dokumente ?? []
+  const meldung = h('p', { klasse: 'meldung', role: 'alert' })
+  const gruppe = (titel, art) => {
+    const liste = alle.filter((d) => d.art === art)
+    return liste.length
+      ? karte(
+          titel,
+          null,
+          h(
+            'ul',
+            { klasse: 'zeilen' },
+            liste.map((d) => zeile(ctx, d, meldung)),
+          ),
+        )
+      : null
+  }
+  const haeuser = ctx.sicht.gebaeude ?? []
+  return [
+    h('h1', { klasse: 'seitentitel' }, t.titel),
+    meldung,
+    alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
+    gruppe(t.vertraege, 'werkvertrag'),
+    gruppe(t.offerten, 'offerte'),
+    hochladenKarte(ctx),
+    haeuser.length
+      ? karte(
+          t.gebaeude,
+          null,
+          h(
+            'ul',
+            { klasse: 'zeilen' },
+            haeuser.map((g) => h('li', null, h('div', { klasse: 'zeile-text' }, h('strong', null, adresse(g))))),
+          ),
+        )
+      : null,
+  ].filter(Boolean)
+}

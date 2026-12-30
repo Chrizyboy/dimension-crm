@@ -1,0 +1,139 @@
+/* Inhalt: Seitentitel, Karten, Stand mit den sechs Stationen, Rückmeldetag. */
+.seitentitel {
+  font-family: var(--kopf);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+}
+.stapel > * + *,
+#inhalt > * + * {
+  margin-top: 16px;
+}
+#inhalt > .seitentitel + .textlink {
+  margin-top: 0;
+}
+
+.karte {
+  background: var(--flaeche);
+  border-radius: var(--radius);
+  box-shadow: var(--schatten);
+  padding: 24px 22px;
+  min-width: 0;
+}
+.karte.gold {
+  background: linear-gradient(160deg, var(--gold-hell), #fff 62%);
+  box-shadow:
+    inset 0 0 0 1px rgba(232, 163, 23, 0.5),
+    var(--schatten);
+}
+.karte > * + * {
+  margin-top: 12px;
+}
+.karten-titel {
+  font-family: var(--kopf);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+.etikett {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--leise);
+}
+.vorhaben-titel {
+  font-family: var(--kopf);
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-top: 2px;
+}
+.satz {
+  font-size: 1.35rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.leise {
+  color: var(--leise);
+}
+.oben {
+  margin-top: 18px;
+}
+.fuss {
+  border-top: 1px solid var(--linie);
+  padding-top: 14px;
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+.fuss:empty {
+  display: none;
+}
+.rueck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.rueck .zeichen {
+  margin-top: 2px;
+  color: var(--gold-text);
+}
+
+.stationen {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 18px;
+}
+.stationen li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--leise);
+  text-align: center;
+}
+.stationen li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--linie);
+}
+.stationen li:first-child::before {
+  display: none;
+}
+.stationen li.fertig::before,
+.stationen li.jetzt::before {
+  background: var(--tinte);
+}
+.stationen i {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--flaeche);
+  border: 2px solid #c9c9cf;
+}
+.stationen .fertig i {
+  background: var(--tinte);
+  border-color: var(--tinte);
+}
+.stationen .jetzt i {
+  background: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232, 163, 23, 0.25);
+}
+.stationen .jetzt span {
+  color: var(--tinte);
+  font-weight: 600;
+}
+.stationen span {
+  display: none;
+}
+.station-text {
+  color: var(--leise);
+  font-size: 0.95rem;
+}

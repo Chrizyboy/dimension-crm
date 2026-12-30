@@ -1,0 +1,287 @@
+// Ersatz für die Edge Function «portal», nur zum Entwickeln und für die Browser-Tests. Erfundene Daten, nie echte
+// Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
+import http from 'node:http'
+
+import { belegDaten } from './attrappeBeleg.mjs'
+import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
+import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
+
+export const SCHLUESSEL = 'nur-fuer-die-attrappe'
+export const EMAIL = 'hans.meier@test.local'
+export const CODE = '123456'
+export const SMS_CODE = '654321'
+const FASSUNG = '11111111-1111-4111-8111-111111111111'
+const OFFERTE = '22222222-2222-4222-8222-222222222222'
+const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
+const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
+
+/** Der Anfangszustand. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
+const anfang = () => ({
+  unterzeichnet: null,
+  codeAngefordert: false,
+  gesperrt: false,
+  anliegen: [],
+  uploads: [],
+  termin: null,
+  sprache: 'de',
+  zaehler: {
+    unterschreiben: 0,
+    beleg: 0,
+    abschluss: 0,
+    code: 0,
+    anliegen: 0,
+    vorgaenge: 0,
+    uploads: 0,
+    abgelegt: 0,
+    dokumente: 0,
+    terminBestaetigen: 0,
+    terminBestaetigt: 0,
+    terminWunsch: 0,
+  },
+})
+
+/** Zustand der Attrappe. */
+export const welt = { sitzungen: new Set(), ...anfang() }
+
+/** Setzt die Attrappe zurück (zwischen zwei Tests). */
+export function zuruecksetzen() {
+  welt.sitzungen.clear()
+  Object.assign(welt, anfang())
+}
+
+function sicht() {
+  // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag.
+  return { ...grundSicht(), ...terminSicht(welt) }
+}
+
+function grundSicht() {
+  const fertig = !!welt.unterzeichnet
+  return {
+    person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: welt.sprache },
+    zugang: { email: EMAIL, sprache: welt.sprache, geraete: welt.sitzungen.size },
+    personen: [
+      {
+        objekt_id: GEBAEUDE,
+        name: 'Hans Meier',
+        rolle: 'eigentuemer',
+        rolle_text: welt.sprache === 'fr' ? 'Propriétaire' : 'Eigentümerin oder Eigentümer',
+        unterschreiben: true,
+        ich: true,
+        angemeldet: true,
+      },
+      {
+        objekt_id: GEBAEUDE,
+        name: 'Sandra Meier',
+        rolle: 'mitbewohner',
+        rolle_text: welt.sprache === 'fr' ? 'Cohabitant' : 'Mitbewohnerin oder Mitbewohner',
+        unterschreiben: false,
+        ich: false,
+        angemeldet: false,
+      },
+    ],
+    absender: 'Halora Energie',
+    ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
+    anliegen: [...welt.anliegen].reverse(),
+    ...uploadSicht(welt),
+    melden: [{ objekt_id: GEBAEUDE, stoerung: true, mangel: true }],
+    gebaeude: [
+      {
+        id: GEBAEUDE,
+        strasse: 'Sonnenweg 8',
+        plz: '5630',
+        ort: 'Muri',
+        rolle: 'eigentuemer',
+        unterschreiben: true,
+        preise: true,
+      },
+    ],
+    erledigt: [
+      ...(fertig ? [{ art: 'vertrag_unterzeichnet', am: welt.unterzeichnet, text: 'Werkvertrag bestätigt' }] : []),
+      { art: 'offerte_bereit', am: '2027-01-14T09:00:00Z', text: 'Offerte für Sie bereitgestellt' },
+      { art: 'termin_bestaetigt', am: '2027-01-12T13:00:00Z', text: 'Termin bei Ihnen zu Hause' },
+    ],
+    dokumente: [
+      {
+        id: FASSUNG,
+        art: 'werkvertrag',
+        titel: 'Werkvertrag H-2027-0042',
+        fassung: 1,
+        freigegeben_am: '2027-01-18T10:00:00Z',
+        annahme_bis: '2027-02-17T22:59:59Z',
+        offen: true,
+        unterschrift: {
+          stand: fertig ? 'unterzeichnet' : 'offen',
+          ich: fertig ? 'unterzeichnet' : 'offen',
+          kann: !fertig,
+          unterzeichner: [
+            {
+              name: 'Hans Meier',
+              funktion: 'Eigentümer',
+              am: welt.unterzeichnet,
+              weg: fertig ? 'portal' : null,
+              ich: true,
+            },
+          ],
+          erklaerungen: {
+            zustimmung: 'Ich habe den Werkvertrag und die Bedingungen gelesen und bin damit einverstanden.',
+            berechtigung: 'Ich bin berechtigt, diesen Vertrag in der angegebenen Funktion abzuschliessen.',
+          },
+        },
+      },
+      {
+        id: OFFERTE,
+        art: 'offerte',
+        titel: 'Offerte Solaranlage mit Speicher',
+        fassung: 1,
+        freigegeben_am: '2027-01-14T09:00:00Z',
+        annahme_bis: '2027-02-13T22:59:59Z',
+        offen: true,
+        unterschrift: null,
+      },
+    ],
+    vorgaenge: [
+      fertig
+        ? {
+            id: 'v1',
+            titel: 'Solaranlage mit Speicher',
+            station: 3,
+            phase: 'vorbereitung',
+            satz: 'Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.',
+            rueckmeldung: null,
+            zustaendig: { name: 'Loris Pisciotta' },
+          }
+        : {
+            id: 'v1',
+            titel: 'Solaranlage mit Speicher',
+            station: 2,
+            phase: 'vertrag_bereit',
+            satz: 'Ihr Werkvertrag ist bereit.',
+            rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
+            zustaendig: { name: 'Loris Pisciotta' },
+          },
+    ],
+  }
+}
+
+/** Beantwortet eine Anfrage wie die Edge Function. */
+export function antworte(schluessel, a) {
+  if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
+  if (a.aktion === 'code') return (welt.zaehler.code++, [200, { ok: true }])
+  if (a.aktion === 'anmelden') {
+    if (a.email !== EMAIL || a.code !== CODE || welt.gesperrt) return [401, { ok: false, fehler: 'code' }]
+    const token = `tok_${Math.random().toString(36).slice(2).padEnd(24, 'x')}${Date.now()}`
+    welt.sitzungen.add(token)
+    return [200, { ok: true, token, gueltig_bis: new Date(Date.now() + 86_400_000).toISOString() }]
+  }
+  if (!welt.sitzungen.has(a.token) || welt.gesperrt) return [401, { ok: false, fehler: 'sitzung' }]
+  if (a.aktion === 'abmelden') return (welt.sitzungen.delete(a.token), [200, { ok: true }])
+  if (a.aktion === 'abmelden_alle') return (welt.sitzungen.clear(), [200, { ok: true }])
+  if (a.aktion === 'sprache') {
+    if (a.sprache !== 'de' && a.sprache !== 'fr') return [400, { ok: false, fehler: 'sprache' }]
+    welt.sprache = a.sprache
+    return [200, { ok: true, sprache: a.sprache }]
+  }
+  if (a.aktion === 'dokument')
+    return a.fassung === FASSUNG || a.fassung === OFFERTE
+      ? [200, { ok: true, titel: 'Dokument', url: `http://127.0.0.1:${PORT}/datei/${a.fassung}.pdf` }]
+      : [404, { ok: false, fehler: 'dokument' }]
+  if (a.aktion === 'beleg') {
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (!welt.unterzeichnet) return [404, { ok: false, fehler: 'beleg' }]
+    welt.zaehler.beleg++
+    return [200, { ok: true, beleg: belegDaten(welt) }]
+  }
+  if (a.aktion === 'unterschrift_code') {
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (a.zustimmung !== true || a.berechtigung !== true) return [400, { ok: false, fehler: 'erklaerung' }]
+    if (welt.unterzeichnet) return [409, { ok: false, fehler: 'unterzeichnet' }]
+    welt.codeAngefordert = true
+    return [200, { ok: true, kanal: 'sms', an: '••• •• 45 67', gueltig_min: 10 }]
+  }
+  if (a.aktion === 'unterschreiben') {
+    welt.zaehler.unterschreiben++
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    // Dieselbe Anfrage zweimal gibt dieselbe Antwort, abgeschlossen wird genau einmal.
+    if (welt.unterzeichnet) return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    if (!welt.codeAngefordert || a.code !== SMS_CODE) return [401, { ok: false, fehler: 'code' }]
+    welt.unterzeichnet = new Date().toISOString()
+    welt.zaehler.abschluss++
+    return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+  }
+  if (a.aktion === 'anliegen') {
+    welt.zaehler.anliegen++
+    if (!ARTEN.includes(a.was)) return [400, { ok: false, fehler: 'art' }]
+    if (typeof a.text !== 'string' || a.text.trim().length < 2) return [400, { ok: false, fehler: 'text' }]
+    // Dieselbe Kennung zweimal: dieselbe Antwort, aber kein zweiter Vorgang.
+    let eintrag = welt.anliegen.find((x) => x.id === a.id)
+    if (!eintrag) {
+      const service = a.was === 'stoerung' || a.was === 'mangel'
+      eintrag = {
+        id: a.id,
+        art: a.was,
+        text: a.text.trim(),
+        am: new Date().toISOString(),
+        fassung_id: a.fassung ?? null,
+        objekt_id: a.objekt ?? null,
+        ich: true,
+        von: 'Hans Meier',
+        stand: 'offen',
+        nummer: service ? `S-2027-00${welt.anliegen.length + 1}` : null,
+        termin_am: null,
+        rueckmeldung_bis: '2027-01-21',
+        ueberfaellig: false,
+        antwort: null,
+        beantwortet_am: null,
+        beantwortet_von: null,
+      }
+      welt.anliegen.push(eintrag)
+      welt.zaehler.vorgaenge++
+    }
+    return [200, { ok: true, rueckmeldung_bis: eintrag.rueckmeldung_bis, nummer: eintrag.nummer }]
+  }
+  if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
+  if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
+  return [200, { ok: true, sicht: sicht() }]
+}
+
+/** Für die Tests: Halora beantwortet die neueste Meldung (im CRM macht das die zuständige Person). */
+export function beantworte() {
+  const a = welt.anliegen.at(-1)
+  if (!a) return
+  Object.assign(a, {
+    stand: 'beantwortet',
+    antwort: 'Ja, der Speicher ist im Preis enthalten.',
+    beantwortet_am: new Date().toISOString(),
+    beantwortet_von: 'Loris Pisciotta',
+  })
+}
+
+export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
+
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin und /termin-neu. */
+export function starte() {
+  return http
+    .createServer(async (req, res) => {
+      const sende = (status, daten, typ = 'application/json') => (
+        res.writeHead(status, { 'content-type': typ }),
+        res.end(typ === 'application/json' ? JSON.stringify(daten) : daten)
+      )
+      if (req.url === '/zustand') return sende(200, { ...welt, sitzungen: welt.sitzungen.size })
+      if (req.url === '/zuruecksetzen') return (zuruecksetzen(), sende(200, { ok: true }))
+      if (req.url === '/sperren') return ((welt.gesperrt = true), sende(200, { ok: true }))
+      if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
+      if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
+      if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
+      if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
+      const abgelegt = await speicherPut(welt, req)
+      if (abgelegt) return sende(abgelegt, { ok: abgelegt === 200 })
+      let text = ''
+      for await (const teil of req) text += teil
+      const [status, daten] = antworte(
+        (req.headers.authorization ?? '').replace(/^Bearer\s+/i, ''),
+        JSON.parse(text || '{}'),
+      )
+      sende(status, daten)
+    })
+    .listen(PORT, '127.0.0.1')
+}

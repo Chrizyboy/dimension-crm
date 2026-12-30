@@ -1,0 +1,214 @@
+/* Rahmen: Foto mit Logo, Reitern und Begrüssung. Am Handy oben, am PC links (schmal auf Unterseiten). */
+#bild {
+  position: relative;
+  color: #fff;
+  padding: 16px 18px 20px;
+  min-height: 172px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  background:
+    linear-gradient(180deg, rgba(8, 20, 48, 0.62), rgba(8, 20, 48, 0.82)),
+    url('/bild/hero-1600.webp') center / cover no-repeat #10244a;
+}
+.bild-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  display: inline-flex;
+  height: 30px;
+  color: #fff;
+}
+.logo svg {
+  height: 100%;
+  width: auto;
+}
+#bild-zeile {
+  color: #ffd27a;
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+#bild-titel {
+  font-family: var(--kopf);
+  font-weight: 700;
+  font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-top: 4px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+#reiter {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  color: var(--leise);
+}
+#reiter[hidden] {
+  display: none;
+}
+#reiter a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+  justify-content: center;
+  text-decoration: none;
+  border-radius: 18px;
+  font-size: 0.85rem;
+}
+#reiter a[aria-current='page'] {
+  color: var(--tinte);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.06);
+}
+
+#inhalt {
+  padding: 18px 14px 120px;
+  max-width: 760px;
+  margin: 0 auto;
+  width: 100%;
+}
+[data-seite='anmelden'] #inhalt {
+  padding-bottom: 40px;
+}
+.laden {
+  color: var(--leise);
+  padding: 30px 8px;
+}
+
+@media (min-width: 1024px) {
+  #rahmen {
+    display: grid;
+    grid-template-columns: var(--bildbreite) minmax(0, 1fr);
+    min-height: 100vh;
+  }
+  #rahmen[data-seite='start'],
+  #rahmen[data-seite='anmelden'],
+  #rahmen[data-seite='laden'] {
+    --bildbreite: min(44vw, 760px);
+  }
+  #bild {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: 34px 34px 44px;
+  }
+  .bild-kopf {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 26px;
+  }
+  #rahmen[data-seite='start'] .bild-kopf,
+  #rahmen[data-seite='anmelden'] .bild-kopf {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 44px;
+  }
+  .logo {
+    height: 38px;
+  }
+  #reiter {
+    position: static;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    color: #fff;
+    gap: 6px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  #rahmen[data-seite='start'] #reiter {
+    flex-direction: row;
+    width: auto;
+    gap: 22px;
+  }
+  #reiter a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 1rem;
+    border-radius: 14px;
+  }
+  #reiter a[aria-current='page'] {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.16);
+  }
+  #rahmen[data-seite='start'] #reiter a {
+    padding: 0 4px;
+    border-radius: 0;
+  }
+  #rahmen[data-seite='start'] #reiter a .zeichen {
+    display: none;
+  }
+  #rahmen[data-seite='start'] #reiter a[aria-current='page'] {
+    background: none;
+    box-shadow: inset 0 -2px 0 var(--gold);
+  }
+  #rahmen:not([data-seite='start']):not([data-seite='anmelden']):not([data-seite='laden']) #bild-titel {
+    font-size: 1.5rem;
+  }
+  #inhalt {
+    padding: 56px clamp(24px, 4vw, 64px) 64px;
+    margin: 0;
+    max-width: 880px;
+  }
+  .karte {
+    padding: 30px 30px;
+  }
+  .karte.schmal {
+    max-width: 520px;
+  }
+  .stationen li {
+    font-size: 0.9rem;
+  }
+  .stationen span {
+    display: block;
+  }
+}
+
+/* Handy im Querformat (wenig Höhe): Foto und Reiter werden flach, damit der Inhalt Platz hat. */
+@media (max-height: 540px) and (max-width: 1023px) {
+  #bild {
+    min-height: 0;
+    padding: 12px max(18px, env(safe-area-inset-left, 0px)) 14px;
+    gap: 8px;
+  }
+  #reiter {
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    left: max(12px, env(safe-area-inset-left, 0px));
+    right: max(12px, env(safe-area-inset-right, 0px));
+    padding: 4px;
+    border-radius: 20px;
+  }
+  #reiter a {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 0.95rem;
+  }
+  #inhalt {
+    padding-bottom: 84px;
+  }
+}

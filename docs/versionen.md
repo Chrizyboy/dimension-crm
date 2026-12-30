@@ -6,6 +6,17 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.52
+
+- Halora: Werkvertrag und Rechnung lauten im Mandat Halora auf die Halora Energie AG, Aarauerstrasse 7, 5630 Muri, und sehen aus wie die Unterlagen für Hünenberg (Halora-Briefblatt, Kästen, Tabellen, AGB zweispaltig, QR-Zahlteil). Bei Dimension Solaire bleibt alles gleich.
+- Halora: «Abgleich AbaNinja» übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, auch die Positionen. Über «PDF» erscheinen sie im Halora-Format.
+- Kundenportal Halora, Fundament: In der Kundenakte gibt es den Abschnitt «Kundenportal» mit «Ins Portal einladen», «So sieht es der Kunde», «Zugang sperren» und «Protokoll». Er erscheint erst, wenn das Portal eingeschaltet ist; bis dahin ändert sich nichts.
+- Die Einladung geht wie jede Mail über den Ausgangskorb und braucht eine Freigabe.
+- Was im Portal unter «Bisher erledigt» steht, füllt sich von selbst aus Halora Work (Termin, Offerte, Werkvertrag, Gesuche, Material, Montage, Inbetriebnahme).
+- Offerte und Werkvertrag lassen sich in ihrer Akte «Fürs Portal freigeben»: Jede Freigabe ist eine feste Fassung, die sich nur zurückziehen lässt. Auch das erscheint erst mit eingeschaltetem Portal.
+- Vorbereitet und noch ausgeschaltet: Der Kunde kann den Werkvertrag im Portal mit einem Code per SMS verbindlich bestätigen. Die Vertrags-Akte zeigt dann, wer unterzeichnet hat.
+- «So sieht es der Kunde» zeigt neu «Ihre Vorhaben»: an welcher der sechs Stationen jedes Vorhaben steht, den Satz dazu, wann wir uns sehen oder melden und wer zuständig ist. Halora Work rechnet das aus Anfrage, Offerte, Werkvertrag und Projekt.
+
 ## 1.3.51
 
 - Grossprojekte (Halora): Jedes bewilligte Projekt hat einen nächsten Schritt mit Datum. Dimension Work schlägt ihn bei jedem Wechsel der Stufe vor und erinnert, wenn er überfällig ist. «Mein Tag» zeigt zuerst, was heute fällig ist.

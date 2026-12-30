@@ -54,10 +54,12 @@ function umbrechen(teile: Teil[], breite: number, groesse: number, s: Schriften)
 
 /** PDF-Bytes des Werkvertrags. */
 export async function werkvertragPdf(v: VertragInhalt): Promise<Uint8Array> {
+  // Mandat mit eigener Marke (Halora): eigenes Briefblatt wie der Vertrag Hünenberg, gleicher Inhalt.
+  if (v.blatt) return (await import('./vertragPdfHalora')).werkvertragPdfHalora(v, v.blatt)
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(`${v.titel} ${v.parteien}`))
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(sicher(v.firma))
   const s: Schriften = {
     normal: await doc.embedFont(StandardFonts.Helvetica),
     fett: await doc.embedFont(StandardFonts.HelveticaBold),
