@@ -1,0 +1,89 @@
+// Schnittstelle des Portal-Servers für die eigene Oberfläche (/api/…). Sie übersetzt zwischen Browser und Edge
+// Function: Der Browser kennt nur das Cookie, das Token der Sitzung sieht er nie. Regeln stehen in der Datenbank.
+
+import { rufeEdge, type Abruf, type EdgeAntwort, type Umgebung } from './edge.ts'
+import { json, leseSitzung, loescheSitzung, setzeSitzung } from './kopf.ts'
+
+/** Grösster Körper einer Anfrage, gleich wie in der Edge Function. */
+const HOECHSTENS_BYTES = 4_000
+
+/** Pfad → Aktion der Edge Function und ob es dafür eine Sitzung braucht. */
+const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] }> = {
+  '/api/code': { aktion: 'code', sitzung: false, felder: ['email'] },
+  '/api/anmelden': { aktion: 'anmelden', sitzung: false, felder: ['email', 'code'] },
+  '/api/sicht': { aktion: 'sicht', sitzung: true, felder: [] },
+  '/api/abmelden': { aktion: 'abmelden', sitzung: true, felder: [] },
+  '/api/dokument': { aktion: 'dokument', sitzung: true, felder: ['fassung'] },
+  '/api/unterschrift-code': {
+    aktion: 'unterschrift_code',
+    sitzung: true,
+    felder: ['fassung', 'zustimmung', 'berechtigung'],
+  },
+  '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
+}
+
+/**
+ * Kommt die Anfrage wirklich von unserer eigenen Seite? Der Browser setzt «Origin» selbst, eine fremde Seite kann
+ * ihn nicht fälschen. Dazu ein eigener Kopf, den ein fremdes Formular nicht mitschicken kann.
+ */
+function vonUns(req: Request): boolean {
+  const herkunft = req.headers.get('origin')
+  return herkunft === new URL(req.url).origin && req.headers.get('x-mein-halora') === '1'
+}
+
+/** Liest den Körper als JSON-Objekt, höchstens 4 KB. `null`, wenn er zu gross oder kein Objekt ist. */
+async function leseKoerper(req: Request): Promise<Record<string, unknown> | null> {
+  const text = await req.text().catch(() => '')
+  if (new TextEncoder().encode(text).length > HOECHSTENS_BYTES) return null
+  if (!text) return {}
+  try {
+    const wert: unknown = JSON.parse(text)
+    return wert && typeof wert === 'object' && !Array.isArray(wert) ? (wert as Record<string, unknown>) : null
+  } catch {
+    return null
+  }
+}
+
+/** Gibt nur weiter, was der Browser wissen darf. Das Token der Sitzung gehört nie dazu. */
+function ohneToken(daten: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(daten).filter(([name]) => name !== 'token'))
+}
+
+/**
+ * Beantwortet eine Anfrage an /api/…. Unbekannte Wege, fremde Herkunft und zu grosse Körper werden abgelehnt, bevor
+ * die Edge Function etwas davon sieht.
+ */
+export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): Promise<Response> {
+  const weg = WEGE[new URL(req.url).pathname]
+  if (!weg) return json(404, { ok: false, fehler: 'weg' })
+  if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })
+  if (!vonUns(req)) return json(403, { ok: false, fehler: 'herkunft' })
+  const koerper = await leseKoerper(req)
+  if (!koerper) return json(413, { ok: false, fehler: 'zu_gross' })
+
+  const token = leseSitzung(req)
+  if (weg.sitzung && !token) return json(401, { ok: false, fehler: 'sitzung' }, loescheSitzung())
+
+  // Nur die Felder, die zur Aktion gehören. Ein mitgeschicktes «token» oder «aktion» aus dem Browser zählt nie.
+  const anfrage: Record<string, unknown> = { aktion: weg.aktion }
+  for (const feld of weg.felder) anfrage[feld] = koerper[feld]
+  if (weg.sitzung) anfrage.token = token
+
+  const r = await rufeEdge(env, anfrage, abruf)
+  return antworte(weg.aktion, r)
+}
+
+/** Macht aus der Antwort der Edge Function die Antwort für den Browser (und setzt oder löscht das Cookie). */
+function antworte(aktion: string, r: EdgeAntwort): Response {
+  if (aktion === 'anmelden' && r.status === 200 && typeof r.daten.token === 'string') {
+    const bis = typeof r.daten.gueltig_bis === 'string' ? r.daten.gueltig_bis : undefined
+    return json(200, { ok: true }, setzeSitzung(r.daten.token, bis))
+  }
+  if (aktion === 'abmelden') return json(200, { ok: true }, loescheSitzung())
+  // Kennt die Datenbank die Sitzung nicht mehr (abgelaufen, gesperrt, entzogen), verschwindet auch das Cookie.
+  if (r.status === 401 && r.daten.fehler === 'sitzung')
+    return json(401, { ok: false, fehler: 'sitzung' }, loescheSitzung())
+  // Der Schlüssel zwischen den Servern ist unsere Sache. Die Kundin erfährt nur, dass es gerade nicht geht.
+  if (r.status === 401 && r.daten.fehler === 'schluessel') return json(503, { ok: false, fehler: 'nicht_eingerichtet' })
+  return json(r.status, ohneToken(r.daten))
+}
