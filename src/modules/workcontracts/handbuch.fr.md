@@ -53,7 +53,7 @@ Si la signature dans le portail est activée, le client confirme lui-même le co
 - Dans la section **Portail client**, chaque personne est marquée **signature en attente** ou **signé le … (dans le portail)**.
 - Quand tout le monde a signé, le contrat passe automatiquement à **Signé**, tu reçois un message dans la cloche.
 - Si le client préfère signer sur papier, tu le notes comme d’habitude avec **Signé**. Le portail indique alors « sur papier ».
-- Si deux personnes doivent signer (par exemple un couple), chacune a besoin de son propre accès au portail.
+- Si deux personnes doivent signer (par exemple un couple), chacune a besoin de son propre accès au portail (fiche client, section **Portail client**, **Personnes**). Choisis ensuite dans le contrat **Une autre personne signe** et inscris la personne. La croix à côté du nom retire une personne tant qu’elle n’a pas signé.
 
 ### Modifier ou annuler la commande
 
@@ -101,6 +101,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Portail client (Halora, encore désactivé) : dans la section **Portail client** du dossier de contrat, **Une autre personne signe** inscrit une deuxième personne qui a déjà accès au bâtiment. Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.
 - 30.12.2026 : Dans le mandat Halora, le contrat d’entreprise est établi au nom de **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, et ressemble au contrat de Hünenberg : papier à en-tête Halora avec le logo en haut à gauche, encadrés **Entrepreneur** et **Maître d’ouvrage**, sections numérotées, plan de paiement en tableau, CG sur deux colonnes à la fin. Le client signe une seule fois et accepte ainsi aussi les CG. Chris Rosenberg signe ; la personne qui envoie le contrat avec sa propre signature enregistrée (par exemple Andreas Meyer) signe elle-même. L’IDE apparaît dès qu’il est saisi sous Réglages › **Sociétés et banque**. Rien ne change pour Dimension Solaire.
 - 30.12.2026 : Justificatif dans le portail client (Halora) : une fois le contrat confirmé, le client peut y télécharger **Confirmation en PDF**. On y trouve le contrat, la version, qui a confirmé quand et le texte confirmé. Rien ne change dans Halora Work, l’état reste visible dans la section **Portail client**.
 - 30.12.2026 : Signature dans le portail client (Halora, interrupteur séparé, encore désactivé) : le client confirme le contrat validé avec un code. Le dossier de contrat montre dans la section **Portail client** qui a signé et qui est en attente.

@@ -14,13 +14,13 @@ import {
   fassungZurueckziehen,
   gueltigeFassung,
   istAbgeschlossen,
-  unterzeichner,
   ladeFassungen,
   type FassungArt,
   type PortalFassung,
 } from '@/services/portalFassungen'
 import { useMandat } from '@/stores/mandat'
 import { FreigebenDialog, ZurueckziehenDialog } from './FassungDialoge'
+import { Unterzeichner } from './Unterzeichner'
 
 /**
  * Fassungen einer Offerte oder eines Werkvertrags fürs Kundenportal: freigeben, ansehen, zurückziehen.
@@ -31,10 +31,13 @@ export function PortalFassungen({
   art,
   bezugId,
   erzeuge,
+  kontaktId,
 }: {
   art: FassungArt
   bezugId: string
   erzeuge?: () => Promise<Blob>
+  /** Kunde des Vertrags: damit lassen sich weitere Personen eintragen, die unterzeichnen müssen. */
+  kontaktId?: string
 }) {
   const { t } = useTranslation()
   const qc = useQueryClient()
@@ -98,21 +101,7 @@ export function PortalFassungen({
             ` · ${t('portalFassung.zurueckgezogenAm', { datum: formatDatum(f.zurueckgezogen_am) })}`}
           {f.zurueckgezogen_grund && ` · ${t('portalFassung.grundZeile', { grund: f.zurueckgezogen_grund })}`}
         </p>
-        {!f.zurueckgezogen_am && unterzeichner(f).length > 0 && (
-          <ul className="text-xs">
-            {unterzeichner(f).map((u) => (
-              <li key={u.name} className={u.status === 'unterzeichnet' ? 'text-ok' : 'text-muted-foreground'}>
-                {u.status === 'unterzeichnet' && u.unterzeichnet_am
-                  ? t('portalFassung.unterzeichnetAm', {
-                      name: u.name,
-                      datum: formatDatum(u.unterzeichnet_am),
-                      weg: t(`portalFassung.weg.${u.weg === 'papier' ? 'papier' : 'portal'}`),
-                    })
-                  : t('portalFassung.unterschriftOffen', { name: u.name })}
-              </li>
-            ))}
-          </ul>
-        )}
+        <Unterzeichner f={f} kontaktId={kontaktId} laeuft={laeuft} aus={aus} />
         <div className="flex flex-wrap gap-1">
           {f.speicher_pfad && (
             <Button size="sm" variant="ghost" onClick={() => void ansehen(f)}>

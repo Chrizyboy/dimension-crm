@@ -974,8 +974,18 @@
         "titel": "Questions et demandes du portail",
         "offen_one": "{{count}} ouverte",
         "offen_other": "{{count}} ouvertes",
-        "art": { "frage": "Question", "nachricht": "Message", "stoerung": "Panne", "mangel": "Défaut" },
-        "stand": { "offen": "ouvert", "in_arbeit": "en cours", "beantwortet": "répondu", "erledigt": "terminé" },
+        "art": {
+          "frage": "Question",
+          "nachricht": "Message",
+          "stoerung": "Panne",
+          "mangel": "Défaut"
+        },
+        "stand": {
+          "offen": "ouvert",
+          "in_arbeit": "en cours",
+          "beantwortet": "répondu",
+          "erledigt": "terminé"
+        },
         "ueberfaellig": "en retard",
         "von": "{{am}} par {{name}}",
         "zugesagt": "réponse promise jusqu’au {{am}}",
@@ -14559,6 +14569,14 @@
     "weg": {
       "portal": "dans le portail",
       "papier": "sur papier"
-    }
+    },
+    "unterzeichnerDazu": "Une autre personne signe",
+    "unterzeichnerText": "Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.",
+    "unterzeichnerWer": "Qui signe également ?",
+    "unterzeichnerKeine": "Personne d’autre n’a accès à ce bâtiment. Invite d’abord la personne dans la fiche client, section « Portail client », sous « Personnes ».",
+    "unterzeichnerEintragen": "Inscrire",
+    "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
+    "unterzeichnerEntfernen": "{{name}} ne doit pas signer",
+    "unterzeichnerEntfernt": "{{name}} ne doit plus signer."
   }
 }

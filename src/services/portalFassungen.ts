@@ -25,6 +25,8 @@ export interface PortalFassung {
 
 /** Eine Person, die eine Fassung unterzeichnen muss: offen, unterzeichnet (im Portal oder auf Papier) oder entfallen. */
 export interface FassungUnterschrift {
+  id: string
+  zugang_id: string | null
   name: string
   status: string
   weg: string | null
@@ -47,7 +49,7 @@ export async function ladeFassungen(art: FassungArt, bezugId: string): Promise<P
   const { data, error } = await db()
     .from('dokument_fassungen')
     .select(
-      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund, portal_unterschriften(name, status, weg, unterzeichnet_am)',
+      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund, portal_unterschriften(id, zugang_id, name, status, weg, unterzeichnet_am)',
     )
     .eq('art', art)
     .eq('bezug_id', bezugId)
@@ -124,5 +126,37 @@ export async function fassungAdresse(pfad: string): Promise<string> {
 /** Zieht eine Fassung zurück; der Grund ist Pflicht und steht im Verlauf des Kunden. */
 export async function fassungZurueckziehen(id: string, grund: string): Promise<void> {
   const { error } = await db().rpc('portal_fassung_zurueckziehen', { p_id: id, p_grund: grund })
+  if (error) throw error
+}
+
+/** Person mit Portal-Zugang zu einem Gebäude des Kunden; sie kann einen Vertrag mitunterzeichnen. */
+export interface UnterzeichnerKandidat {
+  zugang_id: string
+  name: string
+}
+
+/**
+ * Wer ausser den schon Eingetragenen mitunterzeichnen kann: alle mit Zugang zu einem Gebäude dieses Kunden, ohne
+ * Gesperrte. Jede Person einmal, auch wenn sie an mehreren Gebäuden hängt.
+ */
+export async function ladeUnterzeichnerKandidaten(kontaktId: string): Promise<UnterzeichnerKandidat[]> {
+  const { data, error } = await db().rpc('portal_personen', { p_kontakt: kontaktId })
+  if (error) throw error
+  const personen = (data as unknown as { zugang_id: string; name: string; status: string }[] | null) ?? []
+  const gesehen = new Set<string>()
+  return personen
+    .filter((p) => p.status !== 'gesperrt' && !gesehen.has(p.zugang_id) && gesehen.add(p.zugang_id))
+    .map((p) => ({ zugang_id: p.zugang_id, name: p.name }))
+}
+
+/** Trägt eine weitere Person ein, die diese Fassung unterzeichnen muss (z. B. Ehepartner mit eigenem Zugang). */
+export async function unterzeichnerSetzen(fassungId: string, zugangId: string): Promise<void> {
+  const { error } = await db().rpc('portal_unterzeichner_setzen', { p_fassung: fassungId, p_zugang: zugangId })
+  if (error) throw error
+}
+
+/** Nimmt eine Person wieder heraus, solange sie nicht unterzeichnet hat. */
+export async function unterzeichnerEntfernen(id: string): Promise<void> {
+  const { error } = await db().rpc('portal_unterzeichner_entfernen', { p_id: id })
   if (error) throw error
 }
