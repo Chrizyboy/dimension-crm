@@ -52,6 +52,15 @@ export function loescheSitzung(): string {
   return `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`
 }
 
+/**
+ * Kommt die Anfrage wirklich von unserer eigenen Seite? Der Browser setzt «Origin» selbst, eine fremde Seite kann
+ * ihn nicht fälschen. Dazu ein eigener Kopf, den ein fremdes Formular nicht mitschicken kann.
+ */
+export function vonUns(req: Request): boolean {
+  const herkunft = req.headers.get('origin')
+  return herkunft === new URL(req.url).origin && req.headers.get('x-mein-halora') === '1'
+}
+
 /** JSON-Antwort der Schnittstelle. Nie im Zwischenspeicher: jede Antwort gehört zu genau einer Person. */
 export function json(status: number, koerper: unknown, cookie?: string): Response {
   const kopf = new Headers({

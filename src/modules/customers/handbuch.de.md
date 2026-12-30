@@ -110,6 +110,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: Der Kunde kann im Portal seine **Stromrechnung, Fotos und andere Dokumente** hochladen. Sie liegen unter **Dokumente** im Ordner **Vom Kunden (Kundenportal)**, die zuständige Person bekommt eine Glocke.
 - 30.12.2026: Im Abschnitt **Kundenportal** neu **Personen**: sehen, wer Zugang hat, und **Weitere Person einladen**. Im Portal wählt der Kunde seine Sprache und kann sich auf allen Geräten abmelden.
 - 30.12.2026: **Fragen und Meldungen aus dem Portal** in der Kundenakte: lesen, mit **Antworten** direkt ins Portal antworten. Störungen und Mängel aus dem Portal sind Service-Fälle.
 - 30.12.2026: **So sieht es der Kunde** zeigt **Ihre Vorhaben** mit Station, Rückmeldetag und zuständiger Person.

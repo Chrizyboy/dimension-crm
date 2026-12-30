@@ -143,3 +143,40 @@
 #anmeldung .zeile-knoepfe {
   margin: 6px 0 14px;
 }
+
+/* «Unterlagen für uns»: Datei wählen, Stand jeder Datei, was schon angekommen ist. */
+.datei-knopf {
+  position: relative;
+  margin-bottom: 10px;
+}
+.datei-knopf input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.datei-knopf:focus-within {
+  outline: 3px solid var(--tinte);
+  outline-offset: 3px;
+}
+#hochladen .wahl {
+  margin-top: 14px;
+}
+#hochladen [hidden] {
+  display: none;
+}
+.dateien {
+  margin-top: 8px;
+}
+.angekommen {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--linie);
+}
+.angekommen h3 {
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}

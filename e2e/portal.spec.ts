@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { meldungenTests } from './portalMeldungen'
+import { unterlagenTests } from './portalUnterlagen'
 import { zugangTests } from './portalZugang'
 import { ATTRAPPE, EMAIL, anmelden, zustand } from './portalHilfen'
 
@@ -198,3 +199,4 @@ test.describe('Kundenportal am PC', () => {
 
 meldungenTests()
 zugangTests()
+unterlagenTests()

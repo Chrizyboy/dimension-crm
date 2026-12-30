@@ -27,6 +27,9 @@ portal/
   Token lesen, es steht in keiner Antwort und in keiner Adresse.
 - **Strenge Inhalts-Richtlinie (CSP):** nur eigene Dateien, keine Skripte oder Stile im HTML. Darum baut die
   Oberfläche alles mit `h()` aus `bausteine.js` und nie mit `innerHTML`.
+- **Dateien der Kundin** (Stromrechnung, Fotos) gehen nur an `/api/hochladen`. Der Server prüft sie und legt sie
+  in den Speicher desselben Supabase-Projekts; lokal braucht die Edge Function dafür `SPEICHER_URL`
+  (`http://127.0.0.1:54321`), sonst zeigt der Link auf die Adresse im Container.
 - **Die Seite rechnet nichts.** Stand, Sätze, Fristen und Rechte kommen fertig aus der Datenbank (`portal_sicht`).
   Nach jedem Entscheid lädt die Seite den Stand neu, damit alle Ansichten dasselbe zeigen.
 - **Eine Kundenentscheidung verändert genau einen verbindlichen Vorgang.** Doppelklick, zweites Gerät und

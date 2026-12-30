@@ -59,6 +59,10 @@ const ctx = {
     await lade()
     zeichne()
   },
+  /** Der Stand hat sich geändert, während eine andere Seite offen ist: der nächste Seitenwechsel lädt neu. */
+  veraltet: () => {
+    zustand.geladen = 0
+  },
   /** Die Datenbank kennt die Sitzung nicht mehr: zurück zur Anmeldung, mit einem Satz dazu. */
   abgelaufen: () => {
     zustand.sicht = null

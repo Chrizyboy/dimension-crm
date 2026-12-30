@@ -118,3 +118,16 @@ für jede Fassung gilt.
 - Die weitere Person ist ein eigener Kontakt mit eigener Mail-Adresse und eigener Rolle je Gebäude, nie ein geteiltes
   Login. Nur so ist nachweisbar, wer was gesehen und bestätigt hat.
 - «Auf allen Geräten abmelden» statt einer Geräteliste: Das Portal speichert keine Angaben zum Gerät.
+
+## Nachtrag 30.12.2026: Unterlagen vom Kunden
+
+- Die Kundin lädt Stromrechnung, Fotos und andere Dokumente im Portal hoch. Sie liegen im selben Speicher und in
+  derselben Tabelle wie alle Dokumente der Kundenakte (`dokumente`, Ordner `kundenportal`), nicht in einer eigenen
+  Ablage: So gelten Öffnen, Papierkorb und Sichern in SharePoint ohne neue Wege.
+- Die Datei geht nie durch die Edge Function und nie vom Browser zu Supabase. Der Portal-Server prüft sie und legt
+  sie über einen Link ab, der nur für einen Ablageort gilt. Erst wenn sie dort liegt, entsteht das Dokument
+  (zwei wiederholbare Schritte mit ID vom Gerät).
+- Nur PDF und Fotos, höchstens 15 MB, höchstens 20 Dateien je Person und Tag (Werte in
+  `einstellungen.portal.upload`). Keine Virenprüfung, darum keine anderen Dateitypen.
+- Nicht gewählt: Hochladen direkt aus dem Browser in den Speicher (bräuchte eine offene Adresse von Supabase im
+  Browser und eine gelockerte Inhalts-Richtlinie).

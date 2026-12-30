@@ -7,7 +7,16 @@ export const EMAIL = 'hans.meier@test.local'
 
 export interface Zustand {
   sitzungen: number
-  zaehler: { unterschreiben: number; abschluss: number; code: number; anliegen: number; vorgaenge: number }
+  zaehler: {
+    unterschreiben: number
+    abschluss: number
+    code: number
+    anliegen: number
+    vorgaenge: number
+    uploads: number
+    abgelegt: number
+    dokumente: number
+  }
 }
 
 /** Liest, was die Attrappe gezählt hat. */

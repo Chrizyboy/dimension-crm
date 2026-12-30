@@ -11922,6 +11922,158 @@ export type Database = {
           },
         ]
       }
+      portal_uploads: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          art: string
+          bytes: number
+          dokument_id: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          fertig_am: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          name: string
+          objekt_id: string | null
+          pfad: string
+          stand: string
+          typ: string
+          zugang_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          art: string
+          bytes: number
+          dokument_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fertig_am?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id: string
+          kontakt_id: string
+          mandant?: string
+          name: string
+          objekt_id?: string | null
+          pfad: string
+          stand?: string
+          typ: string
+          zugang_id: string
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          art?: string
+          bytes?: number
+          dokument_id?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          fertig_am?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          name?: string
+          objekt_id?: string | null
+          pfad?: string
+          stand?: string
+          typ?: string
+          zugang_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_uploads_dokument_id_fkey'
+            columns: ['dokument_id']
+            isOneToOne: false
+            referencedRelation: 'dokumente'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'objekte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_objekt_id_fkey'
+            columns: ['objekt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['objekt_id']
+          },
+          {
+            foreignKeyName: 'portal_uploads_zugang_id_fkey'
+            columns: ['zugang_id']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       portal_zugaenge: {
         Row: {
           alt_daten: Json | null
@@ -23427,6 +23579,19 @@ export type Database = {
       portal_unterzeichner_setzen: {
         Args: { p_fassung: string; p_funktion?: string; p_zugang: string }
         Returns: string
+      }
+      portal_upload_abschliessen: { Args: { p_id: string; p_token: string }; Returns: Json }
+      portal_upload_beginnen: {
+        Args: {
+          p_art: string
+          p_bytes: number
+          p_id: string
+          p_name: string
+          p_objekt?: string
+          p_token: string
+          p_typ: string
+        }
+        Returns: Json
       }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }

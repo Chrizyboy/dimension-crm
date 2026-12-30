@@ -110,6 +110,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Le client peut envoyer dans le portail sa **facture d’électricité, des photos et d’autres documents**. Ils se trouvent sous **Documents** dans le dossier **Du client (portail client)**, la personne responsable reçoit une notification.
 - 30.12.2026 : Dans la section **Portail client**, nouveau **Personnes** : voir qui a accès et **Inviter une autre personne**. Dans le portail, le client choisit sa langue et peut se déconnecter de tous les appareils.
 - 30.12.2026 : **Questions et demandes du portail** dans la fiche client : lire et répondre directement dans le portail avec **Répondre**. Les pannes et défauts signalés dans le portail sont des cas de service.
 - 30.12.2026 : **Ce que voit le client** montre **Vos projets** avec l’étape, la date de réponse et le responsable.

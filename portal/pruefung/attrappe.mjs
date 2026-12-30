@@ -2,6 +2,8 @@
 // Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
 import http from 'node:http'
 
+import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
+
 export const SCHLUESSEL = 'nur-fuer-die-attrappe'
 export const EMAIL = 'hans.meier@test.local'
 export const CODE = '123456'
@@ -11,28 +13,33 @@ const OFFERTE = '22222222-2222-4222-8222-222222222222'
 const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
 
-/** Zustand der Attrappe. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
-export const welt = {
-  sitzungen: new Set(),
+/** Der Anfangszustand. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
+const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
   gesperrt: false,
   anliegen: [],
+  uploads: [],
   sprache: 'de',
-  zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
-}
+  zaehler: {
+    unterschreiben: 0,
+    abschluss: 0,
+    code: 0,
+    anliegen: 0,
+    vorgaenge: 0,
+    uploads: 0,
+    abgelegt: 0,
+    dokumente: 0,
+  },
+})
+
+/** Zustand der Attrappe. */
+export const welt = { sitzungen: new Set(), ...anfang() }
 
 /** Setzt die Attrappe zurück (zwischen zwei Tests). */
 export function zuruecksetzen() {
   welt.sitzungen.clear()
-  Object.assign(welt, {
-    unterzeichnet: null,
-    codeAngefordert: false,
-    gesperrt: false,
-    anliegen: [],
-    sprache: 'de',
-    zaehler: { unterschreiben: 0, abschluss: 0, code: 0, anliegen: 0, vorgaenge: 0 },
-  })
+  Object.assign(welt, anfang())
 }
 
 function sicht() {
@@ -63,6 +70,7 @@ function sicht() {
     absender: 'Halora Energie',
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
     anliegen: [...welt.anliegen].reverse(),
+    ...uploadSicht(welt),
     melden: [{ objekt_id: GEBAEUDE, stoerung: true, mangel: true }],
     gebaeude: [
       {
@@ -213,6 +221,7 @@ export function antworte(schluessel, a) {
     }
     return [200, { ok: true, rueckmeldung_bis: eintrag.rueckmeldung_bis, nummer: eintrag.nummer }]
   }
+  if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
   return [200, { ok: true, sicht: sicht() }]
 }
 
@@ -243,6 +252,8 @@ export function starte() {
       if (req.url === '/sperren') return ((welt.gesperrt = true), sende(200, { ok: true }))
       if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
       if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
+      const abgelegt = await speicherPut(welt, req)
+      if (abgelegt) return sende(abgelegt, { ok: abgelegt === 200 })
       let text = ''
       for await (const teil of req) text += teil
       const [status, daten] = antworte(

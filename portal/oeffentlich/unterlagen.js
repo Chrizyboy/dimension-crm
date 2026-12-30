@@ -3,6 +3,7 @@
 
 import { ruf } from './api.js'
 import { adresse, h, karte, marke, tagKurz, zeichen } from './bausteine.js'
+import { hochladenKarte } from './hochladen.js'
 import { fuelle } from './texte.js'
 
 /**
@@ -111,6 +112,7 @@ export function zeigeUnterlagen(ctx) {
     alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
     gruppe(t.vertraege, 'werkvertrag'),
     gruppe(t.offerten, 'offerte'),
+    hochladenKarte(ctx),
     haeuser.length
       ? karte(
           t.gebaeude,

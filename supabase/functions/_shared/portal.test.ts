@@ -181,3 +181,53 @@ describe('baueCodeMail', () => {
     expect(baueCodeMail({ ...auftrag, code: '12' })).toBeNull()
   })
 })
+
+describe('portalAnfrage: Hochladen', () => {
+  const TOKEN_U = 'a'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const gut = {
+    aktion: 'upload_beginnen',
+    token: TOKEN_U,
+    id: id.toUpperCase(),
+    was: 'stromrechnung',
+    name: '  Strom 2026.pdf ',
+    typ: 'application/pdf',
+    bytes: 240_000,
+  }
+
+  it('nimmt eine Datei nur mit Kennung vom Gerät, bekannter Art, erlaubtem Typ und vernünftiger Grösse', () => {
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'upload_beginnen',
+      token: TOKEN_U,
+      id,
+      was: 'stromrechnung',
+      name: 'Strom 2026.pdf',
+      typ: 'application/pdf',
+      bytes: 240_000,
+      objekt: null,
+    })
+    expect(portalAnfrage({ ...gut, objekt: id })).toMatchObject({ objekt: id })
+    expect(portalAnfrage({ ...gut, token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: 'x' })).toEqual({ art: 'fehler', fehler: 'upload' })
+    expect(portalAnfrage({ ...gut, was: 'vertrag' })).toEqual({ art: 'fehler', fehler: 'art' })
+    expect(portalAnfrage({ ...gut, typ: 'text/html' })).toEqual({ art: 'fehler', fehler: 'typ' })
+    expect(portalAnfrage({ ...gut, typ: 'image/svg+xml' })).toEqual({ art: 'fehler', fehler: 'typ' })
+    expect(portalAnfrage({ ...gut, bytes: 0 })).toEqual({ art: 'fehler', fehler: 'leer' })
+    expect(portalAnfrage({ ...gut, bytes: '240000' })).toEqual({ art: 'fehler', fehler: 'leer' })
+    expect(portalAnfrage({ ...gut, bytes: 15 * 1024 * 1024 + 1 })).toEqual({ art: 'fehler', fehler: 'zu_gross' })
+    expect(portalAnfrage({ ...gut, objekt: 'irgendwo' })).toEqual({ art: 'fehler', fehler: 'objekt' })
+    expect(portalAnfrage({ ...gut, name: 'x'.repeat(500) })).toMatchObject({ name: 'x'.repeat(300) })
+  })
+
+  it('schliesst nur mit Sitzung und Kennung ab', () => {
+    expect(portalAnfrage({ aktion: 'upload_abschliessen', token: TOKEN_U, id })).toEqual({
+      art: 'upload_abschliessen',
+      token: TOKEN_U,
+      id,
+    })
+    expect(portalAnfrage({ aktion: 'upload_abschliessen', token: TOKEN_U, id: '' })).toEqual({
+      art: 'fehler',
+      fehler: 'upload',
+    })
+  })
+})

@@ -1197,6 +1197,7 @@
       "handbuch": "Manuel",
       "beleg": "Justificatifs",
       "social": "Réseaux sociaux",
+      "kundenportal": "Du client (portail client)",
       "andere": "Autres"
     },
     "nichtInSharepoint_one": "{{count}} fichier n'est que dans Dimension Work.",

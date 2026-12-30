@@ -22,3 +22,28 @@ export async function ruf(weg, koerper = {}) {
     return { status: 0, daten: { ok: false, fehler: 'verbindung' } }
   }
 }
+
+/**
+ * Schickt eine Datei an den Portal-Server. Die Angaben dazu stehen in eigenen Köpfen, nie in der Adresse.
+ * @param {File} datei
+ * @param {{ id: string, art: string, objekt?: string }} angaben `id` = Kennung vom Gerät (dieselbe Datei bleibt eine)
+ * @returns {Promise<{ status: number, daten: Record<string, any> }>} Status 0 heisst: keine Verbindung.
+ */
+export async function sendeDatei(datei, angaben) {
+  try {
+    const kopf = {
+      'Content-Type': datei.type,
+      'X-Mein-Halora': '1',
+      'X-MH-Id': angaben.id,
+      'X-MH-Art': angaben.art,
+      // Verpackt, weil ein Kopf keine Umlaute tragen kann.
+      'X-MH-Name': encodeURIComponent(datei.name),
+    }
+    if (angaben.objekt) kopf['X-MH-Objekt'] = angaben.objekt
+    const r = await fetch('/api/hochladen', { method: 'POST', headers: kopf, credentials: 'same-origin', body: datei })
+    const daten = await r.json().catch(() => ({}))
+    return { status: r.status, daten: daten && typeof daten === 'object' ? daten : {} }
+  } catch {
+    return { status: 0, daten: { ok: false, fehler: 'verbindung' } }
+  }
+}

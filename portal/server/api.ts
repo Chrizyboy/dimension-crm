@@ -2,7 +2,8 @@
 // Function: Der Browser kennt nur das Cookie, das Token der Sitzung sieht er nie. Regeln stehen in der Datenbank.
 
 import { rufeEdge, type Abruf, type EdgeAntwort, type Umgebung } from './edge.ts'
-import { json, leseSitzung, loescheSitzung, setzeSitzung } from './kopf.ts'
+import { behandleHochladen } from './hochladen.ts'
+import { json, leseSitzung, loescheSitzung, setzeSitzung, vonUns } from './kopf.ts'
 
 /** Grösster Körper einer Anfrage, gleich wie in der Edge Function (eine Meldung hat bis 2000 Zeichen). */
 const HOECHSTENS_BYTES = 12_000
@@ -24,15 +25,6 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
   // Frage, Nachricht, Störung oder Mangel. «id» kommt vom Gerät, damit eine Wiederholung nichts doppelt anlegt.
   '/api/anliegen': { aktion: 'anliegen', sitzung: true, felder: ['id', 'was', 'text', 'objekt', 'fassung'] },
-}
-
-/**
- * Kommt die Anfrage wirklich von unserer eigenen Seite? Der Browser setzt «Origin» selbst, eine fremde Seite kann
- * ihn nicht fälschen. Dazu ein eigener Kopf, den ein fremdes Formular nicht mitschicken kann.
- */
-function vonUns(req: Request): boolean {
-  const herkunft = req.headers.get('origin')
-  return herkunft === new URL(req.url).origin && req.headers.get('x-mein-halora') === '1'
 }
 
 /** Liest den Körper als JSON-Objekt, höchstens 12 KB. `null`, wenn er zu gross oder kein Objekt ist. */
@@ -58,7 +50,10 @@ function ohneToken(daten: Record<string, unknown>): Record<string, unknown> {
  * die Edge Function etwas davon sieht.
  */
 export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): Promise<Response> {
-  const weg = WEGE[new URL(req.url).pathname]
+  const pfad = new URL(req.url).pathname
+  // Der einzige Weg mit einer Datei im Körper; er hat darum eigene Grenzen und Prüfungen.
+  if (pfad === '/api/hochladen') return behandleHochladen(req, env, abruf)
+  const weg = WEGE[pfad]
   if (!weg) return json(404, { ok: false, fehler: 'weg' })
   if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })
   if (!vonUns(req)) return json(403, { ok: false, fehler: 'herkunft' })

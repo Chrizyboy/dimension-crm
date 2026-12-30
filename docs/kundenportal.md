@@ -16,18 +16,20 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 12 KB.
 
-| `aktion`            | Felder                                                                                                                                         | Antwort                                                                                                                                                                        |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `code`              | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                      |
-| `anmelden`          | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                       |
-| `sicht`             | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[] } }` oder 401 `sitzung` |
-| `abmelden`          | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                               |
-| `dokument`          | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                   |
-| `unterschrift_code` | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                       |
-| `unterschreiben`    | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                      |
-| `anliegen`          | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                              |
-| `sprache`           | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                    |
-| `abmelden_alle`     | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                          |
+| `aktion`              | Felder                                                                                                                                         | Antwort                                                                                                                                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`                | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                                         |
+| `anmelden`            | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                                          |
+| `sicht`               | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[], uploads[], upload } }` oder 401 `sitzung` |
+| `abmelden`            | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                                                  |
+| `dokument`            | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                                      |
+| `unterschrift_code`   | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                                          |
+| `unterschreiben`      | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                                         |
+| `anliegen`            | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                                                 |
+| `sprache`             | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                                       |
+| `abmelden_alle`       | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                                             |
+| `upload_beginnen`     | `token`, `id` (UUID vom Gerät), `was` (`stromrechnung`, `foto`, `dokument`), `name`, `typ`, `bytes`, wahlweise `objekt`                        | `{ "ok": true, "fertig", "vorhanden", "url" }` (`url` = Link zum Ablegen per PUT, `null` wenn die Datei schon da ist); 415 `typ`, 413 `zu_gross`, 429 `gebremst`                                  |
+| `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                |
 
 Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
@@ -186,6 +188,31 @@ Geprüft in `supabase/tests/portal_anliegen.test.sql` und im Browser (`e2e/porta
   Ausgangskorb. Hat die Person schon einen Zugang, bekommt sie nur die Rolle an diesem Gebäude dazu.
 
 Geprüft in `supabase/tests/portal_mein_zugang.test.sql` und im Browser (`e2e/portalZugang.ts`).
+
+## Unterlagen vom Kunden (Stromrechnung, Fotos)
+
+- Im Portal unter **Unterlagen** die Karte «Unterlagen für uns»: Stromrechnung, Fotos (mehrere auf einmal) oder ein
+  anderes Dokument. Erlaubt sind PDF, JPG, PNG und WebP bis `einstellungen.portal.upload.max_mb` (15 MB), höchstens
+  `pro_tag` (20) Dateien je Person und Tag.
+- Weg der Datei: Browser → Portal-Server `POST /api/hochladen` (Körper = Datei, Angaben in den Köpfen `X-MH-Id`,
+  `X-MH-Art`, `X-MH-Name`, `X-MH-Objekt`, nie in der Adresse). Der Server prüft Herkunft, Sitzung, Grösse und am
+  Anfang der Datei, ob sie wirklich ein PDF oder Foto ist. Dann `upload_beginnen` → Link des Speichers, der nur für
+  diesen einen Ablageort gilt und nichts überschreibt → `PUT` der Datei → `upload_abschliessen`. Der Server schickt
+  die Datei nur an den Speicher desselben Supabase-Projekts wie `PORTAL_EDGE_URL`.
+- Datenbank: `portal_upload_beginnen` merkt die Datei in `portal_uploads` vor (ID vom Gerät, Ablageort
+  `portal/<mandat>/<kontakt>/<id>.<endung>` im Speicher `dokumente`, ohne Namen der Kundin).
+  `portal_upload_abschliessen` prüft, dass die Datei wirklich im Speicher liegt, und legt erst dann das Dokument in
+  `dokumente` an (Ordner `kundenportal`, beim Eigentümer des Gebäudes), dazu Glocke an die zuständige Person, Eintrag
+  im Verlauf und im Protokoll des Zugangs. Beide Schritte sind wiederholbar: dieselbe ID zweimal, auch gleichzeitig,
+  ergibt eine Datei und ein Dokument.
+- In Halora Work: Kundenakte › **Dokumente**, Ordner «Vom Kunden (Kundenportal)». Öffnen, herunterladen und in
+  SharePoint sichern wie bei jeder anderen Datei.
+- Bekannte Grenze: Die Dateien werden nicht auf Viren geprüft. Darum nur PDF und Fotos, nie Office-Dateien oder
+  Programme. Vorgemerkte Dateien, die nie ankamen, bleiben als `offen` in `portal_uploads` stehen und zählen zur
+  Tagesmenge.
+
+Geprüft in `supabase/tests/portal_uploads.test.sql`, `portal/server/hochladen.test.ts` und im Browser
+(`e2e/portalUnterlagen.ts`).
 
 ## Regeln
 

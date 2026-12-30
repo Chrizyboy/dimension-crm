@@ -1197,6 +1197,7 @@
       "handbuch": "Handbuch",
       "beleg": "Belege",
       "social": "Social Media",
+      "kundenportal": "Vom Kunden (Kundenportal)",
       "andere": "Andere"
     },
     "nichtInSharepoint_one": "{{count}} Datei liegt nur in Dimension Work.",

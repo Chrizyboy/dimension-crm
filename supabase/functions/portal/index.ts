@@ -117,6 +117,35 @@ Deno.serve(async (req) => {
       if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
+    if (a.art === 'upload_beginnen') {
+      // Stromrechnung oder Foto: Die Datenbank merkt sich die Datei und nennt den Ablageort. Die Datei selbst legt
+      // der Portal-Server über den Link direkt in den Speicher, sie geht nie durch diese Funktion.
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; pfad?: string; fertig?: boolean; vorhanden?: boolean }>(
+        'portal_upload_beginnen',
+        {
+          p_token: a.token,
+          p_id: a.id,
+          p_art: a.was,
+          p_name: a.name,
+          p_typ: a.typ,
+          p_bytes: a.bytes,
+          p_objekt: a.objekt,
+        },
+      )
+      if (!r.ok || !r.pfad) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      const da = !!r.fertig || !!r.vorhanden
+      return antwort(200, {
+        ok: true,
+        fertig: !!r.fertig,
+        vorhanden: da,
+        url: da ? null : await dienst.uploadLink('dokumente', r.pfad),
+      })
+    }
+    if (a.art === 'upload_abschliessen') {
+      // Erst jetzt, wenn die Datei wirklich im Speicher liegt, entsteht das Dokument in der Kundenakte.
+      await dienst.rpc('portal_upload_abschliessen', { p_token: a.token, p_id: a.id })
+      return antwort(200, { ok: true })
+    }
     return antwort(200, { ok: true, sicht: await dienst.rpc('portal_sicht', { p_token: a.token }) })
   } catch (f) {
     const code = (f as { code?: unknown } | null)?.code
@@ -129,6 +158,11 @@ Deno.serve(async (req) => {
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
     if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
     if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.upload_typ') return antwort(415, { ok: false, fehler: 'typ' })
+    if (code === 'portal.upload_gross') return antwort(413, { ok: false, fehler: 'zu_gross' })
+    if (code === 'portal.upload_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.upload_unbekannt') return antwort(404, { ok: false, fehler: 'upload' })
+    if (code === 'portal.upload_fehlt') return antwort(409, { ok: false, fehler: 'datei_fehlt' })
     return fehlerAntwort(f)
   }
 })

@@ -177,6 +177,22 @@ export const dienst = {
     if (!res.ok || !daten?.signedURL) throw new DienstFehler('datei_fehlt', res.status, 'Datei')
     return `${env('SPEICHER_URL') ?? brauche('SUPABASE_URL')}/storage/v1${daten.signedURL}`
   },
+
+  /**
+   * Link, über den genau eine Datei an genau diesen Ort im Speicher gelegt werden kann (PUT, gilt zwei Stunden).
+   * Er überschreibt nichts: Liegt dort schon eine Datei, lehnt der Speicher ab.
+   */
+  async uploadLink(bucket: string, pfad: string): Promise<string> {
+    const k = brauche('SUPABASE_SERVICE_ROLE_KEY')
+    const res = await rufe(
+      `${brauche('SUPABASE_URL')}/storage/v1/object/upload/sign/${bucket}/${pfad.split('/').map(encodeURIComponent).join('/')}`,
+      { method: 'POST', headers: { apikey: k, Authorization: `Bearer ${k}` } },
+      { versuche: 2 },
+    )
+    const daten = await leseJson<{ url?: string }>(res)
+    if (!res.ok || !daten?.url) throw new DienstFehler('speicher', res.status, 'Speicher')
+    return `${env('SPEICHER_URL') ?? brauche('SUPABASE_URL')}/storage/v1${daten.url}`
+  },
 }
 
 /**
