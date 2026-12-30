@@ -519,6 +519,11 @@ verify_jwt = false
 [functions.website-eingang]
 verify_jwt = false
 
+# Kundenportal «Mein Halora» (Entscheid 0074): der Portal-Server ruft von Server zu Server. Prüft PORTAL_SCHLUESSEL selbst
+# (Kopf Authorization: Bearer).
+[functions.portal]
+verify_jwt = false
+
 # Termin-Link der Website: Kunden sehen freie Zeiten und buchen, von Server zu Server. Prüft ANFRAGE_SCHLUESSEL selbst.
 [functions.termin]
 verify_jwt = false

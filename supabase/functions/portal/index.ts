@@ -1,0 +1,63 @@
+// Edge Function «portal»: Kundenportal «Mein Halora» (Entscheid 0074). Der Server des Portals (mein.halora.ch,
+// Cloudflare-Worker) ruft hier von Server zu Server auf, ohne Supabase-Login, geschützt durch PORTAL_SCHLUESSEL im
+// Kopf «Authorization: Bearer …». Der Browser der Kundin spricht nie direkt mit Supabase; ihre Sitzung hält der
+// Portal-Server in einem Cookie, das Skripte nicht lesen können.
+// Das Mandat folgt aus dem Schlüssel (Start: nur Halora), nie aus dem Inhalt (Entscheid 0068).
+// Alle Regeln (Code, Versuche, Bremse, Sperre, was jemand sieht) stehen in der Datenbank (portal_*).
+// Der Anmeldecode geht sofort per Mail hinaus, ohne Ausgangskorb: er hat keinen Inhalt zum Freigeben und ist nach
+// zehn Minuten wertlos. Die Einladung dagegen wartet wie alles andere auf die Freigabe.
+
+import { antwort, CORS, fehlerAntwort } from '../_shared/antwort.ts'
+import { dienst } from '../_shared/datenbank.ts'
+import { sendeAlsApp } from '../_shared/graph_app.ts'
+import { baueCodeMail, portalAnfrage, type CodeAuftrag } from '../_shared/portal.ts'
+import { koerperLesen } from '../_shared/stoerung.ts'
+import { env, gleich } from '../_shared/umgebung.ts'
+
+declare const Deno: { serve(h: (req: Request) => Promise<Response>): unknown }
+
+const MANDANT = 'halora'
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
+  if (req.method !== 'POST') return antwort(405, { ok: false, fehler: 'methode' })
+  const schluessel = env('PORTAL_SCHLUESSEL')
+  const absender = env('PORTAL_ABSENDER')
+  if (!schluessel || !absender) return antwort(503, { ok: false, fehler: 'nicht_eingerichtet' })
+  const gesendet = (req.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '').trim()
+  if (!gleich(gesendet, schluessel)) return antwort(401, { ok: false, fehler: 'schluessel' })
+  if (Number(req.headers.get('content-length') ?? 0) > 4_000) return antwort(413, { ok: false, fehler: 'zu_gross' })
+  try {
+    const a = portalAnfrage(await koerperLesen(req).catch(() => ({})))
+    if (a.art === 'fehler') return antwort(400, { ok: false, fehler: a.fehler })
+
+    if (a.art === 'code') {
+      const auftrag = await dienst.rpc<CodeAuftrag>('portal_code_anfordern', { p_mandant: MANDANT, p_email: a.email })
+      const mail = baueCodeMail(auftrag)
+      if (mail && !(await sendeAlsApp(absender, mail))) {
+        // Nur die Art des Fehlers protokollieren, nie Adresse oder Code.
+        console.error('portal: Versand des Codes abgelehnt')
+        return antwort(502, { ok: false, fehler: 'versand' })
+      }
+      // Immer dieselbe Antwort, ob es die Adresse gibt oder nicht.
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'anmelden') {
+      const r = await dienst.rpc<{ ok: boolean; token?: string; gueltig_bis?: string }>('portal_anmelden', {
+        p_mandant: MANDANT,
+        p_email: a.email,
+        p_code: a.code,
+      })
+      return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
+    }
+    if (a.art === 'abmelden') {
+      await dienst.rpc('portal_abmelden', { p_token: a.token })
+      return antwort(200, { ok: true })
+    }
+    return antwort(200, { ok: true, sicht: await dienst.rpc('portal_sicht', { p_token: a.token }) })
+  } catch (f) {
+    if ((f as { code?: unknown } | null)?.code === 'portal.sitzung')
+      return antwort(401, { ok: false, fehler: 'sitzung' })
+    return fehlerAntwort(f)
+  }
+})

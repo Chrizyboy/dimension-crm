@@ -1,0 +1,50 @@
+# 0074 Kundenportal «Mein Halora»: Fundament (Stufe 0)
+
+Datum: 30.12.2026
+
+## Ausgangslage
+
+Chris will für Halora ein Kundenportal ab dem ersten Termin (29.12.2026): Link aus dem CRM, Stand von Offerte und
+Projekt, Offerte und Werkvertrag digital bestätigen, später Anlagendokumentation, Empfehlung und Bewertung. Das
+Konzept wurde mit ChatGPT ausdiskutiert, Chris hat die Auswahl (47 von 48 Paketen) und das Aussehen festgelegt.
+Gebaut wird in Stufen. Stufe 0 ist das Fundament in der Datenbank, noch ohne sichtbare Änderung in Halora Work.
+
+## Entscheid
+
+- **Eigene Web-App, gleiche Datenbank.** Das Portal läuft unter `mein.halora.ch` (Handy, Tablet, PC). Der Browser
+  der Kundin spricht nie mit Supabase. Der Portal-Server ruft die Edge Function `portal` von Server zu Server
+  (`PORTAL_SCHLUESSEL`), sie ruft nur Datenbank-Funktionen `portal_*` (service_role). Das Mandat folgt aus dem
+  Schlüssel (Entscheid 0068).
+- **Schalter.** `einstellungen.portal` (`aktiv`, `mandate`). Start: aus, nur Halora. Dimension bleibt unberührt.
+- **Zugang je Person, Rolle je Gebäude.** `portal_zugaenge` (ein Zugang je Kontakt, eine Mail-Adresse meldet genau
+  eine Person an) und `portal_rollen` (Gebäude oder Grossprojekt, Rolle aus der Auswahlliste `portal_rolle` mit den
+  Eigenschaften `unterschreiben` und `preise`, `gueltig_bis`). Ein Eigentümerwechsel beendet die alte Rolle und gibt
+  der neuen Person ihre eigene.
+- **Anmeldung ohne Passwort.** Code per Mail (sechs Ziffern, zehn Minuten, einmal, fünf Versuche, fünf Codes pro
+  Stunde). Gespeichert sind nur Prüfsummen von Code und Sitzung. Unbekannte und gesperrte Adressen bekommen dieselbe
+  Antwort wie bekannte. Die Code-Mail enthält keinen Link.
+- **Einladung über den Ausgangskorb.** `portal_einladen` legt Zugang, Rolle und die Mail an; sie geht erst nach der
+  Freigabe hinaus (Regel 6). Absender und Text je Mandat aus den Einstellungen. Der Anmeldecode geht ohne Freigabe
+  sofort hinaus, wie der Code für die Anmeldung des Teams: er hat keinen Inhalt zum Freigeben.
+- **Sperren.** `portal_sperren` (Grund Pflicht) beendet alle Sitzungen und Codes sofort, `portal_entsperren` hebt auf.
+- **Eine Stelle rechnet die Kundensicht.** `intern.portal_sicht_fuer` liefert, was die Person sieht, für das Portal
+  (`portal_sicht`) und für die Vorschau «So sieht es der Kunde» in Halora Work (`portal_vorschau`). Nie Marge,
+  Einkauf oder interne Notizen.
+- **Feste Ereignisse.** «Das haben wir bereits für Sie erledigt» kennt nur die Arten aus
+  `einstellungen.portal.ereignisse`, je mit einem einmal freigegebenen Satz (DE/FR), nie freien Text aus Notizen und
+  nie KI. `intern.portal_ereignis` wirkt je Schlüssel genau einmal.
+- **Unveränderliche Fassungen.** `dokument_fassungen` (Offerte, Werkvertrag, Bedingungen, Beilage, Beleg) mit Datei
+  und SHA-256. Freigegeben heisst fest; danach nur noch zurückziehen mit Grund. Grundlage der Unterschrift in Stufe 1.
+- **Protokoll.** `intern.portal_protokoll` hält fest, wer wann eingeladen, sich angemeldet oder gesperrt wurde, ohne
+  IP-Adresse und ohne Gerätekennung. Lesen in Halora Work über `portal_protokoll`.
+
+## Noch nicht in dieser Stufe
+
+Die Portal-App selbst, die Knöpfe in Halora Work (einladen, Vorschau), das Auslösen der Ereignisse aus den
+Abläufen, Offerte und Werkvertrag im Portal (Stufe 1). Vor dem Einschalten braucht es: `PORTAL_SCHLUESSEL`,
+`PORTAL_ABSENDER` (Postfach bei Halora), die Adresse `mein.halora.ch` und Chris' Ja.
+
+## Folgen
+
+Neue Fachtabellen mit eigenen Datensätzen stehen in `intern.mandatstabellen()`. Die Migration endet mit
+`intern.mandatslogik_einrichten()`. Test: `supabase/tests/portal_fundament.test.sql`, `_shared/portal.test.ts`.

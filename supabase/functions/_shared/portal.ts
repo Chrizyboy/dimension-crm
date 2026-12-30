@@ -1,0 +1,93 @@
+// Kundenportal «Mein Halora» (Entscheid 0074): prüft die Anfragen des Portal-Servers an die Edge Function «portal»,
+// bevor etwas die Datenbank erreicht, und baut die Mail mit dem Anmeldecode. Reine Funktionen, darum hier testbar.
+
+/** Was das Portal will. */
+export type PortalAnfrage =
+  | { art: 'code'; email: string }
+  | { art: 'anmelden'; email: string; code: string }
+  | { art: 'sicht'; token: string }
+  | { art: 'abmelden'; token: string }
+  | { art: 'fehler'; fehler: string }
+
+const MAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s.]{2,}$/
+const TOKEN = /^[A-Za-z0-9_-]{40,64}$/
+
+/** Liest und prüft den Körper. Unbekanntes wird abgewiesen, nie weitergereicht. */
+export function portalAnfrage(k: unknown): PortalAnfrage {
+  const o = (k && typeof k === 'object' ? k : {}) as Record<string, unknown>
+  const text = (w: unknown) => (typeof w === 'string' ? w.trim() : '')
+  if (o.aktion === 'code' || o.aktion === 'anmelden') {
+    const email = text(o.email).toLowerCase()
+    if (email.length > 254 || !MAIL.test(email)) return { art: 'fehler', fehler: 'email' }
+    if (o.aktion === 'code') return { art: 'code', email }
+    // Leerschläge und Bindestriche beim Abtippen sind erlaubt, es zählen nur die sechs Ziffern.
+    const code = text(o.code).replace(/[\s-]/g, '')
+    if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
+    return { art: 'anmelden', email, code }
+  }
+  if (o.aktion === 'sicht' || o.aktion === 'abmelden') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    return { art: o.aktion, token }
+  }
+  return { art: 'fehler', fehler: 'aktion' }
+}
+
+/** Antwort der Datenbank auf «Code anfordern» (portal_code_anfordern). */
+export interface CodeAuftrag {
+  senden: boolean
+  an?: string
+  code?: string
+  sprache?: string
+  name?: string
+  absender?: string
+  gueltig_min?: number
+}
+
+const TEXTE = {
+  de: {
+    betreff: (a: string) => `Ihr Code für «Mein ${a}»`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: 'Mit diesem Code melden Sie sich an:',
+    gueltig: (m: number) => `Der Code gilt ${m} Minuten und nur einmal.`,
+    fuss: 'Haben Sie keinen Code angefordert? Dann müssen Sie nichts tun. Ohne den Code kann sich niemand anmelden. Wir fragen Sie nie am Telefon nach diesem Code.',
+  },
+  fr: {
+    betreff: (a: string) => `Votre code pour « Mein ${a} »`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: 'Connectez-vous avec ce code :',
+    gueltig: (m: number) => `Le code est valable ${m} minutes et une seule fois.`,
+    fuss: 'Vous n’avez pas demandé de code ? Vous n’avez rien à faire. Sans ce code, personne ne peut se connecter. Nous ne vous demandons jamais ce code par téléphone.',
+  },
+}
+
+/** Fremde Texte (Name aus dem CRM) für HTML entschärfen. */
+function sicher(s: string): string {
+  return s.replace(/[&<>"']/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[z] ?? z)
+}
+
+/**
+ * Baut die Mail mit dem Anmeldecode. Bewusst ohne Link: wer den Code will, tippt ihn im offenen Portal ein. So
+ * lernt niemand, in einer Mail von «Halora» auf einen Link zu klicken und sich dort anzumelden.
+ */
+export function baueCodeMail(a: CodeAuftrag): { an: string; betreff: string; html: string } | null {
+  if (!a.senden || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
+  const t = TEXTE[a.sprache === 'fr' ? 'fr' : 'de']
+  const absender = sicher(a.absender || 'Halora Energie')
+  const marke = absender.split(' ')[0] ?? absender
+  const code = `${a.code.slice(0, 3)} ${a.code.slice(3)}`
+  return {
+    an: a.an,
+    betreff: t.betreff(marke),
+    html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">
+<tr><td style="padding:28px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f">
+<p style="font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 16px 0">${absender}</p>
+<p style="font-size:16px;margin:0 0 8px 0">${t.hallo(sicher(a.name || ''))}</p>
+<p style="font-size:16px;margin:0 0 8px 0">${t.text}</p>
+<p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:14px 0;padding:14px 0;text-align:center;background:#fdf3dc;border-radius:12px">${code}</p>
+<p style="font-size:14px;color:#4b4b52;margin:8px 0 0 0">${t.gueltig(a.gueltig_min ?? 10)}</p>
+<p style="font-size:13px;color:#4b4b52;margin:24px 0 28px 0">${t.fuss}</p>
+</td></tr></table></td></tr></table>`,
+  }
+}

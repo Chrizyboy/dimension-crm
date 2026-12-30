@@ -1,0 +1,41 @@
+# Kundenportal «Mein Halora»
+
+Stand 30.12.2026, Stufe 0 (Fundament). Entscheid: `docs/entscheidungen/0074-kundenportal-fundament.md`.
+
+## Weg einer Anfrage
+
+```
+Browser der Kundin → Portal-Server (mein.halora.ch) → Edge Function «portal» → Datenbank-Funktionen portal_*
+```
+
+Der Portal-Server hält die Sitzung in einem Cookie (HttpOnly, Secure, SameSite=Lax) und schickt sie bei jedem Aufruf
+mit. Im Browser liegt nie ein Schlüssel.
+
+## Vertrag der Edge Function
+
+`POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
+Körper JSON, höchstens 4 KB.
+
+| `aktion`   | Felder                          | Antwort                                                                                                    |
+| ---------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `code`     | `email`                         | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                  |
+| `anmelden` | `email`, `code` (sechs Ziffern) | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                   |
+| `sicht`    | `token`                         | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[] } }` oder 401 `sitzung` |
+| `abmelden` | `token`                         | `{ "ok": true }`                                                                                           |
+
+Fehler: 400 (`email`, `code`, `sitzung`, `aktion`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+503 `nicht_eingerichtet`.
+
+## Einrichten (wenn es so weit ist)
+
+1. Secrets in Supabase: `PORTAL_SCHLUESSEL` (`openssl rand -hex 24`) und `PORTAL_ABSENDER` (Postfach von Halora in
+   Microsoft 365, die App braucht dafür Mail.Send wie für die Anmeldemail, `docs/anmeldung.md` 3a).
+2. Denselben `PORTAL_SCHLUESSEL` als Geheimnis beim Portal-Server hinterlegen, nie im Browser-Code.
+3. In `einstellungen.portal` die Adresse prüfen (`url.halora`) und `aktiv` auf `true` stellen (nur Administration).
+
+## Regeln
+
+- Einladung immer über `portal_einladen` (Ausgangskorb, Freigabe). Nie einen Zugang von Hand in die Tabelle schreiben.
+- Sperren nur über `portal_sperren` mit Grund. Es wirkt sofort.
+- Was die Kundin sieht, rechnet nur `intern.portal_sicht_fuer`. Neue Angaben dort ergänzen, nie im Portal-Server.
+- Neue Ereignis-Art: Satz DE/FR in `einstellungen.portal.ereignisse`, dann `intern.portal_ereignis` im Ablauf rufen.
