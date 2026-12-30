@@ -96,6 +96,9 @@ Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-
   «kommt dazu» oder `basis` = «schon im Verbrauch», `eauto_kwh`, `eauto_km`, `ladestationen`, `speicher_kwh`) und
   Ergebnis als Richtwert (`investition_chf`, `netto_chf`, `amortisation_jahre`, `eigenverbrauch_pct`,
   `strompreis_chf_kwh`, `preise_exkl_mwst`). Alle anderen Felder des Objekts werden heute übergangen.
+- Steht auf dem Dach schon eine Solaranlage, schickt das Offertformular `bestehende_anlage_weg` (`erweiterung` oder
+  `speicher`, alles andere wird verworfen): Der Lead entsteht normal, der Wunsch steht in der Notiz und als
+  `herkunft.bestehende_anlage`.
 - Einstiege «Kauf prüfen» und «Contracting prüfen» des Rechners für Betriebe: `grossprojekt` (true/false) und
   `anliegen` (`kauf` oder `contracting`, alles andere wird verworfen) gehen als `herkunft.grossprojekt = 'ja'` und
   `herkunft.anliegen` mit, `annahmen_version` (Stand der Rechner-Annahmen) als `herkunft.annahmen_version`. Bei

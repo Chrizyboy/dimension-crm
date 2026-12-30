@@ -79,6 +79,18 @@ describe('haloraAnfrage', () => {
     expect(ohne.art === 'ok' && ohne.lead.herkunft).not.toHaveProperty('anliegen')
   })
 
+  it('merkt bei bestehender Solaranlage den Wunsch Erweiterung oder Speicher, sonst nichts', () => {
+    const e = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: 'Erweiterung' })
+    expect(e.art === 'ok' && e.lead.herkunft.bestehende_anlage).toBe('erweiterung')
+    expect(e.art === 'ok' && e.lead.lead.notiz_intern).toContain('Bestehende Solaranlage: Erweiterung prüfen')
+    const s = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: 'speicher' })
+    expect(s.art === 'ok' && s.lead.herkunft.bestehende_anlage).toBe('speicher')
+    expect(s.art === 'ok' && s.lead.lead.notiz_intern).toContain('Bestehende Solaranlage: Speicher nachrüsten')
+    const fremd = haloraAnfrage({ ...BEISPIEL, bestehende_anlage_weg: '<script>' })
+    expect(fremd.art).toBe('ok')
+    expect(fremd.art === 'ok' && fremd.lead.herkunft).not.toHaveProperty('bestehende_anlage')
+  })
+
   it('Gewerbe wird Gebäudeart gewerbe', () => {
     const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'Gewerbe' })
     expect(r.art === 'ok' && r.lead.objekt.gebaeudeart).toBe('gewerbe')

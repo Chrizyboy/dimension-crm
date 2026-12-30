@@ -107,6 +107,14 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
   // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
   const annahmen = text(k.annahmen_version, 40)
+  // Steht schon eine Solaranlage auf dem Dach, fragt der Rechner statt einer Belegung: Erweiterung oder Speicher?
+  // Nur diese zwei Wege gelten; der Lead entsteht in jedem Fall normal, der Verkauf sieht den Wunsch in der Notiz.
+  const wegText = text(k.bestehende_anlage_weg, 40)?.toLowerCase() ?? ''
+  const bestehend = /^erweiter/.test(wegText)
+    ? 'erweiterung'
+    : /^(speicher|batterie)/.test(wegText)
+      ? 'speicher'
+      : undefined
   // Werte des Rechners einzeln (Objekt «rechner»): Verbrauch und Dach ans Gebäude, der Rest lesbar in die Notiz.
   const rechner = rechnerWerte(k)
 
@@ -117,6 +125,9 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     firma ? `Firma: ${firma}` : '',
     grossprojekt
       ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
+      : '',
+    bestehend
+      ? `Bestehende Solaranlage: ${bestehend === 'speicher' ? 'Speicher nachrüsten' : 'Erweiterung prüfen'}`
       : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
     ...rechner.zeilen,
@@ -134,6 +145,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   if (annahmen && /^[\w.-]+$/.test(annahmen)) herkunft.annahmen_version = annahmen
   if (grossprojekt) herkunft.grossprojekt = 'ja'
   if (anliegen) herkunft.anliegen = anliegen
+  if (bestehend) herkunft.bestehende_anlage = bestehend
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)
