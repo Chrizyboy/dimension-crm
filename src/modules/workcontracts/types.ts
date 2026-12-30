@@ -99,6 +99,9 @@ export interface WerkvertragEinstellung {
   firma?: string
   /** Logo im Kopf des Dokuments; fehlt = Logo der Dimension Solaire. */
   marke?: 'halora'
+  /** UID der Vertragspartei und Website, für den Kopf des Briefblatts (nur mit eigener Marke). */
+  uid?: string | null
+  web?: string | null
   unterzeichner: string
   ansprechperson: string
   /** Hauptnummer im deutschen Vertrag (Muri). */

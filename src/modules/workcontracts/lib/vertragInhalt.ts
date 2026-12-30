@@ -3,6 +3,7 @@ import type { OffertPosition, Werkvertrag, WerkvertragEinstellung } from '../typ
 import { aufteilen, positionText } from './positionen'
 import { zielText } from './ziele'
 import { agbFuer, FIRMA_STANDARD } from './vertragspartei'
+import { type VertragBlatt, vertragBlatt } from './vertragBlatt'
 
 /** Ein Stück Text, wahlweise fett. */
 export interface Teil {
@@ -56,6 +57,8 @@ export interface VertragInhalt {
   agbTitel: string
   agb: readonly (readonly [string, readonly string[]])[]
   agbSchluss: string
+  /** Nur mit eigener Marke (Halora): Angaben für das Briefblatt, auf dem das Dokument dann gesetzt wird. */
+  blatt?: VertragBlatt
 }
 
 const chf = (rappen: number) => `CHF ${formatChf(rappen)}`
@@ -345,5 +348,8 @@ export function vertragInhalt(
           'Par la signature ci-dessous, le client confirme avoir lu et accepté les présentes CG.',
         ),
     kundeUnterschreibt: !ab,
+    ...(eigen
+      ? { blatt: vertragBlatt(w, e, { firma, gegenstand: a.gegenstand?.trim() || vorschlagGegenstand(w), ort, ab }) }
+      : {}),
   }
 }

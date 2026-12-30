@@ -1,4 +1,4 @@
-# 0075 Werkvertrag je Mandat: Halora Energie AG
+# 0075 Werkvertrag und Rechnung je Mandat: Halora Energie AG
 
 Datum: 30.12.2026
 
@@ -19,13 +19,38 @@ Andreas Meyer oder Chris Rosenberg.
   Bild-Logo je Sprache.
 - **Halora nennt Dimension nirgends.** Die AGB werden mit dem Firmennamen des Mandats gesetzt (`agbFuer`), Telefon
   und Mail fallen nie auf die Firma am Auftrag zurück. Das Logo ist der Halora-Schriftzug als Vektor.
+- **Stil Hünenberg (Chris 30.12.2026, 12:24 und 12:27).** Der erste Entwurf (Vorlage Muri mit Halora-Logo) wurde
+  abgelehnt: «in dem style wie wir ihn schon rausgeschickt haben für das projekt in hünenberg», «auch rechnungen genau
+  in dem style». Halora bekommt darum ein eigenes Briefblatt (`src/services/haloraPdf/`: Schriftzug links, Firmenblock
+  rechts, goldene Linie, Schrift Outfit, Kästen, Tabellen, Fusszeile mit Seitenzahl). Darauf stehen der Werkvertrag
+  (`workcontracts/services/vertragPdfHalora.ts`, Inhalt aus `lib/vertragBlatt.ts`) und die Rechnung
+  (`src/services/rechnungPdfHalora.ts`). Die Zahlen, Texte der AGB und der QR-Zahlteil sind dieselben wie bisher;
+  geändert hat nur das Blatt. Dimension behält die Vorlage Muri und das bisherige Rechnungs-PDF.
+- **Eine Unterschrift.** Wie in Hünenberg unterschreibt der Kunde einmal; der Abschnitt «Weitere Bestimmungen» sagt,
+  dass er damit die AGB gelesen und akzeptiert hat. Die Vorlage Muri hat dafür ein zweites Unterschriftsfeld.
+- **Schrift.** Outfit (SIL Open Font License) liegt in `public/halora/schrift/` und wird mit `@pdf-lib/fontkit` erst
+  beim Erstellen geladen und eingebettet. Fehlen die Dateien (offline, Tests), entsteht das PDF mit Helvetica.
+- **Firma.** `firmen` im Mandat Halora heisst «Halora Energie AG» (Karte «Ja, überall mit AG»), mit Mail und Telefon
+  für den Briefkopf. Die Marke im Absender von Mails bleibt «Halora Energie».
+- **Rechnungen aus AbaNinja.** Der Abgleich übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, auch
+  die Positionen (`positionenLesen` in `_shared/abaninja.ts`, `intern.abaninja_positionen`), aber nur, wenn alle
+  lesbar sind und ihre Summe auf den Rappen zum Total von AbaNinja passt. Sonst bleibt die eine Zeile mit dem Total.
+  So erscheint auch eine AbaNinja-Rechnung über «PDF» auf dem Halora-Blatt. Bereits übernommene oder gestellte
+  Rechnungen ändert der Abgleich nicht («fest nach dem Stellen»).
 - **Unterzeichner.** Standard ist Chris Rosenberg. Wer mit eigener abgelegter Unterschrift sendet, unterschreibt
   selbst (wie bisher im Sende-Fenster); so unterschreibt auch Andreas Meyer.
-- **UID.** Steht nicht im Vertrag (auch bei Dimension nicht), bis Chris sie nennt.
+- **UID.** Noch nicht bekannt. Sie erscheint im Kopf, im Kasten der Unternehmerin und auf der Rechnung, sobald sie
+  unter Einstellungen › Firmen & Bank (`firmen.mwst_nr`) steht. Neue Verträge stellt Halora erst aus, wenn die AG
+  eingetragen ist (Chris 30.12.2026).
 
 ## Offen
 
 - Telefon (+41 56 675 87 45) und Mail (info@halora.ch) stammen von halora.ch; Chris bestätigt sie mit dem Beispiel-PDF.
 - Der Wortlaut der AGB ist derselbe wie bei Dimension. Ziffer 12.3 («2 Jahre Werkgarantie») gehört wegen des
   Baumängelrechts seit 1.1.2026 zum Anwalt, für beide Mandate.
-- Der Eintrag in `firmen` heisst im Mandat Halora noch «Halora Energie» (ohne AG); er steht auf Rechnungen.
+- Die Antwort von AbaNinja mit Positionen konnte nicht am echten Dienst geprüft werden (in der Cloud-Sandbox
+  gesperrt). Gelesen werden dieselben Feldnamen wie beim Anlegen (`positions`, `productDescription`, `quantity`,
+  `singlePrice`, `vat.percentage`, `pricesIncludeVat`). Liefert AbaNinja sie in der Liste nicht oder anders, bleibt
+  es bei der einen Zeile; das zeigt der erste echte Abgleich.
+- Eine in AbaNinja gestellte Rechnung trägt dort eine QR-Referenz. Das PDF aus Halora Work hat wie bisher IBAN und
+  Mitteilung «Rechnung <Nummer>», keine Referenz. An Kunden geht weiterhin das Original aus AbaNinja.

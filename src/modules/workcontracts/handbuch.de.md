@@ -73,7 +73,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 ## Läuft automatisch {#automatisch}
 
 - Der Zahlungsplan erzeugt später die Rechnungen der Raten im Kapitel [Rechnungen](kapitel:invoices).
-- Text, Unterzeichner und Telefon je Sprache kommen aus den Einstellungen. Vertragspartei, Adresse, Telefon, Mail und Unterzeichner gelten je Mandat: Im Mandat Halora steht nie Dimension Solaire im Vertrag.
+- Text, Unterzeichner und Telefon je Sprache kommen aus den Einstellungen. Vertragspartei, Adresse, Telefon, Mail und Unterzeichner gelten je Mandat: Im Mandat Halora steht nie Dimension Solaire im Vertrag. Der Halora-Vertrag steht auf dem Halora-Briefblatt (Stil Hünenberg), der Kunde unterschreibt dort einmal für Vertrag und AGB.
 - Kundenportal (Halora, sobald die Unterschrift eingeschaltet ist): Haben alle im Portal unterzeichnet, setzt Halora Work den Vertrag auf **Unterschrieben**, schreibt es in den Verlauf des Kunden und meldet es in der Glocke.
 
 ## Regeln {#regeln}
@@ -101,7 +101,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
-- 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, mit dem Halora-Schriftzug oben rechts und den AGB der Halora Energie AG. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die Administration ändert die Angaben im Mandat Halora unter **Einstellungen**, Feld **Vertragspartei (Firmenname im Vertrag)**. Bei Dimension Solaire bleibt alles gleich.
+- 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, und sieht aus wie der Vertrag für Hünenberg: Halora-Briefblatt mit Schriftzug oben links, Kästen **Unternehmerin** und **Besteller**, nummerierte Abschnitte, Zahlungsplan als Tabelle, die AGB zweispaltig am Schluss. Der Kunde unterschreibt einmal und nimmt damit auch die AGB an. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die UID erscheint, sobald sie unter Einstellungen › **Firmen & Bank** eingetragen ist. Bei Dimension Solaire bleibt alles gleich.
 - 30.12.2026: Beleg im Kundenportal (Halora): Hat der Kunde den Werkvertrag bestätigt, kann er dort **Bestätigung als PDF** herunterladen. Darauf stehen Vertrag, Fassung, wer wann bestätigt hat und der bestätigte Wortlaut. In Halora Work ändert sich nichts, der Stand steht weiter im Abschnitt **Kundenportal**.
 - 30.12.2026: Unterschrift im Kundenportal (Halora, eigener Schalter, noch aus): Der Kunde bestätigt den freigegebenen Werkvertrag mit einem Code. Die Vertrags-Akte zeigt im Abschnitt **Kundenportal**, wer unterzeichnet hat und wer noch offen ist.
 - 30.12.2026: Abschnitt **Kundenportal** in der Vertrags-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben** hält den Vertrag als feste Fassung fest, **Zurückziehen** nimmt ihn wieder heraus.

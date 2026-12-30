@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Dans le mandat Halora, la société sur les factures s’appelle **Halora Energie AG**, et le PDF (**PDF**, **Par e-mail**, rappel) est établi sur le papier à en-tête Halora comme la facture d’acompte de Hünenberg : logo en haut à gauche, encadré **Facture à**, positions en tableau, section paiement QR en bas. **Synchroniser AbaNinja** reprend désormais aussi les positions des factures émises directement dans AbaNinja, si elles correspondent au total au centime près ; sinon il reste comme avant une ligne avec le total. Ainsi une facture AbaNinja apparaît aussi au format Halora via **PDF**. Les factures déjà reprises ne changent pas. Pour Dimension Solaire, le PDF reste identique.
 - 29.12.2026 : Dans le mandat Halora, les nouvelles factures portent la société Halora Energie. Les factures émises par Dimension Solaire avant le transfert réapparaissent dans la liste et gardent leur société. Les brouillons sont passés à Halora Energie.
 - 03.12.2026 : nouveau champ **Adresse justificatifs AbaNinja (DeepBox)** dans Réglages › Sociétés et banque. Les factures fournisseurs validées y partent en PDF.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Du CRM** et **AbaNinja**, puis **Factures fournisseurs**. Filtres comme V234 : **Tous · Muri · Bulle** et **Planifiées · Émises · En retard · Payées** (cliquer à nouveau affiche tout). Finances est de nouveau une entrée propre, les frais sont sous Ma journée.

@@ -7274,7 +7274,19 @@
       "mahntext1": "Notre facture {{nummer}} du {{datum}} est encore ouverte. Merci de verser le montant ouvert d’ici au délai indiqué ci-dessous.",
       "mahntext2": "Malgré notre rappel, la facture {{nummer}} du {{datum}} est toujours ouverte. Merci de régler le montant d’ici au délai indiqué ci-dessous.",
       "mahntext3": "Dernier rappel : la facture {{nummer}} du {{datum}} est toujours ouverte. Sans paiement dans le délai, nous engagerons d’autres démarches.",
-      "referenz": "Votre référence"
+      "referenz": "Votre référence",
+      "art": {
+        "anzahlung": "Facture d’acompte",
+        "teilzahlung": "Facture partielle",
+        "schluss": "Facture finale",
+        "frei": "Facture"
+      },
+      "uidMwst": "IDE / TVA {{nummer}}",
+      "seite": "Page {{nr}} sur {{von}}",
+      "an": "Facture à",
+      "nummer": "Numéro de facture",
+      "totalInkl": "Total TVA incluse",
+      "bankQr": "Paiement avec la section paiement QR ou sur {{bank}}, IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} »."
     },
     "qr": {
       "empfangsschein": "Récépissé",

@@ -315,10 +315,7 @@ export async function ladeEinstellung(): Promise<WerkvertragEinstellung> {
 /** Einstellung ändern (nur Administration; die Datenbank prüft das). Angaben eines Mandats bleiben bei ihm. */
 export async function speichereEinstellung(e: WerkvertragEinstellung): Promise<void> {
   const wert = einstellungZumSpeichern(await ladeEinstellungRoh(), e, useMandat.getState().aktiv)
-  const { error } = await db()
-    .from('einstellungen')
-    .update({ wert: wert })
-    .eq('schluessel', 'werkvertrag')
+  const { error } = await db().from('einstellungen').update({ wert: wert }).eq('schluessel', 'werkvertrag')
   if (error) throw error
 }
 

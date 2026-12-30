@@ -16,6 +16,8 @@ const JE_MANDAT = [
   'telefon_fr',
   'email',
   'adresse',
+  'uid',
+  'web',
 ] as const
 
 type Roh = Partial<WerkvertragEinstellung> & { mandate?: Partial<Record<Mandant, Partial<WerkvertragEinstellung>>> }

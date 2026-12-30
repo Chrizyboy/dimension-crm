@@ -8,7 +8,8 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.52
 
-- Halora: Der Werkvertrag lautet im Mandat Halora auf die Halora Energie AG, Aarauerstrasse 7, 5630 Muri, mit Halora-Schriftzug und eigenen AGB. Auch die Firma auf neuen Halora-Rechnungen heisst «Halora Energie AG». Bei Dimension Solaire bleibt alles gleich.
+- Halora: Werkvertrag und Rechnung lauten im Mandat Halora auf die Halora Energie AG, Aarauerstrasse 7, 5630 Muri, und sehen aus wie die Unterlagen für Hünenberg (Halora-Briefblatt, Kästen, Tabellen, AGB zweispaltig, QR-Zahlteil). Bei Dimension Solaire bleibt alles gleich.
+- Halora: «Abgleich AbaNinja» übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, auch die Positionen. Über «PDF» erscheinen sie im Halora-Format.
 - Kundenportal Halora, Fundament: In der Kundenakte gibt es den Abschnitt «Kundenportal» mit «Ins Portal einladen», «So sieht es der Kunde», «Zugang sperren» und «Protokoll». Er erscheint erst, wenn das Portal eingeschaltet ist; bis dahin ändert sich nichts.
 - Die Einladung geht wie jede Mail über den Ausgangskorb und braucht eine Freigabe.
 - Was im Portal unter «Bisher erledigt» steht, füllt sich von selbst aus Halora Work (Termin, Offerte, Werkvertrag, Gesuche, Material, Montage, Inbetriebnahme).

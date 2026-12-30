@@ -55,6 +55,21 @@ describe('Vertragspartei je Mandat', () => {
     }
   })
 
+  it('Halora-Briefblatt: Kopf, Parteien und UID erst, wenn sie eingetragen ist', () => {
+    const e = einstellungFuerMandat(EINSTELLUNG, WERT, 'halora')
+    const ohne = vertragInhalt({ ...BEISPIEL, sprache: 'de', anrede: 'Frau' }, e).blatt
+    expect(ohne?.dokument).toBe('Werkvertrag')
+    expect(ohne?.kundeTitel).toBe('Bestellerin')
+    expect(ohne?.kopfZeilen).toEqual(['Aarauerstrasse 7, 5630 Muri', 'info@halora.ch · www.halora.ch'])
+    expect(ohne?.unternehmerZeilen).toEqual(['Aarauerstrasse 7', '5630 Muri'])
+    const mit = vertragInhalt({ ...BEISPIEL, sprache: 'de' }, { ...e, uid: 'CHE-123.456.789' }).blatt
+    expect(mit?.kundeTitel).toBe('Besteller')
+    expect(mit?.kopfZeilen[1]).toBe('UID / MWST CHE-123.456.789')
+    expect(mit?.unternehmerZeilen).toContain('UID CHE-123.456.789')
+    // Dimension hat kein Briefblatt: dort bleibt die Vorlage Muri.
+    expect(vertragInhalt(BEISPIEL, EINSTELLUNG).blatt).toBeUndefined()
+  })
+
   it('Speichern im Mandat Halora ändert nur dessen Angaben', () => {
     const e = {
       ...einstellungFuerMandat(EINSTELLUNG, WERT, 'halora'),

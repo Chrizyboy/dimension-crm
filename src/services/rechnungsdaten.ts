@@ -12,7 +12,7 @@ function db() {
 
 /** Spalten der Firma für Rechnung und QR-Zahlteil. */
 export const FIRMA_SPALTEN =
-  'id, kuerzel, name, strasse, plz, ort, sprache, mwst_nr, uid_nr, iban, bank, telefon, email, zahlungsfrist_tage'
+  'id, kuerzel, name, strasse, plz, ort, sprache, mwst_nr, uid_nr, iban, bank, telefon, email, zahlungsfrist_tage, mandant'
 
 /**
  * Firmenangaben für einen Beleg. Über die Funktion statt direkt: Eine vor dem Umzug gestellte Rechnung trägt die

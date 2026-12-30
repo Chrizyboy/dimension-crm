@@ -7274,7 +7274,19 @@
       "mahntext1": "Unsere Rechnung {{nummer}} vom {{datum}} ist noch offen. Bitte überweisen Sie den offenen Betrag bis zur unten genannten Frist.",
       "mahntext2": "Trotz unserer Erinnerung ist die Rechnung {{nummer}} vom {{datum}} noch offen. Bitte begleichen Sie den Betrag bis zur unten genannten Frist.",
       "mahntext3": "Letzte Mahnung: Die Rechnung {{nummer}} vom {{datum}} ist weiterhin offen. Ohne Zahlung bis zur Frist leiten wir weitere Schritte ein.",
-      "referenz": "Ihre Referenz"
+      "referenz": "Ihre Referenz",
+      "art": {
+        "anzahlung": "Akontorechnung",
+        "teilzahlung": "Teilrechnung",
+        "schluss": "Schlussrechnung",
+        "frei": "Rechnung"
+      },
+      "uidMwst": "UID / MWST {{nummer}}",
+      "seite": "Seite {{nr}} von {{von}}",
+      "an": "Rechnung an",
+      "nummer": "Rechnungsnummer",
+      "totalInkl": "Total inkl. MWST",
+      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
     },
     "qr": {
       "empfangsschein": "Empfangsschein",

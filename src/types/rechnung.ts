@@ -101,6 +101,8 @@ export interface Firma {
   telefon: string | null
   email: string | null
   zahlungsfrist_tage: number
+  /** Mandat der Firma; bestimmt das Briefblatt der Rechnung (Halora: eigenes Blatt). */
+  mandant?: string | null
 }
 
 /** Empfänger mit Adresse (aus dem neuesten Objekt des Kunden). */
