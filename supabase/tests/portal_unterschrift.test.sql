@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(29);
+select plan(31);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -171,6 +171,21 @@ insert into t values ('c3b', public.portal_unterschrift_code((select wert ->> 't
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w3b'), (select wert ->> 'code' from t where name = 'c3a')) ->> 'ok',
   'false', 'Der Code der alten Fassung gilt für die neue nicht');
+-- Der Code gehört zur Person: Eine zweite Unterzeichnerin kann den Code der ersten nicht verwenden.
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000096a1", "role": "authenticated"}', true);
+select public.portal_unterzeichner_setzen((select (wert ->> 'id')::uuid from t where name = 'w3b'), '00000000-0000-0000-0000-000000009691', 'miteigentuemer');
+set local role service_role;
+select set_config('request.jwt.claims', '{"role": "service_role"}', true);
+select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
+  (select (wert ->> 'id')::uuid from t where name = 'w3b'), '{"zustimmung": true, "berechtigung": true}');
+select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
+    (select (wert ->> 'id')::uuid from t where name = 'w3b'), (select wert ->> 'code' from t where name = 'c3b')) ->> 'ok',
+  'false', 'Den Code einer anderen Person nimmt das Portal nicht an');
+reset role;
+select is((select count(*)::int from public.portal_unterschriften u
+            where u.fassung_id = (select (wert ->> 'id')::uuid from t where name = 'w3b') and u.status = 'unterzeichnet'),
+  0, 'Dabei entsteht keine Unterschrift');
 reset role;
 select set_config('request.jwt.claims', '', true);
 -- Die Frist läuft ab, während der Kunde den Code eintippt.
