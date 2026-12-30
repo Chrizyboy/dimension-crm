@@ -3,6 +3,7 @@
 
 import { anliegenKarte } from './anliegen.js'
 import { h, karte, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
 
 /** Sechs Stationen als Punkte, dazu ein Satz, der dasselbe in Worten sagt (nie nur Farbe). */
@@ -106,6 +107,8 @@ export function zeigeStart(ctx) {
     ...(vorgaenge.length
       ? vorgaenge.map((v, i) => vorhaben(ctx, v, i))
       : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, t.leer))]),
+    // Der Termin steht direkt unter dem Vorhaben: Er ist das Nächste, was die Kundin wissen muss.
+    ...terminKarten(ctx),
     anliegenKarte(ctx, { kurz: true }),
     erledigt(
       t,

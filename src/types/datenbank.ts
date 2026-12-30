@@ -11774,6 +11774,136 @@ export type Database = {
           },
         ]
       }
+      portal_termine: {
+        Row: {
+          alt_daten: Json | null
+          alt_id: string | null
+          bestaetigt_am: string | null
+          bestaetigt_von: string | null
+          erstellt_am: string
+          erstellt_von: string | null
+          geaendert_am: string
+          geloescht_am: string | null
+          id: string
+          kontakt_id: string
+          mandant: string
+          termin_am: string
+          verkaufschance_id: string
+          verschieben_anliegen_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bestaetigt_am?: string | null
+          bestaetigt_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id: string
+          mandant?: string
+          termin_am: string
+          verkaufschance_id: string
+          verschieben_anliegen_id?: string | null
+        }
+        Update: {
+          alt_daten?: Json | null
+          alt_id?: string | null
+          bestaetigt_am?: string | null
+          bestaetigt_von?: string | null
+          erstellt_am?: string
+          erstellt_von?: string | null
+          geaendert_am?: string
+          geloescht_am?: string | null
+          id?: string
+          kontakt_id?: string
+          mandant?: string
+          termin_am?: string
+          verkaufschance_id?: string
+          verschieben_anliegen_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: 'portal_termine_bestaetigt_von_fkey'
+            columns: ['bestaetigt_von']
+            isOneToOne: false
+            referencedRelation: 'portal_zugaenge'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'adressbuch_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kontakte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'kunden_uebersicht'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'marketing_zielgruppe'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_liste'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_termine_kontakt_id_fkey'
+            columns: ['kontakt_id']
+            isOneToOne: false
+            referencedRelation: 'verkauf_geschaefte'
+            referencedColumns: ['kontakt_id']
+          },
+          {
+            foreignKeyName: 'portal_termine_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'portal_termine_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'offerten_eingang'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_verkaufschance_id_fkey'
+            columns: ['verkaufschance_id']
+            isOneToOne: false
+            referencedRelation: 'verkaufschancen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_termine_verschieben_anliegen_id_fkey'
+            columns: ['verschieben_anliegen_id']
+            isOneToOne: false
+            referencedRelation: 'portal_anliegen'
+            referencedColumns: ['id']
+          },
+        ]
+      }
       portal_unterschriften: {
         Row: {
           alt_daten: Json | null
@@ -23573,6 +23703,11 @@ export type Database = {
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
       portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }
       portal_stand: { Args: { p_kontakt: string }; Returns: Json }
+      portal_termin_bestaetigen: { Args: { p_am: string; p_termin: string; p_token: string }; Returns: Json }
+      portal_termin_verschieben: {
+        Args: { p_am: string; p_id: string; p_termin: string; p_text: string; p_token: string }
+        Returns: Json
+      }
       portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
       portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }
       portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }

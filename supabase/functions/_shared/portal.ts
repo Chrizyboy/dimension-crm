@@ -1,6 +1,7 @@
 // Kundenportal «Mein Halora» (Entscheid 0074): prüft die Anfragen des Portal-Servers an die Edge Function «portal»,
 // bevor etwas die Datenbank erreicht, und baut die Mail mit dem Anmeldecode. Reine Funktionen, darum hier testbar.
 
+import { terminAnfrage, type TerminAnfrage } from './portal_termin.ts'
 import { uploadAnfrage, type UploadAnfrage } from './portal_upload.ts'
 
 /** Was das Portal will. */
@@ -24,6 +25,7 @@ export type PortalAnfrage =
       fassung: string | null
     }
   | UploadAnfrage
+  | TerminAnfrage
   | { art: 'fehler'; fehler: string }
 
 /** Was eine Kundin im Portal melden kann. Die Datenbank kennt dieselben Arten (portal_anliegen). */
@@ -102,6 +104,7 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     return { art: 'anliegen', token, id, was, text: inhalt, objekt, fassung }
   }
   if (o.aktion === 'upload_beginnen' || o.aktion === 'upload_abschliessen') return uploadAnfrage(o)
+  if (o.aktion === 'termin_bestaetigen' || o.aktion === 'termin_verschieben') return terminAnfrage(o)
   return { art: 'fehler', fehler: 'aktion' }
 }
 

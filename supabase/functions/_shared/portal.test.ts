@@ -231,3 +231,46 @@ describe('portalAnfrage: Hochladen', () => {
     })
   })
 })
+
+describe('portalAnfrage: Termin', () => {
+  const TOKEN_T = 'b'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const am = '2027-01-12T13:00:00+00:00'
+
+  it('bestätigt nur mit Sitzung, Kennung und dem Zeitpunkt, den die Kundin gesehen hat', () => {
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: id.toUpperCase(), am })).toEqual({
+      art: 'termin_bestaetigen',
+      token: TOKEN_T,
+      termin: id,
+      am,
+    })
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: 'x', termin: id, am })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: 'x', am })).toEqual({
+      art: 'fehler',
+      fehler: 'termin',
+    })
+    for (const falsch of ['', 'morgen', '2027-01-12', '2027-13-45T99:00:00Z', 12])
+      expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: id, am: falsch })).toEqual({
+        art: 'fehler',
+        fehler: 'zeit',
+      })
+  })
+
+  it('nimmt «passt nicht» nur mit Kennung vom Gerät und einem kurzen Wunsch', () => {
+    const gut = { aktion: 'termin_verschieben', token: TOKEN_T, id, termin: id, am, text: '  lieber am Freitag ' }
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'termin_verschieben',
+      token: TOKEN_T,
+      id,
+      termin: id,
+      am,
+      text: 'lieber am Freitag',
+    })
+    expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, text: ' ' })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, text: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})

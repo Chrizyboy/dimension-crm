@@ -3,12 +3,14 @@
 
 import { ANLIEGEN } from './texte-anliegen.js'
 import { HOCHLADEN } from './texte-hochladen.js'
+import { TERMIN } from './texte-termin.js'
 import { ZUGANG } from './texte-zugang.js'
 
 const DE = {
   anliegen: ANLIEGEN.de,
   zugang: ZUGANG.de,
   hochladen: HOCHLADEN.de,
+  termin: TERMIN.de,
   sprung: 'Zum Inhalt springen',
   laden: 'Einen Moment bitte …',
   reiter: { start: 'Start', unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
@@ -131,6 +133,7 @@ const FR = {
   anliegen: ANLIEGEN.fr,
   zugang: ZUGANG.fr,
   hochladen: HOCHLADEN.fr,
+  termin: TERMIN.fr,
   sprung: 'Aller au contenu',
   laden: 'Un instant, s’il vous plaît …',
   reiter: { start: 'Accueil', unterlagen: 'Documents', hilfe: 'Aide' },

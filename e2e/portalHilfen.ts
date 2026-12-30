@@ -16,6 +16,9 @@ export interface Zustand {
     uploads: number
     abgelegt: number
     dokumente: number
+    terminBestaetigen: number
+    terminBestaetigt: number
+    terminWunsch: number
   }
 }
 

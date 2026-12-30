@@ -2,6 +2,7 @@
 // Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
 import http from 'node:http'
 
+import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 
 export const SCHLUESSEL = 'nur-fuer-die-attrappe'
@@ -20,6 +21,7 @@ const anfang = () => ({
   gesperrt: false,
   anliegen: [],
   uploads: [],
+  termin: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -30,6 +32,9 @@ const anfang = () => ({
     uploads: 0,
     abgelegt: 0,
     dokumente: 0,
+    terminBestaetigen: 0,
+    terminBestaetigt: 0,
+    terminWunsch: 0,
   },
 })
 
@@ -43,6 +48,11 @@ export function zuruecksetzen() {
 }
 
 function sicht() {
+  // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag.
+  return { ...grundSicht(), ...terminSicht(welt) }
+}
+
+function grundSicht() {
   const fertig = !!welt.unterzeichnet
   return {
     person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: welt.sprache },
@@ -222,6 +232,7 @@ export function antworte(schluessel, a) {
     return [200, { ok: true, rueckmeldung_bis: eintrag.rueckmeldung_bis, nummer: eintrag.nummer }]
   }
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
+  if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   return [200, { ok: true, sicht: sicht() }]
 }
 
@@ -239,7 +250,7 @@ export function beantworte() {
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren und /antworten. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin und /termin-neu. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -251,6 +262,8 @@ export function starte() {
       if (req.url === '/zuruecksetzen') return (zuruecksetzen(), sende(200, { ok: true }))
       if (req.url === '/sperren') return ((welt.gesperrt = true), sende(200, { ok: true }))
       if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
+      if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
+      if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
       const abgelegt = await speicherPut(welt, req)
       if (abgelegt) return sende(abgelegt, { ok: abgelegt === 200 })

@@ -117,6 +117,26 @@ Deno.serve(async (req) => {
       if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
+    if (a.art === 'termin_bestaetigen') {
+      // Gilt für genau den Zeitpunkt, den die Kundin gesehen hat. Wurde der Termin verschoben: 409, Portal lädt neu.
+      await dienst.rpc('portal_termin_bestaetigen', { p_token: a.token, p_termin: a.termin, p_am: a.am })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'termin_verschieben') {
+      // «Passt nicht» ist ein Wunsch an Halora (eine Nachricht mit Aufgabe), kein Umbuchen.
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string }>(
+        'portal_termin_verschieben',
+        {
+          p_token: a.token,
+          p_id: a.id,
+          p_termin: a.termin,
+          p_am: a.am,
+          p_text: a.text,
+        },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
+    }
     if (a.art === 'upload_beginnen') {
       // Stromrechnung oder Foto: Die Datenbank merkt sich die Datei und nennt den Ablageort. Die Datei selbst legt
       // der Portal-Server über den Link direkt in den Speicher, sie geht nie durch diese Funktion.
@@ -158,6 +178,8 @@ Deno.serve(async (req) => {
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
     if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
     if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.termin_unbekannt') return antwort(404, { ok: false, fehler: 'termin' })
+    if (code === 'portal.termin_geaendert') return antwort(409, { ok: false, fehler: 'geaendert' })
     if (code === 'portal.upload_typ') return antwort(415, { ok: false, fehler: 'typ' })
     if (code === 'portal.upload_gross') return antwort(413, { ok: false, fehler: 'zu_gross' })
     if (code === 'portal.upload_art') return antwort(400, { ok: false, fehler: 'art' })

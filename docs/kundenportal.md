@@ -16,20 +16,22 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 12 KB.
 
-| `aktion`              | Felder                                                                                                                                         | Antwort                                                                                                                                                                                           |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `code`                | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                                         |
-| `anmelden`            | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                                          |
-| `sicht`               | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[], uploads[], upload } }` oder 401 `sitzung` |
-| `abmelden`            | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                                                  |
-| `dokument`            | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                                      |
-| `unterschrift_code`   | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                                          |
-| `unterschreiben`      | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                                         |
-| `anliegen`            | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                                                 |
-| `sprache`             | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                                       |
-| `abmelden_alle`       | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                                             |
-| `upload_beginnen`     | `token`, `id` (UUID vom Gerät), `was` (`stromrechnung`, `foto`, `dokument`), `name`, `typ`, `bytes`, wahlweise `objekt`                        | `{ "ok": true, "fertig", "vorhanden", "url" }` (`url` = Link zum Ablegen per PUT, `null` wenn die Datei schon da ist); 415 `typ`, 413 `zu_gross`, 429 `gebremst`                                  |
-| `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                |
+| `aktion`              | Felder                                                                                                                                         | Antwort                                                                                                                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `code`                | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                                                    |
+| `anmelden`            | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                                                     |
+| `sicht`               | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[], uploads[], upload, termine[] } }` oder 401 `sitzung` |
+| `abmelden`            | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                                                             |
+| `dokument`            | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                                                 |
+| `unterschrift_code`   | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                                                     |
+| `unterschreiben`      | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                                                    |
+| `anliegen`            | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                                                            |
+| `sprache`             | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                                                  |
+| `abmelden_alle`       | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                                                        |
+| `upload_beginnen`     | `token`, `id` (UUID vom Gerät), `was` (`stromrechnung`, `foto`, `dokument`), `name`, `typ`, `bytes`, wahlweise `objekt`                        | `{ "ok": true, "fertig", "vorhanden", "url" }` (`url` = Link zum Ablegen per PUT, `null` wenn die Datei schon da ist); 415 `typ`, 413 `zu_gross`, 429 `gebremst`                                             |
+| `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                           |
+| `termin_bestaetigen`  | `token`, `termin` (UUID der Anfrage), `am` (Zeitpunkt, den die Kundin gesehen hat)                                                             | `{ "ok": true }`; 409 `geaendert`, wenn der Termin inzwischen verschoben wurde; 404 `termin`                                                                                                                 |
+| `termin_verschieben`  | `token`, `id` (UUID vom Gerät), `termin`, `am`, `text` (2 bis 500 Zeichen)                                                                     | `{ "ok": true, "rueckmeldung_bis" }`; 409 `geaendert`, 404 `termin`, 429 `gebremst`                                                                                                                          |
 
 Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
@@ -213,6 +215,33 @@ Geprüft in `supabase/tests/portal_mein_zugang.test.sql` und im Browser (`e2e/po
 
 Geprüft in `supabase/tests/portal_uploads.test.sql`, `portal/server/hochladen.test.ts` und im Browser
 (`e2e/portalUnterlagen.ts`).
+
+## Termin vor der Offerte
+
+- Sobald im CRM ein Termin steht (Anfrage im Stand «Termin vereinbart», Termin in der Zukunft), zeigt die Startseite
+  die Karte «Ihr Termin»: Tag und Zeit, Dauer, Adresse, wer kommt. Nach dem Termin oder mit dem nächsten Stand
+  verschwindet sie. Die Sicht liefert dafür `termine[]` (`id` = Anfrage, `am`, `dauer_min`, `mit`, `ort`,
+  `bestaetigt`, `verschieben`, `ablauf`, `vorbereitung[]`).
+- **Termin bestätigen** (`portal_termin_bestaetigen`): gilt für genau den Zeitpunkt, den die Kundin gesehen hat.
+  Hat Halora den Termin inzwischen verschoben, lehnt die Datenbank ab (`portal.termin_geaendert`) und das Portal
+  zeigt den neuen Termin. Zweiter Klick oder zweites Gerät: eine Bestätigung. Im CRM steht sie im Verlauf der
+  Anfrage, ohne Glocke.
+- **Der Termin passt Ihnen nicht?** (`portal_termin_verschieben`): ein Wunsch, kein Selbst-Umbuchen. Es entsteht
+  eine Nachricht («Ihre Fragen und Meldungen») mit Rückmeldetag, eine Aufgabe «Termin verschieben (Kundenportal)»
+  für die Person, die zum Termin kommt, dazu Glocke und Eintrag im Verlauf. Ein Wunsch je Termin; dieselbe ID
+  zweimal ist derselbe Wunsch. Der Termin im CRM bleibt stehen, bis jemand ihn ändert.
+- Setzt Halora im CRM den neuen Termin (wie immer über `setze_stand`), beantwortet der Trigger `zz_portal_termin`
+  den Wunsch mit «Ihr neuer Termin: …» und erledigt die Aufgabe. Der neue Termin ist im Portal unbestätigt.
+- **In den Kalender eintragen**: `GET /api/termin.ics?t=<Anfrage>` des Portal-Servers, nur mit Sitzung. Inhalt aus
+  derselben Sicht wie die Seite (`portal/server/kalender.ts`), nie aus der Adresse.
+- «So läuft der Termin ab» und «Das hilft uns beim Termin» sind Daten in `einstellungen.portal.termin` (`ablauf`,
+  `vorbereitung` je Bereich der Anfrage, DE/FR). Eine Zeile mit `upload` verweist auf «Unterlagen für uns» und ist
+  abgehakt, sobald so eine Datei angekommen ist.
+- Bewusst nicht gebaut: freie Zeiten wählen und selbst umbuchen (der Termin-Link aus Entscheid 0052 bleibt der Weg
+  dafür), Telefonnummer der Person, die kommt.
+
+Geprüft in `supabase/tests/portal_termin.test.sql`, `portal/server/kalender.test.ts` und im Browser
+(`e2e/portalTermin.ts`).
 
 ## Regeln
 

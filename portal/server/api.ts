@@ -3,6 +3,7 @@
 
 import { rufeEdge, type Abruf, type EdgeAntwort, type Umgebung } from './edge.ts'
 import { behandleHochladen } from './hochladen.ts'
+import { behandleKalender } from './kalender.ts'
 import { json, leseSitzung, loescheSitzung, setzeSitzung, vonUns } from './kopf.ts'
 
 /** Grösster Körper einer Anfrage, gleich wie in der Edge Function (eine Meldung hat bis 2000 Zeichen). */
@@ -24,6 +25,9 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   },
   '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
   // Frage, Nachricht, Störung oder Mangel. «id» kommt vom Gerät, damit eine Wiederholung nichts doppelt anlegt.
+  // Termin: «am» ist der Zeitpunkt, den die Kundin gesehen hat. Gilt er nicht mehr, lehnt die Datenbank ab.
+  '/api/termin-bestaetigen': { aktion: 'termin_bestaetigen', sitzung: true, felder: ['termin', 'am'] },
+  '/api/termin-verschieben': { aktion: 'termin_verschieben', sitzung: true, felder: ['id', 'termin', 'am', 'text'] },
   '/api/anliegen': { aktion: 'anliegen', sitzung: true, felder: ['id', 'was', 'text', 'objekt', 'fassung'] },
 }
 
@@ -53,6 +57,8 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   const pfad = new URL(req.url).pathname
   // Der einzige Weg mit einer Datei im Körper; er hat darum eigene Grenzen und Prüfungen.
   if (pfad === '/api/hochladen') return behandleHochladen(req, env, abruf)
+  // Der einzige Weg mit GET: die Kalender-Datei zum eigenen Termin, als gewöhnlicher Link zum Herunterladen.
+  if (pfad === '/api/termin.ics') return behandleKalender(req, env, abruf)
   const weg = WEGE[pfad]
   if (!weg) return json(404, { ok: false, fehler: 'weg' })
   if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })

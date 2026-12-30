@@ -131,3 +131,17 @@ für jede Fassung gilt.
   `einstellungen.portal.upload`). Keine Virenprüfung, darum keine anderen Dateitypen.
 - Nicht gewählt: Hochladen direkt aus dem Browser in den Speicher (bräuchte eine offene Adresse von Supabase im
   Browser und eine gelockerte Inhalts-Richtlinie).
+
+## Nachtrag 30.12.2026: Termin vor der Offerte
+
+- Das Portal zeigt den Termin aus dem CRM (Anfrage im Stand «Termin vereinbart»), mit Dauer, Adresse und Person.
+  Die Kundin kann ihn bestätigen und in ihren Kalender eintragen.
+- «Passt nicht» ist ein Wunsch an Halora und bucht nichts um: Nachricht mit Rückmeldetag, Aufgabe und Glocke für
+  die Person, die zum Termin kommt. Der Termin bleibt, bis er im CRM geändert wird; dann ist der Wunsch von selbst
+  beantwortet und die Aufgabe erledigt. So bleibt der Kalender im CRM die einzige Wahrheit.
+- Bestätigung und Wunsch nennen den Zeitpunkt, den die Kundin gesehen hat. Ein inzwischen verschobener Termin lässt
+  sich nicht mehr bestätigen (eigene Tabelle `portal_termine`, eindeutig je Anfrage und Zeitpunkt).
+- Die Bestätigung löst keine Glocke aus (sie verlangt nichts von uns), sie steht im Verlauf der Anfrage.
+- Texte «So läuft der Termin ab» und die Vorbereitung je Bereich sind Daten in `einstellungen.portal.termin`.
+- Nicht gewählt: Selbst-Umbuchen mit freien Zeiten im Portal. Es gäbe zwei Wege neben dem Termin-Link (0052), und
+  die Tourenplanung (Route, wer vor Ort ist) entscheidet heute ein Mensch.

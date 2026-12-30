@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2026-12-30
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -113,6 +113,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Portail client (visible seulement une fois activé) : la cliente voit son rendez-vous dans le portail et peut le confirmer ; c’est alors noté dans l’historique du lead. Si le rendez-vous ne lui convient pas, la personne qui se rend sur place reçoit la tâche « Termin verschieben (Kundenportal) » avec une notification. Le rendez-vous reste inscrit jusqu’à ce que tu le modifies dans le dossier du lead. La demande de la cliente est alors traitée et la tâche terminée.
 - 29.12.2026 : Pour les demandes issues du calculateur de halora.ch, les valeurs du client figurent dans la note du lead : installation, consommation, pompe à chaleur ou voiture électrique « en plus », et le résultat à titre indicatif. La consommation et le toit sont aussi enregistrés sur le bâtiment.
 - 29.12.2026 : Si un lead appartient à un grand projet, c’est indiqué en haut du dossier du lead avec **Ouvrir le grand projet**. Dans le mandat Halora, ces leads ne figurent plus sous « Appeler maintenant » : la prochaine étape est suivie dans le grand projet.
 - 29.12.2026 : La tâche « Premier contact sous 24 h » se termine d’elle-même dès que le premier appel, e-mail ou SMS est saisi. Après « pas atteint », le brouillon de SMS n’est créé que pour un numéro de portable, pas pour un numéro fixe suisse. Dans le mandat Halora, le bouton **Bulle** n’apparaît plus sous Site, et le SMS mentionne Halora Energie.
