@@ -2,6 +2,7 @@
 // Function: Der Browser kennt nur das Cookie, das Token der Sitzung sieht er nie. Regeln stehen in der Datenbank.
 
 import { rufeEdge, type Abruf, type EdgeAntwort, type Umgebung } from './edge.ts'
+import { behandleBeleg } from './beleg.ts'
 import { behandleHochladen } from './hochladen.ts'
 import { behandleKalender } from './kalender.ts'
 import { json, leseSitzung, loescheSitzung, setzeSitzung, vonUns } from './kopf.ts'
@@ -57,8 +58,10 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   const pfad = new URL(req.url).pathname
   // Der einzige Weg mit einer Datei im Körper; er hat darum eigene Grenzen und Prüfungen.
   if (pfad === '/api/hochladen') return behandleHochladen(req, env, abruf)
-  // Der einzige Weg mit GET: die Kalender-Datei zum eigenen Termin, als gewöhnlicher Link zum Herunterladen.
+  // Die zwei Wege mit GET, beides gewöhnliche Links zum Herunterladen: Kalender-Datei zum eigenen Termin und der
+  // Beleg zur eigenen Bestätigung. Beide ändern nichts.
   if (pfad === '/api/termin.ics') return behandleKalender(req, env, abruf)
+  if (pfad === '/api/beleg.pdf') return behandleBeleg(req, env, abruf)
   const weg = WEGE[pfad]
   if (!weg) return json(404, { ok: false, fehler: 'weg' })
   if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })

@@ -101,6 +101,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 30.12.2026 : Justificatif dans le portail client (Halora) : une fois le contrat confirmé, le client peut y télécharger **Confirmation en PDF**. On y trouve le contrat, la version, qui a confirmé quand et le texte confirmé. Rien ne change dans Halora Work, l’état reste visible dans la section **Portail client**.
 - 30.12.2026 : Signature dans le portail client (Halora, interrupteur séparé, encore désactivé) : le client confirme le contrat validé avec un code. Le dossier de contrat montre dans la section **Portail client** qui a signé et qui est en attente.
 - 30.12.2026 : Section **Portail client** dans le dossier de contrat (Halora, dès que le portail est activé) : **Valider pour le portail** fige le contrat en version fixe, **Retirer** l’enlève à nouveau.
 - 29.12.2026 : Dans le mandat Halora, Halora Energie est la partie contractante des nouveaux mandats (jusqu’ici la société du site de Muri, d’où l’absence des données de société dans le document). Les contrats déjà envoyés ou signés restent inchangés.

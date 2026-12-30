@@ -199,6 +199,25 @@ export function zeigeVertrag(ctx, id) {
       )
     }
     teile.push(lesen())
+    // Sobald jemand bestätigt hat, gibt es den Beleg. Ob diese Person ihn bekommt, prüft der Server.
+    if (lage.fertig || u?.unterzeichner?.some((x) => x.am))
+      teile.push(
+        karte(
+          t.belegTitel,
+          null,
+          h('p', null, t.belegText),
+          h(
+            'a',
+            {
+              klasse: 'knopf',
+              href: `/api/beleg.pdf?f=${encodeURIComponent(d.id)}`,
+              download: 'halora-bestaetigung.pdf',
+            },
+            zeichen('datei'),
+            t.belegKnopf,
+          ),
+        ),
+      )
     if (u?.kann && !lage.fertig) teile.push(erklaeren(), lage.gesendet ? bestaetigen() : null)
     else if (!u || (!ich && u.stand !== 'unterzeichnet' && !lage.fertig))
       teile.push(h('p', { klasse: 'notiz gold' }, d.offen ? t.nurLesen : t.gruende.frist))

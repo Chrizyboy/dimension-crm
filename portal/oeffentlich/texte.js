@@ -100,6 +100,9 @@ const DE = {
     papier: 'auf Papier unterzeichnet',
     sie: 'Sie',
     papierweg: 'Lieber auf Papier? Rufen Sie uns an, wir bringen den Vertrag vorbei oder senden ihn per Post.',
+    belegTitel: 'Ihr Beleg',
+    belegText: 'Wer hat wann welche Fassung bestätigt: schwarz auf weiss, zum Ablegen.',
+    belegKnopf: 'Bestätigung als PDF',
     gruende: {
       keine_nummer:
         'Für die Bestätigung per SMS fehlt uns Ihre Handynummer. Bitte rufen Sie uns an. Sie können auch auf Papier unterschreiben.',
@@ -225,6 +228,9 @@ const FR = {
     sie: 'vous',
     papierweg:
       'Vous préférez le papier ? Appelez-nous, nous vous apportons le contrat ou vous l’envoyons par la poste.',
+    belegTitel: 'Votre justificatif',
+    belegText: 'Qui a confirmé quelle version et quand : noir sur blanc, à classer.',
+    belegKnopf: 'Confirmation en PDF',
     gruende: {
       keine_nummer:
         'Il nous manque votre numéro de portable pour la confirmation par SMS. Veuillez nous appeler. Vous pouvez aussi signer sur papier.',

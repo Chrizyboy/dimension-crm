@@ -32,6 +32,7 @@ Körper JSON, höchstens 12 KB.
 | `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                           |
 | `termin_bestaetigen`  | `token`, `termin` (UUID der Anfrage), `am` (Zeitpunkt, den die Kundin gesehen hat)                                                             | `{ "ok": true }`; 409 `geaendert`, wenn der Termin inzwischen verschoben wurde; 404 `termin`                                                                                                                 |
 | `termin_verschieben`  | `token`, `id` (UUID vom Gerät), `termin`, `am`, `text` (2 bis 500 Zeichen)                                                                     | `{ "ok": true, "rueckmeldung_bis" }`; 409 `geaendert`, 404 `termin`, 429 `gebremst`                                                                                                                          |
+| `beleg`               | `token`, `fassung`                                                                                                                             | `{ "ok": true, "beleg": { … } }` mit den Tatsachen der Bestätigung; 404 `beleg`, solange niemand bestätigt hat; 404 `dokument`                                                                               |
 
 Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
@@ -111,8 +112,16 @@ darin unterschreibt.
 - Der Bestätigungscode geht wie der Anmeldecode sofort hinaus (SMS über ASPSMS, sonst Mail), ohne Ausgangskorb, und
   wird bei einem Fehler nie von selbst nochmals gesendet.
 
-Noch offen: Beleg als PDF für den Kunden, Erfassen der Papierunterschrift mit Foto, Widerrufs-Zustände, Offerte im
-Portal annehmen. Vor dem Einschalten: die sechs Punkte für den Anwalt (`portal-konzept-werkvertrag`).
+- **Beleg** (`portal_beleg`, Migration `…_portal_beleg`): Sobald mindestens eine Person bestätigt hat, bietet die
+  Seite des Werkvertrags «Bestätigung als PDF» an (`GET /api/beleg.pdf?f=<Fassung>`, nur mit Sitzung). Die Datenbank
+  liefert die Tatsachen (Vertrag, Nummer, Fassung, Prüfsumme der Datei, wer wann über welchen Weg, Wortlaut der
+  Erklärungen, Abschluss erst wenn alle bestätigt haben), der Portal-Server zeichnet daraus das PDF
+  (`portal/server/beleg.ts`, Texte DE/FR in `belegText.ts`), jedes Mal gleich. Es gibt keine abgelegte Kopie, die
+  von der Tabelle abweichen könnte. Den Beleg bekommt, wer das Dokument sehen darf; jedes Öffnen steht im Protokoll
+  (`beleg_geoeffnet`). Die Prüfsumme steht nur im Beleg, nie in der Kundensicht. Auf dem Papierweg nennt der Beleg
+  «auf Papier unterschrieben» und keinen Wortlaut.
+
+Noch offen: Erfassen der Papierunterschrift mit Foto, Widerrufs-Zustände, Offerte im Portal annehmen. Vor dem Einschalten: die sechs Punkte für den Anwalt (`portal-konzept-werkvertrag`).
 
 ## Startseite: wo steht mein Vorhaben
 

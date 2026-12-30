@@ -13,6 +13,7 @@ export type PortalAnfrage =
   | { art: 'abmelden_alle'; token: string }
   | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
+  | { art: 'beleg'; token: string; fassung: string }
   | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
   | { art: 'unterschreiben'; token: string; fassung: string; code: string }
   | {
@@ -62,12 +63,18 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (o.sprache !== 'de' && o.sprache !== 'fr') return { art: 'fehler', fehler: 'sprache' }
     return { art: 'sprache', token, sprache: o.sprache }
   }
-  if (o.aktion === 'dokument' || o.aktion === 'unterschrift_code' || o.aktion === 'unterschreiben') {
+  if (
+    o.aktion === 'dokument' ||
+    o.aktion === 'beleg' ||
+    o.aktion === 'unterschrift_code' ||
+    o.aktion === 'unterschreiben'
+  ) {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
     const fassung = text(o.fassung).toLowerCase()
     if (!UUID.test(fassung)) return { art: 'fehler', fehler: 'dokument' }
     if (o.aktion === 'dokument') return { art: 'dokument', token, fassung }
+    if (o.aktion === 'beleg') return { art: 'beleg', token, fassung }
     if (o.aktion === 'unterschrift_code') {
       // Nur ein echtes «true» zählt als Häkchen, kein Text und keine Zahl.
       return {

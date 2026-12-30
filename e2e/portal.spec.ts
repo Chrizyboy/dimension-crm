@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
+import { belegTests } from './portalBeleg'
 import { meldungenTests } from './portalMeldungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
@@ -203,3 +204,4 @@ zugangTests()
 unterlagenTests()
 
 terminTests()
+belegTests()

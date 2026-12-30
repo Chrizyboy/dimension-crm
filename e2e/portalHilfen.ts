@@ -9,6 +9,7 @@ export interface Zustand {
   sitzungen: number
   zaehler: {
     unterschreiben: number
+    beleg: number
     abschluss: number
     code: number
     anliegen: number

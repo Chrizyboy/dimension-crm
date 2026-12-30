@@ -2,6 +2,7 @@
 // Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
 import http from 'node:http'
 
+import { belegDaten } from './attrappeBeleg.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 
@@ -25,6 +26,7 @@ const anfang = () => ({
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
+    beleg: 0,
     abschluss: 0,
     code: 0,
     anliegen: 0,
@@ -183,6 +185,12 @@ export function antworte(schluessel, a) {
     return a.fassung === FASSUNG || a.fassung === OFFERTE
       ? [200, { ok: true, titel: 'Dokument', url: `http://127.0.0.1:${PORT}/datei/${a.fassung}.pdf` }]
       : [404, { ok: false, fehler: 'dokument' }]
+  if (a.aktion === 'beleg') {
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (!welt.unterzeichnet) return [404, { ok: false, fehler: 'beleg' }]
+    welt.zaehler.beleg++
+    return [200, { ok: true, beleg: belegDaten(welt) }]
+  }
   if (a.aktion === 'unterschrift_code') {
     if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
     if (a.zustimmung !== true || a.berechtigung !== true) return [400, { ok: false, fehler: 'erklaerung' }]

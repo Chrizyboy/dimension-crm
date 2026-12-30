@@ -145,3 +145,15 @@ für jede Fassung gilt.
 - Texte «So läuft der Termin ab» und die Vorbereitung je Bereich sind Daten in `einstellungen.portal.termin`.
 - Nicht gewählt: Selbst-Umbuchen mit freien Zeiten im Portal. Es gäbe zwei Wege neben dem Termin-Link (0052), und
   die Tourenplanung (Route, wer vor Ort ist) entscheidet heute ein Mensch.
+
+## Nachtrag 30.12.2026: Beleg zur Bestätigung
+
+- Wer den Werkvertrag bestätigt hat, kann im Portal einen Beleg als PDF herunterladen: Vertrag, Fassung, Prüfsumme
+  der Datei, wer wann über welchen Weg bestätigt hat, der bestätigte Wortlaut.
+- Der Beleg wird bei jedem Abruf aus `portal_unterschriften` gezeichnet und nicht abgelegt. Gleiche Tatsachen
+  ergeben dieselbe Datei (auch das Datum der Datei ist das der letzten Bestätigung). So bleibt die Tabelle die
+  einzige Wahrheit, und ein Beleg kann nie etwas anderes sagen als das CRM.
+- Nicht gewählt: den Beleg als eigene Fassung im Speicher ablegen. Dafür müsste die Datenbank oder die Edge Function
+  PDFs erzeugen, und es gäbe eine zweite Stelle, die bei einer weiteren Bestätigung nachgeführt werden muss.
+- Der Beleg ist ein Nachweis für die Kundin, kein Vertrag: massgebend bleibt die genannte Fassung. Rechtliche
+  Aussagen (Widerruf, Fristen) stehen bewusst nicht darauf, bis die Punkte für den Anwalt geklärt sind.

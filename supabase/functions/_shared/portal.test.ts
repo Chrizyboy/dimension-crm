@@ -43,6 +43,13 @@ describe('portalAnfrage', () => {
       fehler: 'dokument',
     })
     expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    // Der Beleg zur Bestätigung braucht dasselbe: Sitzung und eine echte Kennung der Fassung.
+    expect(portalAnfrage({ aktion: 'beleg', token, fassung })).toEqual({
+      art: 'beleg',
+      token,
+      fassung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'beleg', token, fassung: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
   })
 
   it('zählt für die Unterschrift nur echte Häkchen und sechs Ziffern', () => {

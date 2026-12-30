@@ -23667,6 +23667,7 @@ export type Database = {
       }
       portal_anliegen_liste: { Args: { p_kontakt: string }; Returns: Json }
       portal_anmelden: { Args: { p_code: string; p_email: string; p_mandant: string }; Returns: Json }
+      portal_beleg: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_code_anfordern: { Args: { p_email: string; p_mandant: string }; Returns: Json }
       portal_dokument: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_einladen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }

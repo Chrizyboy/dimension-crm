@@ -79,6 +79,13 @@ Deno.serve(async (req) => {
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('portal', d.pfad, 60) })
     }
+    if (a.art === 'beleg') {
+      // Nur die Tatsachen der Bestätigung. Das PDF zeichnet der Portal-Server daraus, jedes Mal gleich.
+      return antwort(
+        200,
+        await dienst.rpc<Record<string, unknown>>('portal_beleg', { p_token: a.token, p_fassung: a.fassung }),
+      )
+    }
     if (a.art === 'unterschrift_code') {
       // Schritt 2: beide Erklärungen sind angehakt, der Bestätigungscode geht über den zweiten Weg (SMS) hinaus.
       const auftrag = await dienst.rpc<UnterschriftAuftrag>('portal_unterschrift_code', {
@@ -171,6 +178,7 @@ Deno.serve(async (req) => {
     const code = (f as { code?: unknown } | null)?.code
     if (code === 'portal.sitzung') return antwort(401, { ok: false, fehler: 'sitzung' })
     if (code === 'portal.dokument_unbekannt') return antwort(404, { ok: false, fehler: 'dokument' })
+    if (code === 'portal.beleg_fehlt') return antwort(404, { ok: false, fehler: 'beleg' })
     if (code === 'portal.frist_vorbei') return antwort(409, { ok: false, fehler: 'frist' })
     if (code === 'portal.erklaerung_fehlt') return antwort(400, { ok: false, fehler: 'erklaerung' })
     if (code === 'portal.unterschrift_aus') return antwort(403, { ok: false, fehler: 'unterschrift_aus' })

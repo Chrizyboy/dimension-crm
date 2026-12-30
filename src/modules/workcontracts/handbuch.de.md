@@ -101,6 +101,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 30.12.2026: Beleg im Kundenportal (Halora): Hat der Kunde den Werkvertrag bestätigt, kann er dort **Bestätigung als PDF** herunterladen. Darauf stehen Vertrag, Fassung, wer wann bestätigt hat und der bestätigte Wortlaut. In Halora Work ändert sich nichts, der Stand steht weiter im Abschnitt **Kundenportal**.
 - 30.12.2026: Unterschrift im Kundenportal (Halora, eigener Schalter, noch aus): Der Kunde bestätigt den freigegebenen Werkvertrag mit einem Code. Die Vertrags-Akte zeigt im Abschnitt **Kundenportal**, wer unterzeichnet hat und wer noch offen ist.
 - 30.12.2026: Abschnitt **Kundenportal** in der Vertrags-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben** hält den Vertrag als feste Fassung fest, **Zurückziehen** nimmt ihn wieder heraus.
 - 29.12.2026: Im Mandat Halora ist Halora Energie die Vertragspartnerin neuer Aufträge (bisher die Firma des Standorts Muri, im Dokument fehlten darum die Firmenangaben). Bereits versandte und unterschriebene Verträge bleiben unverändert.
