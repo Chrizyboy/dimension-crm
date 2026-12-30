@@ -62,6 +62,9 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   if (!koerper) return json(413, { ok: false, fehler: 'zu_gross' })
 
   const token = leseSitzung(req)
+  // Der erste Aufruf jeder Seite fragt «bin ich angemeldet?». Ohne Cookie ist das kein Fehler,
+  // sonst stünde bei jedem Besuch ein roter Eintrag in der Browser-Konsole.
+  if (weg.aktion === 'sicht' && !token) return json(200, { ok: true, angemeldet: false })
   if (weg.sitzung && !token) return json(401, { ok: false, fehler: 'sitzung' }, loescheSitzung())
 
   // Nur die Felder, die zur Aktion gehören. Ein mitgeschicktes «token» oder «aktion» aus dem Browser zählt nie.

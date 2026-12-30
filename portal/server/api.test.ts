@@ -87,7 +87,10 @@ describe('Portal-Server: Schnittstelle', () => {
   it('verlangt für die Sicht eine Sitzung und nimmt das Token nur aus dem Cookie', async () => {
     const { abruf, gesehen } = edge(200, { ok: true, sicht: { person: { vorname: 'Hans' } } })
     const ohne = await behandleApi(anfrage('/api/sicht', { token: TOKEN }), env, abruf)
-    expect(ohne.status).toBe(401)
+    expect(ohne.status).toBe(200)
+    expect(await ohne.json()).toEqual({ ok: true, angemeldet: false })
+    const dokument = await behandleApi(anfrage('/api/dokument', { token: TOKEN, fassung: 'f1' }), env, abruf)
+    expect(dokument.status).toBe(401)
     expect(gesehen).toHaveLength(0)
     const mit = await behandleApi(
       anfrage('/api/sicht', { token: 'fremdes-token-aus-dem-koerper' }, { cookie: `${COOKIE}=${TOKEN}` }),

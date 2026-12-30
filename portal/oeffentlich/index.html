@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <title>Mein Halora</title>
+    <link rel="preload" href="/schrift/outfit.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/stil/grund.css" />
+    <link rel="stylesheet" href="/stil/karten.css" />
+    <link rel="stylesheet" href="/stil/bedienung.css" />
+    <link rel="stylesheet" href="/stil/rahmen.css" />
+    <link rel="icon" href="/bild/zeichen-halora.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="sprung" href="#inhalt" id="sprung">Zum Inhalt springen</a>
+    <div id="rahmen" data-seite="laden">
+      <header id="bild">
+        <div class="bild-kopf">
+          <a class="logo" href="#start" id="logo" aria-label="Mein Halora">
+            <svg viewBox="0 6.24 115.72 28.96" aria-hidden="true"><use href="/bild/logo-halora.svg#logo"></use></svg>
+          </a>
+          <nav id="reiter" aria-label="Bereiche" hidden></nav>
+        </div>
+        <div class="bild-text">
+          <p id="bild-zeile"></p>
+          <p id="bild-titel"></p>
+        </div>
+      </header>
+      <main id="inhalt" tabindex="-1"><p class="laden" id="laden">Einen Moment bitte …</p></main>
+    </div>
+    <noscript
+      ><p class="ohne-skript">Mein Halora braucht JavaScript. Bitte schalten Sie es in Ihrem Browser ein.</p></noscript
+    >
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

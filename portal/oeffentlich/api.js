@@ -1,0 +1,24 @@
+// Aufrufe an den eigenen Portal-Server. Der Browser kennt kein Token: die Sitzung steckt im Cookie, das nur der
+// Server lesen kann.
+
+/**
+ * Ruft einen Weg der Schnittstelle auf.
+ * @param {string} weg z. B. «sicht» oder «unterschrift-code»
+ * @param {Record<string, unknown>} [koerper]
+ * @returns {Promise<{ status: number, daten: Record<string, any> }>} Status 0 heisst: keine Verbindung.
+ */
+export async function ruf(weg, koerper = {}) {
+  try {
+    const r = await fetch(`/api/${weg}`, {
+      method: 'POST',
+      // Der eigene Kopf zeigt dem Server, dass die Anfrage von dieser Seite kommt und nicht von einem fremden Formular.
+      headers: { 'Content-Type': 'application/json', 'X-Mein-Halora': '1' },
+      credentials: 'same-origin',
+      body: JSON.stringify(koerper),
+    })
+    const daten = await r.json().catch(() => ({}))
+    return { status: r.status, daten: daten && typeof daten === 'object' ? daten : {} }
+  } catch {
+    return { status: 0, daten: { ok: false, fehler: 'verbindung' } }
+  }
+}

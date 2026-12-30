@@ -1,0 +1,99 @@
+/* Mein Halora: Aussehen wie auf halora.ch und wie in der abgenommenen Vorschau. Heller Grund, Gold für den nächsten
+   Schritt, Titel in Inter, Text in Outfit. Ab 1024 px links das Foto (breit auf Start und Anmeldung, schmal auf den
+   Unterseiten), rechts die Karten. Am Handy Foto oben, Reiter unten. Bewusst nur hell (Chris 29.12.2026). */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/schrift/outfit.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('/schrift/inter.woff2') format('woff2');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --tinte: #1d1d1f;
+  --gold: #e8a317;
+  --gold-hell: #fff5dc;
+  --gold-text: #6a4700;
+  --grund: #f5f5f7;
+  --flaeche: #fff;
+  --linie: #e3e3e6;
+  --leise: #56565d;
+  --gut: #1c6b3a;
+  --gut-hell: #e5f3ea;
+  --ernst: #a12a1e;
+  --ernst-hell: #fbeae7;
+  --schrift: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --kopf: 'Inter', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --radius: 26px;
+  --schatten: 0 1px 2px rgba(0, 0, 0, 0.04), 0 18px 40px -26px rgba(0, 0, 0, 0.22);
+  --bildbreite: 320px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  color: var(--tinte);
+  background: var(--grund);
+  line-height: 1.5;
+}
+h1,
+h2,
+p,
+ul,
+ol {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #1f4f8f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#inhalt:focus {
+  outline: none;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sprung {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  background: var(--tinte);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+}
+.sprung:focus {
+  top: 12px;
+}
+.zeichen {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}

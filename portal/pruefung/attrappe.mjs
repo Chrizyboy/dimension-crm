@@ -1,0 +1,176 @@
+// Ersatz für die Edge Function «portal», nur zum Entwickeln und für die Browser-Tests. Erfundene Daten, nie echte
+// Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
+import http from 'node:http'
+
+export const SCHLUESSEL = 'nur-fuer-die-attrappe'
+export const EMAIL = 'hans.meier@test.local'
+export const CODE = '123456'
+export const SMS_CODE = '654321'
+const FASSUNG = '11111111-1111-4111-8111-111111111111'
+const OFFERTE = '22222222-2222-4222-8222-222222222222'
+
+/** Zustand der Attrappe. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
+export const welt = {
+  sitzungen: new Set(),
+  unterzeichnet: null,
+  codeAngefordert: false,
+  gesperrt: false,
+  zaehler: { unterschreiben: 0, abschluss: 0, code: 0 },
+}
+
+/** Setzt die Attrappe zurück (zwischen zwei Tests). */
+export function zuruecksetzen() {
+  welt.sitzungen.clear()
+  Object.assign(welt, {
+    unterzeichnet: null,
+    codeAngefordert: false,
+    gesperrt: false,
+    zaehler: { unterschreiben: 0, abschluss: 0, code: 0 },
+  })
+}
+
+function sicht() {
+  const fertig = !!welt.unterzeichnet
+  return {
+    person: { anrede: 'Herr', vorname: 'Hans', nachname: 'Meier', firma: null, sprache: 'de' },
+    absender: 'Halora Energie',
+    ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
+    gebaeude: [
+      {
+        id: 'g1',
+        strasse: 'Sonnenweg 8',
+        plz: '5630',
+        ort: 'Muri',
+        rolle: 'eigentuemer',
+        unterschreiben: true,
+        preise: true,
+      },
+    ],
+    erledigt: [
+      ...(fertig ? [{ art: 'vertrag_unterzeichnet', am: welt.unterzeichnet, text: 'Werkvertrag bestätigt' }] : []),
+      { art: 'offerte_bereit', am: '2027-01-14T09:00:00Z', text: 'Offerte für Sie bereitgestellt' },
+      { art: 'termin_bestaetigt', am: '2027-01-12T13:00:00Z', text: 'Termin bei Ihnen zu Hause' },
+    ],
+    dokumente: [
+      {
+        id: FASSUNG,
+        art: 'werkvertrag',
+        titel: 'Werkvertrag H-2027-0042',
+        fassung: 1,
+        freigegeben_am: '2027-01-18T10:00:00Z',
+        annahme_bis: '2027-02-17T22:59:59Z',
+        offen: true,
+        unterschrift: {
+          stand: fertig ? 'unterzeichnet' : 'offen',
+          ich: fertig ? 'unterzeichnet' : 'offen',
+          kann: !fertig,
+          unterzeichner: [
+            {
+              name: 'Hans Meier',
+              funktion: 'Eigentümer',
+              am: welt.unterzeichnet,
+              weg: fertig ? 'portal' : null,
+              ich: true,
+            },
+          ],
+          erklaerungen: {
+            zustimmung: 'Ich habe den Werkvertrag und die Bedingungen gelesen und bin damit einverstanden.',
+            berechtigung: 'Ich bin berechtigt, diesen Vertrag in der angegebenen Funktion abzuschliessen.',
+          },
+        },
+      },
+      {
+        id: OFFERTE,
+        art: 'offerte',
+        titel: 'Offerte Solaranlage mit Speicher',
+        fassung: 1,
+        freigegeben_am: '2027-01-14T09:00:00Z',
+        annahme_bis: '2027-02-13T22:59:59Z',
+        offen: true,
+        unterschrift: null,
+      },
+    ],
+    vorgaenge: [
+      fertig
+        ? {
+            id: 'v1',
+            titel: 'Solaranlage mit Speicher',
+            station: 3,
+            phase: 'vorbereitung',
+            satz: 'Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.',
+            rueckmeldung: null,
+            zustaendig: { name: 'Loris Pisciotta' },
+          }
+        : {
+            id: 'v1',
+            titel: 'Solaranlage mit Speicher',
+            station: 2,
+            phase: 'vertrag_bereit',
+            satz: 'Ihr Werkvertrag ist bereit.',
+            rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
+            zustaendig: { name: 'Loris Pisciotta' },
+          },
+    ],
+  }
+}
+
+/** Beantwortet eine Anfrage wie die Edge Function. */
+export function antworte(schluessel, a) {
+  if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
+  if (a.aktion === 'code') return (welt.zaehler.code++, [200, { ok: true }])
+  if (a.aktion === 'anmelden') {
+    if (a.email !== EMAIL || a.code !== CODE || welt.gesperrt) return [401, { ok: false, fehler: 'code' }]
+    const token = `tok_${Math.random().toString(36).slice(2).padEnd(24, 'x')}${Date.now()}`
+    welt.sitzungen.add(token)
+    return [200, { ok: true, token, gueltig_bis: new Date(Date.now() + 86_400_000).toISOString() }]
+  }
+  if (!welt.sitzungen.has(a.token) || welt.gesperrt) return [401, { ok: false, fehler: 'sitzung' }]
+  if (a.aktion === 'abmelden') return (welt.sitzungen.delete(a.token), [200, { ok: true }])
+  if (a.aktion === 'dokument')
+    return a.fassung === FASSUNG || a.fassung === OFFERTE
+      ? [200, { ok: true, titel: 'Dokument', url: `http://127.0.0.1:${PORT}/datei/${a.fassung}.pdf` }]
+      : [404, { ok: false, fehler: 'dokument' }]
+  if (a.aktion === 'unterschrift_code') {
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (a.zustimmung !== true || a.berechtigung !== true) return [400, { ok: false, fehler: 'erklaerung' }]
+    if (welt.unterzeichnet) return [409, { ok: false, fehler: 'unterzeichnet' }]
+    welt.codeAngefordert = true
+    return [200, { ok: true, kanal: 'sms', an: '••• •• 45 67', gueltig_min: 10 }]
+  }
+  if (a.aktion === 'unterschreiben') {
+    welt.zaehler.unterschreiben++
+    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    // Dieselbe Anfrage zweimal gibt dieselbe Antwort, abgeschlossen wird genau einmal.
+    if (welt.unterzeichnet) return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    if (!welt.codeAngefordert || a.code !== SMS_CODE) return [401, { ok: false, fehler: 'code' }]
+    welt.unterzeichnet = new Date().toISOString()
+    welt.zaehler.abschluss++
+    return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+  }
+  return [200, { ok: true, sicht: sicht() }]
+}
+
+export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
+
+/** Startet die Attrappe als kleinen Server. Zusätzlich: /zustand (lesen), /zuruecksetzen und /sperren für die Tests. */
+export function starte() {
+  return http
+    .createServer(async (req, res) => {
+      const sende = (status, daten, typ = 'application/json') => (
+        res.writeHead(status, { 'content-type': typ }),
+        res.end(typ === 'application/json' ? JSON.stringify(daten) : daten)
+      )
+      if (req.url === '/zustand') return sende(200, { ...welt, sitzungen: welt.sitzungen.size })
+      if (req.url === '/zuruecksetzen') return (zuruecksetzen(), sende(200, { ok: true }))
+      if (req.url === '/sperren') return ((welt.gesperrt = true), sende(200, { ok: true }))
+      if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
+      let text = ''
+      for await (const teil of req) text += teil
+      const [status, daten] = antworte(
+        (req.headers.authorization ?? '').replace(/^Bearer\s+/i, ''),
+        JSON.parse(text || '{}'),
+      )
+      sende(status, daten)
+    })
+    .listen(PORT, '127.0.0.1')
+}

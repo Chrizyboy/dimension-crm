@@ -1,0 +1,157 @@
+// Einstieg der Oberfläche «Mein Halora»: lädt, was die Person sehen darf, und zeigt die gewählte Seite.
+// Die Seite rechnet nichts selbst aus. Stand, Sätze und Rechte kommen fertig aus der Datenbank (portal_sicht).
+
+import { zeigeAnmelden } from './anmelden.js'
+import { ruf } from './api.js'
+import { adresse, anrede, h, zeichen } from './bausteine.js'
+import { zeigeHilfe } from './hilfe.js'
+import { zeigeStart } from './start.js'
+import { texte } from './texte.js'
+import { zeigeUnterlagen } from './unterlagen.js'
+import { zeigeVertrag } from './vertrag.js'
+
+const REITER = [
+  ['start', 'haus'],
+  ['unterlagen', 'ordner'],
+  ['hilfe', 'hilfe'],
+]
+const SEITEN = { start: zeigeStart, unterlagen: zeigeUnterlagen, vertrag: zeigeVertrag, hilfe: zeigeHilfe }
+
+/** Sprache vor der Anmeldung: gemerkte Wahl, sonst die Sprache des Browsers. Danach gilt die Sprache der Person. */
+function startSprache() {
+  let gemerkt = ''
+  try {
+    gemerkt = localStorage.getItem('mh_sprache') ?? ''
+  } catch {
+    // Ohne Speicher (privater Modus) gilt einfach die Sprache des Browsers.
+  }
+  if (gemerkt === 'de' || gemerkt === 'fr') return gemerkt
+  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'de'
+}
+
+const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '' }
+const el = (id) => document.getElementById(id)
+
+/** Was eine Seite vom Rahmen braucht. */
+const ctx = {
+  get t() {
+    return texte(zustand.sprache)
+  },
+  get sprache() {
+    return zustand.sprache
+  },
+  get sicht() {
+    return zustand.sicht
+  },
+  /** Holt den Stand neu aus der Datenbank und zeichnet die Seite neu. */
+  neuLaden: async () => {
+    await lade()
+    zeichne()
+  },
+  /** Die Datenbank kennt die Sitzung nicht mehr: zurück zur Anmeldung, mit einem Satz dazu. */
+  abgelaufen: () => {
+    zustand.sicht = null
+    zustand.hinweis = texte(zustand.sprache).fehler.sitzung
+    zeichne()
+  },
+  /** Nach dem Abmelden: zurück zur Anmeldung, ohne Hinweis. */
+  abgemeldet: () => {
+    zustand.sicht = null
+    zustand.hinweis = ''
+    location.hash = ''
+    zeichne()
+  },
+  /** Sprache vor der Anmeldung wechseln. */
+  setzeSprache: (s) => {
+    zustand.sprache = s
+    try {
+      localStorage.setItem('mh_sprache', s)
+    } catch {
+      // Ohne Speicher gilt die Wahl nur bis zum Neuladen.
+    }
+    zeichne()
+  },
+  /** Fehlertext zu einer Antwort des Servers. */
+  fehlerText: (r) => {
+    const f = texte(zustand.sprache).fehler
+    if (r.status === 0) return f.verbindung
+    if (r.status === 503) return f.nicht_eingerichtet
+    return f.allgemein
+  },
+}
+
+/** Lädt die Sicht. «angemeldet: false» oder 401 heisst nur: nicht angemeldet. */
+async function lade() {
+  const r = await ruf('sicht')
+  if (r.status === 200 && r.daten.sicht) {
+    zustand.sicht = r.daten.sicht
+    zustand.sprache = r.daten.sicht.person?.sprache === 'fr' ? 'fr' : 'de'
+    zustand.hinweis = ''
+    return
+  }
+  zustand.sicht = null
+  if (r.status !== 401 && r.daten.angemeldet !== false) zustand.hinweis = ctx.fehlerText(r)
+}
+
+/** Seite und Zusatz aus der Adresse: «#vertrag/<id>» → ['vertrag', '<id>']. */
+function ziel() {
+  const [seite = '', teil = ''] = location.hash.replace(/^#/, '').split('/')
+  return [Object.hasOwn(SEITEN, seite) ? seite : 'start', teil]
+}
+
+/** Baut die Reiter (unten am Handy, oben links am PC) und markiert die aktuelle Seite. */
+function zeichneReiter(seite) {
+  const nav = el('reiter')
+  nav.hidden = !zustand.sicht
+  nav.setAttribute('aria-label', ctx.t.bereiche)
+  nav.replaceChildren(
+    ...REITER.map(([name, bild]) =>
+      h(
+        'a',
+        {
+          href: `#${name}`,
+          'aria-current': name === seite || (seite === 'vertrag' && name === 'unterlagen') ? 'page' : null,
+        },
+        zeichen(bild),
+        h('span', null, ctx.t.reiter[name]),
+      ),
+    ),
+  )
+}
+
+/** Zeichnet die ganze Seite neu. Der Fokus geht nach einem Seitenwechsel in den Inhalt, damit er vorgelesen wird. */
+function zeichne() {
+  const t = ctx.t
+  document.documentElement.lang = zustand.sprache
+  el('sprung').textContent = t.sprung
+  const inhalt = el('inhalt')
+  if (!zustand.sicht) {
+    el('rahmen').dataset.seite = 'anmelden'
+    zeichneReiter('')
+    el('bild-zeile').textContent = t.anmelden.zeile
+    el('bild-titel').textContent = t.anmelden.titel
+    document.title = `${t.anmelden.kopf} · Mein Halora`
+    inhalt.replaceChildren(...zeigeAnmelden(ctx, zustand.hinweis))
+    zustand.zuletzt = 'anmelden'
+    return
+  }
+  const [seite, teil] = ziel()
+  el('rahmen').dataset.seite = seite
+  zeichneReiter(seite)
+  const haus = zustand.sicht.gebaeude?.[0]
+  el('bild-zeile').textContent = haus ? adresse(haus) : ''
+  el('bild-titel').textContent = [t.start.gruss, anrede(zustand.sicht.person)].filter(Boolean).join(', ') + '.'
+  const knoten = SEITEN[seite](ctx, teil)
+  inhalt.replaceChildren(...knoten)
+  document.title = `${inhalt.querySelector('h1')?.textContent ?? 'Mein Halora'} · Mein Halora`
+  const schluessel = `${seite}/${teil}`
+  if (zustand.zuletzt && zustand.zuletzt !== schluessel) {
+    window.scrollTo(0, 0)
+    inhalt.focus({ preventScroll: true })
+  }
+  zustand.zuletzt = schluessel
+}
+
+window.addEventListener('hashchange', zeichne)
+await lade()
+zeichne()
