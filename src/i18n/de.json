@@ -3252,7 +3252,15 @@
       "liste": "Preisberechnung"
     },
     "stand": "Stand der Preisliste",
-    "aktuell": "Aktuell"
+    "aktuell": "Aktuell",
+    "eturnity": {
+      "knopf": "Artikel und Preise aus Eturnity",
+      "titel": "Artikel und Preise aus Eturnity",
+      "beschreibung": "In Eturnity die Komponenten-Bibliothek als Excel oder CSV exportieren und hier hineinziehen. Du wählst die Hersteller und Produktgruppen, die Halora braucht. Zuerst wird nur verglichen; übernehmen tust du unter «Preisänderungen».",
+      "gruppen": "Hersteller und Produktgruppen",
+      "alle": "Alle wählen",
+      "keine": "Keine"
+    }
   },
   "fachfehler": {
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",

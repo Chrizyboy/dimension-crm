@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-30
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -24,6 +24,13 @@ Die Preisliste der Firma mit Einkauf, Marge, Skonto, Lieferanten und Datenblätt
 
 1. Artikel öffnen, Einkaufspreis oder Marge ändern. Der Verkaufspreis rechnet sich neu.
 2. **Speichern**. Der alte Preis bleibt im Verlauf des Artikels.
+
+### Artikel und Preise aus Eturnity holen
+
+1. In Eturnity die Komponenten-Bibliothek als Excel oder CSV exportieren.
+2. Reiter **Preisberechnung**, **Artikel und Preise aus Eturnity**, Datei hineinziehen.
+3. Hersteller und Produktgruppen anhaken, die wir brauchen. Dimension Work merkt sich die Wahl für das nächste Mal.
+4. **Zeilen vergleichen**, danach unter **Preisänderungen** prüfen und **Übernehmen**. Neue Artikel kommen dabei dazu.
 
 ### Preise aus Excel einlesen
 
@@ -62,6 +69,7 @@ Nein. Offerten behalten ihren Betrag; nur neue Kalkulationen nehmen den neuen Pr
 
 ## Neu {#neu}
 
+- 30.12.2026: Knopf **Artikel und Preise aus Eturnity**: Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen wählen. Die Spalte **Lager** und der Lagerbestand in der Artikel-Akte sind ausgeblendet (das Lager Bulle gibt es nicht mehr).
 - 03.12.2026: Reiter wie im alten CRM: **Kundenansicht** und **Preisberechnung** (darin **Aktuell** und **Archiv**). Preisänderungen, Kalkulation und Regeln sind ausgeblendet.
 - 02.12.2026: **Preise** öffnet zuerst **Für Kunden** (Reiter ganz vorne), damit vor dem Kunden kein Einkauf und keine Marge erscheint. Interne Preise im Reiter **Preisliste**.
 - 01.12.2026: Die Administration (Chris, Loris) sieht wieder die Preisliste mit Einkauf und Marge, nicht nur **Für Kunden**.

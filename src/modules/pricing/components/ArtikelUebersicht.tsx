@@ -6,6 +6,7 @@ import { zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
 import { useArtikelVerlauf, usePreisAenderung } from '../hooks/usePreise'
 import { prozentText } from '../lib/prozent'
+import { LAGER_IN_PREISEN } from '../lib/zusaetze'
 import { setzeArtikel } from '../services/preise'
 import type { Artikel, PreisVerlaufEintrag } from '../types'
 import { PreisFeld } from './PreisFeld'
@@ -46,13 +47,15 @@ export function ArtikelUebersicht({ a }: { a: Artikel }) {
     <>
       <AkteAbschnitt titel={t('preise.akte.lagerVerwendung')}>
         <dl>
-          <Angabe label={t('preise.akte.lager')}>
-            {t('preise.akte.lagerText', {
-              frei: a.lagerFrei,
-              reserviert: a.lagerReserviert,
-              bestellt: a.lagerUnterwegs,
-            })}
-          </Angabe>
+          {LAGER_IN_PREISEN && (
+            <Angabe label={t('preise.akte.lager')}>
+              {t('preise.akte.lagerText', {
+                frei: a.lagerFrei,
+                reserviert: a.lagerReserviert,
+                bestellt: a.lagerUnterwegs,
+              })}
+            </Angabe>
+          )}
           <Angabe label={t('preise.akte.verwendung')}>
             {v
               ? t('preise.akte.verwendungText', { offen: v.kalkulationenOffen, projekte: v.projekte, menge: v.menge })

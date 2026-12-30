@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2026-12-30
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -146,6 +146,7 @@ Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dim
 
 ## Neu {#neu}
 
+- 30.12.2026: Die Seite **Lager** ist aus der Seitenleiste ausgeblendet: Das Lager Bulle gibt es nicht mehr, Material geht direkt auf die Baustelle. Die Daten bleiben erhalten.
 - 09.12.2026: Das Lager ist nur noch über **Lager** in der Seitenleiste erreichbar; der Reiter **Lager** unter Einkauf & Material ist weg (alte Links führen auf die Seite **Lager**). Inventur, Nachbestellen, Import und Altes Lager stehen dort.
 - 09.12.2026: Neues Register **Artikel** auf der Seite **Lager**: der Artikelstamm, jeder Artikel einmal, Preisliste und Lager zusammen (Artikel-Nr., Bezeichnung, Lieferant, Platz, Bestand, Mindest, EK, VK). Filter **Im Lager**, **Nur Preisliste**, **Ohne Preis**. Gleiche Ware von verschiedenen Lieferanten ist **ein** Artikel: die anderen Nummern (z. B. K2, Solarstand) stehen grau unter der Artikel-Nr. und finden den Artikel in der Suche und auf dem Greiferzettel. Klick öffnet die Artikel-Akte, ohne Bestand den Artikel in den Preisen. Ohne geschätzten EKP gilt der EK der Preisliste. Klick auf ein Fach im 3D-Bild (Regal R, Kabelwand, Schienen) zeigt daneben, was darin liegt. Die Kabelwand heisst **R3** (A rot, B grüngelb, C schwarz).
 - 08.12.2026: **Greiferzettel** in zwei Teilen: **Aus dem Lager** (Platz, Menge zum Greifen, im Lager) und **Zu bestellen**. **Drucken** steht oben. **N auf die Bestellliste** setzt alles zu Bestellende auf das neue Register **Bestellliste** (nach Auftrag, abhaken **Bestellt** und **Eingetroffen**); auf dem Zettel hakt man **Eingetroffen** ab. Zurück vom Greiferzettel führt einen Schritt zurück, nicht ins Lager. Neue Regel: Zeigt der Bestand **10 oder weniger**, kurz zählen und **Bestätigen**; stimmt die Zahl nicht, wird der Bestand gleich angepasst. Danach fragt der Zettel **Nachbestellen?** (**Auf die Bestellliste**), entscheiden tut der Mitarbeiter.

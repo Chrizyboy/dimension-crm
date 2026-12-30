@@ -38,7 +38,7 @@ it('Seitenleiste wie V234: nur Übersicht, Verkauf, Abwicklung und Team haben Ei
     'pricing',
     'customers',
     'projects',
-    'stock',
+    // Lager ausgeblendet (Chris 30.12.2026: Lager Bulle gibt es nicht mehr).
     'workcontracts',
     'invoices',
     'aftersales',

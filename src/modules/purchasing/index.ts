@@ -37,6 +37,8 @@ export const lagerMeta: ModulMeta = {
   gruppe: 'verkauf',
   phase: '9a',
   sichtbarWie: 'purchasing',
+  // Chris 30.12.2026: «Lager Bulle gibt es nicht mehr», Material geht direkt auf die Baustelle. Nur ausgeblendet.
+  ausgeblendet: true,
   auchGenannt: ['Lager Bulle', 'Einlagern', 'Inventar'],
 }
 
