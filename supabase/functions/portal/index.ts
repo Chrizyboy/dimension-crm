@@ -144,6 +144,27 @@ Deno.serve(async (req) => {
       if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
     }
+    if (a.art === 'offerte_wunsch') {
+      // «Bitte mit diesen Optionen»: ein Wunsch an Halora. Ob die Auswahl zusammengeht, prüft die Datenbank nochmals.
+      const r = await dienst.rpc<{
+        ok: boolean
+        grund?: string
+        rueckmeldung_bis?: string
+        summe_inkl_rappen?: number
+      }>('portal_offerte_wunsch', {
+        p_token: a.token,
+        p_id: a.id,
+        p_fassung: a.fassung,
+        p_auswahl: a.auswahl,
+        p_bemerkung: a.bemerkung,
+      })
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      return antwort(200, {
+        ok: true,
+        rueckmeldung_bis: r.rueckmeldung_bis ?? null,
+        summe_inkl_rappen: r.summe_inkl_rappen ?? null,
+      })
+    }
     if (a.art === 'upload_beginnen') {
       // Stromrechnung oder Foto: Die Datenbank merkt sich die Datei und nennt den Ablageort. Die Datei selbst legt
       // der Portal-Server über den Link direkt in den Speicher, sie geht nie durch diese Funktion.
@@ -186,6 +207,10 @@ Deno.serve(async (req) => {
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
     if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
     if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.wahl_ungueltig' || code === 'portal.wahl_leer')
+      return antwort(400, { ok: false, fehler: 'auswahl' })
+    if (code === 'portal.wahl_aus' || code === 'portal.offerte_abgelaufen')
+      return antwort(409, { ok: false, fehler: 'geaendert' })
     if (code === 'portal.termin_unbekannt') return antwort(404, { ok: false, fehler: 'termin' })
     if (code === 'portal.termin_geaendert') return antwort(409, { ok: false, fehler: 'geaendert' })
     if (code === 'portal.upload_typ') return antwort(415, { ok: false, fehler: 'typ' })

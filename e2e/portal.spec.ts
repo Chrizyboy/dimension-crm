@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { belegTests } from './portalBeleg'
 import { meldungenTests } from './portalMeldungen'
+import { offerteTests } from './portalOfferte'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
 import { zugangTests } from './portalZugang'
@@ -214,3 +215,4 @@ unterlagenTests()
 
 terminTests()
 belegTests()
+offerteTests()

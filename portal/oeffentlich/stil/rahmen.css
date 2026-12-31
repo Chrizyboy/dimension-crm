@@ -181,6 +181,7 @@
 }
 [data-seite='start'] #inhalt,
 [data-seite='hilfe'] #inhalt,
+[data-seite='offerte'] #inhalt,
 [data-seite='unterlagen'] #inhalt {
   max-width: none;
 }

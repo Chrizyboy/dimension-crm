@@ -20,6 +20,8 @@ export interface Zustand {
     terminBestaetigen: number
     terminBestaetigt: number
     terminWunsch: number
+    wunsch: number
+    wunschGeaendert: number
   }
 }
 

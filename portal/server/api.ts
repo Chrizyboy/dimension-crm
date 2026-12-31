@@ -30,6 +30,8 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/termin-bestaetigen': { aktion: 'termin_bestaetigen', sitzung: true, felder: ['termin', 'am'] },
   '/api/termin-verschieben': { aktion: 'termin_verschieben', sitzung: true, felder: ['id', 'termin', 'am', 'text'] },
   '/api/anliegen': { aktion: 'anliegen', sitzung: true, felder: ['id', 'was', 'text', 'objekt', 'fassung'] },
+  // Wunsch zur Offerte: die gewählten optionalen Komponenten. Ob sie zusammengehen, prüft die Datenbank.
+  '/api/offerte-wunsch': { aktion: 'offerte_wunsch', sitzung: true, felder: ['id', 'fassung', 'auswahl', 'bemerkung'] },
 }
 
 /** Liest den Körper als JSON-Objekt, höchstens 12 KB. `null`, wenn er zu gross oder kein Objekt ist. */

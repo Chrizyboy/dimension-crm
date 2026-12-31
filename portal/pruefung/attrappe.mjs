@@ -5,6 +5,7 @@ import http from 'node:http'
 import { belegDaten } from './attrappeBeleg.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
+import { wahlAktion, wahlAn, wahlSicht } from './attrappeWahl.mjs'
 
 export const SCHLUESSEL = 'nur-fuer-die-attrappe'
 export const EMAIL = 'hans.meier@test.local'
@@ -23,6 +24,7 @@ const anfang = () => ({
   anliegen: [],
   uploads: [],
   termin: null,
+  wahl: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -37,6 +39,8 @@ const anfang = () => ({
     terminBestaetigen: 0,
     terminBestaetigt: 0,
     terminWunsch: 0,
+    wunsch: 0,
+    wunschGeaendert: 0,
   },
 })
 
@@ -50,8 +54,9 @@ export function zuruecksetzen() {
 }
 
 function sicht() {
-  // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag.
-  return { ...grundSicht(), ...terminSicht(welt) }
+  // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
+  // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
+  return { ...grundSicht(), ...wahlSicht(welt), ...terminSicht(welt) }
 }
 
 function grundSicht() {
@@ -241,6 +246,7 @@ export function antworte(schluessel, a) {
   }
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
+  if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
   return [200, { ok: true, sicht: sicht() }]
 }
 
@@ -250,7 +256,9 @@ export function beantworte() {
   if (!a) return
   Object.assign(a, {
     stand: 'beantwortet',
-    antwort: 'Ja, der Speicher ist im Preis enthalten.',
+    antwort: a.wunsch
+      ? 'Gerne. Die angepasste Offerte finden Sie morgen hier im Portal.'
+      : 'Ja, der Speicher ist im Preis enthalten.',
     beantwortet_am: new Date().toISOString(),
     beantwortet_von: 'Loris Pisciotta',
   })
@@ -258,7 +266,7 @@ export function beantworte() {
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin und /termin-neu. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu und /offerte. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -272,6 +280,7 @@ export function starte() {
       if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
       if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
+      if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
       if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
       const abgelegt = await speicherPut(welt, req)
       if (abgelegt) return sende(abgelegt, { ok: abgelegt === 200 })

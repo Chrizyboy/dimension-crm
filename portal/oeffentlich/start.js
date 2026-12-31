@@ -47,10 +47,16 @@ function rueckmeldung(t, r, sprache) {
   )
 }
 
-/** Der eine Knopf, der zum Stand passt: Offerte ansehen oder Werkvertrag bestätigen. Sonst keiner. */
-function schritt(t, v, dokumente) {
-  if (v.phase === 'offerte_bereit')
-    return h('a', { klasse: 'knopf haupt voll', href: '#unterlagen' }, zeichen('datei'), t.offerte)
+/** Der eine Knopf, der zum Stand passt: Offerte ansehen (oder zusammenstellen) oder Werkvertrag bestätigen. Sonst keiner. */
+function schritt(ctx, v, dokumente) {
+  const t = ctx.t.start
+  if (v.phase === 'offerte_bereit') {
+    // Gibt es zur Offerte etwas zu wählen, führt der Knopf direkt dorthin.
+    const w = (ctx.sicht.wahl ?? [])[0]
+    return w
+      ? h('a', { klasse: 'knopf haupt voll', href: `#offerte/${w.fassung_id}` }, zeichen('regler'), ctx.t.offerte.start)
+      : h('a', { klasse: 'knopf haupt voll', href: '#unterlagen' }, zeichen('datei'), t.offerte)
+  }
   if (v.phase !== 'vertrag_bereit') return null
   const wv = dokumente.find((d) => d.art === 'werkvertrag' && d.unterschrift?.kann)
   return wv
@@ -68,7 +74,7 @@ function vorhaben(ctx, v, nr) {
     h('h2', { id: `vorhaben-${nr}`, klasse: 'vorhaben-titel' }, v.titel || t.vorhaben),
     v.satz ? h('p', { klasse: 'satz' }, v.satz) : null,
     ...stationen(t, Number(v.station) || 0),
-    schritt(t, v, ctx.sicht.dokumente ?? []),
+    schritt(ctx, v, ctx.sicht.dokumente ?? []),
     h(
       'div',
       { klasse: 'fuss' },

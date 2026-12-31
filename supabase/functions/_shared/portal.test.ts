@@ -281,3 +281,46 @@ describe('portalAnfrage: Termin', () => {
     expect(portalAnfrage({ ...gut, text: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
   })
 })
+
+describe('portalAnfrage: Wunsch zur Offerte', () => {
+  const TOKEN_W = 'c'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const gut = {
+    aktion: 'offerte_wunsch',
+    token: TOKEN_W,
+    id,
+    fassung: id.toUpperCase(),
+    auswahl: ['0123456789', 'abcdef0123-2'],
+  }
+
+  it('nimmt eine Auswahl aus Schlüsseln der Offerte, mit oder ohne Bemerkung', () => {
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'offerte_wunsch',
+      token: TOKEN_W,
+      id,
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+      bemerkung: null,
+    })
+    expect(portalAnfrage({ ...gut, auswahl: [], bemerkung: ' doch ohne ' })).toMatchObject({
+      auswahl: [],
+      bemerkung: 'doch ohne',
+    })
+  })
+
+  it('weist alles ab, was keine Auswahl ist', () => {
+    expect(portalAnfrage({ ...gut, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, fassung: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      undefined,
+      'abc',
+      ['Speicher'],
+      ['0123456789', '0123456789'],
+      [12],
+      Array(41).fill('0123456789'),
+    ])
+      expect(portalAnfrage({ ...gut, auswahl: falsch })).toEqual({ art: 'fehler', fehler: 'auswahl' })
+    expect(portalAnfrage({ ...gut, bemerkung: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})

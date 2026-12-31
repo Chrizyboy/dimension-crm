@@ -1,0 +1,249 @@
+/* Offerte zum Zusammenstellen: Bausteine zum An- und Abwählen, daneben (am Handy darunter) die Zusammenfassung mit
+   dem neuen Preis. Gold nur für das Gewählte. */
+.offerte-einleitung {
+  max-width: 44em;
+  color: var(--leise);
+  font-size: 1.05rem;
+  text-wrap: pretty;
+}
+#inhalt > .seitentitel + .offerte-einleitung {
+  margin-top: -6px;
+}
+.bausteine {
+  display: grid;
+  gap: 10px;
+}
+.baustein {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--linie);
+  border-radius: 14px;
+  background: var(--flaeche);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.baustein:hover {
+  border-color: var(--rand);
+}
+/* Das echte Kästchen bleibt für Tastatur und Vorlesen da, sichtbar ist das Feld daneben. */
+.baustein input {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.baustein-haken {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1.5px solid var(--rand);
+  color: transparent;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.25s var(--kurve);
+}
+.baustein-haken .zeichen {
+  width: 18px;
+  height: 18px;
+}
+.baustein input:focus-visible + .baustein-haken {
+  outline: 3px solid #1f4f8f;
+  outline-offset: 3px;
+}
+.baustein-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.baustein-text strong {
+  font-weight: 500;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  min-width: 0;
+}
+.baustein-hinweis {
+  flex-basis: 100%;
+  color: var(--leise);
+  font-size: 0.9rem;
+}
+.baustein-hinweis:empty {
+  display: none;
+}
+.baustein-preis {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.baustein[data-stand='an'] {
+  border-color: var(--tinte);
+}
+.baustein[data-stand='an'] .baustein-haken {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--tinte);
+  transform: scale(1.06);
+}
+/* Gesperrt: Das Schloss und der Satz darunter sagen, warum. */
+.baustein[data-stand='zu'] {
+  background: var(--ton);
+  border-color: var(--ton);
+  cursor: not-allowed;
+}
+.baustein[data-stand='zu'] .baustein-haken {
+  border-color: transparent;
+  color: var(--leise);
+}
+.baustein[data-stand='zu'] strong,
+.baustein[data-stand='zu'] .baustein-preis {
+  color: var(--leise);
+}
+.baustein.fest {
+  cursor: default;
+  border-color: var(--linie);
+  background: var(--ton);
+}
+.baustein.fest .baustein-haken {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: #fff;
+}
+.baustein-folge {
+  color: var(--gold-text);
+  background: var(--gold-hell);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.baustein-folge:empty {
+  display: none;
+}
+
+.rechnung li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: 1px solid var(--linie);
+}
+.rechnung li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.rechnung .betrag,
+.neu-preis strong,
+.preisleiste strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.neu-preis {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  border-top: 2px solid var(--tinte);
+  padding-top: 14px;
+}
+.neu-preis strong {
+  font-size: 1.9rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.karte > .mwst {
+  margin-top: 2px;
+  text-align: right;
+}
+.offerte-summe .knopf.voll {
+  width: 100%;
+  min-width: 0;
+}
+.offerte-summe .feld textarea {
+  min-height: 4.5em;
+}
+.offerte-antwort span {
+  overflow-wrap: anywhere;
+}
+[data-neu] {
+  animation: preis-neu 0.32s var(--kurve);
+}
+@keyframes preis-neu {
+  from {
+    opacity: 0.2;
+    transform: translateY(6px);
+  }
+}
+
+/* Am Handy bleibt der Preis sichtbar, während man die Bausteine durchgeht. */
+.preisleiste {
+  position: sticky;
+  bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0px) + 10px);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 10px 10px 18px;
+  border-radius: 14px;
+  background: var(--tinte);
+  color: #fff;
+}
+.preisleiste span {
+  display: grid;
+  line-height: 1.2;
+}
+.preisleiste small {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.preisleiste strong {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.preisleiste .knopf {
+  border-color: #fff;
+}
+
+/* Schmal: Der Preis steht unter dem Namen, damit der Name nicht mitten im Wort bricht. */
+@media (max-width: 519px) {
+  .baustein {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .baustein-preis {
+    grid-column: 2;
+  }
+}
+@media (min-width: 900px) {
+  .preisleiste {
+    display: none;
+  }
+  .spalten.offerte-spalten {
+    align-items: stretch;
+  }
+  .offerte-summe {
+    position: sticky;
+    top: calc(var(--kopfhoehe) + 18px);
+  }
+  .baustein {
+    padding: 18px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-neu] {
+    animation: none;
+  }
+  .baustein-haken {
+    transition: none;
+  }
+}

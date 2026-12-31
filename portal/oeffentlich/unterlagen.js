@@ -76,6 +76,14 @@ function zeile(ctx, d, meldung) {
       d.unterschrift?.kann
         ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
         : null,
+      (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === d.id)
+        ? h(
+            'a',
+            { klasse: 'knopf haupt klein', href: `#offerte/${d.id}` },
+            zeichen('regler'),
+            ctx.t.offerte.zusammenstellen,
+          )
+        : null,
       oeffnen,
       h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
     ),

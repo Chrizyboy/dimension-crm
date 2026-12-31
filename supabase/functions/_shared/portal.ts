@@ -3,6 +3,7 @@
 
 import { terminAnfrage, type TerminAnfrage } from './portal_termin.ts'
 import { uploadAnfrage, type UploadAnfrage } from './portal_upload.ts'
+import { wahlAnfrage, type WahlAnfrage } from './portal_wahl.ts'
 
 /** Was das Portal will. */
 export type PortalAnfrage =
@@ -27,6 +28,7 @@ export type PortalAnfrage =
     }
   | UploadAnfrage
   | TerminAnfrage
+  | WahlAnfrage
   | { art: 'fehler'; fehler: string }
 
 /** Was eine Kundin im Portal melden kann. Die Datenbank kennt dieselben Arten (portal_anliegen). */
@@ -112,6 +114,7 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
   }
   if (o.aktion === 'upload_beginnen' || o.aktion === 'upload_abschliessen') return uploadAnfrage(o)
   if (o.aktion === 'termin_bestaetigen' || o.aktion === 'termin_verschieben') return terminAnfrage(o)
+  if (o.aktion === 'offerte_wunsch') return wahlAnfrage(o)
   return { art: 'fehler', fehler: 'aktion' }
 }
 
