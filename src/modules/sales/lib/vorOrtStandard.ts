@@ -1,67 +1,78 @@
-import type { VorOrtEinstellung, VorOrtFeld, Zweisprachig } from './vorOrt'
-
-const o = (wert: string, de: string, fr: string) => ({ wert, de, fr })
-const t = (de: string, fr: string): Zweisprachig => ({ de, fr })
-
-const JA_NEIN = [o('ja', 'Ja', 'Oui'), o('nein', 'Nein', 'Non'), o('spaeter', 'Später', 'Plus tard')]
-const ZUSTAND = [o('gut', 'Gut', 'Bon'), o('mittel', 'Mittel', 'Moyen'), o('schlecht', 'Schlecht', 'Mauvais')]
-
-const AUSRICHTUNG: VorOrtFeld = {
-  schluessel: 'ausrichtung',
-  text: t('Ausrichtung', 'Orientation'),
-  art: 'wahl',
-  optionen: [
-    o('sued', 'Süd', 'Sud'),
-    o('suedost', 'Südost', 'Sud-est'),
-    o('suedwest', 'Südwest', 'Sud-ouest'),
-    o('ost', 'Ost', 'Est'),
-    o('west', 'West', 'Ouest'),
-    o('ost_west', 'Ost-West', 'Est-ouest'),
-    o('nord', 'Nord', 'Nord'),
-    o('flach', 'Flachdach', 'Toit plat'),
-  ],
-}
-
-const MATERIAL: VorOrtFeld = {
-  schluessel: 'material',
-  text: t('Dachmaterial', 'Matériau du toit'),
-  art: 'wahl',
-  optionen: [
-    o('tonziegel', 'Tonziegel', 'Tuiles en terre cuite'),
-    o('betonziegel', 'Betonziegel', 'Tuiles en béton'),
-    o('eternit', 'Eternit / Faserzement', 'Eternit / fibrociment'),
-    o('blech', 'Blech / Trapez', 'Tôle / trapèze'),
-    o('flach_kies', 'Flachdach Kies', 'Toit plat gravier'),
-    o('flach_begruent', 'Flachdach begrünt', 'Toit plat végétalisé'),
-    o('schiefer', 'Schiefer', 'Ardoise'),
-    o('andere', 'Andere', 'Autre'),
-  ],
-}
-
-const FLAECHE: VorOrtFeld = {
-  schluessel: 'flaeche',
-  text: t('Dachfläche', 'Surface du toit'),
-  art: 'zahl',
-  einheit: 'm²',
-}
-const DACHZUSTAND: VorOrtFeld = {
-  schluessel: 'dachzustand',
-  text: t('Zustand Dach', 'État du toit'),
-  art: 'wahl',
-  optionen: ZUSTAND,
-}
+import type { VorOrtEinstellung } from './vorOrt'
+import { JA_NEIN_UNKLAR, o, t } from './vorOrtBausteine'
+import { VOR_ORT_BEREICHE } from './vorOrtBereiche'
 
 /**
- * Standard-Checklisten des Vor-Ort-Termins (Chris 31.12.2026, Ablauf «Vor-Ort-Termin Halora»): Allgemein für jeden
- * Termin, dazu je Bereich Angaben und Pflichtfotos. Eine Einstellung `vor_ort` in der Datenbank ersetzt sie.
+ * Standard-Checklisten des Vor-Ort-Termins (Chris 31.12.2026, Ablauf «Vor-Ort-Termin Halora», ergänzt nach der
+ * Prüfung durch ChatGPT): Allgemein für jeden Termin, Zusatz-Teile erscheinen von selbst (Sicherheit,
+ * Mehrfamilienhaus, Gewerbe), dazu je Bereich Angaben und Pflichtfotos. Eine Einstellung `vor_ort` ersetzt sie.
  */
 export const VOR_ORT_STANDARD: VorOrtEinstellung = {
   allgemein: {
     schluessel: 'allgemein',
     text: t('Bei jedem Termin', 'À chaque rendez-vous'),
+    hinweis: t(
+      'Sicher arbeiten: keine Schaltschränke und Abdeckungen öffnen, keine Plomben lösen, Dach nur mit Sicherung. Hausanschlusskasten nur von aussen fotografieren.',
+      'Travailler en sécurité : ne pas ouvrir d’armoires ni de capots, ne pas toucher aux plombs, toit seulement avec protection. Photographier le coffret de raccordement de l’extérieur.',
+    ),
     felder: [
-      { schluessel: 'entscheider', text: t('Wer entscheidet?', 'Qui décide ?'), art: 'text' },
+      {
+        schluessel: 'objektart',
+        text: t('Objekt', 'Objet'),
+        art: 'wahl',
+        optionen: [
+          o('efh', 'Einfamilienhaus', 'Maison individuelle'),
+          o('mfh', 'Mehrfamilienhaus', 'Immeuble locatif'),
+          o('stwe', 'Stockwerkeigentum', 'PPE'),
+          o('gewerbe', 'Gewerbe / Industrie', 'Commerce / industrie'),
+          o('andere', 'Anderes', 'Autre'),
+        ],
+      },
+      { schluessel: 'baujahr', text: t('Baujahr Gebäude', 'Année de construction'), art: 'zahl' },
+      {
+        schluessel: 'entscheider',
+        text: t('Wer entscheidet? (Eigentümer, wer entscheidet mit)', 'Qui décide ? (propriétaire, qui co-décide)'),
+        art: 'text',
+      },
+      {
+        schluessel: 'alle_da',
+        text: t('Alle, die entscheiden, waren dabei', 'Tous les décideurs étaient présents'),
+        art: 'wahl',
+        optionen: [o('ja', 'Ja', 'Oui'), o('nein', 'Nein', 'Non')],
+      },
+      {
+        schluessel: 'fotofreigabe',
+        text: t('Fotos im Haus erlaubt?', 'Photos à l’intérieur autorisées ?'),
+        art: 'wahl',
+        hinweis: t(
+          '«Wir fotografieren die Technik und die Montageorte für Ihre Offerte und bei einem Auftrag für die Montage. Private Gegenstände und Personen lassen wir weg.»',
+          '« Nous photographions la technique et les emplacements de montage pour votre offre et, en cas de commande, pour le montage. Nous évitons les objets privés et les personnes. »',
+        ),
+        optionen: [
+          o('ja', 'Ja', 'Oui'),
+          o('technik', 'Nur Technik, keine Wohnräume', 'Technique seulement, pas les pièces'),
+          o('nein', 'Keine Fotos im Haus', 'Pas de photos à l’intérieur', true),
+        ],
+      },
       { schluessel: 'wuensche', text: t('Wünsche des Kunden', 'Souhaits du client'), art: 'notiz' },
+      {
+        schluessel: 'kaufkriterium',
+        text: t('Was ist am wichtigsten?', 'Qu’est-ce qui compte le plus ?'),
+        art: 'wahl',
+        optionen: [
+          o('preis', 'Preis', 'Prix'),
+          o('unabhaengig', 'Unabhängigkeit', 'Indépendance'),
+          o('umwelt', 'Umwelt', 'Environnement'),
+          o('komfort', 'Komfort', 'Confort'),
+          o('wert', 'Wert des Hauses', 'Valeur du bien'),
+        ],
+      },
+      {
+        schluessel: 'varianten',
+        text: t('Was sollen wir offerieren?', 'Que devons-nous offrir ?'),
+        art: 'text',
+        hinweis: t('z. B. «A ohne Batterie, B mit Batterie»', 'p. ex. « A sans batterie, B avec batterie »'),
+      },
       { schluessel: 'zeitplan', text: t('Wann soll gebaut werden?', 'Quand réaliser les travaux ?'), art: 'text' },
       {
         schluessel: 'finanzierung',
@@ -74,6 +85,13 @@ export const VOR_ORT_STANDARD: VorOrtEinstellung = {
           o('offen', 'Noch offen', 'Pas encore décidé'),
         ],
       },
+      { schluessel: 'budget', text: t('Budgetrahmen', 'Budget'), art: 'text', pflicht: false },
+      {
+        schluessel: 'vergleich',
+        text: t('Hat schon andere Offerten', 'A déjà d’autres offres'),
+        art: 'wahl',
+        optionen: [o('ja', 'Ja', 'Oui'), o('nein', 'Nein', 'Non')],
+      },
       {
         schluessel: 'zugang',
         text: t(
@@ -83,11 +101,18 @@ export const VOR_ORT_STANDARD: VorOrtEinstellung = {
         art: 'text',
       },
       {
-        schluessel: 'notiz',
-        text: t(
-          'Besonderheiten (Denkmalschutz, Asbest, Nachbarn …)',
-          'Particularités (patrimoine, amiante, voisins …)',
+        schluessel: 'zusagen',
+        text: t('Was haben wir zugesagt?', 'Qu’avons-nous promis ?'),
+        art: 'notiz',
+        pflicht: false,
+        hinweis: t(
+          'z. B. «Gerüst separat ausweisen». Andy muss es in der Offerte einhalten.',
+          'p. ex. « Montrer l’échafaudage séparément ». Andy doit le respecter dans l’offre.',
         ),
+      },
+      {
+        schluessel: 'notiz',
+        text: t('Besonderheiten (Denkmalschutz, Nachbarn …)', 'Particularités (patrimoine, voisins …)'),
         art: 'notiz',
         pflicht: false,
       },
@@ -95,151 +120,100 @@ export const VOR_ORT_STANDARD: VorOrtEinstellung = {
       { schluessel: 'naechster_schritt_am', text: t('Bis wann', "Jusqu'au"), art: 'datum' },
     ],
     fotos: [
-      { schluessel: 'rechnung', text: t('Strom- oder Heizkostenrechnung', 'Facture d’électricité ou de chauffage') },
+      {
+        schluessel: 'rechnung',
+        text: t('Strom- oder Heizkostenrechnung', 'Facture d’électricité ou de chauffage'),
+        hinweis: t('Bleibt intern, geht nie an die Montage.', 'Reste interne, jamais transmise au montage.'),
+      },
+      { schluessel: 'umgebung', text: t('Haus mit Umgebung', 'Maison et environs') },
     ],
   },
-  bereiche: [
+  zusatz: [
     {
-      schluessel: 'pv',
-      text: t('Solar', 'Solaire'),
+      schluessel: 'sicherheit',
+      text: t('Sicherheit: Asbest möglich', 'Sécurité : amiante possible'),
+      wenn: [
+        { feld: 'baujahr', vor: 1990 },
+        { feld: 'material', ist: ['eternit'] },
+      ],
+      hinweis: t(
+        'Gebäude vor 1990 oder Eternit: mit Asbest rechnen (Dachplatten, Dämmungen, Rohrisolationen, alte Verteilungen). Nichts anbohren, abbrechen oder betreten, was nicht sicher ist.',
+        'Bâtiment avant 1990 ou Eternit : compter avec de l’amiante (plaques, isolations, calorifugeages, anciens tableaux). Ne rien percer, casser ni marcher sur ce qui n’est pas sûr.',
+      ),
       felder: [
-        FLAECHE,
-        AUSRICHTUNG,
-        { schluessel: 'neigung', text: t('Neigung', 'Inclinaison'), art: 'zahl', einheit: '°' },
-        MATERIAL,
-        DACHZUSTAND,
-        { schluessel: 'anschluss', text: t('Hausanschluss', 'Raccordement'), art: 'zahl', einheit: 'A' },
         {
-          schluessel: 'verbrauch',
-          text: t('Stromverbrauch', 'Consommation électrique'),
-          art: 'zahl',
-          einheit: 'kWh/Jahr',
-        },
-        {
-          schluessel: 'wunsch_batterie',
-          text: t('Batterie gewünscht', 'Batterie souhaitée'),
+          schluessel: 'asbest',
+          text: t('Asbest', 'Amiante'),
           art: 'wahl',
-          optionen: JA_NEIN,
-        },
-        {
-          schluessel: 'wunsch_eauto',
-          text: t('E-Auto / Ladestation', 'Voiture électrique / borne'),
-          art: 'wahl',
-          optionen: JA_NEIN,
+          optionen: [
+            o('kein', 'Kein Verdacht', 'Aucun soupçon'),
+            o('verdacht', 'Verdacht, Fachabklärung nötig', 'Soupçon, expertise nécessaire', true),
+            o('gutachten', 'Gutachten vorhanden', 'Expertise existante'),
+          ],
         },
       ],
-      fotos: [
-        { schluessel: 'dach', text: t('Dach (jede Seite)', 'Toit (chaque pan)') },
-        { schluessel: 'zaehler', text: t('Zähler', 'Compteur') },
-        { schluessel: 'verteilung', text: t('Verteilung', 'Tableau électrique') },
-        { schluessel: 'hak', text: t('Hausanschlusskasten mit Etikett', 'Coffret de raccordement avec étiquette') },
-        { schluessel: 'platz_wr', text: t('Platz Wechselrichter / Batterie', 'Emplacement onduleur / batterie') },
-        { schluessel: 'kabelweg', text: t('Kabelweg', 'Cheminement des câbles') },
-      ],
+      fotos: [],
     },
     {
-      schluessel: 'waermepumpe',
-      text: t('Wärmepumpe', 'Pompe à chaleur'),
+      schluessel: 'mehrparteien',
+      text: t('Mehrfamilienhaus / Stockwerkeigentum', 'Immeuble / PPE'),
+      wenn: { feld: 'objektart', ist: ['mfh', 'stwe'] },
       felder: [
+        { schluessel: 'wohnungen', text: t('Anzahl Wohnungen', 'Nombre de logements'), art: 'zahl' },
         {
-          schluessel: 'heizung_heute',
-          text: t('Heizung heute', 'Chauffage actuel'),
-          art: 'wahl',
-          optionen: [
-            o('oel', 'Öl', 'Mazout'),
-            o('gas', 'Gas', 'Gaz'),
-            o('elektro', 'Elektro', 'Électrique'),
-            o('holz', 'Holz / Pellets', 'Bois / pellets'),
-            o('waermepumpe', 'Wärmepumpe', 'Pompe à chaleur'),
-            o('andere', 'Andere', 'Autre'),
-          ],
-        },
-        {
-          schluessel: 'heizung_verbrauch',
-          text: t('Verbrauch pro Jahr (Liter Öl, m³ Gas, kWh)', 'Consommation annuelle (litres, m³, kWh)'),
+          schluessel: 'verwaltung',
+          text: t('Verwaltung / Eigentümer, Kontakt', 'Gérance / propriétaires, contact'),
           art: 'text',
         },
-        { schluessel: 'baujahr', text: t('Baujahr Haus', 'Année de construction'), art: 'zahl' },
-        { schluessel: 'wohnflaeche', text: t('Wohnfläche', 'Surface habitable'), art: 'zahl', einheit: 'm²' },
         {
-          schluessel: 'waermeabgabe',
-          text: t('Wärmeabgabe', 'Émission de chaleur'),
-          art: 'wahl',
-          optionen: [
-            o('boden', 'Bodenheizung', 'Chauffage au sol'),
-            o('radiatoren', 'Radiatoren', 'Radiateurs'),
-            o('beides', 'Beides', 'Les deux'),
-          ],
+          schluessel: 'versammlung',
+          text: t('Nächste Eigentümerversammlung', 'Prochaine assemblée des propriétaires'),
+          art: 'datum',
+          pflicht: false,
         },
         {
-          schluessel: 'warmwasser',
-          text: t('Warmwasser', 'Eau chaude'),
+          schluessel: 'zev',
+          text: t('Interesse an ZEV', 'Intérêt pour un RCP'),
           art: 'wahl',
-          optionen: [
-            o('heizung', 'Über die Heizung', 'Par le chauffage'),
-            o('boiler', 'Elektroboiler', 'Boiler électrique'),
-            o('andere', 'Andere', 'Autre'),
-          ],
-        },
-        {
-          schluessel: 'standort_aussen',
-          text: t('Standort Aussengerät, Abstand zum Nachbarn', 'Emplacement unité extérieure, distance au voisin'),
-          art: 'text',
+          optionen: JA_NEIN_UNKLAR,
         },
       ],
-      fotos: [
-        { schluessel: 'heizraum', text: t('Heizraum', 'Chaufferie') },
-        { schluessel: 'heizung', text: t('Typenschild Heizkessel', 'Plaque signalétique chaudière') },
-        { schluessel: 'tank', text: t('Tank', 'Citerne'), pflicht: false },
-        { schluessel: 'aussen_wp', text: t('Standort Aussengerät', 'Emplacement unité extérieure') },
-        { schluessel: 'verteilung', text: t('Verteilung', 'Tableau électrique') },
-      ],
+      fotos: [],
     },
     {
-      schluessel: 'klima',
-      text: t('Klima', 'Climatisation'),
+      schluessel: 'gewerbe',
+      text: t('Gewerbe / Industrie', 'Commerce / industrie'),
+      wenn: { feld: 'objektart', ist: ['gewerbe'] },
       felder: [
-        { schluessel: 'raeume', text: t('Räume und Fläche', 'Pièces et surface'), art: 'text' },
-        { schluessel: 'innengeraete', text: t('Anzahl Innengeräte', 'Nombre d’unités intérieures'), art: 'zahl' },
-        { schluessel: 'leitungsweg', text: t('Leitungsweg', 'Cheminement des conduites'), art: 'text' },
-        { schluessel: 'standort_klima', text: t('Standort Aussengerät', 'Emplacement unité extérieure'), art: 'text' },
         {
-          schluessel: 'strom_klima',
-          text: t('Stromanschluss in der Nähe', 'Alimentation électrique à proximité'),
+          schluessel: 'betrieb',
+          text: t('Betriebszeiten und Betriebsart', 'Horaires et type d’activité'),
           art: 'text',
         },
-      ],
-      fotos: [
-        { schluessel: 'raeume', text: t('Jeder Raum', 'Chaque pièce') },
-        { schluessel: 'fassade', text: t('Fassade beim Aussengerät', 'Façade à l’unité extérieure') },
-      ],
-    },
-    {
-      schluessel: 'dach',
-      text: t('Dach', 'Toiture'),
-      felder: [
-        FLAECHE,
-        MATERIAL,
-        DACHZUSTAND,
         {
-          schluessel: 'daemmung',
-          text: t('Dämmung', 'Isolation'),
+          schluessel: 'lastgang',
+          text: t('Lastgang (15-Minuten-Werte, 12 Monate)', 'Courbe de charge (valeurs 15 min, 12 mois)'),
           art: 'wahl',
           optionen: [
-            o('keine', 'Keine', 'Aucune'),
-            o('teilweise', 'Teilweise', 'Partielle'),
-            o('gut', 'Gut', 'Bonne'),
-            o('unbekannt', 'Unbekannt', 'Inconnue'),
+            o('ja', 'Vorhanden', 'Disponible'),
+            o('anfordern', 'Beim Netzbetreiber anfordern', 'À demander au gestionnaire', true),
+            o('nein', 'Nicht vorhanden', 'Pas disponible', true),
           ],
         },
-        { schluessel: 'spengler', text: t('Spenglerarbeiten', 'Ferblanterie'), art: 'text', pflicht: false },
-        { schluessel: 'geruest', text: t('Zugang für Gerüst', 'Accès pour l’échafaudage'), art: 'text' },
+        {
+          schluessel: 'modell',
+          text: t('Kauf oder Contracting', 'Achat ou contracting'),
+          art: 'wahl',
+          optionen: [
+            o('kauf', 'Kauf', 'Achat'),
+            o('contracting', 'Contracting / PPA', 'Contracting / PPA'),
+            o('dachmiete', 'Dachmiete', 'Location du toit'),
+            o('offen', 'Offen', 'Ouvert'),
+          ],
+        },
       ],
-      fotos: [
-        { schluessel: 'dach', text: t('Ganzes Dach', 'Toit entier') },
-        { schluessel: 'dach_schaden', text: t('Schäden im Detail', 'Dégâts en détail') },
-        { schluessel: 'dachrand', text: t('Dachrand', 'Bord du toit') },
-      ],
+      fotos: [],
     },
   ],
+  bereiche: VOR_ORT_BEREICHE,
 }

@@ -53,10 +53,13 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 1. Unter **Apps** die Kachel **Vor Ort** antippen (Halora). Es erscheinen die Termine von heute, die eigenen zuerst; ohne Termin heute die der nächsten 7 Tage. Oder in der Lead-Akte **Vor Ort starten**.
 2. Oben **Was wird angeschaut?**: **Solar**, **Wärmepumpe**, **Klima**, **Dach** antippen, auch mehrere. Vorgeschlagen ist, wofür sich der Kunde interessiert.
-3. **Bei jedem Termin**: wer entscheidet, Wünsche, wann gebaut werden soll, Finanzierung, Zugang zur Baustelle, nächster Schritt mit Datum und ein Foto der Strom- oder Heizkostenrechnung.
-4. Je Bereich die Angaben ausfüllen und bei jedem Foto **Foto** antippen: die Kamera geht direkt auf. **Noch eines** für weitere Bilder. Was in zwei Bereichen gleich ist (z. B. Dachfläche), steht nur einmal.
-5. Alles speichert von selbst. Unten steht, wie viele Punkte erledigt sind.
-6. **Besichtigung abschliessen** gibt den Lead an Andy für die Offerte. Fehlt noch etwas, fragt Halora Work nach dem Grund (**Trotzdem abschliessen**) oder man nimmt **Weiter erfassen**.
+3. **Bei jedem Termin**: Objekt, Baujahr, wer entscheidet, ob Fotos im Haus erlaubt sind (den Satz darunter dem Kunden vorlesen), Wünsche, was am wichtigsten ist, was offeriert werden soll, Zeitplan, Finanzierung, Zugang, nächster Schritt mit Datum, Foto der Strom- oder Heizkostenrechnung (bleibt intern) und vom Haus mit Umgebung.
+4. Die Checkliste denkt mit: es erscheint nur, was zutrifft (z. B. Tank nur bei Ölheizung). Bei Baujahr vor 1990 oder Eternit kommt **Sicherheit: Asbest möglich**, beim Mehrfamilienhaus und beim Gewerbe je ein eigener Teil.
+5. Je Bereich die Angaben ausfüllen und bei jedem Foto **Foto** antippen: die Kamera geht direkt auf. **Noch eines** für weitere Bilder. Fotos im Haus gehen erst, wenn oben die Fotofreigabe gewählt ist.
+6. Sicher arbeiten: keine Schaltschränke oder Abdeckungen öffnen, nie den Hausanschlusskasten. Geht ein Foto nicht (verschlossen, nicht sicher, Kunde will nicht), **Geht nicht** antippen und den Grund wählen. Andy sieht ihn als offenen Punkt.
+7. Alles liegt sofort im Tablet und geht von selbst in Halora Work, auch nach einem Funkloch im Keller. Unten steht **Alles übertragen**, **Im Gerät gespeichert, wird übertragen** oder **Ohne Netz: im Gerät gespeichert**. Die App beim Kunden mit Netz öffnen, danach geht es auch ohne.
+8. **Besichtigung abschliessen** fragt **Wie geht es weiter?**: **Offertbereit** (nur mit vollständiger Checkliste, der Lead geht an die Offerte), **Unterlagen fehlen**, **Technische Abklärung nötig**, **Entscheid ausstehend**, **Zweite Besichtigung nötig**, **Kunde entscheidet später** (je eine Aufgabe mit dem, was fehlt) oder **Kein Interesse**.
+9. In der Lead-Akte steht unter Besichtigung die **Übergabe an den Innendienst**: das Wichtigste, **Noch offen** mit **Rückfrage** (Aufgabe an den Aussendienst) und **Für Eturnity kopieren**.
 
 ### Mehrere Leads auf einmal ändern
 
@@ -122,6 +125,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
+- 31.12.2026: Vor-Ort-Termin ausgebaut: Checkliste denkt mit, Asbest- und Sicherheitshinweise, Fotofreigabe, **Geht nicht**, Arbeiten ohne Netz, Abschluss mit Ergebnis und Übergabe an den Innendienst.
 - 31.12.2026: Vor-Ort-Modus fürs Tablet: Kachel **Vor Ort** unter Apps und **Vor Ort starten** in der Lead-Akte, Checklisten für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos, speichert von selbst.
 - 30.12.2026: Kundenportal (erst sichtbar, wenn es eingeschaltet ist): Die Kundin sieht ihren Termin im Portal und kann ihn bestätigen; das steht dann im Verlauf des Leads. Passt ihr der Termin nicht, bekommt die Person, die zum Termin fährt, die Aufgabe «Termin verschieben (Kundenportal)» mit Glocke. Der Termin bleibt stehen, bis du ihn in der Lead-Akte neu setzt. Damit ist der Wunsch der Kundin beantwortet und die Aufgabe erledigt.
 - 29.12.2026: Bei Anfragen über den Rechner von halora.ch stehen die Werte des Kunden in der Notiz des Leads: Anlage, Verbrauch, ob Wärmepumpe oder Elektroauto «dazukommt», und das Ergebnis als Richtwert. Verbrauch und Dach stehen zudem am Gebäude.

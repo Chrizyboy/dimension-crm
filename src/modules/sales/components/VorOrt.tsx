@@ -1,21 +1,30 @@
 import { ArrowLeft, CheckCheck, MapPin, Phone } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Skelett } from '@/components/ui/diverses'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { Dialog, DialogInhalt } from '@/components/ui/dialog'
-import { Label } from '@/components/ui/feld'
-import { Textarea } from '@/components/ui/input'
 import { formatTelefon } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
-import type { Json } from '@/types/datenbank'
-import { useVerkaufAenderung } from '../hooks/useVerkauf'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useVorOrtEinstellung } from '../hooks/useVorOrt'
+import { useVorOrtGeraet } from '../hooks/useVorOrtGeraet'
 import { mapsLink } from '../lib/karte'
-import { mitFeld, startBereiche, vorOrtPunkte, vorOrtStand, type VorOrtDaten } from '../lib/vorOrt'
-import { aendereLead } from '../services/leads'
+import {
+  mitFeld,
+  sichtbareTeile,
+  startBereiche,
+  vorOrtPunkte,
+  vorOrtStand,
+  type VorOrtDaten,
+  type VorOrtErgebnis,
+} from '../lib/vorOrt'
+import { tagIn } from '../lib/vorOrtAbgleich'
+import { vorOrtAufgabe } from '../services/vorOrt'
 import type { Geschaeft } from '../types'
+import { VorOrtAbschluss } from './VorOrtAbschluss'
+import { VorOrtNetzLeiste } from './VorOrtNetzLeiste'
 import { VorOrtTeil } from './VorOrtTeil'
 
 interface Props {
@@ -24,93 +33,97 @@ interface Props {
   wert: VorOrtDaten | null
   ordner: readonly (string | null)[]
   onZurueck: () => void
-  /** Nur im Stand «Termin»: nach dem Abschluss geht der Lead an die Offerte. */
-  onAbschliessen?: (() => void) | undefined
+  /** Nach dem Abschluss: die Akte entscheidet, ob der Stand wechselt (offertbereit → Offerte, kein Interesse). */
+  onErgebnis: (ergebnis: VorOrtErgebnis) => void
 }
 
-/** Nach so vielen Millisekunden ohne Eingabe speichert der Termin von selbst. */
-const AUTOSPEICHERN_MS = 1500
+/** Tage bis zur Aufgabe, wenn kein Datum für den nächsten Schritt erfasst ist. */
+const AUFGABE_IN_TAGEN = 2
 
 /**
- * Vor-Ort-Modus fürs Tablet (Chris 31.12.2026): eine Seite für den ganzen Kundentermin. Oben Kunde, Adresse und
- * Stand, dann die Bereiche zum Antippen und je Bereich die Checkliste mit Pflichtfotos. Speichert von selbst;
- * «Besichtigung abschliessen» geht nur mit vollständiger Checkliste oder mit Grund.
+ * Vor-Ort-Modus fürs Tablet (Chris 31.12.2026, Pflichtpunkte nach der Prüfung durch ChatGPT): eine Seite für den
+ * ganzen Kundentermin. Oben Kunde und Bereiche, dann die Checkliste, die mitdenkt (nur was zutrifft), mit Fotos.
+ * Alles liegt sofort im Gerät und geht ohne Zutun in die Datenbank, auch nach einem Funkloch. Abschluss mit
+ * Ergebnis: nur «offertbereit» geht an die Offerte, sonst entsteht eine Aufgabe mit dem, was fehlt.
  */
-export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, onAbschliessen }: Props) {
+export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, onErgebnis }: Props) {
   const { t, i18n } = useTranslation()
   const sprache = i18n.language === 'fr' ? 'fr' : 'de'
+  const ich = useAnmeldung((z) => z.ich)
   const einstellung = useVorOrtEinstellung()
-  const [daten, setDaten] = useState<VorOrtDaten>(wert ?? {})
-  const [geaendert, setGeaendert] = useState(false)
-  const [grundOffen, setGrundOffen] = useState(false)
-  const [grund, setGrund] = useState('')
+  const geraet = useVorOrtGeraet(verkaufschanceId, wert)
+  const [abschluss, setAbschluss] = useState(false)
+  const [schliesst, setSchliesst] = useState(false)
+  const daten = geraet.daten
+  const alleOrdner = [...ordner, ...geraet.wartendeOrdner]
   const bereiche = startBereiche(daten, g.interesse, einstellung)
-  const punkte = vorOrtPunkte(daten, bereiche, ordner, einstellung)
+  const punkte = vorOrtPunkte(daten, bereiche, alleOrdner, einstellung)
   const stand = vorOrtStand(punkte)
-  const speichern = useVerkaufAenderung((neu: VorOrtDaten) =>
-    aendereLead(verkaufschanceId, { besichtigung: neu as unknown as Json }),
-  )
 
-  async function sichern(zusatz: Partial<VorOrtDaten> = {}): Promise<boolean> {
-    // Wer vor Ort speichert, war heute da: Datum setzen, damit es nicht vergessen geht.
-    const d = daten
-    const neu = { ...d, ...zusatz, ...(d.datum ? {} : { datum: new Date().toISOString().slice(0, 10) }) }
-    try {
-      await speichern.mutateAsync(neu)
-      setGeaendert(false)
-      return true
-    } catch (f) {
-      meldeFehler(f, 'vor-ort')
-      melde('kritisch', { de: 'Nicht gespeichert', fr: 'Non enregistré' })
-      return false
-    }
-  }
-  useEffect(() => {
-    if (!geaendert) return
-    const zeit = window.setTimeout(() => void sichern(), AUTOSPEICHERN_MS)
-    return () => {
-      window.clearTimeout(zeit)
-    }
-    // Der Zeitgeber startet bei jeder Eingabe neu und speichert dann die Daten dieser Darstellung.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [daten, geaendert])
-
-  const aendere = (neu: VorOrtDaten) => {
-    setDaten(neu)
-    setGeaendert(true)
-  }
-  // Ein Feld oder Foto, das in zwei Bereichen vorkommt (Dachfläche bei Solar und Dach), steht nur einmal.
+  // Ein Feld oder Foto, das in zwei Teilen vorkommt (Dachfläche bei Solar und Dach), steht nur einmal.
   const gezeigt = new Set<string>()
-  const teile = [einstellung.allgemein, ...einstellung.bereiche.filter((b) => bereiche.includes(b.schluessel))].map(
-    (teil) => {
-      const vorher = new Set(gezeigt)
-      for (const f of teil.felder) gezeigt.add(`f:${f.schluessel}`)
-      for (const f of teil.fotos) gezeigt.add(`b:${f.schluessel}`)
-      return { teil, vorher }
-    },
-  )
+  const teile = sichtbareTeile(daten, bereiche, einstellung).map((teil) => {
+    const vorher = new Set(gezeigt)
+    for (const f of teil.felder) gezeigt.add(`f:${f.schluessel}`)
+    for (const f of teil.fotos) gezeigt.add(`b:${f.schluessel}`)
+    return { teil, vorher }
+  })
 
-  async function abschliessen(mitGrund?: string) {
-    const ok = await sichern(mitGrund ? { grund: mitGrund } : {})
-    if (!ok) return
-    melde('ok', { de: 'Besichtigung abgeschlossen', fr: 'Visite terminée' })
-    setGrundOffen(false)
-    if (onAbschliessen) onAbschliessen()
-    else onZurueck()
+  async function abschliessen(ergebnis: VorOrtErgebnis, text: string) {
+    setSchliesst(true)
+    try {
+      const heute = new Date().toISOString().slice(0, 10)
+      await geraet.aendern({
+        ...daten,
+        ergebnis,
+        offen: text,
+        abgeschlossenAm: new Date().toISOString(),
+        ...(ich?.id ? { von: ich.id } : {}),
+        ...(daten.datum ? {} : { datum: heute }),
+      })
+      await geraet.jetztSenden()
+      const person = g.terminPersonId ?? g.personId ?? ich?.id ?? null
+      if (ergebnis !== 'offertbereit' && ergebnis !== 'kein_interesse' && person) {
+        if (navigator.onLine) {
+          const datum = daten.werte?.naechster_schritt_am
+          const faellig = datum || tagIn(AUFGABE_IN_TAGEN)
+          await vorOrtAufgabe({
+            verkaufschanceId,
+            personId: person,
+            titel: t(`verkauf.vorOrt.aufgabe_${ergebnis}`, { name: g.name }),
+            text,
+            faelligAm: faellig,
+          })
+        } else {
+          melde('warnung', {
+            de: 'Ohne Netz: Aufgabe bitte später erfassen',
+            fr: 'Sans réseau : créer la tâche plus tard',
+          })
+        }
+      }
+      melde('ok', { de: 'Besichtigung abgeschlossen', fr: 'Visite terminée' })
+      setAbschluss(false)
+      onErgebnis(ergebnis)
+    } catch (f) {
+      meldeFehler(f, 'vor-ort-abschluss')
+      melde('kritisch', { de: 'Abschluss nicht gespeichert', fr: 'Clôture non enregistrée' })
+    } finally {
+      setSchliesst(false)
+    }
   }
 
+  if (!geraet.bereit) return <Skelett className="h-[32rem]" />
   const adresse = [g.strasse, [g.plz, g.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')
-  const fertig = stand.erledigt === stand.total
+  const aendere = (neu: VorOrtDaten) => {
+    void geraet.aendern(neu)
+  }
 
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 pb-28">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 pb-32">
       <header className="flex flex-col gap-3">
         <button
           type="button"
-          onClick={() => {
-            if (geaendert) void sichern()
-            onZurueck()
-          }}
+          onClick={onZurueck}
           className="text-muted-foreground hover:text-foreground focus-visible:ring-ring inline-flex min-h-11 items-center gap-1 self-start rounded text-sm outline-none focus-visible:ring-2"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
@@ -181,12 +194,17 @@ export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, o
           key={teil.schluessel}
           teil={teil}
           daten={daten}
-          ordner={ordner}
+          bereiche={bereiche}
+          ordner={alleOrdner}
           schonGezeigt={vorher}
-          verkaufschanceId={verkaufschanceId}
           sprache={sprache}
           onFeld={(s, w) => {
             aendere(mitFeld(daten, s, w))
+          }}
+          onFoto={geraet.fotoHinzu}
+          onFotoOhne={(foto, grund) => {
+            const ohne = Object.fromEntries(Object.entries(daten.fotoOhne ?? {}).filter(([k]) => k !== foto))
+            aendere({ ...daten, fotoOhne: grund ? { ...ohne, [foto]: grund } : ohne })
           }}
         />
       ))}
@@ -202,20 +220,18 @@ export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, o
               style={{ width: `${String(stand.total ? (stand.erledigt / stand.total) * 100 : 0)}%` }}
             />
           </div>
-          <p className="text-muted-foreground text-xs" aria-live="polite">
-            {speichern.isPending
-              ? t('verkauf.vorOrt.speichert')
-              : geaendert
-                ? t('verkauf.vorOrt.ungespeichert')
-                : t('verkauf.vorOrt.gespeichert')}
-          </p>
+          <VorOrtNetzLeiste
+            netz={geraet.netz}
+            wartend={geraet.wartend}
+            fehler={geraet.fehler}
+            sendet={geraet.sendet}
+            onNochmals={() => void geraet.jetztSenden()}
+          />
         </div>
         <Button
           size="lg"
-          disabled={speichern.isPending}
           onClick={() => {
-            if (fertig) void abschliessen()
-            else setGrundOffen(true)
+            setAbschluss(true)
           }}
         >
           <CheckCheck />
@@ -223,39 +239,17 @@ export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, o
         </Button>
       </div>
 
-      <Dialog open={grundOffen} onOpenChange={setGrundOffen}>
-        <DialogInhalt
-          titel={t('verkauf.vorOrt.unvollstaendig')}
-          beschreibung={t('verkauf.vorOrt.unvollstaendigText', { anzahl: stand.total - stand.erledigt })}
-          fuss={
-            <>
-              <Button
-                variant="secondary"
-                onClick={() => {
-                  setGrundOffen(false)
-                }}
-              >
-                {t('verkauf.vorOrt.weiter')}
-              </Button>
-              <Button disabled={!grund.trim() || speichern.isPending} onClick={() => void abschliessen(grund.trim())}>
-                {t('verkauf.vorOrt.trotzdem')}
-              </Button>
-            </>
-          }
-        >
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="vor-ort-grund">{t('verkauf.vorOrt.grund')}</Label>
-            <Textarea
-              id="vor-ort-grund"
-              rows={3}
-              value={grund}
-              onChange={(e) => {
-                setGrund(e.target.value)
-              }}
-            />
-          </div>
-        </DialogInhalt>
-      </Dialog>
+      {abschluss && (
+        <VorOrtAbschluss
+          offen
+          fehlen={stand.total - stand.erledigt}
+          laedt={schliesst}
+          onSchliessen={() => {
+            setAbschluss(false)
+          }}
+          onAbschliessen={(e, text) => void abschliessen(e, text)}
+        />
+      )}
     </div>
   )
 }
