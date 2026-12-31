@@ -8,7 +8,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.54
 
-- Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken, vergleichen und übernehmen.
+- Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken (vorgewählt ist, was Halora in der Regel anbietet), vergleichen und übernehmen.
 - Lager ausgeblendet: Die Seite **Lager** und der Lagerbestand in den Preisen sind weg (das Lager Bulle gibt es nicht mehr). Die Daten bleiben.
 
 ## 1.3.53

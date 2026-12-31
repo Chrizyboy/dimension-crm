@@ -3259,7 +3259,12 @@
       "beschreibung": "Exporter la bibliothèque de composants d’Eturnity en Excel ou CSV et la glisser ici. Tu choisis les fabricants et groupes de produits dont Halora a besoin. D’abord on compare seulement; la reprise se fait sous «Changements de prix».",
       "gruppen": "Fabricants et groupes de produits",
       "alle": "Tout choisir",
-      "keine": "Aucun"
+      "keine": "Aucun",
+      "stufe": {
+        "standard": "Ce que nous proposons en général",
+        "moeglich": "Aussi possible",
+        "andere": "Autres dans la bibliothèque"
+      }
     }
   },
   "fachfehler": {

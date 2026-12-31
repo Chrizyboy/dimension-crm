@@ -3259,7 +3259,12 @@
       "beschreibung": "In Eturnity die Komponenten-Bibliothek als Excel oder CSV exportieren und hier hineinziehen. Du wählst die Hersteller und Produktgruppen, die Halora braucht. Zuerst wird nur verglichen; übernehmen tust du unter «Preisänderungen».",
       "gruppen": "Hersteller und Produktgruppen",
       "alle": "Alle wählen",
-      "keine": "Keine"
+      "keine": "Keine",
+      "stufe": {
+        "standard": "Bieten wir in der Regel an",
+        "moeglich": "Auch möglich",
+        "andere": "Weitere in der Bibliothek"
+      }
     }
   },
   "fachfehler": {

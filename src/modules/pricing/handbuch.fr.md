@@ -29,7 +29,7 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 
 1. Dans Eturnity, exporter la bibliothèque de composants en Excel ou CSV.
 2. Onglet **Calcul des prix**, **Articles et prix d’Eturnity**, glisser le fichier.
-3. Cocher les fabricants et groupes de produits dont nous avons besoin. Dimension Work retient le choix pour la prochaine fois.
+3. Cocher les fabricants et groupes de produits dont nous avons besoin. Ce que nous proposons en général est présélectionné ; «Aussi possible» et les autres fabricants suivent. Dimension Work retient le choix pour la prochaine fois.
 4. **Comparer les lignes**, puis vérifier sous **Changements de prix** et reprendre. Les nouveaux articles s’ajoutent.
 
 ### Importer des prix depuis Excel

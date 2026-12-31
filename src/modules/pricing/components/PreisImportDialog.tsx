@@ -25,6 +25,7 @@ import {
 } from '../lib/preisDatei'
 import { legeImportAn } from '../services/importe'
 import { gemerkteGruppen, merkeGruppen } from '../lib/eturnityGruppen'
+import { herstellerStufe } from '../lib/hersteller'
 import { EturnityAuswahl } from './EturnityAuswahl'
 
 type Blatt = (string | number | boolean | Date | null)[][]
@@ -99,8 +100,11 @@ export default function PreisImportDialog({
   const wahl = useMemo(() => {
     if (gewaehlt) return gewaehlt
     const frueher = gemerkteGruppen()
+    // Ohne frühere Wahl ist vorgewählt, was Halora in der Regel anbietet (Chris 31.12.2026).
     return new Set(
-      frueher ? gruppen.map((g) => g.schluessel).filter((g) => frueher.includes(g)) : gruppen.map((g) => g.schluessel),
+      gruppen
+        .map((g) => g.schluessel)
+        .filter((g) => (frueher ? frueher.includes(g) : herstellerStufe(g) === 'standard')),
     )
   }, [gewaehlt, gruppen])
   const zeilen = useMemo(

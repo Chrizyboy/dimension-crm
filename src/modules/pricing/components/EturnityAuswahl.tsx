@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Checkbox } from '@/components/ui/schalter'
+import { herstellerStufe, STUFEN } from '../lib/hersteller'
 
 /**
  * Hersteller und Produktgruppen aus dem Eturnity-Export zum Anhaken (Chris 30.12.2026: «ich wähle aus, welche wir
@@ -31,22 +32,38 @@ export function EturnityAuswahl({
           {t(alle ? 'preise.eturnity.keine' : 'preise.eturnity.alle')}
         </button>
       </legend>
-      <div className="grid max-h-64 gap-1 overflow-y-auto rounded-lg border p-2 sm:grid-cols-2">
-        {gruppen.map((g) => (
-          <label key={g.schluessel} className="hover:bg-muted/60 flex items-center gap-2 rounded px-1.5 py-1 text-sm">
-            <Checkbox
-              checked={gewaehlt.has(g.schluessel)}
-              onCheckedChange={(an) => {
-                const n = new Set(gewaehlt)
-                if (an === true) n.add(g.schluessel)
-                else n.delete(g.schluessel)
-                onWahl(n)
-              }}
-            />
-            <span className="min-w-0 flex-1 truncate">{g.schluessel}</span>
-            <span className="text-muted-foreground zahlen text-xs">{g.anzahl}</span>
-          </label>
-        ))}
+      <div className="flex max-h-72 flex-col gap-2 overflow-y-auto rounded-lg border p-2">
+        {STUFEN.map((stufe) => {
+          const teil = gruppen.filter((g) => herstellerStufe(g.schluessel) === stufe)
+          if (!teil.length) return null
+          return (
+            <div key={stufe}>
+              <h3 className="text-muted-foreground mb-1 px-1.5 text-xs font-medium">
+                {t(`preise.eturnity.stufe.${stufe}`)}
+              </h3>
+              <div className="grid gap-1 sm:grid-cols-2">
+                {teil.map((g) => (
+                  <label
+                    key={g.schluessel}
+                    className="hover:bg-muted/60 flex items-center gap-2 rounded px-1.5 py-1 text-sm"
+                  >
+                    <Checkbox
+                      checked={gewaehlt.has(g.schluessel)}
+                      onCheckedChange={(an) => {
+                        const n = new Set(gewaehlt)
+                        if (an === true) n.add(g.schluessel)
+                        else n.delete(g.schluessel)
+                        onWahl(n)
+                      }}
+                    />
+                    <span className="min-w-0 flex-1 truncate">{g.schluessel}</span>
+                    <span className="text-muted-foreground zahlen text-xs">{g.anzahl}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )
+        })}
       </div>
     </fieldset>
   )
