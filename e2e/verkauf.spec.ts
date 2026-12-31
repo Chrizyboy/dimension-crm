@@ -95,31 +95,39 @@ test('Ctrl K findet den Lead über die Nummer', async ({ page }) => {
   await expect(page).toHaveURL(/#\/sales\?.*lead=/)
 })
 
-test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verstösse, hell und dunkel', async ({
-  page,
-}) => {
-  await anmelden(page, 'verkauf@test.local')
-  for (const [ansicht, text, schema] of [
-    ['liste', 'Nach Stand', 'dark'],
-    ['tour', 'Adressen einfügen', 'light'],
-    ['bericht', 'Leads in Dimension Work', 'light'],
-    ['kalender', 'Kalender laden', 'dark'],
-  ] as const) {
-    await page.emulateMedia({ colorScheme: schema })
-    await page.goto(`/#/sales?ansicht=${ansicht}`)
-    await expect(page.getByText(text).first()).toBeVisible()
-    expect(await verstoesse(page), `${ansicht} (${schema})`).toEqual([])
-  }
+// Der Monatsbericht öffnet den laufenden Monat nach der Uhr des Browsers, die Datenbank zählt nach Schweizer Zeit.
+// Ohne feste Zeitzone zeigt der Test in der Stunde vor Mitternacht UTC am Monatsende den alten, leeren Monat.
+test.describe('Reiter in Schweizer Zeit', () => {
+  test.use({ timezoneId: 'Europe/Zurich' })
 
-  // Genau vier Reiter; eine alte Adresse (Pipeline) zeigt keine Pipeline mehr.
-  const reiter = page.getByRole('navigation', { name: 'Ansichten' }).getByRole('button')
-  await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
-  await page.goto('/#/sales?ansicht=pipeline')
-  await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
-  await expect(page.getByText('Abgeschlossene zeigen')).toHaveCount(0)
-  await reiter.filter({ hasText: 'Leads' }).click()
-  await expect(page.getByText('Nach Stand').first()).toBeVisible()
-  // Gekauft und gefunden als Knöpfe mit Zahl, hinter «Filter» (Chris 3.12.2026: nur Hauptfilter offen).
-  await page.getByRole('button', { name: /^Filter( \d+)?$/ }).click()
-  await expect(page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /^Gekauft \d/ })).toBeVisible()
+  test('Reiter wie im alten CRM: Leads, Route, Kalender, Monatsbericht ohne Verstösse, hell und dunkel', async ({
+    page,
+  }) => {
+    await anmelden(page, 'verkauf@test.local')
+    for (const [ansicht, text, schema] of [
+      ['liste', 'Nach Stand', 'dark'],
+      ['tour', 'Adressen einfügen', 'light'],
+      ['bericht', 'Leads in Dimension Work', 'light'],
+      ['kalender', 'Kalender laden', 'dark'],
+    ] as const) {
+      await page.emulateMedia({ colorScheme: schema })
+      await page.goto(`/#/sales?ansicht=${ansicht}`)
+      await expect(page.getByText(text).first()).toBeVisible()
+      expect(await verstoesse(page), `${ansicht} (${schema})`).toEqual([])
+    }
+
+    // Genau vier Reiter; eine alte Adresse (Pipeline) zeigt keine Pipeline mehr.
+    const reiter = page.getByRole('navigation', { name: 'Ansichten' }).getByRole('button')
+    await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
+    await page.goto('/#/sales?ansicht=pipeline')
+    await expect(reiter).toHaveText(['Leads', 'Route', 'Kalender', 'Monatsbericht'])
+    await expect(page.getByText('Abgeschlossene zeigen')).toHaveCount(0)
+    await reiter.filter({ hasText: 'Leads' }).click()
+    await expect(page.getByText('Nach Stand').first()).toBeVisible()
+    // Gekauft und gefunden als Knöpfe mit Zahl, hinter «Filter» (Chris 3.12.2026: nur Hauptfilter offen).
+    await page.getByRole('button', { name: /^Filter( \d+)?$/ }).click()
+    await expect(
+      page.getByRole('group', { name: 'Herkunft' }).getByRole('button', { name: /^Gekauft \d/ }),
+    ).toBeVisible()
+  })
 })
