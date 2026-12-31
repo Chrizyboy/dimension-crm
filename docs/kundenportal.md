@@ -299,6 +299,31 @@ sein dass er sachen auswählt die nicht zusammen gehen». Woher die Auswahl komm
 Geprüft in `supabase/tests/portal_offerte_wahl.test.sql`, `supabase/functions/_shared/portal.test.ts`,
 `src/components/shared/portal/PortalWahl.test.tsx` und im Browser (`e2e/portalOfferte.ts`).
 
+## Werkvertrag aus der Auswahl
+
+Chris 31.12.2026: «aber sie sollen den werkvertrag unterschreiben», Karte «Sofort, automatisch» (Entscheid 0079).
+
+- **Einschalten** im Abschnitt «Auswahl im Portal» mit «Kunde kann den Werkvertrag gleich unterschreiben»:
+  Zahlungsbedingung und wer für Halora unterschreibt (`p_regeln.vertrag` an `offerte_portal_wahl_setzen`, geprüft in
+  `intern.portal_vertrag_regel`). Nur mit eingeschalteter Unterschrift im Portal, nur durch Berechtigte, nur mit einer
+  Person, deren Unterschrift hinterlegt und von ihr selbst freigegeben ist (`intern.portal_unterschrift_bereit`).
+- **Im Portal** heisst der Knopf dann «Werkvertrag erstellen und unterschreiben». `POST /api/vertrag-erstellen`:
+  Datenbank prüft Auswahl und Preis und legt den Werkvertrag an oder passt ihn an (`portal_vertrag_vorbereiten`,
+  `werkvertraege.portal`), der Server zeichnet das PDF und legt es ab, `portal_vertrag_freigeben` macht daraus die
+  feste Fassung. Danach geht es auf die bestehende Seite «Werkvertrag unterschreiben». Bis zur Unterschrift kann der
+  Kunde die Auswahl ändern (neue Fassung, die alte ist zurückgezogen).
+- **Nach der Unterschrift** (`intern.portal_abschluss_pruefen`): Vertrag unterschrieben, Offerte angenommen, Auftrag
+  über `auftrag_erstellen`, Aufgabe und Glocken. `GET /api/werkvertrag.pdf?f=<Fassung>` liefert den unterschriebenen
+  Werkvertrag (einmal erzeugt, Speicher `portal`, `<mandant>/unterschrieben/<fassung>.pdf`); das CRM öffnet dieselbe
+  Datei in der Vertragsakte («Unterschriebener Vertrag (PDF)»).
+- **Bemerkung** des Kunden: nur Aufgabe, nie Vertragstext.
+- Lokal ausprobieren: `node --experimental-transform-types portal/dev.mjs --attrappe`, dann
+  `curl 127.0.0.1:8799/offerte-vertrag`.
+
+Geprüft in `supabase/tests/portal_vertrag_aus_auswahl.test.sql`, `portal/server/vertrag.test.ts`,
+`portal/server/vertragUnterschrieben.test.ts`, `src/components/shared/portal/PortalWahl.test.tsx` und im Browser
+(`e2e/portalVertrag.ts`).
+
 ## Regeln
 
 - Fassungen nie von Hand in `dokument_fassungen` schreiben und nie ändern; neue Fassung statt Korrektur.

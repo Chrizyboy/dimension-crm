@@ -51,7 +51,9 @@ Der Abschnitt **Kundenportal** in der Vertrags-Akte erscheint erst, wenn das Por
 Ist die Unterschrift im Portal eingeschaltet, unterschreibt der Kunde den freigegebenen Werkvertrag selbst: Er hakt zwei Erklärungen an, unterschreibt von Hand mit dem Finger oder der Maus, erhält einen Code per SMS und schliesst damit verbindlich ab.
 
 - Im Abschnitt **Kundenportal** steht je Person **Unterschrift offen** oder **unterzeichnet am … (im Portal)**.
-- Neben dem Namen siehst du die Unterschrift, die der Kunde im Portal gezeichnet hat. Sie steht auch auf seiner **Bestätigung als PDF**.
+- Neben dem Namen siehst du die Unterschrift, die der Kunde im Portal gezeichnet hat. Sie steht auch auf seinem **Nachweis als PDF**.
+- **Unterschriebener Vertrag (PDF)** öffnet den Werkvertrag mit den Unterschriften im Unterschriftsfeld: die des Kunden und, wenn der Vertrag aus seiner Auswahl im Portal entstanden ist, die von uns. Der Kunde lädt dieselbe Datei in seinem Portal herunter.
+- Entsteht der Werkvertrag im Portal aus der Auswahl des Kunden (siehe [Offerten](kapitel:quotes)), legt Halora Work ihn selbst an. Nach der Unterschrift ist die Offerte angenommen und der Auftrag angelegt; du bekommst eine Aufgabe mit Glocke.
 - Haben alle unterzeichnet, steht der Vertrag von selbst auf **Unterschrieben**, du bekommst eine Meldung in der Glocke.
 - Unterschreibt der Kunde lieber auf Papier, hältst du das wie bisher mit **Unterschrieben** fest. Im Portal steht dann «auf Papier».
 - Müssen zwei Personen unterschreiben (zum Beispiel ein Ehepaar), braucht jede einen eigenen Zugang zum Portal (Kundenakte, Abschnitt **Kundenportal**, **Personen**). Danach im Vertrag **Weitere Person unterschreibt** wählen und die Person eintragen. Mit dem Kreuz neben dem Namen nimmst du eine Person wieder heraus, solange sie nicht unterzeichnet hat.
@@ -85,6 +87,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
 - Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
 - Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
+- Unsere Unterschrift kommt in einen Werkvertrag aus dem Kundenportal nur von der Person, die beim Freischalten gewählt wurde, nur wenn sie ihre Unterschrift dafür selbst freigegeben hat, und erst nachdem der Kunde unterschrieben hat.
 
 ## Häufige Fragen {#fragen}
 
@@ -102,7 +105,8 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
-- 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf der Bestätigung als PDF.
+- 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
+- 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.
 - 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.
 - 30.12.2026: Kundenportal (Halora, noch aus): Im Abschnitt **Kundenportal** der Vertrags-Akte trägst du mit **Weitere Person unterschreibt** eine zweite Person ein, die schon Zugang zum Gebäude hat. Der Vertrag gilt erst als unterschrieben, wenn alle Eingetragenen unterzeichnet haben.
 - 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, und sieht aus wie der Vertrag für Hünenberg: Halora-Briefblatt mit Schriftzug oben links, Kästen **Unternehmerin** und **Besteller**, nummerierte Abschnitte, Zahlungsplan als Tabelle, die AGB zweispaltig am Schluss. Der Kunde unterschreibt einmal und nimmt damit auch die AGB an. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die UID erscheint, sobald sie unter Einstellungen › **Firmen & Bank** eingetragen ist. Bei Dimension Solaire bleibt alles gleich.
