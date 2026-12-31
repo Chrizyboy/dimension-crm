@@ -27,7 +27,7 @@ export function offerteTests() {
           'page',
         )
         const summe = page.locator('.neu-preis strong')
-        await expect(summe).toHaveText("CHF 38\'450.00")
+        await expect(summe).toHaveText("CHF 38'450.00")
         await expect(page.getByRole('button', { name: 'Auswahl als Wunsch senden' })).toBeDisabled()
 
         // Notstrom geht nur mit einem Speicher: gesperrt, mit dem Grund daneben.
@@ -41,7 +41,7 @@ export function offerteTests() {
         await kasten(page, /Notstrom/).focus()
         await page.keyboard.press('Space')
         await expect(kasten(page, /Notstrom/)).toBeChecked()
-        await expect(summe).toHaveText("CHF 47\'368.25")
+        await expect(summe).toHaveText("CHF 47'368.25")
 
         // Zwei Speicher gehen nicht zusammen: der neue ersetzt den alten, Notstrom bleibt (ein Speicher ist da).
         await expect(page.getByText('Ersetzt Batteriespeicher 10 kWh.')).toBeVisible()
@@ -51,17 +51,17 @@ export function offerteTests() {
           'Batteriespeicher 15 kWh ersetzt Batteriespeicher 10 kWh.',
         )
         await expect(kasten(page, /Notstrom/)).toBeChecked()
-        await expect(summe).toHaveText("CHF 50\'286.95")
+        await expect(summe).toHaveText("CHF 50'286.95")
 
         // Ohne Speicher fällt Notstrom weg, und die Seite sagt es.
         await kasten(page, /Batteriespeicher 15 kWh/).uncheck({ force: true })
         await expect(page.getByText('Notstrom-Umschaltung fällt damit weg.')).toBeVisible()
         await expect(kasten(page, /Notstrom/)).toBeDisabled()
-        await expect(summe).toHaveText("CHF 38\'450.00")
+        await expect(summe).toHaveText("CHF 38'450.00")
 
         // Am Handy bleibt der Preis in der Leiste sichtbar.
         await kasten(page, /Ladestation 11 kW/).check({ force: true })
-        await expect(page.locator('.preisleiste')).toContainText("CHF 41\'033.60")
+        await expect(page.locator('.preisleiste')).toContainText("CHF 41'033.60")
         await expect(page.locator('.preisleiste')).toBeInViewport()
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
         expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)

@@ -10284,6 +10284,7 @@ export type Database = {
           nachfassen_am: string | null
           nummer: string
           objekt_id: string | null
+          portal_wahl: NonNullable<Json>
           rabatt_prozent: number | null
           sprache: string
           standort_id: string | null
@@ -10337,6 +10338,7 @@ export type Database = {
           nachfassen_am?: string | null
           nummer: string
           objekt_id?: string | null
+          portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           sprache?: string
           standort_id?: string | null
@@ -10389,6 +10391,7 @@ export type Database = {
           nachfassen_am?: string | null
           nummer?: string
           objekt_id?: string | null
+          portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           sprache?: string
           standort_id?: string | null
@@ -11307,6 +11310,7 @@ export type Database = {
           rueckmeldung_bis: string | null
           service_fall_id: string | null
           text: string
+          wunsch: Json | null
           zugang_id: string
         }
         ComputedFields: never
@@ -11330,6 +11334,7 @@ export type Database = {
           rueckmeldung_bis?: string | null
           service_fall_id?: string | null
           text: string
+          wunsch?: Json | null
           zugang_id: string
         }
         Update: {
@@ -11352,6 +11357,7 @@ export type Database = {
           rueckmeldung_bis?: string | null
           service_fall_id?: string | null
           text?: string
+          wunsch?: Json | null
           zugang_id?: string
         }
         Relationships: [
@@ -23567,6 +23573,8 @@ export type Database = {
         }[]
       }
       offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
+      offerte_portal_wahl: { Args: { p_offerte: string }; Returns: Json }
+      offerte_portal_wahl_setzen: { Args: { p_offerte: string; p_regeln: Json }; Returns: Json }
       offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
@@ -23685,6 +23693,10 @@ export type Database = {
         Returns: Json
       }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
+      portal_offerte_wunsch: {
+        Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
+        Returns: Json
+      }
       portal_person_einladen: {
         Args: { p_email: string; p_nachname: string; p_objekt: string; p_rolle: string; p_vorname: string }
         Returns: Json

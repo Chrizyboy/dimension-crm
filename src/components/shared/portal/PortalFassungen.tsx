@@ -58,6 +58,8 @@ export function PortalFassungen({
       await aktion()
       setOffen(null)
       await qc.invalidateQueries({ queryKey: schluessel })
+      // Eine neue Fassung kann die Auswahl im Portal ausschalten (geänderte Komponenten oder Preise).
+      await qc.invalidateQueries({ queryKey: ['portal', 'wahl'] })
     } catch (f) {
       const s = fachFehlerSchluessel(f)
       if (!s) meldeFehler(f, 'kundenportal')

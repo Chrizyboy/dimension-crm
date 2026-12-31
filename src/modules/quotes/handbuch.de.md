@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -70,6 +70,16 @@ Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Porta
 4. Ändert sich etwas: **Neue Fassung freigeben**. Die bisherige Fassung wird dabei von selbst zurückgezogen.
 5. Soll der Kunde die Offerte nicht mehr sehen: **Zurückziehen** und den Grund eintragen.
 
+### Den Kunden im Portal Optionen wählen lassen (Halora)
+
+Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grösseren Speicher oder eine Ladestation), kann der Kunde sie im Portal selbst dazu wählen. Er sieht sofort den neuen Preis. Seine Auswahl ist ein Wunsch, keine Bestellung.
+
+1. Zuerst die Offerte **Fürs Portal freigeben** (oben).
+2. Darunter im Abschnitt **Auswahl im Portal** stehen die optionalen Komponenten mit dem Kundenpreis.
+3. Ankreuzen, was zusammengehört: **Geht nur mit (eines davon)**, zum Beispiel Notstrom nur mit einem Speicher. **Geht nicht zusammen mit**, zum Beispiel zwei Speichergrössen. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen».
+4. **Auswahl freischalten**. Erst jetzt sieht der Kunde die Bausteine. Ohne Freischalten sieht er nur das PDF.
+5. Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke: darin steht, was er möchte und der neue Preis. Antworte ihm in der Kundenakte unter **Kundenportal** bei den Meldungen, passe die Offerte in Eturnity an und gib sie als **Neue Fassung** frei.
+
 ### Auswerten
 
 1. Reiter **Auswertung**: Zeitraum 30, 90 oder 365 Tage wählen.
@@ -103,6 +113,7 @@ Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Porta
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
 - Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
+- Im Portal wählen kann der Kunde nur optionale Komponenten aus der Eturnity-Offerte, und erst nach **Auswahl freischalten**. Mit einer neuen Fassung mit anderen Komponenten oder Preisen ist die Auswahl wieder aus, bis du sie neu freischaltest.
 - Fürs Kundenportal freigegebene Fassungen lassen sich **nicht ändern**, nur zurückziehen (mit Grund). Der Kunde sieht immer nur die gültige Fassung.
 
 ## Häufige Fragen {#fragen}
@@ -117,6 +128,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt an, was zusammengehört (**Geht nur mit**, **Geht nicht zusammen mit**), und klickst **Auswahl freischalten**. Sein Wunsch kommt als Aufgabe zu dir.
 - 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.

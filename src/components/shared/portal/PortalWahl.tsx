@@ -1,0 +1,171 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/schalter'
+import { formatChf } from '@/lib/format'
+import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
+import { meldeFehler } from '@/services/fehler'
+import { melde } from '@/services/meldungen'
+import {
+  ladePortalWahl,
+  portalWahlAus,
+  portalWahlFreischalten,
+  schliesstAus,
+  setzePaar,
+  type PortalWahl as Wahl,
+  type WahlRegeln,
+} from '@/services/portalWahl'
+
+/**
+ * Auswahl im Kundenportal (Entscheid 0077): Der Kunde kann die optionalen Komponenten der Eturnity-Offerte selbst
+ * dazu wählen. Hier kreuzt der Berater an, was zusammengehört, und schaltet die Auswahl frei. Ohne Freischalten
+ * sieht der Kunde nur das Dokument. Der Aufrufer zeigt den Abschnitt nur, wenn das Portal an ist.
+ */
+export function PortalWahl({ offerteId }: { offerteId: string }) {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const schluessel = ['portal', 'wahl', offerteId]
+  const wahl = useQuery({ queryKey: schluessel, queryFn: () => ladePortalWahl(offerteId) })
+  // Was angekreuzt, aber noch nicht gespeichert ist. Ohne Änderung gilt der Stand aus der Datenbank.
+  const [entwurf, setEntwurf] = useState<WahlRegeln | null>(null)
+  const [laeuft, setLaeuft] = useState(false)
+
+  if (wahl.isError) {
+    return (
+      <p role="alert" className="text-bad text-sm">
+        {t('fachfehler.allgemein')}
+      </p>
+    )
+  }
+  const stand = wahl.data
+  if (!stand || stand.optionen.length === 0) return null
+  const regeln: WahlRegeln = entwurf ?? {
+    braucht: stand.braucht,
+    nicht_mit: stand.nicht_mit,
+    empfohlen: stand.empfohlen,
+  }
+
+  /** Führt eine Aktion aus und zeigt Fehler der Datenbank in einfachen Worten. */
+  async function aus(aktion: () => Promise<Wahl>, meldung: string) {
+    setLaeuft(true)
+    try {
+      qc.setQueryData(schluessel, await aktion())
+      setEntwurf(null)
+      melde('ok', zweisprachig(meldung))
+    } catch (f) {
+      const s = fachFehlerSchluessel(f)
+      if (!s) meldeFehler(f, 'kundenportal')
+      melde('kritisch', zweisprachig(s ?? 'fachfehler.allgemein'))
+    } finally {
+      setLaeuft(false)
+    }
+  }
+
+  const setzeBraucht = (k: string, andere: string, an: boolean) => {
+    const liste = (regeln.braucht[k] ?? []).filter((x) => x !== andere)
+    setEntwurf({ ...regeln, braucht: { ...regeln.braucht, [k]: an ? [...liste, andere] : liste } })
+  }
+  const setzeEmpfohlen = (k: string, an: boolean) => {
+    const liste = regeln.empfohlen.filter((x) => x !== k)
+    setEntwurf({ ...regeln, empfohlen: an ? [...liste, k] : liste })
+  }
+
+  return (
+    <section className="border-border flex flex-col gap-3 border-t pt-3 text-sm" aria-labelledby={`wahl-${offerteId}`}>
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 id={`wahl-${offerteId}`} className="font-medium">
+          {t('portalWahl.titel')}
+        </h3>
+        {stand.aktiv ? (
+          <Badge ton="ok" punkt>
+            {t('portalWahl.an')}
+          </Badge>
+        ) : (
+          <Badge ton="neutral">{t('portalWahl.aus')}</Badge>
+        )}
+      </div>
+      <p className="text-muted-foreground">{t('portalWahl.text')}</p>
+      <ul className="flex flex-col gap-2">
+        {stand.optionen.map((o) => {
+          const andere = stand.optionen.filter((x) => x.k !== o.k)
+          return (
+            <li key={o.k} className="border-border rounded-md border p-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <span className="font-medium">{o.name}</span>
+                <span className="text-muted-foreground tabular-nums">
+                  {t('portalWahl.preis', { betrag: formatChf(o.preis_inkl_rappen, { mitWaehrung: true }) })}
+                </span>
+              </div>
+              <label className="mt-2 flex items-center gap-2">
+                <Checkbox
+                  checked={regeln.empfohlen.includes(o.k)}
+                  onCheckedChange={(an) => {
+                    setzeEmpfohlen(o.k, an === true)
+                  }}
+                />
+                {t('portalWahl.empfehlen')}
+              </label>
+              {andere.length > 0 && (
+                <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                  <fieldset>
+                    <legend className="text-muted-foreground text-xs">{t('portalWahl.braucht')}</legend>
+                    {andere.map((x) => (
+                      <label key={x.k} className="mt-1 flex items-center gap-2">
+                        <Checkbox
+                          aria-label={t('portalWahl.brauchtName', { a: o.name, b: x.name })}
+                          checked={(regeln.braucht[o.k] ?? []).includes(x.k)}
+                          onCheckedChange={(an) => {
+                            setzeBraucht(o.k, x.k, an === true)
+                          }}
+                        />
+                        {x.name}
+                      </label>
+                    ))}
+                  </fieldset>
+                  <fieldset>
+                    <legend className="text-muted-foreground text-xs">{t('portalWahl.nichtMit')}</legend>
+                    {andere.map((x) => (
+                      <label key={x.k} className="mt-1 flex items-center gap-2">
+                        <Checkbox
+                          aria-label={t('portalWahl.nichtMitName', { a: o.name, b: x.name })}
+                          checked={schliesstAus(regeln.nicht_mit, o.k, x.k)}
+                          onCheckedChange={(an) => {
+                            setEntwurf({ ...regeln, nicht_mit: setzePaar(regeln.nicht_mit, o.k, x.k, an === true) })
+                          }}
+                        />
+                        {x.name}
+                      </label>
+                    ))}
+                  </fieldset>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {!stand.fassung_id && <p className="text-muted-foreground">{t('portalWahl.zuerstFreigeben')}</p>}
+      <div className="flex flex-wrap gap-2">
+        <Button
+          size="sm"
+          variant={stand.aktiv && !entwurf ? 'secondary' : 'primary'}
+          disabled={laeuft || !stand.fassung_id || (stand.aktiv && !entwurf)}
+          onClick={() => void aus(() => portalWahlFreischalten(offerteId, regeln), 'portalWahl.freigeschaltet')}
+        >
+          {t(stand.aktiv ? 'portalWahl.speichern' : 'portalWahl.freischalten')}
+        </Button>
+        {stand.aktiv && (
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={laeuft}
+            onClick={() => void aus(() => portalWahlAus(offerteId), 'portalWahl.ausgeschaltet')}
+          >
+            {t('portalWahl.ausschalten')}
+          </Button>
+        )}
+      </div>
+    </section>
+  )
+}

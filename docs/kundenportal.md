@@ -32,9 +32,10 @@ Körper JSON, höchstens 12 KB.
 | `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                           |
 | `termin_bestaetigen`  | `token`, `termin` (UUID der Anfrage), `am` (Zeitpunkt, den die Kundin gesehen hat)                                                             | `{ "ok": true }`; 409 `geaendert`, wenn der Termin inzwischen verschoben wurde; 404 `termin`                                                                                                                 |
 | `termin_verschieben`  | `token`, `id` (UUID vom Gerät), `termin`, `am`, `text` (2 bis 500 Zeichen)                                                                     | `{ "ok": true, "rueckmeldung_bis" }`; 409 `geaendert`, 404 `termin`, 429 `gebremst`                                                                                                                          |
+| `offerte_wunsch`      | `token`, `id` (UUID vom Gerät), `fassung`, `auswahl` (Schlüssel der gewählten Komponenten), wahlweise `bemerkung` (bis 500 Zeichen)            | `{ "ok": true, "rueckmeldung_bis", "summe_inkl_rappen" }`; 400 `auswahl` (geht nicht zusammen oder leer), 409 `geaendert` (Auswahl aus oder Frist vorbei), 404 `dokument`, 429 `gebremst`                    |
 | `beleg`               | `token`, `fassung`                                                                                                                             | `{ "ok": true, "beleg": { … } }` mit den Tatsachen der Bestätigung; 404 `beleg`, solange niemand bestätigt hat; 404 `dokument`                                                                               |
 
-Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
+Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `auswahl`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
@@ -251,6 +252,38 @@ Geprüft in `supabase/tests/portal_uploads.test.sql`, `portal/server/hochladen.t
 
 Geprüft in `supabase/tests/portal_termin.test.sql`, `portal/server/kalender.test.ts` und im Browser
 (`e2e/portalTermin.ts`).
+
+## Offerte zum Zusammenstellen
+
+Chris 31.12.2026: Der Kunde soll in der Offerte mehrere Sachen wählen können, die zusammengehen, «es darf aber nicht
+sein dass er sachen auswählt die nicht zusammen gehen». Woher die Auswahl kommt: «Optionen aus Eturnity»
+(Entscheid 0077).
+
+- **Wählbar** ist nur, was in `offerten.stueckliste` als optionale Komponente mit Preis steht (Eturnity «Optionale
+  Komponenten»). `intern.portal_optionen` gibt ihnen einen Schlüssel aus Gruppe und Bezeichnung. Das Portal erfindet
+  nichts dazu und zeigt nur Preise inkl. MWST (gerechnet in der Datenbank, `intern.portal_inkl`).
+- **Was zusammengeht**, kreuzt der Berater in der Offert-Akte an (Abschnitt «Auswahl im Portal»): «geht nur mit»
+  (mindestens eine der genannten Komponenten) und «geht nicht zusammen mit» (Paar), dazu «empfehlen». Gespeichert in
+  `offerten.portal_wahl`, nur über `offerte_portal_wahl_setzen`. Regeln, mit denen sich etwas gar nie wählen liesse
+  (Kreis, etwas brauchen, womit es nicht zusammengeht), lehnt die Datenbank ab (`wahl.nie_waehlbar`).
+- **Freischalten** gilt für genau die Fassung, die der Kunde gerade sieht (`portal_wahl.fassung_id`). Ohne
+  Freischalten zeigt das Portal die Offerte wie bisher, nur als Dokument. Neue Fassung mit denselben Komponenten und
+  Preisen: die Auswahl gilt weiter. Hat sich etwas geändert: aus, bis der Berater neu freischaltet (Trigger
+  `zz_wahl`); die Regeln bleiben als Vorschlag stehen.
+- **Im Portal** (`#offerte/<Fassung>`, Bereich «Offerte» nur solange es etwas zu wählen gibt): die Offerte als fester
+  Baustein, darunter die Komponenten zum An- und Abwählen. Gesperrtes sagt, warum («Geht nur zusammen mit …»), ein
+  ausschliessendes ersetzt das andere, und was ohne seine Stütze nicht mehr geht, fällt mit einem Satz weg
+  (`offerteWahl.js`). Der Preis zählt mit. Die Seite zählt dabei nur die gelieferten Preise zusammen.
+- **Senden** (`portal_offerte_wunsch`) ist ein Wunsch, keine Bestellung. Die Datenbank prüft die Regeln nochmals
+  (`intern.portal_wahl_pruefen`) und rechnet die Summe. Es entsteht eine Nachricht mit Rückmeldetag und eine Aufgabe
+  «Wunsch zur Offerte … (Kundenportal)» bei der Offerte, für die Person, die sie betreut, mit Glocke. Ein offener
+  Wunsch je Fassung: ein zweiter ändert den ersten (keine zweite Aufgabe). Dieselbe ID zweimal ist derselbe Wunsch.
+- **Antwort** wie auf jede Nachricht (`portal_anliegen_beantworten`); sie steht im Portal bei der Auswahl.
+  Verbindlich wird erst die angepasste Offerte aus Eturnity, die der Berater als neue Fassung freigibt.
+- Wer am Gebäude keine Preise sieht, sieht auch die Auswahl nicht (wie bei den Dokumenten).
+
+Geprüft in `supabase/tests/portal_offerte_wahl.test.sql`, `supabase/functions/_shared/portal.test.ts`,
+`src/components/shared/portal/PortalWahl.test.tsx` und im Browser (`e2e/portalOfferte.ts`).
 
 ## Regeln
 

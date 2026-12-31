@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.58
+
+- Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.
+- Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke. Bestellt ist damit nichts: verbindlich wird erst die angepasste Offerte.
+
 ## 1.3.57
 
 - Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken (vorgewählt ist, was Halora in der Regel anbietet), vergleichen und übernehmen.

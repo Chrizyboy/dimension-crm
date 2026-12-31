@@ -3746,7 +3746,11 @@
     "fassung_zu_gross": "Le PDF dépasse 20 Mo.",
     "portal_dokument_unbekannt": "Ce document n’est pas (plus) visible dans le portail.",
     "fassung_unterzeichnet": "Cette version est signée et reste telle quelle.",
-    "unterschrift_fest": "Une signature donnée ne peut plus être modifiée."
+    "unterschrift_fest": "Une signature donnée ne peut plus être modifiée.",
+    "wahl_keine_optionen": "Cette offre n’a pas de composants optionnels.",
+    "wahl_keine_fassung": "Valide d’abord l’offre pour le portail.",
+    "wahl_regel_ungueltig": "Une règle ne correspond plus à l’offre. Merci de recharger la page.",
+    "wahl_nie_waehlbar": "Avec ces règles, un élément ne pourrait jamais être choisi (par exemple «A uniquement avec B» et «B uniquement avec A»). Merci d’adapter."
   },
   "ausgang": {
     "knopf": {
@@ -14665,5 +14669,23 @@
     "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
     "unterzeichnerEntfernen": "{{name}} ne doit pas signer",
     "unterzeichnerEntfernt": "{{name}} ne doit plus signer."
+  },
+  "portalWahl": {
+    "titel": "Choix dans le portail",
+    "an": "Le client peut choisir",
+    "aus": "Désactivé",
+    "text": "Le client peut ajouter lui-même dans le portail ces composants optionnels de l’offre Eturnity. Coche ce qui va ensemble. Son choix t’arrive comme tâche «Souhait pour l’offre».",
+    "preis": "+ {{betrag}} TVA incluse",
+    "empfehlen": "Recommander au client",
+    "braucht": "Possible uniquement avec (l’un d’eux)",
+    "nichtMit": "Incompatible avec",
+    "brauchtName": "{{a}} uniquement avec {{b}}",
+    "nichtMitName": "{{a}} incompatible avec {{b}}",
+    "zuerstFreigeben": "Valide d’abord l’offre pour le portail. Tu peux ensuite activer le choix.",
+    "freischalten": "Activer le choix",
+    "speichern": "Enregistrer les règles",
+    "ausschalten": "Désactiver le choix",
+    "freigeschaltet": "Le client peut maintenant choisir dans le portail.",
+    "ausgeschaltet": "Le choix dans le portail est désactivé."
   }
 }

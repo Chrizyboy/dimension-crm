@@ -3746,7 +3746,11 @@
     "fassung_zu_gross": "Das PDF ist grösser als 20 MB.",
     "portal_dokument_unbekannt": "Dieses Dokument ist im Portal nicht (mehr) sichtbar.",
     "fassung_unterzeichnet": "Diese Fassung ist unterzeichnet und bleibt, wie sie ist.",
-    "unterschrift_fest": "Eine geleistete Unterschrift lässt sich nicht mehr ändern."
+    "unterschrift_fest": "Eine geleistete Unterschrift lässt sich nicht mehr ändern.",
+    "wahl_keine_optionen": "Diese Offerte hat keine optionalen Komponenten.",
+    "wahl_keine_fassung": "Gib zuerst die Offerte fürs Portal frei.",
+    "wahl_regel_ungueltig": "Eine Regel passt nicht mehr zur Offerte. Bitte die Seite neu laden.",
+    "wahl_nie_waehlbar": "Mit diesen Regeln liesse sich etwas gar nie wählen (zum Beispiel «A nur mit B» und «B nur mit A»). Bitte anpassen."
   },
   "ausgang": {
     "knopf": {
@@ -14665,5 +14669,23 @@
     "unterzeichnerGesetzt": "Die Person ist eingetragen. Sie sieht den Vertrag in ihrem Portal.",
     "unterzeichnerEntfernen": "{{name}} muss nicht unterschreiben",
     "unterzeichnerEntfernt": "{{name}} muss nicht mehr unterschreiben."
+  },
+  "portalWahl": {
+    "titel": "Auswahl im Portal",
+    "an": "Kunde kann wählen",
+    "aus": "Aus",
+    "text": "Der Kunde kann diese optionalen Komponenten aus der Eturnity-Offerte im Portal selbst dazu wählen. Kreuze an, was zusammengehört. Seine Auswahl kommt als Aufgabe «Wunsch zur Offerte» zu dir.",
+    "preis": "+ {{betrag}} inkl. MWST",
+    "empfehlen": "Dem Kunden empfehlen",
+    "braucht": "Geht nur mit (eines davon)",
+    "nichtMit": "Geht nicht zusammen mit",
+    "brauchtName": "{{a}} geht nur mit {{b}}",
+    "nichtMitName": "{{a}} geht nicht zusammen mit {{b}}",
+    "zuerstFreigeben": "Gib zuerst die Offerte fürs Portal frei. Danach kannst du die Auswahl freischalten.",
+    "freischalten": "Auswahl freischalten",
+    "speichern": "Regeln speichern",
+    "ausschalten": "Auswahl ausschalten",
+    "freigeschaltet": "Der Kunde kann jetzt im Portal wählen.",
+    "ausgeschaltet": "Die Auswahl im Portal ist aus."
   }
 }

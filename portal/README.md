@@ -8,7 +8,8 @@ Regeln, Datenmodell und der Vertrag der Edge Function stehen in `docs/kundenport
 ```
 portal/
  ├─ oeffentlich/     # die Oberfläche: schlichtes HTML, CSS und JavaScript-Module, ohne Build
- │   ├─ app.js       # Zustand, Seitenwechsel (#start, #unterlagen, #vertrag/<id>, #hilfe)
+ │   ├─ app.js       # Zustand, Seitenwechsel (#start, #unterlagen, #vertrag/<id>, #offerte/<id>, #hilfe)
+ │   ├─ offerte.js   # Offerte zum Zusammenstellen; was zusammengeht, rechnet offerteWahl.js (Entscheid 0077)
  │   ├─ texte.js     # alle Texte Deutsch und Französisch, gleiche Schlüssel
  │   ├─ stil/        # Aussehen: weiss, wie eine App (Tokens in grund.css, Entscheid 0076)
  │   ├─ bild/        # Hausbild (Beispielbild), Logo und Zeichen als Vektorgrafik
@@ -32,6 +33,8 @@ portal/
   (`http://127.0.0.1:54321`), sonst zeigt der Link auf die Adresse im Container.
 - **Die Seite rechnet nichts.** Stand, Sätze, Fristen und Rechte kommen fertig aus der Datenbank (`portal_sicht`).
   Nach jedem Entscheid lädt die Seite den Stand neu, damit alle Ansichten dasselbe zeigen.
+  Einzige Ausnahme: Auf der Seite «Offerte» zählt sie die gelieferten Preise der gewählten Komponenten zusammen,
+  damit der Preis sofort mitzählt. Gültig ist die Summe, die die Datenbank beim Senden rechnet.
 - **Eine Kundenentscheidung verändert genau einen verbindlichen Vorgang.** Doppelklick, zweites Gerät und
   Verbindungsabbruch dürfen nie doppelt buchen: der Knopf sperrt sich, und die Datenbank-Funktion ist wiederholbar.
 
