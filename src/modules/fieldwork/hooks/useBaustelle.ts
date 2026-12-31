@@ -1,7 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect } from 'react'
 import { supabase } from '@/services/supabase'
-import { istNetzFehler } from '../lib/netz'
+import { istNetzFehler } from '@/lib/netz'
 import * as b from '../services/baustelle'
 import { ladeInfos } from '../services/leitung'
 import { ABLAGE_TAG, ablageNachtraege, ablageRapport } from '../services/monteur'

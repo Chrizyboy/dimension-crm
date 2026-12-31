@@ -8,7 +8,9 @@ import {
   vorOrtStand,
   type VorOrtDaten,
 } from './vorOrt'
+import { netzStand, startDaten, tagIn } from './vorOrtAbgleich'
 import { VOR_ORT_STANDARD as E } from './vorOrtStandard'
+import { offenePunkte, uebergabeText, uebergabeZeilen } from './vorOrtUebergabe'
 import { vorOrtTermine } from './vorOrtTermine'
 import type { Geschaeft } from '../types'
 
@@ -31,8 +33,9 @@ describe('Vor-Ort-Checkliste', () => {
   it('zählt gemeinsame Punkte nur einmal und freiwillige gar nicht', () => {
     const solar = vorOrtPunkte({}, ['pv'], [], E)
     const beide = vorOrtPunkte({}, ['pv', 'dach'], [], E)
-    // Dach bringt Zustand Dämmung, Gerüst und zwei Fotos dazu; Fläche, Material, Zustand und Dachfoto hat Solar schon.
-    expect(beide.length - solar.length).toBe(4)
+    // Dach bringt Dachform, Unterdach, Dämmung, Gerüst, «PV später», bei Solar «Dach vorher sanieren?» und zwei
+    // Fotos dazu; Fläche, Dachflächen, Material, Zustand und Dachfoto hat Solar schon.
+    expect(beide.length - solar.length).toBe(8)
     expect(solar.some((p) => p.schluessel === 'notiz')).toBe(false)
     expect(vorOrtPunkte({}, ['waermepumpe'], [], E).some((p) => p.schluessel === 'tank')).toBe(false)
   })
@@ -50,6 +53,112 @@ describe('Vor-Ort-Checkliste', () => {
     const eigen = { schluessel: 'pv', text: { de: 'PV', fr: 'PV' }, felder: [], fotos: [] }
     expect(vorOrtEinstellung({ bereiche: [eigen] }, E).bereiche).toEqual([eigen])
     expect(vorOrtEinstellung({ bereiche: [{ falsch: 1 }] }, E).bereiche).toBe(E.bereiche)
+  })
+})
+
+describe('Checkliste denkt mit', () => {
+  const schluessel = (d: VorOrtDaten, b: string[]) => vorOrtPunkte(d, b, [], E).map((p) => p.schluessel)
+
+  it('Sicherheits-Teil (Asbest) nur bei Baujahr vor 1990 oder Eternit', () => {
+    expect(schluessel({}, ['pv'])).not.toContain('asbest')
+    expect(schluessel({ werte: { baujahr: '1975' } }, ['pv'])).toContain('asbest')
+    expect(schluessel({ werte: { baujahr: '2005' } }, ['pv'])).not.toContain('asbest')
+    expect(schluessel({ material: 'eternit' }, ['pv'])).toContain('asbest')
+  })
+
+  it('Tank nur bei Öl, Sicherung in Ampere nur, wenn ablesbar', () => {
+    expect(schluessel({}, ['waermepumpe'])).not.toContain('tank')
+    expect(schluessel({ werte: { heizung_heute: 'oel' } }, ['waermepumpe'])).toContain('tank')
+    expect(schluessel({}, ['pv'])).not.toContain('anschluss')
+    expect(schluessel({ werte: { sicherung: 'ersichtlich' } }, ['pv'])).toContain('anschluss')
+    expect(schluessel({ werte: { sicherung: 'unbekannt' } }, ['pv'])).not.toContain('anschluss')
+  })
+
+  it('Kombinationen: WP-Verbrauch nur mit Wärmepumpe, Mehrfamilienhaus-Teil nur beim MFH', () => {
+    expect(schluessel({}, ['pv'])).not.toContain('verbrauch_wp')
+    expect(schluessel({}, ['pv', 'waermepumpe'])).toContain('verbrauch_wp')
+    expect(schluessel({ werte: { objektart: 'stwe' } }, ['pv'])).toContain('verwaltung')
+  })
+
+  it('Fotos im Haus: ohne Freigabe freiwillig, Wohnräume nur mit voller Freigabe', () => {
+    const fotos = (d: VorOrtDaten, b: string[]) =>
+      vorOrtPunkte(d, b, [], E)
+        .filter((p) => p.art === 'foto')
+        .map((p) => p.schluessel)
+    expect(fotos({ werte: { fotofreigabe: 'nein' } }, ['pv'])).not.toContain('zaehler')
+    expect(fotos({ werte: { fotofreigabe: 'technik' } }, ['klima'])).not.toContain('raeume')
+    expect(fotos({ werte: { fotofreigabe: 'ja' } }, ['klima'])).toContain('raeume')
+  })
+
+  it('«Foto geht nicht» mit Grund erledigt den Punkt, bleibt aber für Andy offen', () => {
+    const d: VorOrtDaten = { fotoOhne: { verteilung: 'Verschlossen' }, werte: { sicherung: 'unbekannt' } }
+    expect(vorOrtPunkte(d, ['pv'], [], E).find((p) => p.schluessel === 'verteilung')?.erledigt).toBe(true)
+    const offen = offenePunkte(d, ['pv'], [], E, 'de')
+    expect(offen.find((p) => p.schluessel === 'verteilung')).toEqual({
+      schluessel: 'verteilung',
+      art: 'ohne_foto',
+      text: 'Verteilung: Verschlossen',
+    })
+    expect(offen.some((p) => p.art === 'abklaeren' && p.schluessel === 'sicherung')).toBe(true)
+  })
+})
+
+describe('Übergabe an den Innendienst', () => {
+  const d: VorOrtDaten = {
+    verbrauch: '6800',
+    werte: {
+      varianten: 'A ohne, B mit Batterie',
+      heizung_verbrauch: '1950',
+      heizung_einheit: 'liter',
+      finanzierung: 'eigen',
+    },
+  }
+  it('zeigt Auswahl als Text und Zahlen mit Einheit', () => {
+    const z = uebergabeZeilen(d, ['pv', 'waermepumpe'], E, 'de')
+    expect(z.find((x) => x.schluessel === 'verbrauch')?.wert).toBe('6800 kWh/Jahr')
+    expect(z.find((x) => x.schluessel === 'heizung_verbrauch')?.wert).toBe('1950 Liter')
+    expect(z.find((x) => x.schluessel === 'finanzierung')?.wert).toBe('Eigenmittel')
+    expect(z.some((x) => x.schluessel === 'heizung_einheit')).toBe(false)
+  })
+  it('Text für Eturnity mit Kopf, Angaben und offenen Punkten', () => {
+    const text = uebergabeText(
+      {
+        name: 'Familie Muster',
+        adresse: 'Musterweg 1, 5630 Muri',
+        bereiche: 'Solar',
+        ergebnis: 'Offertbereit',
+        offenTitel: 'Noch offen',
+      },
+      d,
+      ['pv'],
+      [],
+      E,
+      'de',
+    )
+    expect(text.startsWith('Familie Muster, Musterweg 1, 5630 Muri\nSolar · Offertbereit')).toBe(true)
+    expect(text).toContain('Was sollen wir offerieren?: A ohne, B mit Batterie')
+    expect(text).toContain('Noch offen:')
+  })
+})
+
+describe('Ohne Netz', () => {
+  it('die Kopie im Gerät gilt nur, wenn sie neuer ist', () => {
+    const alt = { daten: { notiz: 'Gerät', geaendert: '2027-01-05T10:00:00Z' }, uebertragen: false }
+    expect(startDaten(alt, { notiz: 'DB', geaendert: '2027-01-05T09:00:00Z' })).toEqual({
+      daten: alt.daten,
+      offen: true,
+    })
+    expect(startDaten(alt, { notiz: 'DB', geaendert: '2027-01-05T11:00:00Z' }).daten.notiz).toBe('DB')
+    expect(startDaten(undefined, null)).toEqual({ daten: {}, offen: false })
+  })
+  it('Leiste: Fehler zuerst, «übertragen» nur ohne Wartendes', () => {
+    expect(netzStand({ online: true, datenOffen: false, fotos: 0, fehler: 0 })).toBe('uebertragen')
+    expect(netzStand({ online: false, datenOffen: true, fotos: 0, fehler: 0 })).toBe('offline')
+    expect(netzStand({ online: true, datenOffen: false, fotos: 2, fehler: 0 })).toBe('geraet')
+    expect(netzStand({ online: true, datenOffen: false, fotos: 2, fehler: 1 })).toBe('fehler')
+  })
+  it('Fälligkeit in Tagen', () => {
+    expect(tagIn(2, new Date('2027-01-05T12:00:00Z'))).toBe('2027-01-07')
   })
 })
 

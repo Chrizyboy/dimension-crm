@@ -45,6 +45,7 @@ import { OutlookTermin } from './OutlookTermin'
 import { besichtigungStand, type Besichtigung } from '../lib/besichtigung'
 import { LeadBesichtigung } from './LeadBesichtigung'
 import type { VorOrtDaten } from '../lib/vorOrt'
+import { VorOrtUebergabe } from './VorOrtUebergabe'
 import { TerminLinkKnopf } from './TerminLinkKnopf'
 import { LeadDateien } from './LeadDateien'
 import { LeadVerlauf } from './LeadVerlauf'
@@ -56,6 +57,11 @@ const StandWechselDialog = lazy(() => import('./StandWechselDialog'))
 const KontaktErfassenDialog = lazy(() => import('./KontaktErfassenDialog'))
 const TerminblattDialog = lazy(() => import('./TerminblattDialog'))
 const VorOrt = lazy(() => import('./VorOrt'))
+
+/** Wurde der Termin im Vor-Ort-Modus erfasst? Dann zeigt die Akte die Übergabe an den Innendienst. */
+function istVorOrt(b: unknown): boolean {
+  return !!b && typeof b === 'object' && ('ergebnis' in b || 'bereiche' in b)
+}
 
 interface LeadAkteProps {
   id: string
@@ -138,14 +144,12 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
           onZurueck={() => {
             onVorOrt?.(false)
           }}
-          onAbschliessen={
-            g.stand === 'termin'
-              ? () => {
-                  onVorOrt?.(false)
-                  setWechsel('offerte')
-                }
-              : undefined
-          }
+          onErgebnis={(ergebnis) => {
+            onVorOrt?.(false)
+            // Nur «offertbereit» geht an die Offerte; «kein Interesse» schlägt den Stand «Kein Interesse» vor.
+            if (g.stand === 'termin' && ergebnis === 'offertbereit') setWechsel('offerte')
+            else if (ergebnis === 'kein_interesse') setWechsel('kein')
+          }}
         />
       </Suspense>
     )
@@ -326,6 +330,14 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
                 zusatz={besichtigungStand(akte.details.data?.besichtigung as Besichtigung | null, dateiOrdner)}
                 offen={g.stand === 'termin'}
               >
+                {akte.details.isSuccess && istVorOrt(akte.details.data.besichtigung) && (
+                  <VorOrtUebergabe
+                    g={g}
+                    verkaufschanceId={g.verkaufschanceId}
+                    daten={akte.details.data.besichtigung as VorOrtDaten}
+                    ordner={dateiOrdner}
+                  />
+                )}
                 {akte.details.isSuccess ? (
                   <LeadBesichtigung
                     verkaufschanceId={g.verkaufschanceId}

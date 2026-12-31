@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.56
+
+- Halora Vor Ort: Die Checkliste denkt mit (nur was zutrifft), mehr Angaben für Wärmepumpe, Dach, Klima, Mehrfamilienhaus und Gewerbe, Asbest- und Sicherheitshinweise, Fotofreigabe des Kunden und «Geht nicht» mit Grund.
+- Arbeiten ohne Netz: Eingaben und Fotos liegen zuerst im Tablet und gehen von selbst hoch. Abschluss mit Ergebnis (nur «Offertbereit» geht an die Offerte) und Übergabe an den Innendienst mit «Für Eturnity kopieren».
+
 ## 1.3.55
 
 - Halora: Kundentermin vor Ort mit dem Tablet. Die Kachel «Vor Ort» unter Apps zeigt die Termine von heute, «Vor Ort starten» öffnet eine grosse Checkliste für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos direkt aus der Kamera.
