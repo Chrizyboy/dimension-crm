@@ -41,14 +41,14 @@ portal/
 ## Lokal starten
 
 ```
-node --experimental-strip-types portal/dev.mjs --attrappe
+node --experimental-transform-types portal/dev.mjs --attrappe
 ```
 
 Dann http://localhost:8788 öffnen. Die Attrappe kennt eine erfundene Person: `hans.meier@test.local`,
 Anmelde-Code `123456`, Code für die Bestätigung `654321`. Gegen die lokale Edge Function:
 
 ```
-PORTAL_EDGE_URL=http://127.0.0.1:54321/functions/v1/portal PORTAL_SCHLUESSEL=… node --experimental-strip-types portal/dev.mjs
+PORTAL_EDGE_URL=http://127.0.0.1:54321/functions/v1/portal PORTAL_SCHLUESSEL=… node --experimental-transform-types portal/dev.mjs
 ```
 
 ## Prüfen

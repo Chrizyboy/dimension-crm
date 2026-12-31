@@ -1,4 +1,5 @@
 import { type Blatt, type Farbe, PX, type Teil } from './blatt'
+import { feldMarke } from './unterschriftFelder'
 
 /**
  * Bausteine auf dem Halora-Briefblatt: Titel, Abschnitt mit goldenem Balken, graue Kästen, Listen, Tabellen und
@@ -174,6 +175,7 @@ export async function unterschriften(b: Blatt, felder: [Unterschrift, Unterschri
   b.platz(110)
   b.y -= 18 * PX
   const oben = b.y
+  const marken: string[] = []
   for (const [i, f] of felder.entries()) {
     if (!f) continue
     const x = b.links + i * (w + luecke)
@@ -188,6 +190,9 @@ export async function unterschriften(b: Blatt, felder: [Unterschrift, Unterschri
     if (f.ortDatum) b.text(f.ortDatum, x, linie + 4)
     b.seite.drawLine({ start: { x, y: linie }, end: { x: x + w, y: linie }, thickness: 0.75, color: b.farbe('tinte') })
     b.text(f.unter, x, linie - 11, { groesse: 8, farbe: 'leise' })
+    marken.push(feldMarke({ feld: i, seite: b.doc.getPages().indexOf(b.seite), x, linie, breite: w }))
   }
+  // Wo die Felder liegen, steht im PDF: so lässt sich später eine Unterschrift genau hineinsetzen (Kundenportal).
+  b.doc.setKeywords(marken)
   b.y = oben - 9.6 * ZEILE - 46 * PX - 30
 }

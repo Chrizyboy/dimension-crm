@@ -6,6 +6,7 @@ import { behandleBeleg } from './beleg.ts'
 import { behandleHochladen } from './hochladen.ts'
 import { behandleKalender } from './kalender.ts'
 import { json, leseSitzung, loescheSitzung, setzeSitzung, vonUns } from './kopf.ts'
+import { behandleVertragErstellen, behandleVertragPdf, unterschriebenerVertrag } from './vertrag.ts'
 
 /** Grösster Körper einer Anfrage, gleich wie in der Edge Function (eine Meldung hat bis 2000 Zeichen). */
 const HOECHSTENS_BYTES = 12_000
@@ -64,6 +65,9 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   // Beleg zur eigenen Bestätigung. Beide ändern nichts.
   if (pfad === '/api/termin.ics') return behandleKalender(req, env, abruf)
   if (pfad === '/api/beleg.pdf') return behandleBeleg(req, env, abruf)
+  // Werkvertrag aus der Auswahl erstellen (der Server zeichnet das PDF) und der unterschriebene Vertrag als PDF.
+  if (pfad === '/api/vertrag-erstellen') return behandleVertragErstellen(req, env, abruf)
+  if (pfad === '/api/werkvertrag.pdf') return behandleVertragPdf(req, env, abruf)
   const weg = WEGE[pfad]
   if (!weg) return json(404, { ok: false, fehler: 'weg' })
   if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })
@@ -83,6 +87,11 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   if (weg.sitzung) anfrage.token = token
 
   const r = await rufeEdge(env, anfrage, abruf)
+  // Mit der letzten Unterschrift entsteht gleich der unterschriebene Werkvertrag als PDF, damit er auch im CRM
+  // bereitliegt. Gelingt das nicht, gilt die Unterschrift trotzdem; das PDF entsteht dann beim ersten Abruf.
+  const fassung = typeof koerper.fassung === 'string' ? koerper.fassung : ''
+  if (weg.aktion === 'unterschreiben' && r.status === 200 && r.daten.stand === 'unterzeichnet' && token && fassung)
+    await unterschriebenerVertrag(env, token, fassung, req, abruf).catch(() => null)
   return antworte(weg.aktion, r)
 }
 

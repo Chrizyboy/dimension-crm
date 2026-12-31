@@ -112,7 +112,7 @@ insert into t values ('v1', public.portal_vertrag_vorbereiten((select wert ->> '
   '00000000-0000-0000-0000-000000009301', (select (wert ->> 'id')::uuid from t where name = 'f1'),
   array[(select wert #>> '{}' from t where name = 'k10'), (select wert #>> '{}' from t where name = 'kn')], 'Bitte vor dem Sommer'));
 select ok((select wert @> '{"ok": true, "fertig": false, "mandant": "halora", "unterzeichner": "Zeno Zeichner"}'
-             and wert ->> 'pfad' = 'halora/werkvertrag/' || (wert ->> 'werkvertrag_id') || '/00000000-0000-0000-0000-000000009301.pdf'
+             and wert ->> 'pfad' = 'halora/werkvertrag/' || (wert ->> 'werkvertrag_id') || '/00000000-0000-0000-0000-000000009301-1.pdf'
              and (wert ->> 'summe_inkl_rappen')::bigint = intern.portal_inkl(3000000) + intern.portal_inkl(690000) + intern.portal_inkl(135000)
              from t where name = 'v1'),
   'Der Vertrag ist angelegt: Preis = Offerte plus die zwei gewählten Zusätze, inkl. MWST');

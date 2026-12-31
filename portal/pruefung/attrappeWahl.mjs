@@ -3,7 +3,7 @@
 // Alle Namen und Preise sind erfunden.
 
 export const OFFERTE = '22222222-2222-4222-8222-222222222222'
-const GRUND = 3_845_000
+export const GRUND = 3_845_000
 /** k, Name DE, Name FR, Preis inkl. MWST in Rappen, braucht, nicht_mit, empfohlen */
 const OPTIONEN = [
   ['a000000001', 'Batteriespeicher 10 kWh', 'Batterie de stockage 10 kWh', 745_890, [], ['a000000002'], true],
@@ -26,7 +26,7 @@ export function wahlAn(welt) {
   welt.wahl = { wunsch: null }
 }
 
-const optionen = (fr) =>
+export const optionen = (fr) =>
   OPTIONEN.map(([k, de, f, preis, braucht, nicht_mit, empfohlen]) => ({
     k,
     name: fr ? f : de,
@@ -40,7 +40,7 @@ const optionen = (fr) =>
   }))
 
 /** Dieselbe Prüfung wie in der Datenbank (intern.portal_wahl_pruefen). */
-function gehtZusammen(auswahl) {
+export function gehtZusammen(auswahl) {
   const alle = optionen(false)
   if (!Array.isArray(auswahl) || new Set(auswahl).size !== auswahl.length) return false
   return auswahl.every((k) => {
@@ -99,13 +99,15 @@ export function wahlAktion(welt, a) {
 }
 
 /** Was die Kundensicht in der Zeit «Offerte bereit» zeigt (ersetzt Vorhaben, Unterlagen und «Bisher erledigt»). */
-export function wahlSicht(welt) {
+export function wahlSicht(welt, vertrag = null, dokument = null) {
   if (!welt.wahl) return { wahl: [] }
   const fr = welt.sprache === 'fr'
+  const fertig = !!dokument && !!welt.unterzeichnet
   const a = welt.anliegen.find((x) => x.id === welt.wahl.wunsch)
   const titel = fr ? 'Offre installation solaire' : 'Offerte Solaranlage'
   return {
     dokumente: [
+      ...(dokument ? [dokument] : []),
       {
         id: OFFERTE,
         art: 'offerte',
@@ -118,6 +120,15 @@ export function wahlSicht(welt) {
       },
     ],
     erledigt: [
+      ...(fertig
+        ? [
+            {
+              art: 'vertrag_unterzeichnet',
+              am: welt.unterzeichnet,
+              text: fr ? 'Contrat d’entreprise signé' : 'Werkvertrag unterschrieben',
+            },
+          ]
+        : []),
       {
         art: 'offerte_bereit',
         am: '2027-01-14T09:00:00Z',
@@ -130,15 +141,27 @@ export function wahlSicht(welt) {
       },
     ],
     vorgaenge: [
-      {
-        id: 'v1',
-        titel: fr ? 'Installation solaire' : 'Solaranlage',
-        station: 1,
-        phase: 'offerte_bereit',
-        satz: fr ? 'Votre offre est prête.' : 'Ihre Offerte ist bereit.',
-        rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
-        zustaendig: { name: 'Loris Pisciotta' },
-      },
+      fertig
+        ? {
+            id: 'v1',
+            titel: fr ? 'Installation solaire' : 'Solaranlage',
+            station: 3,
+            phase: 'vorbereitung',
+            satz: fr
+              ? 'Votre commande est confirmée. Nous préparons le montage.'
+              : 'Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.',
+            rueckmeldung: null,
+            zustaendig: { name: 'Loris Pisciotta' },
+          }
+        : {
+            id: 'v1',
+            titel: fr ? 'Installation solaire' : 'Solaranlage',
+            station: 1,
+            phase: 'offerte_bereit',
+            satz: fr ? 'Votre offre est prête.' : 'Ihre Offerte ist bereit.',
+            rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
+            zustaendig: { name: 'Loris Pisciotta' },
+          },
     ],
     wahl: [
       {
@@ -148,6 +171,7 @@ export function wahlSicht(welt) {
         grund_inkl_rappen: GRUND,
         mwst: 8.1,
         optionen: optionen(fr),
+        vertrag,
         wunsch: a
           ? {
               id: a.id,

@@ -2,7 +2,15 @@
 // etwas die Datenbank erreicht. Ob die Auswahl zusammengeht, entscheidet die Datenbank; hier wird nur die Form geprüft.
 
 export type WahlAnfrage =
-  | { art: 'offerte_wunsch'; token: string; id: string; fassung: string; auswahl: string[]; bemerkung: string | null }
+  | {
+      // «offerte_wunsch» = Wunsch an Halora; «vertrag_vorbereiten» = mit dieser Auswahl den Werkvertrag erstellen.
+      art: 'offerte_wunsch' | 'vertrag_vorbereiten'
+      token: string
+      id: string
+      fassung: string
+      auswahl: string[]
+      bemerkung: string | null
+    }
   | { art: 'fehler'; fehler: string }
 
 /** Längste Bemerkung zum Wunsch. */
@@ -15,7 +23,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 /** Schlüssel einer Komponente, wie die Datenbank ihn bildet. */
 const SCHLUESSEL = /^[0-9a-f]{10}(-\d{1,2})?$/
 
-/** Liest und prüft einen Wunsch zur Offerte. Unbekanntes wird abgewiesen, nie weitergereicht. */
+/** Liest und prüft eine Auswahl zur Offerte (Wunsch oder Vertrag). Unbekanntes wird abgewiesen, nie weitergereicht. */
 export function wahlAnfrage(o: Record<string, unknown>): WahlAnfrage {
   const text = (w: unknown) => (typeof w === 'string' ? w.trim() : '')
   const token = text(o.token)
@@ -32,5 +40,6 @@ export function wahlAnfrage(o: Record<string, unknown>): WahlAnfrage {
   }
   const bemerkung = text(o.bemerkung)
   if (bemerkung.length > WUNSCH_TEXT_MAX) return { art: 'fehler', fehler: 'text' }
-  return { art: 'offerte_wunsch', token, id, fassung, auswahl, bemerkung: bemerkung || null }
+  const art = o.aktion === 'vertrag_vorbereiten' ? 'vertrag_vorbereiten' : 'offerte_wunsch'
+  return { art, token, id, fassung, auswahl, bemerkung: bemerkung || null }
 }

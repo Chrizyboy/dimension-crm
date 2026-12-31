@@ -533,7 +533,8 @@ begin
      where art = 'werkvertrag' and bezug_id = w.id and freigegeben_am is not null and zurueckgezogen_am is null
        and geloescht_am is null;
   end if;
-  pfad := o.mandant || '/werkvertrag/' || w.id || '/' || p_id || '.pdf';
+  -- Jeder Versuch hat seinen eigenen Ablageort: eine freigegebene Datei wird nie überschrieben.
+  pfad := o.mandant || '/werkvertrag/' || w.id || '/' || p_id || '-' || w.version || '.pdf';
   update public.werkvertraege set portal = herkunft || jsonb_build_object('pfad', pfad) where id = w.id;
   perform intern.portal_vermerk(z_id, 'kunde', 'vertrag_vorbereitet',
     jsonb_build_object('werkvertrag_id', w.id, 'offerte_id', o.id, 'auswahl', to_jsonb(auswahl), 'summe_inkl_rappen', summe));
@@ -715,6 +716,7 @@ begin
   perform intern.portal_vermerk(z_id, 'kunde', 'dokument_geoeffnet',
     jsonb_build_object('fassung_id', p_fassung, 'art', 'werkvertrag_unterschrieben', 'fassung', d.fassung));
   return jsonb_build_object('ok', true, 'nummer', w.nummer, 'sprache', w.sprache, 'titel', d.titel,
+    'ort', (select l.firma_ort from public.werkvertraege_liste l where l.id = w.id),
     'pfad_fassung', d.speicher_pfad, 'pfad_fertig', fertig,
     'vorhanden', exists (select 1 from storage.objects where bucket_id = 'portal' and name = fertig),
     'unterschriften', coalesce((

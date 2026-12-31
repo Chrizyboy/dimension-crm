@@ -5,6 +5,14 @@ import http from 'node:http'
 import { belegDaten } from './attrappeBeleg.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
+import {
+  vertragAktion,
+  vertragAn,
+  vertragFassung,
+  vertragSicht,
+  vertragSpeicher,
+  vertragZurueck,
+} from './attrappeVertrag.mjs'
 import { wahlAktion, wahlAn, wahlSicht } from './attrappeWahl.mjs'
 
 export const SCHLUESSEL = 'nur-fuer-die-attrappe'
@@ -26,6 +34,7 @@ const anfang = () => ({
   uploads: [],
   termin: null,
   wahl: null,
+  vertrag: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -42,6 +51,10 @@ const anfang = () => ({
     terminWunsch: 0,
     wunsch: 0,
     wunschGeaendert: 0,
+    vertragVorbereitet: 0,
+    vertragAbgelegt: 0,
+    vertragFassungen: 0,
+    vertragPdf: 0,
   },
 })
 
@@ -52,12 +65,14 @@ export const welt = { sitzungen: new Set(), ...anfang() }
 export function zuruecksetzen() {
   welt.sitzungen.clear()
   Object.assign(welt, anfang())
+  vertragZurueck()
 }
 
 function sicht() {
   // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
   // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
-  return { ...grundSicht(), ...wahlSicht(welt), ...terminSicht(welt) }
+  const { vertrag, dokument } = vertragSicht(welt)
+  return { ...grundSicht(), ...wahlSicht(welt, vertrag, dokument), ...terminSicht(welt) }
 }
 
 function grundSicht() {
@@ -102,7 +117,7 @@ function grundSicht() {
       },
     ],
     erledigt: [
-      ...(fertig ? [{ art: 'vertrag_unterzeichnet', am: welt.unterzeichnet, text: 'Werkvertrag bestätigt' }] : []),
+      ...(fertig ? [{ art: 'vertrag_unterzeichnet', am: welt.unterzeichnet, text: 'Werkvertrag unterschrieben' }] : []),
       { art: 'offerte_bereit', am: '2027-01-14T09:00:00Z', text: 'Offerte für Sie bereitgestellt' },
       { art: 'termin_bestaetigt', am: '2027-01-12T13:00:00Z', text: 'Termin bei Ihnen zu Hause' },
     ],
@@ -171,6 +186,9 @@ function grundSicht() {
   }
 }
 
+/** Die Fassung, um die es gerade geht: der feste Werkvertrag oder der aus der Auswahl entstandene. */
+const istVertrag = (id) => id === FASSUNG || (!!id && id === vertragFassung(welt))
+
 /** Beantwortet eine Anfrage wie die Edge Function. */
 export function antworte(schluessel, a) {
   if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
@@ -189,18 +207,29 @@ export function antworte(schluessel, a) {
     welt.sprache = a.sprache
     return [200, { ok: true, sprache: a.sprache }]
   }
-  if (a.aktion === 'dokument')
+  if (a.aktion === 'dokument') {
+    // Der Vertrag aus der Auswahl ist das echte PDF, das der Portal-Server gezeichnet und abgelegt hat.
+    if (a.fassung && a.fassung === vertragFassung(welt))
+      return [
+        200,
+        {
+          ok: true,
+          titel: 'Werkvertrag',
+          url: `http://127.0.0.1:${PORT}/storage/v1/object/sign/portal/${welt.vertrag.pfad}?token=x`,
+        },
+      ]
     return a.fassung === FASSUNG || a.fassung === OFFERTE
       ? [200, { ok: true, titel: 'Dokument', url: `http://127.0.0.1:${PORT}/datei/${a.fassung}.pdf` }]
       : [404, { ok: false, fehler: 'dokument' }]
+  }
   if (a.aktion === 'beleg') {
-    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (!istVertrag(a.fassung)) return [404, { ok: false, fehler: 'dokument' }]
     if (!welt.unterzeichnet) return [404, { ok: false, fehler: 'beleg' }]
     welt.zaehler.beleg++
     return [200, { ok: true, beleg: belegDaten(welt) }]
   }
   if (a.aktion === 'unterschrift_code') {
-    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (!istVertrag(a.fassung)) return [404, { ok: false, fehler: 'dokument' }]
     if (a.zustimmung !== true || a.berechtigung !== true) return [400, { ok: false, fehler: 'erklaerung' }]
     if (welt.unterzeichnet) return [409, { ok: false, fehler: 'unterzeichnet' }]
     // Wie die Datenbank: ohne Unterschrift von Hand (Striche aus ganzen Zahlen im Feld 1000 × 400) kein Code.
@@ -223,7 +252,7 @@ export function antworte(schluessel, a) {
   }
   if (a.aktion === 'unterschreiben') {
     welt.zaehler.unterschreiben++
-    if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
+    if (!istVertrag(a.fassung)) return [404, { ok: false, fehler: 'dokument' }]
     // Dieselbe Anfrage zweimal gibt dieselbe Antwort, abgeschlossen wird genau einmal.
     if (welt.unterzeichnet) return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
     if (!welt.codeAngefordert || a.code !== SMS_CODE) return [401, { ok: false, fehler: 'code' }]
@@ -265,6 +294,8 @@ export function antworte(schluessel, a) {
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
+  if (a.aktion === 'vertrag_vorbereiten' || a.aktion === 'vertrag_freigeben' || a.aktion === 'vertrag_unterschrieben')
+    return vertragAktion(welt, a, PORT)
   return [200, { ok: true, sicht: sicht() }]
 }
 
@@ -284,7 +315,7 @@ export function beantworte() {
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu und /offerte. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu, /offerte und /offerte-vertrag. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -299,6 +330,12 @@ export function starte() {
       if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
+      if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
+      const vertrag = await vertragSpeicher(welt, req)
+      if (vertrag)
+        return vertrag.datei
+          ? sende(200, vertrag.datei, vertrag.typ)
+          : sende(vertrag.status, { ok: vertrag.status === 200 })
       if (req.url?.startsWith('/datei/')) return sende(200, '%PDF-1.4 Attrappe', 'application/pdf')
       const abgelegt = await speicherPut(welt, req)
       if (abgelegt) return sende(abgelegt, { ok: abgelegt === 200 })

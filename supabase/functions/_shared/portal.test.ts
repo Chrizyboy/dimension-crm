@@ -329,6 +329,55 @@ describe('portalAnfrage: Wunsch zur Offerte', () => {
     })
   })
 
+  it('nimmt dieselbe Auswahl auch für «Werkvertrag erstellen»', () => {
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten' })).toMatchObject({
+      art: 'vertrag_vorbereiten',
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+    })
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten', auswahl: ['Speicher'] })).toEqual({
+      art: 'fehler',
+      fehler: 'auswahl',
+    })
+  })
+
+  it('prüft «Fassung freigeben» und «unterschriebener Vertrag» der Form nach', () => {
+    const frei = {
+      aktion: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id.toUpperCase(),
+      sha256: 'A'.repeat(64),
+      bytes: 77_091,
+    }
+    expect(portalAnfrage(frei)).toEqual({
+      art: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id,
+      sha256: 'a'.repeat(64),
+      bytes: 77_091,
+    })
+    expect(portalAnfrage({ ...frei, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...frei, werkvertrag: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      { sha256: 'abc' },
+      { bytes: 0 },
+      { bytes: 1.5 },
+      { bytes: '77091' },
+      { bytes: 20 * 1024 * 1024 + 1 },
+    ])
+      expect(portalAnfrage({ ...frei, ...falsch })).toEqual({ art: 'fehler', fehler: 'datei' })
+
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: id.toUpperCase() })).toEqual({
+      art: 'vertrag_unterschrieben',
+      token: TOKEN_W,
+      fassung: id,
+    })
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: '1' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
   it('weist alles ab, was keine Auswahl ist', () => {
     expect(portalAnfrage({ ...gut, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
     expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
