@@ -6,10 +6,20 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.54
+## 1.3.57
 
 - Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken (vorgewählt ist, was Halora in der Regel anbietet), vergleichen und übernehmen.
 - Lager ausgeblendet: Die Seite **Lager** und der Lagerbestand in den Preisen sind weg (das Lager Bulle gibt es nicht mehr). Die Daten bleiben.
+
+## 1.3.56
+
+- Halora Vor Ort: Die Checkliste denkt mit (nur was zutrifft), mehr Angaben für Wärmepumpe, Dach, Klima, Mehrfamilienhaus und Gewerbe, Asbest- und Sicherheitshinweise, Fotofreigabe des Kunden und «Geht nicht» mit Grund.
+- Arbeiten ohne Netz: Eingaben und Fotos liegen zuerst im Tablet und gehen von selbst hoch. Abschluss mit Ergebnis (nur «Offertbereit» geht an die Offerte) und Übergabe an den Innendienst mit «Für Eturnity kopieren».
+
+## 1.3.55
+
+- Halora: Kundentermin vor Ort mit dem Tablet. Die Kachel «Vor Ort» unter Apps zeigt die Termine von heute, «Vor Ort starten» öffnet eine grosse Checkliste für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos direkt aus der Kamera.
+- Alles speichert von selbst; «Besichtigung abschliessen» gibt den Lead an die Offerte, bei fehlenden Punkten nur mit Grund.
 
 ## 1.3.53
 

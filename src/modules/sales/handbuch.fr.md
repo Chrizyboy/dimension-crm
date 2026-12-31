@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -48,6 +48,18 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 2. Pour chaque photo, **Prendre une photo** ouvre directement l’appareil photo du portable.
 3. **Terminer · Commander l’offre** enregistre et transmet le lead à Andy. Il apparaît au service interne sous « Nouvelles offres ».
 4. Sans visite : **Offre indicative**, le service interne fait l’offre selon les indications au téléphone.
+
+### Rendez-vous client sur place avec la tablette
+
+1. Sous **Apps**, toucher la tuile **Sur place** (Halora). Les rendez-vous du jour s’affichent, les siens en premier ; sans rendez-vous aujourd’hui, ceux des 7 prochains jours. Ou dans le dossier du lead **Démarrer sur place**.
+2. En haut **Qu’est-ce qu’on regarde ?** : toucher **Solaire**, **Pompe à chaleur**, **Climatisation**, **Toiture**, aussi plusieurs. Ce qui intéresse le client est proposé.
+3. **À chaque rendez-vous** : objet, année de construction, qui décide, si les photos à l’intérieur sont autorisées (lire la phrase au client), souhaits, ce qui compte le plus, ce qu’il faut offrir, calendrier, financement, accès, prochaine étape avec date, photo de la facture d’électricité ou de chauffage (reste interne) et de la maison avec ses environs.
+4. La check-list réfléchit : seul ce qui s’applique apparaît (p. ex. citerne seulement avec chauffage au mazout). Avant 1990 ou avec Eternit, **Sécurité : amiante possible** apparaît ; pour les immeubles et les entreprises, une partie propre.
+5. Par domaine, remplir les indications et toucher **Photo** pour chaque photo : l’appareil photo s’ouvre directement. **Encore une** pour d’autres images. Les photos à l’intérieur ne sont possibles qu’une fois l’autorisation choisie en haut.
+6. Travailler en sécurité : ne pas ouvrir d’armoires ni de capots, jamais le coffret de raccordement. Si une photo est impossible (fermé, pas sûr, le client ne veut pas), toucher **Impossible** et choisir le motif. Andy le voit comme point ouvert.
+7. Tout est enregistré tout de suite sur la tablette et passe tout seul dans Halora Work, même après une coupure de réseau à la cave. En bas : **Tout est transmis**, **Enregistré sur l’appareil, transmission en cours** ou **Sans réseau : enregistré sur l’appareil**. Ouvrir l’app chez le client avec du réseau, ensuite elle fonctionne aussi sans.
+8. **Terminer la visite** demande **Quelle suite ?** : **Prêt pour l’offre** (seulement avec la check-list complète, le lead passe à l’offre), **Documents manquants**, **Clarification technique nécessaire**, **Décision en attente**, **Deuxième visite nécessaire**, **Le client décide plus tard** (chacun avec une tâche) ou **Pas d’intérêt**.
+9. Dans le dossier du lead, sous Visite, la **Transmission au service interne** montre l’essentiel, **Encore ouvert** avec **Question** (tâche pour le service externe) et **Copier pour Eturnity**.
 
 ### Modifier plusieurs leads à la fois
 
@@ -113,6 +125,8 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 31.12.2026 : Rendez-vous sur place complété : check-list qui réfléchit, consignes de sécurité et amiante, autorisation des photos, **Impossible**, travail sans réseau, clôture avec résultat et transmission au service interne.
+- 31.12.2026 : Mode sur place pour la tablette : tuile **Sur place** sous Apps et **Démarrer sur place** dans le dossier du lead, check-lists pour solaire, pompe à chaleur, climatisation et toiture avec photos obligatoires, enregistrement automatique.
 - 30.12.2026 : Portail client (visible seulement une fois activé) : la cliente voit son rendez-vous dans le portail et peut le confirmer ; c’est alors noté dans l’historique du lead. Si le rendez-vous ne lui convient pas, la personne qui se rend sur place reçoit la tâche « Termin verschieben (Kundenportal) » avec une notification. Le rendez-vous reste inscrit jusqu’à ce que tu le modifies dans le dossier du lead. La demande de la cliente est alors traitée et la tâche terminée.
 - 29.12.2026 : Pour les demandes issues du calculateur de halora.ch, les valeurs du client figurent dans la note du lead : installation, consommation, pompe à chaleur ou voiture électrique « en plus », et le résultat à titre indicatif. La consommation et le toit sont aussi enregistrés sur le bâtiment.
 - 29.12.2026 : Si un lead appartient à un grand projet, c’est indiqué en haut du dossier du lead avec **Ouvrir le grand projet**. Dans le mandat Halora, ces leads ne figurent plus sous « Appeler maintenant » : la prochaine étape est suivie dans le grand projet.

@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { fachFehlerSchluessel } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { supabase } from '@/services/supabase'
-import { istNetzFehler, istSchonDa } from '../lib/netz'
+import { istNetzFehler, istSchonDa } from '@/lib/netz'
 import {
   ablageLesen,
   ablageSchreiben,

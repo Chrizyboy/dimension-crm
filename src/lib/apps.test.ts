@@ -18,4 +18,8 @@ describe('appsFuer', () => {
     expect(apps[0]?.url).toContain('halora')
     expect(apps.some((a) => a.url.includes('dimension-solaire') || a.url.includes('claude.ai'))).toBe(false)
   })
+  it('Halora hat die Kachel «Vor Ort», die im Programm bleibt', () => {
+    const vorOrt = appsFuer('halora').find((a) => a.id === 'vorort')
+    expect(vorOrt).toMatchObject({ intern: true, url: '#/sales?vorort=1' })
+  })
 })

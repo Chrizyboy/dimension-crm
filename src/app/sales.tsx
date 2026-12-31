@@ -12,6 +12,8 @@ interface VerkaufSuche {
   neu?: boolean
   /** Lead aus einer Mail im Posteingang anlegen. */
   ausMail?: string
+  /** Vor-Ort-Modus fürs Tablet (Kachel «Vor Ort» unter Apps). */
+  vorort?: boolean
 }
 
 // Nur sichtbare Ansichten; eine alte Adresse (z. B. ?ansicht=pipeline) öffnet die zuletzt benutzte.
@@ -28,9 +30,10 @@ export const Route = createFileRoute('/sales')({
     ...(typeof s.lead === 'string' && s.lead ? { lead: s.lead } : {}),
     ...(s.neu === true || s.neu === 'true' || s.neu === 1 ? { neu: true } : {}),
     ...(typeof s.ausMail === 'string' && s.ausMail ? { ausMail: s.ausMail } : {}),
+    ...(s.vorort === true || s.vorort === 'true' || s.vorort === 1 || s.vorort === '1' ? { vorort: true } : {}),
   }),
   component: function VerkaufSeite() {
-    const { ansicht, lead, neu, ausMail } = Route.useSearch()
+    const { ansicht, lead, neu, ausMail, vorort } = Route.useSearch()
     const navigate = Route.useNavigate()
     const ich = useAnmeldung((z) => z.ich)
     // Ohne Ansicht in der Adresse: die zuletzt benutzte, beim ersten Mal die Liste wie in V234 (19.11.2026).
@@ -47,14 +50,24 @@ export const Route = createFileRoute('/sales')({
           leadId={lead ?? null}
           neu={neu ?? false}
           ausMail={ausMail ?? null}
+          vorOrt={vorort ?? false}
           onAdresse={(a) => {
-            const n = { ansicht: ziel, lead: lead ?? null, neu: false, ausMail: null as string | null, ...a }
+            // Wer eine andere Ansicht oder einen anderen Lead öffnet, verlässt den Vor-Ort-Modus.
+            const n = {
+              ansicht: ziel,
+              lead: lead ?? null,
+              neu: false,
+              ausMail: null as string | null,
+              vorOrt: false,
+              ...a,
+            }
             void navigate({
               search: {
                 ansicht: n.ansicht,
                 ...(n.lead ? { lead: n.lead } : {}),
                 ...(n.neu ? { neu: true } : {}),
                 ...(n.ausMail ? { ausMail: n.ausMail } : {}),
+                ...(n.vorOrt ? { vorort: true } : {}),
               },
             })
           }}
