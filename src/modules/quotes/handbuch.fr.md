@@ -76,7 +76,7 @@ Si l’offre Eturnity contient des **composants optionnels** (par exemple une ba
 
 1. D’abord **Valider pour le portail** (ci-dessus).
 2. En dessous, la section **Choix dans le portail** liste les composants optionnels avec le prix client.
-3. Cocher ce qui va ensemble : **Possible uniquement avec (l’un d’eux)**, par exemple le secours uniquement avec une batterie. **Incompatible avec**, par exemple deux tailles de batterie. **Recommander au client** affiche la marque «Recommandé» dans le portail.
+3. Pour un composant, ouvrir **Qu’est-ce qui va ensemble ?** et cocher : **Possible uniquement avec (l’un d’eux)**, par exemple le secours uniquement avec une batterie. **Incompatible avec**, par exemple deux tailles de batterie. **Recommander au client** affiche la marque «Recommandé» dans le portail. Sous chaque composant, une phrase indique ensuite ce qui s’applique.
 4. **Activer le choix**. Ce n’est qu’alors que le client voit les éléments. Sans activation, il ne voit que le PDF.
 5. Si le client choisit quelque chose, tu reçois la tâche **Wunsch zur Offerte … (Kundenportal)** avec la cloche : elle indique ce qu’il souhaite et le nouveau prix. Réponds-lui dans le dossier client sous **Portail client** dans les messages, adapte l’offre dans Eturnity et valide-la comme **nouvelle version**.
 

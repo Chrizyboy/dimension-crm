@@ -76,7 +76,7 @@ Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grössere
 
 1. Zuerst die Offerte **Fürs Portal freigeben** (oben).
 2. Darunter im Abschnitt **Auswahl im Portal** stehen die optionalen Komponenten mit dem Kundenpreis.
-3. Ankreuzen, was zusammengehört: **Geht nur mit (eines davon)**, zum Beispiel Notstrom nur mit einem Speicher. **Geht nicht zusammen mit**, zum Beispiel zwei Speichergrössen. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen».
+3. Bei einer Komponente **Was gehört zusammen?** aufklappen und ankreuzen: **Geht nur mit (eines davon)**, zum Beispiel Notstrom nur mit einem Speicher. **Geht nicht zusammen mit**, zum Beispiel zwei Speichergrössen. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen». Unter jeder Komponente steht danach in einem Satz, was gilt.
 4. **Auswahl freischalten**. Erst jetzt sieht der Kunde die Bausteine. Ohne Freischalten sieht er nur das PDF.
 5. Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke: darin steht, was er möchte und der neue Preis. Antworte ihm in der Kundenakte unter **Kundenportal** bei den Meldungen, passe die Offerte in Eturnity an und gib sie als **Neue Fassung** frei.
 
