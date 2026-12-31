@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.55
+
+- Halora: Kundentermin vor Ort mit dem Tablet. Die Kachel «Vor Ort» unter Apps zeigt die Termine von heute, «Vor Ort starten» öffnet eine grosse Checkliste für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos direkt aus der Kamera.
+- Alles speichert von selbst; «Besichtigung abschliessen» gibt den Lead an die Offerte, bei fehlenden Punkten nur mit Grund.
+
 ## 1.3.53
 
 - Halora: Anfragen aus dem Energierechner für einen Neubau tragen «Neubau: ja» in der internen Notiz des Leads.

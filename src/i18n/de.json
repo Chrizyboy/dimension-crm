@@ -1899,6 +1899,33 @@
       "ohneDatum": "Termin ohne Datum",
       "zurOfferte": "Zur Offerte",
       "keinInteresse": "Kein Interesse"
+    },
+    "vorOrt": {
+      "titel": "Vor Ort",
+      "starten": "Vor Ort starten",
+      "zurAkte": "Zur Lead-Akte",
+      "karte": "Karte",
+      "bereiche": "Was wird angeschaut?",
+      "fotos": "Fotos",
+      "freiwillig": "freiwillig",
+      "anzahlFotos": "{{anzahl}} Foto(s)",
+      "foto": "Foto",
+      "nochEins": "Noch eines",
+      "stand": "{{erledigt}} von {{total}} Punkten erledigt",
+      "speichert": "Speichert …",
+      "ungespeichert": "Wird gleich gespeichert",
+      "gespeichert": "Alles gespeichert",
+      "abschliessen": "Besichtigung abschliessen",
+      "unvollstaendig": "Checkliste nicht vollständig",
+      "unvollstaendigText": "Es fehlen noch {{anzahl}} Punkte. Ohne sie muss Andy für die Offerte nachfragen.",
+      "weiter": "Weiter erfassen",
+      "trotzdem": "Trotzdem abschliessen",
+      "grund": "Warum fehlt etwas?",
+      "zuDenLeads": "Zu den Leads",
+      "heute": "Termine heute",
+      "naechste": "Nächste Termine",
+      "keineTermine": "Keine Kundentermine",
+      "keineTermineText": "Heute und in den nächsten 7 Tagen steht kein Lead im Stand «Termin»."
     }
   },
   "offerten": {
@@ -13895,7 +13922,8 @@
     "abaninja": "AbaNinja",
     "landingpage": "Leads",
     "akquise": "Akquise",
-    "messe": "Messe"
+    "messe": "Messe",
+    "vorort": "Vor Ort"
   },
   "fenster": {
     "ansichtHandy": "Handy-Ansicht",
