@@ -76,7 +76,7 @@ Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grössere
 
 1. Zuerst die Offerte **Fürs Portal freigeben** (oben).
 2. Darunter im Abschnitt **Auswahl im Portal** stehen die optionalen Komponenten mit dem Kundenpreis.
-3. Bei einer Komponente **Was gehört zusammen?** aufklappen und ankreuzen: **Geht nur mit (eines davon)**, zum Beispiel Notstrom nur mit einem Speicher. **Geht nicht zusammen mit**, zum Beispiel zwei Speichergrössen. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen». Unter jeder Komponente steht danach in einem Satz, was gilt.
+3. Bei einer Komponente **Regeln ändern** aufklappen und ankreuzen: **Der Kunde kann das nur wählen, wenn er auch eines davon wählt**, zum Beispiel Notstrom nur mit einem Speicher. **Der Kunde kann das nie zusammen wählen mit**, zum Beispiel Ladestation und Lastmanagement eines anderen Herstellers. Die Häkchen sind Regeln, gewählt ist damit nichts. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen». Unter jeder Komponente steht in einem Satz, was gilt (**Regel: …**). Zwei Varianten derselben Art (zwei Speicher, zwei Wechselrichter, zwei Modul-Typen, zwei Unterkonstruktionen) schliessen sich von selbst aus, auch wenn du nichts ankreuzt. Sollen ausnahmsweise beide wählbar sein, nimm das Häkchen bei **nie zusammen** weg; darunter steht dann **Von dir erlaubt**.
 4. **Auswahl freischalten**. Erst jetzt sieht der Kunde die Bausteine. Ohne Freischalten sieht er nur das PDF.
 5. Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke: darin steht, was er möchte und der neue Preis. Antworte ihm in der Kundenakte unter **Kundenportal** bei den Meldungen, passe die Offerte in Eturnity an und gib sie als **Neue Fassung** frei.
 
@@ -128,7 +128,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
-- 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt an, was zusammengehört (**Geht nur mit**, **Geht nicht zusammen mit**), und klickst **Auswahl freischalten**. Sein Wunsch kommt als Aufgabe zu dir.
+- 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt unter **Regeln ändern** an, was zusammengehört, und klickst **Auswahl freischalten**. Zwei Speicher (oder zwei Wechselrichter) kann der Kunde nie zusammen wählen, ausser du erlaubst es ausdrücklich. Sein Wunsch kommt als Aufgabe zu dir.
 - 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.

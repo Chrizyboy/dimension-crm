@@ -33,15 +33,16 @@ $$;
  */
 create or replace function intern.portal_optionen(p_offerte uuid) returns jsonb
 language sql stable security definer set search_path = '' as $$
-  select coalesce(jsonb_agg(jsonb_build_object('k', x.k, 'name', x.name, 'gruppe', x.gruppe, 'menge', x.menge,
+  select coalesce(jsonb_agg(jsonb_build_object('k', x.k, 'name', x.name, 'gruppe', x.gruppe, 'typ', x.typ, 'menge', x.menge,
            'einheit', x.einheit, 'preis_rappen', x.preis, 'preis_inkl_rappen', intern.portal_inkl(x.preis)) order by x.nr),
          '[]'::jsonb)
     from (
-      select y.nr, y.name, y.gruppe, y.menge, y.einheit, y.preis,
+      select y.nr, y.name, y.gruppe, y.typ, y.menge, y.einheit, y.preis,
              y.h || case when row_number() over (partition by y.h order by y.nr) > 1
                          then '-' || row_number() over (partition by y.h order by y.nr) else '' end as k
         from (
           select p.nr, trim(p.pos ->> 'bezeichnung') as name, trim(coalesce(p.pos ->> 'gruppe', '')) as gruppe,
+                 coalesce(nullif(p.pos ->> 'typ', ''), 'sonst') as typ,
                  p.pos -> 'menge' as menge, p.pos ->> 'einheit' as einheit, (p.pos ->> 'preis_rappen')::bigint as preis,
                  left(md5(lower(trim(coalesce(p.pos ->> 'gruppe', ''))) || '|' || lower(trim(p.pos ->> 'bezeichnung'))), 10) as h
             from public.offerten o
@@ -55,6 +56,19 @@ language sql stable security definer set search_path = '' as $$
              and coalesce(p.pos ->> 'preis_rappen', '') ~ '^[1-9][0-9]{0,11}$'
         ) y
     ) x
+$$;
+
+/**
+ * Paare von Komponenten derselben Art: zwei Speicher, zwei Wechselrichter, zwei Modul-Typen, zwei Unterkonstruktionen.
+ * Das sind Varianten, von denen der Kunde nur eine nehmen kann. Kleinerer Schlüssel zuerst.
+ */
+create or replace function intern.portal_gleiche_art(p_optionen jsonb) returns jsonb
+language sql immutable set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_array(least(a ->> 'k', b ->> 'k'), greatest(a ->> 'k', b ->> 'k'))
+                            order by least(a ->> 'k', b ->> 'k'), greatest(a ->> 'k', b ->> 'k')), '[]'::jsonb)
+    from jsonb_array_elements(p_optionen) with ordinality as x(a, i)
+    join jsonb_array_elements(p_optionen) with ordinality as y(b, j) on i < j
+   where a ->> 'typ' = b ->> 'typ' and a ->> 'typ' in ('batterie', 'wechselrichter', 'modul', 'unterkonstruktion')
 $$;
 
 /** Die Fassung der Offerte, die gerade im Portal gilt (oder nichts). */
@@ -104,6 +118,9 @@ begin
     'braucht', coalesce(o.portal_wahl -> 'braucht', '{}'::jsonb),
     'nicht_mit', coalesce(o.portal_wahl -> 'nicht_mit', '[]'::jsonb),
     'empfohlen', coalesce(o.portal_wahl -> 'empfohlen', '[]'::jsonb),
+    -- Varianten derselben Art gehen nie zusammen, ausser der Berater hat das Paar ausdrücklich erlaubt.
+    'gleiche_art', intern.portal_gleiche_art(intern.portal_optionen(p_offerte)),
+    'zusammen', coalesce(o.portal_wahl -> 'zusammen', '[]'::jsonb),
     'fassung_id', f,
     -- Gilt nur für genau die Fassung, für die sie freigeschaltet wurde.
     'aktiv', f is not null and coalesce(o.portal_wahl ->> 'fassung_id' = f::text, false),
@@ -116,7 +133,7 @@ grant execute on function public.offerte_portal_wahl(uuid) to authenticated;
 
 /**
  * Schaltet die Auswahl im Portal für die freigegebene Fassung frei (oder aus). `p_regeln`:
- * {braucht: {k: [k…]}, nicht_mit: [[k, k]…], empfohlen: [k…]} oder {aus: true}.
+ * {braucht: {k: [k…]}, nicht_mit: [[k, k]…], empfohlen: [k…], zusammen: [[k, k]…]} oder {aus: true}.
  * Regeln, mit denen sich etwas gar nie wählen liesse, werden abgelehnt.
  */
 create or replace function public.offerte_portal_wahl_setzen(p_offerte uuid, p_regeln jsonb) returns jsonb
@@ -129,6 +146,7 @@ declare
   braucht jsonb := '{}'::jsonb;
   nicht jsonb := '[]'::jsonb;
   empf jsonb := '[]'::jsonb;
+  zus jsonb := '[]'::jsonb;
   r record;
   erreichbar text[] := '{}';
   vorher integer := -1;
@@ -171,6 +189,24 @@ begin
   select coalesce(jsonb_agg(jsonb_build_array(x.a, x.b) order by x.a, x.b), '[]'::jsonb) into nicht
     from (select distinct least(n.paar ->> 0, n.paar ->> 1) as a, greatest(n.paar ->> 0, n.paar ->> 1) as b
             from jsonb_array_elements(coalesce(p_regeln -> 'nicht_mit', '[]'::jsonb)) n(paar)) x;
+  -- Zwei Varianten derselben Art (zwei Speicher, zwei Wechselrichter …) gehen nie zusammen, auch wenn niemand es
+  -- ankreuzt. Nur ein Paar, das der Berater ausdrücklich erlaubt (`zusammen`), darf der Kunde beides wählen.
+  if jsonb_typeof(coalesce(p_regeln -> 'zusammen', '[]'::jsonb)) <> 'array'
+     or exists (select 1 from jsonb_array_elements(coalesce(p_regeln -> 'zusammen', '[]'::jsonb)) n(paar)
+                 where jsonb_typeof(n.paar) <> 'array' or jsonb_array_length(n.paar) <> 2
+                    or not (n.paar ->> 0) = any (ks) or not (n.paar ->> 1) = any (ks) or n.paar ->> 0 = n.paar ->> 1) then
+    raise exception using errcode = 'P0001', message = 'wahl.regel_ungueltig';
+  end if;
+  select coalesce(jsonb_agg(g.paar order by g.paar ->> 0, g.paar ->> 1), '[]'::jsonb) into zus
+    from jsonb_array_elements(intern.portal_gleiche_art(opt)) g(paar)
+   where not nicht @> jsonb_build_array(g.paar)
+     and exists (select 1 from jsonb_array_elements(coalesce(p_regeln -> 'zusammen', '[]'::jsonb)) n(paar)
+                  where least(n.paar ->> 0, n.paar ->> 1) = g.paar ->> 0 and greatest(n.paar ->> 0, n.paar ->> 1) = g.paar ->> 1);
+  select coalesce(jsonb_agg(x.paar order by x.paar ->> 0, x.paar ->> 1), '[]'::jsonb) into nicht
+    from (select n.paar from jsonb_array_elements(nicht) n(paar)
+          union
+          select g.paar from jsonb_array_elements(intern.portal_gleiche_art(opt)) g(paar)
+           where not zus @> jsonb_build_array(g.paar)) x;
   if jsonb_typeof(coalesce(p_regeln -> 'empfohlen', '[]'::jsonb)) <> 'array'
      or exists (select 1 from jsonb_array_elements_text(coalesce(p_regeln -> 'empfohlen', '[]'::jsonb)) e(k) where not e.k = any (ks)) then
     raise exception using errcode = 'P0001', message = 'wahl.regel_ungueltig';
@@ -195,7 +231,8 @@ begin
   end if;
 
   neu := jsonb_build_object('fassung_id', f, 'geprueft_am', now(), 'geprueft_von', intern.meine_person_id(),
-    'grund_rappen', o.betrag_rappen, 'optionen', opt, 'braucht', braucht, 'nicht_mit', nicht, 'empfohlen', empf);
+    'grund_rappen', o.betrag_rappen, 'optionen', opt, 'braucht', braucht, 'nicht_mit', nicht, 'empfohlen', empf,
+    'zusammen', zus);
   update public.offerten set portal_wahl = neu where id = p_offerte;
   perform intern.vermerke(o.kontakt_id, o.verkaufschance_id, null,
     'Offerte ' || o.nummer || ': Auswahl im Kundenportal freigeschaltet (' || jsonb_array_length(opt) || ' Optionen)',
@@ -318,6 +355,8 @@ begin
   if not found or o.portal_wahl ->> 'fassung_id' is distinct from f.id::text then
     raise exception using errcode = 'P0001', message = 'portal.wahl_aus';
   end if;
+  -- Angenommen (auch im Portal bestellt) oder verloren: an der Auswahl gibt es nichts mehr zu wünschen.
+  if o.status in ('angenommen', 'verloren') then raise exception using errcode = 'P0001', message = 'portal.offerte_zu'; end if;
   wahl := o.portal_wahl;
   if char_length(coalesce(bem, '')) > 500 then raise exception using errcode = 'P0001', message = 'portal.anliegen_text'; end if;
   grund := intern.portal_wahl_pruefen(wahl, auswahl);

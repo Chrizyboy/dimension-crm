@@ -266,6 +266,12 @@ sein dass er sachen auswählt die nicht zusammen gehen». Woher die Auswahl komm
   (mindestens eine der genannten Komponenten) und «geht nicht zusammen mit» (Paar), dazu «empfehlen». Gespeichert in
   `offerten.portal_wahl`, nur über `offerte_portal_wahl_setzen`. Regeln, mit denen sich etwas gar nie wählen liesse
   (Kreis, etwas brauchen, womit es nicht zusammengeht), lehnt die Datenbank ab (`wahl.nie_waehlbar`).
+- **Varianten derselben Art** (zwei Speicher, zwei Wechselrichter, zwei Modul-Typen, zwei Unterkonstruktionen, erkannt
+  am `typ` der Stückliste, `intern.portal_gleiche_art`) schliessen sich von selbst aus, auch wenn der Berater nichts
+  ankreuzt: die Datenbank setzt das Paar beim Freischalten in «geht nicht zusammen mit». Beide zusammen gibt es nur,
+  wenn der Berater das Paar ausdrücklich erlaubt (`portal_wahl.zusammen`, in der App: Häkchen wegnehmen, darunter
+  steht «Von dir erlaubt»). Anlass: Chris las im CRM die Regel-Häkchen als Auswahl von 10 und 15 kWh (31.12.2026);
+  seither sind die Überschriften der Häkchen ganze Sätze und die Zusammenfassung beginnt mit «Regel:».
 - **Freischalten** gilt für genau die Fassung, die der Kunde gerade sieht (`portal_wahl.fassung_id`). Ohne
   Freischalten zeigt das Portal die Offerte wie bisher, nur als Dokument. Neue Fassung mit denselben Komponenten und
   Preisen: die Auswahl gilt weiter. Hat sich etwas geändert: aus, bis der Berater neu freischaltet (Trigger

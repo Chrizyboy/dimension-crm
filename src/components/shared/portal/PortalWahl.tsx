@@ -9,6 +9,7 @@ import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import {
+  geltendeRegeln,
   ladePortalWahl,
   portalWahlAus,
   portalWahlFreischalten,
@@ -41,11 +42,7 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
   }
   const stand = wahl.data
   if (!stand || stand.optionen.length === 0) return null
-  const regeln: WahlRegeln = entwurf ?? {
-    braucht: stand.braucht,
-    nicht_mit: stand.nicht_mit,
-    empfohlen: stand.empfohlen,
-  }
+  const regeln: WahlRegeln = entwurf ?? geltendeRegeln(stand)
 
   /** Führt eine Aktion aus und zeigt Fehler der Datenbank in einfachen Worten. */
   async function aus(aktion: () => Promise<Wahl>, meldung: string) {
@@ -72,14 +69,26 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
     setEntwurf({ ...regeln, empfohlen: an ? [...liste, k] : liste })
   }
 
+  /** Zwei Varianten derselben Art zusammen zu erlauben, ist ein ausdrücklicher Entscheid: er wird mitgespeichert. */
+  const setzeNichtMit = (a: string, b: string, an: boolean) => {
+    const gleicheArt = schliesstAus(stand.gleiche_art ?? [], a, b)
+    setEntwurf({
+      ...regeln,
+      nicht_mit: setzePaar(regeln.nicht_mit, a, b, an),
+      zusammen: gleicheArt ? setzePaar(regeln.zusammen, a, b, !an) : regeln.zusammen,
+    })
+  }
+
   /** Was für eine Komponente schon gilt, als kurze Sätze unter ihrem Namen. */
   const kurz = (k: string) => {
     // In der Reihenfolge der Offerte, nicht in der des Ankreuzens.
     const nur = stand.optionen.filter((x) => (regeln.braucht[k] ?? []).includes(x.k)).map((x) => x.name)
     const nicht = stand.optionen.filter((x) => x.k !== k && schliesstAus(regeln.nicht_mit, k, x.k)).map((x) => x.name)
+    const erlaubt = stand.optionen.filter((x) => x.k !== k && schliesstAus(regeln.zusammen, k, x.k)).map((x) => x.name)
     return [
       ...(nur.length ? [t('portalWahl.brauchtKurz', { liste: nur.join(t('portalWahl.oder')) })] : []),
       ...(nicht.length ? [t('portalWahl.nichtMitKurz', { liste: nicht.join(', ') })] : []),
+      ...(erlaubt.length ? [t('portalWahl.zusammenKurz', { liste: erlaubt.join(', ') })] : []),
     ]
   }
 
@@ -124,7 +133,8 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
                 </p>
               ))}
               {andere.length > 0 && (
-                // Zugeklappt, damit die schmale Spalte kurz bleibt; die Sätze darüber sagen, was schon gilt.
+                // Zugeklappt, damit die schmale Spalte kurz bleibt; die Sätze darüber sagen, was schon gilt. Die
+                // Überschriften sind ganze Sätze: ein Häkchen hier ist eine Regel, nie eine Auswahl (Chris 31.12.2026).
                 <details className="mt-2">
                   <summary className="cursor-pointer text-xs font-medium">{t('portalWahl.regeln')}</summary>
                   <fieldset className="mt-2">
@@ -152,7 +162,7 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
                           aria-label={t('portalWahl.nichtMitName', { a: o.name, b: x.name })}
                           checked={schliesstAus(regeln.nicht_mit, o.k, x.k)}
                           onCheckedChange={(an) => {
-                            setEntwurf({ ...regeln, nicht_mit: setzePaar(regeln.nicht_mit, o.k, x.k, an === true) })
+                            setzeNichtMit(o.k, x.k, an === true)
                           }}
                         />
                         <span className="min-w-0 break-words">{x.name}</span>

@@ -66,13 +66,14 @@ describe('PortalWahl', () => {
     )
     await userEvent.click(screen.getAllByRole('checkbox', { name: 'Dem Kunden empfehlen' })[0] as HTMLElement)
     // Was gilt, steht auch bei zugeklappten Regeln als Satz unter der Komponente.
-    expect(screen.getByText('Geht nur mit Batteriespeicher 10 kWh')).toBeInTheDocument()
+    expect(screen.getByText('Regel: nur zusammen mit Batteriespeicher 10 kWh')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
     await waitFor(() => {
       expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith('o1', {
         braucht: { kn: ['k10'] },
         nicht_mit: [],
         empfohlen: ['k10'],
+        zusammen: [],
       })
     })
     expect(await screen.findByText('Kunde kann wählen')).toBeInTheDocument()
@@ -92,6 +93,37 @@ describe('PortalWahl', () => {
     expect(
       screen.getByRole('checkbox', { name: 'Notstrom-Umschaltung geht nicht zusammen mit Batteriespeicher 10 kWh' }),
     ).toBeChecked()
+  })
+
+  it('zwei Speicher schliessen sich von selbst aus; zusammen gehen sie nur, wenn der Berater es ausdrücklich erlaubt', async () => {
+    dienst.ladePortalWahl.mockResolvedValue({
+      ...STAND,
+      optionen: [option('k10', 'Batteriespeicher 10 kWh', 690000), option('k15', 'Batteriespeicher 15 kWh', 960000)],
+      gleiche_art: [['k10', 'k15']],
+      zusammen: [],
+    })
+    dienst.portalWahlFreischalten.mockResolvedValue(STAND)
+    zeige()
+    // Niemand hat etwas angekreuzt, und doch gilt die Regel schon.
+    expect(await screen.findByText('Regel: nie zusammen mit Batteriespeicher 15 kWh')).toBeInTheDocument()
+    expect(
+      screen.getByRole('checkbox', { name: 'Batteriespeicher 15 kWh geht nicht zusammen mit Batteriespeicher 10 kWh' }),
+    ).toBeChecked()
+    await userEvent.click(
+      screen.getByRole('checkbox', { name: 'Batteriespeicher 10 kWh geht nicht zusammen mit Batteriespeicher 15 kWh' }),
+    )
+    expect(
+      screen.getByText('Von dir erlaubt: zusammen mit Batteriespeicher 15 kWh, obwohl es dieselbe Art ist'),
+    ).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
+    await waitFor(() => {
+      expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith('o1', {
+        braucht: {},
+        nicht_mit: [],
+        empfohlen: [],
+        zusammen: [['k10', 'k15']],
+      })
+    })
   })
 
   it('ohne freigegebene Offerte lässt sich nichts freischalten, und die Datenbank sagt, was an Regeln nicht geht', async () => {

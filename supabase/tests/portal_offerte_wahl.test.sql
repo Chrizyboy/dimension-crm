@@ -2,7 +2,7 @@
 -- Wählbar ist nur, was in der Eturnity-Offerte optional ist; was zusammengeht, prüft die Datenbank; die Auswahl ist
 -- ein Wunsch mit genau einer Aufgabe. Ausführen: npm run db:test
 begin;
-select plan(36);
+select plan(39);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -20,7 +20,7 @@ insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values
   ('00000000-0000-0000-0000-0000000098d1', '00000000-0000-0000-0000-0000000098c1', 'Wahlweg 3', '5630', 'Muri', 'halora');
 insert into public.offerten (id, nummer, kontakt_id, objekt_id, titel, status, betrag_rappen, verantwortlich_id, mandant, stueckliste) values
   ('00000000-0000-0000-0000-0000000098e1', 'T98-O1', '00000000-0000-0000-0000-0000000098c1',
-   '00000000-0000-0000-0000-0000000098d1', 'Solaranlage Probe', 'gesendet', 3000000, '00000000-0000-0000-0000-0000000098b2', 'halora',
+   '00000000-0000-0000-0000-0000000098d1', 'Solaranlage Probe', 'offeriert', 3000000, '00000000-0000-0000-0000-0000000098b2', 'halora',
    '[{"gruppe": "Solarstromanlage", "typ": "modul", "bezeichnung": "Solarmodul 450 W", "menge": 24, "einheit": "St.", "preis_rappen": 3000000, "optional": false},
      {"gruppe": "Speicher", "typ": "batterie", "bezeichnung": "Batteriespeicher 7 kWh", "menge": 1, "einheit": "St.", "preis_rappen": 520000, "optional": true},
      {"gruppe": "Speicher", "typ": "batterie", "bezeichnung": "Batteriespeicher 10 kWh", "menge": 1, "einheit": "St.", "preis_rappen": 690000, "optional": true},
@@ -79,6 +79,17 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000098a1", "role": "authenticated"}', true);
 insert into t values ('w1', public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000098e1', (select wert from t where name = 'regeln')));
 select ok((select (wert ->> 'aktiv')::boolean from t where name = 'w1'), 'Freigeschaltet gilt die Auswahl für die freigegebene Fassung');
+
+-- Zwei Speicher sind Varianten derselben Art: sie gehen nie zusammen, auch wenn der Berater nichts ankreuzt.
+select is((select jsonb_array_length(wert -> 'gleiche_art') from t where name = 'w0'), 1, 'Das CRM erkennt die zwei Speicher als Varianten derselben Art');
+select ok((select w -> 'nicht_mit' = jsonb_build_array(jsonb_build_array(least(a.wert #>> '{}', b.wert #>> '{}'), greatest(a.wert #>> '{}', b.wert #>> '{}')))
+             from public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000098e1', '{}') w, t a, t b where a.name = 'k7' and b.name = 'k10'),
+  'Freischalten ohne ein einziges Häkchen: die zwei Speicher schliessen sich trotzdem aus');
+select ok((select jsonb_array_length(w -> 'nicht_mit') = 0 and jsonb_array_length(w -> 'zusammen') = 1
+             from public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000098e1',
+               (select jsonb_build_object('zusammen', jsonb_build_array(jsonb_build_array(a.wert, b.wert))) from t a, t b where a.name = 'k10' and b.name = 'k7')) w),
+  'Nur wenn der Berater das Paar ausdrücklich erlaubt, darf der Kunde beide wählen');
+insert into t values ('w1b', public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000098e1', (select wert from t where name = 'regeln')));
 
 -- ---------- Im Portal ----------
 set local role service_role;
