@@ -14657,6 +14657,7 @@
     "abgeschlossen": "Signé",
     "unterzeichnetAm": "{{name}} : signé le {{datum}} ({{weg}})",
     "unterschriftOffen": "{{name}} : signature en attente",
+    "unterschriftVon": "Signature de {{name}}",
     "weg": {
       "portal": "dans le portail",
       "papier": "sur papier"

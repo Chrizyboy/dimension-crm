@@ -6,7 +6,7 @@ import { offerteTests } from './portalOfferte'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
 import { zugangTests } from './portalZugang'
-import { ATTRAPPE, EMAIL, anmelden, zustand } from './portalHilfen'
+import { ATTRAPPE, EMAIL, anmelden, unterschreibeVonHand, zustand } from './portalHilfen'
 
 // Kundenportal «Mein Halora» (Ordner portal/): Oberfläche und Portal-Server gegen die Attrappe der Edge Function
 // (portal/pruefung/attrappe.mjs, erfundene Daten). Die Regeln der Datenbank prüfen die pgTAP-Tests portal_*.
@@ -18,6 +18,9 @@ async function bisZumCode(page: Page) {
   await page.getByRole('link', { name: 'Werkvertrag ansehen und bestätigen' }).click()
   await page.getByLabel(/Ich habe den Werkvertrag/).check()
   await page.getByLabel(/Ich bin berechtigt/).check()
+  // Ohne Unterschrift von Hand bleibt der Knopf gesperrt.
+  await expect(page.getByRole('button', { name: 'Code anfordern' })).toBeDisabled()
+  await unterschreibeVonHand(page)
   await page.getByRole('button', { name: 'Code anfordern' }).click()
   await expect(page.getByLabel('Code (sechs Ziffern)')).toBeVisible()
 }
@@ -66,6 +69,13 @@ test.describe('Kundenportal am Handy', () => {
   }) => {
     await anmelden(page)
     await bisZumCode(page)
+    // Der Code gilt für genau diese Unterschrift: Sie steht jetzt fest. «Neu unterschreiben» beginnt von vorn.
+    await expect(page.getByText('Mit dieser Unterschrift haben Sie den Code angefordert.')).toBeVisible()
+    await page.getByRole('button', { name: 'Neu unterschreiben' }).click()
+    await expect(page.getByLabel('Code (sechs Ziffern)')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Code anfordern' })).toBeDisabled()
+    await unterschreibeVonHand(page)
+    await page.getByRole('button', { name: 'Code anfordern' }).click()
     const bestaetigen = page.getByRole('button', { name: 'Werkvertrag verbindlich bestätigen' })
     await expect(bestaetigen).toBeDisabled()
     await page.getByLabel('Code (sechs Ziffern)').fill('000000')
@@ -83,6 +93,8 @@ test.describe('Kundenportal am Handy', () => {
     // Nach dem Neuladen bleibt der Entscheid, und Start wie Unterlagen zeigen ihn.
     await page.reload()
     await expect(page.getByText('Sie haben diesen Werkvertrag bereits bestätigt.')).toBeVisible()
+    // Die eigene Unterschrift steht bei der Person, als Zeichnung.
+    await expect(page.getByRole('img', { name: 'Unterschrift von Hans Meier' })).toBeVisible()
     await page.getByRole('link', { name: 'Start' }).click()
     await expect(page.getByText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')).toBeVisible()
     await expect(page.getByRole('link', { name: /bestätigen/ })).toHaveCount(0)

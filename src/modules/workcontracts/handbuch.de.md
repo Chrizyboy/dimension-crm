@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -48,9 +48,10 @@ Der Abschnitt **Kundenportal** in der Vertrags-Akte erscheint erst, wenn das Por
 
 ### Unterschrift im Kundenportal (Halora)
 
-Ist die Unterschrift im Portal eingeschaltet, bestätigt der Kunde den freigegebenen Werkvertrag selbst: Er hakt zwei Erklärungen an, erhält einen Code per SMS und schliesst damit verbindlich ab.
+Ist die Unterschrift im Portal eingeschaltet, unterschreibt der Kunde den freigegebenen Werkvertrag selbst: Er hakt zwei Erklärungen an, unterschreibt von Hand mit dem Finger oder der Maus, erhält einen Code per SMS und schliesst damit verbindlich ab.
 
 - Im Abschnitt **Kundenportal** steht je Person **Unterschrift offen** oder **unterzeichnet am … (im Portal)**.
+- Neben dem Namen siehst du die Unterschrift, die der Kunde im Portal gezeichnet hat. Sie steht auch auf seiner **Bestätigung als PDF**.
 - Haben alle unterzeichnet, steht der Vertrag von selbst auf **Unterschrieben**, du bekommst eine Meldung in der Glocke.
 - Unterschreibt der Kunde lieber auf Papier, hältst du das wie bisher mit **Unterschrieben** fest. Im Portal steht dann «auf Papier».
 - Müssen zwei Personen unterschreiben (zum Beispiel ein Ehepaar), braucht jede einen eigenen Zugang zum Portal (Kundenakte, Abschnitt **Kundenportal**, **Personen**). Danach im Vertrag **Weitere Person unterschreibt** wählen und die Person eintragen. Mit dem Kreuz neben dem Namen nimmst du eine Person wieder heraus, solange sie nicht unterzeichnet hat.
@@ -101,6 +102,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf der Bestätigung als PDF.
 - 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.
 - 30.12.2026: Kundenportal (Halora, noch aus): Im Abschnitt **Kundenportal** der Vertrags-Akte trägst du mit **Weitere Person unterschreibt** eine zweite Person ein, die schon Zugang zum Gebäude hat. Der Vertrag gilt erst als unterschrieben, wenn alle Eingetragenen unterzeichnet haben.
 - 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, und sieht aus wie der Vertrag für Hünenberg: Halora-Briefblatt mit Schriftzug oben links, Kästen **Unternehmerin** und **Besteller**, nummerierte Abschnitte, Zahlungsplan als Tabelle, die AGB zweispaltig am Schluss. Der Kunde unterschreibt einmal und nimmt damit auch die AGB an. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die UID erscheint, sobald sie unter Einstellungen › **Firmen & Bank** eingetragen ist. Bei Dimension Solaire bleibt alles gleich.

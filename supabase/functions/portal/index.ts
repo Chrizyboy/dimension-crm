@@ -87,11 +87,13 @@ Deno.serve(async (req) => {
       )
     }
     if (a.art === 'unterschrift_code') {
-      // Schritt 2: beide Erklärungen sind angehakt, der Bestätigungscode geht über den zweiten Weg (SMS) hinaus.
+      // Schritt 2: beide Erklärungen sind angehakt, die Unterschrift von Hand ist gezeichnet, der Bestätigungscode
+      // geht über den zweiten Weg (SMS) hinaus.
       const auftrag = await dienst.rpc<UnterschriftAuftrag>('portal_unterschrift_code', {
         p_token: a.token,
         p_fassung: a.fassung,
         p_erklaerungen: { zustimmung: a.zustimmung, berechtigung: a.berechtigung },
+        p_zeichnung: a.zeichnung,
       })
       if (!auftrag.senden) return antwort(409, { ok: false, fehler: auftrag.grund ?? 'nicht_moeglich' })
       const sms = baueUnterschriftSms(auftrag)
@@ -202,6 +204,7 @@ Deno.serve(async (req) => {
     if (code === 'portal.beleg_fehlt') return antwort(404, { ok: false, fehler: 'beleg' })
     if (code === 'portal.frist_vorbei') return antwort(409, { ok: false, fehler: 'frist' })
     if (code === 'portal.erklaerung_fehlt') return antwort(400, { ok: false, fehler: 'erklaerung' })
+    if (code === 'portal.zeichnung_fehlt') return antwort(400, { ok: false, fehler: 'zeichnung' })
     if (code === 'portal.unterschrift_aus') return antwort(403, { ok: false, fehler: 'unterschrift_aus' })
     if (code === 'portal.nicht_berechtigt') return antwort(403, { ok: false, fehler: 'berechtigung' })
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })

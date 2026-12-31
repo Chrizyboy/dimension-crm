@@ -1,10 +1,11 @@
 -- Kundenportal Stufe 1 Teil 11 (Entscheid 0074): Beleg nach der Bestätigung des Werkvertrags.
 -- Ausführen: npm run db:test
 begin;
-select plan(14);
+select plan(15);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
+insert into t values ('zeichnung', '{"striche": [[40, 200, 120, 80, 200, 220, 300, 60, 380, 210, 470, 120], [500, 150, 620, 150, 700, 90, 760, 200]]}');
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000097a1', 'beleg-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -57,7 +58,8 @@ select throws_ok($$ select public.portal_beleg((select wert ->> 'token' from t w
 
 -- Peter bestätigt im Portal, Anna noch nicht.
 insert into t values ('c1', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
   (select (wert ->> 'id')::uuid from t where name = 'w1'), (select wert ->> 'code' from t where name = 'c1'));
 insert into t values ('b1', public.portal_beleg((select wert ->> 'token' from t where name = 'an'),
@@ -74,6 +76,12 @@ select ok((select jsonb_array_length(wert -> 'beleg' -> 'unterzeichner') = 2
                           where u @> '{"name": "Anna Probe", "funktion": "miteigentuemer", "ich": false}' and u -> 'am' = 'null'::jsonb)
              from t where name = 'b1'),
   'Er zeigt, wer bestätigt hat (Zeit, Weg, Kanal) und wer noch fehlt');
+select ok((select exists (select 1 from jsonb_array_elements(wert -> 'beleg' -> 'unterzeichner') u
+                          where u ->> 'name' = 'Peter Probe' and u -> 'zeichnung' = (select wert from t where name = 'zeichnung'))
+             and exists (select 1 from jsonb_array_elements(wert -> 'beleg' -> 'unterzeichner') u
+                          where u ->> 'name' = 'Anna Probe' and u -> 'zeichnung' = 'null'::jsonb)
+             from t where name = 'b1'),
+  'Die Unterschrift von Hand steht auf dem Beleg, bei wem sie schon gilt');
 select ok((select wert -> 'beleg' -> 'erklaerungen' ? 'zustimmung' and wert -> 'beleg' -> 'erklaerungen' ? 'berechtigung'
              and not wert::text like '%' || (select wert ->> 'code' from t where name = 'c1') || '%'
              and not wert::text like '%halora/b1.pdf%' from t where name = 'b1'),
@@ -93,7 +101,8 @@ select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 insert into t values ('code_a', public.portal_code_anfordern('halora', 'anna@portal-beleg.test'));
 insert into t values ('an_a', public.portal_anmelden('halora', 'anna@portal-beleg.test', (select wert ->> 'code' from t where name = 'code_a')));
 insert into t values ('c1a', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
-  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
   (select (wert ->> 'id')::uuid from t where name = 'w1'), (select wert ->> 'code' from t where name = 'c1a'));
 insert into t values ('b1a', public.portal_beleg((select wert ->> 'token' from t where name = 'an_a'),

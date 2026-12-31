@@ -20,6 +20,7 @@ const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
 const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
+  zeichnung: null,
   gesperrt: false,
   anliegen: [],
   uploads: [],
@@ -118,6 +119,7 @@ function grundSicht() {
           stand: fertig ? 'unterzeichnet' : 'offen',
           ich: fertig ? 'unterzeichnet' : 'offen',
           kann: !fertig,
+          zeichnung: true,
           unterzeichner: [
             {
               name: 'Hans Meier',
@@ -125,6 +127,7 @@ function grundSicht() {
               am: welt.unterzeichnet,
               weg: fertig ? 'portal' : null,
               ich: true,
+              zeichnung: fertig ? welt.zeichnung : null,
             },
           ],
           erklaerungen: {
@@ -200,6 +203,21 @@ export function antworte(schluessel, a) {
     if (a.fassung !== FASSUNG) return [404, { ok: false, fehler: 'dokument' }]
     if (a.zustimmung !== true || a.berechtigung !== true) return [400, { ok: false, fehler: 'erklaerung' }]
     if (welt.unterzeichnet) return [409, { ok: false, fehler: 'unterzeichnet' }]
+    // Wie die Datenbank: ohne Unterschrift von Hand (Striche aus ganzen Zahlen im Feld 1000 × 400) kein Code.
+    const striche = a.zeichnung?.striche
+    const ok =
+      Array.isArray(striche) &&
+      striche.length > 0 &&
+      striche.every(
+        (s) =>
+          Array.isArray(s) &&
+          s.length >= 4 &&
+          s.length % 2 === 0 &&
+          s.every((n, i) => Number.isInteger(n) && n >= 0 && n <= (i % 2 ? 400 : 1000)),
+      ) &&
+      striche.reduce((n, s) => n + s.length / 2, 0) >= 8
+    if (!ok) return [400, { ok: false, fehler: 'zeichnung' }]
+    welt.zeichnung = { striche }
     welt.codeAngefordert = true
     return [200, { ok: true, kanal: 'sms', an: '••• •• 45 67', gueltig_min: 10 }]
   }

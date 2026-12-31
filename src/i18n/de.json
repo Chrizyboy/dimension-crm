@@ -14657,6 +14657,7 @@
     "abgeschlossen": "Unterzeichnet",
     "unterzeichnetAm": "{{name}}: unterzeichnet am {{datum}} ({{weg}})",
     "unterschriftOffen": "{{name}}: Unterschrift offen",
+    "unterschriftVon": "Unterschrift von {{name}}",
     "weg": {
       "portal": "im Portal",
       "papier": "auf Papier"

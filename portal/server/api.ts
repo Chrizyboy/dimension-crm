@@ -22,7 +22,7 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/unterschrift-code': {
     aktion: 'unterschrift_code',
     sitzung: true,
-    felder: ['fassung', 'zustimmung', 'berechtigung'],
+    felder: ['fassung', 'zustimmung', 'berechtigung', 'zeichnung'],
   },
   '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
   // Frage, Nachricht, Störung oder Mangel. «id» kommt vom Gerät, damit eine Wiederholung nichts doppelt anlegt.

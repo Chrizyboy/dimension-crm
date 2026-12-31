@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-import { anmelden, zustand } from './portalHilfen'
+import { anmelden, unterschreibeVonHand, zustand } from './portalHilfen'
 
 // Kundenportal: Beleg nach der Bestätigung des Werkvertrags («Bestätigung als PDF»). Wird von portal.spec.ts
 // aufgerufen (gleiche Attrappe, nacheinander).
@@ -26,6 +26,7 @@ export function belegTests() {
 
       await page.getByLabel(/Ich habe den Werkvertrag/).check()
       await page.getByLabel(/Ich bin berechtigt/).check()
+      await unterschreibeVonHand(page)
       await page.getByRole('button', { name: 'Code anfordern' }).click()
       await page.getByLabel('Code (sechs Ziffern)').fill('654321')
       await page.getByRole('button', { name: 'Werkvertrag verbindlich bestätigen' }).click()

@@ -63,6 +63,7 @@ describe('portalAnfrage', () => {
       fassung,
       zustimmung: true,
       berechtigung: false,
+      zeichnung: null,
     })
     expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '123 456' })).toEqual({
       art: 'unterschreiben',
@@ -74,6 +75,26 @@ describe('portalAnfrage', () => {
       art: 'fehler',
       fehler: 'code',
     })
+  })
+
+  it('lässt als Unterschrift von Hand nur Striche aus ganzen Zahlen im Feld durch', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000ab'
+    const striche = [
+      [40, 200, 120, 80, 200, 220, 300, 60, 380, 210],
+      [500, 150, 620, 150, 700, 90],
+    ]
+    const mit = (zeichnung: unknown) =>
+      portalAnfrage({ aktion: 'unterschrift_code', token, fassung, zustimmung: true, berechtigung: true, zeichnung })
+    expect(mit({ striche, bild: 'data:image/png;base64,AAAA' })).toMatchObject({ zeichnung: { striche } })
+    // Ein Punkt, eine Zahl ausserhalb des Felds, Kommazahlen, Text oder ein Bild sind keine Unterschrift.
+    expect(mit({ striche: [[10, 10, 20, 20]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 1001, 10]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 10, 401]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map((n) => n + 0.5)] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map(String)] })).toMatchObject({ zeichnung: null })
+    expect(mit('data:image/png;base64,AAAA')).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: Array.from({ length: 121 }, () => [0, 0, 1, 1]) })).toMatchObject({ zeichnung: null })
   })
 
   it('baut die SMS nur für eine Schweizer Handynummer und nur mit dem Code im Text', () => {

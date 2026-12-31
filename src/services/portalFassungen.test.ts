@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { gueltigeFassung, istPdf, sha256Hex, type PortalFassung } from './portalFassungen'
+import { gueltigeFassung, istPdf, sha256Hex, zeichnungWege, type PortalFassung } from './portalFassungen'
 
 function fassung(n: number, zurueck: string | null): PortalFassung {
   return {
@@ -16,6 +16,22 @@ function fassung(n: number, zurueck: string | null): PortalFassung {
 }
 
 describe('Fassungen fürs Kundenportal', () => {
+  it('macht aus der Unterschrift von Hand Linien, und aus allem anderen nichts', () => {
+    expect(zeichnungWege({ striche: [[40, 200, 120, 80, 200, 220, 300, 60]] })).toEqual([
+      'M40 200 Q120 80 160 150 Q200 220 250 140 L300 60',
+    ])
+    expect(
+      zeichnungWege({
+        striche: [
+          [0, 0, 10, 10],
+          [5, 5, 9, 9],
+        ],
+      }),
+    ).toHaveLength(2)
+    for (const nichts of [null, undefined, 'x', {}, { striche: [[1, 2]] }, { striche: [['<svg>', 0, 1, 1]] }])
+      expect(zeichnungWege(nichts)).toEqual([])
+  })
+
   it('erkennt ein PDF am Anfang der Datei, nicht am Namen', () => {
     expect(istPdf(new TextEncoder().encode('%PDF-1.7 …').buffer)).toBe(true)
     expect(istPdf(new TextEncoder().encode('<html>').buffer)).toBe(false)

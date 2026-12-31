@@ -1,8 +1,8 @@
 import { PDFDocument } from 'pdf-lib'
 import { describe, expect, it } from 'vitest'
 import { behandleApi } from './api.ts'
-import { baueBeleg, druckbar, umbrechen } from './beleg.ts'
-import { belegInhalt, schweizerZeit, type Beleg } from './belegText.ts'
+import { baueBeleg, druckbar, strichWeg, umbrechen } from './beleg.ts'
+import { belegInhalt, leseStriche, schweizerZeit, type Beleg } from './belegText.ts'
 import type { Abruf, Umgebung } from './edge.ts'
 import { COOKIE } from './kopf.ts'
 
@@ -95,6 +95,35 @@ describe('Beleg als PDF', () => {
   it('ersetzt Zeichen, die die Schrift nicht kennt, statt zu scheitern', () => {
     const kann = (z: string) => z.charCodeAt(0) < 256
     expect(druckbar('Kovačević\u202fZoë  →', kann)).toBe('Kovacevic Zoë ?')
+  })
+
+  it('zeigt die Unterschrift von Hand nur, wenn es wirklich Striche im Feld sind', async () => {
+    const striche = [
+      [40, 200, 120, 80, 200, 220, 300, 60],
+      [500, 150, 620, 150],
+    ]
+    const mit = { ...BELEG, unterzeichner: [{ ...HANS, zeichnung: { striche } }] }
+    expect(belegInhalt(mit).abschnitte[1]?.zeilen).toEqual([
+      {
+        name: 'Hans Meier (Eigentümer)',
+        text: 'am 15.01.2027 um 14:32 Uhr im Kundenportal von Hand unterschrieben und mit einem Code per SMS bestätigt',
+        striche,
+      },
+    ])
+    expect(strichWeg(striche[0] ?? [])).toBe('M40 200 Q120 80 160 150 Q200 220 250 140 L300 60')
+    // Text, Kommazahlen, Werte ausserhalb des Felds oder ein einzelner Punkt sind keine Unterschrift.
+    for (const falsch of [null, {}, { striche: 'x' }, { striche: [[1, 2]] }, { striche: [[1, 2, 3.5, 4]] }])
+      expect(leseStriche(falsch)).toEqual([])
+    expect(leseStriche({ striche: [[0, 0, 1001, 10]] })).toEqual([])
+    expect(leseStriche({ striche: [[0, 0, 10, 401]] })).toEqual([])
+    expect(leseStriche({ striche: [['<script>', 0, 10, 10]] })).toEqual([])
+    // Mit Unterschrift bleibt es eine Seite, und die Datei ist grösser als ohne.
+    const pdf = await baueBeleg(mit)
+    expect((await PDFDocument.load(pdf)).getPageCount()).toBe(1)
+    expect(pdf.length).toBeGreaterThan((await baueBeleg({ ...BELEG, unterzeichner: [HANS] })).length)
+    // Auf Papier unterschrieben: keine Zeichnung auf dem Beleg, auch wenn eine mitkäme.
+    const papier = { ...BELEG, unterzeichner: [{ ...HANS, weg: 'papier', zeichnung: { striche } }] }
+    expect(belegInhalt(papier).abschnitte[1]?.zeilen[0]).not.toHaveProperty('striche')
   })
 
   it('bricht nach Breite um und teilt überlange Wörter', () => {

@@ -112,6 +112,14 @@ darin unterschreibt.
   nicht zurückziehen oder ersetzen (`fassung.unterzeichnet`).
 - Der Bestätigungscode geht wie der Anmeldecode sofort hinaus (SMS über ASPSMS, sonst Mail), ohne Ausgangskorb, und
   wird bei einem Fehler nie von selbst nochmals gesendet.
+- **Unterschrift von Hand** (Migration `…_portal_unterschrift_zeichnung`, Entscheid 0078, Schalter
+  `einstellungen.portal.unterschrift.zeichnung`, Standard an): Vor dem Code unterschreibt die Person im Feld auf der
+  Seite, mit Finger, Stift oder Maus (`portal/oeffentlich/unterschriftFeld.js`). Gespeichert sind nur die Striche als
+  ganze Zahlen im Feld 1000 × 400 (`portal_unterschriften.zeichnung`), nie ein Bild; Seite, Edge Function
+  (`_shared/portal_zeichnung.ts`) und Datenbank (`intern.portal_zeichnung_ok`) prüfen dasselbe. Ohne gültige Zeichnung
+  gibt es keinen Code (`portal.zeichnung_fehlt`). Der Code gilt für genau die Unterschrift, mit der er angefordert
+  wurde; «Neu unterschreiben» beginnt von vorn. Die Zeichnung sieht nur die Person selbst (Kundensicht), der Beleg
+  zeigt sie je Person, das CRM neben dem Namen (`Unterzeichner.tsx`). Auf dem Papierweg gibt es keine Zeichnung.
 
 - **Beleg** (`portal_beleg`, Migration `…_portal_beleg`): Sobald mindestens eine Person bestätigt hat, bietet die
   Seite des Werkvertrags «Bestätigung als PDF» an (`GET /api/beleg.pdf?f=<Fassung>`, nur mit Sitzung). Die Datenbank

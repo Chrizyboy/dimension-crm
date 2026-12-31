@@ -11931,6 +11931,7 @@ export type Database = {
           status: string
           unterzeichnet_am: string | null
           weg: string | null
+          zeichnung: Json | null
           zugang_id: string | null
         }
         ComputedFields: never
@@ -11954,6 +11955,7 @@ export type Database = {
           status?: string
           unterzeichnet_am?: string | null
           weg?: string | null
+          zeichnung?: Json | null
           zugang_id?: string | null
         }
         Update: {
@@ -11976,6 +11978,7 @@ export type Database = {
           status?: string
           unterzeichnet_am?: string | null
           weg?: string | null
+          zeichnung?: Json | null
           zugang_id?: string | null
         }
         Relationships: [
@@ -23722,7 +23725,10 @@ export type Database = {
         Returns: Json
       }
       portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
-      portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterschrift_code: {
+        Args: { p_erklaerungen: Json; p_fassung: string; p_token: string; p_zeichnung?: Json }
+        Returns: Json
+      }
       portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
       portal_unterzeichner_setzen: {
         Args: { p_fassung: string; p_funktion?: string; p_zugang: string }

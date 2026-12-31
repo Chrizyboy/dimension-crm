@@ -4,6 +4,7 @@
 import { terminAnfrage, type TerminAnfrage } from './portal_termin.ts'
 import { uploadAnfrage, type UploadAnfrage } from './portal_upload.ts'
 import { wahlAnfrage, type WahlAnfrage } from './portal_wahl.ts'
+import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
 
 /** Was das Portal will. */
 export type PortalAnfrage =
@@ -15,7 +16,14 @@ export type PortalAnfrage =
   | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'beleg'; token: string; fassung: string }
-  | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
+  | {
+      art: 'unterschrift_code'
+      token: string
+      fassung: string
+      zustimmung: boolean
+      berechtigung: boolean
+      zeichnung: Zeichnung | null
+    }
   | { art: 'unterschreiben'; token: string; fassung: string; code: string }
   | {
       art: 'anliegen'
@@ -85,6 +93,8 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
         fassung,
         zustimmung: o.zustimmung === true,
         berechtigung: o.berechtigung === true,
+        // Die Unterschrift von Hand: nur Striche. Ob sie verlangt ist, entscheidet die Datenbank.
+        zeichnung: leseZeichnung(o.zeichnung),
       }
     }
     const code = text(o.code).replace(/[\s-]/g, '')

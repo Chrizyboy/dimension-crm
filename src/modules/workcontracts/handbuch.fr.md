@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -48,9 +48,10 @@ La section **Portail client** du dossier de contrat n’apparaît que lorsque le
 
 ### Signature dans le portail client (Halora)
 
-Si la signature dans le portail est activée, le client confirme lui-même le contrat validé : il coche deux déclarations, reçoit un code par SMS et conclut ainsi de manière ferme.
+Si la signature dans le portail est activée, le client signe lui-même le contrat validé : il coche deux déclarations, signe à la main avec le doigt ou la souris, reçoit un code par SMS et conclut ainsi de manière ferme.
 
 - Dans la section **Portail client**, chaque personne est marquée **signature en attente** ou **signé le … (dans le portail)**.
+- À côté du nom, tu vois la signature que le client a tracée dans le portail. Elle figure aussi sur sa **confirmation en PDF**.
 - Quand tout le monde a signé, le contrat passe automatiquement à **Signé**, tu reçois un message dans la cloche.
 - Si le client préfère signer sur papier, tu le notes comme d’habitude avec **Signé**. Le portail indique alors « sur papier ».
 - Si deux personnes doivent signer (par exemple un couple), chacune a besoin de son propre accès au portail (fiche client, section **Portail client**, **Personnes**). Choisis ensuite dans le contrat **Une autre personne signe** et inscris la personne. La croix à côté du nom retire une personne tant qu’elle n’a pas signé.
@@ -101,6 +102,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la confirmation en PDF.
 - 30.12.2026 : CG dans le mandat Halora : le chiffre 12.3 indique désormais **5 ans de garantie pour les défauts dès la réception** et renvoie au chiffre 15. Rien ne change pour Dimension Solaire.
 - 30.12.2026 : Portail client (Halora, encore désactivé) : dans la section **Portail client** du dossier de contrat, **Une autre personne signe** inscrit une deuxième personne qui a déjà accès au bâtiment. Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.
 - 30.12.2026 : Dans le mandat Halora, le contrat d’entreprise est établi au nom de **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, et ressemble au contrat de Hünenberg : papier à en-tête Halora avec le logo en haut à gauche, encadrés **Entrepreneur** et **Maître d’ouvrage**, sections numérotées, plan de paiement en tableau, CG sur deux colonnes à la fin. Le client signe une seule fois et accepte ainsi aussi les CG. Chris Rosenberg signe ; la personne qui envoie le contrat avec sa propre signature enregistrée (par exemple Andreas Meyer) signe elle-même. L’IDE apparaît dès qu’il est saisi sous Réglages › **Sociétés et banque**. Rien ne change pour Dimension Solaire.

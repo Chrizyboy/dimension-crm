@@ -1,4 +1,5 @@
-// Werkvertrag im Portal verbindlich bestätigen: lesen, zwei Erklärungen anhaken, Code anfordern, Code eingeben.
+// Werkvertrag im Portal verbindlich unterschreiben: lesen, zwei Erklärungen anhaken, von Hand unterschreiben,
+// Code anfordern, Code eingeben.
 // Die Regeln (wer darf, Frist, einmal gültiger Code, genau ein Abschluss) stehen in der Datenbank. Die Seite zeigt
 // nur, was die Datenbank sagt, und sperrt jeden Knopf, solange seine Anfrage läuft.
 
@@ -6,9 +7,18 @@ import { ruf } from './api.js'
 import { h, karte, marke, tagKurz, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
+import { istUnterschrift, unterschriftBild, unterschriftFeld } from './unterschriftFeld.js'
 
 /** Wo die Person im Ablauf steht. Gilt für eine Fassung; bei einer anderen beginnt der Ablauf neu. */
-const lage = { fassung: '', zustimmung: false, berechtigung: false, gesendet: null, meldung: '', fertig: '' }
+const lage = {
+  fassung: '',
+  zustimmung: false,
+  berechtigung: false,
+  striche: [],
+  gesendet: null,
+  meldung: '',
+  fertig: '',
+}
 
 /** Liste der Personen, die bestätigen müssen, mit ihrem Stand. */
 function personen(t, liste) {
@@ -24,6 +34,7 @@ function personen(t, liste) {
           { klasse: 'zeile-text' },
           h('strong', null, u.ich ? `${u.name} (${t.sie})` : u.name),
           u.funktion ? h('small', null, u.funktion) : null,
+          unterschriftBild(u.zeichnung, fuelle(t.bildVon, { name: u.name })),
         ),
         u.am
           ? marke(u.weg === 'papier' ? t.papier : fuelle(t.am, { tag: tagKurz(u.am) }), 'gut')
@@ -53,6 +64,7 @@ export function zeigeVertrag(ctx, id) {
       fassung: id,
       zustimmung: false,
       berechtigung: false,
+      striche: [],
       gesendet: null,
       meldung: '',
       fertig: '',
@@ -90,21 +102,53 @@ export function zeigeVertrag(ctx, id) {
   }
 
   const erklaeren = () => {
-    const knopf = h(
-      'button',
-      { klasse: 'knopf haupt voll', disabled: !(lage.zustimmung && lage.berechtigung) },
-      t.anfordern,
-    )
+    // Von Hand unterschrieben wird nur, wenn die Datenbank es verlangt (Schalter der Firma).
+    const vonHand = u.zeichnung === true
+    const bereit = () => lage.zustimmung && lage.berechtigung && (!vonHand || istUnterschrift(lage.striche))
+    const knopf = h('button', { klasse: 'knopf haupt voll', disabled: !bereit() }, t.anfordern)
     const haken = (name) => {
       const feld = h('input', { type: 'checkbox', id: `f-${name}`, checked: lage[name] })
       feld.addEventListener('change', () => {
         lage[name] = feld.checked
-        knopf.disabled = !(lage.zustimmung && lage.berechtigung)
+        knopf.disabled = !bereit()
       })
       return h('label', { klasse: 'haken', for: `f-${name}` }, feld, h('span', null, u.erklaerungen?.[name] ?? ''))
     }
+    // Ist der Code unterwegs, steht die Unterschrift fest: Der Code gilt genau für sie. Ändern heisst neu anfordern.
+    const neu = h('button', { type: 'button', klasse: 'textlink' }, t.unterschriftAendern)
+    neu.addEventListener('click', () => {
+      Object.assign(lage, { striche: [], gesendet: null, meldung: '' })
+      zeichneKiste()
+    })
+    const unterschrift = !vonHand
+      ? null
+      : lage.gesendet
+        ? h(
+            'div',
+            { klasse: 'feld' },
+            h('span', { klasse: 'feldname' }, t.unterschrift),
+            h(
+              'div',
+              { klasse: 'unterschrift-rahmen fest' },
+              unterschriftBild({ striche: lage.striche }, t.unterschrift),
+            ),
+            h('div', { klasse: 'unterschrift-fuss' }, h('span', { klasse: 'leise' }, t.unterschriftFest), neu),
+          )
+        : h(
+            'div',
+            { klasse: 'feld' },
+            h('span', { klasse: 'feldname' }, t.unterschrift),
+            unterschriftFeld(
+              { feld: t.unterschriftFeld, hinweis: t.unterschriftHinweis, loeschen: t.unterschriftNeu },
+              lage.striche,
+              (striche) => {
+                lage.striche = striche
+                knopf.disabled = !bereit()
+              },
+            ),
+          )
     return karte(
-      t.schritt2,
+      vonHand ? t.schritt2Hand : t.schritt2,
       null,
       h(
         'form',
@@ -112,9 +156,14 @@ export function zeigeVertrag(ctx, id) {
           novalidate: true,
           onsubmit: (e) => {
             e.preventDefault()
-            if (!(lage.zustimmung && lage.berechtigung)) return
+            if (!bereit()) return
             void waehrend(knopf, async () => {
-              const r = await ruf('unterschrift-code', { fassung: d.id, zustimmung: true, berechtigung: true })
+              const r = await ruf('unterschrift-code', {
+                fassung: d.id,
+                zustimmung: true,
+                berechtigung: true,
+                ...(vonHand ? { zeichnung: { striche: lage.striche } } : {}),
+              })
               if (r.status === 401) return ctx.abgelaufen()
               if (r.status === 200) Object.assign(lage, { gesendet: r.daten, meldung: '' })
               else lage.meldung = t.gruende[r.daten.fehler] ?? ctx.fehlerText(r)
@@ -125,6 +174,7 @@ export function zeigeVertrag(ctx, id) {
         },
         haken('zustimmung'),
         haken('berechtigung'),
+        unterschrift,
         knopf,
       ),
       h('p', { klasse: 'leise oben' }, t.papierweg),

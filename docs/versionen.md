@@ -10,6 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.
 - Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke. Bestellt ist damit nichts: verbindlich wird erst die angepasste Offerte.
+- Werkverträge (Halora, Unterschrift im Kundenportal, noch aus): Der Kunde unterschreibt den Werkvertrag von Hand mit dem Finger oder der Maus und bestätigt mit einem Code per SMS. Die Unterschrift siehst du in der Vertrags-Akte neben dem Namen, der Kunde auf seiner Bestätigung als PDF.
 
 ## 1.3.57
 

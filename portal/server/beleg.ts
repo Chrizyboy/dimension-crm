@@ -1,9 +1,9 @@
 // Beleg als PDF («Bestätigung zu Ihrem Werkvertrag»). Der Server zeichnet ihn bei jedem Abruf neu aus den Tatsachen
 // der Datenbank, immer gleich: Es gibt keine zweite Ablage, die von der Tabelle abweichen könnte.
 
-import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
+import { LineCapStyle, PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'
 
-import { belegInhalt, type Beleg } from './belegText.ts'
+import { belegInhalt, ZEICHNUNG_FELD, type Beleg } from './belegText.ts'
 import { rufeEdge, type Abruf, type Umgebung } from './edge.ts'
 import { json, leseSitzung, loescheSitzung, SICHERHEIT } from './kopf.ts'
 import { LOGO_PFAD, LOGO_RING } from './logo.ts'
@@ -66,6 +66,18 @@ function logo(seite: PDFPage, x: number, oben: number, breite: number): void {
   seite.drawCircle({ ...mitte, size: LOGO_RING.punkt * m, color: GOLD })
 }
 
+/** Breite der Unterschrift auf dem Beleg, in Punkten. Die Höhe folgt aus dem Feld (5 : 2). */
+const UNTERSCHRIFT_BREITE = 170
+
+/** Ein Strich als SVG-Weg: weich durch die Mitten zwischen den Punkten, wie ihn die Seite beim Zeichnen zeigt. */
+export function strichWeg(s: number[]): string {
+  const p = (i: number) => s[i] ?? 0
+  let d = `M${p(0)} ${p(1)}`
+  for (let i = 2; i < s.length - 2; i += 2)
+    d += ` Q${p(i)} ${p(i + 1)} ${(p(i) + p(i + 2)) / 2} ${(p(i + 1) + p(i + 3)) / 2}`
+  return `${d} L${p(s.length - 2)} ${p(s.length - 1)}`
+}
+
 /**
  * Baut den Beleg als PDF (eine Seite A4). Gleiche Tatsachen ergeben dieselbe Datei.
  * @param b Antwort von `portal_beleg`
@@ -124,6 +136,28 @@ export async function baueBeleg(b: Beleg): Promise<Uint8Array> {
     for (const z of a.zeilen) {
       if (z.name) absatz(z.name, { schrift: fett })
       absatz(z.text, { farbe: z.name ? LEISE : TINTE })
+      if (z.striche?.length) {
+        // Die Unterschrift von Hand, als Linien (kein Bild): in jeder Grösse scharf. drawSvgPath zählt y nach unten.
+        const m = UNTERSCHRIFT_BREITE / ZEICHNUNG_FELD.breite
+        const hoehe = ZEICHNUNG_FELD.hoehe * m
+        const oben = y + 6
+        for (const s of z.striche)
+          seite.drawSvgPath(strichWeg(s), {
+            x: SEITE.rand,
+            y: oben,
+            scale: m,
+            borderColor: TINTE,
+            borderWidth: 0.9 / m,
+            borderLineCap: LineCapStyle.Round,
+          })
+        seite.drawLine({
+          start: { x: SEITE.rand, y: oben - hoehe - 2 },
+          end: { x: SEITE.rand + UNTERSCHRIFT_BREITE, y: oben - hoehe - 2 },
+          thickness: 0.5,
+          color: LINIE,
+        })
+        y = oben - hoehe - 12
+      }
       y -= 5
     }
   }
