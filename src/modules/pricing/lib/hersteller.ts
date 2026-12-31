@@ -22,6 +22,9 @@ const STANDARD = [
   'alpha innotec',
   // Nachtrag Chris 31.12.2026: Kibernetik bei den Wärmepumpen ebenfalls Standard (3S war schon dabei).
   'kibernetik',
+  // Klimaanlagen (Chris 31.12.2026): Mitsubishi Electric, Daikin, Kibernetik.
+  'mitsubishi',
+  'daikin',
 ]
 const MOEGLICH = [
   'solitek',
