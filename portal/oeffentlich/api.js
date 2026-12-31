@@ -47,3 +47,29 @@ export async function sendeDatei(datei, angaben) {
     return { status: 0, daten: { ok: false, fehler: 'verbindung' } }
   }
 }
+
+/**
+ * Öffnet eine Datei im selben Fenster (so blockiert kein Browser ein neues Fenster). Der Server gibt nur einen Link,
+ * der nach einer Minute erlischt.
+ * @param {any} ctx
+ * @param {string} weg Weg der Schnittstelle, «dokument» oder «rechnung»
+ * @param {Record<string, unknown>} koerper
+ * @param {string} nichtDa Satz, wenn es die Datei nicht (mehr) gibt
+ * @returns {Promise<string>} Fehlertext oder leer
+ */
+export async function oeffneDatei(ctx, weg, koerper, nichtDa) {
+  const r = await ruf(weg, koerper)
+  if (r.status === 401) return (ctx.abgelaufen(), '')
+  if (r.status === 404) return nichtDa
+  if (r.status !== 200 || typeof r.daten.url !== 'string') return ctx.fehlerText(r)
+  let adr
+  try {
+    adr = new URL(r.daten.url)
+  } catch {
+    return ctx.fehlerText(r)
+  }
+  // Nur Web-Adressen: nie ein Skript oder eine andere Art von Link ausführen.
+  if (adr.protocol !== 'https:' && adr.protocol !== 'http:') return ctx.fehlerText(r)
+  location.assign(adr.href)
+  return ''
+}

@@ -17,6 +17,7 @@ export type PortalAnfrage =
   | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'beleg'; token: string; fassung: string }
+  | { art: 'rechnung'; token: string; rechnung: string }
   | {
       art: 'unterschrift_code'
       token: string
@@ -74,6 +75,14 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
     if (o.sprache !== 'de' && o.sprache !== 'fr') return { art: 'fehler', fehler: 'sprache' }
     return { art: 'sprache', token, sprache: o.sprache }
+  }
+  if (o.aktion === 'rechnung') {
+    // Das abgelegte PDF einer Rechnung. Ob die Person sie sehen darf, prüft die Datenbank.
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    const rechnung = text(o.rechnung).toLowerCase()
+    if (!UUID.test(rechnung)) return { art: 'fehler', fehler: 'dokument' }
+    return { art: 'rechnung', token, rechnung }
   }
   if (
     o.aktion === 'dokument' ||

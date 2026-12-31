@@ -79,6 +79,14 @@ Deno.serve(async (req) => {
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('portal', d.pfad, 60) })
     }
+    if (a.art === 'rechnung') {
+      // Wie beim Dokument: nur ein Link, der nach einer Minute erlischt. Rechnungen liegen im Speicher «dokumente».
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_rechnung_datei', {
+        p_token: a.token,
+        p_rechnung: a.rechnung,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
     if (a.art === 'beleg') {
       // Nur die Tatsachen der Bestätigung. Das PDF zeichnet der Portal-Server daraus, jedes Mal gleich.
       return antwort(

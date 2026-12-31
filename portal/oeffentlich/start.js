@@ -33,7 +33,7 @@ function stationen(t, station) {
 }
 
 /** Rückmeldetag: wann wir uns sehen oder melden. Ist der zugesagte Tag vorbei, sagt die Seite das ehrlich. */
-function rueckmeldung(t, r, sprache) {
+export function rueckmeldung(t, r, sprache) {
   if (!r?.am) return null
   const tag = tagLang(r.am, sprache)
   if (r.ueberfaellig)
@@ -61,6 +61,9 @@ function schritt(ctx, v, dokumente) {
       ? h('a', { klasse: 'knopf haupt voll', href: `#offerte/${w.fassung_id}` }, zeichen('regler'), ctx.t.offerte.start)
       : h('a', { klasse: 'knopf haupt voll', href: '#unterlagen' }, zeichen('datei'), t.offerte)
   }
+  // Läuft das Projekt, führt der Knopf zum Weg mit den Meilensteinen.
+  if ((ctx.sicht.projekte ?? []).some((p) => p.id === v.id))
+    return h('a', { klasse: 'knopf voll', href: '#projekt' }, zeichen('fahne'), ctx.t.projekt.ansehen)
   if (v.phase !== 'vertrag_bereit') return null
   const wv = dokumente.find((d) => d.art === 'werkvertrag' && d.unterschrift?.kann)
   return wv

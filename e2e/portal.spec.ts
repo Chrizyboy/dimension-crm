@@ -3,6 +3,8 @@ import { expect, test, type Page } from '@playwright/test'
 import { belegTests } from './portalBeleg'
 import { meldungenTests } from './portalMeldungen'
 import { offerteTests } from './portalOfferte'
+import { projektTests } from './portalProjekt'
+import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
 import { vertragTests } from './portalVertrag'
@@ -230,3 +232,5 @@ terminTests()
 belegTests()
 offerteTests()
 vertragTests()
+projektTests()
+rechnungenTests()

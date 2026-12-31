@@ -4,6 +4,8 @@
 import { ANLIEGEN } from './texte-anliegen.js'
 import { HOCHLADEN } from './texte-hochladen.js'
 import { OFFERTE } from './texte-offerte.js'
+import { PROJEKT } from './texte-projekt.js'
+import { RECHNUNGEN } from './texte-rechnungen.js'
 import { TERMIN } from './texte-termin.js'
 import { ZUGANG } from './texte-zugang.js'
 
@@ -13,9 +15,11 @@ const DE = {
   hochladen: HOCHLADEN.de,
   termin: TERMIN.de,
   offerte: OFFERTE.de,
+  projekt: PROJEKT.de,
+  rechnungen: RECHNUNGEN.de,
   sprung: 'Zum Inhalt springen',
   laden: 'Einen Moment bitte …',
-  reiter: { start: 'Start', offerte: 'Offerte', unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
+  reiter: { start: 'Start', offerte: 'Offerte', projekt: PROJEKT.de.reiter, unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
   bereiche: 'Bereiche',
   beispielbild: 'Beispielbild',
   fehler: {
@@ -162,9 +166,11 @@ const FR = {
   hochladen: HOCHLADEN.fr,
   termin: TERMIN.fr,
   offerte: OFFERTE.fr,
+  projekt: PROJEKT.fr,
+  rechnungen: RECHNUNGEN.fr,
   sprung: 'Aller au contenu',
   laden: 'Un instant, s’il vous plaît …',
-  reiter: { start: 'Accueil', offerte: 'Offre', unterlagen: 'Documents', hilfe: 'Aide' },
+  reiter: { start: 'Accueil', offerte: 'Offre', projekt: PROJEKT.fr.reiter, unterlagen: 'Documents', hilfe: 'Aide' },
   bereiche: 'Rubriques',
   beispielbild: 'Image d’exemple',
   fehler: {

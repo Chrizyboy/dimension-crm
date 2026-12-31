@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2027-01-01
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -129,6 +129,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 - L’envoi se fait uniquement via AbaNinja ou la boîte d’envoi avec validation.
 - Seule l’administration modifie les données des sociétés et les réglages, aussi sous Réglages › **Sociétés et banque**. La comptabilité les voit en lecture seule.
 - Seule la personne qui valide les relances valide rappels et relances.
+- Halora avec portail client : le client y voit son plan de paiement et chaque facture émise avec « ouvert » ou « payé ». Il ne voit jamais les brouillons, les annulations ni les niveaux de rappel. « Payé » n’apparaît chez lui que lorsque le paiement est enregistré ici ; il faut donc garder la synchronisation à jour.
 - Les factures fournisseurs déposées sont validées par Erich ou Chris (une validation suffit, jamais par la personne qui l’a déposée). Si une facture validée est modifiée, elle doit être validée à nouveau.
 - Factures fournisseurs : premier visa direction de projet, second visa direction dès CHF 5'000 ou sans commande.
 - Seul le chef de projet responsable peut lancer la facturation, et seulement quand le jalon est atteint.
@@ -153,6 +154,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Halora, dès que le portail client est activé : le client voit sous **Paiements et factures** son plan de paiement (chaque tranche avec « à venir », « ouvert, payable jusqu’au » ou « payé le ») et ses autres factures. **Ouvrir la facture** y apparaît quand le PDF est enregistré ici (après **Par e-mail** ou pour la facture d’acompte du contrat). Le portail n’envoie pas de rappels ; les relances restent dans la tournée de relances.
 - 30.12.2026 : Dans le mandat Halora, la société sur les factures s’appelle **Halora Energie AG**, et le PDF (**PDF**, **Par e-mail**, rappel) est établi sur le papier à en-tête Halora comme la facture d’acompte de Hünenberg : logo en haut à gauche, encadré **Facture à**, positions en tableau, section paiement QR en bas. **Synchroniser AbaNinja** reprend désormais aussi les positions des factures émises directement dans AbaNinja, si elles correspondent au total au centime près ; sinon il reste comme avant une ligne avec le total. Ainsi une facture AbaNinja apparaît aussi au format Halora via **PDF**. Les factures déjà reprises ne changent pas. Pour Dimension Solaire, le PDF reste identique.
 - 29.12.2026 : Dans le mandat Halora, les nouvelles factures portent la société Halora Energie. Les factures émises par Dimension Solaire avant le transfert réapparaissent dans la liste et gardent leur société. Les brouillons sont passés à Halora Energie.
 - 03.12.2026 : nouveau champ **Adresse justificatifs AbaNinja (DeepBox)** dans Réglages › Sociétés et banque. Les factures fournisseurs validées y partent en PDF.

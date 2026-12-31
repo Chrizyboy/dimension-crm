@@ -179,6 +179,8 @@ export type Database = {
           name_fr: string
           pflicht: boolean
           phase: string
+          portal_de: string | null
+          portal_fr: string | null
           reihenfolge: number
           schluessel: string
         }
@@ -203,6 +205,8 @@ export type Database = {
           name_fr: string
           pflicht?: boolean
           phase: string
+          portal_de: string | null
+          portal_fr: string | null
           reihenfolge: number
           schluessel: string
         }
@@ -226,6 +230,8 @@ export type Database = {
           name_fr?: string
           pflicht?: boolean
           phase?: string
+          portal_de?: string | null
+          portal_fr?: string | null
           reihenfolge?: number
           schluessel?: string
         }
@@ -23720,6 +23726,7 @@ export type Database = {
           was: string
         }[]
       }
+      portal_rechnung_datei: { Args: { p_rechnung: string; p_token: string }; Returns: Json }
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
       portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }

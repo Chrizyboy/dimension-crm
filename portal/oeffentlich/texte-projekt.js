@@ -1,0 +1,53 @@
+// Wörter der Seite «Projekt». Die Titel der Meilensteine und der Wortlaut der Schritte kommen aus der Datenbank
+// (einstellungen.portal.meilensteine, ablauf_schritte.portal_de/fr), nicht von hier.
+
+export const PROJEKT = {
+  de: {
+    reiter: 'Projekt',
+    titel: 'Ihr Projekt',
+    etikett: 'So weit sind wir',
+    weg: 'Der Weg bis zur Übergabe',
+    fortschritt: '{n} von {alle} Meilensteinen abgeschlossen',
+    alleFertig: 'Alle Meilensteine sind abgeschlossen.',
+    stand: { erledigt: 'Abgeschlossen', laeuft: 'In Arbeit', offen: 'Folgt' },
+    jetzt: 'Hier stehen wir',
+    am: 'erledigt am {tag}',
+    erledigt: 'erledigt',
+    eingereicht: 'eingereicht am {tag}',
+    laeuft: 'in Arbeit',
+    offen: 'folgt',
+    schritte: 'Die {n} Schritte ansehen',
+    schritt: 'Den Schritt ansehen',
+    montageAb: 'Montagebeginn',
+    leitung: 'Ihre Projektleitung',
+    frage: 'Frage zum Projekt stellen',
+    quelle:
+      'Diese Angaben kommen direkt aus unserer Projektplanung. Sobald wir einen Schritt abschliessen, sehen Sie es hier.',
+    leer: 'Sobald Ihr Auftrag bestätigt ist, sehen Sie hier Schritt für Schritt, wie Ihr Projekt vorankommt.',
+    ansehen: 'Projekt im Detail ansehen',
+  },
+  fr: {
+    reiter: 'Projet',
+    titel: 'Votre projet',
+    etikett: 'Où nous en sommes',
+    weg: 'Le chemin jusqu’à la remise',
+    fortschritt: 'Étapes clés terminées : {n} sur {alle}',
+    alleFertig: 'Toutes les étapes clés sont terminées.',
+    stand: { erledigt: 'Terminé', laeuft: 'En cours', offen: 'À venir' },
+    jetzt: 'Nous en sommes ici',
+    am: 'fait le {tag}',
+    erledigt: 'fait',
+    eingereicht: 'déposé le {tag}',
+    laeuft: 'en cours',
+    offen: 'à venir',
+    schritte: 'Voir les {n} étapes',
+    schritt: 'Voir l’étape',
+    montageAb: 'Début du montage',
+    leitung: 'Votre responsable de projet',
+    frage: 'Poser une question sur le projet',
+    quelle:
+      'Ces informations viennent directement de notre planification. Dès qu’une étape est terminée, vous le voyez ici.',
+    leer: 'Dès que votre commande est confirmée, vous voyez ici, étape par étape, l’avancement de votre projet.',
+    ansehen: 'Voir le projet en détail',
+  },
+}

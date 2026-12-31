@@ -324,6 +324,58 @@ Geprüft in `supabase/tests/portal_vertrag_aus_auswahl.test.sql`, `portal/server
 `portal/server/vertragUnterschrieben.test.ts`, `src/components/shared/portal/PortalWahl.test.tsx` und im Browser
 (`e2e/portalVertrag.ts`).
 
+## Projekt: Meilensteine
+
+Migration `…_portal_projekt` (Entscheid 0080, Chris 29.12.2026 «Nur Meilensteine»). Sobald der Auftrag bestätigt ist
+(Station 3 oder später), liefert `portal_sicht` zusätzlich `projekte[]`, gebaut aus den Vorhaben des Zugangs
+(`intern.portal_projekte_aus`) und dem Fahrplan des Projekts (`intern.portal_fahrplan`, liest die Sicht
+`projekt_fahrplan`, also denselben Stand wie die Projekt-Akte im CRM).
+
+| Feld           | Inhalt                                                                                                          |
+| -------------- | --------------------------------------------------------------------------------------------------------------- |
+| `id`, `titel`  | wie das Vorhaben; dazu `station`, `phase`, `satz`, `rueckmeldung`, `zustaendig`                                 |
+| `montage_ab`   | `projekte.baubeginn`, nur wenn `bau_status = 'terminiert'`                                                      |
+| `meilensteine` | je Phase der Ablauf-Vorlage `{ phase, titel, stand, jetzt, schritte: [{ text, stand, am?, eingereicht_am? }] }` |
+
+- **Was der Kunde sieht, ist Daten:** Ein Schritt erscheint nur, wenn `ablauf_schritte.portal_de` gefüllt ist
+  (französisch `portal_fr`, sonst der deutsche Wortlaut). Interne Schritte (Installationsanzeige, IAT, Kontrollorgan,
+  Beglaubigung) haben keinen Wortlaut. Titel der Meilensteine: `einstellungen.portal.meilensteine.<phase>.<sprache>`.
+- **Stand:** `erledigt` (mit `am`), `laeuft` (Stand «teilweise» oder eingereicht, mit `eingereicht_am`) oder `offen`.
+  «Nicht nötig» erscheint nicht. Ein Meilenstein ist erledigt, wenn alle seine sichtbaren Schritte es sind; der erste
+  nicht erledigte trägt `jetzt`.
+- **Nie dabei:** Fristen, Notizen, Beträge. Wer am Gebäude keine Preise sieht (Rolle ohne `preise`), sieht auch die
+  Schritte zu Zahlungen nicht (Anzahlung, Schlussrechnung).
+- Niemand pflegt fürs Portal etwas doppelt: Wer im CRM einen Schritt erledigt oder «eingereicht» setzt, ändert damit
+  die Seite des Kunden. Auch die automatischen Schritte (Vertrag, Zahlungen, Termin, Montage, IBN) erscheinen so.
+- Oberfläche: `portal/oeffentlich/projekt.js`, Bereich «Projekt» in der Leiste nur, solange es `projekte` gibt; die
+  Startkarte führt mit «Projekt im Detail ansehen» hin. Attrappe: `curl 127.0.0.1:8799/projekt` (und
+  `/projekt-fertig`).
+
+## Zahlungen und Rechnungen
+
+Migration `…_portal_rechnungen` (Entscheid 0080). `portal_sicht` liefert zusätzlich:
+
+| Feld         | Inhalt                                                                                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zahlungen`  | je Projekt `{ projekt_id, titel, summe_rappen, bezahlt_rappen, raten: [{ text, betrag_rappen, stand, bezahlt_am?, verrechnet_am?, rechnung? }] }` aus `zahlungsplan` |
+| `rechnungen` | Rechnungen, die zu keiner gezeigten Rate gehören (Service, Wartung, einzelne)                                                                                        |
+
+Eine Rechnung: `{ id, nummer, art, titel?, datum, faellig_am, betrag_rappen, bezahlt_rappen, offen_rappen, stand, bezahlt_am?, pdf }`.
+`nummer` ist die auf dem Papier (aus AbaNinja, sonst die eigene). Stand einer Rate: `folgt` (noch nicht verrechnet,
+ein Entwurf zählt nicht), `offen`, `teilbezahlt`, `bezahlt`.
+
+- **Wer sieht was:** nur Rechnungen auf den Kontakt des Zugangs im selben Mandat, nur `gestellt`, `teilbezahlt`,
+  `bezahlt`. Bei Projekten nur mit einer Rolle am Gebäude, die Preise sieht (`intern.portal_preise_am`). Nie:
+  Entwürfe, Stornos, Mahnstufen, Notizen, Rechnungen anderer Kontakte.
+- **Das Portal mahnt nicht.** Es sagt «Offen, zahlbar bis …»; Erinnerungen und Mahnungen bleiben der Mahnlauf im CRM
+  mit Freigabe. Eine Zahlung erscheint, sobald sie im CRM verbucht ist (Abgleich AbaNinja oder Kontoauszug).
+- **PDF:** nur wenn es im CRM abgelegt ist (`rechnungen.dokument_id`, Speicher `dokumente`), zum Beispiel nach
+  **Per Mail** oder der Anzahlungsrechnung zum Werkvertrag. `POST /api/rechnung` → Aktion `rechnung` →
+  `portal_rechnung_datei` (prüft, vermerkt `rechnung_geoeffnet`) → Link, der nach einer Minute erlischt. Rechnungen,
+  die nur in AbaNinja liegen, zeigt das Portal ohne PDF.
+- Oberfläche: `portal/oeffentlich/rechnungen.js`, Seite `#rechnungen` unter «Unterlagen» (dort die Karte
+  «Zahlungen und Rechnungen» mit «n offen»). Attrappe: mit `/projekt` und `/projekt-fertig`.
+
 ## Regeln
 
 - Fassungen nie von Hand in `dokument_fassungen` schreiben und nie ändern; neue Fassung statt Korrektur.

@@ -43,6 +43,17 @@ describe('portalAnfrage', () => {
       fehler: 'dokument',
     })
     expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    // Rechnung öffnen: gleiche Strenge wie beim Dokument.
+    expect(portalAnfrage({ aktion: 'rechnung', token, rechnung: fassung })).toEqual({
+      art: 'rechnung',
+      token,
+      rechnung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'rechnung', token, rechnung: 'R-1' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    expect(portalAnfrage({ aktion: 'rechnung', token: 'kurz', rechnung: fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
     // Der Beleg zur Bestätigung braucht dasselbe: Sitzung und eine echte Kennung der Fassung.
     expect(portalAnfrage({ aktion: 'beleg', token, fassung })).toEqual({
       art: 'beleg',

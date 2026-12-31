@@ -6,6 +6,8 @@ import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
 import { zeigeHilfe } from './hilfe.js'
 import { zeigeOfferte } from './offerte.js'
+import { zeigeProjekt } from './projekt.js'
+import { zeigeRechnungen } from './rechnungen.js'
 import { zeigeStart } from './start.js'
 import { texte } from './texte.js'
 import { zeigeUnterlagen } from './unterlagen.js'
@@ -16,19 +18,23 @@ const REITER = [
   ['start', 'haus'],
   // Nur solange es zu einer Offerte etwas zu wählen gibt.
   ['offerte', 'regler'],
+  // Sobald der Auftrag bestätigt ist: der Weg bis zur Übergabe.
+  ['projekt', 'fahne'],
   ['unterlagen', 'ordner'],
   ['hilfe', 'hilfe'],
 ]
 const SEITEN = {
   start: zeigeStart,
   offerte: zeigeOfferte,
+  projekt: zeigeProjekt,
   unterlagen: zeigeUnterlagen,
+  rechnungen: zeigeRechnungen,
   vertrag: zeigeVertrag,
   hilfe: zeigeHilfe,
   zugang: zeigeZugang,
 }
 /** Unterseiten gehören zu einem Reiter, der dabei markiert bleibt. */
-const GEHOERT_ZU = { vertrag: 'unterlagen', zugang: 'hilfe' }
+const GEHOERT_ZU = { vertrag: 'unterlagen', rechnungen: 'unterlagen', zugang: 'hilfe' }
 
 /** Sprache vor der Anmeldung: gemerkte Wahl, sonst die Sprache des Browsers. Danach gilt die Sprache der Person. */
 function startSprache() {
@@ -151,9 +157,13 @@ function zeichneReiter(seite) {
   const nav = el('reiter')
   nav.hidden = !zustand.sicht
   nav.setAttribute('aria-label', ctx.t.bereiche)
-  const zuWaehlen = (zustand.sicht?.wahl ?? []).length > 0
+  // Bereiche, die es nur zeitweise gibt: «Offerte», solange etwas zu wählen ist, «Projekt», sobald eines läuft.
+  const nur = {
+    offerte: (zustand.sicht?.wahl ?? []).length > 0,
+    projekt: (zustand.sicht?.projekte ?? []).length > 0,
+  }
   nav.replaceChildren(
-    ...REITER.filter(([name]) => name !== 'offerte' || zuWaehlen).map(([name, bild]) =>
+    ...REITER.filter(([name]) => nur[name] !== false).map(([name, bild]) =>
       h(
         'a',
         {

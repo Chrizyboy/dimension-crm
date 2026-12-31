@@ -3,6 +3,8 @@
 import http from 'node:http'
 
 import { belegDaten } from './attrappeBeleg.mjs'
+import { projektAn, projektSicht } from './attrappeProjekt.mjs'
+import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 import {
@@ -35,6 +37,7 @@ const anfang = () => ({
   termin: null,
   wahl: null,
   vertrag: null,
+  projekt: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -55,6 +58,7 @@ const anfang = () => ({
     vertragAbgelegt: 0,
     vertragFassungen: 0,
     vertragPdf: 0,
+    rechnungGeoeffnet: 0,
   },
 })
 
@@ -72,7 +76,13 @@ function sicht() {
   // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
   // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
   const { vertrag, dokument } = vertragSicht(welt)
-  return { ...grundSicht(), ...wahlSicht(welt, vertrag, dokument), ...terminSicht(welt) }
+  return {
+    ...grundSicht(),
+    ...wahlSicht(welt, vertrag, dokument),
+    ...terminSicht(welt),
+    ...projektSicht(welt),
+    ...rechnungenSicht(welt),
+  }
 }
 
 function grundSicht() {
@@ -207,6 +217,8 @@ export function antworte(schluessel, a) {
     welt.sprache = a.sprache
     return [200, { ok: true, sprache: a.sprache }]
   }
+  const rechnung = rechnungAktion(welt, a, PORT)
+  if (rechnung) return rechnung
   if (a.aktion === 'dokument') {
     // Der Vertrag aus der Auswahl ist das echte PDF, das der Portal-Server gezeichnet und abgelegt hat.
     if (a.fassung && a.fassung === vertragFassung(welt))
@@ -315,7 +327,7 @@ export function beantworte() {
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu, /offerte und /offerte-vertrag. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu, /offerte, /offerte-vertrag, /projekt und /projekt-fertig. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -331,6 +343,8 @@ export function starte() {
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
+      if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
+      if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)
         return vertrag.datei

@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.59
+
+- Kundenportal (Halora, noch aus): neuer Bereich **Projekt**. Der Kunde sieht den Weg vom Auftrag bis zur Übergabe als sechs Meilensteine mit den Schritten in seiner Sprache. Der Stand kommt direkt aus dem Fahrplan der Projekt-Akte: Was du dort erledigst oder als eingereicht setzt, sieht er sofort, mit Datum. Notizen, Fristen und interne Schritte sieht er nie.
+- Kundenportal (Halora, noch aus): **Zahlungen und Rechnungen**. Der Kunde sieht seinen Zahlungsplan mit jeder Rate (folgt, offen mit Zahlbar-bis, bezahlt am) und seine übrigen Rechnungen, mit denselben Zahlen wie hier. Das PDF kann er öffnen, wenn es hier abgelegt ist. Entwürfe, Stornos und Mahnstufen sieht er nie, und das Portal mahnt nicht.
+
 ## 1.3.58
 
 - Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -95,6 +95,7 @@ Jeder unterschriebene Auftrag läuft hier über Bewilligungen, Vorbereitung und 
 - Die Checkliste Elektriker ist Teil des Fahrplans und muss vor der IBN erledigt sein.
 - Übergabe erst, wenn keine Mängel oder Restarbeiten mehr offen sind.
 - Kundeninfos bei Meilensteinen gehen nur nach Freigabe im [Ausgangskorb](kapitel:outbox) raus.
+- Halora mit Kundenportal: Der Fahrplan ist auch die Auskunft an den Kunden. Einen Schritt erst auf erledigt setzen, wenn er es wirklich ist; das Datum steht im Portal.
 
 ## Häufige Fragen {#fragen}
 
@@ -112,6 +113,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde sieht den Fahrplan seines Projekts als **Meilensteine** (Auftrag, Bewilligungen und Förderung, Vorbereitung, Montage, Inbetriebnahme und Abnahme, Abschluss). Was du im Fahrplan erledigst oder als eingereicht setzt, steht sofort bei ihm, mit Datum. Notizen, Fristen und interne Schritte sieht er nie.
 - 16.12.2026: In der Projekt-Akte **Zu Halora Energie verschieben** (im Menü **⋯**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Haben angenommene Offerten noch keinen Auftrag, zeigt die **Bauplanung** oben einen Hinweis mit **Als Aufträge übernehmen**: anhaken, dann **Als Auftrag übernehmen** (läuft noch, kommt in die Bauplanung und reserviert im Lager) oder **Schon gebaut** (kommt als abgeschlossen). Ohne Zahlungsplan und Werkvertrag. In der Projekt-Akte oben neu **Greiferzettel**.
 - 03.12.2026: Reiter wie im alten CRM: **Bauplanung**, **Zeitplanung**, **Bewilligungen**. Meine Woche und Alle Projekte sind ausgeblendet.

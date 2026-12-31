@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -95,6 +95,7 @@ Chaque commande signée passe ici par les autorisations, la préparation et le m
 - La check-list électricien fait partie de la feuille de route et doit être faite avant la MES.
 - Remise seulement quand aucun défaut ni travail restant n’est ouvert.
 - Les infos client aux étapes clés ne partent qu’après validation dans la [Boîte d’envoi](kapitel:outbox).
+- Halora avec portail client : la feuille de route informe aussi le client. Ne marquer une étape comme faite que si elle l’est vraiment ; la date apparaît dans le portail.
 
 ## Questions fréquentes {#fragen}
 
@@ -112,6 +113,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Halora, dès que le portail client est activé : le client voit la feuille de route de son projet sous forme d’**étapes clés** (commande, autorisations et subventions, préparation, montage, mise en service et réception, clôture). Ce que tu coches ou marques comme déposé dans la feuille de route apparaît aussitôt chez lui, avec la date. Il ne voit jamais les notes, les délais ni les étapes internes.
 - 16.12.2026 : Dans la fiche du projet, **Déplacer vers Halora Energie** (menu **⋯**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Si des offres acceptées n’ont pas encore de commande, la **planification des chantiers** montre en haut un avis avec **Reprendre comme commandes** : cocher, puis **Reprendre comme commande** (en cours, va dans la planification et réserve au stock) ou **Déjà construit** (repris comme terminé). Sans plan de paiement ni contrat d’entreprise. Dans le dossier du projet, nouveau en haut : **Bon de prélèvement**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Planification**, **Planning**, **Autorisations**. Ma semaine et Tous les projets sont masqués.

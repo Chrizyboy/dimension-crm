@@ -1,0 +1,205 @@
+/* Seite «Projekt»: Meilensteine als Weg von oben nach unten, am Handy wie am PC. Dunkel ist, was abgeschlossen ist,
+   Gold steht nur beim Meilenstein, an dem wir gerade arbeiten. Jeder Stand steht immer auch als Wort da. */
+.fortschritt {
+  display: grid;
+  gap: 8px;
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+.balken {
+  display: flex;
+  gap: 4px;
+}
+.balken i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--linie);
+}
+.balken .ist-erledigt {
+  background: var(--tinte);
+}
+.balken .ist-laeuft {
+  background: var(--gold);
+}
+
+.meilensteine {
+  margin-top: 18px;
+}
+.meilenstein {
+  position: relative;
+  padding: 0 0 26px 48px;
+}
+.meilenstein:last-child {
+  padding-bottom: 0;
+}
+/* Die Linie zum nächsten Meilenstein. */
+.meilenstein::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 36px;
+  bottom: 4px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--linie);
+}
+.meilenstein:last-child::before {
+  display: none;
+}
+.meilenstein.ist-erledigt::before {
+  background: var(--tinte);
+}
+.meilenstein > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--flaeche);
+  border: 2px solid #cfd2d7;
+  color: var(--leise);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.meilenstein > i .zeichen {
+  width: 16px;
+  height: 16px;
+}
+.meilenstein.ist-erledigt > i {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: #fff;
+}
+.meilenstein.jetzt > i {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--tinte);
+  box-shadow: 0 0 0 5px rgba(232, 163, 23, 0.2);
+}
+.meilenstein-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  min-height: 32px;
+}
+.meilenstein-kopf h3 {
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+}
+.meilenstein.ist-offen:not(.jetzt) .meilenstein-kopf h3 {
+  color: var(--leise);
+}
+.meilenstein summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--leise);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.schritte {
+  margin-top: 8px;
+  display: grid;
+  gap: 2px;
+}
+.meilenstein details .schritte {
+  margin-top: 0;
+}
+.schritt {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  padding: 7px 0;
+}
+.schritt > i {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 2px solid #cfd2d7;
+}
+.schritt > i .zeichen {
+  width: 12px;
+  height: 12px;
+}
+.schritt.gut > i {
+  border-color: var(--gut);
+  background: var(--gut);
+  color: #fff;
+}
+.schritt.laeuft > i {
+  border-color: var(--gold);
+  background: var(--gold-hell);
+  color: var(--gold-text);
+}
+.schritt span {
+  display: grid;
+  gap: 1px;
+  overflow-wrap: break-word;
+}
+.schritt small {
+  color: var(--leise);
+  font-size: 0.9rem;
+}
+.schritt.offen span {
+  color: var(--leise);
+}
+.quelle {
+  font-size: 0.9rem;
+  padding: 0 4px;
+}
+
+@media (min-width: 900px) {
+  .karte.weg {
+    padding: 28px 30px;
+  }
+  /* Am PC liegt der Weg breit links, rechts schmal die Projektleitung. */
+  .spalten.projekt-spalten {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+/* Erst wenn der Weg breit genug ist, stehen die Schritte in zwei Spalten: So bricht kein Wort mitten im Wort um. */
+@media (min-width: 1100px) {
+  .schritte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+}
+
+/* Seite «Zahlungen und Rechnungen»: links was es ist und wie es steht, rechts der Betrag. */
+/* Am Handy steht der Betrag links unter dem Text und der Knopf rechts daneben, am PC beides rechts untereinander. */
+.zahlung-rechts {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (min-width: 700px) {
+  .zahlung-rechts {
+    display: grid;
+    flex: 0 0 auto;
+    justify-items: end;
+  }
+}
+.betrag {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.zahlungsplan .fortschritt {
+  margin-bottom: 4px;
+}
