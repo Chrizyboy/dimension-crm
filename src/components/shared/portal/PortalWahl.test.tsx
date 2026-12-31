@@ -15,6 +15,20 @@ vi.mock('@/services/portalWahl', async (original) => ({
   ...(await original<typeof import('@/services/portalWahl')>()),
   ...dienst,
 }))
+// Zahlungsbedingungen sind Daten (Auswahlliste); hier drei davon, «Eigene Raten» darf nie zur Wahl stehen.
+const KONDITIONEN = [
+  { schluessel: '40_30_30', text_de: '40 % / 30 % / 30 %' },
+  { schluessel: 'anzahlung', text_de: 'Eigene Anzahlung' },
+  { schluessel: 'eigene', text_de: 'Eigene Raten' },
+]
+vi.mock('@/hooks/useAuswahl', () => ({
+  useAuswahl: () => ({
+    werte: KONDITIONEN,
+    text: (k: string) => KONDITIONEN.find((w) => w.schluessel === k)?.text_de ?? k,
+    finde: () => undefined,
+    laedt: false,
+  }),
+}))
 const meldungen = vi.hoisted(() => ({ melde: vi.fn() }))
 vi.mock('@/services/meldungen', () => meldungen)
 
@@ -142,6 +156,107 @@ describe('PortalWahl', () => {
         'kritisch',
         expect.objectContaining({ de: expect.stringContaining('gar nie wählen') as string }),
       )
+    })
+  })
+
+  describe('Werkvertrag gleich unterschreiben', () => {
+    // Erfundene Personen: Max hat seine Unterschrift hinterlegt und freigegeben, Erika hat keine.
+    const VERTRAG: NonNullable<Wahl['vertrag']> = {
+      aktiv: false,
+      kondition: null,
+      vorschlag: '40_30_30',
+      anzahlung_rappen: null,
+      unterzeichner_id: null,
+      darf: true,
+      unterschrift_an: true,
+      unterzeichner: [
+        { id: 'p-erika', name: 'Erika Beispiel', ich: false, hinterlegt: false, bereit: false },
+        { id: 'p-max', name: 'Max Muster', ich: true, hinterlegt: true, bereit: true },
+      ],
+      werkvertrag: null,
+    }
+
+    it('schaltet mit Zahlungsbedingung und der Person frei, deren Unterschrift bereitliegt', async () => {
+      dienst.ladePortalWahl.mockResolvedValue({ ...STAND, vertrag: VERTRAG })
+      dienst.portalWahlFreischalten.mockResolvedValue({
+        ...STAND,
+        aktiv: true,
+        vertrag: { ...VERTRAG, aktiv: true, kondition: '40_30_30', unterzeichner_id: 'p-max' },
+      })
+      zeige()
+      await userEvent.click(
+        await screen.findByRole('checkbox', { name: 'Kunde kann den Werkvertrag gleich unterschreiben' }),
+      )
+      // Üblich für diese Offerte ist 40/30/30, die eigene Unterschrift liegt bereit: beides ist vorgewählt.
+      expect(screen.getByText(/Die Unterschrift von Max Muster liegt bereit/)).toBeInTheDocument()
+      expect(screen.queryByText('Eigene Raten')).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
+      await waitFor(() => {
+        expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith(
+          'o1',
+          { braucht: {}, nicht_mit: [], empfohlen: [], zusammen: [] },
+          { aktiv: true, kondition: '40_30_30', unterzeichner_id: 'p-max' },
+        )
+      })
+      expect(meldungen.melde).toHaveBeenCalledWith(
+        'ok',
+        expect.objectContaining({ de: expect.stringContaining('gleich unterschreiben') as string }),
+      )
+    })
+
+    it('ohne hinterlegte Unterschrift lässt sich nicht freischalten, und der Grund steht da', async () => {
+      dienst.ladePortalWahl.mockResolvedValue({ ...STAND, vertrag: VERTRAG })
+      zeige()
+      await userEvent.click(
+        await screen.findByRole('checkbox', { name: 'Kunde kann den Werkvertrag gleich unterschreiben' }),
+      )
+      await userEvent.click(screen.getByRole('button', { name: 'Erika Beispiel' }))
+      expect(screen.getByText(/Erika Beispiel hat noch keine Unterschrift hinterlegt/)).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Auswahl freischalten' })).toBeDisabled()
+      // Eigene Anzahlung braucht einen Betrag.
+      await userEvent.click(screen.getByRole('button', { name: 'Max Muster' }))
+      await userEvent.click(screen.getByRole('button', { name: 'Eigene Anzahlung' }))
+      expect(screen.getByText('Trag den Betrag der Anzahlung ein.')).toBeInTheDocument()
+      await userEvent.type(screen.getByLabelText(/Anzahlung in CHF/), "5'000")
+      expect(screen.getByRole('button', { name: 'Auswahl freischalten' })).toBeEnabled()
+    })
+
+    it('wer es nicht einstellen darf, sieht nur, was gilt, und schickt dazu nichts mit', async () => {
+      dienst.ladePortalWahl.mockResolvedValue({
+        ...STAND,
+        aktiv: true,
+        vertrag: { ...VERTRAG, darf: false, aktiv: true, kondition: '40_30_30', unterzeichner_id: 'p-max' },
+      })
+      dienst.portalWahlFreischalten.mockResolvedValue(STAND)
+      zeige()
+      expect(
+        await screen.findByText(
+          'Der Kunde kann den Werkvertrag gleich unterschreiben. Zahlungsbedingung: 40 % / 30 % / 30 %. Für uns unterschreibt Max Muster.',
+        ),
+      ).toBeInTheDocument()
+      expect(
+        screen.queryByRole('checkbox', { name: 'Kunde kann den Werkvertrag gleich unterschreiben' }),
+      ).not.toBeInTheDocument()
+      await userEvent.click(screen.getAllByRole('checkbox', { name: 'Dem Kunden empfehlen' })[0] as HTMLElement)
+      await userEvent.click(screen.getByRole('button', { name: 'Regeln speichern' }))
+      await waitFor(() => {
+        expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith(
+          'o1',
+          expect.objectContaining({ empfohlen: ['k10'] }),
+        )
+      })
+    })
+
+    it('ein Werkvertrag von Hand bleibt: der Hinweis sagt, dass das Portal keinen neuen erstellt', async () => {
+      dienst.ladePortalWahl.mockResolvedValue({
+        ...STAND,
+        vertrag: {
+          ...VERTRAG,
+          werkvertrag: { id: 'w1', nummer: 'H-2027-0007', status: 'erstellt', aus_portal: false, betrag_rappen: 100 },
+        },
+      })
+      zeige()
+      expect(await screen.findByText(/gibt es schon den Werkvertrag H-2027-0007/)).toBeInTheDocument()
     })
   })
 

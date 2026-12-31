@@ -182,6 +182,12 @@ begin
     'aktiv', p_fassung is not null and coalesce(o.portal_wahl ->> 'fassung_id' = p_fassung::text, false)
              and coalesce((v ->> 'aktiv')::boolean, false),
     'kondition', v -> 'kondition', 'anzahlung_rappen', v -> 'anzahlung_rappen', 'raten', v -> 'raten',
+    -- Vorschlag wie beim Auftrag im CRM: Batterie ohne Solaranlage → «kondition_batterie», sonst «kondition_pv».
+    'vorschlag', (select case when nullif(o.batterie, '') is not null and coalesce(o.leistung_kwp, 0) = 0
+                                   and coalesce(o.anzahl_module, 0) = 0
+                              then coalesce(e.wert ->> 'kondition_batterie', '70_30')
+                              else coalesce(e.wert ->> 'kondition_pv', '40_30_30') end
+                    from (select 1) eins left join public.einstellungen e on e.schluessel = 'werkvertrag'),
     'unterzeichner_id', v -> 'unterzeichner_id',
     'darf', ich.id is not null and (intern.hat_recht('admin') or coalesce(cfg -> 'vertrag_freigabe', '[]'::jsonb) ? ich.kuerzel),
     'unterschrift_an', intern.portal_vertrag_an(o.mandant),

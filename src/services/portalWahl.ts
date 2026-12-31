@@ -1,3 +1,4 @@
+import { parseChf } from '@/lib/format'
 import { supabase } from '@/services/supabase'
 
 function db() {
@@ -31,6 +32,44 @@ export interface PortalWahl {
   fassung_id: string | null
   /** Sieht der Kunde die Auswahl jetzt? Gilt nur für genau die Fassung, für die freigeschaltet wurde. */
   aktiv: boolean
+  /** «Werkvertrag gleich unterschreiben» (Entscheid 0079). Fehlt bei einem älteren Stand der Datenbank. */
+  vertrag?: WahlVertrag
+}
+
+/** Wer für uns unterschreiben kann, und ob die Unterschrift dafür bereitliegt. */
+export interface WahlUnterzeichner {
+  id: string
+  name: string
+  ich: boolean
+  /** Die Person hat ihre Unterschrift in «Mein Konto» hinterlegt. */
+  hinterlegt: boolean
+  /** Hinterlegt UND von der Person selbst fürs Kundenportal erlaubt. */
+  bereit: boolean
+}
+
+/** Stand von «Werkvertrag gleich unterschreiben» zu einer Offerte, wie die Datenbank ihn nennt. */
+export interface WahlVertrag {
+  aktiv: boolean
+  kondition: string | null
+  /** Die übliche Zahlungsbedingung für diese Offerte (wie beim Auftrag im CRM), solange nichts gespeichert ist. */
+  vorschlag?: string
+  anzahlung_rappen: number | null
+  unterzeichner_id: string | null
+  /** Darf die angemeldete Person das einstellen? (Administration oder wer Verträge fürs Portal freigibt.) */
+  darf: boolean
+  /** Ist das Unterschreiben im Portal für dieses Mandat eingeschaltet? */
+  unterschrift_an: boolean
+  unterzeichner: WahlUnterzeichner[]
+  /** Der Werkvertrag, den es zur Offerte schon gibt (aus dem Portal oder von Hand erstellt). */
+  werkvertrag: { id: string; nummer: string; status: string; aus_portal: boolean; betrag_rappen: number } | null
+}
+
+/** Was die App zu «Werkvertrag gleich unterschreiben» speichert. */
+export interface VertragRegel {
+  aktiv: boolean
+  kondition: string
+  anzahlung_rappen?: number
+  unterzeichner_id: string | null
 }
 
 /** Die Regeln, wie die App sie der Datenbank übergibt. */
@@ -43,9 +82,19 @@ export async function ladePortalWahl(offerteId: string): Promise<PortalWahl> {
   return data as unknown as PortalWahl
 }
 
-/** Schaltet die Auswahl für die freigegebene Fassung frei. Die Datenbank lehnt Regeln ab, die sich widersprechen. */
-export async function portalWahlFreischalten(offerteId: string, regeln: WahlRegeln): Promise<PortalWahl> {
-  const { data, error } = await db().rpc('offerte_portal_wahl_setzen', { p_offerte: offerteId, p_regeln: regeln })
+/**
+ * Schaltet die Auswahl für die freigegebene Fassung frei. Die Datenbank lehnt Regeln ab, die sich widersprechen.
+ * Ohne `vertrag` bleibt, was zu «Werkvertrag gleich unterschreiben» schon gespeichert ist.
+ */
+export async function portalWahlFreischalten(
+  offerteId: string,
+  regeln: WahlRegeln,
+  vertrag?: VertragRegel,
+): Promise<PortalWahl> {
+  const { data, error } = await db().rpc('offerte_portal_wahl_setzen', {
+    p_offerte: offerteId,
+    p_regeln: vertrag ? { ...regeln, vertrag: { ...vertrag } } : regeln,
+  })
   if (error) throw error
   return data as unknown as PortalWahl
 }
@@ -81,4 +130,62 @@ export function geltendeRegeln(w: PortalWahl): WahlRegeln {
     ([a, b]) => !schliesstAus(zusammen, a, b) && !schliesstAus(w.nicht_mit, a, b),
   )
   return { braucht: w.braucht, nicht_mit: [...w.nicht_mit, ...fehlt], empfohlen: w.empfohlen, zusammen }
+}
+
+/** Was im Abschnitt «Werkvertrag gleich unterschreiben» gerade eingestellt ist (Anzahlung als getippter Text). */
+export interface VertragEntwurf {
+  aktiv: boolean
+  kondition: string
+  anzahlung: string
+  unterzeichner_id: string | null
+}
+
+/**
+ * Startwerte: was gespeichert ist; sonst die übliche Bedingung und die eigene Unterschrift, wenn sie bereitliegt
+ * (sonst die erste Person, deren Unterschrift bereitliegt).
+ */
+export function vertragStart(v: WahlVertrag): VertragEntwurf {
+  const vorschlag = v.unterzeichner.find((u) => u.ich && u.bereit) ?? v.unterzeichner.find((u) => u.bereit)
+  return {
+    aktiv: v.aktiv,
+    kondition: v.kondition ?? v.vorschlag ?? '40_30_30',
+    anzahlung: v.anzahlung_rappen ? (v.anzahlung_rappen / 100).toFixed(2) : '',
+    unterzeichner_id: v.unterzeichner_id ?? vorschlag?.id ?? null,
+  }
+}
+
+/** Der Entwurf, wie ihn die Datenbank bekommt. */
+export function vertragRegel(e: VertragEntwurf): VertragRegel {
+  const anzahlung = e.kondition === 'anzahlung' ? parseChf(e.anzahlung) : null
+  return {
+    aktiv: e.aktiv,
+    kondition: e.kondition,
+    ...(anzahlung ? { anzahlung_rappen: anzahlung } : {}),
+    unterzeichner_id: e.unterzeichner_id,
+  }
+}
+
+/**
+ * Warum sich «Werkvertrag gleich unterschreiben» so noch nicht speichern lässt, oder null. Die Datenbank prüft
+ * dasselbe; hier, damit der Grund schon vor dem Klick dasteht.
+ */
+export function vertragGrund(
+  v: WahlVertrag,
+  e: VertragEntwurf,
+): { art: 'waehlen' | 'fehlt' | 'fehltIch' | 'nichtErlaubt' | 'nichtErlaubtIch' | 'anzahlung'; name: string } | null {
+  if (!e.aktiv) return null
+  const u = v.unterzeichner.find((x) => x.id === e.unterzeichner_id)
+  if (!u) return { art: 'waehlen', name: '' }
+  if (!u.hinterlegt) return { art: u.ich ? 'fehltIch' : 'fehlt', name: u.name }
+  if (!u.bereit) return { art: u.ich ? 'nichtErlaubtIch' : 'nichtErlaubt', name: u.name }
+  if (e.kondition === 'anzahlung' && !((parseChf(e.anzahlung) ?? 0) > 0)) return { art: 'anzahlung', name: '' }
+  return null
+}
+
+/** Hat sich am Entwurf gegenüber dem gespeicherten Stand etwas geändert? */
+export function vertragGeaendert(v: WahlVertrag, e: VertragEntwurf): boolean {
+  const s = vertragStart(v)
+  if (e.aktiv !== v.aktiv) return true
+  if (!e.aktiv) return false
+  return e.kondition !== s.kondition || e.unterzeichner_id !== v.unterzeichner_id || e.anzahlung !== s.anzahlung
 }

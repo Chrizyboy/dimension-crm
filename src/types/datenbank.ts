@@ -18046,6 +18046,7 @@ export type Database = {
           notiz: string | null
           nummer: string
           offerte_id: string | null
+          portal: Json | null
           projekt_id: string | null
           sprache: string
           status: string
@@ -18074,6 +18075,7 @@ export type Database = {
           notiz?: string | null
           nummer: string
           offerte_id?: string | null
+          portal?: Json | null
           projekt_id?: string | null
           sprache?: string
           status?: string
@@ -18101,6 +18103,7 @@ export type Database = {
           notiz?: string | null
           nummer?: string
           offerte_id?: string | null
+          portal?: Json | null
           projekt_id?: string | null
           sprache?: string
           status?: string
@@ -23578,6 +23581,8 @@ export type Database = {
       offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
       offerte_portal_wahl: { Args: { p_offerte: string }; Returns: Json }
       offerte_portal_wahl_setzen: { Args: { p_offerte: string; p_regeln: Json }; Returns: Json }
+      unterschrift_portal: { Args: never; Returns: Json }
+      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }

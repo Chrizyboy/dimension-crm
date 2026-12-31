@@ -101,6 +101,17 @@ export function istAbgeschlossen(f: PortalFassung): boolean {
   return alle.length > 0 && alle.every((u) => u.status === 'unterzeichnet')
 }
 
+/**
+ * Abgeschlossen und mindestens eine Unterschrift kam aus dem Portal: dann gibt es den Vertrag mit den Unterschriften
+ * im Unterschriftsfeld als eigenes PDF (auf Papier unterschriebene Verträge liegen als Papier vor).
+ */
+export function imPortalUnterschrieben(f: PortalFassung): boolean {
+  return istAbgeschlossen(f) && unterzeichner(f).some((u) => u.weg !== 'papier')
+}
+
+/** Wo der Portal-Server den unterschriebenen Vertrag zu einer Fassung ablegt (Speicher «portal»). */
+export const unterschriebenPfad = (mandant: string, fassungId: string) => `${mandant}/unterschrieben/${fassungId}.pdf`
+
 /** Prüfsumme der Datei (SHA-256, hexadezimal): Sie belegt später, welche Fassung der Kunde gesehen hat. */
 export async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
   const hash = await crypto.subtle.digest('SHA-256', bytes)

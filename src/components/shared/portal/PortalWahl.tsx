@@ -15,9 +15,15 @@ import {
   portalWahlFreischalten,
   schliesstAus,
   setzePaar,
+  vertragGeaendert,
+  vertragGrund,
+  vertragRegel,
+  vertragStart,
   type PortalWahl as Wahl,
+  type VertragEntwurf,
   type WahlRegeln,
 } from '@/services/portalWahl'
+import { PortalWahlVertrag } from './PortalWahlVertrag'
 
 /**
  * Auswahl im Kundenportal (Entscheid 0077): Der Kunde kann die optionalen Komponenten der Eturnity-Offerte selbst
@@ -31,6 +37,7 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
   const wahl = useQuery({ queryKey: schluessel, queryFn: () => ladePortalWahl(offerteId) })
   // Was angekreuzt, aber noch nicht gespeichert ist. Ohne Änderung gilt der Stand aus der Datenbank.
   const [entwurf, setEntwurf] = useState<WahlRegeln | null>(null)
+  const [vertragEntwurf, setVertragEntwurf] = useState<VertragEntwurf | null>(null)
   const [laeuft, setLaeuft] = useState(false)
 
   if (wahl.isError) {
@@ -43,6 +50,13 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
   const stand = wahl.data
   if (!stand || stand.optionen.length === 0) return null
   const regeln: WahlRegeln = entwurf ?? geltendeRegeln(stand)
+  // «Werkvertrag gleich unterschreiben»: nur wer es einstellen darf, schickt dazu etwas mit.
+  const v = stand.vertrag
+  const vertrag = v ? (vertragEntwurf ?? vertragStart(v)) : null
+  const mitVertrag = !!v && !!vertrag && v.darf && v.unterschrift_an
+  const vertragNeu = mitVertrag && vertragGeaendert(v, vertrag)
+  const vertragFehlt = mitVertrag ? vertragGrund(v, vertrag) : null
+  const geaendert = !!entwurf || vertragNeu
 
   /** Führt eine Aktion aus und zeigt Fehler der Datenbank in einfachen Worten. */
   async function aus(aktion: () => Promise<Wahl>, meldung: string) {
@@ -50,6 +64,7 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
     try {
       qc.setQueryData(schluessel, await aktion())
       setEntwurf(null)
+      setVertragEntwurf(null)
       melde('ok', zweisprachig(meldung))
     } catch (f) {
       const s = fachFehlerSchluessel(f)
@@ -106,7 +121,9 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
           <Badge ton="neutral">{t('portalWahl.aus')}</Badge>
         )}
       </div>
-      <p className="text-muted-foreground">{t('portalWahl.text')}</p>
+      <p className="text-muted-foreground">
+        {t(mitVertrag && vertrag.aktiv ? 'portalWahl.textVertrag' : 'portalWahl.text')}
+      </p>
       <ul className="flex flex-col gap-2">
         {stand.optionen.map((o) => {
           const andere = stand.optionen.filter((x) => x.k !== o.k)
@@ -175,13 +192,22 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
           )
         })}
       </ul>
+      {v && vertrag && <PortalWahlVertrag stand={v} wert={vertrag} onChange={setVertragEntwurf} />}
       {!stand.fassung_id && <p className="text-muted-foreground">{t('portalWahl.zuerstFreigeben')}</p>}
       <div className="flex flex-wrap gap-2">
         <Button
           size="sm"
-          variant={stand.aktiv && !entwurf ? 'secondary' : 'primary'}
-          disabled={laeuft || !stand.fassung_id || (stand.aktiv && !entwurf)}
-          onClick={() => void aus(() => portalWahlFreischalten(offerteId, regeln), 'portalWahl.freigeschaltet')}
+          variant={stand.aktiv && !geaendert ? 'secondary' : 'primary'}
+          disabled={laeuft || !stand.fassung_id || (stand.aktiv && !geaendert) || !!vertragFehlt}
+          onClick={() =>
+            void aus(
+              () =>
+                mitVertrag
+                  ? portalWahlFreischalten(offerteId, regeln, vertragRegel(vertrag))
+                  : portalWahlFreischalten(offerteId, regeln),
+              mitVertrag && vertrag.aktiv ? 'portalWahl.freigeschaltetVertrag' : 'portalWahl.freigeschaltet',
+            )
+          }
         >
           {t(stand.aktiv ? 'portalWahl.speichern' : 'portalWahl.freischalten')}
         </Button>

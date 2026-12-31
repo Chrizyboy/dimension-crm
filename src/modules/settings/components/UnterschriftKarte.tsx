@@ -4,19 +4,26 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte'
+import { Checkbox } from '@/components/ui/schalter'
+import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import {
   bildAlsUnterschrift,
   entferneUnterschrift,
   ladeUnterschrift,
+  ladeUnterschriftPortal,
+  setzeUnterschriftPortal,
   speichereUnterschrift,
+  type UnterschriftPortal,
 } from '@/services/unterschrift'
 import { UnterschriftZeichnen } from './UnterschriftZeichnen'
 
 /**
  * «Meine Unterschrift» in Mein Konto: Bild hochladen (Foto oder Scan) oder direkt zeichnen. Sie wird nur in
- * Dokumente gesetzt, die die Person selbst aus dem CRM unterschreibt (z. B. Werkvertrag beim Senden).
+ * Dokumente gesetzt, die die Person selbst aus dem CRM unterschreibt (z. B. Werkvertrag beim Senden). Wer für
+ * Werkverträge aus dem Kundenportal unterschreiben kann, gibt sie dafür hier selbst frei (Entscheid 0079); ohne
+ * dieses Häkchen setzt sie niemand in einen solchen Vertrag.
  */
 export function UnterschriftKarte({ personId }: { personId: string }) {
   const { t } = useTranslation()
@@ -24,6 +31,28 @@ export function UnterschriftKarte({ personId }: { personId: string }) {
   const [bild, setBild] = useState<string | null | undefined>(undefined)
   const [zeichnen, setZeichnen] = useState(false)
   const [laeuft, setLaeuft] = useState(false)
+  const [portal, setPortal] = useState<UnterschriftPortal | null>(null)
+
+  const ladePortal = () => {
+    ladeUnterschriftPortal()
+      .then(setPortal)
+      .catch((f: unknown) => {
+        meldeFehler(f, 'unterschrift.portal')
+      })
+  }
+
+  async function erlauben(an: boolean) {
+    setLaeuft(true)
+    try {
+      setPortal(await setzeUnterschriftPortal(an))
+      melde('ok', zweisprachig(an ? 'konto.unterschrift.portal.an' : 'konto.unterschrift.portal.aus'))
+    } catch (f) {
+      meldeFehler(f, 'unterschrift.portal')
+      melde('kritisch', zweisprachig(fachFehlerSchluessel(f) ?? 'fachfehler.allgemein'))
+    } finally {
+      setLaeuft(false)
+    }
+  }
 
   const zeigen = (bytes: Uint8Array | null) => {
     setBild((alt) => {
@@ -39,6 +68,7 @@ export function UnterschriftKarte({ personId }: { personId: string }) {
         meldeFehler(f, 'unterschrift.laden')
         setBild(null)
       })
+    ladePortal()
   }, [personId])
 
   async function ablegen(png: Blob) {
@@ -46,6 +76,7 @@ export function UnterschriftKarte({ personId }: { personId: string }) {
     try {
       await speichereUnterschrift(personId, png)
       zeigen(new Uint8Array(await png.arrayBuffer()))
+      ladePortal()
       melde('ok', { de: 'Unterschrift gespeichert', fr: 'Signature enregistrée' })
     } catch (f) {
       meldeFehler(f, 'unterschrift.speichern')
@@ -58,8 +89,11 @@ export function UnterschriftKarte({ personId }: { personId: string }) {
   async function entfernen() {
     setLaeuft(true)
     try {
+      // Ohne Unterschrift gilt auch die Freigabe fürs Kundenportal nicht mehr: zuerst zurücknehmen.
+      if (portal?.erlaubt) await setzeUnterschriftPortal(false)
       await entferneUnterschrift(personId)
       zeigen(null)
+      ladePortal()
       melde('ok', { de: 'Unterschrift entfernt', fr: 'Signature supprimée' })
     } catch (f) {
       meldeFehler(f, 'unterschrift.entfernen')
@@ -125,6 +159,22 @@ export function UnterschriftKarte({ personId }: { personId: string }) {
             }}
           />
         </div>
+        {portal?.vorgesehen && (
+          <div className="border-border flex flex-col gap-1 border-t pt-3">
+            <label className="flex items-start gap-2 font-medium">
+              <Checkbox
+                className="mt-0.5"
+                checked={portal.erlaubt}
+                disabled={laeuft || !bild}
+                onCheckedChange={(an) => void erlauben(an === true)}
+              />
+              {t('konto.unterschrift.portal.schalter')}
+            </label>
+            <p className="text-muted-foreground text-xs">
+              {t(bild ? 'konto.unterschrift.portal.text' : 'konto.unterschrift.portal.zuerst')}
+            </p>
+          </div>
+        )}
       </KarteInhalt>
       {zeichnen && (
         <UnterschriftZeichnen
