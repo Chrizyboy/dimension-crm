@@ -2,7 +2,7 @@
 // nach einer Minute erlischt; die Datenbank vermerkt jedes Öffnen.
 
 import { ruf } from './api.js'
-import { adresse, h, karte, marke, tagKurz, zeichen } from './bausteine.js'
+import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
 import { hochladenKarte } from './hochladen.js'
 import { fuelle } from './texte.js'
 
@@ -109,20 +109,26 @@ export function zeigeUnterlagen(ctx) {
   return [
     h('h1', { klasse: 'seitentitel' }, t.titel),
     meldung,
-    alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
-    gruppe(t.vertraege, 'werkvertrag'),
-    gruppe(t.offerten, 'offerte'),
-    hochladenKarte(ctx),
-    haeuser.length
-      ? karte(
-          t.gebaeude,
-          null,
-          h(
-            'ul',
-            { klasse: 'zeilen' },
-            haeuser.map((g) => h('li', null, h('div', { klasse: 'zeile-text' }, h('strong', null, adresse(g))))),
-          ),
-        )
-      : null,
-  ].filter(Boolean)
+    spalten(
+      [
+        alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
+        gruppe(t.vertraege, 'werkvertrag'),
+        gruppe(t.offerten, 'offerte'),
+        hochladenKarte(ctx),
+      ],
+      [
+        haeuser.length
+          ? karte(
+              t.gebaeude,
+              null,
+              h(
+                'ul',
+                { klasse: 'zeilen' },
+                haeuser.map((g) => h('li', null, h('div', { klasse: 'zeile-text' }, h('strong', null, adresse(g))))),
+              ),
+            )
+          : null,
+      ],
+    ),
+  ]
 }

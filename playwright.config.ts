@@ -40,10 +40,15 @@ export default defineConfig({
     {
       // Kundenportal «Mein Halora» (Ordner portal/): eigener kleiner Server mit erfundenen Daten, ohne Supabase.
       // Die Tests setzen die Bildschirmgrösse selbst und laufen nacheinander (gemeinsamer Zustand der Attrappe).
+      // Ohne Bewegung: Die Barriere-Prüfung (Kontrast) misst die stehende Seite, nicht das kurze Einblenden.
       name: 'portal',
       testMatch: PORTAL,
       fullyParallel: false,
-      use: { ...devices['Desktop Chrome'], baseURL: 'http://localhost:8788' },
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: 'http://localhost:8788',
+        contextOptions: { reducedMotion: 'reduce' },
+      },
     },
     {
       name: 'anmeldung',

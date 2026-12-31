@@ -10,9 +10,9 @@ portal/
  ├─ oeffentlich/     # die Oberfläche: schlichtes HTML, CSS und JavaScript-Module, ohne Build
  │   ├─ app.js       # Zustand, Seitenwechsel (#start, #unterlagen, #vertrag/<id>, #hilfe)
  │   ├─ texte.js     # alle Texte Deutsch und Französisch, gleiche Schlüssel
- │   ├─ stil/        # Aussehen wie halora.ch (Tokens in grund.css)
- │   ├─ bild/        # Foto, Logo und Zeichen als Vektorgrafik
- │   └─ schrift/     # Inter und Outfit, selbst ausgeliefert
+ │   ├─ stil/        # Aussehen: weiss, wie eine App (Tokens in grund.css, Entscheid 0076)
+ │   ├─ bild/        # Hausbild (Beispielbild), Logo und Zeichen als Vektorgrafik
+ │   └─ schrift/     # Outfit, selbst ausgeliefert
  ├─ server/          # Portal-Server (Cloudflare Worker)
  ├─ pruefung/        # Attrappe der Edge Function mit erfundenen Daten
  ├─ dev.mjs          # derselbe Server lokal mit Node
@@ -69,5 +69,10 @@ Einrichten geprüft.
 
 ## Schriften
 
-`schrift/inter.woff2` (Inter) und `schrift/outfit.woff2` (Outfit) stehen unter der SIL Open Font License 1.1
-und werden selbst ausgeliefert, damit keine Anfrage an fremde Server geht.
+`schrift/outfit.woff2` (Outfit) steht unter der SIL Open Font License 1.1 und wird selbst ausgeliefert, damit keine
+Anfrage an fremde Server geht.
+
+## Bild
+
+`bild/haus-900.webp` und `bild/haus-1600.webp` sind ein mit KI erzeugtes Beispielbild (kein echtes Kundenhaus) und im
+Portal als «Beispielbild» beschriftet.

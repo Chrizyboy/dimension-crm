@@ -117,7 +117,32 @@ function ziel() {
   return [Object.hasOwn(SEITEN, seite) ? seite : 'start', teil]
 }
 
-/** Baut die Reiter (unten am Handy, oben links am PC) und markiert die aktuelle Seite. */
+/** Zwei Buchstaben für den Knopf «Ihr Zugang» oben rechts: Vor- und Nachname, sonst die Firma. */
+function kurz(person) {
+  const teile = [person?.vorname, person?.nachname].filter(Boolean)
+  const worte = teile.length
+    ? teile
+    : String(person?.firma ?? '')
+        .split(/\s+/)
+        .filter(Boolean)
+  return worte
+    .slice(0, 2)
+    .map((w) => w.slice(0, 1).toUpperCase())
+    .join('')
+}
+
+/** Der runde Knopf oben rechts führt zu «Ihr Zugang». Ohne Anmeldung gibt es ihn nicht. */
+function zeichneKonto(seite) {
+  const konto = el('konto')
+  konto.hidden = !zustand.sicht
+  if (!zustand.sicht) return
+  konto.setAttribute('aria-label', ctx.t.zugang.titel)
+  if (seite === 'zugang') konto.setAttribute('aria-current', 'page')
+  else konto.removeAttribute('aria-current')
+  konto.replaceChildren(h('span', { 'aria-hidden': 'true' }, kurz(zustand.sicht.person) || '?'))
+}
+
+/** Baut die Reiter (unten am Handy, oben in der Kopfzeile am PC) und markiert die aktuelle Seite. */
 function zeichneReiter(seite) {
   const nav = el('reiter')
   nav.hidden = !zustand.sicht
@@ -137,18 +162,27 @@ function zeichneReiter(seite) {
   )
 }
 
+/** Nur ein Seitenwechsel lässt den Inhalt aufsteigen. Ein Neuladen nach einem Entscheid bleibt ruhig stehen. */
+function bewege(inhalt, wechsel) {
+  if (wechsel) inhalt.dataset.neu = ''
+  else delete inhalt.dataset.neu
+}
+
 /** Zeichnet die ganze Seite neu. Der Fokus geht nach einem Seitenwechsel in den Inhalt, damit er vorgelesen wird. */
 function zeichne() {
   const t = ctx.t
   document.documentElement.lang = zustand.sprache
   el('sprung').textContent = t.sprung
+  el('hausbild-hinweis').textContent = t.beispielbild
   const inhalt = el('inhalt')
   if (!zustand.sicht) {
     el('rahmen').dataset.seite = 'anmelden'
     zeichneReiter('')
-    el('bild-zeile').textContent = t.anmelden.zeile
-    el('bild-titel').textContent = t.anmelden.titel
+    zeichneKonto('')
+    el('gruss-zeile').textContent = t.anmelden.zeile
+    el('gruss-titel').textContent = t.anmelden.titel
     document.title = `${t.anmelden.kopf} · Mein Halora`
+    bewege(inhalt, zustand.zuletzt !== 'anmelden')
     inhalt.replaceChildren(...zeigeAnmelden(ctx, zustand.hinweis))
     zustand.zuletzt = 'anmelden'
     return
@@ -156,13 +190,15 @@ function zeichne() {
   const [seite, teil] = ziel()
   el('rahmen').dataset.seite = seite
   zeichneReiter(seite)
+  zeichneKonto(seite)
   const haus = zustand.sicht.gebaeude?.[0]
-  el('bild-zeile').textContent = haus ? adresse(haus) : ''
-  el('bild-titel').textContent = [t.start.gruss, anrede(zustand.sicht.person)].filter(Boolean).join(', ') + '.'
+  el('gruss-zeile').textContent = haus ? adresse(haus) : ''
+  el('gruss-titel').textContent = [t.start.gruss, anrede(zustand.sicht.person)].filter(Boolean).join(', ') + '.'
   const knoten = SEITEN[seite](ctx, teil)
+  const schluessel = `${seite}/${teil}`
+  bewege(inhalt, zustand.zuletzt !== schluessel)
   inhalt.replaceChildren(...knoten)
   document.title = `${inhalt.querySelector('h1')?.textContent ?? 'Mein Halora'} · Mein Halora`
-  const schluessel = `${seite}/${teil}`
   if (zustand.zuletzt && zustand.zuletzt !== schluessel) {
     window.scrollTo(0, 0)
     inhalt.focus({ preventScroll: true })

@@ -15,6 +15,7 @@ const DE = {
   laden: 'Einen Moment bitte …',
   reiter: { start: 'Start', unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
   bereiche: 'Bereiche',
+  beispielbild: 'Beispielbild',
   fehler: {
     verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und versuchen Sie es noch einmal.',
     allgemein: 'Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten noch einmal oder rufen Sie uns an.',
@@ -141,6 +142,7 @@ const FR = {
   laden: 'Un instant, s’il vous plaît …',
   reiter: { start: 'Accueil', unterlagen: 'Documents', hilfe: 'Aide' },
   bereiche: 'Rubriques',
+  beispielbild: 'Image d’exemple',
   fehler: {
     verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et réessayer.',
     allgemein: 'Cela n’a pas fonctionné. Veuillez réessayer dans quelques minutes ou nous appeler.',

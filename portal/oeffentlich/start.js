@@ -2,7 +2,7 @@
 // fertig aus der Datenbank; die Seite verspricht nichts, was dort nicht steht.
 
 import { anliegenKarte } from './anliegen.js'
-import { h, karte, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
 
@@ -13,10 +13,16 @@ function stationen(t, station) {
   return [
     h(
       'ol',
-      { klasse: 'stationen', 'aria-hidden': 'true' },
-      t.stationen.map((name, i) =>
-        h('li', { klasse: fertig || i < jetzt ? 'fertig' : i === jetzt ? 'jetzt' : '' }, h('i'), h('span', null, name)),
-      ),
+      { klasse: 'stationen', 'aria-hidden': 'true', data: { jetzt: fertig ? 6 : jetzt } },
+      t.stationen.map((name, i) => {
+        const vorbei = fertig || i < jetzt
+        return h(
+          'li',
+          { klasse: vorbei ? 'fertig' : i === jetzt ? 'jetzt' : '' },
+          h('i', null, vorbei ? zeichen('haken') : String(i + 1)),
+          h('span', null, name),
+        )
+      }),
     ),
     h(
       'p',
@@ -102,32 +108,37 @@ export function zeigeStart(ctx) {
   const t = ctx.t.start
   const vorgaenge = ctx.sicht.vorgaenge ?? []
   const p = ctx.sicht.ansprechperson
+  const person = p?.name
+    ? karte(
+        ctx.t.hilfe.person,
+        null,
+        h(
+          'p',
+          { klasse: 'person' },
+          h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
+          h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
+        ),
+        p.email
+          ? h('a', { klasse: 'knopf', href: `mailto:${p.email}` }, zeichen('brief'), ctx.t.hilfe.schreiben)
+          : null,
+      )
+    : null
   return [
     h('h1', { klasse: 'nur-vorlesen' }, ctx.t.reiter.start),
     ...(vorgaenge.length
       ? vorgaenge.map((v, i) => vorhaben(ctx, v, i))
       : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, t.leer))]),
     // Der Termin steht direkt unter dem Vorhaben: Er ist das Nächste, was die Kundin wissen muss.
-    ...terminKarten(ctx),
-    anliegenKarte(ctx, { kurz: true }),
-    erledigt(
-      t,
-      (ctx.sicht.erledigt ?? []).filter((e) => e.text),
+    // Am PC daneben, was schon erledigt ist und wer hilft.
+    spalten(
+      [...terminKarten(ctx), anliegenKarte(ctx, { kurz: true })],
+      [
+        erledigt(
+          t,
+          (ctx.sicht.erledigt ?? []).filter((e) => e.text),
+        ),
+        person,
+      ],
     ),
-    p?.name
-      ? karte(
-          ctx.t.hilfe.person,
-          null,
-          h(
-            'p',
-            { klasse: 'person' },
-            h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
-            h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
-          ),
-          p.email
-            ? h('a', { klasse: 'knopf', href: `mailto:${p.email}` }, zeichen('brief'), ctx.t.hilfe.schreiben)
-            : null,
-        )
-      : null,
-  ].filter(Boolean)
+  ]
 }
