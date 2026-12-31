@@ -53,13 +53,26 @@ interface Schriften {
   eigen: boolean
 }
 
-/** Outfit aus `public/halora/schrift`; ohne die Dateien (Test, offline) bleibt Helvetica, das PDF ist trotzdem gültig. */
+/** Woher die Schrift-Dateien kommen: je Schnitt («400», «600») die Bytes, oder nichts. */
+export type SchriftQuelle = (schnitt: string) => Promise<ArrayBuffer | null>
+
+/** In der App: die Dateien aus `public/halora/schrift`. */
+let schriftQuelle: SchriftQuelle = (schnitt) =>
+  fetch(`./halora/schrift/outfit-${schnitt}.ttf`).then((x) => (x.ok ? x.arrayBuffer() : null))
+
+/**
+ * Setzt, woher die Schrift kommt. Die App braucht das nie. Der Server des Kundenportals erzeugt dasselbe Briefblatt
+ * ohne Browser und holt die Dateien darum aus seinen eigenen Dateien.
+ */
+export function setzeSchriftQuelle(quelle: SchriftQuelle): void {
+  schriftQuelle = quelle
+}
+
+/** Outfit aus der Schrift-Quelle; ohne die Dateien (Test, offline) bleibt Helvetica, das PDF ist trotzdem gültig. */
 async function ladeSchriften(doc: PDFDocument): Promise<Schriften> {
   const { StandardFonts } = await import('pdf-lib')
   try {
-    const [a, b] = await Promise.all(
-      ['400', '600'].map((g) => fetch(`./halora/schrift/outfit-${g}.ttf`).then((x) => (x.ok ? x.arrayBuffer() : null))),
-    )
+    const [a, b] = await Promise.all(['400', '600'].map((g) => schriftQuelle(g)))
     if (a && b) {
       doc.registerFontkit((await import('@pdf-lib/fontkit')).default)
       return {
