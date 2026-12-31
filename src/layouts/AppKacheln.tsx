@@ -1,4 +1,4 @@
-import { Funnel, Gift, House, Receipt, Target, type LucideIcon } from 'lucide-react'
+import { ClipboardCheck, Funnel, Gift, House, Receipt, Target, type LucideIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Signet } from '@/components/shared/Logo'
 import { Tooltip } from '@/components/ui/tooltip'
@@ -12,12 +12,13 @@ const ICONS: Record<Exclude<ExterneApp['id'], 'website'>, LucideIcon> = {
   landingpage: Funnel,
   akquise: Target,
   messe: Gift,
+  vorort: ClipboardCheck,
 }
 
 /**
  * Apps unten in der Seitenleiste wie in V234 (Website, Eturnity, AbaNinja, Landingpage, Akquise, Messe), aber kompakt:
  * eine Reihe kleiner Kacheln, der Name als Tooltip (Chris 19.11.2026: Kacheln mit Namen frassen die halbe Leiste).
- * Ein Klick öffnet die App in einem neuen Tab bzw. im Browser. Eingeklappt untereinander.
+ * Ein Klick öffnet die App in einem neuen Tab bzw. im Browser, «Vor Ort» bleibt im Programm. Eingeklappt untereinander.
  */
 export function AppKacheln({ eingeklappt }: { eingeklappt: boolean }) {
   const { t } = useTranslation()
@@ -34,9 +35,9 @@ export function AppKacheln({ eingeklappt }: { eingeklappt: boolean }) {
           const kachel = (
             <a
               href={app.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${name} (${t('apps.neuerTab')})`}
+              {...(app.intern
+                ? { 'aria-label': name }
+                : { target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${name} (${t('apps.neuerTab')})` })}
               className="group/app focus-visible:ring-ring flex justify-center rounded-lg outline-none focus-visible:ring-2"
             >
               <span

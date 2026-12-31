@@ -2,6 +2,8 @@
 
 **Zweck:** Vom ersten Kontakt bis zur Auftragszusage: Leads erfassen und nachfassen, Pipeline, Termine planen (Tagesroute, Tour, Kalender), Regionen und der Lead-Monatsbericht.
 
+**Vor Ort (31.12.2026):** Kundentermin am Tablet (`components/VorOrt.tsx`, `?lead=…&vorort=1`, Kachel «Vor Ort» unter Apps → `?vorort=1` mit den Terminen von heute). Checklisten je Bereich als Daten: Standard `lib/vorOrtStandard.ts`, eine Einstellung `vor_ort` in der Datenbank ersetzt ihn (`lib/vorOrt.ts`). Werte in `verkaufschancen.besichtigung` (alte Felder oben, neue unter `werte`, `bereiche`, `grund`), Fotos in `dokumente` mit Ordner `besichtigung_<foto>`.
+
 **Stand:** Phase 6 gebaut, Phase 8: SMS-Erinnerung senden, Anfragen aus Outlook oder .eml holen, Termin und Kalender aus Outlook. Neu seit 2.11.2026 (Entscheid 0047): Startansicht «Zu tun» mit 15-Minuten-Uhr, Pipeline in sechs Schritten, Lead-Akte als ganze Seite (Dach, Richtpreis nur intern, Herkunft, nächster Schritt), Anruf-Ergebnis mit Rückruf/SMS-Entwurf, Verkaufssteuerung; Website-Anfragen kommen direkt (`docs/website-anfrage.md`). Seit 3.11.2026 (Entscheid 0052): «Termin-Link senden», der Kunde bucht die Besichtigung auf dimension-solaire.ch (`termin_link_senden`, Edge Function `termin`).
 
 ## Daten

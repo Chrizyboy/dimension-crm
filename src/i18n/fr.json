@@ -1899,6 +1899,33 @@
       "ohneDatum": "Visite sans date",
       "zurOfferte": "Vers l'offre",
       "keinInteresse": "Pas intéressé"
+    },
+    "vorOrt": {
+      "titel": "Sur place",
+      "starten": "Démarrer sur place",
+      "zurAkte": "Vers le dossier du lead",
+      "karte": "Carte",
+      "bereiche": "Qu’est-ce qu’on regarde ?",
+      "fotos": "Photos",
+      "freiwillig": "facultatif",
+      "anzahlFotos": "{{anzahl}} photo(s)",
+      "foto": "Photo",
+      "nochEins": "Encore une",
+      "stand": "{{erledigt}} sur {{total}} points faits",
+      "speichert": "Enregistrement …",
+      "ungespeichert": "Enregistrement dans un instant",
+      "gespeichert": "Tout est enregistré",
+      "abschliessen": "Terminer la visite",
+      "unvollstaendig": "Check-list incomplète",
+      "unvollstaendigText": "Il manque encore {{anzahl}} points. Sans eux, Andy devra redemander pour l’offre.",
+      "weiter": "Continuer la saisie",
+      "trotzdem": "Terminer quand même",
+      "grund": "Pourquoi manque-t-il quelque chose ?",
+      "zuDenLeads": "Vers les leads",
+      "heute": "Rendez-vous du jour",
+      "naechste": "Prochains rendez-vous",
+      "keineTermine": "Aucun rendez-vous client",
+      "keineTermineText": "Aujourd’hui et dans les 7 prochains jours, aucun lead n’est au stade «Rendez-vous»."
     }
   },
   "offerten": {
@@ -13895,7 +13922,8 @@
     "abaninja": "AbaNinja",
     "landingpage": "Leads",
     "akquise": "Acquisition",
-    "messe": "Salon"
+    "messe": "Salon",
+    "vorort": "Sur place"
   },
   "fenster": {
     "ansichtHandy": "Affichage smartphone",

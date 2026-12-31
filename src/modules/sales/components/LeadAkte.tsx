@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   CalendarPlus,
   ChevronDown,
+  ClipboardCheck,
   Contact,
   FileSignature,
   Globe,
@@ -43,6 +44,7 @@ import { LeadAngaben } from './LeadAngaben'
 import { OutlookTermin } from './OutlookTermin'
 import { besichtigungStand, type Besichtigung } from '../lib/besichtigung'
 import { LeadBesichtigung } from './LeadBesichtigung'
+import type { VorOrtDaten } from '../lib/vorOrt'
 import { TerminLinkKnopf } from './TerminLinkKnopf'
 import { LeadDateien } from './LeadDateien'
 import { LeadVerlauf } from './LeadVerlauf'
@@ -53,12 +55,16 @@ import { NaechsterSchritt } from './NaechsterSchritt'
 const StandWechselDialog = lazy(() => import('./StandWechselDialog'))
 const KontaktErfassenDialog = lazy(() => import('./KontaktErfassenDialog'))
 const TerminblattDialog = lazy(() => import('./TerminblattDialog'))
+const VorOrt = lazy(() => import('./VorOrt'))
 
 interface LeadAkteProps {
   id: string
   /** Aus der geladenen Liste; fehlt es (alter Link), lädt die Akte es selbst. */
   geschaeft: Geschaeft | null
   onSchliessen: () => void
+  /** Vor-Ort-Modus offen (?vorort=1). */
+  vorOrt?: boolean
+  onVorOrt?: (an: boolean) => void
 }
 
 const LEAD_STAENDE = new Set(['lead_neu', 'lead_offen', 'lead_spaeter'])
@@ -69,7 +75,7 @@ const LEAD_STAENDE = new Set(['lead_neu', 'lead_offen', 'lead_spaeter'])
  * in der Mitte was passiert ist (Verlauf, Besichtigung, Dateien, KI), rechts was zu tun ist und was wir wissen
  * (nächster Schritt, Dach, Richtpreis nur intern, Herkunft).
  */
-export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps) {
+export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, onVorOrt }: LeadAkteProps) {
   const { t } = useTranslation()
   const mandatZiel = useMandatZiel()
   const navigate = useNavigate()
@@ -118,6 +124,30 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
           <p className="text-muted-foreground text-sm">{t('verkauf.akte.nichtGefunden')}</p>
         )}
       </div>
+    )
+  }
+
+  if (vorOrt && g.verkaufschanceId && akte.details.isSuccess) {
+    return (
+      <Suspense fallback={<Skelett className="h-[32rem]" />}>
+        <VorOrt
+          g={g}
+          verkaufschanceId={g.verkaufschanceId}
+          wert={akte.details.data.besichtigung as VorOrtDaten | null}
+          ordner={dateiOrdner}
+          onZurueck={() => {
+            onVorOrt?.(false)
+          }}
+          onAbschliessen={
+            g.stand === 'termin'
+              ? () => {
+                  onVorOrt?.(false)
+                  setWechsel('offerte')
+                }
+              : undefined
+          }
+        />
+      </Suspense>
     )
   }
 
@@ -205,6 +235,17 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
               >
                 <FileSignature />
                 {t('verkauf.akte.richtofferte')}
+              </Button>
+            )}
+            {g.verkaufschanceId && onVorOrt && (
+              <Button
+                variant={g.stand === 'termin' ? 'primary' : 'secondary'}
+                onClick={() => {
+                  onVorOrt(true)
+                }}
+              >
+                <ClipboardCheck />
+                {t('verkauf.vorOrt.starten')}
               </Button>
             )}
             {g.verkaufschanceId && <AufgabeKnopf bezugTabelle="verkaufschancen" bezugId={g.verkaufschanceId} />}
