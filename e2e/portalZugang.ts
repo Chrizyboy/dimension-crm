@@ -37,13 +37,13 @@ export function zugangTests() {
       expect((await zustand()).zaehler.anliegen).toBe(0)
       await page.getByLabel('Vorname und Name').fill('Petra Meier')
       await page.getByLabel('E-Mail-Adresse der Person').fill('petra.meier@test.local')
-      await page.getByLabel('Mitlesen und Verträge mit mir bestätigen').check()
+      await page.getByLabel('Mitlesen und Verträge mit mir unterschreiben').check()
       await page.getByRole('button', { name: 'Einladung wünschen' }).dblclick()
       await expect(page.locator('#z-dank')).toContainText('Wir schicken Petra Meier eine Einladung')
       expect((await zustand()).zaehler).toMatchObject({ anliegen: 1, vorgaenge: 1 })
       await page.goto('/#hilfe')
       await expect(page.locator('.meldungsliste li')).toContainText(
-        'Petra Meier, petra.meier@test.local. Gebäude: Sonnenweg 8, 5630 Muri. Recht: Mitlesen und Verträge mit mir bestätigen.',
+        'Petra Meier, petra.meier@test.local. Gebäude: Sonnenweg 8, 5630 Muri. Recht: Mitlesen und Verträge mit mir unterschreiben.',
       )
     })
 

@@ -44,7 +44,7 @@ const hole = (pfad: string, kopf: Record<string, string> = { cookie: `${COOKIE}=
 describe('Inhalt des Belegs', () => {
   it('nennt Fassung, Prüfsumme, Personen mit Zeit und Weg in Schweizer Zeit', () => {
     const i = belegInhalt(BELEG)
-    expect(i.titel).toBe('Bestätigung zu Ihrem Werkvertrag')
+    expect(i.titel).toBe('Nachweis der Unterschrift zu Ihrem Werkvertrag')
     // 23:41 Weltzeit ist in der Schweiz schon der 17.: Der Abschlusstag darf nicht um einen Tag danebenliegen.
     expect(i.einleitung).toContain('seit dem 17.01.2027 abgeschlossen')
     expect(i.abschnitte[0]?.zeilen).toEqual([
@@ -61,7 +61,7 @@ describe('Inhalt des Belegs', () => {
       '«Ich habe den Werkvertrag gelesen.»',
       '«Ich darf abschliessen.»',
     ])
-    expect(i.dateiname).toBe('halora-bestaetigung-200031.pdf')
+    expect(i.dateiname).toBe('halora-nachweis-unterschrift-200031.pdf')
   })
 
   it('sagt ehrlich, wer noch fehlt, und lässt den Wortlaut weg, wenn es keinen aus dem Portal gibt', () => {
@@ -74,14 +74,14 @@ describe('Inhalt des Belegs', () => {
       nummer: '../../etc"x',
       unterzeichner: [HANS, { name: 'Sandra Meier', funktion: 'unbekannt', am: null }],
     })
-    expect(i.einleitung).toContain('Il manque encore la confirmation de Sandra Meier.')
+    expect(i.einleitung).toContain('Il manque encore la signature de Sandra Meier.')
     expect(i.abschnitte).toHaveLength(2)
     expect(i.abschnitte[1]?.zeilen[1]).toEqual({ name: 'Sandra Meier', text: 'en attente' })
     expect(i.abschnitte[1]?.zeilen[0]?.text).toBe(
       'le 15.01.2027 à 14:32 dans l’espace client, avec un code reçu par SMS',
     )
     // Der Dateiname kommt in einen Kopf der Antwort: nur Buchstaben, Ziffern und Bindestrich.
-    expect(i.dateiname).toBe('halora-confirmation-etcx.pdf')
+    expect(i.dateiname).toBe('halora-preuve-signature-etcx.pdf')
   })
 
   it('rechnet Sommerzeit richtig und übersteht ein kaputtes Datum', () => {
@@ -139,7 +139,7 @@ describe('Beleg als PDF', () => {
     expect(anfang(eins)).toBe('%PDF-')
     const pdf = await PDFDocument.load(eins, { updateMetadata: false })
     expect(pdf.getPageCount()).toBe(1)
-    expect(pdf.getTitle()).toBe('Bestätigung zu Ihrem Werkvertrag')
+    expect(pdf.getTitle()).toBe('Nachweis der Unterschrift zu Ihrem Werkvertrag')
     expect(pdf.getCreationDate()?.toISOString()).toBe('2027-01-16T23:41:00.000Z')
     // Auch mit Namen ausserhalb der Schrift und sehr langen Texten entsteht ein Beleg.
     const schwierig = await baueBeleg({
@@ -157,7 +157,7 @@ describe('GET /api/beleg.pdf', () => {
     const r = await behandleApi(hole(`/api/beleg.pdf?f=${FASSUNG}`), env, e.abruf)
     expect(r.status).toBe(200)
     expect(r.headers.get('content-type')).toBe('application/pdf')
-    expect(r.headers.get('content-disposition')).toBe('attachment; filename="halora-bestaetigung-200031.pdf"')
+    expect(r.headers.get('content-disposition')).toBe('attachment; filename="halora-nachweis-unterschrift-200031.pdf"')
     expect(r.headers.get('cache-control')).toBe('no-store')
     expect(r.headers.get('x-content-type-options')).toBe('nosniff')
     expect(anfang(new Uint8Array(await r.arrayBuffer()))).toBe('%PDF-')

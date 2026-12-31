@@ -22,6 +22,10 @@ export interface Zustand {
     terminWunsch: number
     wunsch: number
     wunschGeaendert: number
+    vertragVorbereitet: number
+    vertragAbgelegt: number
+    vertragFassungen: number
+    vertragPdf: number
   }
 }
 
@@ -39,7 +43,7 @@ export async function anmelden(page: Page) {
 }
 
 /**
- * Unterschreibt von Hand im Feld auf der Seite «Werkvertrag bestätigen»: zwei Striche mit der Maus (am Handy zählt
+ * Unterschreibt von Hand im Feld auf der Seite «Werkvertrag unterschreiben»: zwei Striche mit der Maus (am Handy zählt
  * sie als Finger). Erst danach lässt sich der Code anfordern.
  */
 export async function unterschreibeVonHand(page: Page) {

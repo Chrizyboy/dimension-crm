@@ -1,4 +1,4 @@
-// Beleg als PDF («Bestätigung zu Ihrem Werkvertrag»). Der Server zeichnet ihn bei jedem Abruf neu aus den Tatsachen
+// Beleg als PDF («Nachweis der Unterschrift zu Ihrem Werkvertrag»). Der Server zeichnet ihn bei jedem Abruf neu aus den Tatsachen
 // der Datenbank, immer gleich: Es gibt keine zweite Ablage, die von der Tabelle abweichen könnte.
 
 import { LineCapStyle, PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib'

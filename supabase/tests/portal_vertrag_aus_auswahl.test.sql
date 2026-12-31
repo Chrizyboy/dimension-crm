@@ -123,7 +123,7 @@ select ok((select jsonb_array_length(wert -> 'zeile' -> 'zahlungsplan') = 2
   'Der Portal-Server bekommt alles fürs PDF: Zeile, Raten nach der gewählten Bedingung, Stückliste, Einstellung');
 select ok((select w.status = 'erstellt' and w.projekt_id is null and w.mandant = 'halora'
              and w.angaben -> 'gewaehlt' = '["Batteriespeicher 10 kWh", "Notstrom-Umschaltung"]'::jsonb
-             and w.angaben -> 'zahlung' ->> 'kondition' = '70_30' and w.angaben ->> 'bemerkungen' = 'Bitte vor dem Sommer'
+             and w.angaben -> 'zahlung' ->> 'kondition' = '70_30' and not (w.angaben ? 'bemerkungen') and w.portal ->> 'bemerkung' = 'Bitte vor dem Sommer'
              and w.portal ->> 'unterzeichner_id' = '00000000-0000-0000-0000-0000000093b2'
              from public.werkvertraege w where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v1')),
   'Der Werkvertrag trägt die gewählten Zusätze mit ihrer Bezeichnung, noch ohne Projekt');

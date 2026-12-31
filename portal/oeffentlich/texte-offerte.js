@@ -46,6 +46,35 @@ export const OFFERTE = {
       geaendert: 'Die Offerte wurde in der Zwischenzeit geändert. Wir haben den aktuellen Stand geladen.',
       text: 'Die Bemerkung ist zu lang. Bitte kürzen Sie sie auf 500 Zeichen.',
     },
+    // Der Berater hat «Werkvertrag gleich unterschreiben» freigeschaltet: Aus der Auswahl entsteht der Vertrag.
+    vertrag: {
+      einleitung:
+        'Ihre Offerte gilt so, wie wir sie Ihnen geschickt haben. Hier wählen Sie, was dazukommt, und sehen sofort den Preis. Aus Ihrer Auswahl erstellen wir gleich Ihren Werkvertrag, den Sie direkt hier unterschreiben. Verbindlich wird es erst mit Ihrer Unterschrift.',
+      einleitungFertig: 'Sie haben den Werkvertrag unterschrieben. Hier sehen Sie, was dazugehört.',
+      erstellen: 'Werkvertrag erstellen und unterschreiben',
+      neuErstellen: 'Werkvertrag mit dieser Auswahl neu erstellen',
+      zumVertrag: 'Werkvertrag lesen und unterschreiben',
+      ansehen: 'Werkvertrag ansehen',
+      laeuft: 'Ihr Werkvertrag wird erstellt …',
+      hinweis:
+        'Wir erstellen Ihren Werkvertrag mit genau dieser Auswahl. Sie lesen ihn in Ruhe und unterschreiben danach von Hand. Bis zu Ihrer Unterschrift können Sie die Auswahl ändern.',
+      hinweisBereit:
+        'Ihr Werkvertrag ist mit genau dieser Auswahl erstellt. Sie lesen ihn in Ruhe und unterschreiben danach von Hand.',
+      titelFertig: 'Ihr Auftrag',
+      dazuFertig: 'Ihre Zusätze',
+      preisFertig: 'Preis laut Werkvertrag',
+      fuerUns: 'Für uns unterschreibt {name}.',
+      bemerkung: 'Bemerkung an uns (freiwillig, steht nicht im Vertrag)',
+      bereit: 'Ihr Werkvertrag liegt zum Unterschreiben bereit: {namen}.',
+      bereitAendern: 'Wählen Sie anders, erstellen wir ihn neu.',
+      bereitWartet: 'Ihr Werkvertrag liegt bereit: {namen}. Ändern lässt er sich hier nicht mehr.',
+      unterschrieben: 'Sie haben den Werkvertrag mit dieser Auswahl unterschrieben. Vielen Dank für Ihren Auftrag.',
+      gruende: {
+        besteht: 'Zu dieser Offerte gibt es bereits einen Werkvertrag. Wir haben den aktuellen Stand geladen.',
+        technik:
+          'Der Werkvertrag konnte gerade nicht erstellt werden. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
+      },
+    },
   },
   fr: {
     titel: 'Composer votre offre',
@@ -89,6 +118,33 @@ export const OFFERTE = {
       auswahl: 'Ce choix n’est pas possible ainsi. Nous avons chargé l’état actuel.',
       geaendert: 'L’offre a été modifiée entre-temps. Nous avons chargé l’état actuel.',
       text: 'La remarque est trop longue. Veuillez la raccourcir à 500 caractères.',
+    },
+    vertrag: {
+      einleitung:
+        'Votre offre est valable telle que nous vous l’avons envoyée. Choisissez ici ce que vous y ajoutez et voyez tout de suite le prix. À partir de votre choix, nous établissons aussitôt votre contrat d’entreprise, que vous signez directement ici. L’engagement ne devient ferme qu’avec votre signature.',
+      einleitungFertig: 'Vous avez signé le contrat d’entreprise. Vous voyez ici ce qu’il comprend.',
+      erstellen: 'Établir et signer le contrat',
+      neuErstellen: 'Établir à nouveau le contrat avec ce choix',
+      zumVertrag: 'Lire et signer le contrat',
+      ansehen: 'Voir le contrat',
+      laeuft: 'Votre contrat est en cours d’établissement …',
+      hinweis:
+        'Nous établissons votre contrat d’entreprise avec ce choix exact. Vous le lisez tranquillement, puis vous signez à la main. Jusqu’à votre signature, vous pouvez modifier votre choix.',
+      hinweisBereit:
+        'Votre contrat est établi avec ce choix exact. Vous le lisez tranquillement, puis vous signez à la main.',
+      titelFertig: 'Votre commande',
+      dazuFertig: 'Vos options',
+      preisFertig: 'Prix selon le contrat',
+      fuerUns: 'Pour nous, c’est {name} qui signe.',
+      bemerkung: 'Remarque pour nous (facultatif, ne figure pas dans le contrat)',
+      bereit: 'Votre contrat est prêt à être signé : {namen}.',
+      bereitAendern: 'Si vous choisissez autrement, nous l’établissons à nouveau.',
+      bereitWartet: 'Votre contrat est prêt : {namen}. Il ne peut plus être modifié ici.',
+      unterschrieben: 'Vous avez signé le contrat avec ce choix. Merci pour votre commande.',
+      gruende: {
+        besteht: 'Il existe déjà un contrat pour cette offre. Nous avons chargé l’état actuel.',
+        technik: 'Le contrat n’a pas pu être établi pour le moment. Veuillez réessayer dans quelques minutes.',
+      },
     },
   },
 }

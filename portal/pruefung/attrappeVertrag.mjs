@@ -16,6 +16,26 @@ const speicher = new Map()
 /** Leert den Speicher (zwischen zwei Tests). */
 export const vertragZurueck = () => speicher.clear()
 
+/** Ein kleines, gültiges PDF mit einer leeren Seite: der fest hinterlegte Werkvertrag der Attrappe. */
+function leeresPdf() {
+  const teile = [
+    '<</Type/Catalog/Pages 2 0 R>>',
+    '<</Type/Pages/Kids[3 0 R]/Count 1>>',
+    '<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]>>',
+  ]
+  let text = '%PDF-1.4\n'
+  const stellen = teile.map((t, i) => {
+    const stelle = text.length
+    text += `${i + 1} 0 obj\n${t}\nendobj\n`
+    return stelle
+  })
+  const xref = text.length
+  text += `xref\n0 ${teile.length + 1}\n0000000000 65535 f \n`
+  for (const stelle of stellen) text += `${String(stelle).padStart(10, '0')} 00000 n \n`
+  text += `trailer\n<</Size ${teile.length + 1}/Root 1 0 R>>\nstartxref\n${xref}\n%%EOF\n`
+  return Buffer.from(text, 'latin1')
+}
+
 /** Für die Tests: «Offerte bereit» mit freigeschalteter Auswahl und «Werkvertrag gleich unterschreiben». */
 export function vertragAn(welt) {
   welt.wahl = { wunsch: null, vertrag: true }
@@ -108,7 +128,7 @@ function daten(welt, gewaehlt, summe) {
 }
 
 /** Beantwortet die drei Aktionen zum Werkvertrag aus der Auswahl. */
-export function vertragAktion(welt, a, port) {
+export function vertragAktion(welt, a, port, fest) {
   if (a.aktion === 'vertrag_vorbereiten') {
     welt.zaehler.vertragVorbereitet++
     if (!welt.wahl?.vertrag) return [409, { ok: false, fehler: 'geaendert' }]
@@ -154,10 +174,13 @@ export function vertragAktion(welt, a, port) {
     }
     return [200, { ok: true, fassung_id: v.fassung }]
   }
-  // vertrag_unterschrieben
-  const v = welt.vertrag
-  if (!v?.fassung || a.fassung !== v.fassung) return [404, { ok: false, fehler: 'dokument' }]
+  // vertrag_unterschrieben: für den Vertrag aus der Auswahl und für den fest hinterlegten (ohne Felder im PDF und
+  // ohne Unterschrift von uns: dort hängt der Server eine Seite «Unterschriften» an).
+  const ausWahl = !!welt.vertrag?.fassung && a.fassung === welt.vertrag.fassung
+  if (!ausWahl && a.fassung !== fest) return [404, { ok: false, fehler: 'dokument' }]
   if (!welt.unterzeichnet) return [404, { ok: false, fehler: 'beleg' }]
+  const v = ausWahl ? welt.vertrag : { fassung: fest, pfad: 'halora/werkvertrag/fest.pdf' }
+  if (!ausWahl && !speicher.has(v.pfad)) speicher.set(v.pfad, leeresPdf())
   const fertig = `halora/unterschrieben/${v.fassung}.pdf`
   const da = speicher.has(fertig)
   const adresse = (pfad) => `http://127.0.0.1:${port}${LESEN}${pfad}?token=x`
@@ -172,11 +195,13 @@ export function vertragAktion(welt, a, port) {
       unterschriften: [
         { name: 'Hans Meier', am: welt.unterzeichnet, weg: 'portal', kanal: 'sms', zeichnung: welt.zeichnung },
       ],
-      halora: {
-        name: FUER_HALORA,
-        am: welt.unterzeichnet,
-        bild_url: da ? null : adresse('unterschriften/beispiel/unterschrift.png'),
-      },
+      halora: ausWahl
+        ? {
+            name: FUER_HALORA,
+            am: welt.unterzeichnet,
+            bild_url: da ? null : adresse('unterschriften/beispiel/unterschrift.png'),
+          }
+        : null,
       fertig_url: da ? adresse(`portal/${fertig}`) : null,
       fassung_url: da ? null : adresse(`portal/${v.pfad}`),
       upload: da ? null : `http://127.0.0.1:${port}${ABLEGEN}${fertig}?token=x`,

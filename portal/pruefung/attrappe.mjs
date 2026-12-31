@@ -295,7 +295,7 @@ export function antworte(schluessel, a) {
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
   if (a.aktion === 'vertrag_vorbereiten' || a.aktion === 'vertrag_freigeben' || a.aktion === 'vertrag_unterschrieben')
-    return vertragAktion(welt, a, PORT)
+    return vertragAktion(welt, a, PORT, FASSUNG)
   return [200, { ok: true, sicht: sicht() }]
 }
 

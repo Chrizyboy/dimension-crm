@@ -509,8 +509,10 @@ begin
   perform 1 from public.zahlungsplan_vorschlag(summe, zahlung, spr, heute, null);
 
   -- `gewaehlt` trägt die Bezeichnungen: so teilt das Dokument in «bestellt» und «nicht bestellt» wie im CRM.
+  -- Die Bemerkung des Kunden kommt NIE in den Vertrag: Sonst stünde ein Text, den niemand bei uns gelesen hat, als
+  -- Abmachung über unserer Unterschrift. Sie geht mit der Aufgabe an die zuständige Person (portal.bemerkung).
   ang := jsonb_strip_nulls(jsonb_build_object('gewaehlt', case when jsonb_array_length(namen) > 0 then namen end,
-           'bemerkungen', bem, 'zahlung', zahlung));
+           'zahlung', zahlung));
   herkunft := jsonb_build_object('offerte_fassung_id', f.id, 'auswahl', to_jsonb(auswahl), 'zugang_id', z_id,
     'letzte_id', p_id, 'bemerkung', bem, 'unterzeichner_id', v -> 'unterzeichner_id', 'am', now());
   if w.id is null then

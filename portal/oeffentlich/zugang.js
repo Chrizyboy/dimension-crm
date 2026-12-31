@@ -166,7 +166,7 @@ function personen(ctx, haus, mitAdresse) {
         ),
       ),
     ),
-    // Einladen lassen und entfernen lassen kann nur, wer am Gebäude auch Verträge bestätigen darf.
+    // Einladen lassen und entfernen lassen kann nur, wer am Gebäude auch Verträge unterschreiben darf.
     haus.unterschreiben ? einladen(ctx, haus) : null,
     haus.unterschreiben ? h('p', { klasse: 'leise' }, t.entfernen, ' ', h('a', { href: '#hilfe' }, t.schreiben)) : null,
   )

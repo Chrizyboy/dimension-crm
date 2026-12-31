@@ -19,6 +19,10 @@
     background 0.2s,
     border-color 0.2s;
 }
+/* Ein Knopf legt seine Anzeige selbst fest: «hidden» muss darum ausdrücklich gelten. */
+.knopf[hidden] {
+  display: none;
+}
 .knopf:hover {
   border-color: var(--tinte);
 }

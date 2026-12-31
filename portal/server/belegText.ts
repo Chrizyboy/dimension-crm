@@ -1,4 +1,4 @@
-// Was auf dem Beleg steht («Bestätigung zu Ihrem Werkvertrag»), als reine Texte. Getrennt vom Zeichnen, damit sich
+// Was auf dem Beleg steht («Nachweis der Unterschrift zu Ihrem Werkvertrag»), als reine Texte. Getrennt vom Zeichnen, damit sich
 // der Wortlaut prüfen lässt, ohne ein PDF zu lesen. Die Tatsachen kommen aus der Datenbank (`portal_beleg`).
 
 /** Eine Person auf dem Beleg, wie die Datenbank sie liefert. */
@@ -72,16 +72,16 @@ export interface BelegInhalt {
 
 const T = {
   de: {
-    titel: 'Bestätigung zu Ihrem Werkvertrag',
-    alle: 'Dieser Beleg hält fest, wer den Werkvertrag wann bestätigt hat. Alle Personen haben bestätigt. Der Vertrag ist seit dem {tag} abgeschlossen.',
-    teil: 'Dieser Beleg hält fest, wer den Werkvertrag wann bestätigt hat. Es fehlt noch die Bestätigung von {wer}. Abgeschlossen ist der Vertrag erst, wenn alle bestätigt haben.',
+    titel: 'Nachweis der Unterschrift zu Ihrem Werkvertrag',
+    alle: 'Dieser Nachweis hält fest, wer den Werkvertrag wann unterschrieben hat. Alle Personen haben unterschrieben. Der Vertrag ist seit dem {tag} abgeschlossen.',
+    teil: 'Dieser Nachweis hält fest, wer den Werkvertrag wann unterschrieben hat. Es fehlt noch die Unterschrift von {wer}. Abgeschlossen ist der Vertrag erst, wenn alle unterschrieben haben.',
     dokument: 'Das Dokument',
     vertrag: 'Vertrag',
     nummer: 'Nummer',
     fassung: 'Fassung',
     fassungWert: '{n}, freigegeben am {tag}',
     pruefsumme: 'Prüfsumme (SHA-256)',
-    personen: 'Bestätigt von',
+    personen: 'Unterschrieben von',
     portal: 'am {tag} um {zeit} Uhr im Kundenportal, mit einem Code per {kanal}',
     portalHand:
       'am {tag} um {zeit} Uhr im Kundenportal von Hand unterschrieben und mit einem Code per {kanal} bestätigt',
@@ -89,7 +89,7 @@ const T = {
     offen: 'noch offen',
     sms: 'SMS',
     mail: 'E-Mail',
-    wortlaut: 'Bestätigter Wortlaut',
+    wortlaut: 'Wortlaut der Erklärungen',
     funktion: { eigentuemer: 'Eigentümer', miteigentuemer: 'Miteigentümer', partner: 'Partner' } as Record<
       string,
       string
@@ -98,27 +98,27 @@ const T = {
       'Massgebend ist der Werkvertrag in der genannten Fassung. Sie finden ihn jederzeit im Kundenportal unter «Unterlagen».',
       'Die Prüfsumme gehört zu genau dieser Datei. Ändert sich darin auch nur ein Zeichen, ändert sich die Prüfsumme.',
     ],
-    datei: 'bestaetigung',
+    datei: 'nachweis-unterschrift',
     und: ' und ',
   },
   fr: {
-    titel: 'Confirmation de votre contrat d’entreprise',
-    alle: 'Ce justificatif indique qui a confirmé le contrat d’entreprise et quand. Toutes les personnes ont confirmé. Le contrat est conclu depuis le {tag}.',
-    teil: 'Ce justificatif indique qui a confirmé le contrat d’entreprise et quand. Il manque encore la confirmation de {wer}. Le contrat n’est conclu que lorsque toutes les personnes ont confirmé.',
+    titel: 'Preuve de signature de votre contrat d’entreprise',
+    alle: 'Cette preuve indique qui a signé le contrat d’entreprise et quand. Toutes les personnes ont signé. Le contrat est conclu depuis le {tag}.',
+    teil: 'Cette preuve indique qui a signé le contrat d’entreprise et quand. Il manque encore la signature de {wer}. Le contrat n’est conclu que lorsque toutes les personnes ont signé.',
     dokument: 'Le document',
     vertrag: 'Contrat',
     nummer: 'Numéro',
     fassung: 'Version',
     fassungWert: '{n}, validée le {tag}',
     pruefsumme: 'Somme de contrôle (SHA-256)',
-    personen: 'Confirmé par',
+    personen: 'Signé par',
     portal: 'le {tag} à {zeit} dans l’espace client, avec un code reçu par {kanal}',
     portalHand: 'le {tag} à {zeit} dans l’espace client, signé à la main et confirmé avec un code reçu par {kanal}',
     papier: 'signé sur papier, saisi le {tag}',
     offen: 'en attente',
     sms: 'SMS',
     mail: 'e-mail',
-    wortlaut: 'Texte confirmé',
+    wortlaut: 'Texte des déclarations',
     funktion: { eigentuemer: 'propriétaire', miteigentuemer: 'copropriétaire', partner: 'partenaire' } as Record<
       string,
       string
@@ -127,7 +127,7 @@ const T = {
       'Le contrat d’entreprise dans la version indiquée fait foi. Vous le trouvez à tout moment dans l’espace client sous « Documents ».',
       'La somme de contrôle correspond exactement à ce fichier. Si un seul caractère change, la somme de contrôle change aussi.',
     ],
-    datei: 'confirmation',
+    datei: 'preuve-signature',
     und: ' et ',
   },
 }

@@ -27,7 +27,7 @@ export async function oeffneDokument(ctx, fassung) {
   return ''
 }
 
-/** Stand der Bestätigung als Marke, oder nichts, wenn dieses Dokument nicht bestätigt wird. */
+/** Stand der Unterschrift als Marke, oder nichts, wenn dieses Dokument nicht unterschrieben wird. */
 function standMarke(t, u) {
   if (!u) return null
   if (u.stand === 'unterzeichnet' || u.ich === 'unterzeichnet') return marke(t.unterzeichnet, 'gut')
@@ -76,7 +76,8 @@ function zeile(ctx, d, meldung) {
       d.unterschrift?.kann
         ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
         : null,
-      (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === d.id)
+      // Zusammenstellen, solange noch gewählt werden kann. Ist der Vertrag dazu unterschrieben, nicht mehr.
+      (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === d.id && w.vertrag?.stand !== 'unterzeichnet')
         ? h(
             'a',
             { klasse: 'knopf haupt klein', href: `#offerte/${d.id}` },
@@ -84,7 +85,19 @@ function zeile(ctx, d, meldung) {
             ctx.t.offerte.zusammenstellen,
           )
         : null,
-      oeffnen,
+      // Im Portal fertig unterschrieben: der Werkvertrag mit den Unterschriften darin. Sonst die gelesene Fassung.
+      fertig && d.unterschrift.unterzeichner?.some((x) => x.weg === 'portal')
+        ? h(
+            'a',
+            {
+              klasse: 'knopf klein',
+              href: `/api/werkvertrag.pdf?f=${encodeURIComponent(d.id)}`,
+              download: 'halora-werkvertrag-unterschrieben.pdf',
+            },
+            zeichen('datei'),
+            t.unterschrieben,
+          )
+        : oeffnen,
       h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
     ),
   )

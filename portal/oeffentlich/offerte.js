@@ -1,7 +1,8 @@
-// Seite «Offerte zusammenstellen»: Die Kundin sieht, was sie zur Offerte dazu wählen kann und was es kostet, und
-// schickt ihre Auswahl als Wunsch an Halora. Wählbar ist nur, was in der Offerte als Option steht; Namen, Preise und
-// was zusammengeht, kommen aus der Datenbank. Die Seite zählt nur die gelieferten Preise zusammen. Gültig ist, was
-// die Datenbank beim Senden prüft und rechnet.
+// Seite «Offerte zusammenstellen»: Die Kundin sieht, was sie zur Offerte dazu wählen kann und was es kostet. Hat der
+// Berater es freigeschaltet, entsteht aus der Auswahl gleich der Werkvertrag zum Unterschreiben; sonst geht die
+// Auswahl als Wunsch an Halora. Wählbar ist nur, was in der Offerte als Option steht; Namen, Preise und was
+// zusammengeht, kommen aus der Datenbank. Die Seite zählt nur die gelieferten Preise zusammen. Gültig ist, was die
+// Datenbank beim Senden prüft und rechnet.
 
 import { ruf } from './api.js'
 import { chf, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
@@ -82,8 +83,24 @@ export function zeigeOfferte(ctx, teil) {
   }
   const beantwortet = w.wunsch && !w.wunsch.offen && w.wunsch.antwort ? w.wunsch : null
   const gesendet = gueltig(optionen, offen?.auswahl ?? [])
-  const entwurf = lese(w.fassung_id)
-  let gewaehlt = entwurf ? gueltig(optionen, entwurf.auswahl) : new Set(gesendet)
+
+  // ---------- Werkvertrag aus der Auswahl ----------
+  // `v` sagt die Datenbank: ob aus der Auswahl ein Werkvertrag entstehen darf und ob schon einer bereitliegt.
+  const tv = t.vertrag
+  const v = w.vertrag ?? null
+  const unterschrieben = v?.stand === 'unterzeichnet'
+  /** Eine Fassung liegt zum Unterschreiben bereit. */
+  const bereit = v?.fassung_id && !unterschrieben ? v : null
+  /** Ändern geht nicht mehr: unterschrieben, oder es fehlt nur noch eine weitere Unterschrift. */
+  const fest = !!v && !v.moeglich && (unterschrieben || !!bereit)
+  /** Ohne Erlaubnis und ohne Fassung bleibt es beim Wunsch an Halora. */
+  const mitVertrag = !!v && (v.moeglich || fest)
+  const imVertrag = new Set(v?.fassung_id ? (v.auswahl ?? []) : [])
+
+  const entwurf = fest ? null : lese(w.fassung_id)
+  let gewaehlt = entwurf
+    ? gueltig(optionen, entwurf.auswahl)
+    : new Set(mitVertrag && v.fassung_id ? imVertrag : gesendet)
   const kennung = entwurf?.id ?? crypto.randomUUID()
 
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
@@ -147,7 +164,23 @@ export function zeigeOfferte(ctx, teil) {
     merke({ fassung: w.fassung_id, id: kennung, auswahl: [...gewaehlt], bemerkung: bemerkung.value })
   })
   const senden = h('button', { type: 'button', klasse: 'knopf haupt voll' }, offen ? t.aendern : t.senden)
+  // Liegt der Vertrag mit genau dieser Auswahl schon bereit, führt der Knopf direkt zur Unterschrift.
+  const zumVertrag = v?.fassung_id
+    ? h(
+        'a',
+        { klasse: `knopf voll ${fest ? 'dunkel' : 'haupt'}`, href: `#vertrag/${v.fassung_id}` },
+        zeichen(fest ? 'datei' : 'stift'),
+        unterschrieben ? tv.ansehen : bereit && v.moeglich ? tv.zumVertrag : tv.ansehen,
+      )
+    : null
   const satz = Number(w.mwst).toLocaleString(ctx.sprache === 'fr' ? 'fr-CH' : 'de-CH')
+  const bemerkungFeld = h(
+    'div',
+    { klasse: 'feld' },
+    h('label', { for: 'o-bemerkung' }, mitVertrag ? tv.bemerkung : t.bemerkung),
+    bemerkung,
+  )
+  const fuss = h('p', { klasse: 'leise' }, mitVertrag ? '' : t.unverbindlich)
 
   /** Bringt alles, was von der Auswahl abhängt, auf den Stand. Die Kästchen bleiben dieselben (Fokus bleibt). */
   function zeige() {
@@ -156,7 +189,7 @@ export function zeigeOfferte(ctx, teil) {
       const noetig = an ? [] : fehlt(z.o, gewaehlt)
       const weicht = an ? [] : (z.o.nicht_mit ?? []).filter((k) => gewaehlt.has(k))
       z.kasten.checked = an
-      z.kasten.disabled = noetig.length > 0
+      z.kasten.disabled = fest || noetig.length > 0
       z.label.dataset.stand = an ? 'an' : noetig.length ? 'zu' : 'aus'
       z.zeichenFeld.replaceChildren(zeichen(noetig.length ? 'schloss' : 'haken'))
       z.grund.textContent = noetig.length
@@ -184,13 +217,73 @@ export function zeigeOfferte(ctx, teil) {
     }
     preis.textContent = neu
     leistePreis.textContent = neu
-    preisWort.textContent = dabei.length ? t.neu : t.preis
+    preisWort.textContent = unterschrieben ? tv.preisFertig : dabei.length ? t.neu : t.preis
     leisteWort.textContent = preisWort.textContent
+    if (mitVertrag) {
+      // Ein Vertrag ohne Zusätze ist auch einer: «so wie offeriert». Darum ist der Knopf nie gesperrt.
+      const derselbe = !!v.fassung_id && gleich(gewaehlt, imVertrag)
+      senden.hidden = fest || derselbe
+      senden.disabled = false
+      senden.textContent = bereit ? tv.neuErstellen : tv.erstellen
+      if (zumVertrag) zumVertrag.hidden = !(fest || derselbe)
+      // Liegt genau dieser Vertrag bereit, gibt es nichts mehr mitzugeben: Die Bemerkung ging beim Erstellen mit.
+      bemerkungFeld.hidden = fest || derselbe
+      fuss.textContent = fest
+        ? ''
+        : `${derselbe ? tv.hinweisBereit : tv.hinweis}${v.fuer_halora ? ` ${fuelle(tv.fuerUns, { name: v.fuer_halora })}` : ''}`
+      return
+    }
     // Senden lohnt sich nur, wenn es etwas zu sagen gibt: eine Auswahl, oder eine andere als die schon gesendete.
     senden.disabled = offen ? gleich(gewaehlt, gesendet) : gewaehlt.size === 0
   }
 
+  /** Erstellt den Werkvertrag mit genau dieser Auswahl und führt zur Unterschrift. */
+  async function erstelleVertrag() {
+    senden.disabled = true
+    senden.setAttribute('aria-busy', 'true')
+    senden.textContent = tv.laeuft
+    meldung.textContent = ''
+    const r = await ruf('vertrag-erstellen', {
+      id: kennung,
+      fassung: w.fassung_id,
+      auswahl: [...gewaehlt],
+      bemerkung: bemerkung.value,
+    })
+    senden.removeAttribute('aria-busy')
+    if (r.status === 401) return ctx.abgelaufen()
+    if (r.status === 200 && r.daten.ok && r.daten.fassung) {
+      merke(null)
+      // Der nächste Seitenwechsel holt den neuen Stand: Dort liegt der Vertrag zum Unterschreiben.
+      ctx.veraltet()
+      location.hash = `#vertrag/${r.daten.fassung}`
+      return
+    }
+    // Offerte, Regeln oder Vertrag haben sich geändert: neuen Stand holen statt eine alte Auswahl zu zeigen.
+    if ((r.status === 400 && r.daten.fehler === 'auswahl') || r.status === 409 || r.status === 404) {
+      merke(null)
+      nachricht = [
+        r.status === 400
+          ? t.gruende.auswahl
+          : r.daten.fehler === 'vertrag_besteht'
+            ? tv.gruende.besteht
+            : t.gruende.geaendert,
+        'ernst',
+      ]
+      return ctx.neuLaden()
+    }
+    meldung.textContent =
+      r.status === 429
+        ? ctx.t.anliegen.gruende.gebremst
+        : r.status === 400 && r.daten.fehler === 'text'
+          ? t.gruende.text
+          : r.status === 500 || r.status === 502
+            ? tv.gruende.technik
+            : ctx.fehlerText(r)
+    zeige()
+  }
+
   senden.addEventListener('click', async () => {
+    if (mitVertrag) return erstelleVertrag()
     senden.disabled = true
     meldung.textContent = ''
     const r = await ruf('offerte-wunsch', {
@@ -238,6 +331,21 @@ export function zeigeOfferte(ctx, teil) {
     t.auswahl,
     { klasse: 'karte offerte-summe' },
     einmal ? h('p', { klasse: `notiz ${einmal[1]}`, role: 'status' }, einmal[0]) : null,
+    unterschrieben
+      ? h('p', { klasse: 'notiz gut', role: 'status' }, zeichen('haken'), h('span', null, tv.unterschrieben))
+      : bereit
+        ? h(
+            'p',
+            { klasse: 'notiz gold', role: 'status' },
+            zeichen('stift'),
+            h(
+              'span',
+              null,
+              fuelle(v.moeglich ? tv.bereit : tv.bereitWartet, { namen: namenVon(v.auswahl) }),
+              v.moeglich ? ` ${tv.bereitAendern}` : '',
+            ),
+          )
+        : null,
     offen
       ? h(
           'p',
@@ -279,10 +387,11 @@ export function zeigeOfferte(ctx, teil) {
     rechnung,
     h('p', { klasse: 'neu-preis' }, preisWort, preis),
     h('p', { klasse: 'leise mwst' }, fuelle(t.mwst, { satz })),
-    h('div', { klasse: 'feld' }, h('label', { for: 'o-bemerkung' }, t.bemerkung), bemerkung),
+    bemerkungFeld,
     meldung,
     senden,
-    h('p', { klasse: 'leise' }, t.unverbindlich),
+    zumVertrag,
+    fuss,
   )
   const leiste = h(
     'div',
@@ -327,7 +436,7 @@ export function zeigeOfferte(ctx, teil) {
         ),
       ),
       karte(
-        t.dazu,
+        unterschrieben ? tv.dazuFertig : t.dazu,
         null,
         // Was eine Wahl auslöst («… fällt damit weg»), steht oben in der Karte, wo man es sieht.
         hinweis,
@@ -342,5 +451,13 @@ export function zeigeOfferte(ctx, teil) {
     [zusammenfassung],
   )
   seite.classList.add('offerte-spalten')
-  return [h('h1', { klasse: 'seitentitel' }, t.titel), h('p', { klasse: 'offerte-einleitung' }, t.einleitung), seite]
+  return [
+    h('h1', { klasse: 'seitentitel' }, unterschrieben ? tv.titelFertig : t.titel),
+    h(
+      'p',
+      { klasse: 'offerte-einleitung' },
+      unterschrieben ? tv.einleitungFertig : mitVertrag ? tv.einleitung : t.einleitung,
+    ),
+    seite,
+  ]
 }
