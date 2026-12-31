@@ -65,6 +65,8 @@ describe('PortalWahl', () => {
       screen.getByRole('checkbox', { name: 'Notstrom-Umschaltung geht nur mit Batteriespeicher 10 kWh' }),
     )
     await userEvent.click(screen.getAllByRole('checkbox', { name: 'Dem Kunden empfehlen' })[0] as HTMLElement)
+    // Was gilt, steht auch bei zugeklappten Regeln als Satz unter der Komponente.
+    expect(screen.getByText('Geht nur mit Batteriespeicher 10 kWh')).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
     await waitFor(() => {
       expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith('o1', {

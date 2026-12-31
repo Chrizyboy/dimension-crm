@@ -72,6 +72,17 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
     setEntwurf({ ...regeln, empfohlen: an ? [...liste, k] : liste })
   }
 
+  /** Was für eine Komponente schon gilt, als kurze Sätze unter ihrem Namen. */
+  const kurz = (k: string) => {
+    // In der Reihenfolge der Offerte, nicht in der des Ankreuzens.
+    const nur = stand.optionen.filter((x) => (regeln.braucht[k] ?? []).includes(x.k)).map((x) => x.name)
+    const nicht = stand.optionen.filter((x) => x.k !== k && schliesstAus(regeln.nicht_mit, k, x.k)).map((x) => x.name)
+    return [
+      ...(nur.length ? [t('portalWahl.brauchtKurz', { liste: nur.join(t('portalWahl.oder')) })] : []),
+      ...(nicht.length ? [t('portalWahl.nichtMitKurz', { liste: nicht.join(', ') })] : []),
+    ]
+  }
+
   return (
     <section className="border-border flex flex-col gap-3 border-t pt-3 text-sm" aria-labelledby={`wahl-${offerteId}`}>
       <div className="flex flex-wrap items-center gap-2">
@@ -107,39 +118,48 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
                 />
                 {t('portalWahl.empfehlen')}
               </label>
+              {kurz(o.k).map((satz) => (
+                <p key={satz} className="text-muted-foreground mt-1 text-xs break-words">
+                  {satz}
+                </p>
+              ))}
               {andere.length > 0 && (
-                <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                  <fieldset>
+                // Zugeklappt, damit die schmale Spalte kurz bleibt; die Sätze darüber sagen, was schon gilt.
+                <details className="mt-2">
+                  <summary className="cursor-pointer text-xs font-medium">{t('portalWahl.regeln')}</summary>
+                  <fieldset className="mt-2">
                     <legend className="text-muted-foreground text-xs">{t('portalWahl.braucht')}</legend>
                     {andere.map((x) => (
-                      <label key={x.k} className="mt-1 flex items-center gap-2">
+                      <label key={x.k} className="mt-1 flex items-start gap-2">
                         <Checkbox
+                          className="mt-0.5"
                           aria-label={t('portalWahl.brauchtName', { a: o.name, b: x.name })}
                           checked={(regeln.braucht[o.k] ?? []).includes(x.k)}
                           onCheckedChange={(an) => {
                             setzeBraucht(o.k, x.k, an === true)
                           }}
                         />
-                        {x.name}
+                        <span className="min-w-0 break-words">{x.name}</span>
                       </label>
                     ))}
                   </fieldset>
-                  <fieldset>
+                  <fieldset className="mt-3">
                     <legend className="text-muted-foreground text-xs">{t('portalWahl.nichtMit')}</legend>
                     {andere.map((x) => (
-                      <label key={x.k} className="mt-1 flex items-center gap-2">
+                      <label key={x.k} className="mt-1 flex items-start gap-2">
                         <Checkbox
+                          className="mt-0.5"
                           aria-label={t('portalWahl.nichtMitName', { a: o.name, b: x.name })}
                           checked={schliesstAus(regeln.nicht_mit, o.k, x.k)}
                           onCheckedChange={(an) => {
                             setEntwurf({ ...regeln, nicht_mit: setzePaar(regeln.nicht_mit, o.k, x.k, an === true) })
                           }}
                         />
-                        {x.name}
+                        <span className="min-w-0 break-words">{x.name}</span>
                       </label>
                     ))}
                   </fieldset>
-                </div>
+                </details>
               )}
             </li>
           )
