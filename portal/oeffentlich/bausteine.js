@@ -45,6 +45,25 @@ export function karte(titel, eig, ...kinder) {
   return h('section', { klasse: 'karte', ...eig }, titel ? h('h2', { klasse: 'karten-titel' }, titel) : null, ...kinder)
 }
 
+/**
+ * Zwei Spalten am PC, am Handy untereinander: links das, was die Person tut, rechts das, was sie nur nachschaut.
+ * Leere Einträge fallen weg. Bleibt links nichts, rückt die erste Karte von rechts nach links, damit am PC keine
+ * Karte allein über die ganze Breite läuft.
+ * @param {(Node | null | undefined | false)[]} links
+ * @param {(Node | null | undefined | false)[]} rechts
+ * @returns {HTMLElement}
+ */
+export function spalten(links, rechts) {
+  let [l, r] = [links.filter(Boolean), rechts.filter(Boolean)]
+  if (!l.length && r.length > 1) [l, r] = [r.slice(0, 1), r.slice(1)]
+  return h(
+    'div',
+    { klasse: l.length && r.length ? 'spalten' : 'spalten eine' },
+    l.length ? h('div', { klasse: 'spalte' }, l) : null,
+    r.length ? h('div', { klasse: 'spalte' }, r) : null,
+  )
+}
+
 const ZONE = 'Europe/Zurich'
 const ort = (sprache) => (sprache === 'fr' ? 'fr-CH' : 'de-CH')
 

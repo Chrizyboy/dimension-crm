@@ -6,24 +6,41 @@
   gap: 10px;
   min-height: 52px;
   padding: 12px 22px;
-  border-radius: 999px;
-  border: 1.5px solid var(--tinte);
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--rand);
   background: var(--flaeche);
   color: var(--tinte);
   font: inherit;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   text-align: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.knopf:hover {
+  border-color: var(--tinte);
 }
 .knopf.haupt {
   background: var(--gold);
   border-color: var(--gold);
-  box-shadow: 0 10px 24px -10px rgba(232, 163, 23, 0.8);
+}
+.knopf.haupt:hover {
+  background: var(--gold-tief);
+  border-color: var(--gold-tief);
 }
 .knopf.dunkel {
   background: var(--tinte);
+  border-color: var(--tinte);
   color: #fff;
+}
+.knopf[disabled]:hover {
+  border-color: var(--rand);
+}
+.knopf.haupt[disabled]:hover {
+  background: var(--gold);
+  border-color: var(--gold);
 }
 .knopf.voll {
   width: 100%;
@@ -69,11 +86,14 @@
   font: inherit;
   font-size: 1.15rem;
   padding: 13px 16px;
-  border-radius: 14px;
-  border: 1.5px solid #8a8a92;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--rand);
   background: #fff;
   color: var(--tinte);
   width: 100%;
+}
+.feld input:hover {
+  border-color: var(--tinte);
 }
 #f-code,
 #f-vcode {
@@ -104,7 +124,7 @@
   gap: 10px;
   align-items: flex-start;
   padding: 14px 16px;
-  border-radius: 16px;
+  border-radius: 12px;
 }
 .notiz.gut {
   background: var(--gut-hell);
@@ -129,10 +149,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 999px;
-  padding: 3px 12px;
-  font-size: 0.95rem;
-  font-weight: 600;
+  border-radius: 7px;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
   max-width: 100%;
 }
 .marke .zeichen {
@@ -203,6 +223,10 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.person strong,
+.zeile-text strong {
+  font-weight: 500;
+}
 .person {
   display: flex;
   gap: 14px;
@@ -216,9 +240,8 @@
   color: #fff;
   display: grid;
   place-items: center;
-  font-family: var(--kopf);
-  font-weight: 700;
-  font-size: 1.2rem;
+  font-weight: 500;
+  font-size: 1.1rem;
   flex: none;
 }
 .ohne-skript {

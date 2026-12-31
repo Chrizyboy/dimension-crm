@@ -148,6 +148,15 @@ test.describe('Kundenportal am Handy', () => {
     }
   })
 
+  test('Die Leiste der Bereiche liegt am Handy unten und verdeckt die Kopfzeile nicht', async ({ page }) => {
+    await anmelden(page)
+    const leiste = await page.locator('#reiter').boundingBox()
+    const logo = await page.locator('#logo').boundingBox()
+    expect(Math.round((leiste?.y ?? 0) + (leiste?.height ?? 0))).toBe(844)
+    expect(leiste?.y ?? 0).toBeGreaterThan((logo?.y ?? 0) + (logo?.height ?? 0))
+    await expect(page.locator('#logo')).toBeInViewport()
+  })
+
   test('Im Querformat verdecken feste Leisten höchstens einen Viertel der Höhe', async ({ page }) => {
     await page.setViewportSize({ width: 747, height: 325 })
     await anmelden(page)
