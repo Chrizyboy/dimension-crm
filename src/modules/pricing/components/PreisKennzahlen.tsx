@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { hinweise } from '../lib/hinweise'
+import { LAGER_IN_PREISEN } from '../lib/zusaetze'
 import type { Artikel, PreisHinweis, PreisRegeln } from '../types'
 
 const TON: Record<PreisHinweis, string> = {
@@ -33,7 +34,10 @@ export function PreisKennzahlen({
   const { t } = useTranslation()
   const zahl: Record<PreisHinweis, number> = { marge: 0, ekAlt: 0, ohneEk: 0, datenblatt: 0, lager: 0 }
   for (const a of artikel) for (const h of hinweise(a, regeln)) zahl[h]++
-  const arten: PreisHinweis[] = regeln?.kategorien ? ['marge', 'ekAlt', 'datenblatt', 'lager'] : ['datenblatt', 'lager']
+  const lager: PreisHinweis[] = LAGER_IN_PREISEN ? ['lager'] : []
+  const arten: PreisHinweis[] = regeln?.kategorien
+    ? ['marge', 'ekAlt', 'datenblatt', ...lager]
+    : ['datenblatt', ...lager]
   const kachel = 'flex flex-col items-start gap-0.5 rounded-lg border px-3 py-2 text-left'
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
