@@ -49,6 +49,8 @@ const CHECKLISTE = ['drt', 'ai', 'schema', 'iat', 'rsF', 'pmF', 'rsR', 'pmR', 'c
  */
 export function GeschaeftKarten({ akte }: { akte: Kundenakte }) {
   const { t } = useTranslation()
+  // Interessen als Text der Auswahlliste, nie der Schlüssel (Prüfung 01.01.2027).
+  const interessen = useAuswahl('interesse')
   const quelle = useAuswahl('quelle')
   const { verkaufschancen, offerten, projekte, werkvertraege } = akte
   if (verkaufschancen.length + offerten.length + projekte.length + werkvertraege.length === 0) {
@@ -153,7 +155,7 @@ export function GeschaeftKarten({ akte }: { akte: Kundenakte }) {
             <Angabe label={t('akte.feld.quelle')}>{quelle.text(v.quelle)}</Angabe>
             <Angabe label={t('akte.feld.termin')}>{terminText(v.termin_am)}</Angabe>
             <Angabe label={t('akte.feld.zustaendig')}>{v.zustaendig}</Angabe>
-            <Angabe label={t('akte.feld.interesse')}>{v.interesse.join(', ')}</Angabe>
+            <Angabe label={t('akte.feld.interesse')}>{v.interesse.map(interessen.text).join(', ')}</Angabe>
             <Angabe label={t('akte.feld.finanzierung')}>{v.finanzierung}</Angabe>
             <Angabe label={t('akte.feld.foerderung')}>{v.foerderung}</Angabe>
             <Angabe label={t('akte.feld.zeithorizont')}>{v.zeithorizont}</Angabe>

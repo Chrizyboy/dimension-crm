@@ -25,6 +25,7 @@ interface Ausgang {
   anhaenge: { dokument_id: string; name?: string }[] | null
   absender_person_id: string | null
   freigegeben_von: string | null
+  mandant?: string | null
 }
 
 /** Dokument für einen Anhang. */
@@ -126,13 +127,26 @@ export function versandFehler(f: unknown): string {
   return m.startsWith('konfiguration:') ? 'nicht_eingerichtet' : 'intern'
 }
 
+/**
+ * Absender der SMS je Mandat: Dimension wie bisher (`absender`, «DimSolaire»), andere Mandate aus
+ * `absender_mandate.<m>` oder «Halora» (höchstens 11 Zeichen). Sonst kam bei Halora-Kunden «DimSolaire» an.
+ */
+export function smsAbsender(
+  e: { absender?: string; absender_mandate?: Record<string, string> } | undefined,
+  mandant: string | null | undefined,
+): string {
+  if (mandant && mandant !== 'dimension')
+    return e?.absender_mandate?.[mandant] ?? (mandant === 'halora' ? 'Halora' : 'DimSolaire')
+  return e?.absender ?? 'DimSolaire'
+}
+
 /** Freigegebene Einträge senden (höchstens limit). Gibt zurück, wie viele raus sind und wie viele scheiterten. */
 export async function ausgangAbarbeiten(limit = 10): Promise<{ gesendet: number; fehler: number }> {
   const zeilen = await dienst.rpc<Ausgang[]>('ausgang_holen', { p_limit: limit })
   const ein = eingerichtet()
-  const [sms] = await dienst.lies<{ einstellungen: { absender?: string } }[]>(
-    'integrationen?dienst=eq.sms&select=einstellungen',
-  )
+  const [sms] = await dienst.lies<
+    { einstellungen: { absender?: string; absender_mandate?: Record<string, string> } }[]
+  >('integrationen?dienst=eq.sms&select=einstellungen')
   // Hinweis zum Zählen von Öffnen und Klicks (einstellungen.marketing.datenschutz), nur wenn Werbe-Mails dabei sind.
   const hinweis: Record<string, string> = {}
   if (zeilen.some(wirdGezaehlt)) {
@@ -159,7 +173,7 @@ export async function ausgangAbarbeiten(limit = 10): Promise<{ gesendet: number;
     try {
       if (a.kanal === 'sms') {
         if (!ein.sms) throw new Error('konfiguration:ASPSMS_USERKEY')
-        await smsSenden(a.an, a.text ?? '', sms?.einstellungen.absender ?? 'DimSolaire')
+        await smsSenden(a.an, a.text ?? '', smsAbsender(sms?.einstellungen, a.mandant))
       } else {
         const person = a.absender_person_id ?? a.freigegeben_von
         if (!person) throw new DienstFehler('ausgang.kein_absender', 400, 'Kein Absender')

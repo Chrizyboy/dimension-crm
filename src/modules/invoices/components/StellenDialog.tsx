@@ -29,6 +29,8 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
     queryKey: ['rechnungen', 'tranche-meilenstein', r.zahlungsplan_id],
     queryFn: () => ladeTrancheMeilenstein(r.zahlungsplan_id ?? ''),
     enabled: Boolean(r.zahlungsplan_id),
+    // Fehlt die Funktion (Cloud noch ohne Update), stellt der Dialog wie bisher, ohne zu warten.
+    retry: false,
   })
   const [trotzdem, setTrotzdem] = useState(false)
   const offenerMeilenstein = meilenstein.data && !meilenstein.data.erreicht ? meilenstein.data.grund : null

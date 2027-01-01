@@ -43,7 +43,7 @@ Die Handy-Ansicht für die Montage und die Büro-Sicht dazu: Tagesplan, ein Rapp
 
 1. Die geplante Inspektion steht in «Mein Tag» mit Zeitfenster und Paket. **Wartung beginnen**.
 2. Prüfpunkte abhaken und Messwerte eintragen. Daneben steht der Wert vom letzten Mal; weicht er mehr als 10 % ab, ist er markiert. Messungen gibt es nur beim Paket Premium.
-3. Wie jeder Rapport **Abschliessen**. Die nächste Inspektion rechnet Dimension Work, das PDF zeigt beide Werte.
+3. Wie jeder Rapport **Abschliessen**. Die nächste Inspektion rechnet Halora Work, das PDF zeigt beide Werte.
 
 ### Einen Nachtrag (Regie) erfassen
 
@@ -105,6 +105,7 @@ Im Reiter **Zeiten** nachtragen oder dem Büro melden; die Buchhaltung korrigier
 ## Neu {#neu}
 
 - 01.01.2027: Das IBN-Protokoll lässt sich erst abschliessen, wenn die Montage mit **Montage ist fertig** gemeldet ist. Pflicht sind je nach Anlage die Punkte zu Sicherheit und Messung (bei PV z. B. Erdung, Isolation, Leerlaufspannung), Messwerte als Zahl grösser null. Der Dialog nennt, was fehlt; nur die übrigen offenen Punkte (z. B. Batterie) bestätigst du mit einem Häkchen, dass sie nicht zutreffen. Eine Montage von heute öffnet auch über **Rapport weiterführen** zuerst den **Sicherheits-Check**, solange er fehlt.
+- 01.01.2027: Die Mail zum Rapport und der Rapport-Druck lauten im Mandat Halora auf **Halora Energie AG**.
 - 27.11.2026: Baustelle & Rapporte steht unter **Bauplanung** (oben umschalten). Monteure ohne Bauplanung sehen den Bereich weiter direkt.
 - 04.11.2026: Jede Zeit braucht ein Ziel (**Wofür**): Baustelle, Service-Fall oder Lager / Werkstatt, Fahrzeug, Weiterbildung. «Ohne Baustelle» gibt es nicht mehr; der Lohn-Export zeigt das Ziel. Ein Knopf startet und stoppt die Zeit fürs ganze Team. Foto des Tages pro Baustelle: ohne Foto kein Stopp, Erinnerung um 18:00. Ein Rapport pro Baustelle und Tag fürs Team (**Rapport weiterführen**); am Handy zeigt die Montage nur **Mein Tag**, **Wochenplan** und **Zeiten**.
 - 03.11.2026: «In den Papierkorb» für Rapporte und Zeiten; abgeschlossene Rapporte nur die Administration, exportierte Zeiten gar nicht, mit Rückfrage und «Rückgängig». Zurückholen unter Papierkorb (Menü oben rechts).

@@ -12,9 +12,9 @@ const lauf = Date.now().toString().slice(-6)
 test('Monteur: nur Zeit, Spesen und Plan, Arbeit starten und stoppen, Spese erfassen', async ({ page }) => {
   await anmelden(page, 'milo@test.local', true)
 
-  // Kein CRM-Rahmen: keine Navigation, keine Suche, dafür das Logo «Dimension Work».
+  // Kein CRM-Rahmen: keine Navigation, keine Suche, dafür das Logo «Halora Work».
   await expect(page.getByRole('navigation', { name: /Hauptnavigation|Schnellnavigation/ })).toHaveCount(0)
-  await expect(page.getByRole('img', { name: /Dimension Work/ }).first()).toBeVisible()
+  await expect(page.getByRole('img', { name: /Halora Work/ }).first()).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Mein Plan' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Spesen' })).toBeVisible()
 

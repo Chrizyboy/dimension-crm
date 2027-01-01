@@ -1,4 +1,5 @@
 import { formatDatum } from '@/lib/format'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Lager-Listen als PDF (Greiferzettel, Stückliste), A4 hoch, nach Lagerplatz. Seit 08.12.2026 öffnet «Drucken» zuerst
@@ -52,7 +53,7 @@ export async function listePdf(b: ListenBlatt): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(`${b.titel} ${b.untertitel}`))
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const mono = await doc.embedFont(StandardFonts.Courier)
@@ -60,7 +61,7 @@ export async function listePdf(b: ListenBlatt): Promise<Uint8Array> {
   const farbe = (c: readonly [number, number, number]) => rgb(c[0], c[1], c[2])
   let logo: Awaited<ReturnType<typeof doc.embedPng>> | null = null
   try {
-    const roh = await fetch(`./logo/logo-hell-${b.sprache}.png`).then((r) => (r.ok ? r.arrayBuffer() : null))
+    const roh = await fetch(druckFirma().logo(b.sprache)).then((r) => (r.ok ? r.arrayBuffer() : null))
     if (roh) logo = await doc.embedPng(roh)
   } catch {
     // Ohne Logo ist das Blatt trotzdem brauchbar.
