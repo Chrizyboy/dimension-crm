@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, innendienst, montage, geschaeftsleitung
 ---
 
@@ -46,7 +46,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 
 1. Ist der Einsatz vorbei, steht der Rapport unter **Rapporte und Verrechnung**.
 2. Kostenpflichtig? **Rechnung erstellen** legt einen Entwurf in [Rechnungen](kapitel:invoices) an.
-3. Fall auf **Erledigt** setzen. Kommt der Kunde wieder: **Wieder öffnen**.
+3. **Erledigt** und eintragen, was gemacht wurde (kommt in den Verlauf). Offene Punkte der Checkliste und ein Einsatz, der erst noch kommt, stehen als Hinweis da. Kommt der Kunde wieder: **Wieder öffnen**.
 
 ### Eine Meldung von der Website bearbeiten
 
@@ -93,6 +93,7 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
+- 01.01.2027: **Erledigt** fragt nach, was gemacht wurde, und zeigt offene Checklisten-Punkte und einen späteren Einsatz. Ein Einsatz vor dem Eingang des Falls wird abgewiesen, im Verlauf stehen die Namen des Teams.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

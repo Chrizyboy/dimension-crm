@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2027-01-01
 rollen: montage, projektleitung, buchhaltung
 ---
 
@@ -36,7 +36,7 @@ La vue mobile pour le montage et la vue bureau correspondante : planning du jour
 ### Protocoler la mise en service (MES)
 
 1. Le dernier jour de montage, **Commencer la MES**.
-2. Saisir tous les points de contrôle et mesures, photos de l’onduleur et du compteur.
+2. Saisir tous les points de contrôle et mesures, photos de l’onduleur et du compteur. **Clôturer** ne fonctionne que si au moins un point est rempli. Les points qui ne concernent pas l’installation (p. ex. batterie pour une pompe à chaleur) se confirment avec la case « Ces points ne concernent pas cette installation ».
 3. Clôturer avec signature. L’installation est créée dans [Service & garantie](kapitel:aftersales).
 
 ### Faire une inspection (contrat d’entretien)
@@ -104,6 +104,7 @@ Le rattraper dans l’onglet **Heures** ou le signaler au bureau ; la comptabili
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : le protocole de MES ne se clôture plus sans points de contrôle. La fenêtre indique les points ouverts ; ce qui ne concerne pas l’installation se confirme avec une case.
 - 27.11.2026: Chantier & rapports se trouve sous **Planification** (bascule en haut). Les monteurs sans Planification le voient toujours directement.
 - 04.11.2026: Chaque temps a besoin d’une affectation (**Pour quoi**) : chantier, cas de service ou dépôt / atelier, véhicule, formation. «Sans chantier» n’existe plus ; l’export salaires montre l’affectation. Un bouton démarre et arrête le temps de toute l’équipe. Photo du jour par chantier : pas de stop sans photo, rappel à 18:00. Un rapport par chantier et par jour pour l’équipe (**Continuer le rapport**) ; sur mobile, le montage ne voit que **Ma journée**, **Planning** et **Temps**.
 - 03.11.2026: «Mettre à la corbeille» pour les rapports et les temps; rapports clôturés seulement par l'administration, temps exportés jamais, avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).

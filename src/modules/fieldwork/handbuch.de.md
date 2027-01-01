@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-27
+stand: 2027-01-01
 rollen: montage, projektleitung, buchhaltung
 ---
 
@@ -36,7 +36,7 @@ Die Handy-Ansicht für die Montage und die Büro-Sicht dazu: Tagesplan, ein Rapp
 ### Die Inbetriebnahme (IBN) protokollieren
 
 1. Beim letzten Montagetag **IBN beginnen**.
-2. Alle Prüfpunkte und Messwerte eintragen, Fotos von Wechselrichter und Zähler.
+2. Alle Prüfpunkte und Messwerte eintragen, Fotos von Wechselrichter und Zähler. **Abschliessen** geht erst, wenn mindestens ein Prüfpunkt ausgefüllt ist. Punkte, die bei dieser Anlage nicht zutreffen (z. B. Batterie bei einer Wärmepumpe), bestätigst du mit dem Häkchen «Diese Punkte treffen bei dieser Anlage nicht zu».
 3. Mit Unterschrift abschliessen. Die Anlage entsteht in [Service & Garantie](kapitel:aftersales).
 
 ### Eine Inspektion (Wartungsvertrag) machen
@@ -104,6 +104,7 @@ Im Reiter **Zeiten** nachtragen oder dem Büro melden; die Buchhaltung korrigier
 
 ## Neu {#neu}
 
+- 01.01.2027: Das IBN-Protokoll lässt sich nicht mehr ohne Prüfpunkte abschliessen. Der Dialog nennt die offenen Punkte; was nicht zutrifft, bestätigst du mit einem Häkchen.
 - 27.11.2026: Baustelle & Rapporte steht unter **Bauplanung** (oben umschalten). Monteure ohne Bauplanung sehen den Bereich weiter direkt.
 - 04.11.2026: Jede Zeit braucht ein Ziel (**Wofür**): Baustelle, Service-Fall oder Lager / Werkstatt, Fahrzeug, Weiterbildung. «Ohne Baustelle» gibt es nicht mehr; der Lohn-Export zeigt das Ziel. Ein Knopf startet und stoppt die Zeit fürs ganze Team. Foto des Tages pro Baustelle: ohne Foto kein Stopp, Erinnerung um 18:00. Ein Rapport pro Baustelle und Tag fürs Team (**Rapport weiterführen**); am Handy zeigt die Montage nur **Mein Tag**, **Wochenplan** und **Zeiten**.
 - 03.11.2026: «In den Papierkorb» für Rapporte und Zeiten; abgeschlossene Rapporte nur die Administration, exportierte Zeiten gar nicht, mit Rückfrage und «Rückgängig». Zurückholen unter Papierkorb (Menü oben rechts).

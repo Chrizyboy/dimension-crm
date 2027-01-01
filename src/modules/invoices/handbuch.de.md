@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2027-01-01
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -38,14 +38,14 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 
 ### Eine Rechnung stellen und senden
 
-1. Entwurf öffnen, **Stellen**. Erst jetzt bekommt sie die Nummer (R2026-001 …) und das Fälligkeitsdatum. Danach ist sie fest.
+1. Entwurf öffnen, **Stellen**. Eine Rückfrage zeigt, was auffällt (Betrag weicht vom Zahlungsplan ab, noch ohne Erstvisum, keine IBAN oder MWST-Nummer). Erst jetzt bekommt sie die Nummer (R2026-001 …) und das Fälligkeitsdatum. Danach ist sie fest. Eine Rechnung mit negativem Total lässt sich nicht stellen.
 2. Normaler Weg: **An AbaNinja**. Die Rechnung liegt dort als Entwurf mit QR-Rechnung, versendet wird aus AbaNinja.
-3. Rückfall: **Per Mail**. Das PDF mit QR-Zahlteil liegt mit der Mail im [Ausgangskorb](kapitel:outbox) und geht erst nach Freigabe raus.
+3. Rückfall: **Per Mail**. Das PDF mit QR-Zahlteil liegt mit der Mail im [Ausgangskorb](kapitel:outbox) und geht erst nach Freigabe raus. Fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer, ist **Per Mail** gesperrt.
 
 ### Eine Zahlung erfassen
 
 1. Meistens nichts zu tun: **Abgleich AbaNinja** holt die Zahlungen und setzt den Stand.
-2. Von Hand: Rechnung öffnen, **Zahlung erfassen**, Betrag und **Eingang am**.
+2. Von Hand: Rechnung öffnen, **Zahlung erfassen**, Betrag und **Eingang am** (nicht in der Zukunft, Betrag über 0). Mehr als offen geht nur mit Häkchen; die Akte zeigt dann **Überzahlt**. Eine falsche Zahlung über den Papierkorb daneben entfernen; das steht im Verlauf.
 3. Teilzahlung? Der Rest bleibt offen, Stand **Teilbezahlt**.
 
 ### Mahnen
@@ -153,6 +153,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
+- 01.01.2027: **Stellen** fragt nach und zeigt Abweichungen. Keine negativen Rechnungen und nichts aus einem stornierten Werkvertrag. Zahlungen von Hand nur über 0 und nicht in der Zukunft; zu viel nur mit Häkchen, sichtbar als **Überzahlt**. **Zahlung entfernen** mit Rückfrage, Entfernen und Storno stehen im Verlauf. **Per Mail** ist ohne IBAN oder MWST-Nummer gesperrt. Entwürfe aus dem Zahlungsplan heissen nach der Reihenfolge der Raten (letzte = Schlussrechnung).
 - 30.12.2026: Im Mandat Halora heisst die Firma auf Rechnungen **Halora Energie AG**, und das PDF (**PDF**, **Per Mail**, Mahnung) steht auf dem Halora-Briefblatt wie die Akontorechnung für Hünenberg: Schriftzug oben links, Kasten **Rechnung an**, Positionen als Tabelle, QR-Zahlteil unten. **Abgleich AbaNinja** übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, jetzt auch die Positionen, wenn sie auf den Rappen zum Total passen; sonst bleibt wie bisher eine Zeile mit dem Total. So erscheint auch eine AbaNinja-Rechnung über **PDF** im Halora-Format. Schon übernommene Rechnungen ändern sich nicht. Bei Dimension Solaire bleibt das PDF gleich.
 - 29.12.2026: Im Mandat Halora tragen neue Rechnungen die Firma Halora Energie. Rechnungen, die vor dem Umzug von Dimension Solaire gestellt wurden, erscheinen wieder in der Liste und behalten ihre Firma. Entwürfe wurden auf Halora Energie umgestellt.
 - 03.12.2026: Neues Feld **Beleg-Adresse AbaNinja (DeepBox)** unter Einstellungen › Firmen & Bank. Freigegebene Lieferantenrechnungen gehen als PDF dorthin.

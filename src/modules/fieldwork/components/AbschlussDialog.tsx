@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
-import { Switch } from '@/components/ui/schalter'
+import { Checkbox, Switch } from '@/components/ui/schalter'
 import { melde } from '@/services/meldungen'
-import { useBilder, usePflichtfotos, useRapportNachtraege } from '../hooks/useBaustelle'
+import { useBilder, usePflichtfotos, usePruefpunkte, useRapportNachtraege } from '../hooks/useBaustelle'
 import { useRapportInfo } from '../hooks/useLeitung'
 import { fehlendePflichtfotos, pflichtFuer } from '../lib/pflichtfotos'
 import { rapportAbschliessen } from '../services/monteur'
@@ -33,6 +33,7 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const [werbung, setWerbung] = useState(false)
   const [verrechnung, setVerrechnung] = useState<Verrechnung | null>(r.verrechnung)
   const [laeuft, setLaeuft] = useState(false)
+  const [punkteOk, setPunkteOk] = useState(false)
   const [vorbehalte, setVorbehalte] = useState<string[]>([])
   const nachtraege = useRapportNachtraege(r.id)
   const info = useRapportInfo(r.einsatz_id).data ?? null
@@ -43,6 +44,14 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const sprache = useUi((z) => z.sprache)
   const bilder = useBilder(r.id)
   const jeArt = pflichtFuer(usePflichtfotos().data, r.art)
+  // IBN-Protokoll: ohne jeden Prüfpunkt sperrt auch die Datenbank. Nicht jeder Punkt passt zu jeder Anlage
+  // (Wärmepumpe, ohne Batterie): einzelne offene Punkte bestätigt die Person ausdrücklich.
+  const punkte = usePruefpunkte()
+  const punkteOffen =
+    r.art === 'ibn'
+      ? (punkte.data ?? []).filter((p) => r.pruefpunkte[p.schluessel] == null || r.pruefpunkte[p.schluessel] === '')
+      : []
+  const punkteListe = punkteOffen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', ')
   // Montage mit Einsatz: Pflichtfotos gelten für die ganze Baustelle und erst bei der Abnahme.
   const fotosFehlen =
     r.art === 'montage' && info
@@ -57,17 +66,21 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const fehlt =
     !r.arbeiten?.trim() && !schritteHeute
       ? t('baustelle.abschluss.arbeitenFehlen')
-      : fotosFehlen.length > 0
-        ? t('baustelle.abschluss.fotosFehlen', {
-            liste: fotosFehlen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', '),
-          })
-        : (r.art === 'service' || r.art === 'wartung') && !verrechnung
-          ? t('baustelle.abschluss.verrechnungFehlt')
-          : !brauchtUnterschrift
-            ? false
-            : ohne
-              ? !grund.trim() && t('baustelle.abschluss.grundFehlt')
-              : (!bild || !name.trim()) && t('baustelle.abschluss.unterschriftFehlt')
+      : punkteOffen.length > 0 && punkteOffen.length === (punkte.data ?? []).length
+        ? t('baustelle.abschluss.pruefpunkteFehlen')
+        : punkteOffen.length > 0 && !punkteOk
+          ? t('baustelle.abschluss.pruefpunkteBestaetigen')
+          : fotosFehlen.length > 0
+            ? t('baustelle.abschluss.fotosFehlen', {
+                liste: fotosFehlen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', '),
+              })
+            : (r.art === 'service' || r.art === 'wartung') && !verrechnung
+              ? t('baustelle.abschluss.verrechnungFehlt')
+              : !brauchtUnterschrift
+                ? false
+                : ohne
+                  ? !grund.trim() && t('baustelle.abschluss.grundFehlt')
+                  : (!bild || !name.trim()) && t('baustelle.abschluss.unterschriftFehlt')
 
   async function abschliessen() {
     setLaeuft(true)
@@ -120,6 +133,20 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
         }
       >
         <div className="flex flex-col gap-4">
+          {punkteOffen.length > 0 && punkteOffen.length < (punkte.data ?? []).length && (
+            <div role="alert" className="bg-warn-soft flex flex-col gap-2 rounded-md p-3 text-sm">
+              <p>{t('baustelle.abschluss.pruefpunkteOffen', { liste: punkteListe })}</p>
+              <label className="flex items-start gap-2">
+                <Checkbox
+                  checked={punkteOk}
+                  onCheckedChange={(an) => {
+                    setPunkteOk(an === true)
+                  }}
+                />
+                <span>{t('baustelle.abschluss.pruefpunkteTreffenNicht')}</span>
+              </label>
+            </div>
+          )}
           {r.art === 'montage' && (
             <label className="flex items-center justify-between gap-3 text-sm">
               {t('baustelle.abschluss.montageFertig')}

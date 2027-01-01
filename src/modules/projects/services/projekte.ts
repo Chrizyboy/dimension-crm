@@ -175,10 +175,13 @@ export async function schrittSetzen(
   if (error) throw error
 }
 
-/** In den Bau übernehmen, mit oder ohne Termin; gibt «ohne_termin», «geplant» oder «gebaut» zurück. */
+/**
+ * In den Bau übernehmen, mit oder ohne Termin; ein Termin in der Vergangenheit braucht `gebaut: true` (Altprojekt).
+ * Gibt «ohne_termin», «geplant» oder «gebaut» zurück.
+ */
 export async function bauPlanen(
   projektId: string,
-  p: { standort_id?: string; von?: string; bis?: string },
+  p: { standort_id?: string; von?: string; bis?: string; gebaut?: boolean },
 ): Promise<'ohne_termin' | 'geplant' | 'gebaut'> {
   const { data, error } = await db().rpc('projekt_bau_planen', { p_id: projektId, p })
   if (error) throw error

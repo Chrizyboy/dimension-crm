@@ -116,13 +116,11 @@ export async function zahlungErfassen(e: {
   if (error) throw error
 }
 
-/** Falsch erfasste Zahlung in den Papierkorb. */
-export async function zahlungEntfernen(id: string): Promise<void> {
-  const { error } = await db()
-    .from('rechnung_zahlungen')
-    .update({ geloescht_am: new Date().toISOString() })
-    .eq('id', id)
+/** Betrag einer Tranche im Zahlungsplan (Rappen), zum Vergleich vor dem Stellen; null, wenn es sie nicht gibt. */
+export async function ladeTrancheBetrag(id: string): Promise<number | null> {
+  const { data, error } = await db().from('zahlungsplan').select('betrag_rappen').eq('id', id).maybeSingle()
   if (error) throw error
+  return data?.betrag_rappen ?? null
 }
 
 /** Gestellte Rechnung als Entwurf an AbaNinja. */

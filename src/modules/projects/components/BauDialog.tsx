@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
+import { Checkbox } from '@/components/ui/schalter'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
@@ -38,13 +39,18 @@ export function BauDialog({
     bis: '',
   })
   const tage = projekt.werktage ?? 3
+  // Termin vor heute = Altprojekt «als gebaut» (Anlage, IBN, abgeschlossen): nur mit ausdrücklichem Häkchen.
+  const [gebaut, setGebaut] = useState(false)
+  const bis = w.bis || (w.von ? endeNachWerktagen(w.von, tage) : '')
+  // «Heute» wie die Datenbank (Zürich), sonst sind App und Datenbank um Mitternacht verschiedener Meinung.
+  const vergangen = Boolean(bis) && bis < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
 
   async function speichern(mitTermin: boolean) {
     let ergebnis = ''
     const ok = await aus(async () => {
       ergebnis = await bauPlanen(projekt.id, {
         ...(w.standort ? { standort_id: w.standort } : {}),
-        ...(mitTermin && w.von ? { von: w.von, bis: w.bis || endeNachWerktagen(w.von, tage) } : {}),
+        ...(mitTermin && w.von ? { von: w.von, bis, ...(vergangen && gebaut ? { gebaut: true } : {}) } : {}),
       })
     })
     if (!ok) return
@@ -81,7 +87,7 @@ export function BauDialog({
             <Button variant="ghost" onClick={() => void speichern(false)} disabled={laeuft}>
               {t('projekte.bau.ohneTermin')}
             </Button>
-            <Button onClick={() => void speichern(true)} laedt={laeuft} disabled={!w.von}>
+            <Button onClick={() => void speichern(true)} laedt={laeuft} disabled={!w.von || (vergangen && !gebaut)}>
               {t('projekte.bau.planen')}
             </Button>
           </>
@@ -127,7 +133,22 @@ export function BauDialog({
             />
           </Feld>
         </div>
-        <p className="text-muted-foreground mt-3 text-sm">{t('projekte.bau.hilfe')}</p>
+        {vergangen ? (
+          <div role="alert" className="bg-warn-soft mt-3 flex flex-col gap-2 rounded-md p-3 text-sm">
+            <p>{t('projekte.bau.vergangen')}</p>
+            <label className="flex items-start gap-2">
+              <Checkbox
+                checked={gebaut}
+                onCheckedChange={(an) => {
+                  setGebaut(an === true)
+                }}
+              />
+              <span>{t('projekte.bau.gebautBestaetigen')}</span>
+            </label>
+          </div>
+        ) : (
+          <p className="text-muted-foreground mt-3 text-sm">{t('projekte.bau.hilfe')}</p>
+        )}
       </DialogInhalt>
     </Dialog>
   )

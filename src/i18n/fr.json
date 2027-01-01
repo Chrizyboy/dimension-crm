@@ -2902,7 +2902,8 @@
       "montage": "Montage",
       "ibn": "Mise en service",
       "schluss": "Facture finale"
-    }
+    },
+    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi."
   },
   "preise": {
     "titel": "Prix",
@@ -3761,7 +3762,15 @@
     "wahl_unterschrift_aus": "La signature dans le portail client est désactivée pour ce mandat.",
     "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
-    "unterschrift_fehlt": "Dépose d'abord ta signature."
+    "unterschrift_fehlt": "Dépose d'abord ta signature.",
+    "projekt_termin_vergangen": "La date est dans le passé. Pour un ancien projet déjà construit, cocher la case, sinon choisir une date à partir d’aujourd’hui.",
+    "baustelle_pruefpunkte_fehlen": "Aucun point de contrôle n’est encore rempli dans le protocole de mise en service.",
+    "finanzen_zahlung_negativ": "Un paiement doit être supérieur à 0. Supprimer les paiements erronés dans la liste.",
+    "finanzen_zahlung_zukunft": "La date de paiement est dans le futur.",
+    "finanzen_rechnung_negativ": "Une facture d’un montant négatif ne peut pas être émise.",
+    "finanzen_vertrag_storniert": "Le contrat d’entreprise de ce projet est annulé. Plus rien n’en est facturé.",
+    "service_termin_vor_eingang": "L’intervention est antérieure à l’entrée du cas.",
+    "werkvertrag_zahlangaben_fehlen": "Pour la facture d’acompte, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Envoyer sans facture ou facturer par AbaNinja."
   },
   "ausgang": {
     "knopf": {
@@ -4978,7 +4987,9 @@
         "ohne_termin": "dans la planification, date en attente",
         "geplant": "planifié",
         "gebaut": "saisi comme construit"
-      }
+      },
+      "vergangen": "La date est dans le passé. L’installation est alors considérée comme construite : projet terminé, toutes les étapes jusqu’à la mise en service faites, installation créée avec la date de mise en service. Réservé aux anciens projets déjà construits.",
+      "gebautBestaetigen": "Oui, l’installation est déjà construite et en service (reprendre un ancien projet)."
     },
     "akte": {
       "greiferzettel": "Bon de prélèvement",
@@ -5694,6 +5705,13 @@
       "hinweis": "Chez {{name}} pour attribution : qui reprend le cas ?",
       "hinweisOhne": "Personne n’est encore attribué : qui reprend le cas ?",
       "badge": "À attribuer"
+    },
+    "erledigen": {
+      "titel": "Terminer {{nummer}}",
+      "checkliste": "Liste de contrôle : {{offen}} points sur {{alle}} encore ouverts.",
+      "einsatz": "L’intervention n’est prévue que le {{datum}}.",
+      "vermerk": "Terminé",
+      "loesung": "Qu’est-ce qui a été fait ?"
     }
   },
   "wartung": {
@@ -6707,7 +6725,11 @@
       "vorbehalte": "Réserves à la réception",
       "vorbehalt": "Réserve {{nr}}",
       "vorbehaltDazu": "Ajouter une réserve",
-      "vorbehalteHinweis": "Chaque réserve devient une tâche pour le chef de projet."
+      "vorbehalteHinweis": "Chaque réserve devient une tâche pour le chef de projet.",
+      "pruefpunkteFehlen": "Aucun point de contrôle n’est encore rempli dans le protocole de mise en service.",
+      "pruefpunkteOffen": "Encore ouverts dans le protocole de mise en service : {{liste}}.",
+      "pruefpunkteTreffenNicht": "Ces points ne concernent pas cette installation.",
+      "pruefpunkteBestaetigen": "Merci de remplir les points ouverts ou de confirmer qu’ils ne concernent pas cette installation."
     },
     "neu": {
       "knopf": "Nouveau rapport",
@@ -7285,7 +7307,9 @@
         "fehler": "erreur",
         "verworfen": "rejeté"
       },
-      "mehr": "Autres actions"
+      "mehr": "Autres actions",
+      "zahlungName": "Paiement {{betrag}} du {{datum}}",
+      "ueberzahlt": "Trop-perçu : {{betrag}} payé de plus que facturé."
     },
     "pos": {
       "text": "Texte",
@@ -7302,7 +7326,10 @@
       "betrag": "Montant CHF",
       "datum": "Reçu le",
       "notiz": "Remarque",
-      "erfassen": "Saisir le paiement"
+      "erfassen": "Saisir le paiement",
+      "positiv": "Merci de saisir un montant supérieur à 0. Supprimer les paiements erronés dans la liste.",
+      "zukunft": "La date est dans le futur.",
+      "zuViel": "C’est {{mehr}} de plus que le montant ouvert. Enregistrer quand même (trop-perçu, reste visible dans le dossier)."
     },
     "mahnen": {
       "titel": "{{stufe}}e rappel pour {{nummer}}",
@@ -7325,7 +7352,8 @@
       "titel": "{{nummer}} par e-mail",
       "mahnungTitel": "Rappel pour {{nummer}} par e-mail",
       "pdf": "Création du PDF …",
-      "beschreibung": "L’e-mail part via la boîte d’envoi depuis ta messagerie. Normalement, la facture QR vient d’AbaNinja."
+      "beschreibung": "L’e-mail part via la boîte d’envoi depuis ta messagerie. Normalement, la facture QR vient d’AbaNinja.",
+      "ohneZahlteil": "Pour l’envoi par e-mail, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Sans eux, le PDF n’a pas de section de paiement ; merci d’envoyer par AbaNinja."
     },
     "mailtext": {
       "betreff": "Facture {{nummer}} · {{titel}}",
@@ -7735,6 +7763,18 @@
       "offen": "Émises",
       "ueberfaellig": "En retard",
       "bezahlt": "Payées"
+    },
+    "stellen": {
+      "titel": "Émettre la facture ?",
+      "text": "La facture de {{betrag}} reçoit un numéro et la date du jour. Ensuite, elle ne peut plus qu’être annulée.",
+      "abweichung": "Le plan de paiement prévoit {{plan}}, la facture est de {{rechnung}}.",
+      "ohneVisum": "La direction de projet n’a pas encore donné son premier visa.",
+      "fehlt": {
+        "iban": "Il manque un IBAN valable dans les données de l’entreprise : le PDF n’a pas de section de paiement QR. Envoi alors par AbaNinja.",
+        "mwst": "Il manque le numéro TVA dans les données de l’entreprise : le PDF n’est pas une facture TVA valable."
+      },
+      "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
+      "allesGut": "Montant et données sont complets."
     }
   },
   "spesen": {

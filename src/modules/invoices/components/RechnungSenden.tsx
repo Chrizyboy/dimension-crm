@@ -65,7 +65,8 @@ export function RechnungSenden({
   const werte = {
     nummer: r.nummer ?? '',
     titel: r.titel,
-    betrag: formatChf(r.offen_rappen, { mitWaehrung: true }),
+    // Rechnung: Betrag wie im PDF; Erinnerung und Mahnung: was noch offen ist.
+    betrag: formatChf(art ? r.offen_rappen : r.total_rappen, { mitWaehrung: true }),
     faellig: r.faellig_am ? formatDatum(r.faellig_am) : '',
     frist: r.mahnfrist ? formatDatum(r.mahnfrist) : '',
     stufe: mahnstufe,

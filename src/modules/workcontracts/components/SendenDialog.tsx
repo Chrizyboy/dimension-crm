@@ -16,7 +16,7 @@ import { ladeRechnung, rechnungPdfAblegen } from '@/services/rechnungsdaten'
 import { ladeUnterschrift } from '@/services/unterschrift'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { VERTRAG_SCHLUESSEL } from '../hooks/useWerkvertraege'
-import { vertragInhalt } from '../lib/vertragInhalt'
+import { vertragInhalt, vorlagePasst } from '../lib/vertragInhalt'
 import { ladePositionen } from '../services/auftragsdaten'
 import { anzahlungsrechnung, ladeEinstellung, ladeVertragDateien, vertragPdfAblegen } from '../services/werkvertraege'
 import { werkvertragPdf } from '../services/vertragPdf'
@@ -99,7 +99,13 @@ export function SendenDialog({
         neu.push({ ...(await rechnungPdfAblegen(r, await rechnungPdf(r, ts))), vorgewaehlt: true })
         await qc.invalidateQueries({ queryKey: ['rechnungen'] })
       }
-      const weitere = (await ladeVertragDateien(w)).filter((d) => !neu.some((n) => n.id === d.id))
+      // Ältere Fassungen desselben Namens (z. B. nach erneutem Vorbereiten) nicht noch einmal anbieten.
+      const namen = new Set(neu.map((n) => n.name))
+      const weitere = (await ladeVertragDateien(w)).filter((d) => {
+        if (neu.some((n) => n.id === d.id) || namen.has(d.name)) return false
+        namen.add(d.name)
+        return true
+      })
       await qc.invalidateQueries({ queryKey: VERTRAG_SCHLUESSEL })
       setDateien([...neu, ...weitere])
     } catch (f) {
@@ -166,6 +172,11 @@ export function SendenDialog({
         }
       >
         <div className="flex flex-col gap-3 text-sm">
+          {!vorlagePasst(w) && (
+            <p role="alert" className="bg-warn-soft text-warn rounded-md p-3">
+              {t('werkvertraege.vorlagePasstNicht')}
+            </p>
+          )}
           <p className="flex items-center gap-2">
             <FileText className="text-muted-foreground size-4" />
             {t(ab ? 'werkvertraege.senden.ab' : 'werkvertraege.senden.vertrag', {

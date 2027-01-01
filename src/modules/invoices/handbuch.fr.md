@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2027-01-01
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -38,14 +38,14 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 ### Émettre et envoyer une facture
 
-1. Ouvrir le brouillon, **Émettre**. C’est seulement maintenant qu’elle reçoit son numéro (R2026-001 …) et son échéance. Ensuite, elle est figée.
+1. Ouvrir le brouillon, **Émettre**. Une question de contrôle montre ce qui frappe (montant différent du plan de paiement, pas encore de premier visa, pas d’IBAN ou de numéro TVA). C’est seulement maintenant qu’elle reçoit son numéro (R2026-001 …) et son échéance. Ensuite, elle est figée. Une facture au total négatif ne peut pas être émise.
 2. Voie normale : **Vers AbaNinja**. La facture y est en brouillon avec facture QR, l’envoi se fait depuis AbaNinja.
-3. Solution de repli : **Par e-mail**. Le PDF avec section paiement QR est avec le mail dans la [Boîte d’envoi](kapitel:outbox) et ne part qu’après validation.
+3. Solution de repli : **Par e-mail**. Le PDF avec section paiement QR est avec le mail dans la [Boîte d’envoi](kapitel:outbox) et ne part qu’après validation. S’il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque, **Par e-mail** est bloqué.
 
 ### Saisir un paiement
 
 1. Le plus souvent rien à faire : **Synchroniser AbaNinja** récupère les paiements et met à jour l’état.
-2. À la main : ouvrir la facture, **Saisir un paiement**, montant et **Reçu le**.
+2. À la main : ouvrir la facture, **Saisir un paiement**, montant et **Reçu le** (pas dans le futur, montant supérieur à 0). Plus que le montant ouvert seulement avec la case cochée ; le dossier indique alors **Trop-perçu**. Supprimer un paiement erroné avec la corbeille à côté ; cela figure dans l’historique.
 3. Paiement partiel ? Le reste reste ouvert, état **Payée partiellement**.
 
 ### Envoyer un rappel
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Émettre** demande confirmation et montre les écarts. Pas de factures négatives ni rien d’un contrat d’entreprise annulé. Paiements à la main seulement supérieurs à 0 et pas dans le futur ; trop seulement avec la case, visible comme **Trop-perçu**. **Supprimer le paiement** avec confirmation, suppression et annulation figurent dans l’historique. **Par e-mail** est bloqué sans IBAN ou numéro TVA. Les brouillons du plan de paiement sont nommés selon l’ordre des tranches (dernière = facture finale).
 - 30.12.2026 : Dans le mandat Halora, la société sur les factures s’appelle **Halora Energie AG**, et le PDF (**PDF**, **Par e-mail**, rappel) est établi sur le papier à en-tête Halora comme la facture d’acompte de Hünenberg : logo en haut à gauche, encadré **Facture à**, positions en tableau, section paiement QR en bas. **Synchroniser AbaNinja** reprend désormais aussi les positions des factures émises directement dans AbaNinja, si elles correspondent au total au centime près ; sinon il reste comme avant une ligne avec le total. Ainsi une facture AbaNinja apparaît aussi au format Halora via **PDF**. Les factures déjà reprises ne changent pas. Pour Dimension Solaire, le PDF reste identique.
 - 29.12.2026 : Dans le mandat Halora, les nouvelles factures portent la société Halora Energie. Les factures émises par Dimension Solaire avant le transfert réapparaissent dans la liste et gardent leur société. Les brouillons sont passés à Halora Energie.
 - 03.12.2026 : nouveau champ **Adresse justificatifs AbaNinja (DeepBox)** dans Réglages › Sociétés et banque. Les factures fournisseurs validées y partent en PDF.

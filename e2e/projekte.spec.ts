@@ -105,7 +105,12 @@ test('Service-Fall erfassen, Notiz, erledigen', async ({ page }) => {
   await expect(page.getByText('Fernzugriff geprüft')).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   await page.getByRole('button', { name: 'Erledigt', exact: true }).click()
+  // «Erledigt» will wissen, was gemacht wurde; das steht danach im Verlauf.
+  const erledigen = page.getByRole('dialog', { name: /erledigen$/ })
+  await erledigen.getByLabel('Was wurde gemacht?').fill('Wechselrichter neu gestartet')
+  await erledigen.getByRole('button', { name: 'Erledigt', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Wieder öffnen' })).toBeVisible()
+  await expect(page.getByText('Erledigt: Wechselrichter neu gestartet')).toBeVisible()
 
   await page.getByRole('button', { name: 'Zurück zum Leitstand' }).click()
   // Aftersales wie V234: Liste mit Filtern nach Stand und Kategorie (Entscheid 0067).
