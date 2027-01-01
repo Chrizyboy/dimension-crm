@@ -143,6 +143,11 @@ export function gilt(wenn: Wenn | undefined, d: VorOrtDaten | null | undefined, 
   return true
 }
 
+/** Anker eines Teils auf der Seite, damit die Foto-Übersicht dorthin springen kann. */
+export function vorOrtTeilAnker(teil: string): string {
+  return `vor-ort-teil-${teil}`
+}
+
 /** Sichtbare Teile in der Reihenfolge der Seite: Allgemein, Zusatz-Teile, die zutreffen, gewählte Bereiche. */
 export function sichtbareTeile(d: VorOrtDaten | null | undefined, bereiche: readonly string[], e: VorOrtEinstellung) {
   return [
