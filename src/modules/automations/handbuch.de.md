@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: administration
 ---
 
@@ -47,6 +47,8 @@ Wenn etwas passiert, erledigt Halora Work die nächsten Schritte: Aufgaben, Meld
 - Der Motor läuft auf dem Server jede Minute, auch wenn niemand Halora Work offen hat.
 - Nur Neues löst aus: was vor dem Einschalten passiert ist oder aus der Übernahme stammt, zählt nicht.
 - Aufgaben erscheinen unter [Aufgaben](kapitel:tasks) und auf [Mein Tag](kapitel:today).
+- Aufgaben und Meldungen «an eine Rolle» gehen nur an Personen, die das Mandat des Datensatzes sehen. Hat dort niemand diese Rolle, gilt der nächste Eintrag der Automation (meist die Administration).
+- Neuer Auftrag, auch nach der Unterschrift im Kundenportal: Die Automation **Offerte angenommen: Auftrag vorbereiten** legt den Entwurf der Anzahlungsrechnung an und gibt der Buchhaltung die Aufgabe «Anzahlungsrechnung prüfen und stellen». Gestellt und gesendet wird von Hand. Wer die Aufgabe bekommt, lässt sich in der Automation einstellen.
 
 ## Regeln {#regeln}
 
@@ -66,6 +68,7 @@ Neue Auslöser baut die Entwicklung in der Datenbank. Über **Fehler melden** im
 
 ## Neu {#neu}
 
+- 01.01.2027: Aufgaben und Meldungen «an eine Rolle» gehen nur noch an Personen mit dem Mandat des Datensatzes. Vorher konnte die Aufgabe «Anzahlungsrechnung prüfen und stellen» zu einem Halora-Auftrag bei jemandem landen, der Halora nicht sieht, und blieb dann unsichtbar.
 - 29.12.2026: Nachrichten für Datensätze im Mandat Halora nennen Halora Energie, info@halora.ch und www.halora.ch statt Dimension Solaire. Die Vorlagen bleiben dieselben, getauscht wird beim Erstellen der Nachricht. SMS-Schritte überspringen Schweizer Festnetznummern («Keine Handynummer»).
 - 03.12.2026: Kein eigener Reiter mehr oben: Einstellungen › Mein Konto › **Automationen** › **Zum Modul**.
 - 27.11.2026: Automationen haben keinen eigenen Eintrag mehr: **Einstellungen** (unten in der Seitenleiste) öffnen, oben **Automationen** wählen.

@@ -37,6 +37,20 @@ const LEISTUNG: [RegExp, string][] = [
   [/dach/i, 'dach'],
 ]
 
+/**
+ * Kundenart der Website (`kundenart`: «efh», «mfh», «gewerbe», «landwirtschaft», «gemeinde» oder leer; die Wahl im
+ * Rechner fliesst dort ein) → Gebäudeart im CRM (Auswahlliste `gebaeudeart`). Leer oder unbekannt setzt nichts.
+ */
+const GEBAEUDE: [RegExp, string][] = [
+  [/^(efh|einfamilien)/i, 'einfamilienhaus'],
+  [/^(mfh|mehrfamilien)/i, 'mehrfamilienhaus'],
+  [/landwirt/i, 'landwirtschaft'],
+  [/gemeinde|(ö|oe)ffentlich/i, 'gemeinde'],
+  [/gewerb|firma|unternehm|betrieb/i, 'gewerbe'],
+]
+const gebaeudeAus = (v: string | undefined): string | undefined =>
+  v ? GEBAEUDE.find(([muster]) => muster.test(v.trim()))?.[1] : undefined
+
 /** Werbe-Herkunft (Entscheid 0069): Klick-IDs von Google, utm_* und Einstieg. Leere Werte werden nicht gespeichert. */
 const HERKUNFT: [string, string[], number][] = [
   ['gclid', ['gclid'], 200],
@@ -102,7 +116,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const firma = text(k.firmenname, 160) ?? text(k.unternehmen, 160)
   // Einstiege «Kauf prüfen» und «Contracting prüfen» des Solarrechners für Betriebe (Entscheid 0073): Die Website
   // schickt `grossprojekt` (true/false) und `anliegen`. Nur diese zwei Anliegen gelten, alles andere wird verworfen.
-  const grossprojekt = k.grossprojekt === true || /^(true|ja|1)$/i.test(text(k.grossprojekt, 10) ?? '')
+  const willGross = k.grossprojekt === true || /^(true|ja|1)$/i.test(text(k.grossprojekt, 10) ?? '')
   const anliegen = ['kauf', 'contracting'].find((a) => a === text(k.anliegen, 20)?.toLowerCase())
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
   // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
@@ -117,14 +131,20 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
       : undefined
   // Werte des Rechners einzeln (Objekt «rechner»): Verbrauch und Dach ans Gebäude, der Rest lesbar in die Notiz.
   const rechner = rechnerWerte(k)
+  // Gebäudeart: zuerst `kundenart` (geht immer mit), sonst das Gebäude aus dem Rechner-Bericht.
+  const gebaeude = gebaeudeAus(kundenart) ?? gebaeudeAus(rechner.gebaeude)
+  // Gemeinden laufen über die Ausschreibungen, nie als Grossprojekt (Entscheid 0082): normaler Lead, Wunsch in der Notiz.
+  const grossprojekt = willGross && gebaeude !== 'gemeinde'
+  // Hat der Rechner mit einem Speicher gerechnet, gehört die Batterie zum Interesse. 0 kWh ist kein Wunsch.
+  if (rechner.speicher_kwh && !interesse.includes('batterie')) interesse.push('batterie')
 
   const notiz = [
     `Formular: ${formular}`,
     weitere.length ? `Weitere Leistungen: ${weitere.join(', ')}` : '',
     kundenart ? `Kundenart: ${kundenart}` : '',
     firma ? `Firma: ${firma}` : '',
-    grossprojekt
-      ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
+    willGross
+      ? `${grossprojekt ? 'Grossprojekt' : 'Anliegen der Gemeinde'}: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
       : '',
     bestehend
       ? `Bestehende Solaranlage: ${bestehend === 'speicher' ? 'Speicher nachrüsten' : 'Erweiterung prüfen'}`
@@ -167,7 +187,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     },
     objekt: {
       ...adresse,
-      ...(grossprojekt || /gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}),
+      ...(gebaeude || grossprojekt ? { gebaeudeart: gebaeude ?? 'gewerbe' } : {}),
     },
     lead: {
       interesse,

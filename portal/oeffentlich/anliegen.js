@@ -4,6 +4,7 @@
 
 import { ruf } from './api.js'
 import { adresse, dp, h, karte, tagLang } from './bausteine.js'
+import { fotoFeld } from './anliegenFotos.js'
 import { anliegenListe } from './anliegenListe.js'
 import { fuelle } from './texte.js'
 
@@ -113,6 +114,8 @@ export function anliegenFormular(ctx, fassung) {
   const haus = h('select', { id: 'a-haus' })
   const hausFeld = h('div', { klasse: 'feld' }, h('label', { for: 'a-haus' }, t.gebaeude), haus)
   const senden = h('button', { type: 'submit', klasse: 'knopf haupt' }, t.senden)
+  // Fotos gehören nur zu Störung und Mangel; dort helfen sie der Technik am meisten.
+  const fotos = fotoFeld(ctx)
 
   /** Passt Beschriftung, Hinweis und Gebäudewahl an die gewählte Art an. */
   const stelleEin = () => {
@@ -125,6 +128,7 @@ export function anliegenFormular(ctx, fassung) {
       ...haeuser.map((g) => h('option', { value: g.id, selected: g.id === entwurf.objekt }, adresse(g))),
     )
     hausFeld.hidden = haeuser.length < 2
+    if (fotos.element) fotos.element.hidden = entwurf.wahl === 'nachricht' || Boolean(dokument)
   }
   stelleEin()
 
@@ -193,6 +197,7 @@ export function anliegenFormular(ctx, fassung) {
     gefahr,
     hausFeld,
     h('div', { klasse: 'feld' }, marke, text, hilfe, zaehler),
+    fotos.element,
     meldung,
     senden,
   )
@@ -221,11 +226,26 @@ export function anliegenFormular(ctx, fassung) {
       return
     }
     merke(null)
+    // Die Meldung ist angekommen. Erst jetzt die Fotos: Gelingt eines nicht, steht das im Dank, die Meldung gilt.
+    let zuFotos = ''
+    if (entwurf.wahl !== 'nachricht' && !dokument) {
+      senden.textContent = t.fotosSenden
+      const f = await fotos.sende(entwurf.id, entwurf.objekt)
+      if (f.abgelaufen) return ctx.abgelaufen()
+      zuFotos = f.fehler
+        ? t.fotoFehler
+        : f.ok === 1
+          ? t.fotoDank.eins
+          : f.ok
+            ? fuelle(t.fotoDank.mehr, { n: f.ok })
+            : ''
+    }
     const bis = tagLang(r.daten.rueckmeldung_bis, ctx.sprache)
     const telefon = ctx.sicht.kontakt?.telefon
     dank = [
       bis ? fuelle(t.dankBis, { tag: bis }) : t.dank,
       r.daten.nummer ? fuelle(t.dankNummer, { nummer: r.daten.nummer }) : '',
+      zuFotos,
       // Eine Störung kann eilen: die Nummer für Dringendes steht gleich in der Bestätigung.
       entwurf.wahl === 'stoerung' && telefon ? fuelle(t.dankDringend, { telefon }) : '',
     ]

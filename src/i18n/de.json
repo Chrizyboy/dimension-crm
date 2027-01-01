@@ -206,6 +206,18 @@
         "an": "Deine Unterschrift ist fürs Kundenportal freigegeben.",
         "aus": "Deine Unterschrift wird im Kundenportal nicht mehr verwendet."
       }
+    },
+    "portrait": {
+      "titel": "Mein Foto",
+      "text": "Erscheint im Kundenportal und in Kundenmails von Halora neben deinem Namen. Nur du kannst es hochladen oder entfernen. Ohne Foto steht dort dein Anfangsbuchstabe.",
+      "bild": "Dein Foto",
+      "keines": "Noch kein Foto hinterlegt.",
+      "hochladen": "Foto hochladen",
+      "ersetzen": "Foto ersetzen",
+      "entfernen": "Entfernen",
+      "gespeichert": "Foto gespeichert",
+      "entfernt": "Foto entfernt",
+      "fehler": "Foto nicht gespeichert. Bitte ein anderes Bild versuchen (JPEG, PNG oder WebP)."
     }
   },
   "fehler": {
@@ -1005,7 +1017,10 @@
         "gesendet": "Antwort steht im Portal",
         "antwortVon": "Antwort von {{name}} am {{am}}",
         "eine": "Nachricht aus dem Kundenportal",
-        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt."
+        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt.",
+        "rueckfrage": "Rückfrage",
+        "fotos": "Fotos der Kundin: {{namen}}",
+        "fotosWo": "Die Fotos liegen bei den Dateien des Service-Falls."
       },
       "was": {
         "anliegen": "Frage oder Meldung geschrieben",
@@ -2968,7 +2983,31 @@
       "ibn": "Inbetriebnahme",
       "schluss": "Schlussrechnung"
     },
-    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen."
+    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen.",
+    "freigabe": {
+      "regel": "Werkverträge freigeben können: {{namen}}.",
+      "aufhebenNur": "Stornieren und in den Papierkorb legen können nur: {{namen}}.",
+      "regelText": "Senden und fürs Kundenportal freigeben kann nur, wer für die Firma unterschreibt. Frage die Freigabe an, sobald der Vertrag stimmt. Du bekommst die Glocke, wenn er draussen ist.",
+      "notiz": "Nachricht dazu (freiwillig)",
+      "anfragen": "Freigabe anfragen",
+      "erneut": "Erneut anfragen",
+      "angefragtMeldung": "Freigabe angefragt. {{namen}} bekommt die Glocke.",
+      "wartet": "Freigabe angefragt am {{am}}. Es wartet auf {{namen}}.",
+      "angefragtVon": "Angefragt von {{name}}.",
+      "bittet": "{{name}} bittet um die Freigabe ({{am}}).",
+      "soGehts": "Prüfe den Vertrag. Mit «An Kunden senden» oder «Fürs Portal freigeben» ist er freigegeben, {{name}} erfährt es über die Glocke.",
+      "zurueckAn": "Zurück an {{name}}",
+      "zurueckgeben": "Zurückgeben",
+      "grund": "Was muss geändert werden?",
+      "grundHinweis": "Steht danach am Vertrag und geht über die Glocke an die Person.",
+      "zurueckMeldung": "Zurückgegeben. {{name}} bekommt die Glocke.",
+      "zurueckgegeben": "{{name}} hat den Vertrag zurückgegeben: {{grund}}",
+      "freigegeben": {
+        "mail": "Freigegeben: {{name}} hat den Vertrag am {{am}} per E-Mail gesendet.",
+        "portal": "Freigegeben: {{name}} hat den Vertrag am {{am}} fürs Kundenportal freigegeben.",
+        "hand": "Freigegeben: {{name}} hat den Vertrag am {{am}} als versendet eingetragen."
+      }
+    }
   },
   "preise": {
     "titel": "Preise",
@@ -3865,7 +3904,18 @@
     "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
     "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern.",
     "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will.",
-    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+    "protokoll_nicht_bereit": "Fürs Kundenportal geht nur das Protokoll eines abgeschlossenen IBN-Rapports, dessen Projekt ein Gebäude hat.",
+    "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar.",
+    "werkvertrag_nur_zeichner": "Werkverträge senden und freigeben können nur die Personen, die für die Firma unterschreiben. Bitte frage die Freigabe an.",
+    "werkvertrag_freigabe_fehlt": "Dieser Vertrag ist noch nicht freigegeben. Bitte frage zuerst die Freigabe an.",
+    "werkvertrag_storno_nur_zeichner": "Einen Werkvertrag stornieren können nur die Personen, die für die Firma unterschreiben.",
+    "werkvertrag_loeschen_nur_zeichner": "Einen Werkvertrag in den Papierkorb legen können nur die Personen, die für die Firma unterschreiben.",
+    "werkvertrag_freigabe_unnoetig": "Du kannst diesen Vertrag selbst freigeben, eine Anfrage braucht es nicht.",
+    "werkvertrag_freigabe_zu_spaet": "Dieser Vertrag ist schon unterschrieben oder storniert.",
+    "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage.",
+    "portrait_nur_selbst": "Ein Foto kann nur die Person selbst hinterlegen.",
+    "portrait_form": "Das Bild hat kein gültiges Format oder ist zu gross."
   },
   "ausgang": {
     "knopf": {
@@ -3944,7 +3994,8 @@
       "empfehlung_dank": "Dank für die Empfehlung",
       "bewertung": "Bitte um Bewertung",
       "ausschreibung": "Ausschreibung",
-      "wartung_ankuendigung": "Ankündigung Wartung"
+      "wartung_ankuendigung": "Ankündigung Wartung",
+      "portal_hinweis": "Hinweis «liegt im Kundenportal bereit»"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
@@ -7249,6 +7300,15 @@
         "comfort": "Comfort",
         "premium": "Premium mit Messungen"
       }
+    },
+    "portal": {
+      "titel": "Kundenportal",
+      "hinweis": "Der Kunde sieht das Inbetriebnahme-Protokoll im Kundenportal unter «Unterlagen», sobald du es freigibst. Es ist dasselbe PDF, das du ihm per Mail senden kannst.",
+      "freigeben": "Fürs Kundenportal freigeben",
+      "ok": "Protokoll steht im Kundenportal",
+      "freigegeben": "Im Kundenportal seit {{am}}, freigegeben von {{name}}.",
+      "zurueckziehen": "Aus dem Portal zurückziehen",
+      "zurueckgezogen": "Protokoll ist nicht mehr im Kundenportal"
     }
   },
   "unterschrift": {
@@ -14954,7 +15014,24 @@
     "nichtBerechtigt": "Du kannst Werkverträge nicht fürs Portal freigeben. Bitte wende dich an die Administration.",
     "nichtBerechtigtWer": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}.",
     "unterschrieben": "Unterschriebener Vertrag (PDF)",
-    "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet."
+    "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet.",
+    "richtpreis": "Richtofferte: Im Portal erscheint sie als Richtpreis, ohne Frist und nicht bestellbar. Der Kunde kann dort einen Termin vor Ort anfragen.",
+    "informieren": "Kunde per E-Mail informieren",
+    "informierenHinweis": "Kurze E-Mail ohne Preis, mit dem Link zur Anmeldung. Mit deinem Klick geht sie gleich raus.",
+    "ohneZugang": "Der Kunde hat noch keinen Zugang zum Portal. Er sieht die Fassung erst nach der Einladung (Kundenakte › «Ins Portal einladen»). Eine E-Mail geht jetzt nicht raus.",
+    "hinweis": {
+      "knopf": "Kunde informieren",
+      "gesendet": "Die Hinweis-Mail ist unterwegs.",
+      "schon": "Der Kunde hat den Hinweis zu dieser Fassung schon bekommen.",
+      "niemand": "Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal. Lade ihn zuerst in der Kundenakte ein.",
+      "fehler": "Fassung {{n}} ist freigegeben. Die Hinweis-Mail ging nicht raus, bitte mit «Kunde informieren» nochmals versuchen.",
+      "freigegebenUnd": {
+        "gesendet": "Fassung {{n}} ist freigegeben, die Hinweis-Mail ist unterwegs.",
+        "schon": "Fassung {{n}} ist freigegeben. Den Hinweis hat der Kunde schon bekommen.",
+        "niemand": "Fassung {{n}} ist freigegeben. Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal."
+      }
+    },
+    "nichtBerechtigtAnfragen": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}. Frage die Freigabe oben am Vertrag an."
   },
   "portalWahl": {
     "wunsch": {
@@ -15005,8 +15082,26 @@
         "fehltIch": "Du hast noch keine Unterschrift hinterlegt. Das machst du unter «Mein Konto». Vorher lässt sich das nicht freischalten.",
         "nichtErlaubt": "{{name}} hat eine Unterschrift hinterlegt, sie aber fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt {{name}} selbst unter «Mein Konto».",
         "nichtErlaubtIch": "Du hast deine Unterschrift fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt du unter «Mein Konto».",
-        "anzahlung": "Trag den Betrag der Anzahlung ein."
-      }
+        "anzahlung": "Trag den Betrag der Anzahlung ein.",
+        "raten": "Jede Rate braucht eine Bezeichnung und mehr als 0 %, zusammen genau 100 %."
+      },
+      "nurBerechtigteWer": "Ob der Kunde den Werkvertrag gleich im Portal unterschreiben kann, stellen nur diese Personen ein: {{namen}}. Bis dahin kommt seine Auswahl als Wunsch zu dir.",
+      "raten": "Eigene Raten (höchstens {{max}})",
+      "rateText": "Bezeichnung Rate {{nr}}",
+      "rateProzent": "Prozent Rate {{nr}}",
+      "rateHinzu": "Rate hinzufügen",
+      "rateEntfernen": "Rate {{nr}} entfernen",
+      "ratenSumme": "Zusammen {{summe}} %. Es müssen genau 100 % sein.",
+      "ratenHinweis": "Die Bezeichnungen stehen so im Vertrag. Die erste Rate ist die Anzahlung (fällig 10 Tage nach Unterzeichnung)."
+    },
+    "varianten": {
+      "titel": "{{anzahl}} Varianten im Portal",
+      "gewaehlt": "Gewählt: Variante {{k}}",
+      "offen": "Noch keine gewählt",
+      "text": "Nach dem Freigeben sieht der Kunde alle Varianten mit Preis und PDF (wo eines hinterlegt ist) und wählt eine. Seine Wahl setzt Betrag, Leistung und Stückliste der Offerte wie hier in Halora Work, du bekommst eine Meldung über die Glocke. «Zusammenstellen» erscheint im Portal erst nach der Wahl und zeigt nur die Komponenten dieser Variante.",
+      "textRichtpreis": "Nach dem Freigeben sieht der Kunde alle Varianten als Richtpreise zum Vergleichen. Wählen oder bestellen kann er nicht, er fragt den Termin vor Ort an.",
+      "vorkommen": "In Variante {{liste}}",
+      "nichtWaehlbar": "In Variante {{liste}} kann der Kunde das nicht wählen: Dort fehlt, was es braucht, oder etwas fest Eingebautes passt nicht dazu."
     }
   },
   "weg": {

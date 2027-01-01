@@ -3,7 +3,8 @@
 // Datenbank sie daran und legt nichts doppelt in die Kundenakte.
 
 import { sendeDatei } from './api.js'
-import { adresse, h, karte, marke, tagKurz } from './bausteine.js'
+import { adresse, h, karte } from './bausteine.js'
+import { hochgeladenListe } from './hochgeladen.js'
 import { fuelle } from './texte.js'
 
 const ARTEN = ['stromrechnung', 'foto', 'dokument']
@@ -15,15 +16,6 @@ let dank = ''
 let arbeitet = false
 /** Zeichnet die Liste der offenen Dateien in die Karte, die gerade zu sehen ist. */
 let zeichneOffen = () => {}
-
-/** «240 KB» oder «3,4 MB». */
-function groesse(bytes, sprache) {
-  const mb = bytes / 1048576
-  const zahl = (n, stellen) =>
-    n.toLocaleString(sprache === 'fr' ? 'fr-CH' : 'de-CH', { maximumFractionDigits: stellen })
-  const einheit = sprache === 'fr' ? ['Ko', 'Mo'] : ['KB', 'MB']
-  return mb >= 1 ? `${zahl(mb, 1)} ${einheit[1]}` : `${zahl(Math.max(1, Math.round(bytes / 1024)), 0)} ${einheit[0]}`
-}
 
 /** Satz zu einer Ablehnung. */
 function grund(t, status, mb) {
@@ -191,7 +183,6 @@ export function hochladenKarte(ctx) {
   )
   const gesagt = dank
   dank = ''
-  const da = ctx.sicht.uploads ?? []
   const karteEl = karte(
     t.titel,
     { id: 'hochladen' },
@@ -223,38 +214,7 @@ export function hochladenKarte(ctx) {
     h('label', { klasse: 'knopf haupt datei-knopf', for: 'u-datei' }, eingabe, knopfText),
     hilfe,
     liste,
-    da.length
-      ? h(
-          'div',
-          { klasse: 'angekommen' },
-          h('h3', null, t.liste),
-          h(
-            'ul',
-            { klasse: 'zeilen' },
-            da.map((u) =>
-              h(
-                'li',
-                null,
-                h(
-                  'div',
-                  { klasse: 'zeile-text' },
-                  h('strong', null, u.name),
-                  h(
-                    'small',
-                    null,
-                    fuelle(t.am, {
-                      art: t.namen[u.art] ?? t.namen.dokument,
-                      tag: tagKurz(u.am),
-                      groesse: groesse(u.bytes ?? 0, ctx.sprache),
-                    }),
-                  ),
-                ),
-                marke(t.angekommen, 'gut'),
-              ),
-            ),
-          ),
-        )
-      : null,
+    hochgeladenListe(ctx),
   )
   return karteEl
 }

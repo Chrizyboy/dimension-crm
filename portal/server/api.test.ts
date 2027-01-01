@@ -173,6 +173,49 @@ describe('Portal-Server: Schnittstelle', () => {
     expect(gesehen).toHaveLength(1)
   })
 
+  it('kennt die Wege für eigene Uploads, Fotos zur Meldung, Rückfragen, das Protokoll und die Varianten, alle nur mit Sitzung', async () => {
+    const { abruf, gesehen } = edge(200, { ok: true })
+    const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+    const zu = '7c1d2e3f-5a0c-4a57-9a53-3f1f0c2d9e22'
+    const wege: [string, Record<string, string>, Record<string, string>][] = [
+      ['/api/upload-datei', { id, pfad: 'fremd' }, { aktion: 'upload_datei', id }],
+      ['/api/upload-zurueck', { id, kontakt: 'x' }, { aktion: 'upload_zurueck', id }],
+      ['/api/protokoll', { id, pfad: 'fremd' }, { aktion: 'protokoll_datei', id }],
+      [
+        '/api/variante-waehlen',
+        { fassung: id, variante: 'B', betrag: '1' },
+        { aktion: 'variante_waehlen', fassung: id, variante: 'B' },
+      ],
+      [
+        '/api/variante-datei',
+        { fassung: id, variante: 'B', pfad: 'fremd' },
+        { aktion: 'variante_datei', fassung: id, variante: 'B' },
+      ],
+      [
+        '/api/anliegen-anhang',
+        { anliegen: zu, upload: id, objekt: 'x' },
+        { aktion: 'anliegen_anhang', anliegen: zu, upload: id },
+      ],
+      [
+        '/api/rueckfrage',
+        { id, zu, text: 'Auch der Notstrom?', art: 'stoerung' },
+        { aktion: 'rueckfrage', id, zu, text: 'Auch der Notstrom?' },
+      ],
+    ]
+    for (const [weg, koerper, erwartet] of wege) {
+      expect((await behandleApi(anfrage(weg, koerper), env, abruf)).status).toBe(401)
+      const r = await behandleApi(
+        anfrage(weg, { ...koerper, token: 'fremd' }, { cookie: `${COOKIE}=${TOKEN}` }),
+        env,
+        abruf,
+      )
+      expect(r.status).toBe(200)
+      // Nur die Felder der Aktion gehen weiter, das Token kommt aus dem Cookie.
+      expect(gesehen.at(-1)?.koerper).toEqual({ ...erwartet, token: TOKEN })
+    }
+    expect(gesehen).toHaveLength(wege.length)
+  })
+
   it('löscht beim Abmelden auf allen Geräten das Cookie erst, wenn die Datenbank es bestätigt', async () => {
     const gut = edge(200, { ok: true })
     const r = await behandleApi(anfrage('/api/abmelden-alle', {}, { cookie: `${COOKIE}=${TOKEN}` }), env, gut.abruf)

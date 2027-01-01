@@ -14,6 +14,14 @@ export interface WahlOption {
   gruppe: string
   preis_rappen: number
   preis_inkl_rappen: number
+  /** Nur bei mehreren Varianten: Buchstaben der Varianten, in denen die Komponente optional vorkommt. */
+  varianten?: string[]
+}
+
+/** Eine Variante der Offerte, kurz: Buchstabe und Titel. Gepflegt wird sie im Bereich Offerten. */
+export interface WahlVariante {
+  k: string
+  titel: string | null
 }
 
 /** Was der Berater zur Auswahl im Kundenportal sieht und einstellt (Entscheid 0077). */
@@ -36,6 +44,12 @@ export interface PortalWahl {
   vertrag?: WahlVertrag
   /** Der jüngste Wunsch des Kunden aus dem Portal zu dieser Offerte, wenn es einen gibt. */
   wunsch?: WahlWunsch | null
+  /** Die Varianten der Offerte (leer oder eine = keine Wahl zwischen Varianten). */
+  varianten?: WahlVariante[]
+  /** Die gewählte Variante (im CRM oder vom Kunden im Portal), sonst leer. */
+  variante?: string | null
+  /** Je Variante die Schlüssel der Komponenten, die der Kunde dort nach den gespeicherten Regeln wählen kann. */
+  je_variante?: Record<string, string[]>
 }
 
 /** Was der Kunde im Portal gewählt und dazu geschrieben hat. */
@@ -68,9 +82,17 @@ export interface WahlVertrag {
   /** Die übliche Zahlungsbedingung für diese Offerte (wie beim Auftrag im CRM), solange nichts gespeichert ist. */
   vorschlag?: string
   anzahlung_rappen: number | null
+  /** Eigene Raten (nur bei Zahlungsbedingung «eigene»): Bezeichnung, wie sie im Vertrag steht, und Prozent. */
+  raten?: WahlRate[] | null
+  /** Welche Zahlungsbedingungen zur Auswahl stehen (`einstellungen.werkvertrag.konditionen`); fehlt = alle. */
+  konditionen?: string[] | null
+  /** Höchstzahl eigener Raten (`einstellungen.werkvertrag.max_raten`); fehlt = 6 wie in der Datenbank. */
+  max_raten?: number | null
   unterzeichner_id: string | null
   /** Darf die angemeldete Person das einstellen? (Administration oder wer Verträge fürs Portal freigibt.) */
   darf: boolean
+  /** Namen derer, die es einstellen dürfen (für den Hinweis an alle anderen). */
+  freigeber?: string[]
   /** Ist das Unterschreiben im Portal für dieses Mandat eingeschaltet? */
   unterschrift_an: boolean
   unterzeichner: WahlUnterzeichner[]
@@ -78,11 +100,18 @@ export interface WahlVertrag {
   werkvertrag: { id: string; nummer: string; status: string; aus_portal: boolean; betrag_rappen: number } | null
 }
 
+/** Eine eigene Rate: Bezeichnung und Anteil in Prozent. (Als `type`, damit sie als JSON an die Datenbank geht.) */
+export type WahlRate = {
+  text: string
+  prozent: number
+}
+
 /** Was die App zu «Werkvertrag gleich unterschreiben» speichert. */
 export interface VertragRegel {
   aktiv: boolean
   kondition: string
   anzahlung_rappen?: number
+  raten?: WahlRate[]
   unterzeichner_id: string | null
 }
 
@@ -151,8 +180,23 @@ export interface VertragEntwurf {
   aktiv: boolean
   kondition: string
   anzahlung: string
+  raten: WahlRate[]
   unterzeichner_id: string | null
 }
+
+/** Höchstzahl eigener Raten: aus den Einstellungen, sonst die Grenze der Datenbank. */
+export const maxRaten = (v: Pick<WahlVertrag, 'max_raten'>) => (v.max_raten && v.max_raten > 0 ? v.max_raten : 6)
+
+/** Summe der eigenen Raten in Prozent (auf Hundertstel, gegen Rundungsreste beim Addieren). */
+export const ratenSumme = (raten: readonly WahlRate[]) =>
+  Math.round(raten.reduce((s, r) => s + (Number.isFinite(r.prozent) ? r.prozent : 0), 0) * 100) / 100
+
+/** Gültig wie in der Datenbank: jede Rate mit Bezeichnung und mehr als 0 %, zusammen genau 100 %, nicht zu viele. */
+export const ratenGueltig = (raten: readonly WahlRate[], max: number) =>
+  raten.length > 0 &&
+  raten.length <= max &&
+  raten.every((r) => r.text.trim() !== '' && r.prozent > 0) &&
+  ratenSumme(raten) === 100
 
 /**
  * Startwerte: was gespeichert ist; sonst die übliche Bedingung und die eigene Unterschrift, wenn sie bereitliegt
@@ -164,6 +208,7 @@ export function vertragStart(v: WahlVertrag): VertragEntwurf {
     aktiv: v.aktiv,
     kondition: v.kondition ?? v.vorschlag ?? '40_30_30',
     anzahlung: v.anzahlung_rappen ? (v.anzahlung_rappen / 100).toFixed(2) : '',
+    raten: v.raten ?? [],
     unterzeichner_id: v.unterzeichner_id ?? vorschlag?.id ?? null,
   }
 }
@@ -175,6 +220,7 @@ export function vertragRegel(e: VertragEntwurf): VertragRegel {
     aktiv: e.aktiv,
     kondition: e.kondition,
     ...(anzahlung ? { anzahlung_rappen: anzahlung } : {}),
+    ...(e.kondition === 'eigene' ? { raten: e.raten.map((r) => ({ text: r.text.trim(), prozent: r.prozent })) } : {}),
     unterzeichner_id: e.unterzeichner_id,
   }
 }
@@ -186,13 +232,17 @@ export function vertragRegel(e: VertragEntwurf): VertragRegel {
 export function vertragGrund(
   v: WahlVertrag,
   e: VertragEntwurf,
-): { art: 'waehlen' | 'fehlt' | 'fehltIch' | 'nichtErlaubt' | 'nichtErlaubtIch' | 'anzahlung'; name: string } | null {
+): {
+  art: 'waehlen' | 'fehlt' | 'fehltIch' | 'nichtErlaubt' | 'nichtErlaubtIch' | 'anzahlung' | 'raten'
+  name: string
+} | null {
   if (!e.aktiv) return null
   const u = v.unterzeichner.find((x) => x.id === e.unterzeichner_id)
   if (!u) return { art: 'waehlen', name: '' }
   if (!u.hinterlegt) return { art: u.ich ? 'fehltIch' : 'fehlt', name: u.name }
   if (!u.bereit) return { art: u.ich ? 'nichtErlaubtIch' : 'nichtErlaubt', name: u.name }
   if (e.kondition === 'anzahlung' && !((parseChf(e.anzahlung) ?? 0) > 0)) return { art: 'anzahlung', name: '' }
+  if (e.kondition === 'eigene' && !ratenGueltig(e.raten, maxRaten(v))) return { art: 'raten', name: '' }
   return null
 }
 
@@ -201,5 +251,10 @@ export function vertragGeaendert(v: WahlVertrag, e: VertragEntwurf): boolean {
   const s = vertragStart(v)
   if (e.aktiv !== v.aktiv) return true
   if (!e.aktiv) return false
-  return e.kondition !== s.kondition || e.unterzeichner_id !== v.unterzeichner_id || e.anzahlung !== s.anzahlung
+  return (
+    e.kondition !== s.kondition ||
+    e.unterzeichner_id !== v.unterzeichner_id ||
+    e.anzahlung !== s.anzahlung ||
+    (e.kondition === 'eigene' && JSON.stringify(e.raten) !== JSON.stringify(s.raten))
+  )
 }

@@ -508,3 +508,165 @@ describe('Empfangsbeleg für eine Meldung aus dem Portal', () => {
     expect(baueMeldungMail({ ...auftrag, am: null })).toBeNull()
   })
 })
+
+describe('portalAnfrage: Anfrage mit Zweck (Termin zur Richtofferte, weitere Leistung)', () => {
+  const token = 'd'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e12'
+  const fassung = '7c1d2e3f-5a0c-4a57-9a53-3f1f0c2d9e13'
+
+  it('Termin: braucht die Fassung, die Bemerkung ist freiwillig', () => {
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung: fassung.toUpperCase() })).toEqual({
+      art: 'anfrage',
+      token,
+      id,
+      zweck: 'termin',
+      text: null,
+      fassung,
+      objekt: null,
+      leistungen: null,
+    })
+    expect(
+      portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung, text: ' ab 17 Uhr ' }),
+    ).toMatchObject({
+      text: 'ab 17 Uhr',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung: 'x' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
+  it('Leistung: mindestens eine, keine doppelt, nur Schlüssel; das Gebäude ist freiwillig', () => {
+    expect(
+      portalAnfrage({
+        aktion: 'anfrage',
+        token,
+        id,
+        zweck: 'leistung',
+        leistungen: ['batterie', 'wartung'],
+        objekt: fassung,
+      }),
+    ).toEqual({
+      art: 'anfrage',
+      token,
+      id,
+      zweck: 'leistung',
+      text: null,
+      fassung: null,
+      objekt: fassung,
+      leistungen: ['batterie', 'wartung'],
+    })
+    for (const leistungen of [undefined, [], ['batterie', 'batterie'], ['Batterie!'], 'batterie']) {
+      expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'leistung', leistungen })).toEqual({
+        art: 'fehler',
+        fehler: 'leistung',
+      })
+    }
+  })
+
+  it('weist Unbekanntes ab: Zweck, Kennung, zu lange Bemerkung', () => {
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'bestellen', fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'art',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id: 'x', zweck: 'termin', fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung, text: 'x'.repeat(501) })).toEqual({
+      art: 'fehler',
+      fehler: 'text',
+    })
+  })
+})
+
+describe('portalAnfrage: eigene Uploads, Foto zur Meldung, Rückfrage', () => {
+  const token = 'e'.repeat(43)
+  const id = '11111111-2222-4333-8444-555555555555'
+  const zu = '66666666-7777-4888-8999-aaaaaaaaaaaa'
+
+  it('öffnet und zieht zurück nur mit gültiger Kennung und Sitzung', () => {
+    expect(portalAnfrage({ aktion: 'upload_datei', token, id: id.toUpperCase() })).toEqual({
+      art: 'upload_datei',
+      token,
+      id,
+    })
+    expect(portalAnfrage({ aktion: 'upload_zurueck', token, id })).toEqual({ art: 'upload_zurueck', token, id })
+    expect(portalAnfrage({ aktion: 'upload_zurueck', token, id: '../x' })).toEqual({ art: 'fehler', fehler: 'upload' })
+    expect(portalAnfrage({ aktion: 'upload_datei', token: 'kurz', id })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
+  it('öffnet das Inbetriebnahme-Protokoll nur mit gültiger Kennung', () => {
+    expect(portalAnfrage({ aktion: 'protokoll_datei', token, id })).toEqual({ art: 'protokoll_datei', token, id })
+    expect(portalAnfrage({ aktion: 'protokoll_datei', token, id: 'rapporte/x.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
+  it('wählt eine Variante oder öffnet ihr PDF nur mit gültiger Fassung und gültigem Buchstaben', () => {
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token, fassung: id, variante: ' B ' })).toEqual({
+      art: 'variante_waehlen',
+      token,
+      fassung: id,
+      variante: 'B',
+    })
+    expect(portalAnfrage({ aktion: 'variante_datei', token, fassung: id, variante: 'C' })).toEqual({
+      art: 'variante_datei',
+      token,
+      fassung: id,
+      variante: 'C',
+    })
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token, fassung: 'x', variante: 'B' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'variante_datei', token, fassung: id, variante: '../b.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'variante',
+    })
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token: 'kurz', fassung: id, variante: 'B' })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
+  })
+
+  it('hängt ein Foto nur an eine Meldung, wenn beide Kennungen stimmen', () => {
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: id })).toEqual({
+      art: 'anliegen_anhang',
+      token,
+      anliegen: zu,
+      upload: id,
+    })
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: '', upload: id })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: 'x' })).toEqual({
+      art: 'fehler',
+      fehler: 'upload',
+    })
+  })
+
+  it('nimmt eine Rückfrage mit Text, eigener Kennung und der Meldung, auf die sie sich bezieht', () => {
+    expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu, text: '  Auch der Notstrom?  ' })).toEqual({
+      art: 'rueckfrage',
+      token,
+      id,
+      zu,
+      text: 'Auch der Notstrom?',
+    })
+    // Dieselbe Kennung für beides wäre eine Rückfrage auf sich selbst.
+    expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu: id, text: 'Hallo' })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    for (const text of ['', ' a ', 'x'.repeat(2001)]) {
+      expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu, text })).toEqual({ art: 'fehler', fehler: 'text' })
+    }
+  })
+})

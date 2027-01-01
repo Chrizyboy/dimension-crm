@@ -164,6 +164,34 @@ Deno.serve(async (req) => {
       }
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
+    if (a.art === 'anfrage') {
+      // Termin vor Ort zur Richtofferte oder eine weitere Leistung: eine Nachricht mit genau einer Aufgabe.
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string; doppelt?: boolean }>(
+        'portal_anfrage_erfassen',
+        {
+          p_token: a.token,
+          p_id: a.id,
+          p_zweck: a.zweck,
+          p_text: a.text,
+          p_fassung: a.fassung,
+          p_objekt: a.objekt,
+          p_leistungen: a.leistungen,
+        },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg wie bei jeder Meldung, einmal je Anfrage (nicht, wenn es die Anfrage schon gab).
+      if (!r.doppelt) {
+        try {
+          const beleg = baueMeldungMail(
+            await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+          )
+          if (beleg) await sendeAlsApp(absender, beleg)
+        } catch {
+          console.error('portal: Empfangsbeleg zur Anfrage nicht gesendet')
+        }
+      }
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
+    }
     if (a.art === 'termin_bestaetigen') {
       // Gilt für genau den Zeitpunkt, den die Kundin gesehen hat. Wurde der Termin verschoben: 409, Portal lädt neu.
       await dienst.rpc('portal_termin_bestaetigen', { p_token: a.token, p_termin: a.termin, p_am: a.am })
@@ -311,6 +339,65 @@ Deno.serve(async (req) => {
         url: da ? null : await dienst.uploadLink('dokumente', r.pfad),
       })
     }
+    if (a.art === 'upload_datei') {
+      // Eigenen Upload wieder ansehen: wie beim Dokument nur ein Link, der nach einer Minute erlischt.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_upload_datei', {
+        p_token: a.token,
+        p_id: a.id,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
+    if (a.art === 'protokoll_datei') {
+      // Inbetriebnahme-Protokoll: das freigegebene PDF des IBN-Rapports, als Link für eine Minute.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_protokoll_datei', {
+        p_token: a.token,
+        p_id: a.id,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
+    if (a.art === 'variante_datei') {
+      // PDF einer Variante der Offerte: liegt in der Ablage der Offerte, als Link für eine Minute.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_variante_datei', {
+        p_token: a.token,
+        p_fassung: a.fassung,
+        p_k: a.variante,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
+    if (a.art === 'variante_waehlen') {
+      // Die Wahl tut dasselbe wie in Halora Work; Verlauf und Glocke setzt die Datenbank.
+      await dienst.rpc('portal_variante_waehlen', { p_token: a.token, p_fassung: a.fassung, p_k: a.variante })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'upload_zurueck') {
+      // Zurückziehen heisst Papierkorb in Halora Work: Die Datei bleibt wiederherstellbar.
+      await dienst.rpc('portal_upload_zurueckziehen', { p_token: a.token, p_id: a.id })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'anliegen_anhang') {
+      // Foto zur Störungs- oder Mangelmeldung: Das Dokument wandert an den Service-Fall.
+      await dienst.rpc('portal_anliegen_anhang', { p_token: a.token, p_anliegen: a.anliegen, p_upload: a.upload })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'rueckfrage') {
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string; doppelt?: boolean }>(
+        'portal_anliegen_rueckfrage',
+        { p_token: a.token, p_id: a.id, p_zu: a.zu, p_text: a.text },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg wie bei jeder Meldung, einmal je Rückfrage.
+      if (!r.doppelt) {
+        try {
+          const beleg = baueMeldungMail(
+            await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+          )
+          if (beleg) await sendeAlsApp(absender, beleg)
+        } catch {
+          console.error('portal: Empfangsbeleg zur Rückfrage nicht gesendet')
+        }
+      }
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
+    }
     if (a.art === 'upload_abschliessen') {
       // Erst jetzt, wenn die Datei wirklich im Speicher liegt, entsteht das Dokument in der Kundenakte.
       await dienst.rpc('portal_upload_abschliessen', { p_token: a.token, p_id: a.id })
@@ -329,7 +416,9 @@ Deno.serve(async (req) => {
     if (code === 'portal.nicht_berechtigt') return antwort(403, { ok: false, fehler: 'berechtigung' })
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
     if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
-    if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.anliegen_art' || code === 'portal.anfrage_zweck')
+      return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.anfrage_leistung') return antwort(400, { ok: false, fehler: 'leistung' })
     if (code === 'portal.wahl_ungueltig' || code === 'portal.wahl_leer')
       return antwort(400, { ok: false, fehler: 'auswahl' })
     if (
@@ -341,6 +430,9 @@ Deno.serve(async (req) => {
       code === 'auftrag.anzahlung_fehlt'
     )
       return antwort(409, { ok: false, fehler: 'geaendert' })
+    if (code === 'portal.variante_unbekannt') return antwort(404, { ok: false, fehler: 'variante' })
+    // Inzwischen bestellt, Wunsch offen, Vertrag da oder Frist vorbei: Die Seite lädt den Stand neu.
+    if (code === 'portal.variante_fest') return antwort(409, { ok: false, fehler: 'geaendert' })
     if (code === 'portal.vertrag_besteht') return antwort(409, { ok: false, fehler: 'vertrag_besteht' })
     if (code === 'portal.termin_unbekannt') return antwort(404, { ok: false, fehler: 'termin' })
     if (code === 'portal.termin_geaendert') return antwort(409, { ok: false, fehler: 'geaendert' })
@@ -349,6 +441,8 @@ Deno.serve(async (req) => {
     if (code === 'portal.upload_art') return antwort(400, { ok: false, fehler: 'art' })
     if (code === 'portal.upload_unbekannt') return antwort(404, { ok: false, fehler: 'upload' })
     if (code === 'portal.upload_fehlt') return antwort(409, { ok: false, fehler: 'datei_fehlt' })
+    if (code === 'portal.anhang_viele') return antwort(409, { ok: false, fehler: 'anhang_viele' })
+    if (code === 'portal.rueckfrage_offen') return antwort(409, { ok: false, fehler: 'rueckfrage_offen' })
     return fehlerAntwort(f)
   }
 })

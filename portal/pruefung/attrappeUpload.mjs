@@ -49,10 +49,18 @@ export async function speicherPut(welt, req) {
 /** Was die Kundensicht davon zeigt. */
 export function uploadSicht(welt) {
   return {
-    upload: { max_mb: 15, typen: TYPEN },
+    upload: { max_mb: 15, typen: TYPEN, pro_anliegen: 3 },
+    // Zurückgezogenes steht nicht mehr da.
     uploads: welt.uploads
-      .filter((u) => u.am)
-      .map(({ id, art, name, am, bytes }) => ({ id, art, name, am, bytes }))
+      .filter((u) => u.am && !u.weg)
+      .map(({ id, art, name, am, bytes, anliegen_id }) => ({
+        id,
+        art,
+        name,
+        am,
+        bytes,
+        anliegen_id: anliegen_id ?? null,
+      }))
       .reverse(),
   }
 }

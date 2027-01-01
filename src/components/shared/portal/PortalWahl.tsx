@@ -23,6 +23,7 @@ import {
   type VertragEntwurf,
   type WahlRegeln,
 } from '@/services/portalWahl'
+import { VariantenZeile } from './PortalVarianten'
 import { PortalWahlVertrag } from './PortalWahlVertrag'
 
 /**
@@ -168,6 +169,7 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
                 />
                 {t('portalWahl.empfehlen')}
               </label>
+              <VariantenZeile option={o} stand={stand} gespeichert={!entwurf} />
               {kurz(o.k).map((satz) => (
                 <p key={satz} className="text-muted-foreground mt-1 text-xs break-words">
                   {satz}

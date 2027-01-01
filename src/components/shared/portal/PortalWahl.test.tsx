@@ -189,7 +189,6 @@ describe('PortalWahl', () => {
       )
       // Üblich für diese Offerte ist 40/30/30, die eigene Unterschrift liegt bereit: beides ist vorgewählt.
       expect(screen.getByText(/Die Unterschrift von Max Muster liegt bereit/)).toBeInTheDocument()
-      expect(screen.queryByText('Eigene Raten')).not.toBeInTheDocument()
       await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
       await waitFor(() => {
         expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith(
@@ -202,6 +201,50 @@ describe('PortalWahl', () => {
         'ok',
         expect.objectContaining({ de: expect.stringContaining('gleich unterschreiben') as string }),
       )
+    })
+
+    it('zeigt nur die Zahlungsbedingungen aus den Einstellungen und nimmt eigene Raten bis zur Höchstzahl', async () => {
+      dienst.ladePortalWahl.mockResolvedValue({
+        ...STAND,
+        vertrag: { ...VERTRAG, konditionen: ['40_30_30', 'eigene'], max_raten: 3 },
+      })
+      dienst.portalWahlFreischalten.mockResolvedValue(STAND)
+      zeige()
+      await userEvent.click(
+        await screen.findByRole('checkbox', { name: 'Kunde kann den Werkvertrag gleich unterschreiben' }),
+      )
+      expect(screen.queryByRole('button', { name: 'Eigene Anzahlung' })).not.toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: 'Eigene Raten' }))
+      // Start mit zwei Raten zu je 50 %; die Bezeichnung steht so im Vertrag.
+      expect(screen.getByLabelText('Bezeichnung Rate 1')).toHaveValue('50 % bei Vertragsunterzeichnung')
+      await userEvent.click(screen.getByRole('button', { name: 'Rate hinzufügen' }))
+      expect(screen.getByRole('button', { name: 'Rate hinzufügen' })).toBeDisabled()
+      // Die dritte Rate hat noch keinen Text und 0 %: so lässt sich nicht freischalten.
+      expect(screen.getByText(/Jede Rate braucht eine Bezeichnung/)).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: 'Auswahl freischalten' })).toBeDisabled()
+      await userEvent.clear(screen.getByLabelText('Prozent Rate 2'))
+      await userEvent.type(screen.getByLabelText('Prozent Rate 2'), '30')
+      expect(screen.getByText('Zusammen 80 %. Es müssen genau 100 % sein.')).toBeInTheDocument()
+      await userEvent.type(screen.getByLabelText('Bezeichnung Rate 3'), '20 % nach Abnahme')
+      await userEvent.clear(screen.getByLabelText('Prozent Rate 3'))
+      await userEvent.type(screen.getByLabelText('Prozent Rate 3'), '20')
+      await userEvent.click(screen.getByRole('button', { name: 'Auswahl freischalten' }))
+      await waitFor(() => {
+        expect(dienst.portalWahlFreischalten).toHaveBeenCalledWith(
+          'o1',
+          { braucht: {}, nicht_mit: [], empfohlen: [], zusammen: [] },
+          {
+            aktiv: true,
+            kondition: 'eigene',
+            raten: [
+              { text: '50 % bei Vertragsunterzeichnung', prozent: 50 },
+              { text: '50 % nach Inbetriebnahme', prozent: 30 },
+              { text: '20 % nach Abnahme', prozent: 20 },
+            ],
+            unterzeichner_id: 'p-max',
+          },
+        )
+      })
     })
 
     it('ohne hinterlegte Unterschrift lässt sich nicht freischalten, und der Grund steht da', async () => {
