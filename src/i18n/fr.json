@@ -3681,6 +3681,7 @@
     "wartung_keine_mail": "Le client n’a pas d’adresse e-mail.",
     "wartung_kein_angebot": "Aucune offre pour cette installation.",
     "termin_link_stand": "Le lien de rendez-vous n’existe que pour les leads sans rendez-vous ni offre.",
+    "termin_link_keine_seite": "Pour ce mandat, il n'y a pas encore de page de rendez-vous sur le site web.",
     "portal_aus": "Le portail client n’est pas encore activé.",
     "portal_gesperrt": "Cet accès est bloqué. Merci de le rétablir d’abord.",
     "portal_grund_fehlt": "Merci d’indiquer un motif.",

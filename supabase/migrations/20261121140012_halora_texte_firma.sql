@@ -1,0 +1,97 @@
+-- Halora-Texte mit der Firma (Aufräumen 01.01.2027, Chris: im Mandat Halora lautet alles auf Halora Energie AG).
+--  1. Vorlagen (Automationen, SMS «nicht erreicht») nennen im Mandat Halora den Firmennamen aus `firmen`
+--     («Halora Energie AG»), nicht den kurzen Namen des Mandats («Halora Energie», bleibt im Umschalter).
+--  2. Termin-Link: SMS/Mail nennt die Firma des Mandats. Der Link zeigt auf eine Seite der Website; gibt es für das
+--     Mandat keine eigene (`einstellungen.verkauf.termin_link.url_mandate.<m>`), bricht das Senden mit Hinweis ab,
+--     statt Halora-Kunden auf die Website von Dimension Solaire zu schicken. Dimension bleibt unverändert.
+
+/** Tauscht in einer Vorlage Name, Mail und Website von Dimension Solaire gegen jene des Mandats. */
+create or replace function intern.marke_im_text(p_text text, p_mandant text)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $function$
+declare
+  d public.mandanten;
+  m public.mandanten;
+  t text := p_text;
+  host_d text;
+  host_m text;
+  firma text;
+begin
+  if p_text is null or p_mandant is null or p_mandant = 'dimension' then return p_text; end if;
+  select * into d from public.mandanten where schluessel = 'dimension';
+  select * into m from public.mandanten where schluessel = p_mandant;
+  if d.schluessel is null or m.schluessel is null then return p_text; end if;
+  -- Voller Firmenname (Rechnung, Vertrag) vor dem kurzen Namen des Mandats.
+  select f.name into firma from public.firmen f
+   where f.mandant = p_mandant and f.geloescht_am is null order by f.name limit 1;
+  t := replace(t, d.name, coalesce(nullif(firma, ''), m.name));
+  if nullif(d.email, '') is not null and nullif(m.email, '') is not null then t := replace(t, d.email, m.email); end if;
+  host_d := regexp_replace(coalesce(d.website, ''), '^https?://', '');
+  host_m := regexp_replace(coalesce(m.website, ''), '^https?://', '');
+  if host_d <> '' and host_m <> '' then
+    -- Nur die blosse Adresse: Unterseiten (…/de/termin/) gibt es auf der anderen Website nicht.
+    t := regexp_replace(t, regexp_replace(host_d, '([.\-])', '\\\1', 'g') || '(?!/[[:alnum:]])', host_m, 'g');
+  end if;
+  return t;
+end
+$function$;
+
+create or replace function public.termin_link_senden(p_verkaufschance uuid, p_kanal text default 'sms') returns jsonb
+language plpgsql security invoker set search_path = '' as $$
+declare
+  v public.verkaufschancen;
+  k public.kontakte;
+  ich public.personen;
+  cfg jsonb := (select wert -> 'termin_link' from public.einstellungen where schluessel = 'verkauf');
+  sprache text;
+  seite text;
+  link text;
+  text_ text;
+  an text;
+  aus uuid;
+begin
+  select * into v from public.verkaufschancen where id = p_verkaufschance and geloescht_am is null;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if v.stufe not in ('neu', 'offen', 'warten') then raise exception using errcode = 'P0001', message = 'termin_link.stand'; end if;
+  if v.tour_person_id is null then raise exception using errcode = 'P0001', message = 'stand.person_fehlt'; end if;
+  if p_kanal not in ('sms', 'mail') then raise exception using errcode = 'P0001', message = 'ausgang.kanal'; end if;
+  select * into k from public.kontakte where id = v.kontakt_id;
+  an := case when p_kanal = 'sms' then nullif(k.telefon, '') else nullif(k.email, '') end;
+  if an is null then raise exception using errcode = 'P0001', message = 'ausgang.empfaenger_fehlt'; end if;
+  select * into ich from public.personen where id = intern.meine_person_id();
+  sprache := case when k.sprache = 'fr' then 'fr' else 'de' end;
+  -- Seite je Mandat: Dimension wie bisher `url`, andere Mandate nur mit eigener Seite.
+  seite := case when coalesce(v.mandant, 'dimension') = 'dimension' then cfg -> 'url' ->> sprache
+                else cfg -> 'url_mandate' -> v.mandant ->> sprache end;
+  if nullif(seite, '') is null then raise exception using errcode = 'P0001', message = 'termin_link.keine_seite'; end if;
+
+  if v.termin_link is null or coalesce(v.termin_link_bis, 'infinity') <= now() then
+    v.termin_link := translate(encode(extensions.gen_random_bytes(18), 'base64'), '+/', '-_');
+  end if;
+  update public.verkaufschancen
+     set termin_link = v.termin_link,
+         termin_link_bis = now() + make_interval(days => coalesce((cfg ->> 'gueltig_tage')::int, 21))
+   where id = v.id;
+
+  link := seite || '?t=' || v.termin_link;
+  -- Vorlage nennt Dimension Solaire: im anderen Mandat dessen Firma (vor dem Einsetzen, Eingesetztes bleibt).
+  text_ := replace(replace(replace(intern.marke_im_text(cfg -> 'sms' ->> sprache, v.mandant),
+    '{name}', intern.kontaktname(k)), '{link}', link),
+    '{verkaeufer}', coalesce(ich.name, intern.marke_im_text('Dimension Solaire', v.mandant)));
+  aus := public.ausgang_anlegen(jsonb_build_object('kanal', p_kanal, 'art', 'termin_link', 'an', an,
+    'betreff', case when sprache = 'fr' then 'Votre rendez-vous de visite' else 'Ihr Termin für die Besichtigung' end,
+    'text', text_, 'sprache', sprache, 'kontakt_id', k.id, 'verkaufschance_id', v.id,
+    'schluessel', 'termin_link:' || v.id || ':' || current_date || ':' || p_kanal));
+  perform intern.vermerke(k.id, v.id, null, 'Termin-Link vorbereitet (' || p_kanal || ', wartet auf Freigabe)',
+    jsonb_build_object('termin_link', true));
+  return jsonb_build_object('link', link, 'ausgang_id', aus);
+end
+$$;
+revoke execute on function public.termin_link_senden(uuid, text) from public, anon;
+grant execute on function public.termin_link_senden(uuid, text) to authenticated;
+
+select intern.mandatslogik_einrichten();

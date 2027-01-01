@@ -3681,6 +3681,7 @@
     "wartung_keine_mail": "Der Kunde hat keine Mail-Adresse.",
     "wartung_kein_angebot": "Für diese Anlage gibt es noch kein Angebot.",
     "termin_link_stand": "Den Termin-Link gibt es nur für Leads ohne Termin und ohne Offerte.",
+    "termin_link_keine_seite": "Für dieses Mandat gibt es noch keine Termin-Seite auf der Website.",
     "portal_aus": "Das Kundenportal ist noch nicht eingeschaltet.",
     "portal_gesperrt": "Dieser Zugang ist gesperrt. Bitte zuerst wieder freigeben.",
     "portal_grund_fehlt": "Bitte einen Grund angeben.",

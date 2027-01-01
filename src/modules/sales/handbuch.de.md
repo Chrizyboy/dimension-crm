@@ -125,7 +125,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
-- 01.01.2027: Im Mandat Halora sind **Bulle** in Route und Startwahl ausgeblendet; der Monatsbericht trägt die Firma des aktiven Mandats.
+- 01.01.2027: Im Mandat Halora sind **Bulle** in Route und Startwahl ausgeblendet; der Monatsbericht trägt die Firma des aktiven Mandats. SMS «nicht erreicht» und **Termin-Link** nennen in Halora **Halora Energie AG**; den Termin-Link gibt es dort erst, wenn die Website eine Termin-Seite hat.
 - 31.12.2026: Vor-Ort-Termin ausgebaut: Checkliste denkt mit, Asbest- und Sicherheitshinweise, Fotofreigabe, **Geht nicht**, Arbeiten ohne Netz, Abschluss mit Ergebnis und Übergabe an den Innendienst.
 - 31.12.2026: Vor-Ort-Modus fürs Tablet: Kachel **Vor Ort** unter Apps und **Vor Ort starten** in der Lead-Akte, Checklisten für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos, speichert von selbst.
 - 30.12.2026: Kundenportal (erst sichtbar, wenn es eingeschaltet ist): Die Kundin sieht ihren Termin im Portal und kann ihn bestätigen; das steht dann im Verlauf des Leads. Passt ihr der Termin nicht, bekommt die Person, die zum Termin fährt, die Aufgabe «Termin verschieben (Kundenportal)» mit Glocke. Der Termin bleibt stehen, bis du ihn in der Lead-Akte neu setzt. Damit ist der Wunsch der Kundin beantwortet und die Aufgabe erledigt.
