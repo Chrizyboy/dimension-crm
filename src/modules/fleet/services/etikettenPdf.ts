@@ -1,5 +1,6 @@
 import qrcode from 'qrcode-generator'
 import { BOGEN, platz, type Etikett } from '../lib/etikett'
+import { druckFirma } from '@/services/druckFirma'
 
 const MM = 72 / 25.4
 const NAVY = [0.043, 0.122, 0.227] as const
@@ -17,7 +18,7 @@ export async function etikettenPdf(etiketten: readonly Etikett[], fusszeile: str
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle('QR-Etiketten')
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const farbe = rgb(NAVY[0], NAVY[1], NAVY[2])

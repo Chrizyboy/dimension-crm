@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-03
+stand: 2027-01-01
 rollen: administration, projektleitung, montage, geschaeftsleitung
 ---
 
@@ -31,7 +31,7 @@ Wer ist heute wo und wer darf was: das Team mit Telefon und «Heute», Kurse und
 ### Einen Ausweis von Hand erfassen
 
 1. Person öffnen, Reiter **Ausweise**, **Kurs oder Ausweis erfassen**.
-2. **Art** wählen, **Erworben am** eintragen; **Gültig bis** schlägt Dimension Work vor.
+2. **Art** wählen, **Erworben am** eintragen; **Gültig bis** schlägt Halora Work vor.
 3. **Bestätigung (Foto oder PDF)** anhängen, **Speichern**.
 
 ### Pflicht je Rolle und je Tätigkeit festlegen
@@ -80,6 +80,7 @@ Entweder fehlt das Geburtsdatum in der Akte, oder du hast **Mich hier nicht zeig
 
 ## Neu {#neu}
 
+- 01.01.2027: Die Team-Liste und die Kopfzeile zeigen das Kurzzeichen aus Einstellungen › Personen (z. B. «CR»), nicht mehr zwei Buchstaben aus dem Namen.
 - 03.11.2026: «In den Papierkorb» für Kurse (ausser besuchte) und Dokumente der Personal-Akte, mit Rückfrage und «Rückgängig»; zurückholen unter Papierkorb (Menü oben rechts).
 - 03.11.2026: Pflicht-Ausweise je Tätigkeit mit Warnung in der Einsatzplanung; Geburtstage und Jubiläen auf «Mein Tag».
 - 02.11.2026: Reiter Team mit «Heute», Kurse mit Antrag, Bewilligung, Kosten und Ausweis danach, Anforderungen je Rolle.

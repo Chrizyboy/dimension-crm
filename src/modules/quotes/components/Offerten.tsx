@@ -11,6 +11,7 @@ import { supabase } from '@/services/supabase'
 import { useEingang, useOfferten } from '../hooks/useOfferten'
 import { treffer, zaehleTreffer } from '../lib/suche'
 import { OFFERT_REITER_V234, type OffertAnsicht } from '../types'
+import { useMandat } from '@/stores/mandat'
 
 const EingangListe = lazy(() => import('./EingangListe'))
 const OffertListe = lazy(() => import('./OffertListe'))
@@ -36,6 +37,9 @@ export interface OffertenProps {
  */
 export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: OffertenProps) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
+  const reiter = halora && ansicht !== 'bulle' ? OFFERT_REITER_V234.filter((a) => a !== 'bulle') : OFFERT_REITER_V234
   const offerten = useOfferten()
   const eingang = useEingang()
   const [suche, setSuche] = useState('')
@@ -87,7 +91,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
       <Seitenkopf titel={t('offerten.titel')} beschreibung={t('offerten.beschreibung')} />
 
       <nav aria-label={t('offerten.ansichten')} className={reiterListeKlasse}>
-        {teileReiter(reiterWieAlt(OFFERT_REITER_V234, ansicht), ansicht).sichtbar.map((a) => (
+        {teileReiter(reiterWieAlt(reiter, ansicht), ansicht).sichtbar.map((a) => (
           <button
             key={a}
             type="button"
@@ -104,7 +108,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
           </button>
         ))}
         <ReiterMehr
-          eintraege={teileReiter(reiterWieAlt(OFFERT_REITER_V234, ansicht), ansicht).mehr.map((a) => ({
+          eintraege={teileReiter(reiterWieAlt(reiter, ansicht), ansicht).mehr.map((a) => ({
             wert: a,
             inhalt: t(`offerten.ansicht.${a}`),
             onWahl: () => {

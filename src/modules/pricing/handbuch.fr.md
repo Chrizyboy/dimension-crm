@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-30
 rollen: innendienst, geschaeftsleitung, verkauf
 ---
 
@@ -25,10 +25,17 @@ La liste de prix de l’entreprise avec achat, marge, escompte, fournisseurs et 
 1. Ouvrir l’article, modifier le prix d’achat ou la marge. Le prix de vente se recalcule.
 2. **Enregistrer**. L’ancien prix reste dans l’historique de l’article.
 
+### Reprendre articles et prix d’Eturnity
+
+1. Dans Eturnity, exporter la bibliothèque de composants en Excel ou CSV.
+2. Onglet **Calcul des prix**, **Articles et prix d’Eturnity**, glisser le fichier.
+3. Cocher les fabricants et groupes de produits dont nous avons besoin. Ce que nous proposons en général est présélectionné ; «Aussi possible» et les autres fabricants suivent. Halora Work retient le choix pour la prochaine fois.
+4. **Comparer les lignes**, puis vérifier sous **Changements de prix** et reprendre. Les nouveaux articles s’ajoutent.
+
 ### Importer des prix depuis Excel
 
 1. **Importer Excel**, choisir le fichier Excel.
-2. Dimension Work montre ce qui est nouveau et ce qui change. Vérifier et reprendre.
+2. Halora Work montre ce qui est nouveau et ce qui change. Vérifier et reprendre.
 
 ### Calculer une installation
 
@@ -62,6 +69,7 @@ Non. Les offres gardent leur montant ; seuls les nouveaux calculs prennent le no
 
 ## Nouveautés {#neu}
 
+- 30.12.2026: Bouton **Articles et prix d’Eturnity** : glisser l’export de la bibliothèque Eturnity, choisir fabricants et groupes de produits. La colonne **Stock** et le stock dans la fiche article sont masqués (le dépôt de Bulle n’existe plus).
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Vue client** et **Calcul des prix** (avec **Actuel** et **Archives**). Modifications, calcul et règles sont masqués.
 - 02.12.2026: **Prix** s’ouvre d’abord sur **Pour clients** (premier onglet), pour qu’aucun prix d’achat ni marge n’apparaisse devant le client. Prix internes dans l’onglet **Liste de prix**.
 - 01.12.2026: L’administration (Chris, Loris) voit de nouveau la liste de prix avec achat et marge, pas seulement **Pour clients**.

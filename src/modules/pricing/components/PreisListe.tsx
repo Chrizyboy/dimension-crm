@@ -17,6 +17,7 @@ import { archiviere, setzePreis } from '../services/preise'
 import type { Artikel, PreisRegeln } from '../types'
 import { MehrfachLeiste } from './MehrfachLeiste'
 import { PreisFeld } from './PreisFeld'
+import { LAGER_IN_PREISEN } from '../lib/zusaetze'
 import { auswahlSpalte, hinweisSpalte, lagerSpalte } from './PreisListeSpalten'
 
 const ArchivDialog = lazy(() => import('./ArchivDialog'))
@@ -210,7 +211,7 @@ export default function PreisListe({
           setGewaehlt(n)
         }),
         nameSpalte,
-        lagerSpalte(t),
+        ...(LAGER_IN_PREISEN ? [lagerSpalte(t)] : []),
         wpSpalte,
         ekSpalte,
         margeSpalte,

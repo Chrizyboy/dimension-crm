@@ -25,6 +25,7 @@
 //  * bewertungen  stündlich       fällige Bewertungsanfragen: KI schätzt Zufriedenheit ein, Mensch gibt frei (32A)
 //  * fristen      stündlich       MFK, Service, Geräteprüfung, Ausweise: Aufgabe und Glocke (Phase 17)
 //  * wetter       stündlich       Tagesprognose von MeteoSwiss Open Data für die PLZ der Baustellen (Entscheid 0050)
+//  * website_zahlen stündlich     Rechner-Zahlen von halora.ch (GET /api/zahlen/) für die Werbe-Kontrolle
 //  * monatsbericht stündlich      am 1. des Monats Glocke «Monatsbericht» an die Geschäftsleitung (Kennzahlen)
 //  * aufgaben     stündlich       Morgen-Glocke «heute fällig/überfällig», einmal pro Person und Arbeitstag (Entscheid 0045)
 //  * fuhrpark_km  stündlich       Kilometerstand am Monatsanfang nachfragen (Glocke, einmal pro Fahrzeug und Monat)
@@ -63,6 +64,7 @@ import { socialEingerichtet } from '../_shared/social_konten.ts'
 import { heizungenNachtragen } from '../_shared/heizung.ts'
 import { utcZuZuerich } from '../_shared/outlook.ts'
 import { wetterHolen, type WetterParameter } from '../_shared/wetter.ts'
+import { websiteZahlenHolen } from '../_shared/website_zahlen.ts'
 
 declare const Deno: { serve(h: (req: Request) => Promise<Response>): unknown }
 
@@ -173,6 +175,21 @@ Deno.serve(async (req) => {
     const r = await wetterHolen(plz, e?.wert.parameter ?? {})
     const n = await dienst.rpc<number>('wetter_speichern', { p_zeilen: r.zeilen, p_lauf: r.lauf })
     return `${n} Tage für ${plz.length} PLZ${r.fehlend.length ? `, fehlt: ${r.fehlend.join(', ')}` : ''}`
+  })
+
+  // Rechner-Zahlen von halora.ch (Chris 29.12.2026): Berechnungen ohne Kontakt nur gezählt, für die Werbe-Kontrolle.
+  // Solange die Abfrage auf der Website noch nicht live ist, meldet der Lauf das ohne Fehler.
+  ergebnis.website_zahlen = await job('website_zahlen', 60, async () => {
+    const r = await websiteZahlenHolen()
+    if (r.art === 'nicht_eingerichtet') return 'HALORA_WEBSITE_SCHLUESSEL fehlt'
+    if (r.art === 'noch_nicht_live') return `Abfrage auf halora.ch noch nicht live (${r.status})`
+    const n = await dienst.rpc<number>('website_zahlen_einlesen', {
+      p_mandant: 'halora',
+      p_von: r.von,
+      p_bis: r.bis,
+      p_tage: r.zeilen,
+    })
+    return `${n} Zeilen ${r.von} bis ${r.bis}`
   })
 
   ergebnis.fuhrpark_km = await job('fuhrpark_km', 60, async () => {

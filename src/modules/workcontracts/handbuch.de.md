@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2027-01-01
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -24,18 +24,39 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
    - **Positionen der Offerte**: kommen 1:1 aus der Offerte. Bei Optionen ankreuzen, was der Kunde bestellt hat; die anderen stehen im Dokument als «nicht bestellt».
    - **Montagetermin**, **Kundenziele / vereinbarte Funktionen** (per Klick oder eigener Text) und **Bemerkungen des Kunden**.
    - **Zusätzlich vereinbart**: Monitoring, Wartungsvertrag, Diverses.
-4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Dimension Work auf ganze Franken.
+4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Halora Work auf ganze Franken.
 
 ### Vertrag und Anzahlungsrechnung senden
 
-1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Dimension Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
+1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Halora Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
 2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
+
+### Den Werkvertrag fürs Kundenportal freigeben (Halora)
+
+Der Abschnitt **Kundenportal** in der Vertrags-Akte erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Vertrag öffnen, im Abschnitt **Kundenportal** auf **Fürs Portal freigeben** und bestätigen.
+2. Halora Work hält den jetzigen Stand als PDF fest (dasselbe PDF wie **Drucken**). Diese Fassung sieht der Kunde.
+3. Nach einer Änderung am Auftrag: **Neue Fassung freigeben**. Die bisherige wird von selbst zurückgezogen.
+4. **Zurückziehen** nimmt den Vertrag aus dem Portal; der Grund ist Pflicht.
 
 ### Unterschrift festhalten
 
 1. Nur beim Werkvertrag (eine Auftragsbestätigung unterschreibt der Kunde nicht). Kommt der Vertrag unterschrieben zurück: **Unterschrieben**, Datum eintragen, unterschriebenes PDF anhängen.
 2. Das Projekt geht damit in die Bauplanung, siehe [Projekte & Montage](kapitel:projects).
+
+### Unterschrift im Kundenportal (Halora)
+
+Ist die Unterschrift im Portal eingeschaltet, unterschreibt der Kunde den freigegebenen Werkvertrag selbst: Er hakt zwei Erklärungen an, unterschreibt von Hand mit dem Finger oder der Maus, erhält einen Code per SMS und schliesst damit verbindlich ab.
+
+- Im Abschnitt **Kundenportal** steht je Person **Unterschrift offen** oder **unterzeichnet am … (im Portal)**.
+- Neben dem Namen siehst du die Unterschrift, die der Kunde im Portal gezeichnet hat. Sie steht auch auf seinem **Nachweis als PDF**.
+- **Unterschriebener Vertrag (PDF)** öffnet den Werkvertrag mit den Unterschriften im Unterschriftsfeld: die des Kunden und, wenn der Vertrag aus seiner Auswahl im Portal entstanden ist, die von uns. Der Kunde lädt dieselbe Datei in seinem Portal herunter.
+- Entsteht der Werkvertrag im Portal aus der Auswahl des Kunden (siehe [Offerten](kapitel:quotes)), legt Halora Work ihn selbst an. Nach der Unterschrift ist die Offerte angenommen und der Auftrag angelegt; du bekommst eine Aufgabe mit Glocke.
+- Haben alle unterzeichnet, steht der Vertrag von selbst auf **Unterschrieben**, du bekommst eine Meldung in der Glocke.
+- Unterschreibt der Kunde lieber auf Papier, hältst du das wie bisher mit **Unterschrieben** fest. Im Portal steht dann «auf Papier».
+- Müssen zwei Personen unterschreiben (zum Beispiel ein Ehepaar), braucht jede einen eigenen Zugang zum Portal (Kundenakte, Abschnitt **Kundenportal**, **Personen**). Danach im Vertrag **Weitere Person unterschreibt** wählen und die Person eintragen. Mit dem Kreuz neben dem Namen nimmst du eine Person wieder heraus, solange sie nicht unterzeichnet hat.
 
 ### Auftrag ändern oder stornieren
 
@@ -55,7 +76,8 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 ## Läuft automatisch {#automatisch}
 
 - Der Zahlungsplan erzeugt später die Rechnungen der Raten im Kapitel [Rechnungen](kapitel:invoices).
-- Text, Unterzeichner und Telefon je Sprache kommen aus den Einstellungen.
+- Text, Unterzeichner und Telefon je Sprache kommen aus den Einstellungen. Vertragspartei, Adresse, Telefon, Mail und Unterzeichner gelten je Mandat: Im Mandat Halora steht nie Dimension Solaire im Vertrag. Der Halora-Vertrag steht auf dem Halora-Briefblatt (Stil Hünenberg), der Kunde unterschreibt dort einmal für Vertrag und AGB.
+- Kundenportal (Halora, sobald die Unterschrift eingeschaltet ist): Haben alle im Portal unterzeichnet, setzt Halora Work den Vertrag auf **Unterschrieben**, schreibt es in den Verlauf des Kunden und meldet es in der Glocke.
 
 ## Regeln {#regeln}
 
@@ -63,6 +85,9 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Eigene Raten müssen zusammen 100 % ergeben.
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
+- Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
+- Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
+- Unsere Unterschrift kommt in einen Werkvertrag aus dem Kundenportal nur von der Person, die beim Freischalten gewählt wurde, nur wenn sie ihre Unterschrift dafür selbst freigegeben hat, und erst nachdem der Kunde unterschrieben hat.
 
 ## Häufige Fragen {#fragen}
 
@@ -80,6 +105,17 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Hat ein Auftrag weder Module noch Batterie (z. B. Wärmepumpe), warnt die Akte: die Vorlage würde eine Photovoltaikanlage versprechen. Vor **An Kunden senden** bitte den Text prüfen. Fehlen der Firma IBAN oder MWST-Nummer, meldet **Mail vorbereiten** das: dann ohne Anzahlungsrechnung senden oder über AbaNinja verrechnen; ältere Fassungen derselben Datei erscheinen nicht mehr mehrfach in der Mail. Unter «Notiz» steht nicht mehr der technische Schlüssel der Zahlungsbedingung (z. B. «40_30_30»).
+- 01.01.2027: Die Mails zu Werkvertrag und Auftragsbestätigung lauten im Mandat Halora auf **Halora Energie AG**.
+- 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
+- 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.
+- 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.
+- 30.12.2026: Kundenportal (Halora, noch aus): Im Abschnitt **Kundenportal** der Vertrags-Akte trägst du mit **Weitere Person unterschreibt** eine zweite Person ein, die schon Zugang zum Gebäude hat. Der Vertrag gilt erst als unterschrieben, wenn alle Eingetragenen unterzeichnet haben.
+- 30.12.2026: Im Mandat Halora lautet der Werkvertrag auf die **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, und sieht aus wie der Vertrag für Hünenberg: Halora-Briefblatt mit Schriftzug oben links, Kästen **Unternehmerin** und **Besteller**, nummerierte Abschnitte, Zahlungsplan als Tabelle, die AGB zweispaltig am Schluss. Der Kunde unterschreibt einmal und nimmt damit auch die AGB an. Es unterschreibt Chris Rosenberg; wer den Vertrag mit eigener abgelegter Unterschrift sendet (zum Beispiel Andreas Meyer), unterschreibt selbst. Die UID erscheint, sobald sie unter Einstellungen › **Firmen & Bank** eingetragen ist. Bei Dimension Solaire bleibt alles gleich.
+- 30.12.2026: Beleg im Kundenportal (Halora): Hat der Kunde den Werkvertrag bestätigt, kann er dort **Bestätigung als PDF** herunterladen. Darauf stehen Vertrag, Fassung, wer wann bestätigt hat und der bestätigte Wortlaut. In Halora Work ändert sich nichts, der Stand steht weiter im Abschnitt **Kundenportal**.
+- 30.12.2026: Unterschrift im Kundenportal (Halora, eigener Schalter, noch aus): Der Kunde bestätigt den freigegebenen Werkvertrag mit einem Code. Die Vertrags-Akte zeigt im Abschnitt **Kundenportal**, wer unterzeichnet hat und wer noch offen ist.
+- 30.12.2026: Abschnitt **Kundenportal** in der Vertrags-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben** hält den Vertrag als feste Fassung fest, **Zurückziehen** nimmt ihn wieder heraus.
+- 29.12.2026: Im Mandat Halora ist Halora Energie die Vertragspartnerin neuer Aufträge (bisher die Firma des Standorts Muri, im Dokument fehlten darum die Firmenangaben). Bereits versandte und unterschriebene Verträge bleiben unverändert.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.
 - 27.11.2026: Dokument 1:1 aus der Offerte (Optionen ankreuzen, nur nicht bestellte erscheinen als Optionen), wahlweise **Auftragsbestätigung** ohne Unterschrift des Kunden, **Kundenziele**, **Montagetermin** und **Bemerkungen**, Prüfliste vor dem Versand und **Stand des Auftrags** in der Akte.
 - 19.11.2026: Werkverträge und Wartungsverträge sind in der Seitenleiste ein Eintrag **Verträge** (wie im alten CRM); oben wechselt man zwischen **Werkverträge** und **Wartungsverträge**.

@@ -1,3 +1,5 @@
+// Netz-Fehler erkennen: gemeinsam für die Warteschlange der Baustelle und den Vor-Ort-Termin.
+
 /** Text aus einem unbekannten Feld, ohne «[object Object]». */
 const text = (x: unknown) => (typeof x === 'string' || typeof x === 'number' ? String(x) : '')
 

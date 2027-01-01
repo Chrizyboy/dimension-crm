@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Grossprojekt } from '../types'
-import { kwpVon, leistung, nachStufe, pipelineZahlen, ueberfaellig } from './pipeline'
+import { heuteZuTun, kwpMitQuelle, kwpVon, leistung, nachStufe, pipelineZahlen, ueberfaellig } from './pipeline'
 import { eingaben, rechne, unserAnteil } from './rechner'
 
 const gp = (x: Partial<Grossprojekt>): Grossprojekt =>
@@ -22,6 +22,31 @@ describe('Pipeline', () => {
     expect(kwpVon(gp({}))).toBe(100)
     expect(kwpVon(gp({ rechnung: { kwp: 80 } }))).toBe(80)
     expect(kwpVon(gp({ rechnung: { kwp: 80 }, vertrag_kwp: 90 }))).toBe(90)
+  })
+
+  it('kWp mit Herkunft: die Auslegung auf den Verbrauch geht der Dachschätzung vor', () => {
+    const eignung = { kwp_empfohlen: 439 } as Grossprojekt['eignung']
+    expect(kwpMitQuelle(gp({ eignung }))).toEqual({ kwp: 439, quelle: 'eignung' })
+    expect(kwpMitQuelle(gp({ eignung, rechnung: { kwp: 80 } }))).toEqual({ kwp: 80, quelle: 'rechner' })
+    expect(kwpMitQuelle(gp({}))).toEqual({ kwp: 100, quelle: 'schaetzung' })
+    expect(kwpMitQuelle(gp({ schaetzung: {} }))).toEqual({ kwp: 0, quelle: null })
+  })
+
+  it('heute zu tun: fällig, überfällig oder ohne Schritt; nur Projekte in Arbeit, ohne Schritt zuerst', () => {
+    const liste = heuteZuTun(
+      [
+        gp({ id: 'morgen', naechster_schritt_am: '2026-11-03' }),
+        gp({ id: 'heute', naechster_schritt_am: '2026-11-02' }),
+        gp({ id: 'alt', naechster_schritt_am: '2026-10-20' }),
+        gp({ id: 'ohne', naechster_schritt: null }),
+        gp({ id: 'ohneDatum' }),
+        gp({ id: 'vertrag', stufe: 'vertrag', naechster_schritt: null }),
+        gp({ id: 'verloren', stufe: 'verloren', naechster_schritt_am: '2026-10-01' }),
+        gp({ id: 'pruefen', stand: 'pruefen', stufe: null, naechster_schritt: null }),
+      ],
+      '2026-11-02',
+    )
+    expect(liste.map((g) => g.id)).toEqual(['ohne', 'alt', 'heute'])
   })
 
   it('überfällig nur offene mit Datum vor heute', () => {

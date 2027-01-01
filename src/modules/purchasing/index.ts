@@ -29,15 +29,18 @@ export const lagerMeta: ModulMeta = {
   id: 'stock',
   titel: { de: 'Lager', fr: 'Stock' },
   untertitel: {
-    de: 'Artikel im Lager Bulle suchen, einräumen und holen, mit 3D-Vorschau des Platzes',
-    fr: 'Chercher, ranger et prendre des articles au dépôt de Bulle, avec aperçu 3D de l’emplacement',
+    de: 'Artikel im Lager suchen, einräumen und holen, mit 3D-Vorschau des Platzes',
+    fr: 'Chercher, ranger et prendre des articles au dépôt, avec aperçu 3D de l’emplacement',
   },
   pfad: '/stock',
   icon: 'warehouse',
   gruppe: 'verkauf',
   phase: '9a',
   sichtbarWie: 'purchasing',
-  auchGenannt: ['Lager Bulle', 'Einlagern', 'Inventar'],
+  // Chris 30.12.2026: «Lager Bulle gibt es nicht mehr», Material geht direkt auf die Baustelle. Kein Eintrag mehr in
+  // der Seitenleiste; die Seite bleibt über Links erreichbar (Greiferzettel aus Offerte und Auftrag, Etiketten).
+  ohneEintrag: true,
+  auchGenannt: ['Lager Bulle', 'Zwischenlager Sprinter', 'Einlagern', 'Inventar'],
 }
 
 /** Die Seite «Lager»: suchen, buchen, Liste nach Bereich. */

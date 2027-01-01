@@ -132,6 +132,8 @@ export type Heute =
 /** Person in der Team-Übersicht: Kontakt, Funktion, Vorgesetzt und «Heute». */
 export interface TeamPerson extends Mitglied {
   kuerzel: string
+  /** Anzeige-Kürzel wie in Einstellungen › Personen. */
+  kurzzeichen?: string | null
   standort: string | null
   sprache: 'de' | 'fr'
   email: string | null

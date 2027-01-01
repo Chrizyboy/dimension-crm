@@ -30,6 +30,8 @@ export function EinsatzDialog({ f, onSchliessen }: { f: ServiceFall; onSchliesse
     team: f.team,
   })
   const datum = w.termin.slice(0, 10)
+  // Ein Termin vor heute ist meist ein Tippfehler, und der Kunde sieht ihn im Portal (Prüfung 1.1.2027).
+  const vergangen = datum.length === 10 && datum < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
   const belegung = useQuery({
     queryKey: ['service', 'belegung', datum, f.id],
     queryFn: () => ladeBelegung(datum, f.id),
@@ -131,6 +133,11 @@ export function EinsatzDialog({ f, onSchliessen }: { f: ServiceFall; onSchliesse
               }}
             />
           </div>
+          {vergangen && (
+            <p role="alert" className="bg-warn-soft text-warn rounded-md p-2 text-sm sm:col-span-2">
+              {t('service.planung.vergangen')}
+            </p>
+          )}
           {hinweise.length > 0 && (
             <ul
               className="bg-warn-soft text-warn flex flex-col gap-1 rounded-md p-2 text-sm sm:col-span-2"

@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-28
+stand: 2027-01-01
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
 # Offres
 
-Ici, un lead devient une offre : le service interne la prépare, le service externe la vérifie, le client la reçoit, puis on relance jusqu’à l’accord ou au refus. En cas d’accord, **Créer la commande** mène au contrat d’entreprise. La planification se fait dans Eturnity, les valeurs arrivent dans Dimension Work par PDF.
+Ici, un lead devient une offre : le service interne la prépare, le service externe la vérifie, le client la reçoit, puis on relance jusqu’à l’accord ou au refus. En cas d’accord, **Créer la commande** mène au contrat d’entreprise. La planification se fait dans Eturnity, les valeurs arrivent dans Halora Work par PDF.
 
 ## Qui travaille ici {#wer}
 
@@ -25,21 +25,21 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 1. Ouvrir l’onglet **Nouvelles offres**. Tous les leads au statut « Offre en préparation » y figurent.
 2. Cliquer la ligne et choisir **Traiter**. Les autres voient « En traitement par … ».
-3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent. Offres indicatives sans Eturnity : dans l’entrée, **Créer l'offre indicative**. Dimension Work calcule à partir de la surface de toit (sonnendach.ch), de la consommation et des prix Eturnity (liste de prix, sinon offre la plus récente) les modules, l’onduleur, la batterie, les lignes avec « pourquoi », la subvention et la fourchette. Adapter les données, **Voir le PDF**, cocher la check-list, **Créer l'offre** : l’offre est créée pour ce lead avec le PDF et s’ouvre pour l’envoi. Déjà planifié dans Eturnity ? Déposer le PDF sous **Offre indicative rapide**. Si Eturnity regroupe la sous-construction en « K2 Systems », glisser ensuite le **rapport K2 Base** et **Reprendre dans la liste de prélèvement**.
+3. Planifier l’installation dans Eturnity et glisser le PDF sous **Reprendre les valeurs du PDF**. Date, montant, kWc, batterie et la **liste de matériel** (toutes les positions des coûts détaillés) se remplissent. Offres indicatives sans Eturnity : dans l’entrée, **Créer l'offre indicative**. Halora Work calcule à partir de la surface de toit (sonnendach.ch), de la consommation et des prix Eturnity (liste de prix, sinon offre la plus récente) les modules, l’onduleur, la batterie, les lignes avec « pourquoi », la subvention et la fourchette. Adapter les données, **Voir le PDF**, cocher la check-list, **Créer l'offre** : l’offre est créée pour ce lead avec le PDF et s’ouvre pour l’envoi. Déjà planifié dans Eturnity ? Déposer le PDF sous **Offre indicative rapide**. Si Eturnity regroupe la sous-construction en « K2 Systems », glisser ensuite le **rapport K2 Base** et **Reprendre dans la liste de prélèvement**.
 4. S’il manque une information du service externe : **Question** sous **Que manque-t-il ?**.
 5. Terminé : **À valider** au service externe.
 
 ### Envoyer l’offre
 
-1. Après accord, ouvrir l’offre et choisir **Envoyer par e-mail**. Le texte est dans la langue du client.
-2. L’e-mail est dans la [Boîte d’envoi](kapitel:outbox) et part après ton approbation.
+1. Après accord, ouvrir l’offre et choisir **Envoyer par e-mail**. Le texte est dans la langue du client, le PDF de l’offre est joint. Sans PDF coché, l’e-mail ne part pas.
+2. L’e-mail est dans la [Boîte d’envoi](kapitel:outbox) et part après ton approbation. Dès qu’il est envoyé, l’offre passe d’elle-même à « Envoyée » et la relance démarre.
 3. Si elle a été envoyée autrement (poste, en main propre) : mettre **Envoyée**.
 
 ### Relancer
 
 1. Onglet **Relances** ou carte « relance due » : en haut, ce qui est dû aujourd’hui.
 2. Appeler le client. Pas atteint : **Pas atteint**, l’offre revient dans 2 jours ouvrables.
-3. Atteint : choisir le **Résultat** (compare, intéressé, nouvelle version, plus tard, oui, non). Dimension Work fixe la prochaine relance selon le plan (jours 3, 10, 21, 30 après l’envoi). Avec **Oui**, on passe directement au contrat d’entreprise.
+3. Atteint : choisir le **Résultat** (compare, intéressé, nouvelle version, plus tard, oui, non). Halora Work fixe la prochaine relance selon le plan (jours 3, 10, 21, 30 après l’envoi). Avec **Oui**, on passe directement au contrat d’entreprise.
 4. **Écrire avec l’IA** crée au besoin un e-mail de relance, que tu vérifies et approuves.
 
 ### Filtrer la liste de relance
@@ -58,7 +58,39 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 ### Saisir une version révisée
 
 1. Ouvrir l’offre, **Nouvelle version**, glisser le nouveau PDF et noter brièvement ce qui a changé.
-2. Toutes les versions restent visibles sous **Versions**.
+2. Le montant et les kWc doivent être supérieurs à 0, sinon le champ indique ce qui manque.
+3. **Reprendre comme offre actuelle** reprend les valeurs. L’offre ne compte pas pour autant comme envoyée, seul **Envoyée** le fait. Si elle est déjà envoyée, la relance recommence au premier jour du plan.
+4. Toutes les versions restent visibles sous **Versions**.
+
+### Valider l’offre pour le portail client (Halora)
+
+La section **Portail client** du dossier d’offre n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir l’offre, à droite dans la section **Portail client**, cliquer sur **Valider pour le portail**.
+2. Choisir le PDF exactement tel que le client doit le voir (l’offre d’Eturnity) et confirmer.
+3. Le client voit cette version dans son portail, acceptable jusqu’à la date **Valable jusqu’au** de l’offre.
+4. En cas de changement : **Valider une nouvelle version**. La version précédente est alors retirée automatiquement.
+5. Si le client ne doit plus voir l’offre : **Retirer** et indiquer le motif.
+
+### Laisser le client choisir des options dans le portail (Halora)
+
+Si l’offre Eturnity contient des **composants optionnels** (par exemple une batterie plus grande ou une borne de recharge), le client peut les ajouter lui-même dans le portail. Il voit tout de suite le nouveau prix. Son choix est un souhait, pas une commande.
+
+1. D’abord **Valider pour le portail** (ci-dessus).
+2. En dessous, la section **Choix dans le portail** liste les composants optionnels avec le prix client.
+3. Pour un composant, ouvrir **Modifier les règles** et cocher : **Le client ne peut le choisir que s’il choisit aussi l’un de ceux-ci**, par exemple le secours uniquement avec une batterie. **Le client ne peut jamais le choisir avec**, par exemple une borne et une gestion de charge d’un autre fabricant. Les coches sont des règles, rien n’est choisi pour autant. **Recommander au client** affiche la marque «Recommandé» dans le portail. Sous chaque composant, une phrase indique ce qui s’applique (**Règle : …**). Deux variantes du même type (deux batteries, deux onduleurs, deux types de modules, deux sous-constructions) s’excluent d’elles-mêmes, même si tu ne coches rien. Si exceptionnellement les deux doivent pouvoir être choisies, enlève la coche sous **jamais avec** ; la mention **Autorisé par toi** apparaît alors.
+4. **Activer le choix**. Ce n’est qu’alors que le client voit les éléments. Sans activation, il ne voit que le PDF.
+5. Si le client choisit quelque chose, tu reçois la tâche **Wunsch zur Offerte … (Kundenportal)** avec la cloche : elle indique ce qu’il souhaite et le nouveau prix. Réponds-lui dans le dossier client sous **Portail client** dans les messages, adapte l’offre dans Eturnity et valide-la comme **nouvelle version**.
+
+### Laisser le client signer tout de suite le contrat d’entreprise dans le portail (Halora)
+
+Si le client ne doit pas seulement souhaiter, mais commander tout de suite, active dans la même section **Le client peut signer tout de suite le contrat d’entreprise**. C’est possible seulement quand la signature dans le portail est activée pour Halora, et seulement pour les personnes autorisées à valider des contrats pour le portail.
+
+1. Dans la section **Choix dans le portail**, cocher **Le client peut signer tout de suite le contrat d’entreprise**.
+2. Choisir les **Conditions de paiement dans le contrat**. La condition habituelle pour cette offre est proposée. Pour **Eigene Anzahlung (CHF)**, saisir le montant. Les tranches libres n’existent pas ici ; ces contrats se créent comme avant dans le domaine Contrats.
+3. Sous **Signe pour nous**, choisir une personne. Une seule personne signe toujours. Sa signature doit être déposée sous **Mon compte** et y être autorisée pour le portail client, sinon la raison est indiquée et **Activer le choix** reste bloqué.
+4. **Activer le choix**. Le client choisit dans le portail, clique sur **Établir et signer le contrat** et signe à la main avec un code par SMS.
+5. Ensuite l’offre est acceptée, la commande est créée et tu reçois une tâche avec la cloche. Le contrat signé se trouve dans le dossier de contrat, section **Portail client**, sous **Contrat signé (PDF)**.
 
 ### Analyser
 
@@ -93,6 +125,9 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 - Le montant de l’offre est **hors TVA**. Contrat d’entreprise et valeur du contrat sont TTC.
 - Prix d’achat, marge et calcul seulement avec le droit **Prix**.
 - Une **offre indicative** est sans engagement (fourchette, hypothèses). Elle part au client seulement après la check-list et via **Envoyer par e-mail**.
+- Dans le portail, le client ne peut choisir que des composants optionnels de l’offre Eturnity, et seulement après **Activer le choix**. Avec une nouvelle version dont les composants ou les prix ont changé, le choix est de nouveau désactivé jusqu’à ce que tu le réactives.
+- Avec **Le client peut signer tout de suite le contrat d’entreprise**, le client commande de façon ferme. Notre signature n’entre dans le contrat qu’une fois que le client a signé. Une remarque du client ne figure jamais dans le contrat, elle t’arrive comme tâche.
+- Les versions validées pour le portail client ne peuvent **pas être modifiées**, seulement retirées (avec motif). Le client ne voit que la version valable.
 
 ## Questions fréquentes {#fragen}
 
@@ -106,10 +141,15 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
-- 28.12.2026 : « Visite sur place dès le » de l’offre indicative se remplit seule avec la première visite libre dans l’agenda de Chris et Loris (Outlook, absences, visites réservées). En dessous figure qui est libre et quand ; la date reste modifiable. La photo de titre suit la sélection : les mêmes 7 images que le calculateur de halora.ch (solaire, pompe à chaleur, borne et chaque combinaison).
+- 01.01.2027 : « Visite sur place dès le » de l’offre indicative se remplit seule avec la première visite libre dans l’agenda de Chris et Loris (Outlook, absences, visites réservées). En dessous figure qui est libre et quand ; la date reste modifiable. La photo de titre suit la sélection : les mêmes 7 images que le calculateur de halora.ch (solaire, pompe à chaleur, borne et chaque combinaison).
+- 01.01.2027 : **Nouvelle version** n’accepte plus de valeurs absurdes et ne met plus une offre pas encore envoyée sur « Envoyée ». **Envoyer par e-mail** ne part qu’avec le PDF joint. L’offre indicative signale quand les modules ne tiennent pas sur la surface du toit. Dans le PDF de l’offre indicative, la production annuelle vient de la surface saisie, la batterie figure en capacité utilisable, la note sur la climatisation seulement s’il y en a une, et un rendez-vous déjà fixé apparaît comme « Votre visite sur place » ; la mention de Dimension Solaire a disparu. Les montants des listes portent « hors TVA ». Une fois l’e-mail de l’offre envoyé, l’offre passe d’elle-même à « Envoyée » ; **Envoyée** n’accepte plus de date future.
+- 01.01.2027 : Dans le mandat Halora, les boutons **Bulle** sont masqués (onglets et filtres), car Halora travaille seulement à Muri. Les e-mails d'offre et de relance sont au nom de **Halora Energie AG** dans le mandat Halora.
+- 31.12.2026 : **Le client peut signer tout de suite le contrat d’entreprise** dans la section **Choix dans le portail** (Halora, encore désactivé) : le choix du client donne tout de suite le contrat d’entreprise, qu’il signe dans le portail. Tu choisis les conditions de paiement et qui signe pour nous.
+- 31.12.2026 : **Choix dans le portail** dans le dossier d’offre (Halora, dès que le portail est activé) : le client peut ajouter lui-même des composants optionnels de l’offre Eturnity. Tu coches sous **Modifier les règles** ce qui va ensemble et cliques sur **Activer le choix**. Le client ne peut jamais choisir deux batteries (ou deux onduleurs) ensemble, sauf si tu l’autorises expressément. Son souhait t’arrive comme tâche.
+- 30.12.2026 : Section **Portail client** dans le dossier d’offre (Halora, dès que le portail est activé) : **Valider pour le portail**, **Voir**, **Retirer**. Chaque validation est une version figée.
 - 28.12.2026 : Le PDF de l’offre indicative ressemble maintenant aux offres Halora d’Eturnity : titre à gauche, logo à droite, coûts en tableau encadré, en-tête de tableau noir, date et numéro en bas. En plus une photo en haut, « Votre maison peut faire plus » avec images et un appel clair « Fixer une visite sur place » avec téléphone.
 - 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Offre indicative rapide** : **Créer l'offre indicative** calcule l’offre avec les vrais prix Eturnity et crée le PDF (style Halora ou Dimension, deux pages). Ou déposer directement le PDF Eturnity terminé.
-- 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 16.12.2026 : Dans la fiche de l’offre, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Glisser le **rapport K2 Base** (PDF de K2) dans **Reprendre les valeurs du PDF** : sa liste d’articles remplace la ligne « K2 Systems », et **Reprendre dans la liste de prélèvement** met chaque pièce K2 sur le bon de prélèvement (aussi pour la commande, réservée à nouveau). Montage et raccordement ne comptent plus comme matériel.
 - 08.12.2026 : En glissant les PDF Eturnity, sans lead correspondant on peut **Choisir un client …** ; l’offre est alors créée directement chez le client. Après **Exécuter** et dans la liste de matériel du dossier, **Bon de prélèvement** ouvre dans le stock ce qui se trouve à quel emplacement et ce qu’il faut commander.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Nouvelles offres**, **Offres Bulle**, **Offres Muri**, **Relances**. **Importer des offres PDF** dans Bulle/Muri ; réserve de travail et analyse sont masquées.

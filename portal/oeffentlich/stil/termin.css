@@ -1,0 +1,37 @@
+/* Karte «Ihr Termin» auf der Startseite. */
+.termin-angaben,
+.termin-liste {
+  display: grid;
+  gap: 10px;
+}
+.termin-angaben li,
+.termin-liste li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.termin-angaben .zeichen,
+.termin-liste .zeichen {
+  flex: none;
+  margin-top: 3px;
+  color: var(--leise);
+}
+.termin-liste .da .zeichen {
+  color: var(--gut);
+}
+.termin-liste small {
+  color: var(--gut);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.termin-liste a {
+  white-space: nowrap;
+}
+.termin .zeile-knoepfe {
+  align-items: center;
+}
+.termin-zwischen {
+  margin-top: 22px;
+  font-size: 1.05rem;
+  font-weight: 500;
+}

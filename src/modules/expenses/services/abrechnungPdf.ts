@@ -4,6 +4,7 @@ import { sicher } from '@/services/zahlteil'
 import { summe } from '../lib/spesen'
 import type { Spese } from '../types'
 import { belegAdresse } from './spesen'
+import { druckFirma } from '@/services/druckFirma'
 
 /** Texte der Abrechnung in der Sprache der Oberfläche. */
 export interface AbrechnungTexte {
@@ -65,7 +66,7 @@ function abrechnungSeite(
   normal: PDFFont,
 ): void {
   let y = A4[1] - RAND
-  seite.drawText('Dimension Solaire', { x: RAND, y, size: 9, font: normal })
+  seite.drawText(druckFirma().name, { x: RAND, y, size: 9, font: normal })
   y -= 26
   seite.drawText(sicher(`${texte.titel} · ${person}`), { x: RAND, y, size: 16, font: fett })
   y -= 18

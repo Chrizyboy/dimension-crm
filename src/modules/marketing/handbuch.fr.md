@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-28
+stand: 2026-12-29
 rollen: verkauf, innendienst, geschaeftsleitung, buchhaltung
 ---
 
@@ -56,7 +56,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 4. Sans connexion au réseau, la cloche sonne à l’heure prévue : publier à la main et cliquer **Publié**.
 5. Les publications préparées s’importent avec **Importer un fichier** (social-media-daten.json et les images). Même ID = mise à jour tant que la publication n’est pas validée. En haut : **14 prochains jours : x publications sur y validées**.
 6. Si le texte contient encore un élément entre [crochets], la validation est bloquée. **Refuser** exige toujours un motif, la publication retourne aux brouillons.
-7. Dans le mandat Halora, les publications validées partent via Metricool (statut **Planifié dans Metricool**). **Retirer de Metricool** la supprime là-bas. Désactivé, tout reste dans le CRM.
+7. Dans le mandat Halora, Facebook et Instagram partent directement du CRM, à l’heure prévue. À configurer une fois (administration) : sous **Connexions**, **Facebook et Instagram**, cliquer **Connecter** puis choisir la page Halora par réseau. Les pages Dimension ne reçoivent jamais de publication Halora. Si Metricool est activé, tout passe par Metricool (statut **Planifié dans Metricool**, **Retirer de Metricool**).
 8. LinkedIn (Halora) ne passe pas par Metricool : après la validation, la publication affiche **Publier sur LinkedIn à la main**. **Copier le texte**, **Télécharger l’image**, **Ouvrir sur LinkedIn**, y publier puis cliquer **Publié** (saisir le lien). À l’heure prévue, la cloche «Publier maintenant» sonne.
 
 ### Envoyer une newsletter
@@ -88,6 +88,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 3. En fin de mois, sous **Contrôle mensuel**, vérifier la proposition par campagne, saisir **Décision**, **Nouveau budget journalier** et **Motif**, puis **Enregistrer la décision**. Reporte ensuite le budget toi-même dans Google Ads.
 4. Sous **Commandes issues de la publicité**, saisir la **Marge**.
 5. Coûts Facebook/Instagram, flyers, journal, lettres ou salons : **Saisir les coûts** à la campagne (une fois par mois).
+6. Halora : la carte **Calculateur sur halora.ch** montre combien ont ouvert le calculateur, vu un résultat, demandé le rapport et envoyé une demande, où l'on abandonne et de quelle source. Les calculs sans coordonnées n'envoient plus d'e-mail.
 
 ### Suivre le plan marketing (Halora)
 
@@ -95,13 +96,14 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 2. **Aperçu** : demandes du mois et de l’année face à l’objectif, le graphique (gris plan Solarguide, or objectif propre, noir réel), le feu **Réduire Solarguide ?** et le coût par commande selon l’origine.
 3. **Tâches** : par mois, cocher, cliquer pour modifier (texte, qui, note) ou **Ajouter une tâche**. En haut, filtrer par personne ou afficher **Ouvertes seulement**. Les tâches de Chris et Loris figurent aussi dans leurs **Tâches** ; les cocher là les coche aussi dans le plan.
 4. **Canaux et budget** : définir l’état de chaque canal et saisir les coûts publicitaires par mois. Solarguide se calcule à partir des leads, seul Chris libère la réserve.
-5. L’origine d’une demande figure dans le lead sous **Origine**. Dimension Work la reconnaît seul, tu peux la modifier.
+5. L’origine d’une demande figure dans le lead sous **Origine**. Halora Work la reconnaît seul, tu peux la modifier.
 
 ## Automatique {#automatisch}
 
+- Toutes les heures, Halora Work récupère les chiffres du calculateur de halora.ch (35 derniers jours, un nouvel envoi écrase). Tant que le site ne les fournit pas, la carte reste vide.
 - Google Ads envoie chaque matin à 05:00 les coûts des 7 derniers jours (script dans le compte Google Ads) ; un nouvel envoi écrase.
 - Chaque demande garde l'ID de clic et les données utm du site, et ses étapes avec date : demande, visite, offre, commande ou perdue.
-- Solarguide coûte CHF 85 par lead : Dimension Work calcule les coûts d'après le nombre de leads.
+- Solarguide coûte CHF 85 par lead : Halora Work calcule les coûts d'après le nombre de leads.
 - Google récupère les commandes avec clic Google et marge via une adresse protégée (conversions de clics), sans noms.
 - Les nouveaux leads reçoivent leur campagne dans la base de données : code, salon le même jour, réponse à un e-mail dans les 60 jours ou source.
 - Ouvertures et clics sont comptés, sans adresse IP.
@@ -110,7 +112,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ## Règles {#regeln}
 
-- Dimension Work n'active rien dans Google et n'y modifie aucun budget.
+- Halora Work n'active rien dans Google et n'y modifie aucun budget.
 - Ne jamais doubler un budget publicitaire en une fois ; chaque changement demande un motif.
 - Newsletter seulement aux clients ou avec accord, chaque e-mail avec lien de désinscription.
 - Les posts ne partent qu’après validation par l’administration (Halora : Loris ou Chris, Andreas ses propres publications LinkedIn).
@@ -139,6 +141,8 @@ Sous **Réseaux sociaux**, l’erreur figure au post. Le plus souvent, la connex
 
 ## Nouveautés {#neu}
 
+- 29.12.2026: carte **Calculateur sur halora.ch** dans **Publicité** : les calculs sont seulement comptés (ouvert, résultat, rapport, demande, étape d'abandon), plus d'e-mail interne.
+- 28.12.2026: Halora publie Facebook et Instagram directement depuis le CRM (sans Metricool) : choisir la page Halora sous **Connexions**.
 - 28.12.2026: LinkedIn chez Halora à la main : après validation, copier le texte, télécharger l’image, **Ouvrir sur LinkedIn** et **Publié**. Facebook reste chez Metricool.
 - 28.12.2026: Réseaux sociaux : image ou vidéo en grand dans la publication et en vignette dans la liste ; joindre et lire des vidéos, via Metricool (Reel sur Instagram).
 - 27.12.2026: Nouvel onglet **Plan** (Halora) : plan marketing avec objectifs, tâches par mois, canaux, budget et origine par lead.

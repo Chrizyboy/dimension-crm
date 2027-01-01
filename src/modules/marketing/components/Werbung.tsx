@@ -7,6 +7,7 @@ import { Fehlerzustand, Leerzustand } from '@/components/shared/Zustaende'
 import { Skelett } from '@/components/ui/diverses'
 import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useMandat } from '@/stores/mandat'
 import { useWerbeanfragen, useWerbeEinstellung, useWerbeKampagnen, useWerbekosten } from '../hooks/useWerbung'
 import { kostenSichtbar } from '../lib/rechte'
 import { pfad, werbeSumme, werbeTabelle, zeitraumGrenzen } from '../lib/werbung'
@@ -16,6 +17,7 @@ import { WerbeKampagnen } from './WerbeKampagnen'
 import { WerbePruefung } from './WerbePruefung'
 import { chf, chfGanz, jeFranken } from '../lib/werbeFormat'
 import { WerbeTabelle } from './WerbeTabelle'
+import { WebsiteRechner } from './WebsiteRechner'
 
 /**
  * Reiter «Werbung» (Chris 27.12.2026, Entscheid 0069): was jede Werbung kostet und bringt, je Bereich (Solar,
@@ -34,6 +36,8 @@ export function Werbung() {
   const kampagnenQ = useWerbeKampagnen(darf).data
   const einstellung = useWerbeEinstellung().data
   const sprache = i18n.language === 'fr' ? 'fr' : 'de'
+  // Rechner-Zahlen liefert nur die Website von Halora (Chris 29.12.2026).
+  const halora = useMandat((z) => z.aktiv) === 'halora'
 
   const zeilen = useMemo(() => {
     if (!anfragen.data || !kosten.data) return null
@@ -125,6 +129,7 @@ export function Werbung() {
           </Karte>
         </>
       )}
+      {halora ? <WebsiteRechner von={von} bis={bis} /> : null}
       <WerbePruefung />
       <WerbeAuftraege />
       <WerbeKampagnen />

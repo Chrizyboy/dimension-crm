@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { starteSprachen } from '@/i18n'
 import './index.css'
 import { gemerktesMandat, zeigeMandat } from '@/lib/mandat'
+import { starteFirmaInTexten } from '@/services/druckFirma'
 import { starteFehlerueberwachung } from '@/services/fehler'
 import { starteAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
@@ -12,6 +13,7 @@ import { routeTree } from './routeTree.gen'
 
 // Möglichst früh, damit auch Fehler beim Start gemeldet werden. Läuft im Hintergrund, die App wartet nicht darauf.
 void starteFehlerueberwachung()
+starteFirmaInTexten()
 // Farben des zuletzt aktiven Mandats sofort, damit Halora nicht kurz in Dimension-Orange aufblitzt.
 zeigeMandat(gemerktesMandat())
 // Sitzung prüfen, bevor die erste Ansicht erscheint (zeigt sonst kurz die Anmeldeseite).

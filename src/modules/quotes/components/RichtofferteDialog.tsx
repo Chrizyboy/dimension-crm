@@ -21,6 +21,7 @@ import {
   checkliste,
   eingabeAusLead,
   moduleAusFlaeche,
+  richtofferteFehler,
   rechneRichtofferte,
   speicherAusVerbrauch,
   type RoEingabe,
@@ -101,7 +102,8 @@ export default function RichtofferteDialog({
   const vorschlagAnnahmen = ergebnis ? ergebnis.annahmen.map((a) => tk(a.k, a.w ?? {})).join('\n') : ''
   const punkte = eingabe && ergebnis ? checkliste(eingabe, ergebnis) : []
   const alleErledigt = punkte.every((p) => erledigt.has(p))
-  const leer = !ergebnis || ergebnis.exklRappen <= 0
+  const eingabeFehler = eingabe && daten.data ? richtofferteFehler(eingabe, daten.data.preise.regeln) : null
+  const leer = !ergebnis || ergebnis.exklRappen <= 0 || eingabeFehler !== null
 
   async function pdf(nummer: string): Promise<Uint8Array> {
     if (!eingabe || !ergebnis || !daten.data?.grundlage || !ich) throw new Error('Richtofferte unvollständig')
@@ -129,6 +131,7 @@ export default function RichtofferteDialog({
           waermepumpe: eingabe.waermepumpe,
           ladestation: eingabe.ladestation,
         },
+        terminVereinbart: e.terminAm ? formatDatum(e.terminAm) : null,
       },
       tk,
     )
@@ -227,6 +230,11 @@ export default function RichtofferteDialog({
               setzeTerminAb={setTerminAb}
               terminVorschlag={eigenerTermin === null && termin.data ? termin.data : null}
             />
+            {eingabeFehler && (
+              <p role="alert" className="bg-bad-soft text-bad mb-3 rounded-md p-3 text-sm">
+                {t(eingabeFehler)}
+              </p>
+            )}
             <RichtofferteErgebnis r={ergebnis} quellen={daten.data.preise} />
             <AkteAbschnitt titel={t('offerten.ro.annahmen')}>
               <Textarea

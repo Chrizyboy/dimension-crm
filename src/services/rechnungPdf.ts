@@ -1,8 +1,10 @@
+import { formatKundennummer } from '@/lib/kontakt'
 import type { TFunction } from 'i18next'
 import { formatChf, formatDatum } from '@/lib/format'
 import { ibanPruefen, zeilenBetrag } from '@/lib/rechnung'
 import type { RechnungVoll } from '@/types/rechnung'
 import { sicher, zahlteilZeichnen } from './zahlteil'
+import { mwstNummerOhneZusatz } from '@/lib/mwstNummer'
 
 /**
  * Rechnung oder Mahnung als PDF (A4) in der Sprache des Kunden, mit QR-Zahlteil, wenn die Firma eine
@@ -18,6 +20,10 @@ const MM = 72 / 25.4
 
 /** PDF-Bytes. mahnstufe > 0 macht eine Mahnung mit offener Summe und Mahnfrist. */
 export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0): Promise<Uint8Array> {
+  // Firma im Mandat Halora: eigenes Briefblatt wie die Akontorechnung Hünenberg, gleiche Zahlen.
+  if (r.firma_daten.mandant === 'halora') {
+    return (await import('./rechnungPdfHalora')).rechnungPdfHalora(r, t, mahnstufe)
+  }
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   const titel = mahnstufe
@@ -96,10 +102,12 @@ export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0):
       t('rechnungen.pdf.faellig'),
       mahnstufe && r.mahnfrist ? formatDatum(r.mahnfrist) : r.faellig_am ? formatDatum(r.faellig_am) : '–',
     ],
-    ...(r.kundennummer ? [[t('rechnungen.pdf.kundennummer'), String(r.kundennummer)] as [string, string]] : []),
+    ...(r.kundennummer
+      ? [[t('rechnungen.pdf.kundennummer'), formatKundennummer(r.kundennummer)] as [string, string]]
+      : []),
     ...(r.projekt_nummer ? [[t('rechnungen.pdf.projekt'), r.projekt_nummer] as [string, string]] : []),
     ...(r.kunden_referenz ? [[t('rechnungen.pdf.referenz'), r.kunden_referenz] as [string, string]] : []),
-    ...(f.mwst_nr ? [[t('rechnungen.pdf.mwstNr'), f.mwst_nr] as [string, string]] : []),
+    ...(f.mwst_nr ? [[t('rechnungen.pdf.mwstNr'), mwstNummerOhneZusatz(f.mwst_nr)] as [string, string]] : []),
   ]
   for (const [l, w] of angaben) {
     text(l, 50, { grau: true })
@@ -152,7 +160,7 @@ export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0):
   }
   const satz = r.mwst_satz.toLocaleString('de-CH')
   summe(t('rechnungen.pdf.netto'), r.netto_rappen)
-  summe(t(r.inkl_mwst ? 'rechnungen.pdf.mwstInkl' : 'rechnungen.pdf.mwst', { satz }), r.mwst_rappen)
+  summe(t('rechnungen.pdf.mwst', { satz }), r.mwst_rappen)
   summe(t('rechnungen.pdf.total'), r.total_rappen, true)
   if (r.bezahlt_rappen > 0) {
     summe(t('rechnungen.pdf.bezahlt'), -r.bezahlt_rappen)
@@ -160,7 +168,14 @@ export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0):
   }
   y -= 10
   if (!mitQr && f.iban) {
-    text(t('rechnungen.pdf.bank', { bank: f.bank ?? '', iban: f.iban, nummer: r.nummer ?? '' }), 50)
+    text(
+      t(`rechnungen.pdf.bank${f.bank?.trim() ? '' : 'OhneName'}`, {
+        bank: f.bank ?? '',
+        iban: f.iban,
+        nummer: r.nummer ?? '',
+      }),
+      50,
+    )
     y -= 14
   }
   text(t('rechnungen.pdf.gruss'), 50)

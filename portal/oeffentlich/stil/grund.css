@@ -1,0 +1,138 @@
+/* Mein Halora: hell, ruhig und zum Bedienen wie eine App (Chris 31.12.2026, Entwurf «Neu: Hell»). Weisser
+   Grund, weisse Karten mit feiner Linie statt Schatten, eine Schrift (Outfit, grosse Titel leicht), Gold nur für den
+   nächsten Schritt. Oben die Kopfzeile mit den Bereichen, am Handy liegen die Bereiche als Leiste unten.
+   Bewusst nur hell, ohne Verläufe und ohne Leuchten. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/schrift/outfit.woff2') format('woff2');
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --tinte: #16181c;
+  --gold: #e8a317;
+  --gold-tief: #d7940f;
+  --gold-hell: #fbf1da;
+  --gold-text: #6a4700;
+  --grund: #fff;
+  --ton: #f2f3f5;
+  --flaeche: #fff;
+  --linie: #e1e3e7;
+  --rand: #868b93;
+  --leise: #50565f;
+  --gut: #17603f;
+  --gut-hell: #e6f1ea;
+  --ernst: #a12a1e;
+  --ernst-hell: #fbeae7;
+  --schrift: 'Outfit', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --kopf: var(--schrift);
+  --radius: 18px;
+  --radius-klein: 10px;
+  --kurve: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --breite: 1180px;
+  --kopfhoehe: 60px;
+  --leiste: 64px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  font-size: 106.25%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  color: var(--tinte);
+  background: var(--grund);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+:focus-visible {
+  outline: 3px solid #1f4f8f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+#inhalt:focus {
+  outline: none;
+}
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sprung {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  background: var(--tinte);
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: var(--radius-klein);
+}
+.sprung:focus {
+  top: 12px;
+}
+.zeichen {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+/* Ruhige Bewegung: Inhalte steigen beim Seitenwechsel kurz auf. Wer Bewegung abgestellt hat, sieht sie nicht. */
+@keyframes auf {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes linie-breit {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes linie-hoch {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes ruhe {
+  from {
+    transform: scale(1.05);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

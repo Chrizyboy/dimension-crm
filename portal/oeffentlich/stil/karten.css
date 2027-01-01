@@ -1,0 +1,254 @@
+/* Inhalt: Seitentitel, Karten, Stand mit den sechs Stationen, Rückmeldetag. */
+.seitentitel {
+  font-weight: 300;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin-bottom: 18px;
+  text-wrap: balance;
+}
+/* Der Titel in einer Karte (Anmeldung) ist kleiner als der Titel einer Seite. */
+.karte > .seitentitel {
+  font-weight: 400;
+  font-size: 1.6rem;
+  letter-spacing: -0.015em;
+  margin-bottom: 0;
+}
+.stapel > * + *,
+#inhalt > * + *,
+.spalte > * + * {
+  margin-top: 14px;
+}
+#inhalt > .seitentitel + .textlink {
+  margin-top: 0;
+}
+/* Beim Seitenwechsel steigen die Teile nacheinander auf (app.js setzt «data-neu» nur dann, nicht bei jedem Neuladen). */
+#inhalt[data-neu] > * {
+  animation: auf 0.45s var(--kurve) both;
+}
+#inhalt[data-neu] > :nth-child(2) {
+  animation-delay: 0.05s;
+}
+#inhalt[data-neu] > :nth-child(3) {
+  animation-delay: 0.1s;
+}
+#inhalt[data-neu] > :nth-child(n + 4) {
+  animation-delay: 0.15s;
+}
+
+.karte {
+  background: var(--flaeche);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  min-width: 0;
+}
+.karte > * + * {
+  margin-top: 12px;
+}
+.karten-titel {
+  font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.etikett {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--leise);
+}
+.karte.gold .etikett {
+  color: var(--gold-text);
+}
+.vorhaben-titel {
+  font-weight: 500;
+  font-size: 1.05rem;
+  margin-top: 4px;
+}
+.satz {
+  font-weight: 300;
+  font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: pretty;
+}
+.leise {
+  color: var(--leise);
+}
+.oben {
+  margin-top: 18px;
+}
+.fuss {
+  border-top: 1px solid var(--linie);
+  padding-top: 16px;
+  margin-top: 20px;
+  display: grid;
+  gap: 8px;
+}
+.fuss:empty {
+  display: none;
+}
+.rueck {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.rueck strong {
+  font-weight: 500;
+}
+.rueck .zeichen {
+  margin-top: 2px;
+  color: var(--gold-text);
+}
+
+/* Die sechs Stationen. Am Handy untereinander mit Namen, am PC nebeneinander. Die dunkle Linie reicht bis zur
+   aktuellen Station; wie weit, sagt «data-jetzt» (0 bis 5, 6 = fertig). */
+.stationen {
+  --teil: 0;
+  position: relative;
+  display: grid;
+  margin-top: 22px;
+}
+.stationen[data-jetzt='1'] {
+  --teil: 0.2;
+}
+.stationen[data-jetzt='2'] {
+  --teil: 0.4;
+}
+.stationen[data-jetzt='3'] {
+  --teil: 0.6;
+}
+.stationen[data-jetzt='4'] {
+  --teil: 0.8;
+}
+.stationen[data-jetzt='5'],
+.stationen[data-jetzt='6'] {
+  --teil: 1;
+}
+.stationen::before,
+.stationen::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 16px;
+  width: 2px;
+}
+.stationen::before {
+  bottom: 30px;
+  background: var(--linie);
+}
+.stationen::after {
+  height: calc((100% - 46px) * var(--teil));
+  background: var(--tinte);
+  transform-origin: top;
+  animation: linie-hoch 1s var(--kurve) 0.25s both;
+}
+.stationen li {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: center;
+  padding-bottom: 12px;
+  color: var(--leise);
+}
+.stationen li:last-child {
+  padding-bottom: 0;
+}
+.stationen i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--flaeche);
+  border: 2px solid #cfd2d7;
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+.stationen i .zeichen {
+  width: 16px;
+  height: 16px;
+}
+.stationen .fertig i {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: #fff;
+}
+.stationen .jetzt i {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--tinte);
+  box-shadow: 0 0 0 5px rgba(232, 163, 23, 0.2);
+}
+.stationen .fertig span {
+  color: var(--tinte);
+}
+.stationen .jetzt span {
+  color: var(--tinte);
+  font-weight: 500;
+}
+.station-text {
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+
+/* Startseite am PC: links, was jetzt zu tun ist, rechts, was schon erledigt ist und wer hilft. */
+.spalten {
+  display: grid;
+  gap: 14px;
+}
+.spalte {
+  min-width: 0;
+}
+.spalte:empty {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .stationen {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 28px;
+  }
+  .stationen::before,
+  .stationen::after {
+    left: calc(100% / 12);
+    top: 15px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+  .stationen::before {
+    right: calc(100% / 12);
+  }
+  .stationen::after {
+    width: calc(100% * 5 / 6 * var(--teil));
+    transform-origin: left;
+    animation-name: linie-breit;
+  }
+  .stationen li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 10px;
+    padding: 0 6px;
+    text-align: center;
+    font-size: 0.95rem;
+  }
+  .spalten {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .spalten.eine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stapel > * + *,
+  #inhalt > * + *,
+  .spalte > * + * {
+    margin-top: 18px;
+  }
+}

@@ -15,13 +15,18 @@ import { useImporte, useLieferanten, usePreisAenderung } from '../hooks/usePreis
 import {
   IMPORT_FELDER,
   erkenneSpalten,
+  findeGruppenSpalte,
   findeKopfzeile,
   leseCsv,
+  leseGruppen,
   leseZeilen,
   type ImportFeld,
   type Zuordnung,
 } from '../lib/preisDatei'
 import { legeImportAn } from '../services/importe'
+import { gemerkteGruppen, merkeGruppen } from '../lib/eturnityGruppen'
+import { herstellerStufe } from '../lib/hersteller'
+import { EturnityAuswahl } from './EturnityAuswahl'
 
 type Blatt = (string | number | boolean | Date | null)[][]
 const ETURNITY = 'eturnity'
@@ -44,7 +49,14 @@ function ausVorlage(kopf: readonly unknown[], vorlage: Record<string, string> | 
  * Tritec …) als Excel oder CSV. Spalten werden erkannt und sind änderbar; die Datenbank vergleicht mit den
  * heutigen Preisen und legt das Ergebnis unter «Preisänderungen» ab. Geändert wird erst dort mit «Übernehmen».
  */
-export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fertig: boolean) => void }) {
+export default function PreisImportDialog({
+  onSchliessen,
+  eturnity = false,
+}: {
+  onSchliessen: (fertig: boolean) => void
+  /** Knopf «Artikel und Preise aus Eturnity»: Quelle fest Eturnity, Produktgruppen wählen. */
+  eturnity?: boolean
+}) {
   const { t } = useTranslation()
   const id = useId()
   const lieferanten = useLieferanten()
@@ -56,6 +68,7 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
   const [kopfzeile, setKopfzeile] = useState(0)
   const [zuordnung, setZuordnung] = useState<Zuordnung>({})
   const [vollstaendig, setVollstaendig] = useState(false)
+  const [gewaehlt, setGewaehlt] = useState<Set<string> | null>(null)
   const [fehler, setFehler] = useState<string | null>(null)
   const [liest, setLiest] = useState(false)
   const anlegen = usePreisAenderung(legeImportAn)
@@ -67,11 +80,37 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
       : quelle === NEU
         ? neuName.trim()
         : (lieferanten.data?.find((l) => l.id === quelle)?.name ?? '')
-  const kopf = blatt?.[kopfzeile] ?? []
-  const zeilen = useMemo(() => {
+  const kopf = useMemo(() => blatt?.[kopfzeile] ?? [], [blatt, kopfzeile])
+  const alleZeilen = useMemo(() => {
     const z = blatt ? leseZeilen(blatt, kopfzeile, zuordnung) : []
     return quelle === NEU && quellName ? z.map((r) => ({ ...r, lieferant: quellName })) : z
   }, [blatt, kopfzeile, zuordnung, quelle, quellName])
+  // Hersteller · Produktgruppe je Zeile (nur Eturnity), daraus die Liste zum Anhaken.
+  const gruppeJeZeile = useMemo(
+    () => (blatt && quelle === ETURNITY ? leseGruppen(blatt, kopfzeile, zuordnung, findeGruppenSpalte(kopf)) : []),
+    [blatt, kopfzeile, zuordnung, quelle, kopf],
+  )
+  const gruppen = useMemo(() => {
+    const m = new Map<string, number>()
+    for (const g of gruppeJeZeile) m.set(g, (m.get(g) ?? 0) + 1)
+    return [...m]
+      .map(([schluessel, anzahl]) => ({ schluessel, anzahl }))
+      .sort((a, b) => a.schluessel.localeCompare(b.schluessel, 'de-CH'))
+  }, [gruppeJeZeile])
+  const wahl = useMemo(() => {
+    if (gewaehlt) return gewaehlt
+    const frueher = gemerkteGruppen()
+    // Ohne frühere Wahl ist vorgewählt, was Halora in der Regel anbietet (Chris 31.12.2026).
+    return new Set(
+      gruppen
+        .map((g) => g.schluessel)
+        .filter((g) => (frueher ? frueher.includes(g) : herstellerStufe(g) === 'standard')),
+    )
+  }, [gewaehlt, gruppen])
+  const zeilen = useMemo(
+    () => (gruppen.length > 1 ? alleZeilen.filter((_, i) => wahl.has(gruppeJeZeile[i] ?? '')) : alleZeilen),
+    [alleZeilen, gruppen.length, wahl, gruppeJeZeile],
+  )
 
   async function lies(f: File | undefined) {
     if (!f) return
@@ -112,6 +151,7 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
         zeilen,
         vollstaendig,
       })
+      if (gruppen.length > 1) merkeGruppen([...wahl])
       melde('ok', zweisprachig('preise.datei.geprueft', { geaendert: r.geaendert ?? 0, neu: r.neu ?? 0 }))
       onSchliessen(true)
     } catch (e) {
@@ -137,8 +177,8 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
       }}
     >
       <DialogInhalt
-        titel={t('preise.datei.titel')}
-        beschreibung={t('preise.datei.beschreibung')}
+        titel={t(eturnity ? 'preise.eturnity.titel' : 'preise.datei.titel')}
+        beschreibung={t(eturnity ? 'preise.eturnity.beschreibung' : 'preise.datei.beschreibung')}
         fuss={
           <>
             <Button
@@ -157,18 +197,20 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
         }
       >
         <div className="flex flex-col gap-3">
-          <Feld id={`${id}-quelle`} label={t('preise.datei.quelle')}>
-            <Auswahl
-              id={`${id}-quelle`}
-              value={quelle}
-              onValueChange={setQuelle}
-              optionen={[
-                { wert: ETURNITY, text: t('preise.datei.eturnity') },
-                ...(lieferanten.data ?? []).map((l) => ({ wert: l.id, text: l.name })),
-                { wert: NEU, text: t('preise.datei.neuerLieferant') },
-              ]}
-            />
-          </Feld>
+          {!eturnity && (
+            <Feld id={`${id}-quelle`} label={t('preise.datei.quelle')}>
+              <Auswahl
+                id={`${id}-quelle`}
+                value={quelle}
+                onValueChange={setQuelle}
+                optionen={[
+                  { wert: ETURNITY, text: t('preise.datei.eturnity') },
+                  ...(lieferanten.data ?? []).map((l) => ({ wert: l.id, text: l.name })),
+                  { wert: NEU, text: t('preise.datei.neuerLieferant') },
+                ]}
+              />
+            </Feld>
+          )}
           {quelle === NEU && (
             <Feld id={`${id}-name`} label={t('preise.datei.lieferantName')}>
               <Input
@@ -212,6 +254,7 @@ export default function PreisImportDialog({ onSchliessen }: { onSchliessen: (fer
                   </Feld>
                 ))}
               </div>
+              {gruppen.length > 1 && <EturnityAuswahl gruppen={gruppen} gewaehlt={wahl} onWahl={setGewaehlt} />}
               {zeilen[0] && (
                 <p className="bg-muted rounded-md p-2 text-xs">
                   {t('preise.datei.beispiel', {

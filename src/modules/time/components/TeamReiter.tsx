@@ -82,17 +82,19 @@ export function TeamReiter({ daten, onOeffnen }: { daten: Zeiterfassung; onOeffn
                   {offen(p.id) > 0 && <Badge ton="warnung">{t('zeit.team.offen', { count: offen(p.id) })}</Badge>}
                 </Zelle>
                 <Zelle>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label={t('zeit.uebertrag.titel')}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setUebertrag(p)
-                    }}
-                  >
-                    <Pencil />
-                  </Button>
+                  {daten.aendern && (
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label={t('zeit.uebertrag.titel')}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setUebertrag(p)
+                      }}
+                    >
+                      <Pencil />
+                    </Button>
+                  )}
                 </Zelle>
               </Zeile>
             )

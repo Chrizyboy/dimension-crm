@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2026-12-30
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -46,25 +46,53 @@ Alle Haushalte und Firmen mit Stand, letztem Kontakt und allen Geschäften. Die 
 2. Offerten- und Projektdateien liegen in SharePoint; der Link führt direkt in den Ordner.
 3. Fotos und PDFs aus dem alten CRM stehen hier beim Kunden, auch die von seinen Leads und Offerten. **Ordner im alten CRM-Backup** öffnet den Kundenordner, den das alte CRM in SharePoint angelegt hat.
 
+### Kunden ins Kundenportal einladen (Halora)
+
+Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Kundenakte öffnen, rechts im Abschnitt **Kundenportal** auf **Ins Portal einladen**. Der Kunde braucht eine Mail-Adresse.
+2. Die Einladung liegt im Ausgangskorb und geht erst mit der Freigabe hinaus. Bis dahin steht **Einladung wartet auf Freigabe**.
+3. **So sieht es der Kunde** zeigt, was der Kunde nach der Anmeldung sieht: unter **Ihre Vorhaben** die Station (Beratung, Offerte, Vertrag, Vorbereitung, Montage, Übergabe), den Satz dazu, wann wir uns sehen oder melden und wer zuständig ist; dazu seine Gebäude, seine Dokumente und was schon erledigt ist. Steht dort **Rückmeldung überfällig**, sieht das auch der Kunde: bitte gleich melden.
+4. **Zugang sperren** meldet den Kunden sofort ab, zum Beispiel nach einem Hausverkauf. Der Grund ist Pflicht. **Wieder freigeben** hebt die Sperre auf.
+5. **Protokoll** zeigt, wer wann eingeladen, gesperrt oder sich angemeldet hat.
+
+### Weitere Person ins Portal einladen (Halora)
+
+1. In der Kundenakte im Abschnitt **Kundenportal** auf **Personen**. Das Fenster zeigt, wer die Gebäude dieses Kunden im Portal sieht.
+2. Unter **Weitere Person einladen** Vorname, Nachname, Mail-Adresse und **Rolle** eintragen (zum Beispiel Mitbewohnerin oder Verwaltung), bei mehreren Gebäuden das Gebäude wählen, dann **Einladen**.
+3. Die Person wird als Kontakt angelegt (oder der bestehende mit dieser Mail-Adresse verwendet) und steht beim Kunden unter den Ansprechpersonen. Die Einladung liegt im Ausgangskorb und geht mit der Freigabe hinaus.
+4. Wünscht der Kunde im Portal selbst eine weitere Person, kommt das als Nachricht mit Name, Mail-Adresse und gewünschtem Recht: danach wie oben einladen und die Nachricht beantworten.
+
+### Fragen und Meldungen aus dem Portal beantworten (Halora)
+
+1. Schreibt der Kunde im Portal eine Frage oder Nachricht, bekommt die zuständige Person eine Aufgabe und eine Glocke. In der Kundenakte steht sie rechts unter **Fragen und Meldungen aus dem Portal**, mit dem Tag, bis zu dem wir eine Antwort zugesagt haben.
+2. **Antworten**, Text schreiben, **Antwort senden**. Die Antwort steht danach im Portal, die Aufgabe ist erledigt, und der Kunde bekommt eine kurze Mail, dass eine Antwort bereitliegt (ohne den Inhalt).
+3. Eine Störung oder ein Mangel aus dem Portal ist ein Service-Fall: der Titel führt in die Fall-Akte. Der Kunde sieht im Portal den Stand des Falls und den Termin.
+
 ### Kundenblatt drucken
 
 1. **Weitere Aktionen**, **Kundenblatt drucken**: alle wichtigen Angaben auf einer A4-Seite.
 
 ### Neuen Kunden anlegen
 
-1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt Dimension Work **Mögliche Dublette**: lieber den bestehenden öffnen.
+1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt Halora Work **Mögliche Dublette**: lieber den bestehenden öffnen.
 2. Meist entsteht ein Kunde aber von selbst aus einem Lead.
 
 ## Läuft automatisch {#automatisch}
 
 - Mails aus Outlook mit dem Kunden landen in der Zeitachse.
 - Der Stand des Kunden folgt seinem weitesten Geschäft (Lead, Offeriert, In Bau, Verbaut …).
+- Kundenportal (Halora, sobald eingeschaltet): Termin, Offerte, Werkvertrag, Gesuch bei der Gemeinde, Anmeldung beim Netzbetreiber, Material, Montage und Inbetriebnahme erscheinen beim Kunden von selbst unter **Bisher erledigt**, sobald der Schritt in Halora Work erledigt ist. Wird ein Schritt zurückgenommen, verschwindet auch der Satz.
+- Kundenportal: Die Station unter **Ihre Vorhaben** folgt dem Stand in Halora Work (Termin, Offerte, Werkvertrag, Bautermin, Inbetriebnahme). Solange die Offerte in Arbeit ist, sagt das Portal «Wir melden uns spätestens am …»: das ist der Termin plus unser Ziel von fünf Arbeitstagen für die Offerte. Nach dem Senden gilt das nächste Nachfassen, vor der Montage der Baubeginn.
 
 ## Regeln {#regeln}
 
 - Nichts wird hart gelöscht. **In den Papierkorb** legt den Kunden weg; im [Adressbuch](kapitel:contacts) unter **Papierkorb** holt man ihn zurück.
 - **Werbesperre** heisst: keine Serien-Mails, kein Newsletter.
 - **Daten exportieren (DSG)** gibt einem Kunden auf Wunsch alle seine Daten.
+- Eine Antwort ins Kundenportal lässt sich nicht mehr ändern. Jede Meldung hat genau eine Antwort; Weiteres schreibt der Kunde als neue Nachricht.
+- Aus dem Portal heraus wird niemand eingeladen: Der Kunde kann eine weitere Person nur wünschen, die Einladung gibt immer jemand von Halora frei.
+- Im Kundenportal sieht der Kunde nie Marge, Einkaufspreise oder interne Notizen. Er meldet sich mit seiner Mail-Adresse und einem Code an, ohne Passwort.
 
 ## Häufige Fragen {#fragen}
 
@@ -82,6 +110,12 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 30.12.2026: Der Kunde kann im Portal seine **Stromrechnung, Fotos und andere Dokumente** hochladen. Sie liegen unter **Dokumente** im Ordner **Vom Kunden (Kundenportal)**, die zuständige Person bekommt eine Glocke.
+- 30.12.2026: Im Abschnitt **Kundenportal** neu **Personen**: sehen, wer Zugang hat, und **Weitere Person einladen**. Im Portal wählt der Kunde seine Sprache und kann sich auf allen Geräten abmelden.
+- 30.12.2026: **Fragen und Meldungen aus dem Portal** in der Kundenakte: lesen, mit **Antworten** direkt ins Portal antworten. Störungen und Mängel aus dem Portal sind Service-Fälle.
+- 30.12.2026: **So sieht es der Kunde** zeigt **Ihre Vorhaben** mit Station, Rückmeldetag und zuständiger Person.
+- 30.12.2026: Abschnitt **Kundenportal** in der Kundenakte (Halora, sobald das Portal eingeschaltet ist): **Ins Portal einladen**, **So sieht es der Kunde**, **Zugang sperren** und **Protokoll**. Die Einladung geht über den Ausgangskorb.
+- 29.12.2026: In der Zeitachse steht **Mail gesendet** nur noch, wenn die Mail wirklich draussen ist. Was im Ausgangskorb liegt, heisst **Mail wartet auf Freigabe** oder **Mail freigegeben, noch nicht gesendet**; Verworfenes erscheint nicht.
 - 16.12.2026: In der Kundenakte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 15.12.2026: Zwei Mandate. Oben wechselt der Mandat-Knopf zwischen **Dimension Solaire** und **Halora Energie**; jedes zeigt nur seine Kunden. In der Kundenakte neu **Zu Halora Energie verschieben**.
 - 02.12.2026: Unter **Geschäfte** stehen jetzt auch die Werkverträge, «Aufträge total» zählt den unterschriebenen Werkvertrag, wenn am Projekt kein Wert steht.

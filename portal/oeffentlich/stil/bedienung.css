@@ -1,0 +1,317 @@
+/* Bedienung: Knöpfe, Felder, Hinweise, Listenzeilen. */
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--rand);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+/* Ein Knopf legt seine Anzeige selbst fest: «hidden» muss darum ausdrücklich gelten. */
+.knopf[hidden] {
+  display: none;
+}
+.knopf:hover {
+  border-color: var(--tinte);
+}
+.knopf.haupt {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.knopf.haupt:hover {
+  background: var(--gold-tief);
+  border-color: var(--gold-tief);
+}
+.knopf.dunkel {
+  background: var(--tinte);
+  border-color: var(--tinte);
+  color: #fff;
+}
+.knopf[disabled]:hover {
+  border-color: var(--rand);
+}
+.knopf.haupt[disabled]:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+.knopf.voll {
+  width: 100%;
+}
+.knopf.klein {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+}
+.knopf[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--tinte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.nebenwege {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 8px;
+}
+
+.feld {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0;
+}
+.feld label {
+  font-weight: 500;
+}
+.feld input {
+  font: inherit;
+  font-size: 1.15rem;
+  padding: 13px 16px;
+  border-radius: var(--radius-klein);
+  border: 1px solid var(--rand);
+  background: #fff;
+  color: var(--tinte);
+  width: 100%;
+}
+.feld input:hover {
+  border-color: var(--tinte);
+}
+#f-code,
+#f-vcode {
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  max-width: 14em;
+}
+.haken {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.haken input {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  margin: 2px 0 0;
+  accent-color: var(--tinte);
+}
+.haken + .knopf {
+  margin-top: 10px;
+}
+
+/* Unterschrift von Hand: weisses Blatt mit Grundlinie. touch-action: none, damit der Finger zeichnet statt scrollt. */
+.feldname {
+  font-weight: 500;
+}
+.unterschrift-rahmen {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  max-width: 520px;
+  border: 1px solid var(--rand);
+  border-radius: var(--radius-klein);
+  background: #fff;
+  color: var(--tinte);
+  overflow: hidden;
+}
+.unterschrift-rahmen::after {
+  content: '';
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 24%;
+  border-bottom: 1px solid var(--linie);
+  pointer-events: none;
+}
+.unterschrift-rahmen.fest {
+  border-color: var(--linie);
+  background: var(--ton);
+}
+.unterschrift-leinwand {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.unterschrift-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.unterschrift-bild {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.unterschrift-bild path {
+  fill: none;
+  stroke: var(--tinte);
+  /* Gleich kräftig in jeder Grösse, im grossen Feld wie klein in der Liste. */
+  stroke-width: 1.6px;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zeile-text .unterschrift-bild {
+  width: 150px;
+  height: 60px;
+  margin-top: 4px;
+}
+.feld + .knopf {
+  margin-top: 10px;
+}
+
+.notiz {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+.notiz.gut {
+  background: var(--gut-hell);
+  color: var(--gut);
+}
+.notiz.gold {
+  background: var(--gold-hell);
+  color: var(--gold-text);
+}
+.notiz.ernst {
+  background: var(--ernst-hell);
+  color: var(--ernst);
+}
+.meldung {
+  color: var(--ernst);
+  font-weight: 500;
+}
+.meldung:empty {
+  display: none;
+}
+.marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  padding: 3px 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  max-width: 100%;
+}
+.marke .zeichen {
+  width: 16px;
+  height: 16px;
+}
+.marke.gut {
+  background: var(--gut-hell);
+  color: var(--gut);
+}
+.marke.laeuft {
+  background: var(--gold-hell);
+  color: var(--gold-text);
+}
+.marke.offen {
+  background: var(--grund);
+  color: var(--leise);
+}
+
+.zeilen li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--linie);
+}
+.zeilen li:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.zeile-text {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+  flex: 1 1 14em;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.zeile-text small {
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+.zeile-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.erledigt li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 6px 0;
+}
+.erledigt .zeichen {
+  color: var(--gut);
+  margin-top: 2px;
+}
+.erledigt time {
+  color: var(--leise);
+}
+.erledigt summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.person strong,
+.zeile-text strong {
+  font-weight: 500;
+}
+.person {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.rund {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--tinte);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-weight: 500;
+  font-size: 1.1rem;
+  flex: none;
+}
+.ohne-skript {
+  padding: 24px;
+}

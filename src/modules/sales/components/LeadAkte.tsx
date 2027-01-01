@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   CalendarPlus,
   ChevronDown,
+  ClipboardCheck,
   Contact,
   FileSignature,
   Globe,
@@ -38,10 +39,13 @@ import { AutomatischGeplant } from '@/components/shared/automatik/AutomatischGep
 import { KiKnopf } from '@/components/shared/ki/KiKnopf'
 import { KiLeadBewertung } from '@/components/shared/ki/KiLeadBewertung'
 import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
+import { GrossprojektHinweis } from './GrossprojektHinweis'
 import { LeadAngaben } from './LeadAngaben'
 import { OutlookTermin } from './OutlookTermin'
 import { besichtigungStand, type Besichtigung } from '../lib/besichtigung'
 import { LeadBesichtigung } from './LeadBesichtigung'
+import type { VorOrtDaten } from '../lib/vorOrt'
+import { VorOrtUebergabe } from './VorOrtUebergabe'
 import { TerminLinkKnopf } from './TerminLinkKnopf'
 import { LeadDateien } from './LeadDateien'
 import { LeadVerlauf } from './LeadVerlauf'
@@ -52,12 +56,21 @@ import { NaechsterSchritt } from './NaechsterSchritt'
 const StandWechselDialog = lazy(() => import('./StandWechselDialog'))
 const KontaktErfassenDialog = lazy(() => import('./KontaktErfassenDialog'))
 const TerminblattDialog = lazy(() => import('./TerminblattDialog'))
+const VorOrt = lazy(() => import('./VorOrt'))
+
+/** Wurde der Termin im Vor-Ort-Modus erfasst? Dann zeigt die Akte die Übergabe an den Innendienst. */
+function istVorOrt(b: unknown): boolean {
+  return !!b && typeof b === 'object' && ('ergebnis' in b || 'bereiche' in b)
+}
 
 interface LeadAkteProps {
   id: string
   /** Aus der geladenen Liste; fehlt es (alter Link), lädt die Akte es selbst. */
   geschaeft: Geschaeft | null
   onSchliessen: () => void
+  /** Vor-Ort-Modus offen (?vorort=1). */
+  vorOrt?: boolean
+  onVorOrt?: (an: boolean) => void
 }
 
 const LEAD_STAENDE = new Set(['lead_neu', 'lead_offen', 'lead_spaeter'])
@@ -68,7 +81,7 @@ const LEAD_STAENDE = new Set(['lead_neu', 'lead_offen', 'lead_spaeter'])
  * in der Mitte was passiert ist (Verlauf, Besichtigung, Dateien, KI), rechts was zu tun ist und was wir wissen
  * (nächster Schritt, Dach, Richtpreis nur intern, Herkunft).
  */
-export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps) {
+export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, onVorOrt }: LeadAkteProps) {
   const { t } = useTranslation()
   const mandatZiel = useMandatZiel()
   const navigate = useNavigate()
@@ -120,11 +133,34 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
     )
   }
 
+  if (vorOrt && g.verkaufschanceId && akte.details.isSuccess) {
+    return (
+      <Suspense fallback={<Skelett className="h-[32rem]" />}>
+        <VorOrt
+          g={g}
+          verkaufschanceId={g.verkaufschanceId}
+          wert={akte.details.data.besichtigung as VorOrtDaten | null}
+          ordner={dateiOrdner}
+          onZurueck={() => {
+            onVorOrt?.(false)
+          }}
+          onErgebnis={(ergebnis) => {
+            onVorOrt?.(false)
+            // Nur «offertbereit» geht an die Offerte; «kein Interesse» schlägt den Stand «Kein Interesse» vor.
+            if (g.stand === 'termin' && ergebnis === 'offertbereit') setWechsel('offerte')
+            else if (ergebnis === 'kein_interesse') setWechsel('kein')
+          }}
+        />
+      </Suspense>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-4">
       <header className="flex flex-col gap-3">
         {zurueck}
         <Auftragskette art="lead" id={g.id} />
+        <GrossprojektHinweis leadId={g.verkaufschanceId ?? null} />
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1.5">
             <h1 className="text-xl font-semibold text-balance">
@@ -205,6 +241,17 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
                 {t('verkauf.akte.richtofferte')}
               </Button>
             )}
+            {g.verkaufschanceId && onVorOrt && (
+              <Button
+                variant={g.stand === 'termin' ? 'primary' : 'secondary'}
+                onClick={() => {
+                  onVorOrt(true)
+                }}
+              >
+                <ClipboardCheck />
+                {t('verkauf.vorOrt.starten')}
+              </Button>
+            )}
             {g.verkaufschanceId && <AufgabeKnopf bezugTabelle="verkaufschancen" bezugId={g.verkaufschanceId} />}
             {ziele.size > 0 && (
               <Menue>
@@ -283,6 +330,14 @@ export default function LeadAkte({ id, geschaeft, onSchliessen }: LeadAkteProps)
                 zusatz={besichtigungStand(akte.details.data?.besichtigung as Besichtigung | null, dateiOrdner)}
                 offen={g.stand === 'termin'}
               >
+                {akte.details.isSuccess && istVorOrt(akte.details.data.besichtigung) && (
+                  <VorOrtUebergabe
+                    g={g}
+                    verkaufschanceId={g.verkaufschanceId}
+                    daten={akte.details.data.besichtigung as VorOrtDaten}
+                    ordner={dateiOrdner}
+                  />
+                )}
                 {akte.details.isSuccess ? (
                   <LeadBesichtigung
                     verkaufschanceId={g.verkaufschanceId}

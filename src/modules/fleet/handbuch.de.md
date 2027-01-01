@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-18
+stand: 2027-01-01
 rollen: projektleitung, montage, buchhaltung, geschaeftsleitung
 ---
 
@@ -31,7 +31,7 @@ Alles zu Fahrzeugen und Geräten an einem Ort: was ansteht, die Akte jedes Fahrz
 1. Fahrzeug oder Gerät öffnen, **Eintrag erfassen**.
 2. Art wählen (Kilometer, Tanken, Service, MFK, Reifenwechsel, Vignette, Kosten, Prüfung, Schaden), Datum, Kilometer, Betrag.
 3. Mit der Firmenkarte bezahlt: unter **Beleg (Foto oder PDF)** die Quittung fotografieren. Beim Schaden kommen hier die Fotos hin.
-4. **Speichern**. Die nächste Frist setzt Dimension Work aus dem Eintrag.
+4. **Speichern**. Die nächste Frist setzt Halora Work aus dem Eintrag.
 
 ### Fahrzeug oder Gerät reservieren
 
@@ -83,6 +83,7 @@ In der Akte unter **Dokumente**, mit Datum und Art im Namen.
 
 ## Neu {#neu}
 
+- 01.01.2027: **Archivieren** zeigt danach **Rückgängig**. Beim Reservieren steht, wenn «Bis» vor «Von» liegt oder der Zeitraum schon belegt ist; speichern geht wie bisher.
 - 18.12.2026: Fahrzeuge gehören einem Mandat. Bei Halora Energie stehen nur Kia EV9 und Cupra Tavascan, alle anderen bei Dimension Solaire.
 - 01.12.2026: **Fahrer zuteilen**, **Angaben ändern** und **Archivieren** oben in der Akte; Feld **Fährt** im Formular; Filter **Archiviert**.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.

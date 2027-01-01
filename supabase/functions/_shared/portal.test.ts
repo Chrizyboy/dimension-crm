@@ -1,0 +1,396 @@
+import { describe, expect, it } from 'vitest'
+import { baueCodeMail, portalAnfrage, baueUnterschriftMail, baueUnterschriftSms } from './portal'
+
+const TOKEN = 'a'.repeat(43)
+
+describe('portalAnfrage', () => {
+  it('nimmt eine Mail-Adresse für den Code und schreibt sie klein', () => {
+    expect(portalAnfrage({ aktion: 'code', email: ' Peter.Meier@Beispiel.ch ' })).toEqual({
+      art: 'code',
+      email: 'peter.meier@beispiel.ch',
+    })
+  })
+  it('lehnt kaputte Adressen ab', () => {
+    for (const email of ['', 'peter', 'peter@', 'a b@c.ch', `${'x'.repeat(260)}@c.ch`, 12]) {
+      expect(portalAnfrage({ aktion: 'code', email })).toEqual({ art: 'fehler', fehler: 'email' })
+    }
+  })
+  it('nimmt beim Anmelden sechs Ziffern, auch mit Leerschlag getippt', () => {
+    expect(portalAnfrage({ aktion: 'anmelden', email: 'a@b.ch', code: '123 456' })).toEqual({
+      art: 'anmelden',
+      email: 'a@b.ch',
+      code: '123456',
+    })
+    expect(portalAnfrage({ aktion: 'anmelden', email: 'a@b.ch', code: '12345' }).art).toBe('fehler')
+    expect(portalAnfrage({ aktion: 'anmelden', email: 'a@b.ch', code: '12345a' }).art).toBe('fehler')
+  })
+  it('prüft den Sitzungswert, bevor er die Datenbank erreicht', () => {
+    expect(portalAnfrage({ aktion: 'sicht', token: TOKEN })).toEqual({ art: 'sicht', token: TOKEN })
+    expect(portalAnfrage({ aktion: 'abmelden', token: TOKEN })).toEqual({ art: 'abmelden', token: TOKEN })
+    expect(portalAnfrage({ aktion: 'sicht', token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ aktion: 'sicht', token: `${TOKEN}' or 1=1` }).art).toBe('fehler')
+  })
+  it('nimmt für ein Dokument nur Sitzung und die Kennung der Fassung', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000AB'
+    expect(portalAnfrage({ aktion: 'dokument', token, fassung })).toEqual({
+      art: 'dokument',
+      token,
+      fassung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'dokument', token, fassung: '../halora/offerte.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    // Der Beleg zur Bestätigung braucht dasselbe: Sitzung und eine echte Kennung der Fassung.
+    expect(portalAnfrage({ aktion: 'beleg', token, fassung })).toEqual({
+      art: 'beleg',
+      token,
+      fassung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'beleg', token, fassung: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+  })
+
+  it('zählt für die Unterschrift nur echte Häkchen und sechs Ziffern', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000ab'
+    expect(
+      portalAnfrage({ aktion: 'unterschrift_code', token, fassung, zustimmung: true, berechtigung: 'ja' }),
+    ).toEqual({
+      art: 'unterschrift_code',
+      token,
+      fassung,
+      zustimmung: true,
+      berechtigung: false,
+      zeichnung: null,
+    })
+    expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '123 456' })).toEqual({
+      art: 'unterschreiben',
+      token,
+      fassung,
+      code: '123456',
+    })
+    expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '12345' })).toEqual({
+      art: 'fehler',
+      fehler: 'code',
+    })
+  })
+
+  it('lässt als Unterschrift von Hand nur Striche aus ganzen Zahlen im Feld durch', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000ab'
+    const striche = [
+      [40, 200, 120, 80, 200, 220, 300, 60, 380, 210],
+      [500, 150, 620, 150, 700, 90],
+    ]
+    const mit = (zeichnung: unknown) =>
+      portalAnfrage({ aktion: 'unterschrift_code', token, fassung, zustimmung: true, berechtigung: true, zeichnung })
+    expect(mit({ striche, bild: 'data:image/png;base64,AAAA' })).toMatchObject({ zeichnung: { striche } })
+    // Ein Punkt, eine Zahl ausserhalb des Felds, Kommazahlen, Text oder ein Bild sind keine Unterschrift.
+    expect(mit({ striche: [[10, 10, 20, 20]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 1001, 10]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 10, 401]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map((n) => n + 0.5)] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map(String)] })).toMatchObject({ zeichnung: null })
+    expect(mit('data:image/png;base64,AAAA')).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: Array.from({ length: 121 }, () => [0, 0, 1, 1]) })).toMatchObject({ zeichnung: null })
+  })
+
+  it('baut die SMS nur für eine Schweizer Handynummer und nur mit dem Code im Text', () => {
+    const auftrag = {
+      senden: true,
+      kanal: 'sms' as const,
+      an: '+41795550123',
+      code: '482915',
+      text: 'Halora Energie: Ihr Code für den Werkvertrag 200004 lautet 482915.',
+      sms_absender: 'Halora',
+    }
+    expect(baueUnterschriftSms(auftrag)).toEqual({ an: '+41795550123', text: auftrag.text, absender: 'Halora' })
+    expect(baueUnterschriftSms({ ...auftrag, an: '+41565550120' })).toBeNull()
+    expect(baueUnterschriftSms({ ...auftrag, text: 'ohne Code' })).toBeNull()
+    expect(baueUnterschriftMail(auftrag)).toBeNull()
+  })
+
+  it('baut die Mail mit dem Bestätigungscode ohne Link', () => {
+    const mail = baueUnterschriftMail({
+      senden: true,
+      kanal: 'mail',
+      an: 'anna@beispiel.test',
+      code: '482915',
+      sprache: 'de',
+      name: 'Anna <b>Probe</b>',
+      absender: 'Halora Energie',
+      gueltig_min: 10,
+    })
+    expect(mail?.betreff).toBe('Ihr Bestätigungscode für den Werkvertrag bei Halora')
+    expect(mail?.html).toContain('482 915')
+    expect(mail?.html).toContain('verbindlich')
+    expect(mail?.html).not.toContain('<b>Probe</b>')
+    expect(mail?.html).not.toMatch(/href=|https?:/)
+  })
+
+  it('nimmt eine Meldung nur mit Kennung vom Gerät, bekannter Art und Text in vernünftiger Länge', () => {
+    const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+    const gut = {
+      aktion: 'anliegen',
+      token: TOKEN,
+      id: id.toUpperCase(),
+      was: 'stoerung',
+      text: '  Der Wechselrichter blinkt rot. ',
+    }
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'anliegen',
+      token: TOKEN,
+      id,
+      was: 'stoerung',
+      text: 'Der Wechselrichter blinkt rot.',
+      objekt: null,
+      fassung: null,
+    })
+    expect(portalAnfrage({ ...gut, objekt: id, fassung: id })).toMatchObject({ objekt: id, fassung: id })
+    expect(portalAnfrage({ ...gut, token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: 'x' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, was: 'bestellung' })).toEqual({ art: 'fehler', fehler: 'art' })
+    expect(portalAnfrage({ ...gut, text: ' x ' })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, text: 'a'.repeat(2001) })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, objekt: 'irgendwas' })).toEqual({ art: 'fehler', fehler: 'objekt' })
+    expect(portalAnfrage({ ...gut, fassung: 'irgendwas' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+  })
+
+  it('stellt die Sprache nur auf Deutsch oder Französisch und meldet überall nur mit Sitzung ab', () => {
+    expect(portalAnfrage({ aktion: 'sprache', token: TOKEN, sprache: 'fr' })).toEqual({
+      art: 'sprache',
+      token: TOKEN,
+      sprache: 'fr',
+    })
+    expect(portalAnfrage({ aktion: 'sprache', token: TOKEN, sprache: 'en' })).toEqual({
+      art: 'fehler',
+      fehler: 'sprache',
+    })
+    expect(portalAnfrage({ aktion: 'abmelden_alle', token: TOKEN })).toEqual({ art: 'abmelden_alle', token: TOKEN })
+    expect(portalAnfrage({ aktion: 'abmelden_alle', token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
+  it('kennt nur die festen Aktionen', () => {
+    expect(portalAnfrage({ aktion: 'loeschen' })).toEqual({ art: 'fehler', fehler: 'aktion' })
+    expect(portalAnfrage(null)).toEqual({ art: 'fehler', fehler: 'aktion' })
+  })
+})
+
+describe('baueCodeMail', () => {
+  const auftrag = {
+    senden: true,
+    an: 'a@b.ch',
+    code: '042917',
+    sprache: 'de',
+    name: 'Peter Meier',
+    absender: 'Halora Energie',
+    gueltig_min: 10,
+  }
+  it('baut die Mail mit Code, Name und Absender, ohne Link', () => {
+    const m = baueCodeMail(auftrag)
+    expect(m?.an).toBe('a@b.ch')
+    expect(m?.betreff).toBe('Ihr Code für «Mein Halora»')
+    expect(m?.html).toContain('042 917')
+    expect(m?.html).toContain('Guten Tag Peter Meier')
+    expect(m?.html).toContain('gilt 10 Minuten')
+    expect(m?.html).not.toMatch(/href=|https?:\/\//)
+    expect(m?.html).not.toContain('Dimension')
+  })
+  it('schreibt Französisch für französische Kundschaft', () => {
+    expect(baueCodeMail({ ...auftrag, sprache: 'fr' })?.html).toContain('Bonjour Peter Meier')
+  })
+  it('entschärft Namen aus dem CRM', () => {
+    expect(baueCodeMail({ ...auftrag, name: '<b>Meier</b> & Co' })?.html).toContain('&lt;b&gt;Meier&lt;/b&gt; &amp; Co')
+  })
+  it('baut nichts, wenn die Datenbank keinen Versand will', () => {
+    expect(baueCodeMail({ senden: false })).toBeNull()
+    expect(baueCodeMail({ ...auftrag, code: '12' })).toBeNull()
+  })
+})
+
+describe('portalAnfrage: Hochladen', () => {
+  const TOKEN_U = 'a'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const gut = {
+    aktion: 'upload_beginnen',
+    token: TOKEN_U,
+    id: id.toUpperCase(),
+    was: 'stromrechnung',
+    name: '  Strom 2026.pdf ',
+    typ: 'application/pdf',
+    bytes: 240_000,
+  }
+
+  it('nimmt eine Datei nur mit Kennung vom Gerät, bekannter Art, erlaubtem Typ und vernünftiger Grösse', () => {
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'upload_beginnen',
+      token: TOKEN_U,
+      id,
+      was: 'stromrechnung',
+      name: 'Strom 2026.pdf',
+      typ: 'application/pdf',
+      bytes: 240_000,
+      objekt: null,
+    })
+    expect(portalAnfrage({ ...gut, objekt: id })).toMatchObject({ objekt: id })
+    expect(portalAnfrage({ ...gut, token: 'kurz' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: 'x' })).toEqual({ art: 'fehler', fehler: 'upload' })
+    expect(portalAnfrage({ ...gut, was: 'vertrag' })).toEqual({ art: 'fehler', fehler: 'art' })
+    expect(portalAnfrage({ ...gut, typ: 'text/html' })).toEqual({ art: 'fehler', fehler: 'typ' })
+    expect(portalAnfrage({ ...gut, typ: 'image/svg+xml' })).toEqual({ art: 'fehler', fehler: 'typ' })
+    expect(portalAnfrage({ ...gut, bytes: 0 })).toEqual({ art: 'fehler', fehler: 'leer' })
+    expect(portalAnfrage({ ...gut, bytes: '240000' })).toEqual({ art: 'fehler', fehler: 'leer' })
+    expect(portalAnfrage({ ...gut, bytes: 15 * 1024 * 1024 + 1 })).toEqual({ art: 'fehler', fehler: 'zu_gross' })
+    expect(portalAnfrage({ ...gut, objekt: 'irgendwo' })).toEqual({ art: 'fehler', fehler: 'objekt' })
+    expect(portalAnfrage({ ...gut, name: 'x'.repeat(500) })).toMatchObject({ name: 'x'.repeat(300) })
+  })
+
+  it('schliesst nur mit Sitzung und Kennung ab', () => {
+    expect(portalAnfrage({ aktion: 'upload_abschliessen', token: TOKEN_U, id })).toEqual({
+      art: 'upload_abschliessen',
+      token: TOKEN_U,
+      id,
+    })
+    expect(portalAnfrage({ aktion: 'upload_abschliessen', token: TOKEN_U, id: '' })).toEqual({
+      art: 'fehler',
+      fehler: 'upload',
+    })
+  })
+})
+
+describe('portalAnfrage: Termin', () => {
+  const TOKEN_T = 'b'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const am = '2027-01-12T13:00:00+00:00'
+
+  it('bestätigt nur mit Sitzung, Kennung und dem Zeitpunkt, den die Kundin gesehen hat', () => {
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: id.toUpperCase(), am })).toEqual({
+      art: 'termin_bestaetigen',
+      token: TOKEN_T,
+      termin: id,
+      am,
+    })
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: 'x', termin: id, am })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
+    expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: 'x', am })).toEqual({
+      art: 'fehler',
+      fehler: 'termin',
+    })
+    for (const falsch of ['', 'morgen', '2027-01-12', '2027-13-45T99:00:00Z', 12])
+      expect(portalAnfrage({ aktion: 'termin_bestaetigen', token: TOKEN_T, termin: id, am: falsch })).toEqual({
+        art: 'fehler',
+        fehler: 'zeit',
+      })
+  })
+
+  it('nimmt «passt nicht» nur mit Kennung vom Gerät und einem kurzen Wunsch', () => {
+    const gut = { aktion: 'termin_verschieben', token: TOKEN_T, id, termin: id, am, text: '  lieber am Freitag ' }
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'termin_verschieben',
+      token: TOKEN_T,
+      id,
+      termin: id,
+      am,
+      text: 'lieber am Freitag',
+    })
+    expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, text: ' ' })).toEqual({ art: 'fehler', fehler: 'text' })
+    expect(portalAnfrage({ ...gut, text: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})
+
+describe('portalAnfrage: Wunsch zur Offerte', () => {
+  const TOKEN_W = 'c'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const gut = {
+    aktion: 'offerte_wunsch',
+    token: TOKEN_W,
+    id,
+    fassung: id.toUpperCase(),
+    auswahl: ['0123456789', 'abcdef0123-2'],
+  }
+
+  it('nimmt eine Auswahl aus Schlüsseln der Offerte, mit oder ohne Bemerkung', () => {
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'offerte_wunsch',
+      token: TOKEN_W,
+      id,
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+      bemerkung: null,
+    })
+    expect(portalAnfrage({ ...gut, auswahl: [], bemerkung: ' doch ohne ' })).toMatchObject({
+      auswahl: [],
+      bemerkung: 'doch ohne',
+    })
+  })
+
+  it('nimmt dieselbe Auswahl auch für «Werkvertrag erstellen»', () => {
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten' })).toMatchObject({
+      art: 'vertrag_vorbereiten',
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+    })
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten', auswahl: ['Speicher'] })).toEqual({
+      art: 'fehler',
+      fehler: 'auswahl',
+    })
+  })
+
+  it('prüft «Fassung freigeben» und «unterschriebener Vertrag» der Form nach', () => {
+    const frei = {
+      aktion: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id.toUpperCase(),
+      sha256: 'A'.repeat(64),
+      bytes: 77_091,
+    }
+    expect(portalAnfrage(frei)).toEqual({
+      art: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id,
+      sha256: 'a'.repeat(64),
+      bytes: 77_091,
+    })
+    expect(portalAnfrage({ ...frei, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...frei, werkvertrag: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      { sha256: 'abc' },
+      { bytes: 0 },
+      { bytes: 1.5 },
+      { bytes: '77091' },
+      { bytes: 20 * 1024 * 1024 + 1 },
+    ])
+      expect(portalAnfrage({ ...frei, ...falsch })).toEqual({ art: 'fehler', fehler: 'datei' })
+
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: id.toUpperCase() })).toEqual({
+      art: 'vertrag_unterschrieben',
+      token: TOKEN_W,
+      fassung: id,
+    })
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: '1' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
+  it('weist alles ab, was keine Auswahl ist', () => {
+    expect(portalAnfrage({ ...gut, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, fassung: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      undefined,
+      'abc',
+      ['Speicher'],
+      ['0123456789', '0123456789'],
+      [12],
+      Array(41).fill('0123456789'),
+    ])
+      expect(portalAnfrage({ ...gut, auswahl: falsch })).toEqual({ art: 'fehler', fehler: 'auswahl' })
+    expect(portalAnfrage({ ...gut, bemerkung: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})

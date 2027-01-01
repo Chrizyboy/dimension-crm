@@ -256,19 +256,19 @@ otp_expiry = 600
 # subject = "Your password has been changed"
 # content_path = "./supabase/templates/password_changed_notification.html"
 
-# Anmeldecode und Einladung im Design von Dimension Work, nur in der Sprache der Person (`.Data.sprache` aus den
+# Anmeldecode und Einladung im Design von Halora Work, nur in der Sprache der Person (`.Data.sprache` aus den
 # Login-Metadaten, Migration 20261110000700); ohne Wert Deutsch. Betreff und Inhalt wählen gleich.
 # Im echten Projekt dieselben Texte im Supabase-Dashboard unter Authentication > Emails eintragen.
 [auth.email.template.magic_link]
-subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Ton code de connexion · Dimension Work{{ else }}Dein Anmeldecode · Dimension Work{{ end }}{{ else }}Dein Anmeldecode · Dimension Work{{ end }}"
+subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Ton code de connexion · Halora Work{{ else }}Dein Anmeldecode · Halora Work{{ end }}{{ else }}Dein Anmeldecode · Halora Work{{ end }}"
 content_path = "./supabase/templates/anmeldecode.html"
 
 [auth.email.template.confirmation]
-subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Ton code de connexion · Dimension Work{{ else }}Dein Anmeldecode · Dimension Work{{ end }}{{ else }}Dein Anmeldecode · Dimension Work{{ end }}"
+subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Ton code de connexion · Halora Work{{ else }}Dein Anmeldecode · Halora Work{{ end }}{{ else }}Dein Anmeldecode · Halora Work{{ end }}"
 content_path = "./supabase/templates/anmeldecode.html"
 
 [auth.email.template.invite]
-subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Invitation à Dimension Work{{ else }}Einladung zu Dimension Work{{ end }}{{ else }}Einladung zu Dimension Work{{ end }}"
+subject = "{{ if .Data.sprache }}{{ if eq .Data.sprache \"fr\" }}Invitation à Halora Work{{ else }}Einladung zu Halora Work{{ end }}{{ else }}Einladung zu Halora Work{{ end }}"
 content_path = "./supabase/templates/einladung.html"
 
 [auth.sms]
@@ -517,6 +517,11 @@ verify_jwt = false
 # Anfragen der Website von Halora (www.halora.ch, Cloudflare): von Server zu Server, kein Login.
 # Prüft HALORA_WEBSITE_SCHLUESSEL selbst (Kopf Authorization: Bearer).
 [functions.website-eingang]
+verify_jwt = false
+
+# Kundenportal «Mein Halora» (Entscheid 0074): der Portal-Server ruft von Server zu Server. Prüft PORTAL_SCHLUESSEL selbst
+# (Kopf Authorization: Bearer).
+[functions.portal]
 verify_jwt = false
 
 # Termin-Link der Website: Kunden sehen freie Zeiten und buchen, von Server zu Server. Prüft ANFRAGE_SCHLUESSEL selbst.

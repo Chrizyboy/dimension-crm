@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2027-01-01
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -24,18 +24,39 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
    - **Positions de l’offre** : reprises 1:1 de l’offre. Pour les options, cocher ce que le client a commandé ; les autres figurent dans le document comme « non commandées ».
    - **Date de montage**, **Objectifs du client / fonctionnalités convenues** (d’un clic ou texte libre) et **Remarques du client**.
    - **Convenu en plus** : monitoring, contrat d’entretien, divers.
-4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Dimension Work arrondit les tranches au franc.
+4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Halora Work arrondit les tranches au franc.
 
 ### Envoyer contrat et facture d’acompte
 
-1. Ouvrir le contrat. Dimension Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
+1. Ouvrir le contrat. Halora Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
+
+### Valider le contrat pour le portail client (Halora)
+
+La section **Portail client** du dossier de contrat n’apparaît que lorsque le portail est activé pour Halora.
+
+1. Ouvrir le contrat, dans la section **Portail client**, cliquer sur **Valider pour le portail** et confirmer.
+2. Halora Work fige l’état actuel en PDF (le même PDF que **Imprimer**). C’est cette version que voit le client.
+3. Après une modification de la commande : **Valider une nouvelle version**. La précédente est retirée automatiquement.
+4. **Retirer** enlève le contrat du portail ; le motif est obligatoire.
 
 ### Noter la signature
 
 1. Seulement pour le contrat d’entreprise (le client ne signe pas une confirmation de commande). Quand le contrat revient signé : **Signé**, saisir la date, joindre le PDF signé.
 2. Le projet passe ainsi à la planification, voir [Projets & montage](kapitel:projects).
+
+### Signature dans le portail client (Halora)
+
+Si la signature dans le portail est activée, le client signe lui-même le contrat validé : il coche deux déclarations, signe à la main avec le doigt ou la souris, reçoit un code par SMS et conclut ainsi de manière ferme.
+
+- Dans la section **Portail client**, chaque personne est marquée **signature en attente** ou **signé le … (dans le portail)**.
+- À côté du nom, tu vois la signature que le client a tracée dans le portail. Elle figure aussi sur sa **preuve en PDF**.
+- **Contrat signé (PDF)** ouvre le contrat d’entreprise avec les signatures dans le champ de signature : celle du client et, si le contrat est né de son choix dans le portail, la nôtre. Le client télécharge le même fichier dans son portail.
+- Si le contrat d’entreprise naît dans le portail à partir du choix du client (voir [Offres](kapitel:quotes)), Halora Work le crée lui-même. Après la signature, l’offre est acceptée et la commande créée ; tu reçois une tâche avec la cloche.
+- Quand tout le monde a signé, le contrat passe automatiquement à **Signé**, tu reçois un message dans la cloche.
+- Si le client préfère signer sur papier, tu le notes comme d’habitude avec **Signé**. Le portail indique alors « sur papier ».
+- Si deux personnes doivent signer (par exemple un couple), chacune a besoin de son propre accès au portail (fiche client, section **Portail client**, **Personnes**). Choisis ensuite dans le contrat **Une autre personne signe** et inscris la personne. La croix à côté du nom retire une personne tant qu’elle n’a pas signé.
 
 ### Modifier ou annuler la commande
 
@@ -55,7 +76,8 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 ## Automatique {#automatisch}
 
 - Le plan de paiement génère ensuite les factures des tranches dans le chapitre [Factures](kapitel:invoices).
-- Texte, signataire et téléphone par langue viennent des paramètres.
+- Texte, signataire et téléphone par langue viennent des paramètres. Partie au contrat, adresse, téléphone, e-mail et signataire valent par mandat : dans le mandat Halora, Dimension Solaire n’apparaît jamais dans le contrat. Le contrat Halora est établi sur le papier à en-tête Halora (style Hünenberg), le client y signe une seule fois pour le contrat et les CG.
+- Portail client (Halora, dès que la signature est activée) : quand tout le monde a signé dans le portail, Halora Work passe le contrat à **Signé**, l’inscrit dans l’historique du client et l’annonce dans la cloche.
 
 ## Règles {#regeln}
 
@@ -63,6 +85,9 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Les tranches propres doivent faire 100 % ensemble.
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
+- Seule l’administration ou une personne désignée peut valider des contrats pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
+- Une version signée dans le portail ne peut être ni retirée ni remplacée. Une modification ultérieure est un avenant.
+- Notre signature n’entre dans un contrat d’entreprise du portail client que de la personne choisie lors de l’activation, seulement si elle a elle-même autorisé sa signature pour cela, et seulement après la signature du client.
 
 ## Questions fréquentes {#fragen}
 
@@ -80,6 +105,17 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : si une commande n’a ni modules ni batterie (p. ex. pompe à chaleur), le dossier avertit : le modèle promettrait une installation photovoltaïque. Merci de vérifier le texte avant **Envoyer au client**. S’il manque l’IBAN ou le numéro TVA de l’entreprise, **Préparer l’e-mail** le signale : envoyer alors sans facture d’acompte ou facturer via AbaNinja ; les anciennes versions du même fichier n’apparaissent plus plusieurs fois dans le mail. La « Note » n’affiche plus la clé technique de la condition de paiement (p. ex. « 40_30_30 »).
+- 01.01.2027 : Dans le mandat Halora, les e-mails du contrat d'entreprise et de la confirmation de commande sont au nom de **Halora Energie AG**.
+- 31.12.2026 : Portail client (Halora, encore désactivé) : le contrat d’entreprise peut naître dans le portail à partir du choix du client et y est signé directement. Dans le dossier de contrat, **Contrat signé (PDF)** ouvre le contrat avec les signatures. La personne qui signe pour nous autorise sa signature pour cela sous **Mon compte**.
+- 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la preuve en PDF.
+- 30.12.2026 : CG dans le mandat Halora : le chiffre 12.3 indique désormais **5 ans de garantie pour les défauts dès la réception** et renvoie au chiffre 15. Rien ne change pour Dimension Solaire.
+- 30.12.2026 : Portail client (Halora, encore désactivé) : dans la section **Portail client** du dossier de contrat, **Une autre personne signe** inscrit une deuxième personne qui a déjà accès au bâtiment. Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.
+- 30.12.2026 : Dans le mandat Halora, le contrat d’entreprise est établi au nom de **Halora Energie AG**, Aarauerstrasse 7, 5630 Muri, et ressemble au contrat de Hünenberg : papier à en-tête Halora avec le logo en haut à gauche, encadrés **Entrepreneur** et **Maître d’ouvrage**, sections numérotées, plan de paiement en tableau, CG sur deux colonnes à la fin. Le client signe une seule fois et accepte ainsi aussi les CG. Chris Rosenberg signe ; la personne qui envoie le contrat avec sa propre signature enregistrée (par exemple Andreas Meyer) signe elle-même. L’IDE apparaît dès qu’il est saisi sous Réglages › **Sociétés et banque**. Rien ne change pour Dimension Solaire.
+- 30.12.2026 : Justificatif dans le portail client (Halora) : une fois le contrat confirmé, le client peut y télécharger **Confirmation en PDF**. On y trouve le contrat, la version, qui a confirmé quand et le texte confirmé. Rien ne change dans Halora Work, l’état reste visible dans la section **Portail client**.
+- 30.12.2026 : Signature dans le portail client (Halora, interrupteur séparé, encore désactivé) : le client confirme le contrat validé avec un code. Le dossier de contrat montre dans la section **Portail client** qui a signé et qui est en attente.
+- 30.12.2026 : Section **Portail client** dans le dossier de contrat (Halora, dès que le portail est activé) : **Valider pour le portail** fige le contrat en version fixe, **Retirer** l’enlève à nouveau.
+- 29.12.2026 : Dans le mandat Halora, Halora Energie est la partie contractante des nouveaux mandats (jusqu’ici la société du site de Muri, d’où l’absence des données de société dans le document). Les contrats déjà envoyés ou signés restent inchangés.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026 : document repris 1:1 de l’offre (cocher les options, seules celles non commandées apparaissent comme options), au choix **Confirmation de commande** sans signature du client, **Objectifs du client**, **Date de montage** et **Remarques**, liste de contrôle avant l’envoi et **Avancement de la commande** dans le dossier.
 - 19.11.2026 : contrats d’entreprise et contrats d’entretien forment une seule entrée **Contrats** dans la barre latérale (comme dans l’ancien CRM) ; en haut, on passe de **Contrats d’entreprise** à **Contrats d’entretien**.

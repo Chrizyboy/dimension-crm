@@ -254,9 +254,12 @@ export function LeadAngaben({ g, details }: LeadAngabenProps) {
                 aria-label={t('verkauf.terminBei')}
                 className="h-7"
                 value={g.terminPersonId ?? LEER}
-                onValueChange={(w) => void setze({ tour_person_id: w === LEER ? null : w })}
+                onValueChange={(w) => {
+                  if (w !== LEER) void setze({ tour_person_id: w })
+                }}
                 optionen={[
-                  { wert: LEER, text: '–' },
+                  // Ein Lead ist immer bei einer Person (Chris 01.01.2027): «–» nur, solange niemand gesetzt ist.
+                  ...(g.terminPersonId ? [] : [{ wert: LEER, text: '–' }]),
                   ...(personen.data ?? []).map((p) => ({ wert: p.id, text: p.name })),
                 ]}
               />

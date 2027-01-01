@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-29
 rollen: administration
 ---
 
 # Automatisations
 
-Quand quelque chose se passe, Dimension Work fait les étapes suivantes : tâches, notifications, brouillons. Chaque automatisation suit le schéma **Quand** (déclencheur) → **Seulement si** (conditions) → **Alors** (actions dans l’ordre). Le **Journal** montre chaque exécution avec toutes ses étapes.
+Quand quelque chose se passe, Halora Work fait les étapes suivantes : tâches, notifications, brouillons. Chaque automatisation suit le schéma **Quand** (déclencheur) → **Seulement si** (conditions) → **Alors** (actions dans l’ordre). Le **Journal** montre chaque exécution avec toutes ses étapes.
 
 ## Qui travaille ici {#wer}
 
@@ -44,7 +44,7 @@ Quand quelque chose se passe, Dimension Work fait les étapes suivantes : tâche
 
 ## Automatique {#automatisch}
 
-- Le moteur tourne sur le serveur chaque minute, même si personne n’a Dimension Work ouvert.
+- Le moteur tourne sur le serveur chaque minute, même si personne n’a Halora Work ouvert.
 - Seul le nouveau déclenche : ce qui s’est passé avant l’activation ou vient de la reprise ne compte pas.
 - Les tâches apparaissent sous [Tâches](kapitel:tasks) et sur [Ma journée](kapitel:today).
 
@@ -66,6 +66,7 @@ Les nouveaux déclencheurs sont construits par le développement dans la base de
 
 ## Nouveautés {#neu}
 
+- 29.12.2026 : Les messages pour des dossiers du mandat Halora mentionnent Halora Energie, info@halora.ch et www.halora.ch au lieu de Dimension Solaire. Les modèles restent les mêmes, l’échange se fait à la création du message. Les étapes SMS sautent les numéros fixes suisses (« Pas de numéro de portable »).
 - 03.12.2026: Plus d’onglet en haut : Paramètres › Mon compte › **Automatisations** › lien vers le module.
 - 27.11.2026: Les automatisations n’ont plus d’entrée propre : ouvrir **Paramètres** (en bas de la barre latérale), puis **Automatisations** en haut.
 - 13.11.2026: La vue d’ensemble s’ouvre à nouveau, même quand des automatisations ont déjà tourné.

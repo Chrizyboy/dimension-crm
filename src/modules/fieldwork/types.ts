@@ -208,6 +208,10 @@ export interface Rapport {
   visiert_am: string | null
   visiert_von_name: string | null
   rueckfrage: string | null
+  /** Ablauf-Vorlage des Projekts («pv», «waermepumpe» …), ohne Vorlage «pv». */
+  ablauf?: string | null
+  /** Bau-Stand des Projekts: IBN erst, wenn die Montage fertig gemeldet ist. */
+  projekt_bau_status?: string | null
 }
 
 /** Felder, die der Monteur im Rapport ändert (alle optional: nur Gesendetes wird gespeichert; Prüfpunkte werden zusammengeführt). */
@@ -305,6 +309,8 @@ export interface Pruefpunkt {
   art: 'ja_nein' | 'wert'
   einheit?: string
   nur_messung?: boolean
+  /** Abläufe (Vorlage des Projekts, z. B. «pv»), bei denen der Punkt im IBN-Protokoll Pflicht ist. */
+  pflicht?: string[]
 }
 
 /** Werte der letzten Inspektion (oder des IBN-Protokolls) für den Vergleich am Handy. */

@@ -10,7 +10,7 @@ import { Input, Textarea } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useAktion } from '../hooks/useAktion'
-import { adresse, groesse } from '../lib/anzeige'
+import { adresse, leistungMitHerkunft } from '../lib/anzeige'
 import { heuteIso, kwpVon } from '../lib/pipeline'
 import { stufeSetzen } from '../services/grossprojekte'
 import { STUFEN, type Grossprojekt } from '../types'
@@ -136,9 +136,7 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
           <div className="flex flex-wrap items-center gap-1.5">
             <PunkteMarke g={g} t={t} />
             {g.art && <Badge ton="marke">{t(`grossprojekte.art.${g.art}`)}</Badge>}
-            {groesse(g, t('grossprojekte.waerme')) && (
-              <Badge ton="neutral">{groesse(g, t('grossprojekte.waerme'))}</Badge>
-            )}
+            {leistungMitHerkunft(g, t) && <Badge ton="neutral">{leistungMitHerkunft(g, t)}</Badge>}
             {g.stufe === 'verloren' && (
               <Badge ton="kritisch">
                 {t('grossprojekte.stufe.verloren')}

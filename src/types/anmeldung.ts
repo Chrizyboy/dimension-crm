@@ -11,6 +11,8 @@ export type Recht = 'basis' | 'preise' | 'finanzen' | 'planung' | 'personal' | '
 export interface MeineAnmeldung {
   id: string
   kuerzel: string
+  /** Anzeige-Kürzel («CR»), wie in Einstellungen › Personen; fehlt bei älterer Datenbank. */
+  kurzzeichen?: string | null
   name: string
   email: string | null
   rolle: string

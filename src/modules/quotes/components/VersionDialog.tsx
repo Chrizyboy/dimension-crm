@@ -18,9 +18,10 @@ import { erfasseVersion, legePdfAb } from '../services/offerten'
 import type { Offerte } from '../types'
 
 /**
- * «Überarbeitete Version erfassen» (V67): Datum, Betrag exkl. MWST, kWp, Batterie, «Was wurde geändert?»
+ * «Neue Version erfassen» (V67): Datum, Betrag exkl. MWST, kWp, Batterie, «Was wurde geändert?»
  * und das PDF. Ein Eturnity-PDF füllt die Zahlen gleich aus. «Als aktuelle Offerte übernehmen» setzt
- * die Werte und das Datum und lässt das Nachfassen neu beginnen.
+ * die Werte; ist die Offerte schon versendet, auch das Datum, und das Nachfassen beginnt neu.
+ * Eine Version stellt eine Offerte nie auf «Gesendet» (Prüfung 1.1.2027), das tut nur «Versendet».
  */
 export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchliessen: () => void }) {
   const { t } = useTranslation()
@@ -30,15 +31,20 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   const [batterie, setBatterie] = useState(o.batterie ?? '')
   const [text, setText] = useState('')
   const [datei, setDatei] = useState<File | null>(null)
-  const [uebernehmen, setUebernehmen] = useState(true)
+  // Angenommene oder abgelehnte Offerten bleiben, wie sie sind: die Version wird nur abgelegt.
+  const entschieden =
+    o.status === 'angenommen' || o.status === 'verloren' || o.status === 'archiviert' || o.entscheid === 'angenommen'
+  const [uebernehmen, setUebernehmen] = useState(!entschieden)
   const [fehler, setFehler] = useState<string | null>(null)
+  const [wertFehler, setWertFehler] = useState<{ betrag?: string; kwp?: string }>({})
+  const versendet = o.status === 'offeriert'
   const speichern = useOffertAenderung(async () => {
     const dokument = datei ? await legePdfAb(o, datei) : undefined
     return erfasseVersion(o.id, {
       datum,
       text,
-      betrag_rappen: parseChf(betrag),
-      kwp: kwp ? Number(kwp.replace(',', '.')) : null,
+      betrag_rappen: betrag.trim() ? parseChf(betrag) : null,
+      kwp: leseKwp(kwp),
       batterie,
       uebernehmen,
       ...(dokument ? { dokument } : {}),
@@ -62,6 +68,15 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
 
   async function absenden() {
     setFehler(null)
+    // Unsinn wie «abc» oder «-5» nicht still verwerfen, sondern am Feld melden (Prüfung 1.1.2027).
+    const rappen = betrag.trim() ? parseChf(betrag) : null
+    const leistung = leseKwp(kwp)
+    const falsch = {
+      ...(betrag.trim() && (rappen === null || rappen <= 0) ? { betrag: t('offerten.versionen.betragFalsch') } : {}),
+      ...(kwp.trim() && (leistung === null || leistung <= 0) ? { kwp: t('offerten.versionen.kwpFalsch') } : {}),
+    }
+    setWertFehler(falsch)
+    if (falsch.betrag || falsch.kwp) return
     if (!text.trim()) {
       setFehler(t('fachfehler.offerte_text_fehlt'))
       return
@@ -125,7 +140,12 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
                 }}
               />
             </Feld>
-            <Feld id="version-betrag" label={t('offerten.versionen.betrag')} hinweis="CHF 12'500.00">
+            <Feld
+              id="version-betrag"
+              label={t('offerten.versionen.betrag')}
+              hinweis="CHF 12'500.00"
+              fehler={wertFehler.betrag}
+            >
               <Input
                 id="version-betrag"
                 inputMode="decimal"
@@ -135,7 +155,7 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
                 }}
               />
             </Feld>
-            <Feld id="version-kwp" label="kWp">
+            <Feld id="version-kwp" label="kWp" fehler={wertFehler.kwp}>
               <Input
                 id="version-kwp"
                 inputMode="decimal"
@@ -165,17 +185,29 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
               }}
             />
           </Feld>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox
-              checked={uebernehmen}
-              onCheckedChange={(an) => {
-                setUebernehmen(an === true)
-              }}
-            />
-            {t('offerten.versionen.uebernehmen')}
-          </label>
+          {!entschieden && (
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={uebernehmen}
+                onCheckedChange={(an) => {
+                  setUebernehmen(an === true)
+                }}
+              />
+              {t(versendet ? 'offerten.versionen.uebernehmenVersendet' : 'offerten.versionen.uebernehmen')}
+            </label>
+          )}
+          {o.status === 'in_arbeit' && (
+            <p className="text-muted-foreground text-xs">{t('offerten.versionen.nichtGesendet')}</p>
+          )}
         </form>
       </DialogInhalt>
     </Dialog>
   )
+}
+
+/** kWp aus dem Feld: leer = keine Angabe, sonst Zahl (Komma oder Punkt), «abc» ergibt null. */
+function leseKwp(text: string): number | null {
+  const t = text.trim().replace(',', '.')
+  if (!t) return null
+  return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : null
 }

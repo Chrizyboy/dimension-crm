@@ -16,9 +16,45 @@ export function prozent(stufe: Stufe, regeln: PipelineRegeln | undefined): numbe
   return regeln?.stufen?.find((s) => s.id === stufe)?.prozent ?? STANDARD_PROZENT[stufe]
 }
 
-/** Leistung in kWp: unterschrieben, sonst aus dem Rechner, sonst die Schätzung. */
-export function kwpVon(g: Pick<Grossprojekt, 'vertrag_kwp' | 'rechnung' | 'schaetzung'>): number {
-  return g.vertrag_kwp ?? g.rechnung.kwp ?? g.schaetzung.kwp ?? 0
+/** Woher die Leistung eines Projekts stammt, von verbindlich bis grob. */
+export type KwpQuelle = 'vertrag' | 'rechner' | 'eignung' | 'schaetzung'
+
+type MitLeistung = Pick<Grossprojekt, 'vertrag_kwp' | 'rechnung' | 'schaetzung'> &
+  Partial<Pick<Grossprojekt, 'eignung'>>
+
+/**
+ * Die eine Leistung eines Projekts mit ihrer Herkunft: unterschrieben, sonst der eigene Wert im Rechner, sonst die
+ * Anlage auf den Verbrauch ausgelegt (Prüfung der Datenbank), sonst die Schätzung vom Dach. Dieselbe Reihenfolge
+ * nutzt der Rechner; so zeigen Pipeline, Karte und Akte dieselbe Zahl.
+ */
+export function kwpMitQuelle(g: MitLeistung): { kwp: number; quelle: KwpQuelle | null } {
+  if (g.vertrag_kwp != null) return { kwp: g.vertrag_kwp, quelle: 'vertrag' }
+  if (g.rechnung.kwp != null) return { kwp: g.rechnung.kwp, quelle: 'rechner' }
+  if (g.eignung?.kwp_empfohlen) return { kwp: g.eignung.kwp_empfohlen, quelle: 'eignung' }
+  if (g.schaetzung.kwp != null) return { kwp: g.schaetzung.kwp, quelle: 'schaetzung' }
+  return { kwp: 0, quelle: null }
+}
+
+/** Leistung in kWp (siehe `kwpMitQuelle`). */
+export function kwpVon(g: MitLeistung): number {
+  return kwpMitQuelle(g).kwp
+}
+
+/** In Arbeit: bewilligt, mit Stufe, weder unterschrieben noch verloren. */
+export function inArbeit(g: Pick<Grossprojekt, 'stand' | 'stufe'>): boolean {
+  return g.stand === 'bewilligt' && g.stufe !== null && g.stufe !== 'vertrag' && g.stufe !== 'verloren'
+}
+
+/**
+ * Braucht das Projekt heute jemanden? Schritt heute fällig oder überfällig, oder gar kein nächster Schritt. Sortiert
+ * wird nach Datum, Projekte ohne Schritt zuerst (die sind sonst unsichtbar).
+ */
+export function heuteZuTun<
+  T extends Pick<Grossprojekt, 'stand' | 'stufe' | 'naechster_schritt' | 'naechster_schritt_am'>,
+>(liste: readonly T[], heute: string): T[] {
+  return liste
+    .filter((g) => inArbeit(g) && (!g.naechster_schritt || (g.naechster_schritt_am ?? '9999') <= heute))
+    .sort((a, b) => (a.naechster_schritt_am ?? '').localeCompare(b.naechster_schritt_am ?? ''))
 }
 
 /** Ist der nächste Schritt überfällig? (Datum vor heute, heute als JJJJ-MM-TT) */

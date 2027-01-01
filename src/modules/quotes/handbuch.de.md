@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-28
+stand: 2027-01-01
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
 # Offerten
 
-Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aussendienst prüft, der Kunde erhält sie, und danach wird nachgefasst, bis er zu- oder absagt. Bei Zusage geht es mit **Auftrag erstellen** zum Werkvertrag. Geplant wird in Eturnity, die Werte kommen per PDF in Dimension Work.
+Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aussendienst prüft, der Kunde erhält sie, und danach wird nachgefasst, bis er zu- oder absagt. Bei Zusage geht es mit **Auftrag erstellen** zum Werkvertrag. Geplant wird in Eturnity, die Werte kommen per PDF in Halora Work.
 
 ## Wer arbeitet hier {#wer}
 
@@ -25,21 +25,21 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 1. Reiter **Neue Offerten** öffnen. Dort stehen alle Leads mit Stand «Offerte in Arbeit».
 2. Zeile anklicken und **Bearbeiten** wählen. Die anderen sehen jetzt «In Bearbeitung von …».
-3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst. Richtofferten ohne Eturnity: im Eintrag **Richtofferte erstellen**. Dimension Work rechnet aus Dachfläche (sonnendach.ch), Verbrauch und den Preisen aus Eturnity (Preisliste, sonst jüngste Offerte) Module, Wechselrichter, Speicher, Zeilen mit «Warum», Förderung und Bandbreite. Angaben anpassen, **PDF ansehen**, Checkliste abhaken, **Offerte anlegen**: die Offerte entsteht bei diesem Lead mit dem PDF und öffnet sich zum Senden. Schon in Eturnity geplant? Das PDF unter **Richtofferte schnell** ablegen. Fasst Eturnity die Unterkonstruktion zu «K2 Systems» zusammen, danach den **K2-Base-Bericht** hineinziehen und **Auf den Greiferzettel übernehmen**.
+3. Anlage in Eturnity planen und das PDF unter **PDF-Werte übernehmen** hineinziehen. Datum, Betrag, kWp, Batterie und die **Stückliste** (alle Positionen der Detailkosten) füllen sich selbst. Richtofferten ohne Eturnity: im Eintrag **Richtofferte erstellen**. Halora Work rechnet aus Dachfläche (sonnendach.ch), Verbrauch und den Preisen aus Eturnity (Preisliste, sonst jüngste Offerte) Module, Wechselrichter, Speicher, Zeilen mit «Warum», Förderung und Bandbreite. Angaben anpassen, **PDF ansehen**, Checkliste abhaken, **Offerte anlegen**: die Offerte entsteht bei diesem Lead mit dem PDF und öffnet sich zum Senden. Schon in Eturnity geplant? Das PDF unter **Richtofferte schnell** ablegen. Fasst Eturnity die Unterkonstruktion zu «K2 Systems» zusammen, danach den **K2-Base-Bericht** hineinziehen und **Auf den Greiferzettel übernehmen**.
 4. Fehlt eine Angabe vom Aussendienst: **Rückfrage** mit der Frage unter **Was fehlt noch?**.
 5. Fertig: **Zur Prüfung** an den Aussendienst.
 
 ### Die Offerte senden
 
-1. Nach dem Okay die Offerte öffnen und **Per Mail senden** wählen. Der Text ist in der Sprache des Kunden.
-2. Die Mail liegt im [Ausgangskorb](kapitel:outbox) und geht nach deiner Freigabe raus.
+1. Nach dem Okay die Offerte öffnen und **Per Mail senden** wählen. Der Text ist in der Sprache des Kunden, das PDF der Offerte ist angehängt. Ohne angekreuztes PDF geht die Mail nicht weg.
+2. Die Mail liegt im [Ausgangskorb](kapitel:outbox) und geht nach deiner Freigabe raus. Sobald sie gesendet ist, steht die Offerte von selbst auf «Versendet» und das Nachfassen läuft.
 3. Wurde sie anders verschickt (Post, persönlich): **Versendet** setzen.
 
 ### Nachfassen
 
 1. Reiter **Nachfassen** oder Karte mit «Nachfassen fällig»: oben steht, was heute fällig ist.
 2. Kunde anrufen. Nicht erreicht: **Nicht erreicht**, in 2 Arbeitstagen kommt die Offerte wieder.
-3. Erreicht: **Ergebnis** wählen (vergleicht, interessiert, neue Version, später, Ja, Nein). Das nächste Nachfassen setzt Dimension Work nach Plan (Tag 3, 10, 21, 30 nach dem Senden). Bei **Ja** geht es direkt zum Werkvertrag.
+3. Erreicht: **Ergebnis** wählen (vergleicht, interessiert, neue Version, später, Ja, Nein). Das nächste Nachfassen setzt Halora Work nach Plan (Tag 3, 10, 21, 30 nach dem Senden). Bei **Ja** geht es direkt zum Werkvertrag.
 4. Mit **Mit KI schreiben** entsteht bei Bedarf eine Nachfass-Mail, die du prüfst und freigibst.
 
 ### Die Nachfass-Liste filtern
@@ -58,7 +58,39 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 ### Eine überarbeitete Version erfassen
 
 1. Offerte öffnen, **Neue Version**, neues PDF hineinziehen und kurz notieren, was geändert wurde.
-2. Alle Versionen bleiben unter **Versionen** sichtbar.
+2. Betrag und kWp müssen grösser als 0 sein, sonst steht am Feld, was fehlt.
+3. **Als aktuelle Offerte übernehmen** übernimmt die Werte. Als gesendet gilt die Offerte damit nicht, das tut nur **Versendet**. Ist sie schon versendet, beginnt das Nachfassen am ersten Tag des Plans neu.
+4. Alle Versionen bleiben unter **Versionen** sichtbar.
+
+### Die Offerte fürs Kundenportal freigeben (Halora)
+
+Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Portal für Halora eingeschaltet ist.
+
+1. Offerte öffnen, rechts im Abschnitt **Kundenportal** auf **Fürs Portal freigeben**.
+2. Das PDF wählen, genau so, wie der Kunde es sehen soll (die Offerte aus Eturnity), und bestätigen.
+3. Der Kunde sieht diese Fassung in seinem Portal, annehmbar bis zum Datum **Gültig bis** der Offerte.
+4. Ändert sich etwas: **Neue Fassung freigeben**. Die bisherige Fassung wird dabei von selbst zurückgezogen.
+5. Soll der Kunde die Offerte nicht mehr sehen: **Zurückziehen** und den Grund eintragen.
+
+### Den Kunden im Portal Optionen wählen lassen (Halora)
+
+Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grösseren Speicher oder eine Ladestation), kann der Kunde sie im Portal selbst dazu wählen. Er sieht sofort den neuen Preis. Seine Auswahl ist ein Wunsch, keine Bestellung.
+
+1. Zuerst die Offerte **Fürs Portal freigeben** (oben).
+2. Darunter im Abschnitt **Auswahl im Portal** stehen die optionalen Komponenten mit dem Kundenpreis.
+3. Bei einer Komponente **Regeln ändern** aufklappen und ankreuzen: **Der Kunde kann das nur wählen, wenn er auch eines davon wählt**, zum Beispiel Notstrom nur mit einem Speicher. **Der Kunde kann das nie zusammen wählen mit**, zum Beispiel Ladestation und Lastmanagement eines anderen Herstellers. Die Häkchen sind Regeln, gewählt ist damit nichts. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen». Unter jeder Komponente steht in einem Satz, was gilt (**Regel: …**). Zwei Varianten derselben Art (zwei Speicher, zwei Wechselrichter, zwei Modul-Typen, zwei Unterkonstruktionen) schliessen sich von selbst aus, auch wenn du nichts ankreuzt. Sollen ausnahmsweise beide wählbar sein, nimm das Häkchen bei **nie zusammen** weg; darunter steht dann **Von dir erlaubt**.
+4. **Auswahl freischalten**. Erst jetzt sieht der Kunde die Bausteine. Ohne Freischalten sieht er nur das PDF.
+5. Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke: darin steht, was er möchte und der neue Preis. Antworte ihm in der Kundenakte unter **Kundenportal** bei den Meldungen, passe die Offerte in Eturnity an und gib sie als **Neue Fassung** frei.
+
+### Den Kunden im Portal gleich den Werkvertrag unterschreiben lassen (Halora)
+
+Soll der Kunde nicht nur wünschen, sondern gleich bestellen, schaltest du im selben Abschnitt **Kunde kann den Werkvertrag gleich unterschreiben** ein. Das geht erst, wenn die Unterschrift im Portal für Halora eingeschaltet ist, und nur für Personen, die Werkverträge fürs Portal freigeben dürfen.
+
+1. Im Abschnitt **Auswahl im Portal** das Häkchen **Kunde kann den Werkvertrag gleich unterschreiben** setzen.
+2. **Zahlungsbedingung im Vertrag** wählen. Vorgeschlagen ist die übliche für diese Offerte. Bei **Eigene Anzahlung (CHF)** den Betrag eintragen. Eigene Raten gibt es hier nicht; solche Verträge erstellst du wie bisher im Bereich Verträge.
+3. Unter **Für uns unterschreibt** eine Person wählen. Es unterschreibt immer genau eine Person. Ihre Unterschrift muss in **Mein Konto** hinterlegt und dort fürs Kundenportal freigegeben sein, sonst steht der Grund da und **Auswahl freischalten** bleibt gesperrt.
+4. **Auswahl freischalten**. Der Kunde wählt im Portal, klickt **Werkvertrag erstellen und unterschreiben** und unterschreibt von Hand mit Code per SMS.
+5. Danach ist die Offerte angenommen, der Auftrag angelegt, und du bekommst eine Aufgabe mit Glocke. Den unterschriebenen Vertrag findest du in der Vertrags-Akte im Abschnitt **Kundenportal** unter **Unterschriebener Vertrag (PDF)**.
 
 ### Auswerten
 
@@ -93,6 +125,9 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
 - Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
+- Im Portal wählen kann der Kunde nur optionale Komponenten aus der Eturnity-Offerte, und erst nach **Auswahl freischalten**. Mit einer neuen Fassung mit anderen Komponenten oder Preisen ist die Auswahl wieder aus, bis du sie neu freischaltest.
+- Mit **Kunde kann den Werkvertrag gleich unterschreiben** bestellt der Kunde verbindlich. Die Unterschrift von uns kommt erst in den Vertrag, wenn der Kunde unterschrieben hat. Eine Bemerkung des Kunden steht nie im Vertrag, sie kommt als Aufgabe zu dir.
+- Fürs Kundenportal freigegebene Fassungen lassen sich **nicht ändern**, nur zurückziehen (mit Grund). Der Kunde sieht immer nur die gültige Fassung.
 
 ## Häufige Fragen {#fragen}
 
@@ -106,7 +141,12 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
-- 28.12.2026: «Termin vor Ort ab» in der Richtofferte füllt sich selbst mit dem ersten freien Besichtigungstermin aus dem Kalender von Chris und Loris (Outlook, Abwesenheiten, gebuchte Besichtigungen). Darunter steht, wer wann frei ist; das Datum lässt sich ändern. Das Titelbild passt zur Auswahl: dieselben 7 Bilder wie der Rechner auf halora.ch (Solar, Wärmepumpe, Ladestation und jede Kombination).
+- 01.01.2027: «Termin vor Ort ab» in der Richtofferte füllt sich selbst mit dem ersten freien Besichtigungstermin aus dem Kalender von Chris und Loris (Outlook, Abwesenheiten, gebuchte Besichtigungen). Darunter steht, wer wann frei ist; das Datum lässt sich ändern. Das Titelbild passt zur Auswahl: dieselben 7 Bilder wie der Rechner auf halora.ch (Solar, Wärmepumpe, Ladestation und jede Kombination).
+- 01.01.2027: **Neue Version** nimmt keine unsinnigen Werte mehr an und stellt eine noch nicht versendete Offerte nicht mehr auf «Gesendet». **Per Mail senden** geht nur mit angehängtem PDF. Die Richtofferte meldet, wenn die Module auf der Dachfläche keinen Platz haben. Im Richtofferte-PDF kommt der Jahresertrag aus der eingegebenen Dachfläche, die Batterie steht als nutzbare Kapazität, die Klima-Fussnote nur bei einer Klimaanlage, und ein schon vereinbarter Termin steht als «Ihr Termin vor Ort»; der Hinweis auf Dimension Solaire ist weg. Beträge in Listen tragen «exkl. MWST». Ist die Offert-Mail gesendet, steht die Offerte von selbst auf «Versendet»; **Versendet** nimmt kein Datum in der Zukunft mehr an.
+- 01.01.2027: Im Mandat Halora sind die Knöpfe **Bulle** ausgeblendet (Reiter und Filter), weil Halora nur in Muri arbeitet. Die Mails zu Offerte und Nachfassen lauten im Mandat Halora auf **Halora Energie AG**.
+- 31.12.2026: **Kunde kann den Werkvertrag gleich unterschreiben** im Abschnitt **Auswahl im Portal** (Halora, noch aus): Aus der Auswahl des Kunden entsteht sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst die Zahlungsbedingung und wer für uns unterschreibt.
+- 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt unter **Regeln ändern** an, was zusammengehört, und klickst **Auswahl freischalten**. Zwei Speicher (oder zwei Wechselrichter) kann der Kunde nie zusammen wählen, ausser du erlaubst es ausdrücklich. Sein Wunsch kommt als Aufgabe zu dir.
+- 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.
 - 16.12.2026: In der Offert-Akte **Zu Halora Energie verschieben** (unter **Mehr**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.

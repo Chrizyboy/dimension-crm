@@ -95,6 +95,13 @@ export interface Anzahlung {
 
 /** Einstellung «werkvertrag»: Unterzeichner, Ansprechperson, Kontakt und Standard-Bedingungen (nur Administration). */
 export interface WerkvertragEinstellung {
+  /** Name der Vertragspartei im Dokument; fehlt = «Dimension Solaire». Im Mandat Halora «Halora Energie AG». */
+  firma?: string
+  /** Logo im Kopf des Dokuments; fehlt = Logo der Dimension Solaire. */
+  marke?: 'halora'
+  /** UID der Vertragspartei und Website, für den Kopf des Briefblatts (nur mit eigener Marke). */
+  uid?: string | null
+  web?: string | null
   unterzeichner: string
   ansprechperson: string
   /** Hauptnummer im deutschen Vertrag (Muri). */

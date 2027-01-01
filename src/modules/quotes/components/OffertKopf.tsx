@@ -1,3 +1,4 @@
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeft,
@@ -268,14 +269,19 @@ export function OffertKopf({
           vorlage={{
             an: o.email ?? '',
             betreff: i18n.getFixedT(o.sprache)('mail.offerte.betreff', { nummer: o.nummer }),
-            text: i18n.getFixedT(o.sprache)('mail.offerte.text', { name: o.name, absender: ich?.name ?? '' }),
+            text: i18n.getFixedT(o.sprache)('mail.offerte.text', {
+              anrede: mailAnrede(i18n.getFixedT(o.sprache), o.name),
+              absender: ich?.name ?? '',
+            }),
             sprache: o.sprache,
             art: 'offerte',
             kontakt_id: o.kontaktId,
             offerte_id: o.id,
             ...(o.verkaufschanceId ? { verkaufschance_id: o.verkaufschanceId } : {}),
           }}
-          dateien={dokumente.map((d, i) => ({ id: d.id, name: d.name, vorgewaehlt: i === 0 }))}
+          dateien={offertAnhaenge(dokumente)}
+          anhangPflicht={t('offerten.akte.mailOhnePdf')}
+          anhangNurPdf
           onSchliessen={() => {
             setMail(false)
           }}
@@ -310,4 +316,13 @@ export function OffertKopf({
       </Suspense>
     </header>
   )
+}
+
+/**
+ * Anhänge für die Offert-Mail: angekreuzt ist das neueste PDF (die Liste kommt neueste zuerst), nicht ein
+ * Foto oder eine Kalkulation, die zufällig zuoberst liegt (Prüfung 1.1.2027).
+ */
+function offertAnhaenge(dokumente: { id: string; name: string }[]) {
+  const pdf = dokumente.find((d) => /\.pdf$/i.test(d.name))
+  return dokumente.map((d) => ({ id: d.id, name: d.name, vorgewaehlt: d.id === pdf?.id }))
 }

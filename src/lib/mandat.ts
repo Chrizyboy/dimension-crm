@@ -15,12 +15,16 @@ export function alsMandant(wert: unknown): Mandant {
   return wert === 'halora' ? 'halora' : 'dimension'
 }
 
-/** Zuletzt auf diesem Gerät aktives Mandat (für den ersten Anblick vor der Anmeldung). */
+/**
+ * Zuletzt auf diesem Gerät aktives Mandat (für den ersten Anblick vor der Anmeldung). Ein neues Gerät zeigt Halora
+ * (Chris 31.12.2026: überall «Halora Work»); nach der Anmeldung gilt das Mandat der Person.
+ */
 export function gemerktesMandat(): Mandant {
   try {
-    return alsMandant(localStorage.getItem(MERKER))
+    const wert = localStorage.getItem(MERKER)
+    return wert ? alsMandant(wert) : 'halora'
   } catch {
-    return 'dimension'
+    return 'halora'
   }
 }
 

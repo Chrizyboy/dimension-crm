@@ -153,7 +153,7 @@ export async function ladeRichtofferteAbsender(
   const profil = (p.data?.profil ?? {}) as { mobil?: unknown }
   return {
     mandant,
-    firma: firma?.name ?? (mandant === 'halora' ? 'Halora Energie' : 'Dimension Solaire'),
+    firma: firma?.name ?? (mandant === 'halora' ? 'Halora Energie AG' : 'Dimension Solaire'),
     strasse: firma?.strasse ?? null,
     plz: firma?.plz ?? null,
     ort: firma?.ort ?? null,

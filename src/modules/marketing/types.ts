@@ -217,7 +217,7 @@ export interface SocialVerbindung {
   /** Verbundene Seiten (Meta, mit Instagram-Konto falls verknüpft) bzw. Firmenseiten (LinkedIn). */
   konten: SocialKonto[]
   /** Welches Konto je Netzwerk deutsch und welches französisch ist (Seiten-ID bzw. Organisation). */
-  zuordnung: Partial<Record<'facebook' | 'instagram' | 'linkedin', Partial<Record<'de' | 'fr', string>>>>
+  zuordnung: Partial<Record<'facebook' | 'instagram' | 'linkedin', Partial<Record<'de' | 'fr' | 'halora', string>>>>
 }
 
 /** Eine verbundene Facebook-Seite (mit Instagram) oder LinkedIn-Firmenseite. */
@@ -589,4 +589,14 @@ export interface MetricoolEinstellung {
   /** Netzwerke, die trotz Metricool von Hand gehen, und die Seite zum Öffnen je Absender. */
   von_hand?: Netzwerk[]
   seiten?: Partial<Record<Netzwerk, Record<string, string>>>
+}
+
+/** Tagessumme der Website halora.ch (Rechner, Anfragen), aus `website_zahlen()` (Chris 29.12.2026). */
+export interface WebsiteZahl {
+  quelle: string
+  ereignis: string
+  teil: string
+  anzahl: number
+  besucher: number
+  letzter_tag: string | null
 }

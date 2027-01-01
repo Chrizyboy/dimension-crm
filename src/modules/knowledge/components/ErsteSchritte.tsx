@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { useDrucken } from '@/hooks/useDrucken'
 import { useUi } from '@/stores/ui'
+import { druckFirma } from '@/services/druckFirma'
 
 interface Abschnitt {
   titel: string
@@ -56,7 +57,7 @@ export function ErsteSchritte() {
 function Druck({ titel, abschnitte, sprache }: { titel: string; abschnitte: Abschnitt[]; sprache: 'de' | 'fr' }) {
   return createPortal(
     <div className="druckbereich" style={{ fontFamily: 'Arial, sans-serif', fontSize: 11, color: '#10263f' }}>
-      <img src={`./logo/logo-hell-${sprache}.png`} alt="Dimension Solaire" style={{ height: 40 }} />
+      <img src={druckFirma().logo(sprache)} alt={druckFirma().name} style={{ height: 40 }} />
       <hr style={{ border: 0, borderTop: '2px solid #f7931e', margin: '10px 0 18px' }} />
       <h1 style={{ fontSize: 18, fontWeight: 700, marginBottom: 12 }}>{titel}</h1>
       {abschnitte.map((a) => (

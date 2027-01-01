@@ -293,6 +293,28 @@ describe('AbaNinja', () => {
     })
   })
 
+  it('liest die Positionen einer Rechnung aus AbaNinja, Textzeilen ohne Preis fallen weg', () => {
+    const r = rechnungLesen({
+      uuid: 'r3',
+      documentTotal: 1081,
+      pricesIncludeVat: false,
+      positions: [
+        { kind: 'text', productDescription: 'Zwischentitel' },
+        { kind: 'product', productDescription: 'Montage', quantity: 2, singlePrice: 250.5, vat: { percentage: 8.1 } },
+        { kind: 'product', productDescription: 'Material', singlePrice: 499, unit: { name: 'Stk' } },
+      ],
+    })
+    expect(r.posten).toEqual({
+      positionen: [
+        { text: 'Montage', menge: 2, preis_rappen: 25050 },
+        { text: 'Material', menge: 1, einheit: 'Stk', preis_rappen: 49900 },
+      ],
+      inkl_mwst: false,
+      mwst_satz: 8.1,
+    })
+    expect(rechnungLesen({ uuid: 'r4', documentTotal: 5 }).posten).toBeNull()
+  })
+
   it('Rechnung als Entwurf für AbaNinja: freie Positionen mit MWST, Referenz = CRM-Nummer', () => {
     const d = rechnungFuerAbaninja(
       {

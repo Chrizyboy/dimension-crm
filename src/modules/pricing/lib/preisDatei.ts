@@ -92,6 +92,38 @@ export interface DateiZeile {
   leistung_w?: number
 }
 
+/** Spalte mit der Produktgruppe (Eturnity «Komponententyp», «Kategorie» …), nur zum Auswählen, nicht gespeichert. */
+export function findeGruppenSpalte(kopf: readonly Zelle[]): number | undefined {
+  const i = kopf.findIndex((k) =>
+    /^(produkt\s*gruppe|gruppe|kategorie|komponenten\s*typ|komponententyp|typ|type|category|categorie|catégorie|famille)/.test(
+      sauber(k),
+    ),
+  )
+  return i >= 0 ? i : undefined
+}
+
+/** Schlüssel «Hersteller · Gruppe» einer Zeile für die Auswahl beim Eturnity-Import. */
+export function gruppenSchluessel(hersteller: string | undefined, gruppe: string | undefined): string {
+  return `${hersteller?.trim() || '–'} · ${gruppe?.trim() || '–'}`
+}
+
+/** Gruppe je Zeile (gleiche Filterung wie `leseZeilen`, damit die Reihenfolge passt). */
+export function leseGruppen(
+  blatt: readonly (readonly Zelle[])[],
+  kopfzeile: number,
+  z: Zuordnung,
+  gruppe: number | undefined,
+): string[] {
+  const zelle = (r: readonly Zelle[], f: ImportFeld) => (z[f] === undefined ? undefined : r[z[f]])
+  const aus: string[] = []
+  for (const r of blatt.slice(kopfzeile + 1)) {
+    const ek = leseBetrag(zelle(r, 'ek'))
+    if ((!text(zelle(r, 'artikelnummer')) && !text(zelle(r, 'name'))) || ek === null || ek <= 0) continue
+    aus.push(gruppenSchluessel(text(zelle(r, 'hersteller')), gruppe === undefined ? undefined : text(r[gruppe])))
+  }
+  return aus
+}
+
 /** Zeilen ab der Kopfzeile lesen; leere Zeilen und Zeilen ohne Preis fallen weg. */
 export function leseZeilen(blatt: readonly (readonly Zelle[])[], kopfzeile: number, z: Zuordnung): DateiZeile[] {
   const zelle = (r: readonly Zelle[], f: ImportFeld) => (z[f] === undefined ? undefined : r[z[f]])

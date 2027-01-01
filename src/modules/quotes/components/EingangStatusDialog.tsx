@@ -8,7 +8,7 @@ import { Input, Textarea } from '@/components/ui/input'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
-import { useOffertAenderung } from '../hooks/useOfferten'
+import { useOffertAenderung, useOffertEinstellungen } from '../hooks/useOfferten'
 import { heuteIso } from '../lib/nachfassen'
 import { setzeEingangStatus } from '../services/offerten'
 import type { Eingang } from '../types'
@@ -33,6 +33,8 @@ export default function EingangStatusDialog({
   const [notiz, setNotiz] = useState(status === 'rueckfrage' ? (eintrag.rueckfrage ?? '') : '')
   const [datum, setDatum] = useState(heuteIso())
   const [fehler, setFehler] = useState<string | null>(null)
+  // Erster Tag des Nachfass-Plans aus den Einstellungen, damit der Hinweis zum Datum in der Akte passt.
+  const ersterTag = useOffertEinstellungen().data?.nachfassPlan[0] ?? 14
   const speichern = useOffertAenderung(() =>
     setzeEingangStatus(eintrag.id, status, {
       uebernehmen,
@@ -45,6 +47,11 @@ export default function EingangStatusDialog({
     setFehler(null)
     if (status === 'rueckfrage' && !notiz.trim()) {
       setFehler(t('fachfehler.offerte_notiz_fehlt'))
+      return
+    }
+    // Prüfung 1.1.2027 (Runde 4): ein Datum in der Zukunft ging durch und stand danach bis im Werkvertrag.
+    if (status === 'offeriert' && (!datum || datum > heuteIso())) {
+      setFehler(t('offerten.eingang.datumZukunft'))
       return
     }
     try {
@@ -105,7 +112,9 @@ export default function EingangStatusDialog({
                   }}
                 />
               </Feld>
-              <p className="text-muted-foreground text-sm">{t('offerten.eingang.versendetHinweis')}</p>
+              <p className="text-muted-foreground text-sm">
+                {t('offerten.eingang.versendetHinweis', { tage: ersterTag })}
+              </p>
             </>
           ) : (
             <Feld

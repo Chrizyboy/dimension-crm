@@ -19,7 +19,8 @@ insert into public.projekte (id, nummer, kontakt_id, status, standort_id) values
 
 select is((select count(*)::int from public.auswahlwerte where liste = 'lagerbereich'), 5,
   'Fünf Bereiche: Kabel, Schienen, Paletten, UK/WR, Kleinteile');
-select is((select count(*)::int from public.lagerorte where geloescht_am is null), 1, 'Nur ein Lager (Bulle)');
+select is((select count(*)::int from public.lagerorte where geloescht_am is null and mandant = 'dimension'), 1,
+  'Dimension: nur ein Lager (Bulle)');
 select is(intern.projekt_lagerort('00000000-0000-0000-0000-00000065a0e1'),
   (select id from public.lagerorte where name = 'Lager Bulle'), 'Reserviert wird im Lager Bulle');
 

@@ -6,10 +6,97 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.47
+## 1.3.63
 
-- Richtofferte: «Termin vor Ort ab» schlägt den ersten freien Termin aus dem Kalender von Chris und Loris vor (Outlook, Abwesenheiten, gebuchte Besichtigungen, über beide Mandate).
-- Richtofferte: das Titelbild passt zur Auswahl (Solar, Wärmepumpe, Ladestation und Kombinationen), dieselben Bilder wie der Rechner auf halora.ch.
+- Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.
+- Offert-Mail nur mit PDF; ist sie gesendet, steht die Offerte von selbst auf «Versendet». «Neue Version» nimmt keine unsinnigen Werte an. Beträge in Listen mit «exkl. MWST».
+- Richtofferte-PDF: Ertrag aus der eingegebenen Dachfläche, Batterie als nutzbare Kapazität, vereinbarter Termin steht drin, ohne Hinweis auf Dimension Solaire.
+
+## 1.3.62
+
+- Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.
+- Recht «Personal» sieht alle Zeiten, ändert aber nichts für andere. Bewilligt die Zeit-Leitung den eigenen Antrag oder Ferien ins Minus, fragt die App zuerst nach.
+- Service-Fälle nur an Personen, die Aftersales öffnen können. Mail-Fenster sagt, ob die Mail wirklich rausging, und warnt ohne Outlook-Verbindung. Mein Tag zeigt nur, was die Person sehen darf.
+
+## 1.3.61
+
+- Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.
+- Inbetriebnahme erst nach der Montage und mit gültigen Pflicht-Messwerten; der Sicherheits-Check lässt sich nicht mehr umgehen. Bautermin und Zeitplan überspringen die Feiertage des Standorts.
+- Rechnungs-Mail mit Name und Firma, «QR-Zahlteil»; oben in Rechnungen Sprünge zu «Zu verrechnen» und «Mahnlauf». Falsche Daten im Fahrplan und beim Wartungsvertrag werden abgewiesen, MWST im Wartungsvertrag auf den Rappen genau.
+
+## 1.3.60
+
+- Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG, und die Kunden-Mails zu Offerte, Nachfassen, Werkvertrag, Auftragsbestätigung und Rapport lauten auf Halora Energie AG, ebenso die automatischen Mails und SMS (Absender «Halora», Halora-Nummer). Den Termin-Link gibt es in Halora erst, wenn halora.ch eine Termin-Seite hat.
+- Offert- und Nachfass-Mail grüssen mit Namen. Ein Lead ist immer bei einer Person; fragt ein Kunde nach «Kein Interesse» wieder an, ist der Lead wieder offen (mit Aufgabe und Glocke).
+- Website- und Mail-Anfragen: Die Telefonnummer allein hängt eine Anfrage nicht mehr an eine fremde Person. Fragt ein Kunde mit erledigtem Auftrag neu an (z. B. Wärmepumpe), entsteht ein neuer Lead bei ihm. Werkvertrag-, Auftragsbestätigungs- und Rapport-Mail grüssen mit Namen.
+- Lager je Mandat: Halora hat nur das **Zwischenlager Sprinter Logistik** in Muri, Dimension behält Lager Bulle.
+- Leads: Übergabe nimmt die offenen Aufgaben mit und meldet sich per Glocke; eine erneute Anfrage eines bekannten Kunden gibt Glocke und Aufgabe; Doppelklick auf **Speichern** legt keinen zweiten Lead mehr an.
+- Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen-Übersicht). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
+
+## 1.3.58
+
+- Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.
+- Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke. Bestellt ist damit nichts: verbindlich wird erst die angepasste Offerte.
+- Neu kann der Kunde gleich bestellen (Halora, noch aus): Mit **Kunde kann den Werkvertrag gleich unterschreiben** im selben Abschnitt entsteht aus seiner Auswahl sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst dazu die Zahlungsbedingung und wer für uns unterschreibt. Danach ist der Auftrag angelegt und der unterschriebene Vertrag liegt in der Vertrags-Akte.
+- Mein Konto: Wer für Werkverträge aus dem Kundenportal unterschreibt, gibt seine hinterlegte Unterschrift dafür selbst mit einem Häkchen frei.
+- Werkverträge (Halora, Unterschrift im Kundenportal, noch aus): Der Kunde unterschreibt den Werkvertrag von Hand mit dem Finger oder der Maus und bestätigt mit einem Code per SMS. Die Unterschrift siehst du in der Vertrags-Akte neben dem Namen, der Kunde auf seinem Nachweis als PDF.
+- Zeiterfassung: In der Woche über Neujahr gilt ab dem 1. Januar das neue Jahr (Ferienkonto, Abwesenheiten). Vorher blieb die Ansicht bis zum ersten Montag im alten Jahr.
+
+## 1.3.57
+
+- Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken (vorgewählt ist, was Halora in der Regel anbietet), vergleichen und übernehmen.
+- Lager ausgeblendet: Die Seite **Lager** und der Lagerbestand in den Preisen sind weg (das Lager Bulle gibt es nicht mehr). Die Daten bleiben.
+
+## 1.3.56
+
+- Halora Vor Ort: Die Checkliste denkt mit (nur was zutrifft), mehr Angaben für Wärmepumpe, Dach, Klima, Mehrfamilienhaus und Gewerbe, Asbest- und Sicherheitshinweise, Fotofreigabe des Kunden und «Geht nicht» mit Grund.
+- Arbeiten ohne Netz: Eingaben und Fotos liegen zuerst im Tablet und gehen von selbst hoch. Abschluss mit Ergebnis (nur «Offertbereit» geht an die Offerte) und Übergabe an den Innendienst mit «Für Eturnity kopieren».
+
+## 1.3.55
+
+- Halora: Kundentermin vor Ort mit dem Tablet. Die Kachel «Vor Ort» unter Apps zeigt die Termine von heute, «Vor Ort starten» öffnet eine grosse Checkliste für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos direkt aus der Kamera.
+- Alles speichert von selbst; «Besichtigung abschliessen» gibt den Lead an die Offerte, bei fehlenden Punkten nur mit Grund.
+
+## 1.3.53
+
+- Halora: Anfragen aus dem Energierechner für einen Neubau tragen «Neubau: ja» in der internen Notiz des Leads.
+- Kundenportal Halora (noch aus): In der Vertrags-Akte lässt sich eine weitere Person eintragen, die den Werkvertrag unterzeichnet.
+- Halora-Werkvertrag: Ziffer 12.3 der AGB nennt 5 Jahre Gewährleistung ab Abnahme (Deutsch und Französisch). Dimension Solaire unverändert.
+
+## 1.3.52
+
+- Halora: Werkvertrag und Rechnung lauten im Mandat Halora auf die Halora Energie AG, Aarauerstrasse 7, 5630 Muri, und sehen aus wie die Unterlagen für Hünenberg (Halora-Briefblatt, Kästen, Tabellen, AGB zweispaltig, QR-Zahlteil). Bei Dimension Solaire bleibt alles gleich.
+- Halora: «Abgleich AbaNinja» übernimmt bei Rechnungen, die direkt in AbaNinja gestellt wurden, auch die Positionen. Über «PDF» erscheinen sie im Halora-Format.
+- Kundenportal Halora, Fundament: In der Kundenakte gibt es den Abschnitt «Kundenportal» mit «Ins Portal einladen», «So sieht es der Kunde», «Zugang sperren» und «Protokoll». Er erscheint erst, wenn das Portal eingeschaltet ist; bis dahin ändert sich nichts.
+- Die Einladung geht wie jede Mail über den Ausgangskorb und braucht eine Freigabe.
+- Was im Portal unter «Bisher erledigt» steht, füllt sich von selbst aus Halora Work (Termin, Offerte, Werkvertrag, Gesuche, Material, Montage, Inbetriebnahme).
+- Offerte und Werkvertrag lassen sich in ihrer Akte «Fürs Portal freigeben»: Jede Freigabe ist eine feste Fassung, die sich nur zurückziehen lässt. Auch das erscheint erst mit eingeschaltetem Portal.
+- Vorbereitet und noch ausgeschaltet: Der Kunde kann den Werkvertrag im Portal mit einem Code per SMS verbindlich bestätigen. Die Vertrags-Akte zeigt dann, wer unterzeichnet hat.
+- «So sieht es der Kunde» zeigt neu «Ihre Vorhaben»: an welcher der sechs Stationen jedes Vorhaben steht, den Satz dazu, wann wir uns sehen oder melden und wer zuständig ist. Halora Work rechnet das aus Anfrage, Offerte, Werkvertrag und Projekt.
+
+## 1.3.51
+
+- Grossprojekte (Halora): Jedes bewilligte Projekt hat einen nächsten Schritt mit Datum. Dimension Work schlägt ihn bei jedem Wechsel der Stufe vor und erinnert, wenn er überfällig ist. «Mein Tag» zeigt zuerst, was heute fällig ist.
+- Schreibt eine Firma über die Website, die schon als Grossprojekt läuft, entsteht kein zweiter Lead mehr: Die Anfrage hängt am Projekt und die Glocke läutet.
+- Fragt ein Betrieb auf halora.ch über «Kauf prüfen» oder «Contracting prüfen» an, erscheint die Anfrage zusätzlich als Grossprojekt «zu prüfen», mit Dach und Verbrauch aus dem Rechner.
+- Anfragen über den Rechner von halora.ch bringen die Werte des Kunden mit: Anlage, Verbrauch, Wärmepumpe oder Elektroauto «kommt dazu» und das Ergebnis stehen in der Notiz des Leads, Verbrauch und Dach am Gebäude.
+- Nach dem Dossier an Youdera erinnert Dimension Work ans Nachfragen. Das Dossier geht nur mit dem Einverständnis des Kunden raus.
+- Die Leistung in der Pipeline nennt, woher die Zahl kommt (Vertrag, Rechner, auf den Verbrauch ausgelegt, Schätzung vom Dach).
+
+## 1.3.50
+
+- Werbung (Halora): neue Karte «Rechner auf halora.ch». Rechner-Berechnungen ohne Kontakt schicken keine Mail mehr, sie werden nur gezählt: geöffnet, Ergebnis, Bericht, Anfrage und wo abgebrochen wird, je Quelle.
+
+## 1.3.49
+
+- Halora: Nachrichten und SMS aus dem CRM nennen jetzt Halora Energie statt Dimension Solaire. Neue Aufträge und Rechnungen laufen auf Halora Energie; früher gestellte Rechnungen erscheinen wieder in der Liste.
+- Empfehlungen: Die Gutschrift von CHF 200 wird beim Erstellen des Auftrags vorgemerkt (bisher blieb sie aus).
+- Leads: Die Aufgabe «Erstkontakt» erledigt sich mit dem ersten Anruf von selbst. Kein SMS-Entwurf mehr an Festnetznummern.
+- Kundenakte: «Mail gesendet» steht nur noch, wenn die Mail wirklich draussen ist; sonst «wartet auf Freigabe».
+
+## 1.3.48
+
+- Social Media Halora: Facebook und Instagram posten direkt aus dem CRM, ohne Metricool. Einmal unter «Verbindungen» mit Meta verbinden und die Seite von Halora wählen; LinkedIn bleibt von Hand.
 
 ## 1.3.46
 

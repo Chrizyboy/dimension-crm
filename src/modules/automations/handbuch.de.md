@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-03
+stand: 2026-12-29
 rollen: administration
 ---
 
 # Automationen
 
-Wenn etwas passiert, erledigt Dimension Work die nächsten Schritte: Aufgaben, Meldungen, Entwürfe. Jede Automation folgt dem Muster **Wenn** (Auslöser) → **Nur wenn** (Bedingungen) → **Dann** (Aktionen der Reihe nach). Im **Protokoll** steht jeder Lauf mit allen Schritten.
+Wenn etwas passiert, erledigt Halora Work die nächsten Schritte: Aufgaben, Meldungen, Entwürfe. Jede Automation folgt dem Muster **Wenn** (Auslöser) → **Nur wenn** (Bedingungen) → **Dann** (Aktionen der Reihe nach). Im **Protokoll** steht jeder Lauf mit allen Schritten.
 
 ## Wer arbeitet hier {#wer}
 
@@ -44,7 +44,7 @@ Wenn etwas passiert, erledigt Dimension Work die nächsten Schritte: Aufgaben, M
 
 ## Läuft automatisch {#automatisch}
 
-- Der Motor läuft auf dem Server jede Minute, auch wenn niemand Dimension Work offen hat.
+- Der Motor läuft auf dem Server jede Minute, auch wenn niemand Halora Work offen hat.
 - Nur Neues löst aus: was vor dem Einschalten passiert ist oder aus der Übernahme stammt, zählt nicht.
 - Aufgaben erscheinen unter [Aufgaben](kapitel:tasks) und auf [Mein Tag](kapitel:today).
 
@@ -66,6 +66,7 @@ Neue Auslöser baut die Entwicklung in der Datenbank. Über **Fehler melden** im
 
 ## Neu {#neu}
 
+- 29.12.2026: Nachrichten für Datensätze im Mandat Halora nennen Halora Energie, info@halora.ch und www.halora.ch statt Dimension Solaire. Die Vorlagen bleiben dieselben, getauscht wird beim Erstellen der Nachricht. SMS-Schritte überspringen Schweizer Festnetznummern («Keine Handynummer»).
 - 03.12.2026: Kein eigener Reiter mehr oben: Einstellungen › Mein Konto › **Automationen** › **Zum Modul**.
 - 27.11.2026: Automationen haben keinen eigenen Eintrag mehr: **Einstellungen** (unten in der Seitenleiste) öffnen, oben **Automationen** wählen.
 - 13.11.2026: Die Übersicht öffnet wieder, auch wenn schon Automationen gelaufen sind.

@@ -33,6 +33,8 @@ import { GeschaefteBox } from './GeschaefteBox'
 import { RechnungenBox } from './RechnungenBox'
 import { ServiceBox } from './ServiceBox'
 import { BetreuungBox } from './BetreuungBox'
+import { PortalBox } from './PortalBox'
+import { PortalMeldungen } from './PortalMeldungen'
 import { PersonenBox } from './PersonenBox'
 
 /** Heute als ISO-Datum in Zürcher Zeit, für Fälligkeiten und «nächster Termin». */
@@ -216,6 +218,15 @@ export default function KundenSeite({ id, onZurueck }: { id: string; onZurueck: 
           {n && <AnlagenBox anlagen={n.anlagen} objekte={a.objekte} heute={heute} />}
           {n && <ServiceBox faelle={n.serviceFaelle} vertraege={n.wartungsvertraege} heute={heute} />}
           {n && <RechnungenBox rechnungen={n.rechnungen} finanzen={finanzen} />}
+          <PortalBox
+            kontaktId={k.id}
+            email={k.email}
+            gebaeude={a.objekte.map((o) => ({
+              id: o.id,
+              adresse: [o.strasse, [o.plz, o.ort].filter(Boolean).join(' ')].filter(Boolean).join(', '),
+            }))}
+          />
+          <PortalMeldungen kontaktId={k.id} />
           <Box titel={t('akte.reiter.dokumente')} rechts={<span className="zahlen">{a.dokumente.length}</span>}>
             <AkteDokumente
               dokumente={a.dokumente}

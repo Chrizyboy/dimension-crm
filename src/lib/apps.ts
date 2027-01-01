@@ -6,8 +6,10 @@ import type { Mandant } from '@/lib/mandat'
  * die Beschriftung steht darunter in der Schrift der Seitenleiste.
  */
 export interface ExterneApp {
-  id: 'website' | 'eturnity' | 'abaninja' | 'landingpage' | 'akquise' | 'messe'
+  id: 'website' | 'eturnity' | 'abaninja' | 'landingpage' | 'akquise' | 'messe' | 'vorort'
   url: string
+  /** Öffnet einen Bereich von Halora Work selbst (Hash-Adresse) statt einer fremden Seite im neuen Tab. */
+  intern?: boolean
   /** CSS-Hintergrund der Kachel. */
   kachel: string
 }
@@ -40,9 +42,11 @@ export const EXTERNE_APPS: readonly ExterneApp[] = [
  * Konto wählt man dort). Leads, Akquise und Messe kommen dazu, sobald ihre Halora-Fassung steht.
  */
 export const HALORA_APPS: readonly ExterneApp[] = [
-  { id: 'website', url: 'https://chrizyboy.github.io/halora-website/', kachel: '#111111' },
+  { id: 'website', url: 'https://www.halora.ch/', kachel: '#111111' },
   { id: 'eturnity', url: 'https://eturnity.com/', kachel: 'linear-gradient(145deg,#1b8a7a,#0f5f6e)' },
   { id: 'abaninja', url: 'https://app.abaninja.ch/', kachel: 'linear-gradient(145deg,#e0523f,#b8322a)' },
+  // Kundentermin am Tablet (Chris 31.12.2026): öffnet die Termine von heute im Vor-Ort-Modus.
+  { id: 'vorort', url: '#/sales?vorort=1', intern: true, kachel: 'linear-gradient(145deg,#e8a317,#b97c06)' },
 ]
 
 /** Die Apps des aktiven Mandats; Dimension behält seine bisherigen Apps mit ihren Daten. */

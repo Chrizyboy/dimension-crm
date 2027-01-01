@@ -40,6 +40,31 @@ export async function speichereUnterschrift(personId: string, png: Blob): Promis
   if (error) throw error
 }
 
+/** Ob die eigene Unterschrift im Kundenportal verwendet werden darf (Entscheid 0079). */
+export interface UnterschriftPortal {
+  hinterlegt: boolean
+  /** Die Person selbst hat es erlaubt. Nur sie kann das setzen und zurücknehmen. */
+  erlaubt: boolean
+  /** Die Person ist als Unterzeichner für Verträge im Portal vorgesehen (Einstellungen). */
+  vorgesehen: boolean
+}
+
+/** Stand der eigenen Erlaubnis. Ohne Datenbank oder mit älterem Stand: nichts vorgesehen. */
+export async function ladeUnterschriftPortal(): Promise<UnterschriftPortal> {
+  const leer = { hinterlegt: false, erlaubt: false, vorgesehen: false }
+  if (!supabase) return leer
+  const { data, error } = await supabase.rpc('unterschrift_portal')
+  if (error) throw error
+  return { ...leer, ...(data as Partial<UnterschriftPortal> | null) }
+}
+
+/** Erlaubt oder verbietet, dass die eigene Unterschrift in Verträge kommt, die Kunden im Portal unterschreiben. */
+export async function setzeUnterschriftPortal(an: boolean): Promise<UnterschriftPortal> {
+  const { data, error } = await db().rpc('unterschrift_portal_setzen', { p_an: an })
+  if (error) throw error
+  return data as unknown as UnterschriftPortal
+}
+
 /** Unterschrift entfernen (die Person zieht sie zurück; bereits erstellte Dokumente bleiben). */
 export async function entferneUnterschrift(personId: string): Promise<void> {
   const { error } = await db()

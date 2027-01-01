@@ -19,7 +19,7 @@ export function AbwesenheitenReiter({
   const offen = daten.offen
   return (
     <div className="flex flex-col gap-6">
-      {offen.length > 0 && <Antraege daten={daten} antraege={offen} />}
+      {daten.aendern && offen.length > 0 && <Antraege daten={daten} antraege={offen} />}
       <section aria-labelledby="ab-kalender" className="flex flex-col gap-2">
         <h2 id="ab-kalender" className="text-sm font-semibold">
           {t('zeit.kalender.titel')}

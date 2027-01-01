@@ -7,7 +7,7 @@
 import { dienst } from './datenbank.ts'
 import { DienstFehler, leseJson, rufe } from './http.ts'
 import { entschluessle, pkceChallenge, verschluessle, zufall } from './krypto.ts'
-import { sprachVorschlag, type Zuordnung } from './social_text.ts'
+import { sprachVorschlag, type Zuordnung, type ZuordnungsSchluessel } from './social_text.ts'
 import { brauche, env } from './umgebung.ts'
 
 /** Die drei Dienste. */
@@ -55,7 +55,13 @@ export async function socialAnmeldeAdresse(d: SocialDienst, personId: string, sp
   })
   const gemeinsam = { response_type: 'code', redirect_uri: socialRueckruf(), state: zustand }
   if (d === 'meta') {
-    return `${metaLogin()}?${new URLSearchParams({ ...gemeinsam, client_id: brauche('META_APP_ID'), scope: BEREICHE.meta })}`
+    // Business-Apps melden mit einer Konfiguration aus «Facebook Login for Business» an (Berechtigungen dort),
+    // ältere Apps mit scope
+    const konfiguration = env('META_CONFIG_ID')
+    const art: Record<string, string> = konfiguration
+      ? { config_id: konfiguration, override_default_response_type: 'true' }
+      : { scope: BEREICHE.meta }
+    return `${metaLogin()}?${new URLSearchParams({ ...gemeinsam, client_id: brauche('META_APP_ID'), ...art })}`
   }
   if (d === 'linkedin') {
     const q = new URLSearchParams({ ...gemeinsam, client_id: brauche('LINKEDIN_CLIENT_ID'), scope: BEREICHE.linkedin })
@@ -244,7 +250,7 @@ export function zuordnungBehalten(neu: KontoDaten, alt: KontoDaten | undefined):
   const z: Zuordnung = structuredClone(neu.zuordnung ?? {})
   for (const [netz, sprachen] of Object.entries(alt?.zuordnung ?? {})) {
     for (const [sprache, id] of Object.entries(sprachen ?? {})) {
-      if (id && ids.has(id)) (z[netz as keyof Zuordnung] ??= {})[sprache as 'de' | 'fr'] = id
+      if (id && ids.has(id)) (z[netz as keyof Zuordnung] ??= {})[sprache as ZuordnungsSchluessel] = id
     }
   }
   return { ...neu, zuordnung: z }

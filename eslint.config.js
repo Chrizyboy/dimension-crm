@@ -63,4 +63,6 @@ export default tseslint.config(
     rules: { 'react-refresh/only-export-components': 'off' },
   },
   { files: ['**/*.js', '**/*.mjs'], extends: [js.configs.recommended], languageOptions: { globals: globals.node } },
+  // Oberfläche des Kundenportals: schlichtes JavaScript, das im Browser läuft (kein Build, strenge CSP).
+  { files: ['portal/oeffentlich/**/*.js'], languageOptions: { globals: globals.browser } },
 )

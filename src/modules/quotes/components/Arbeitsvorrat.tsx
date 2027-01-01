@@ -9,6 +9,7 @@ import { OFFERT_PHASEN, type Eingang, type Offerte } from '../types'
 import { Kachel } from './Box'
 import { OFFERTEN_ZUSAETZE } from '../lib/zusaetze'
 import { VorratKarte } from './VorratKarte'
+import { useMandat } from '@/stores/mandat'
 
 type Filter = 'alle' | 'meine' | 'muri' | 'bulle'
 
@@ -27,6 +28,8 @@ export default function Arbeitsvorrat({
   onOeffnen: (ziel: { offerte: string } | { lead: string }) => void
 }) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const ich = useAnmeldung((z) => z.ich)
   const cfg = useOffertEinstellungen().data
   const [filter, setFilter] = useState<Filter>('alle')
@@ -87,7 +90,10 @@ export default function Arbeitsvorrat({
         onChange={(w) => {
           setFilter((w[0] as Filter | undefined) ?? 'alle')
         }}
-        optionen={(['alle', 'meine', 'muri', 'bulle'] as const).map((f) => ({
+        optionen={(halora && filter !== 'bulle'
+          ? (['alle', 'meine', 'muri'] as const)
+          : (['alle', 'meine', 'muri', 'bulle'] as const)
+        ).map((f) => ({
           wert: f,
           text: t(`offerten.vorrat.f_${f}`),
         }))}

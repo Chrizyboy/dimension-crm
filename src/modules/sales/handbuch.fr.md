@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-27
+stand: 2027-01-01
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -24,16 +24,17 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 ### Saisir un nouveau lead
 
 1. **Nouveau** (ou touche **N**), saisir nom, téléphone, adresse avec NPA, langue et source.
-2. Si la personne existe déjà, Dimension Work propose le contact existant : le prendre, pour éviter les doublons.
+2. Si la personne existe déjà, Halora Work propose le contact existant : le prendre, pour éviter les doublons.
 3. **Enregistrer**. Localité, région et situation viennent du NPA ; la base de données attribue la personne responsable.
 
 ### Appeler un lead et saisir le contact
 
 1. Ouvrir le lead, **Saisir un contact**.
 2. Choisir le résultat : atteint, pas joint, rappel convenu, veut d’abord un prix, pas intéressé ou invalide (avec motif).
-3. Pour « pas joint », Dimension Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
-4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Dimension Work propose **Reprendre dans 12 mois**.
+3. Pour « pas joint », Halora Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
+4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Halora Work propose **Reprendre dans 12 mois**.
 5. Pour « plus tard », fixer une date sous **Quand recontacter**. Le lead revient alors comme rappel sur [Ma journée](kapitel:today).
+6. Sans résultat ni note, rien ne s’enregistre. Un rappel convenu vaut aussi quand le lead attend déjà, et un « pas joint » ultérieur ne l’avance pas.
 
 ### Fixer un rendez-vous
 
@@ -49,6 +50,18 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 3. **Terminer · Commander l’offre** enregistre et transmet le lead à Andy. Il apparaît au service interne sous « Nouvelles offres ».
 4. Sans visite : **Offre indicative**, le service interne fait l’offre selon les indications au téléphone.
 
+### Rendez-vous client sur place avec la tablette
+
+1. Sous **Apps**, toucher la tuile **Sur place** (Halora). Les rendez-vous du jour s’affichent, les siens en premier ; sans rendez-vous aujourd’hui, ceux des 7 prochains jours. Ou dans le dossier du lead **Démarrer sur place**.
+2. En haut **Qu’est-ce qu’on regarde ?** : toucher **Solaire**, **Pompe à chaleur**, **Climatisation**, **Toiture**, aussi plusieurs. Ce qui intéresse le client est proposé.
+3. **À chaque rendez-vous** : objet, année de construction, qui décide, si les photos à l’intérieur sont autorisées (lire la phrase au client), souhaits, ce qui compte le plus, ce qu’il faut offrir, calendrier, financement, accès, prochaine étape avec date, photo de la facture d’électricité ou de chauffage (reste interne) et de la maison avec ses environs.
+4. La check-list réfléchit : seul ce qui s’applique apparaît (p. ex. citerne seulement avec chauffage au mazout). Avant 1990 ou avec Eternit, **Sécurité : amiante possible** apparaît ; pour les immeubles et les entreprises, une partie propre.
+5. Par domaine, remplir les indications et toucher **Photo** pour chaque photo : l’appareil photo s’ouvre directement. **Encore une** pour d’autres images. Les photos à l’intérieur ne sont possibles qu’une fois l’autorisation choisie en haut.
+6. Travailler en sécurité : ne pas ouvrir d’armoires ni de capots, jamais le coffret de raccordement. Si une photo est impossible (fermé, pas sûr, le client ne veut pas), toucher **Impossible** et choisir le motif. Andy le voit comme point ouvert.
+7. Tout est enregistré tout de suite sur la tablette et passe tout seul dans Halora Work, même après une coupure de réseau à la cave. En bas : **Tout est transmis**, **Enregistré sur l’appareil, transmission en cours** ou **Sans réseau : enregistré sur l’appareil**. Ouvrir l’app chez le client avec du réseau, ensuite elle fonctionne aussi sans.
+8. **Terminer la visite** demande **Quelle suite ?** : **Prêt pour l’offre** (seulement avec la check-list complète, le lead passe à l’offre), **Documents manquants**, **Clarification technique nécessaire**, **Décision en attente**, **Deuxième visite nécessaire**, **Le client décide plus tard** (chacun avec une tâche) ou **Pas d’intérêt**.
+9. Dans le dossier du lead, sous Visite, la **Transmission au service interne** montre l’essentiel, **Encore ouvert** avec **Question** (tâche pour le service externe) et **Copier pour Eturnity**.
+
 ### Modifier plusieurs leads à la fois
 
 1. Dans **Leads**, cocher les lignes.
@@ -57,7 +70,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Planifier une tournée ou l’agenda
 
-1. **Tournée** : choisir la personne, le jour et le départ (Muri, Bulle ou autre adresse), cocher des leads sans rendez-vous ou coller des adresses. Dimension Work propose l’ordre et montre les trajets.
+1. **Tournée** : choisir la personne, le jour et le départ (Muri, Bulle ou autre adresse), cocher des leads sans rendez-vous ou coller des adresses. Halora Work propose l’ordre et montre les trajets.
 2. **Agenda** : les plages libres sont vertes, un clic planifie un lead ; les rendez-vous se déplacent par glisser.
 
 ### SMS de rappel pour demain
@@ -89,7 +102,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 - Nouvelles demandes du site web : après 15 minutes de travail sans appel, une notification à la personne responsable, après 2 heures à Chris.
 - Si un client réserve par le lien de rendez-vous, le lead passe à « Rendez-vous fixé » et tu reçois une notification. Le site ne propose pas les heures occupées dans Outlook, les absences et les jours fériés.
 - Après l’envoi d’une offre, des e-mails de relance attendent comme brouillon au jour 3, 10 et 21 dans la [Boîte d’envoi](kapitel:outbox).
-- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par Dimension Work. Pas à la main.
+- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par Halora Work. Pas à la main.
 
 ## Règles {#regeln}
 
@@ -101,7 +114,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Pourquoi ne puis-je pas tirer le statut sur « Offre envoyée » ?
 
-Dimension Work pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
+Halora Work pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
 
 ### La carte est grise.
 
@@ -109,12 +122,23 @@ La carte vient de swisstopo. Si elle est bloquée ou hors ligne, elle reste gris
 
 ### Comment enregistrer mes filtres ?
 
-Dimension Work mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
+Halora Work mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Saisir un contact** n’enregistre plus d’entrée vide, une nouvelle date de rappel convenue vaut aussi pour « Recontacter plus tard », et « Pas joint » n’avance plus un rappel convenu. Sans date de rendez-vous, la fenêtre indique ce qui manque. Un double-clic sur « Enregistrer » ne crée plus qu’une entrée.
+- 01.01.2027 : Qui transmet un lead via **Rendez-vous avec** transmet aussi les tâches ouvertes ; la nouvelle personne reçoit une cloche, l'historique nomme les deux. Si un client connu refait une demande, la personne du lead reçoit une cloche et la tâche **Nouvelle demande**. Un double-clic sur **Enregistrer** ne crée plus qu'un seul lead.
+- 01.01.2027 : une nouvelle demande d’un client dont le mandat est terminé devient un nouveau lead chez lui. Un même numéro avec un autre nom ou une autre adresse e-mail est une nouvelle personne.
+- 01.01.2027 : si un client redemande après « Pas intéressé », le lead est rouvert. Un lead a toujours une personne (« Rendez-vous avec » sans « – »).
+- 01.01.2027 : Dans le mandat Halora, **Bulle** est masqué dans la tournée et le choix de départ ; le rapport mensuel porte la société du mandat actif. Le SMS « pas atteint » et le **lien de rendez-vous** indiquent **Halora Energie AG** dans Halora ; le lien n'y existe que lorsque le site web a une page de rendez-vous. Les SMS de Halora arrivent avec l'expéditeur « Halora » et le numéro de Halora.
+- 31.12.2026 : Rendez-vous sur place complété : check-list qui réfléchit, consignes de sécurité et amiante, autorisation des photos, **Impossible**, travail sans réseau, clôture avec résultat et transmission au service interne.
+- 31.12.2026 : Mode sur place pour la tablette : tuile **Sur place** sous Apps et **Démarrer sur place** dans le dossier du lead, check-lists pour solaire, pompe à chaleur, climatisation et toiture avec photos obligatoires, enregistrement automatique.
+- 30.12.2026 : Portail client (visible seulement une fois activé) : la cliente voit son rendez-vous dans le portail et peut le confirmer ; c’est alors noté dans l’historique du lead. Si le rendez-vous ne lui convient pas, la personne qui se rend sur place reçoit la tâche « Termin verschieben (Kundenportal) » avec une notification. Le rendez-vous reste inscrit jusqu’à ce que tu le modifies dans le dossier du lead. La demande de la cliente est alors traitée et la tâche terminée.
+- 29.12.2026 : Pour les demandes issues du calculateur de halora.ch, les valeurs du client figurent dans la note du lead : installation, consommation, pompe à chaleur ou voiture électrique « en plus », et le résultat à titre indicatif. La consommation et le toit sont aussi enregistrés sur le bâtiment.
+- 29.12.2026 : Si un lead appartient à un grand projet, c’est indiqué en haut du dossier du lead avec **Ouvrir le grand projet**. Dans le mandat Halora, ces leads ne figurent plus sous « Appeler maintenant » : la prochaine étape est suivie dans le grand projet.
+- 29.12.2026 : La tâche « Premier contact sous 24 h » se termine d’elle-même dès que le premier appel, e-mail ou SMS est saisi. Après « pas atteint », le brouillon de SMS n’est créé que pour un numéro de portable, pas pour un numéro fixe suisse. Dans le mandat Halora, le bouton **Bulle** n’apparaît plus sous Site, et le SMS mentionne Halora Energie.
 - 27.12.2026 : Les leads sélectionnés peuvent être supprimés d’un coup en bas de la barre avec **Mettre à la corbeille**, avec confirmation et **Annuler**.
-- 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.
 - 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.
 - 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.
@@ -132,4 +156,4 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 - 03.11.2026: Planification dans un onglet (calendrier, tournée du jour, tournée) ; visite avec check-list, appareil photo et « Terminer · Commander l’offre ».
 - 02.11.2026: Vue de départ « À faire » avec chrono de 15 minutes, fiche du lead en pleine page, résultat d’appel avec rappel et brouillon de SMS, pipeline en six étapes, pilotage pour la direction, demandes du site web en direct.
 - 01.11.2026: Créer un lead directement depuis un e-mail de la boîte de réception.
-- 31.10.2026: Dimension Work répartit les nouveaux leads et offres selon Paramètres › Responsabilités.
+- 31.10.2026: Halora Work répartit les nouveaux leads et offres selon Paramètres › Responsabilités.

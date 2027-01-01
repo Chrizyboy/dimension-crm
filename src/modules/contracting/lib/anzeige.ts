@@ -1,5 +1,6 @@
 import { formatChf } from '@/lib/format'
 import type { Ansicht, Grossprojekt } from '../types'
+import { kwpMitQuelle } from './pipeline'
 
 type Ton = 'neutral' | 'marke' | 'info' | 'ok' | 'warnung' | 'kritisch'
 
@@ -45,6 +46,29 @@ export function groesse(g: Pick<Grossprojekt, 'schaetzung'>, waerme: string): st
   return [s.kwp ? `${zahl(s.kwp)} kWp` : null, s.waerme_kw ? `${zahl(s.waerme_kw)} kW ${waerme}` : null]
     .filter(Boolean)
     .join(' · ')
+}
+
+/**
+ * Leistung eines Projekts in Arbeit mit ihrer Herkunft: «439 kWp (auf den Verbrauch ausgelegt) · 90 kW Wärme».
+ * Überall in der Pipeline dieselbe Zahl; die Herkunft sagt, wie belastbar sie ist.
+ */
+export function leistungMitHerkunft(
+  g: Pick<Grossprojekt, 'vertrag_kwp' | 'rechnung' | 'schaetzung'> & Partial<Pick<Grossprojekt, 'eignung'>>,
+  t: (schluessel: string) => string,
+): string {
+  const { kwp, quelle } = kwpMitQuelle(g)
+  const w = g.schaetzung.waerme_kw
+  return [
+    kwp && quelle ? `${zahl(kwp)} kWp (${t(`grossprojekte.kwpQuelle.${quelle}`)})` : null,
+    w ? `${zahl(w)} kW ${t('grossprojekte.waerme')}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
+
+/** Wie ein Grossprojekt heisst: die Firma (Bauherrschaft), sonst der Titel des Fundes. */
+export function name(g: Pick<Grossprojekt, 'bauherr' | 'titel'>): string {
+  return g.bauherr?.trim() || g.titel
 }
 
 /** Gesamte geschätzte Investition (PV und Wärme) in Rappen, 0 wenn nichts geschätzt ist. */

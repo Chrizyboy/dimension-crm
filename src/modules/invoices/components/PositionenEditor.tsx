@@ -1,5 +1,5 @@
 import { Plus, Save, Trash2 } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -36,7 +36,14 @@ const zuPosition = (z: Zeile): Position => ({
 })
 
 /** Positionen und Summen; im Entwurf bearbeitbar (Text, Menge, Einheit, Preis, inkl./exkl. MWST). */
-export function PositionenEditor({ rechnung: r }: { rechnung: RechnungVoll }) {
+export function PositionenEditor({
+  rechnung: r,
+  onGeaendert,
+}: {
+  rechnung: RechnungVoll
+  /** Meldet ungespeicherte Änderungen, damit die Akte «Stellen» sperrt. */
+  onGeaendert?: (geaendert: boolean) => void
+}) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
   const offen = r.status === 'entwurf'
@@ -50,6 +57,10 @@ export function PositionenEditor({ rechnung: r }: { rechnung: RechnungVoll }) {
     offen &&
     (inkl !== r.inkl_mwst ||
       JSON.stringify(positionen) !== JSON.stringify(r.positionen.map((p) => zuPosition(zuZeile(p)))))
+  useEffect(() => {
+    onGeaendert?.(geaendert)
+  }, [geaendert, onGeaendert])
+  useEffect(() => () => onGeaendert?.(false), [onGeaendert])
   const aendern = (i: number, feld: keyof Zeile, wert: string) => {
     setZeilen(zeilen.map((z, j) => (j === i ? { ...z, [feld]: wert } : z)))
   }

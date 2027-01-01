@@ -83,15 +83,17 @@ function GebaeudeBox({ g }: { g: Grossprojekt }) {
 }
 
 /**
- * Projekt-Akte als ganze Seite für bewilligte Grossprojekte, gebaut für die Arbeit bis zum Vertrag: links Gebäude
- * und wer entscheidet, in der Mitte der nächste Schritt und der Verlauf, rechts Rechnung, Unterlagen und Youdera.
- * Oben die Stufen.
+ * Projekt-Akte als ganze Seite für bewilligte Grossprojekte, gebaut für die Arbeit bis zum Vertrag: oben die Stufen
+ * und gleich darunter der nächste Schritt, dann links Gebäude und wer entscheidet, in der Mitte der Verlauf, rechts
+ * Rechnung, Unterlagen und Youdera.
  */
 export function ProjektSeite({ g, onZurueck }: { g: Grossprojekt; onZurueck: () => void }) {
   const { t } = useTranslation()
   return (
     <div className="flex flex-col gap-4">
       <ProjektKopf g={g} onZurueck={onZurueck} />
+      {/* Der nächste Schritt steht zuoberst: Wer die Akte öffnet, sieht zuerst, was als Nächstes zu tun ist. */}
+      <SchrittBox key={`${g.naechster_schritt ?? ''}${g.naechster_schritt_am ?? ''}`} g={g} />
       <div className="grid items-start gap-4 lg:grid-cols-2 2xl:grid-cols-[20rem_minmax(0,1fr)_22rem]">
         <div className="flex min-w-0 flex-col gap-4">
           <GebaeudeBox g={g} />
@@ -107,7 +109,6 @@ export function ProjektSeite({ g, onZurueck }: { g: Grossprojekt; onZurueck: () 
           <Box titel={t('grossprojekte.eignung.titel')}>
             <Verkaufsblatt g={g} />
           </Box>
-          <SchrittBox key={`${g.naechster_schritt ?? ''}${g.naechster_schritt_am ?? ''}`} g={g} />
           <BesichtigungBox key={JSON.stringify(g.besichtigung)} g={g} />
           <VerlaufBox id={g.id} />
           <Box titel={t('grossprojekte.recherche.titel')}>
@@ -115,9 +116,10 @@ export function ProjektSeite({ g, onZurueck }: { g: Grossprojekt; onZurueck: () 
           </Box>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
-          <RechnerBox key={JSON.stringify(g.rechnung)} g={g} />
+          {/* Schlüssel mit Vorsatz: Sind Rechnung und Youdera beide leer, wären sie sonst gleich («{}»). */}
+          <RechnerBox key={`rechnung${JSON.stringify(g.rechnung)}`} g={g} />
           <UnterlagenBox g={g} />
-          <YouderaBox key={JSON.stringify(g.youdera)} g={g} />
+          <YouderaBox key={`youdera${JSON.stringify(g.youdera)}`} g={g} />
         </div>
       </div>
     </div>

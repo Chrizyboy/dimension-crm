@@ -88,6 +88,25 @@ Website (Worker «halora-website», src/lib/crm.ts) → Edge Function «website-
   `email`, `telefon`, `adresse`, `plz`, `ort`, `leistungen` (Solaranlage/Batterie/Wärmepumpe/Ladestation → Interesse,
   Weiteres in die Notiz), `kundenart` (Gewerbe → Gebäudeart gewerbe), `erreichbar`, `nachricht` (Kommentar des
   Kunden), `details`, `seite`, `dateien` (nur die Anzahl kommt in die Notiz). Zuordnung `_shared/halora_eingang.ts`.
+  Achtung: `firma` ist der Absender («Halora»), die Firma des Kunden steht in `firmenname` (oder `unternehmen`).
+- Werte des Rechners: Objekt `rechner` (nur Felder mit Wert). Übernommen werden nur Zahlen in sinnvollen Grenzen und
+  feste Auswahlwerte (`_shared/halora_rechner.ts`): `verbrauch_kwh` ans Gebäude (`objekte.verbrauch_kwh`),
+  `dachflaeche_m2`, `ertrag_kwh`, `egid`, `kwp`, `module`, `ertrag_kwh_pro_kwp` in `objekte.dach.website`; dazu als
+  lesbare Zeilen in der internen Notiz: Anlage, Verbrauch (`haushalt_kwh`, `waermepumpe` und `eauto` je `neu` =
+  «kommt dazu» oder `basis` = «schon im Verbrauch», `eauto_kwh`, `eauto_km`, `ladestationen`, `speicher_kwh`) und
+  Ergebnis als Richtwert (`investition_chf`, `netto_chf`, `amortisation_jahre`, `eigenverbrauch_pct`,
+  `strompreis_chf_kwh`, `preise_exkl_mwst`). Alle anderen Felder des Objekts werden heute übergangen.
+- Neubau (Energierechner, 30.12.2026): `neubau` (`true` oder «ja»), im Objekt `rechner` oder direkt in der Anfrage.
+  Der Lead entsteht normal, auch ohne Standort; «Neubau: ja» steht in der internen Notiz und als
+  `herkunft.neubau = 'ja'`.
+- Steht auf dem Dach schon eine Solaranlage, schickt das Offertformular `bestehende_anlage_weg` (`erweiterung` oder
+  `speicher`, alles andere wird verworfen): Der Lead entsteht normal, der Wunsch steht in der Notiz und als
+  `herkunft.bestehende_anlage`.
+- Einstiege «Kauf prüfen» und «Contracting prüfen» des Rechners für Betriebe: `grossprojekt` (true/false) und
+  `anliegen` (`kauf` oder `contracting`, alles andere wird verworfen) gehen als `herkunft.grossprojekt = 'ja'` und
+  `herkunft.anliegen` mit, `annahmen_version` (Stand der Rechner-Annahmen) als `herkunft.annahmen_version`. Bei
+  `grossprojekt` entsteht zum Lead ein Grossprojekt «zu prüfen» mit Glocke (`intern.gp_aus_anfrage`, Kennung
+  `web:H-…` als `quell_id`, wiederholbar). Gibt es zur Firma schon eines, hängt die Anfrage dort (Entscheid 0073).
 - Herkunft für die Werbe-Kontrolle (Entscheid 0069): Objekt `herkunft` mit `gclid`, `gbraid`, `wbraid`, `fbclid`,
   `utm_source`, `utm_medium`, `utm_campaign` (bei Google die Kampagnen-ID), `utm_term`, `utm_content` (Anzeigen-ID),
   `einstieg` (erste Seite), `referrer`. Nur gefüllte Felder, letzter Klick gewinnt, `gclid` unverändert. Flach im

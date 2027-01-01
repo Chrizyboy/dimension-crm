@@ -1,4 +1,4 @@
-import { FileSpreadsheet, FileUp, Tag } from 'lucide-react'
+import { CloudDownload, FileSpreadsheet, FileUp, Tag } from 'lucide-react'
 import { Suspense, lazy, useDeferredValue, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -52,7 +52,7 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
   const kategorien = useAuswahl('artikelkategorie')
   const [suche, setSuche] = useState('')
   const [kategorie, setKategorie] = useState<string[]>([])
-  const [importieren, setImportieren] = useState<'excel' | 'datei' | null>(null)
+  const [importieren, setImportieren] = useState<'excel' | 'datei' | 'eturnity' | null>(null)
   const [hinweis, setHinweis] = useState<PreisHinweis | null>(null)
   const regeln = usePreisRegeln()
   const importe = useImporte(darf)
@@ -107,12 +107,22 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
                     {t('preise.import.knopf')}
                   </Button>
                   <Button
+                    variant="ghost"
                     onClick={() => {
                       setImportieren('datei')
                     }}
                   >
                     <FileUp />
                     {t('preise.datei.knopf')}
+                  </Button>
+                  {/* Chris 30.12.2026: Artikel und Preise kommen aus der Eturnity-Bibliothek. */}
+                  <Button
+                    onClick={() => {
+                      setImportieren('eturnity')
+                    }}
+                  >
+                    <CloudDownload />
+                    {t('preise.eturnity.knopf')}
                   </Button>
                 </>
               ),
@@ -252,8 +262,9 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
             }}
           />
         )}
-        {importieren === 'datei' && (
+        {(importieren === 'datei' || importieren === 'eturnity') && (
           <PreisImportDialog
+            eturnity={importieren === 'eturnity'}
             onSchliessen={(fertig) => {
               setImportieren(null)
               if (fertig) onAdresse({ ansicht: 'aenderungen' })

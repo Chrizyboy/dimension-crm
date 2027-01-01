@@ -31,6 +31,7 @@ const LeadAkte = lazy(() => import('./LeadAkte'))
 const LeadDialog = lazy(() => import('./LeadDialog'))
 const ExcelImport = lazy(() => import('./ExcelImport'))
 const SmsListe = lazy(() => import('./SmsListe'))
+const VorOrtHeute = lazy(() => import('./VorOrtHeute'))
 
 export interface VerkaufProps {
   ansicht: VerkaufAnsicht
@@ -39,7 +40,15 @@ export interface VerkaufProps {
   neu: boolean
   /** Mail aus dem Posteingang, aus der ein Lead entstehen soll (?ausMail=…). */
   ausMail?: string | null
-  onAdresse: (a: { ansicht?: VerkaufAnsicht; lead?: string | null; neu?: boolean; ausMail?: string | null }) => void
+  /** Vor-Ort-Modus (?vorort=1): mit Lead die Checkliste, ohne Lead die Termine von heute. */
+  vorOrt?: boolean
+  onAdresse: (a: {
+    ansicht?: VerkaufAnsicht
+    lead?: string | null
+    neu?: boolean
+    ausMail?: string | null
+    vorOrt?: boolean
+  }) => void
 }
 
 /** Ansichten mit der gemeinsamen Filterleiste; Route, Tour und Kalender haben ihre eigene Auswahl. */
@@ -51,7 +60,7 @@ const MIT_FILTER = new Set<VerkaufAnsicht>(['pipeline', 'liste', 'regionen'])
  * ausgeblendet (`VERKAUF_ZUSAETZE`). Alle Ansichten arbeiten mit denselben Geschäften; ein Klick öffnet die
  * Lead-Akte als ganze Seite (?lead=…).
  */
-export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdresse }: VerkaufProps) {
+export default function Verkauf({ ansicht, leadId, neu, ausMail = null, vorOrt = false, onAdresse }: VerkaufProps) {
   const { t } = useTranslation()
   const geschaefte = useGeschaefte()
   // Personen, Quellen, Regionen bleiben gemerkt (je Person); die Suche beginnt jedes Mal leer.
@@ -132,7 +141,35 @@ export default function Verkauf({ ansicht, leadId, neu, ausMail = null, onAdress
             onSchliessen={() => {
               oeffne(null)
             }}
+            vorOrt={vorOrt}
+            onVorOrt={(an) => {
+              onAdresse({ lead: leadId, vorOrt: an })
+            }}
           />
+        </Suspense>
+      </div>
+    )
+  }
+
+  if (vorOrt) {
+    return (
+      <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
+        <Suspense fallback={<Skelett className="h-[32rem]" />}>
+          {geschaefte.isError ? (
+            <Fehlerzustand details={String(geschaefte.error)} onNochmal={() => void geschaefte.refetch()} />
+          ) : geschaefte.isPending ? (
+            <Skelett className="h-64" />
+          ) : (
+            <VorOrtHeute
+              geschaefte={daten}
+              onOeffnen={(id) => {
+                onAdresse({ lead: id, vorOrt: true })
+              }}
+              onZurueck={() => {
+                onAdresse({ vorOrt: false })
+              }}
+            />
+          )}
         </Suspense>
       </div>
     )

@@ -101,7 +101,11 @@ export async function verbinden(dienst: SocialVerbindung['dienst'], sprache: 'de
 }
 
 /** Festlegen, welches Konto eines Netzwerks deutsch bzw. französisch ist (nur Admins, prüft die Datenbank). */
-export async function zuordnen(netzwerk: 'facebook' | 'instagram' | 'linkedin', sprache: 'de' | 'fr', konto: string) {
+export async function zuordnen(
+  netzwerk: 'facebook' | 'instagram' | 'linkedin',
+  sprache: 'de' | 'fr' | 'halora',
+  konto: string,
+) {
   const { error } = await db().rpc('social_zuordnung_setzen', {
     p_netzwerk: netzwerk,
     p_sprache: sprache,

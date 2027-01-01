@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { adresse, groesse, inAnsicht, investition, kartenLink, punkteStufe, zahl } from './anzeige'
+import {
+  adresse,
+  groesse,
+  inAnsicht,
+  investition,
+  kartenLink,
+  leistungMitHerkunft,
+  name,
+  punkteStufe,
+  zahl,
+} from './anzeige'
 
 describe('Anzeige Grossprojekte', () => {
   it('stuft Punkte ein, Ausgeschlossene immer «aus»', () => {
@@ -7,6 +17,16 @@ describe('Anzeige Grossprojekte', () => {
     expect(punkteStufe({ punkte: 55, ausschluss: null })).toBe('gut')
     expect(punkteStufe({ punkte: 49, ausschluss: null })).toBe('klein')
     expect(punkteStufe({ punkte: 90, ausschluss: 'efh' })).toBe('aus')
+  })
+
+  it('nennt bei der Leistung, woher die Zahl kommt, und zeigt die Firma vor dem Titel des Fundes', () => {
+    const t = (k: string) => k.split('.').pop() ?? k
+    const g = { vertrag_kwp: null, rechnung: {}, schaetzung: { kwp: 687, waerme_kw: 90 } }
+    expect(leistungMitHerkunft(g, t)).toBe('687 kWp (schaetzung) · 90 kW waerme')
+    expect(leistungMitHerkunft({ ...g, eignung: { kwp_empfohlen: 439 } }, t)).toBe('439 kWp (eignung) · 90 kW waerme')
+    expect(leistungMitHerkunft({ vertrag_kwp: null, rechnung: {}, schaetzung: {} }, t)).toBe('')
+    expect(name({ bauherr: ' Muster Industrie AG ', titel: 'Hallendach Wohlen' })).toBe('Muster Industrie AG')
+    expect(name({ bauherr: null, titel: 'Hallendach Wohlen' })).toBe('Hallendach Wohlen')
   })
 
   it('zeigt Grösse, Investition und Adresse', () => {

@@ -68,7 +68,20 @@ export function AufgabeZeile({
     try {
       if (an) await erledige(a.id)
       else await oeffneWieder(a.id)
-      if (an) melde('ok', { de: 'Erledigt', fr: 'Terminée' })
+      // Mit «Rückgängig» (Prüfung 1.1.2027, TEAM-46): ein falscher Haken lässt sich sofort zurücknehmen. Nicht bei
+      // Wiederholungen, dort hat die Datenbank schon die nächste angelegt.
+      if (an && a.wiederholung) melde('ok', { de: 'Erledigt', fr: 'Terminée' })
+      else if (an)
+        melde(
+          'ok',
+          { de: 'Erledigt', fr: 'Terminée' },
+          {
+            aktion: {
+              text: { de: 'Rückgängig', fr: 'Annuler' },
+              ausfuehren: () => void haken(false),
+            },
+          },
+        )
     } catch (f) {
       meldeFehler(f, 'aufgaben')
     }

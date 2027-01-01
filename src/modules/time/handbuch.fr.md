@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -21,7 +21,7 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 1. Ouvrir l’onglet **Mon temps**.
 2. Dans la **Pointeuse** (aussi en haut à côté de la cloche), choisir pour quoi (par défaut **Bureau**) et cliquer **Arrivée**.
 3. Pour la pause, cliquer **Pause**, puis **Reprendre le travail**. Pendant la pause, « Pause 0:12 » s’affiche en orange en haut.
-4. Le soir, cliquer **Départ**. Dimension Work calcule les pauses lui-même, elles figurent avec l’heure dans la liste.
+4. Le soir, cliquer **Départ**. Halora Work calcule les pauses lui-même, elles figurent avec l’heure dans la liste.
 5. Le montage pointe chantier et service comme avant dans « Chantier & rapports » ; le temps apparaît aussi ici.
 
 ### Ajouter un temps oublié
@@ -104,6 +104,9 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Qui voit tous les temps grâce au droit « Personnel » (p. ex. pour les salaires) peut seulement les consulter et les marquer comme contrôlés. Rattraper, modifier, valider et fixer le report : seulement la direction du temps. Si la direction du temps valide sa propre demande ou une demande qui rendrait le compte de vacances négatif, Halora Work demande d’abord confirmation (**Valider quand même**).
+- 01.01.2027 : La saisie du temps refuse désormais les temps impossibles : pause plus longue que le temps, plus de 14 heures d’affilée, dans le futur, avant le début de la saisie ou qui chevauchent un autre de tes temps. Démarrer un nouveau temps termine celui en cours exactement au nouveau début. La vignette de la semaine du Nouvel An compte toute la semaine, les jours fériés sont en français, les semaines calendaires sont justes au changement d’année. Dans la demande de vacances, la ligne « ensuite … jours de vacances restants » est en rouge si le compte de vacances devient négatif. **Mettre à la corbeille** demande confirmation puis propose **Annuler**.
+- 01.01.2027 : Pendant la semaine du Nouvel An, la saisie du temps affiche la nouvelle année dès le 1er janvier (compte de vacances et liste des absences). Jusqu’ici elle restait sur l’ancienne année jusqu’au premier lundi ; une demande pour la nouvelle année n’apparaissait alors pas dans la liste.
 - 02.12.2026 : **Ajouter un temps** se fait avec des boutons (Aujourd’hui/Hier, pause, pour quoi). La semaine montre par jour **Arrivée – Départ** et **Pause** ; les temps ajoutés après coup ou modifiés portent « ajouté après coup » ou « modifié », sous **Pointé** figurent quand, par qui et l’heure d’avant.
 - 02.12.2026 : le planning montre aussi les interventions provisoires de la planification des chantiers (traitillé, « provisoire »). Nouveau **Saisie du temps dès** par personne et absence **École professionnelle**.
 - 02.12.2026 : pointeuse avec **Arrivée**, **Pause**, **Reprendre le travail** et **Départ** ; pauses avec l’heure, indication **Pause manquante** selon la loi sur le travail. Nouvel onglet **Planning** : semaine de l’équipe avec projets, service, bureau/dépôt, absences et jours fériés, planifier d’un clic.

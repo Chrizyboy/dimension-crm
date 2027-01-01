@@ -1,0 +1,239 @@
+// Kundenportal «Mein Halora» (Entscheid 0074): prüft die Anfragen des Portal-Servers an die Edge Function «portal»,
+// bevor etwas die Datenbank erreicht, und baut die Mail mit dem Anmeldecode. Reine Funktionen, darum hier testbar.
+
+import { terminAnfrage, type TerminAnfrage } from './portal_termin.ts'
+import { uploadAnfrage, type UploadAnfrage } from './portal_upload.ts'
+import { vertragAnfrage, type VertragAnfrage } from './portal_vertrag.ts'
+import { wahlAnfrage, type WahlAnfrage } from './portal_wahl.ts'
+import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
+
+/** Was das Portal will. */
+export type PortalAnfrage =
+  | { art: 'code'; email: string }
+  | { art: 'anmelden'; email: string; code: string }
+  | { art: 'sicht'; token: string }
+  | { art: 'abmelden'; token: string }
+  | { art: 'abmelden_alle'; token: string }
+  | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
+  | { art: 'dokument'; token: string; fassung: string }
+  | { art: 'beleg'; token: string; fassung: string }
+  | {
+      art: 'unterschrift_code'
+      token: string
+      fassung: string
+      zustimmung: boolean
+      berechtigung: boolean
+      zeichnung: Zeichnung | null
+    }
+  | { art: 'unterschreiben'; token: string; fassung: string; code: string }
+  | {
+      art: 'anliegen'
+      token: string
+      id: string
+      was: AnliegenArt
+      text: string
+      objekt: string | null
+      fassung: string | null
+    }
+  | UploadAnfrage
+  | TerminAnfrage
+  | WahlAnfrage
+  | VertragAnfrage
+  | { art: 'fehler'; fehler: string }
+
+/** Was eine Kundin im Portal melden kann. Die Datenbank kennt dieselben Arten (portal_anliegen). */
+export const ANLIEGEN_ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel'] as const
+export type AnliegenArt = (typeof ANLIEGEN_ARTEN)[number]
+/** Längste Meldung aus dem Portal. Die Datenbank liesse mehr zu; so bleibt die Anfrage klein. */
+export const ANLIEGEN_MAX = 2000
+
+const MAIL = /^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s.]{2,}$/
+const TOKEN = /^[A-Za-z0-9_-]{40,64}$/
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
+
+/** Liest und prüft den Körper. Unbekanntes wird abgewiesen, nie weitergereicht. */
+export function portalAnfrage(k: unknown): PortalAnfrage {
+  const o = (k && typeof k === 'object' ? k : {}) as Record<string, unknown>
+  const text = (w: unknown) => (typeof w === 'string' ? w.trim() : '')
+  if (o.aktion === 'code' || o.aktion === 'anmelden') {
+    const email = text(o.email).toLowerCase()
+    if (email.length > 254 || !MAIL.test(email)) return { art: 'fehler', fehler: 'email' }
+    if (o.aktion === 'code') return { art: 'code', email }
+    // Leerschläge und Bindestriche beim Abtippen sind erlaubt, es zählen nur die sechs Ziffern.
+    const code = text(o.code).replace(/[\s-]/g, '')
+    if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
+    return { art: 'anmelden', email, code }
+  }
+  if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'abmelden_alle') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    return { art: o.aktion, token }
+  }
+  if (o.aktion === 'sprache') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    if (o.sprache !== 'de' && o.sprache !== 'fr') return { art: 'fehler', fehler: 'sprache' }
+    return { art: 'sprache', token, sprache: o.sprache }
+  }
+  if (
+    o.aktion === 'dokument' ||
+    o.aktion === 'beleg' ||
+    o.aktion === 'unterschrift_code' ||
+    o.aktion === 'unterschreiben'
+  ) {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    const fassung = text(o.fassung).toLowerCase()
+    if (!UUID.test(fassung)) return { art: 'fehler', fehler: 'dokument' }
+    if (o.aktion === 'dokument') return { art: 'dokument', token, fassung }
+    if (o.aktion === 'beleg') return { art: 'beleg', token, fassung }
+    if (o.aktion === 'unterschrift_code') {
+      // Nur ein echtes «true» zählt als Häkchen, kein Text und keine Zahl.
+      return {
+        art: 'unterschrift_code',
+        token,
+        fassung,
+        zustimmung: o.zustimmung === true,
+        berechtigung: o.berechtigung === true,
+        // Die Unterschrift von Hand: nur Striche. Ob sie verlangt ist, entscheidet die Datenbank.
+        zeichnung: leseZeichnung(o.zeichnung),
+      }
+    }
+    const code = text(o.code).replace(/[\s-]/g, '')
+    if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
+    return { art: 'unterschreiben', token, fassung, code }
+  }
+  if (o.aktion === 'anliegen') {
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    // Die ID kommt vom Gerät: dieselbe Meldung zweimal gesendet bleibt ein Vorgang.
+    const id = text(o.id).toLowerCase()
+    if (!UUID.test(id)) return { art: 'fehler', fehler: 'anliegen' }
+    const was = ANLIEGEN_ARTEN.find((a) => a === o.was)
+    if (!was) return { art: 'fehler', fehler: 'art' }
+    const inhalt = text(o.text)
+    if (inhalt.length < 2 || inhalt.length > ANLIEGEN_MAX) return { art: 'fehler', fehler: 'text' }
+    const wahl = (w: unknown): string | null | false => {
+      if (w === undefined || w === null || w === '') return null
+      const s = text(w).toLowerCase()
+      return UUID.test(s) ? s : false
+    }
+    const objekt = wahl(o.objekt)
+    const fassung = wahl(o.fassung)
+    if (objekt === false) return { art: 'fehler', fehler: 'objekt' }
+    if (fassung === false) return { art: 'fehler', fehler: 'dokument' }
+    return { art: 'anliegen', token, id, was, text: inhalt, objekt, fassung }
+  }
+  if (o.aktion === 'upload_beginnen' || o.aktion === 'upload_abschliessen') return uploadAnfrage(o)
+  if (o.aktion === 'termin_bestaetigen' || o.aktion === 'termin_verschieben') return terminAnfrage(o)
+  if (o.aktion === 'offerte_wunsch' || o.aktion === 'vertrag_vorbereiten') return wahlAnfrage(o)
+  if (o.aktion === 'vertrag_freigeben' || o.aktion === 'vertrag_unterschrieben') return vertragAnfrage(o)
+  return { art: 'fehler', fehler: 'aktion' }
+}
+
+/** Antwort der Datenbank auf «Code anfordern» (portal_code_anfordern). */
+export interface CodeAuftrag {
+  senden: boolean
+  an?: string
+  code?: string
+  sprache?: string
+  name?: string
+  absender?: string
+  gueltig_min?: number
+}
+
+const TEXTE = {
+  de: {
+    betreff: (a: string) => `Ihr Code für «Mein ${a}»`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: 'Mit diesem Code melden Sie sich an:',
+    gueltig: (m: number) => `Der Code gilt ${m} Minuten und nur einmal.`,
+    fuss: 'Haben Sie keinen Code angefordert? Dann müssen Sie nichts tun. Ohne den Code kann sich niemand anmelden. Wir fragen Sie nie am Telefon nach diesem Code.',
+  },
+  fr: {
+    betreff: (a: string) => `Votre code pour « Mein ${a} »`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: 'Connectez-vous avec ce code :',
+    gueltig: (m: number) => `Le code est valable ${m} minutes et une seule fois.`,
+    fuss: 'Vous n’avez pas demandé de code ? Vous n’avez rien à faire. Sans ce code, personne ne peut se connecter. Nous ne vous demandons jamais ce code par téléphone.',
+  },
+}
+
+/** Fremde Texte (Name aus dem CRM) für HTML entschärfen. */
+function sicher(s: string): string {
+  return s.replace(/[&<>"']/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[z] ?? z)
+}
+
+/**
+ * Baut die Mail mit dem Anmeldecode. Bewusst ohne Link: wer den Code will, tippt ihn im offenen Portal ein. So
+ * lernt niemand, in einer Mail von «Halora» auf einen Link zu klicken und sich dort anzumelden.
+ */
+export function baueCodeMail(a: CodeAuftrag): { an: string; betreff: string; html: string } | null {
+  if (!a.senden || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
+  return codeMail(a, TEXTE[a.sprache === 'fr' ? 'fr' : 'de'])
+}
+
+/** Antwort der Datenbank auf «Bestätigungscode anfordern» (portal_unterschrift_code). */
+export interface UnterschriftAuftrag extends CodeAuftrag {
+  grund?: string
+  kanal?: 'sms' | 'mail'
+  an_kurz?: string
+  nummer?: string
+  text?: string
+  sms_absender?: string
+}
+
+const TEXTE_UNTERSCHRIFT = {
+  de: {
+    betreff: (a: string) => `Ihr Bestätigungscode für den Werkvertrag bei ${a}`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: 'Mit diesem Code schliessen Sie Ihren Werkvertrag verbindlich ab:',
+    gueltig: (m: number) => `Der Code gilt ${m} Minuten, nur einmal und nur für diese Fassung des Vertrags.`,
+    fuss: 'Haben Sie keinen Code angefordert? Dann müssen Sie nichts tun, ohne den Code wird nichts abgeschlossen. Wir fragen Sie nie am Telefon nach diesem Code.',
+  },
+  fr: {
+    betreff: (a: string) => `Votre code de confirmation pour le contrat chez ${a}`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: 'Avec ce code, vous concluez votre contrat d’entreprise de manière ferme :',
+    gueltig: (m: number) =>
+      `Le code est valable ${m} minutes, une seule fois et uniquement pour cette version du contrat.`,
+    fuss: 'Vous n’avez pas demandé de code ? Vous n’avez rien à faire, rien n’est conclu sans ce code. Nous ne vous demandons jamais ce code par téléphone.',
+  },
+}
+
+/** Mail mit dem Bestätigungscode für die Unterschrift (wenn der Kanal «mail» eingestellt ist). Ohne Link. */
+export function baueUnterschriftMail(a: UnterschriftAuftrag): { an: string; betreff: string; html: string } | null {
+  if (!a.senden || a.kanal !== 'mail' || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
+  return codeMail(a, TEXTE_UNTERSCHRIFT[a.sprache === 'fr' ? 'fr' : 'de'])
+}
+
+/** SMS mit dem Bestätigungscode: Nummer, Text und Absender kommen fertig aus der Datenbank. */
+export function baueUnterschriftSms(a: UnterschriftAuftrag): { an: string; text: string; absender: string } | null {
+  if (!a.senden || a.kanal !== 'sms' || !a.an || !a.code || !a.text) return null
+  if (!/^\+417[5-9]\d{7}$/.test(a.an) || !a.text.includes(a.code)) return null
+  return { an: a.an, text: a.text.slice(0, 300), absender: a.sms_absender || 'Halora' }
+}
+
+type CodeTexte = (typeof TEXTE)['de']
+
+/** Gemeinsames Gerüst der Mails mit einem Code. */
+function codeMail(a: CodeAuftrag, t: CodeTexte): { an: string; betreff: string; html: string } {
+  const absender = sicher(a.absender || 'Halora Energie')
+  const marke = absender.split(' ')[0] ?? absender
+  const zahl = a.code ?? ''
+  const code = `${zahl.slice(0, 3)} ${zahl.slice(3)}`
+  return {
+    an: a.an ?? '',
+    betreff: t.betreff(marke),
+    html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">
+<tr><td style="padding:28px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f">
+<p style="font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 16px 0">${absender}</p>
+<p style="font-size:16px;margin:0 0 8px 0">${t.hallo(sicher(a.name || ''))}</p>
+<p style="font-size:16px;margin:0 0 8px 0">${t.text}</p>
+<p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:14px 0;padding:14px 0;text-align:center;background:#fdf3dc;border-radius:12px">${code}</p>
+<p style="font-size:14px;color:#4b4b52;margin:8px 0 0 0">${t.gueltig(a.gueltig_min ?? 10)}</p>
+<p style="font-size:13px;color:#4b4b52;margin:24px 0 28px 0">${t.fuss}</p>
+</td></tr></table></td></tr></table>`,
+  }
+}

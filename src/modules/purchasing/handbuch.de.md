@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2027-01-01
 rollen: projektleitung, innendienst, geschaeftsleitung
 ---
 
@@ -23,7 +23,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 1. Reiter **Materialplan**, Projekt wählen. Der Materialplan zeigt je Baustelle die Deckung in Prozent und «bestellen bis».
 2. **Vorschlagen** übernimmt die Liste aus der Kalkulation oder der Offerte. Zeilen anpassen oder ergänzen.
-3. Je Zeile zeigt Dimension Work, was **Da**, **Unterwegs** oder **Fehlt** ist.
+3. Je Zeile zeigt Halora Work, was **Da**, **Unterwegs** oder **Fehlt** ist.
 
 ### Bestellen
 
@@ -48,13 +48,13 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 
 ### Lieferantenrechnung prüfen
 
-1. Nach der Lieferung in der Bestellung, Abschnitt **Lieferantenrechnung**: Dimension Work schlägt passende Rechnungen aus AbaNinja vor, mit dem erwarteten Betrag.
+1. Nach der Lieferung in der Bestellung, Abschnitt **Lieferantenrechnung**: Halora Work schlägt passende Rechnungen aus AbaNinja vor, mit dem erwarteten Betrag.
 2. Rechnung wählen, **Als geprüft markieren**. Weicht sie deutlich ab (mehr als CHF 50 oder 1 %), braucht es eine Notiz (z. B. Fracht). Die Rechnung gilt dann auch in den Finanzen als geprüft.
 
 ### Material für einen Auftrag reservieren
 
 1. In der Materialliste des Auftrags **Zeile**, Artikel suchen und wählen.
-2. Dimension Work zeigt, was im Lager frei ist, mit Lagerplatz und EKP.
+2. Halora Work zeigt, was im Lager frei ist, mit Lagerplatz und EKP.
 3. Bei **Aus dem Lager reservieren** die Menge eintragen (vorgeschlagen ist, was frei ist), **Speichern**. Reserviert wird im Lager Bulle. Fällt das Lager danach unter den Mindestbestand, steht eine Warnung.
 4. Bei bestehenden Zeilen geht es über das Menü der Zeile: **… aus dem Lager reservieren** oder **Reservierung aufheben**.
 
@@ -63,7 +63,7 @@ Startansicht des Einkaufs. Oben die Kopfzahlen (zu bestellen, wartet auf Freigab
 1. In der Materialliste **Ausbuchen**: Liste nach Lagerplatz mit Artikelnummer, **Lagerbestand** und Menge je Position (vorgeschlagen). Die Spalte **Im Lager frei** in der Materialliste zeigt schon vorher, was da ist.
 2. Menge anpassen, wenn weniger gebraucht wurde (der Rest bleibt im Lager), auf Wunsch **Drucken**: die Stückliste zeigt Lagerbestand, Entnahme, was danach bleiben muss, und ein Feld «Gezählt».
 3. Stimmt der Bestand nicht: Symbol **Bestand anpassen** neben der Zeile, gezählte Menge eintragen, **Speichern** (gebucht wird nur die Abweichung).
-4. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, Dimension Work bucht die Entnahme (Minus).
+4. **… Positionen ausbuchen**: die Reservierung gilt als geliefert, Halora Work bucht die Entnahme (Minus).
 
 ### Artikel einräumen
 
@@ -87,8 +87,8 @@ Was im alten Lager gezählt wurde, steht im Reiter **Altes Lager** auf der Seite
 ### Lagertabelle importieren
 
 1. **Lager** (Seitenleiste), **Import**.
-2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest Dimension Work auch.
-3. Dimension Work zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
+2. Excel mit dem Blatt **Artikel** wählen (Bereich, Artikel, Platz, Menge, Einheit, EKP), z. B. die ausgefüllte Inventur-Zählliste. Blätter **Bewegungen** und **Reservierungen** liest Halora Work auch.
+3. Halora Work zeigt zuerst, was neu ist, was gebucht wird und welche Zeilen nicht passen (z. B. unbekannter Auftrag). **Übernehmen**.
 
 ### Ohne Auftrag buchen
 
@@ -115,14 +115,14 @@ Was im alten Lager gezählt wurde, steht im Reiter **Altes Lager** auf der Seite
 
 ## Läuft automatisch {#automatisch}
 
-- Mit «Bestellt» und dem Wareneingang setzt Dimension Work den Material-Stand im Projekt-Fahrplan.
+- Mit «Bestellt» und dem Wareneingang setzt Halora Work den Material-Stand im Projekt-Fahrplan.
 - Der Bestand ändert sich nur über Wareneingang und Lagerbuchungen, nie direkt.
 - Stündlich eine Glocke, wenn eine Auftragsbestätigung ausbleibt, eine Montage in Gefahr ist oder «bestellen bis» erreicht ist.
 
 ## Regeln {#regeln}
 
 - Bestellungen, Einkaufspreise, EKP, Lagerwert und der Import nur mit Recht **Preise**.
-- Berechnet wird immer in Dimension Work: Bestand = Inventur + Bewegungen, Frei = Bestand − Reserviert, Lagerwert = Bestand × EKP.
+- Berechnet wird immer in Halora Work: Bestand = Inventur + Bewegungen, Frei = Bestand − Reserviert, Lagerwert = Bestand × EKP.
 - Die Bestell-Mail geht nur für freigegebene Bestellungen.
 - Über der Freigabegrenze (Standard CHF 5'000) geben nur die eingestellten Personen frei. Grenze und Personen ändert nur die Administration.
 
@@ -138,14 +138,17 @@ Artikel anklicken, **Bestand prüfen**, gezählte Menge eingeben, **Bestätigen*
 
 ### Ich importiere die Lagertabelle ein zweites Mal.
 
-Das geht. Artikel, Bereich und Platz werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** in Dimension Work.
+Das geht. Artikel, Bereich und Platz werden nachgeführt, Bewegungen und Reservierungen nicht doppelt gebucht. Die Inventur-Menge zählt nur beim ersten Mal; danach zählt die **Inventur** in Halora Work.
 
 ### Wo steht der Auftrag in der Tabelle?
 
-Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Dimension Work. Ohne passendes Projekt wird die Reservierung übersprungen.
+Spalte **Auftrag** in Bewegungen und Reservierungen ist die Projektnummer in Halora Work. Ohne passendes Projekt wird die Reservierung übersprungen.
 
 ## Neu {#neu}
 
+- 01.01.2027: Im Mandat Halora gibt es kein Lager Bulle mehr: Texte sagen nur noch **Lager**, das Zwischenlager heisst **Zwischenlager Sprinter Logistik Muri**. Etiketten und Bestellungen tragen die Firma des aktiven Mandats. Dimension bleibt unverändert.
+- 01.01.2027: Im Mandat Halora gibt es nur das Zwischenlager Sprinter Logistik in Muri. Lager Bulle gehört zu Dimension Solaire.
+- 30.12.2026: Die Seite **Lager** hat keinen Eintrag mehr in der Seitenleiste: Das Lager Bulle gibt es nicht mehr, Material geht direkt auf die Baustelle. Greiferzettel aus Offerte und Auftrag öffnen sie weiterhin, die Daten bleiben erhalten.
 - 09.12.2026: Das Lager ist nur noch über **Lager** in der Seitenleiste erreichbar; der Reiter **Lager** unter Einkauf & Material ist weg (alte Links führen auf die Seite **Lager**). Inventur, Nachbestellen, Import und Altes Lager stehen dort.
 - 09.12.2026: Neues Register **Artikel** auf der Seite **Lager**: der Artikelstamm, jeder Artikel einmal, Preisliste und Lager zusammen (Artikel-Nr., Bezeichnung, Lieferant, Platz, Bestand, Mindest, EK, VK). Filter **Im Lager**, **Nur Preisliste**, **Ohne Preis**. Gleiche Ware von verschiedenen Lieferanten ist **ein** Artikel: die anderen Nummern (z. B. K2, Solarstand) stehen grau unter der Artikel-Nr. und finden den Artikel in der Suche und auf dem Greiferzettel. Klick öffnet die Artikel-Akte, ohne Bestand den Artikel in den Preisen. Ohne geschätzten EKP gilt der EK der Preisliste. Klick auf ein Fach im 3D-Bild (Regal R, Kabelwand, Schienen) zeigt daneben, was darin liegt. Die Kabelwand heisst **R3** (A rot, B grüngelb, C schwarz).
 - 08.12.2026: **Greiferzettel** in zwei Teilen: **Aus dem Lager** (Platz, Menge zum Greifen, im Lager) und **Zu bestellen**. **Drucken** steht oben. **N auf die Bestellliste** setzt alles zu Bestellende auf das neue Register **Bestellliste** (nach Auftrag, abhaken **Bestellt** und **Eingetroffen**); auf dem Zettel hakt man **Eingetroffen** ab. Zurück vom Greiferzettel führt einen Schritt zurück, nicht ins Lager. Neue Regel: Zeigt der Bestand **10 oder weniger**, kurz zählen und **Bestätigen**; stimmt die Zahl nicht, wird der Bestand gleich angepasst. Danach fragt der Zettel **Nachbestellen?** (**Auf die Bestellliste**), entscheiden tut der Mitarbeiter.

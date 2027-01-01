@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-09
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
 # Ausgangskorb
 
-Alles, was Dimension Work per Mail, SMS oder Brief nach aussen schicken will, wartet hier: Offerten, Werkverträge, Bestellungen, Mahnungen, Serien-Mails, Antworten aus dem Posteingang. Erst nach deiner Freigabe geht es raus. So verlässt nichts die Firma, das kein Mensch gesehen hat.
+Alles, was Halora Work per Mail, SMS oder Brief nach aussen schicken will, wartet hier: Offerten, Werkverträge, Bestellungen, Mahnungen, Serien-Mails, Antworten aus dem Posteingang. Erst nach deiner Freigabe geht es raus. So verlässt nichts die Firma, das kein Mensch gesehen hat.
 
 ## Wer arbeitet hier {#wer}
 
@@ -84,6 +84,7 @@ Ja, Mails gehen aus deinem eigenen Postfach und stehen dort unter «Gesendete El
 
 ## Neu {#neu}
 
+- 01.01.2027: Steht in der Prüfung ein roter Fehler, sind **Freigeben** und **Später** gesperrt und der Grund steht darüber; fehlt Microsoft, heisst der Knopf **Aus meinem Outlook senden** (Absender und Name in der Signatur werden deine). **Später senden** nimmt keine vergangene Zeit an, die Adresse unter **Kopie an** wird geprüft, die Übersicht von Mein Tag geht nur an dich. Im Mail-Fenster (Rechnung, Offerte, Werkvertrag …) steht oben, wenn dein Outlook nicht verbunden ist; nach **Senden** meldet es ehrlich, wenn die Mail unter **Fehler** liegt.
 - 09.12.2026: Am Handy passt der Ausgangskorb jetzt in die Breite: Ordner oben, Liste darunter.
 - 27.11.2026: Der Ausgangskorb hat keinen Eintrag mehr in der Seitenleiste: der runde Knopf **Ausgangskorb** oben neben der Glocke zeigt, was auf dich wartet.
 - 27.11.2026: Serien sind ausgeblendet, jede Nachricht steht einzeln. Bei Briefen gibt es kein **Unterschrieben zurück** mehr (nie so besprochen).

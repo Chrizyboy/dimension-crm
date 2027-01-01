@@ -108,6 +108,8 @@ export function SchrittDialog({
                 <Input
                   id="schritt-datum"
                   type="date"
+                  min="2000-01-01"
+                  max={new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })}
                   value={w.datum}
                   onChange={(e) => {
                     setW({ ...w, datum: e.target.value })

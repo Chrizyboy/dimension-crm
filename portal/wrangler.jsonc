@@ -1,0 +1,15 @@
+// Kundenportal «Mein Halora» als Cloudflare Worker mit den Dateien aus oeffentlich/.
+// Hier stehen KEINE Geheimnisse. PORTAL_SCHLUESSEL wird mit «wrangler secret put» gesetzt, siehe README.md.
+{
+  "name": "mein-halora",
+  "main": "server/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Der Werkvertrag entsteht mit dem Code des CRM (src/…); dort heissen Importe «@/…».
+  "alias": { "@": "../src" },
+  // Jede Antwort läuft durch den Worker, damit auch die Dateien die Sicherheits-Köpfe bekommen.
+  "assets": { "directory": "./oeffentlich", "binding": "ASSETS", "run_worker_first": true },
+  "vars": {
+    // Adresse der Edge Function «portal» in Supabase (kein Geheimnis).
+    "PORTAL_EDGE_URL": "https://iklwyrbktotucwewkxlj.supabase.co/functions/v1/portal",
+  },
+}

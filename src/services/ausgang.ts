@@ -35,3 +35,10 @@ export async function mailVorbereiten(entwurf: MailEntwurf, freigeben: boolean):
   if (error) throw error
   return data
 }
+
+/** Stand eines Eintrags im Ausgangskorb («gesendet», «fehler», «freigegeben» …), null wenn nicht lesbar. */
+export async function ausgangStand(id: string): Promise<string | null> {
+  if (!supabase) return null
+  const { data } = await supabase.from('ausgangskorb').select('status').eq('id', id).maybeSingle()
+  return data?.status ?? null
+}

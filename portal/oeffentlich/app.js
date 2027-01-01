@@ -1,0 +1,220 @@
+// Einstieg der Oberfläche «Mein Halora»: lädt, was die Person sehen darf, und zeigt die gewählte Seite.
+// Die Seite rechnet nichts selbst aus. Stand, Sätze und Rechte kommen fertig aus der Datenbank (portal_sicht).
+
+import { zeigeAnmelden } from './anmelden.js'
+import { ruf } from './api.js'
+import { adresse, anrede, h, zeichen } from './bausteine.js'
+import { zeigeHilfe } from './hilfe.js'
+import { zeigeOfferte } from './offerte.js'
+import { zeigeStart } from './start.js'
+import { texte } from './texte.js'
+import { zeigeUnterlagen } from './unterlagen.js'
+import { zeigeVertrag } from './vertrag.js'
+import { zeigeZugang } from './zugang.js'
+
+const REITER = [
+  ['start', 'haus'],
+  // Nur solange es zu einer Offerte etwas zu wählen gibt.
+  ['offerte', 'regler'],
+  ['unterlagen', 'ordner'],
+  ['hilfe', 'hilfe'],
+]
+const SEITEN = {
+  start: zeigeStart,
+  offerte: zeigeOfferte,
+  unterlagen: zeigeUnterlagen,
+  vertrag: zeigeVertrag,
+  hilfe: zeigeHilfe,
+  zugang: zeigeZugang,
+}
+/** Unterseiten gehören zu einem Reiter, der dabei markiert bleibt. */
+const GEHOERT_ZU = { vertrag: 'unterlagen', zugang: 'hilfe' }
+
+/** Sprache vor der Anmeldung: gemerkte Wahl, sonst die Sprache des Browsers. Danach gilt die Sprache der Person. */
+function startSprache() {
+  let gemerkt = ''
+  try {
+    gemerkt = localStorage.getItem('mh_sprache') ?? ''
+  } catch {
+    // Ohne Speicher (privater Modus) gilt einfach die Sprache des Browsers.
+  }
+  if (gemerkt === 'de' || gemerkt === 'fr') return gemerkt
+  return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'de'
+}
+
+const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '', geladen: 0 }
+/** Nach so vielen Millisekunden holt ein Seitenwechsel den Stand neu (zweites Gerät, Antwort von Halora). */
+const FRISCH_MS = 30_000
+const el = (id) => document.getElementById(id)
+
+/** Was eine Seite vom Rahmen braucht. */
+const ctx = {
+  get t() {
+    return texte(zustand.sprache)
+  },
+  get sprache() {
+    return zustand.sprache
+  },
+  get sicht() {
+    return zustand.sicht
+  },
+  /** Holt den Stand neu aus der Datenbank und zeichnet die Seite neu. */
+  neuLaden: async () => {
+    await lade()
+    zeichne()
+  },
+  /** Der Stand hat sich geändert, während eine andere Seite offen ist: der nächste Seitenwechsel lädt neu. */
+  veraltet: () => {
+    zustand.geladen = 0
+  },
+  /** Die Datenbank kennt die Sitzung nicht mehr: zurück zur Anmeldung, mit einem Satz dazu. */
+  abgelaufen: () => {
+    zustand.sicht = null
+    zustand.hinweis = texte(zustand.sprache).fehler.sitzung
+    zeichne()
+  },
+  /** Nach dem Abmelden: zurück zur Anmeldung, ohne Hinweis. */
+  abgemeldet: () => {
+    zustand.sicht = null
+    zustand.hinweis = ''
+    location.hash = ''
+    zeichne()
+  },
+  /** Sprache vor der Anmeldung wechseln. */
+  setzeSprache: (s) => {
+    zustand.sprache = s
+    try {
+      localStorage.setItem('mh_sprache', s)
+    } catch {
+      // Ohne Speicher gilt die Wahl nur bis zum Neuladen.
+    }
+    zeichne()
+  },
+  /** Fehlertext zu einer Antwort des Servers. */
+  fehlerText: (r) => {
+    const f = texte(zustand.sprache).fehler
+    if (r.status === 0) return f.verbindung
+    if (r.status === 503) return f.nicht_eingerichtet
+    return f.allgemein
+  },
+}
+
+/** Lädt die Sicht. «angemeldet: false» oder 401 heisst nur: nicht angemeldet. */
+async function lade() {
+  const r = await ruf('sicht')
+  if (r.status === 200 && r.daten.sicht) {
+    zustand.geladen = Date.now()
+    zustand.sicht = r.daten.sicht
+    zustand.sprache = r.daten.sicht.person?.sprache === 'fr' ? 'fr' : 'de'
+    zustand.hinweis = ''
+    return
+  }
+  // Kurz ohne Verbindung: Was schon geladen ist, bleibt stehen. Niemand soll deswegen bei der Anmeldung landen.
+  if (r.status === 0 && zustand.sicht) return
+  zustand.sicht = null
+  if (r.status !== 401 && r.daten.angemeldet !== false) zustand.hinweis = ctx.fehlerText(r)
+}
+
+/** Seite und Zusatz aus der Adresse: «#vertrag/<id>» → ['vertrag', '<id>']. */
+function ziel() {
+  const [seite = '', teil = ''] = location.hash.replace(/^#/, '').split('/')
+  return [Object.hasOwn(SEITEN, seite) ? seite : 'start', teil]
+}
+
+/** Zwei Buchstaben für den Knopf «Ihr Zugang» oben rechts: Vor- und Nachname, sonst die Firma. */
+function kurz(person) {
+  const teile = [person?.vorname, person?.nachname].filter(Boolean)
+  const worte = teile.length
+    ? teile
+    : String(person?.firma ?? '')
+        .split(/\s+/)
+        .filter(Boolean)
+  return worte
+    .slice(0, 2)
+    .map((w) => w.slice(0, 1).toUpperCase())
+    .join('')
+}
+
+/** Der runde Knopf oben rechts führt zu «Ihr Zugang». Ohne Anmeldung gibt es ihn nicht. */
+function zeichneKonto(seite) {
+  const konto = el('konto')
+  konto.hidden = !zustand.sicht
+  if (!zustand.sicht) return
+  konto.setAttribute('aria-label', ctx.t.zugang.titel)
+  if (seite === 'zugang') konto.setAttribute('aria-current', 'page')
+  else konto.removeAttribute('aria-current')
+  konto.replaceChildren(h('span', { 'aria-hidden': 'true' }, kurz(zustand.sicht.person) || '?'))
+}
+
+/** Baut die Reiter (unten am Handy, oben in der Kopfzeile am PC) und markiert die aktuelle Seite. */
+function zeichneReiter(seite) {
+  const nav = el('reiter')
+  nav.hidden = !zustand.sicht
+  nav.setAttribute('aria-label', ctx.t.bereiche)
+  const zuWaehlen = (zustand.sicht?.wahl ?? []).length > 0
+  nav.replaceChildren(
+    ...REITER.filter(([name]) => name !== 'offerte' || zuWaehlen).map(([name, bild]) =>
+      h(
+        'a',
+        {
+          href: `#${name}`,
+          'aria-current': name === seite || GEHOERT_ZU[seite] === name ? 'page' : null,
+        },
+        zeichen(bild),
+        h('span', null, ctx.t.reiter[name]),
+      ),
+    ),
+  )
+}
+
+/** Nur ein Seitenwechsel lässt den Inhalt aufsteigen. Ein Neuladen nach einem Entscheid bleibt ruhig stehen. */
+function bewege(inhalt, wechsel) {
+  if (wechsel) inhalt.dataset.neu = ''
+  else delete inhalt.dataset.neu
+}
+
+/** Zeichnet die ganze Seite neu. Der Fokus geht nach einem Seitenwechsel in den Inhalt, damit er vorgelesen wird. */
+function zeichne() {
+  const t = ctx.t
+  document.documentElement.lang = zustand.sprache
+  el('sprung').textContent = t.sprung
+  el('hausbild-hinweis').textContent = t.beispielbild
+  const inhalt = el('inhalt')
+  if (!zustand.sicht) {
+    el('rahmen').dataset.seite = 'anmelden'
+    zeichneReiter('')
+    zeichneKonto('')
+    el('gruss-zeile').textContent = t.anmelden.zeile
+    el('gruss-titel').textContent = t.anmelden.titel
+    document.title = `${t.anmelden.kopf} · Mein Halora`
+    bewege(inhalt, zustand.zuletzt !== 'anmelden')
+    inhalt.replaceChildren(...zeigeAnmelden(ctx, zustand.hinweis))
+    zustand.zuletzt = 'anmelden'
+    return
+  }
+  const [seite, teil] = ziel()
+  el('rahmen').dataset.seite = seite
+  zeichneReiter(seite)
+  zeichneKonto(seite)
+  const haus = zustand.sicht.gebaeude?.[0]
+  el('gruss-zeile').textContent = haus ? adresse(haus) : ''
+  el('gruss-titel').textContent = [t.start.gruss, anrede(zustand.sicht.person)].filter(Boolean).join(', ') + '.'
+  const knoten = SEITEN[seite](ctx, teil)
+  const schluessel = `${seite}/${teil}`
+  bewege(inhalt, zustand.zuletzt !== schluessel)
+  inhalt.replaceChildren(...knoten)
+  document.title = `${inhalt.querySelector('h1')?.textContent ?? 'Mein Halora'} · Mein Halora`
+  if (zustand.zuletzt && zustand.zuletzt !== schluessel) {
+    window.scrollTo(0, 0)
+    inhalt.focus({ preventScroll: true })
+  }
+  zustand.zuletzt = schluessel
+}
+
+window.addEventListener('hashchange', async () => {
+  // Wer länger auf einer Seite war, bekommt beim Wechsel den neuen Stand statt des alten.
+  if (zustand.sicht && Date.now() - zustand.geladen > FRISCH_MS) await lade()
+  zeichne()
+})
+await lade()
+zeichne()

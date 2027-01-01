@@ -17,13 +17,14 @@ import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
 import { useVertragAenderung } from '../hooks/useWerkvertraege'
 import { NAECHSTE, VERTRAG_TON } from '../lib/status'
-import { vertragInhalt } from '../lib/vertragInhalt'
+import { vertragInhalt, vorlagePasst } from '../lib/vertragInhalt'
 import { ladePositionen } from '../services/auftragsdaten'
 import { ladeEinstellung, setzeVertragStatus } from '../services/werkvertraege'
 import { werkvertragPdf } from '../services/vertragPdf'
 import type { Werkvertrag, WerkvertragStatus } from '../types'
 import { AuftragStand } from './AuftragStand'
 import { SendenDialog } from './SendenDialog'
+import { VertragPortal } from './VertragPortal'
 import { Zahlungsplan } from './Zahlungsplan'
 
 const StatusDialog = lazy(() => import('./StatusDialog'))
@@ -121,6 +122,11 @@ export default function VertragAkte({
             <div className="pb-3">
               <AuftragStand vertrag={w} />
             </div>
+            {!vorlagePasst(w) && (
+              <p role="alert" className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
+                {t('werkvertraege.vorlagePasstNicht')}
+              </p>
+            )}
             <Knopfleiste haupt="erste" className="border-b pb-3">
               {w.status !== 'storniert' && w.status !== 'unterschrieben' && (
                 <Button
@@ -207,6 +213,7 @@ export default function VertragAkte({
                 onFertig={onSchliessen}
               />
             </Knopfleiste>
+            <VertragPortal w={w} />
             <AkteAbschnitt titel={t('werkvertraege.akte.angaben')}>
               <dl>
                 <Angabe label={t('werkvertraege.akte.betrag')}>

@@ -2,7 +2,7 @@ import { FileText, Send } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { useRegeln } from '../hooks/useGrossprojekte'
+import { useAutomatik, useRegeln } from '../hooks/useGrossprojekte'
 import { heuteIso } from '../lib/pipeline'
 import { ladeAbsender } from '../services/dokumente'
 import { dossierPdf } from '../services/dossierPdf'
@@ -66,14 +66,17 @@ export function PotenzialSenden({ g }: { g: Grossprojekt }) {
 
 /**
  * Dossier an Youdera: PDF mit allem für das Angebot und Mail an die Adresse aus der Einstellung. Fehlt das
- * Einverständnis des Kunden zur Weitergabe, steht ein Hinweis oben. Nach dem Senden ist «Dossier gesendet» gesetzt.
+ * Einverständnis des Kunden zur Weitergabe, steht ein Hinweis oben; wo der Ablauf von Entscheid 0073 gilt, bleibt
+ * «Senden» gesperrt (die Datenbank lehnt es ebenfalls ab). Nach dem Senden ist «Dossier gesendet» gesetzt.
  */
 export function DossierSenden({ g }: { g: Grossprojekt }) {
   const { t, i18n } = useTranslation()
   const tDe = i18n.getFixedT('de')
   const regeln = useRegeln().data
+  const automatik = useAutomatik()
   const [offen, setOffen] = useState(false)
   const name = `Dossier ${g.nummer}.pdf`
+  const ohneOk = !g.unterlagen.einverstaendnis
   return (
     <>
       <Button
@@ -90,7 +93,12 @@ export function DossierSenden({ g }: { g: Grossprojekt }) {
         <MailPdfDialog
           g={g}
           titel={t('grossprojekte.mail.dossierTitel')}
-          hinweis={g.unterlagen.einverstaendnis ? undefined : t('grossprojekte.mail.ohneEinverstaendnis')}
+          hinweis={
+            ohneOk
+              ? t(automatik ? 'grossprojekte.mail.einverstaendnisPflicht' : 'grossprojekte.mail.ohneEinverstaendnis')
+              : undefined
+          }
+          gesperrt={automatik && ohneOk}
           vorschlag={{
             art: 'youdera_dossier',
             an: regeln?.pipeline?.youdera_mail ?? '',

@@ -39,13 +39,14 @@ test('Unbekannte Adresse zeigt eine verständliche Seite', async ({ page }) => {
 test.describe('Desktop', () => {
   test.skip(({ isMobile }) => isMobile, 'nur Desktop')
 
-  test('Seitenleiste wie im alten CRM: 17 Einträge (mit Lager und Finanzen, ohne Posteingang), Teile hängen am Hauptbereich', async ({
+  test('Seitenleiste wie im alten CRM: 16 Einträge (mit Finanzen, ohne Lager und Posteingang), Teile hängen am Hauptbereich', async ({
     page,
   }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Hauptnavigation' })
     // Wie V234 sind alle Gruppen offen (Entscheid 0063); jede lässt sich weiter zuklappen.
-    await expect(nav.getByRole('link')).toHaveCount(17)
+    // Lager ohne Eintrag seit 30.12.2026 (Chris: Lager Bulle gibt es nicht mehr).
+    await expect(nav.getByRole('link')).toHaveCount(16)
     await nav.getByRole('link', { name: 'Verträge' }).click()
     await page.getByRole('link', { name: 'Wartungsverträge' }).click()
     await expect(page).toHaveURL(/#\/contracts$/)

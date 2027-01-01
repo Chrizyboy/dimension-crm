@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { formatChf, formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useGrossprojekte, useRegeln } from '../hooks/useGrossprojekte'
-import { groesse } from '../lib/anzeige'
+import { leistungMitHerkunft } from '../lib/anzeige'
 import { heuteIso, inPipeline, leistung, nachStufe, pipelineZahlen, prozent, ueberfaellig } from '../lib/pipeline'
 import { STUFEN, type Grossprojekt } from '../types'
 
@@ -49,7 +49,7 @@ function ProjektKarte({ g, heute, onOeffnen }: { g: Grossprojekt; heute: string;
       </span>
       <span className="line-clamp-2 font-medium">{g.bauherr ?? g.titel}</span>
       <span className="text-muted-foreground truncate text-xs">
-        {[g.gemeinde, groesse(g, t('grossprojekte.waerme'))].filter(Boolean).join(' · ')}
+        {[g.gemeinde, leistungMitHerkunft(g, t)].filter(Boolean).join(' · ')}
       </span>
       {g.naechster_schritt ? (
         <Badge ton={spaet ? 'kritisch' : 'neutral'} className="max-w-full">

@@ -1,12 +1,13 @@
 import { createPortal } from 'react-dom'
 import { formatDatum } from '@/lib/format'
 import { nurText, type Block, type Kapitel } from '../lib/kapitel'
+import { druckFirma } from '@/services/druckFirma'
 
 /** Druckfassung eines Kapitels (A4, zum Verteilen oder als PDF). Papier ist weiss, darum feste Farben. */
 export function KapitelDruck({ kapitel: k, sprache }: { kapitel: Kapitel; sprache: 'de' | 'fr' }) {
   return createPortal(
     <div className="druckbereich" style={{ fontFamily: 'Arial, sans-serif', fontSize: 11, color: '#10263f' }}>
-      <img src={`./logo/logo-hell-${sprache}.png`} alt="Dimension Solaire" style={{ height: 36 }} />
+      <img src={druckFirma().logo(sprache)} alt={druckFirma().name} style={{ height: 36 }} />
       <hr style={{ border: 0, borderTop: '2px solid #f7931e', margin: '8px 0 14px' }} />
       <h1 style={{ fontSize: 18, fontWeight: 700, marginBottom: 6 }}>{k.titel}</h1>
       <Druckbloecke bloecke={k.einleitung} />

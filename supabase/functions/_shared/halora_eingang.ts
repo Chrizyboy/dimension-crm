@@ -5,6 +5,7 @@
 
 import type { WebLead, WebPruefung } from './webanfrage.ts'
 import { adresseTeilen, nameTeilen } from './webanfrage.ts'
+import { rechnerWerte } from './halora_rechner.ts'
 
 const text = (v: unknown, max: number): string | undefined => {
   if (typeof v !== 'string' && typeof v !== 'number') return undefined
@@ -97,13 +98,40 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   const dateien = Array.isArray(k.dateien) ? k.dateien.length : 0
   const seite = text(k.seite, 300)
   const kundenart = text(k.kundenart, 40)
+  // Achtung: `firma` ist bei der Halora-Website der Absender («Halora»), nie die Firma des Kunden.
+  const firma = text(k.firmenname, 160) ?? text(k.unternehmen, 160)
+  // Einstiege «Kauf prüfen» und «Contracting prüfen» des Solarrechners für Betriebe (Entscheid 0073): Die Website
+  // schickt `grossprojekt` (true/false) und `anliegen`. Nur diese zwei Anliegen gelten, alles andere wird verworfen.
+  const grossprojekt = k.grossprojekt === true || /^(true|ja|1)$/i.test(text(k.grossprojekt, 10) ?? '')
+  const anliegen = ['kauf', 'contracting'].find((a) => a === text(k.anliegen, 20)?.toLowerCase())
   const formular = art ?? (seite?.includes('offerte') ? 'Offerte' : 'Anfrage')
+  // Stand der Rechner-Annahmen der Website (z. B. «2026-12-29»), damit später nachvollziehbar ist, womit gerechnet wurde.
+  const annahmen = text(k.annahmen_version, 40)
+  // Steht schon eine Solaranlage auf dem Dach, fragt der Rechner statt einer Belegung: Erweiterung oder Speicher?
+  // Nur diese zwei Wege gelten; der Lead entsteht in jedem Fall normal, der Verkauf sieht den Wunsch in der Notiz.
+  const wegText = text(k.bestehende_anlage_weg, 40)?.toLowerCase() ?? ''
+  const bestehend = /^erweiter/.test(wegText)
+    ? 'erweiterung'
+    : /^(speicher|batterie)/.test(wegText)
+      ? 'speicher'
+      : undefined
+  // Werte des Rechners einzeln (Objekt «rechner»): Verbrauch und Dach ans Gebäude, der Rest lesbar in die Notiz.
+  const rechner = rechnerWerte(k)
 
   const notiz = [
     `Formular: ${formular}`,
     weitere.length ? `Weitere Leistungen: ${weitere.join(', ')}` : '',
     kundenart ? `Kundenart: ${kundenart}` : '',
+    firma ? `Firma: ${firma}` : '',
+    grossprojekt
+      ? `Grossprojekt: ${anliegen === 'contracting' ? 'Contracting prüfen' : anliegen === 'kauf' ? 'Kauf prüfen' : 'ja'}`
+      : '',
+    bestehend
+      ? `Bestehende Solaranlage: ${bestehend === 'speicher' ? 'Speicher nachrüsten' : 'Erweiterung prüfen'}`
+      : '',
     mehrzeilig(k.details, 3000) ? `Details: ${mehrzeilig(k.details, 3000)}` : '',
+    ...rechner.zeilen,
+    annahmen ? `Rechner-Annahmen: ${annahmen}` : '',
     dateien ? `Dateien: ${dateien} (in der Mail an info@halora.ch)` : '',
     `Website-Referenz: ${nummer}`,
   ].filter(Boolean)
@@ -114,6 +142,11 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
   )
   const herkunft: Record<string, string> = { formular, website_id: nummer, website: 'halora.ch', ...werbeHerkunft(k) }
   if (seite) herkunft.seite = seite
+  if (annahmen && /^[\w.-]+$/.test(annahmen)) herkunft.annahmen_version = annahmen
+  if (grossprojekt) herkunft.grossprojekt = 'ja'
+  if (anliegen) herkunft.anliegen = anliegen
+  if (bestehend) herkunft.bestehende_anlage = bestehend
+  if (rechner.neubau) herkunft.neubau = 'ja'
   const eingang = text(k.eingang, 40)
   const erreichbar = text(k.erreichbar, 200)
   const nachricht = mehrzeilig(k.nachricht, 5000)
@@ -126,15 +159,24 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     eingang_am:
       eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
     sprache: 'de',
-    kontakt: { ...nameTeilen(text(k.name, 160)), ...(email ? { email } : {}), ...(telefon ? { telefon } : {}) },
-    objekt: { ...adresse, ...(/gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}) },
+    kontakt: {
+      ...nameTeilen(text(k.name, 160)),
+      ...(firma ? { firma } : {}),
+      ...(email ? { email } : {}),
+      ...(telefon ? { telefon } : {}),
+    },
+    objekt: {
+      ...adresse,
+      ...(grossprojekt || /gewerb|firma|unternehm/i.test(kundenart ?? '') ? { gebaeudeart: 'gewerbe' } : {}),
+    },
     lead: {
       interesse,
       ...(nachricht ? { kommentar_kunde: nachricht } : {}),
       notiz_intern: [...notiz, erreichbar ? `Erreichbar: ${erreichbar}` : ''].filter(Boolean).join('\n'),
     },
     herkunft,
-    dach: {},
+    dach: rechner.dach,
+    ...(rechner.verbrauch_kwh ? { verbrauch_kwh: rechner.verbrauch_kwh } : {}),
   }
   return { art: 'ok', lead }
 }
