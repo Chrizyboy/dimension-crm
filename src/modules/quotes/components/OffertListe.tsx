@@ -80,7 +80,12 @@ export default function OffertListe({
           <span className="line-clamp-2 font-medium">{c.getValue()}</span>
           <span className="text-muted-foreground truncate text-xs">
             <span className="zahlen font-mono md:hidden">{c.row.original.nummer} · </span>
-            {[c.row.original.titel, c.row.original.betragRappen ? formatChf(c.row.original.betragRappen) : null]
+            {[
+              c.row.original.titel,
+              c.row.original.betragRappen
+                ? `${formatChf(c.row.original.betragRappen)} ${t('offerten.akte.exkl')}`
+                : null,
+            ]
               .filter(Boolean)
               .join(' · ')}
           </span>

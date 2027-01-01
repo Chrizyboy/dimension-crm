@@ -31,8 +31,8 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 ### Envoyer l’offre
 
-1. Après accord, ouvrir l’offre et choisir **Envoyer par e-mail**. Le texte est dans la langue du client.
-2. L’e-mail est dans la [Boîte d’envoi](kapitel:outbox) et part après ton approbation.
+1. Après accord, ouvrir l’offre et choisir **Envoyer par e-mail**. Le texte est dans la langue du client, le PDF de l’offre est joint. Sans PDF coché, l’e-mail ne part pas.
+2. L’e-mail est dans la [Boîte d’envoi](kapitel:outbox) et part après ton approbation. Dès qu’il est envoyé, l’offre passe d’elle-même à « Envoyée » et la relance démarre.
 3. Si elle a été envoyée autrement (poste, en main propre) : mettre **Envoyée**.
 
 ### Relancer
@@ -58,7 +58,9 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 ### Saisir une version révisée
 
 1. Ouvrir l’offre, **Nouvelle version**, glisser le nouveau PDF et noter brièvement ce qui a changé.
-2. Toutes les versions restent visibles sous **Versions**.
+2. Le montant et les kWc doivent être supérieurs à 0, sinon le champ indique ce qui manque.
+3. **Reprendre comme offre actuelle** reprend les valeurs. L’offre ne compte pas pour autant comme envoyée, seul **Envoyée** le fait. Si elle est déjà envoyée, la relance recommence au premier jour du plan.
+4. Toutes les versions restent visibles sous **Versions**.
 
 ### Valider l’offre pour le portail client (Halora)
 
@@ -139,6 +141,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Nouvelle version** n’accepte plus de valeurs absurdes et ne met plus une offre pas encore envoyée sur « Envoyée ». **Envoyer par e-mail** ne part qu’avec le PDF joint. L’offre indicative signale quand les modules ne tiennent pas sur la surface du toit. Dans le PDF de l’offre indicative, la production annuelle vient de la surface saisie, la batterie figure en capacité utilisable, la note sur la climatisation seulement s’il y en a une, et un rendez-vous déjà fixé apparaît comme « Votre visite sur place » ; la mention de Dimension Solaire a disparu. Les montants des listes portent « hors TVA ». Une fois l’e-mail de l’offre envoyé, l’offre passe d’elle-même à « Envoyée » ; **Envoyée** n’accepte plus de date future.
 - 01.01.2027 : Dans le mandat Halora, les boutons **Bulle** sont masqués (onglets et filtres), car Halora travaille seulement à Muri. Les e-mails d'offre et de relance sont au nom de **Halora Energie AG** dans le mandat Halora.
 - 31.12.2026 : **Le client peut signer tout de suite le contrat d’entreprise** dans la section **Choix dans le portail** (Halora, encore désactivé) : le choix du client donne tout de suite le contrat d’entreprise, qu’il signe dans le portail. Tu choisis les conditions de paiement et qui signe pour nous.
 - 31.12.2026 : **Choix dans le portail** dans le dossier d’offre (Halora, dès que le portail est activé) : le client peut ajouter lui-même des composants optionnels de l’offre Eturnity. Tu coches sous **Modifier les règles** ce qui va ensemble et cliques sur **Activer le choix**. Le client ne peut jamais choisir deux batteries (ou deux onduleurs) ensemble, sauf si tu l’autorises expressément. Son souhait t’arrive comme tâche.

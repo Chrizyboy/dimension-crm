@@ -62,6 +62,12 @@ export default function StandWechselDialog({ geschaeft, ziel, vorschlag, onSchli
   const speichern = useVerkaufAenderung((a: StandAngaben) => setzeStand(geschaeft.id, ziel, a))
 
   async function absenden() {
+    setFehler(null)
+    // Ohne Datum warf `toISOString` «Invalid time value» und der Dialog blieb stumm (Prüfung 1.1.2027).
+    if ((bedarf === 'termin' && (!datum || !zeit)) || ((bedarf === 'datumGrund' || bedarf === 'gesendet') && !datum)) {
+      setFehler(t(bedarf === 'termin' ? 'fachfehler.stand_termin_fehlt' : 'fachfehler.stand_datum_fehlt'))
+      return
+    }
     const a: StandAngaben = {}
     if (bedarf === 'grund' || bedarf === 'datumGrund') a.grund = grund
     if (bedarf === 'datumGrund' || bedarf === 'gesendet') a.datum = datum

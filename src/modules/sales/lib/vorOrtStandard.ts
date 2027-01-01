@@ -106,8 +106,8 @@ export const VOR_ORT_STANDARD: VorOrtEinstellung = {
         art: 'notiz',
         pflicht: false,
         hinweis: t(
-          'z. B. «Gerüst separat ausweisen». Andy muss es in der Offerte einhalten.',
-          'p. ex. « Montrer l’échafaudage séparément ». Andy doit le respecter dans l’offre.',
+          'z. B. «Gerüst separat ausweisen». Die Offerte muss es einhalten.',
+          'p. ex. « Montrer l’échafaudage séparément ». L’offre doit le respecter.',
         ),
       },
       {

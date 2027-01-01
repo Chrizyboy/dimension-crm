@@ -34,6 +34,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 3. Bei «nicht erreicht» setzt Halora Work den Rückruf auf den nächsten Arbeitstag; mit **SMS-Entwurf in den Ausgangskorb legen** liegt eine SMS zur Freigabe bereit.
 4. «Will zuerst einen Preis» gibt den Lead ohne Besuch an Andy zur Offerte. Bei «kein Interesse» schlägt Halora Work **Wieder vorlegen in 12 Monaten** vor.
 5. Bei «später» ein Datum unter **Wann wieder melden** setzen. Der Lead kommt dann als Wiedervorlage auf [Mein Tag](kapitel:today).
+6. Ohne Ergebnis und ohne Notiz lässt sich nichts speichern. Ein vereinbarter Rückruf gilt auch, wenn der Lead schon wartet, und ein späteres «nicht erreicht» zieht ihn nicht nach vorne.
 
 ### Einen Termin vereinbaren
 
@@ -125,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt. Ein Doppelklick auf «Speichern» gibt nur noch einen Eintrag.
 - 01.01.2027: Wer einen Lead über **Termin bei** an jemanden gibt, gibt die offenen Aufgaben mit; die neue Person bekommt eine Glocke, der Verlauf nennt beide. Fragt ein bekannter Kunde nochmals an, bekommt die Person des Leads Glocke und Aufgabe **Erneute Anfrage**. Ein Doppelklick auf **Speichern** legt nur noch einen Lead an.
 - 01.01.2027: Neue Anfrage eines Kunden mit erledigtem Auftrag wird ein eigener Lead bei ihm. Eine gleiche Telefonnummer mit anderem Namen oder anderer Mail ist eine neue Person.
 - 01.01.2027: Fragt ein Kunde nach «Kein Interesse» wieder an, ist der Lead wieder offen. Ein Lead ist immer bei einer Person («Termin bei» ohne «–»).

@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.63
+
+- Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.
+- Offert-Mail nur mit PDF; ist sie gesendet, steht die Offerte von selbst auf «Versendet». «Neue Version» nimmt keine unsinnigen Werte an. Beträge in Listen mit «exkl. MWST».
+- Richtofferte-PDF: Ertrag aus der eingegebenen Dachfläche, Batterie als nutzbare Kapazität, vereinbarter Termin steht drin, ohne Hinweis auf Dimension Solaire.
+
 ## 1.3.62
 
 - Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.

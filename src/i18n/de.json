@@ -1496,14 +1496,14 @@
       },
       "foto": "Foto aufnehmen",
       "abschliessen": "Abschliessen · Offerte bestellen",
-      "abschliessenHinweis": "Speichert die Besichtigung und gibt den Lead an die Offerten-Erstellung (Andy)."
+      "abschliessenHinweis": "Speichert die Besichtigung und gibt den Lead an die Offerten-Erstellung."
     },
     "kontakt": {
       "wann": "Wann wieder melden",
       "grundRueckruf": "Rückruf vereinbart",
       "grundNichtErreicht": "Nicht erreicht",
       "smsEntwurf": "SMS-Entwurf in den Ausgangskorb legen (geht erst nach Freigabe)",
-      "willPreisHinweis": "Andy bekommt die Offerte ohne Besuch zum Erstellen. Schreib kurz auf, was der Kunde will (Dach, Verbrauch, Wünsche).",
+      "willPreisHinweis": "Die Offerten-Erstellung bekommt die Offerte ohne Besuch. Schreib kurz auf, was der Kunde will (Dach, Verbrauch, Wünsche).",
       "wiedervorlage_one": "Wieder vorlegen in {{count}} Monat",
       "wiedervorlage_other": "Wieder vorlegen in {{count}} Monaten"
     },
@@ -1725,6 +1725,7 @@
       "keinHandy": "keine Handynummer",
       "kopieren": "Text kopieren",
       "automatisch": "Automatisch ab {{uhrzeit}} Uhr senden",
+      "alleSenden_zero": "Keine SMS zu senden",
       "alleSenden_one": "{{count}} SMS senden",
       "alleSenden_other": "Alle {{count}} SMS senden",
       "senden": "Senden"
@@ -1795,9 +1796,9 @@
       "rueckruf": "Rückruf am {{datum}}.",
       "termin": "Termin für die Besichtigung vereinbaren.",
       "besuch": "Besichtigung am {{datum}} mit {{person}}. Danach Offerte bestellen.",
-      "nachTermin": "Der Termin ist vorbei: Ergebnis festhalten und die Offerte bei Andy bestellen.",
+      "nachTermin": "Der Termin ist vorbei: Ergebnis festhalten und die Offerte bestellen.",
       "offerteBestellen": "Offerte bestellen",
-      "offerteInArbeit": "Andy erstellt die Offerte. Sobald sie gesendet ist, läuft das Nachfassen.",
+      "offerteInArbeit": "Die Offerte wird erstellt. Sobald sie gesendet ist, läuft das Nachfassen.",
       "nachfassen": "Nachfassen am {{datum}}. Die Mails an Tag {{tage}} liegen als Entwurf im Ausgangskorb; anrufen wirkt oft besser.",
       "vertagt": "Vertagt: {{grund}}",
       "wiedervorlage": "Wieder vorlegen am {{datum}}.",
@@ -1922,7 +1923,7 @@
       "nochEins": "Noch eines",
       "stand": "{{erledigt}} von {{total}} Punkten erledigt",
       "abschliessen": "Besichtigung abschliessen",
-      "unvollstaendigText": "Es fehlen noch {{anzahl}} Punkte. Ohne sie muss Andy für die Offerte nachfragen.",
+      "unvollstaendigText": "Es fehlen noch {{anzahl}} Punkte. Ohne sie muss die Offerten-Erstellung nachfragen.",
       "weiter": "Weiter erfassen",
       "zuDenLeads": "Zu den Leads",
       "heute": "Termine heute",
@@ -1935,7 +1936,7 @@
       "gehtNichtWeil": "Geht nicht: {{grund}}",
       "doch": "Doch möglich",
       "gehtNichtTitel": "Foto «{{foto}}» geht nicht",
-      "gehtNichtText": "Nie etwas öffnen oder betreten, das nicht sicher ist. Andy sieht den Grund als offenen Punkt.",
+      "gehtNichtText": "Nie etwas öffnen oder betreten, das nicht sicher ist. Der Grund erscheint für die Offerte als offener Punkt.",
       "gehtNichtSpeichern": "Grund speichern",
       "andererGrund": "Anderer Grund",
       "grund_nichtZugaenglich": "Nicht zugänglich",
@@ -1954,7 +1955,7 @@
       "ergebnis_zweite": "Zweite Besichtigung nötig",
       "ergebnis_spaeter": "Kunde entscheidet später",
       "ergebnis_kein_interesse": "Kein Interesse",
-      "ergebnisText_offertbereit": "Andy kann ohne Rückfrage offerieren. Der Lead geht an die Offerte.",
+      "ergebnisText_offertbereit": "Die Offerte kann ohne Rückfrage erstellt werden. Der Lead geht an die Offerte.",
       "ergebnisText_unterlagen": "Aufgabe: Unterlagen beim Kunden nachfordern.",
       "ergebnisText_abklaerung": "Aufgabe: z. B. Netzbetreiber, Elektriker, Asbest abklären.",
       "ergebnisText_entscheid": "Aufgabe: nachfassen, wenn alle entschieden haben.",
@@ -1976,7 +1977,7 @@
       "nichtAbgeschlossen": "Noch nicht abgeschlossen",
       "eturnity": "Für Eturnity kopieren",
       "offenTitel": "Noch offen",
-      "nichtsOffen": "Nichts offen, Andy kann offerieren.",
+      "nichtsOffen": "Nichts offen, die Offerte kann erstellt werden.",
       "rueckfrage": "Rückfrage",
       "gefragt": "Gefragt",
       "rueckfrageTitel": "Rückfrage zur Besichtigung {{name}}: {{punkt}}",
@@ -2058,13 +2059,14 @@
       "notiz": "Notiz intern",
       "nichtMehr": "Dieser Eintrag ist nicht mehr in «Neue Offerten».",
       "versendetAm": "Versendet am",
-      "versendetHinweis": "Die Offerte wandert nach Muri bzw. Bulle, das Nachfassen beginnt in 14 Tagen.",
+      "versendetHinweis": "Die Offerte gilt dann als beim Kunden. Das erste Nachfassen ist {{tage}} Tage nach dem Versand fällig.",
       "titel_rueckfrage": "Rückfrage",
       "titel_pruefung": "Zur Prüfung an den Aussendienst",
       "titel_offeriert": "Offerte versendet",
       "ok_rueckfrage": "Rückfrage gespeichert",
       "ok_pruefung": "Zur Prüfung weitergegeben",
-      "ok_offeriert": "Offerte als versendet erfasst"
+      "ok_offeriert": "Offerte als versendet erfasst",
+      "datumZukunft": "Das Versanddatum darf nicht in der Zukunft liegen."
     },
     "akte": {
       "titel": "Offerte",
@@ -2093,12 +2095,13 @@
       "lead": "Lead öffnen",
       "kundenakte": "Kundenakte",
       "version": "Neue Version",
-      "verlauf": "Verlauf"
+      "verlauf": "Verlauf",
+      "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»)."
     },
     "versionen": {
       "titel": "Versionen",
       "keine": "Noch keine Versionen",
-      "neu": "Überarbeitete Version erfassen",
+      "neu": "Neue Version erfassen",
       "speichern": "Version speichern",
       "gespeichert": "Version V{{v}} gespeichert",
       "pdf": "PDF der Offerte",
@@ -2106,11 +2109,15 @@
       "datum": "Datum",
       "betrag": "Betrag exkl. MWST",
       "text": "Was wurde geändert?",
-      "uebernehmen": "Als aktuelle Offerte übernehmen (Nachfassen beginnt neu)",
+      "uebernehmen": "Als aktuelle Offerte übernehmen",
       "entfernen": "Letzte Version entfernen",
       "entfernenFrage": "Wirklich entfernen? Nochmals klicken",
       "entfernt": "Version entfernt",
-      "dokumente": "Dokumente der Offerte"
+      "dokumente": "Dokumente der Offerte",
+      "uebernehmenVersendet": "Als aktuelle Offerte übernehmen (Nachfassen beginnt neu)",
+      "nichtGesendet": "Eine Version ändert nur die Werte. Als gesendet gilt die Offerte erst mit «Versendet».",
+      "betragFalsch": "Bitte einen Betrag grösser als 0 eingeben, z. B. 12'500.00.",
+      "kwpFalsch": "Bitte eine Leistung grösser als 0 eingeben, z. B. 10.5."
     },
     "verlauf": {
       "leer": "Noch kein Verlauf",
@@ -2584,7 +2591,7 @@
       },
       "block": {
         "solar": "Solarstromanlage {{kwp}} kWp",
-        "speicher": "Batteriespeicher {{kwh}} kWh",
+        "speicher": "Batteriespeicher {{kwh}} kWh nutzbar",
         "ladestation": "Ladestation",
         "weitere": "Weitere Leistungen"
       },
@@ -2660,11 +2667,10 @@
       "pdf": {
         "titel": "Richtofferte",
         "seite": "Seite {{n}} / 2",
-        "uebernimmt": "Übernimmt das Deutschschweizer Geschäft von Dimension Solaire",
         "nummer": "Nummer {{nummer}}",
         "fuer": "Für",
         "ansprechpartner": "Ihr Ansprechpartner",
-        "headline": "Was Ihre Solaranlage an der {{strasse}} ungefähr kostet",
+        "headline": "Was Ihre Solaranlage ungefähr kostet · {{strasse}}",
         "headlineOhne": "Was Ihre Solaranlage ungefähr kostet",
         "headlineAndere": "Was Ihr Projekt ungefähr kostet",
         "einleitung": "Guten Tag {{name}}, vielen Dank für Ihre Anfrage. Die Schätzung beruht auf sonnendach.ch, Ihrem Stromverbrauch und unseren aktuellen Offerten. Die definitive Offerte folgt nach dem Termin vor Ort.",
@@ -2674,7 +2680,7 @@
         "kzVerbrauch": "Verbrauch {{kwh}} kWh",
         "kzVerbrauchTitel": "Verbrauch",
         "kzSpeicher": "Batteriespeicher",
-        "kzErweiterbar": "erweiterbar",
+        "kzErweiterbar": "nutzbar, erweiterbar",
         "kzUnabhaengigkeit": "Unabhängigkeit",
         "kzSchaetzung": "Schätzung",
         "kostenschaetzung": "Kostenschätzung",
@@ -2687,7 +2693,7 @@
         "klimaTitel": "Klimaanlage",
         "klimaText": "Zusätzlich zur Investition. Die Anzahl Räume legen wir vor Ort fest.",
         "ab": "ab {{betrag}}",
-        "fussnote": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich.",
+        "fussnote": "* Förderung Stand heute, nicht garantiert. Unverbindlich.",
         "detail": "Leistungsumfang im Detail",
         "position": "Position",
         "chfExkl": "CHF exkl. MWST",
@@ -2710,8 +2716,14 @@
           "klima": "Klimaanlage",
           "dach": "Dach"
         },
-        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort in 1 Arbeitstag",
-        "ruf": "Rufen Sie uns an"
+        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort innert 2 Arbeitstagen",
+        "ruf": "Rufen Sie uns an",
+        "naechsterVereinbart": "Ihr Termin vor Ort: {{datum}}",
+        "fussnoteKlima": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich."
+      },
+      "fehler": {
+        "ohneFlaeche": "Die Dachfläche ist 0 m². Bitte die Fläche eintragen oder das Feld leer lassen.",
+        "zuVieleModule": "So viele Module haben auf der angegebenen Dachfläche keinen Platz. Bitte Module oder Fläche prüfen."
       }
     }
   },
@@ -3766,6 +3778,9 @@
     "wahl_unterzeichner_fehlt": "Wähle, wer für uns unterschreibt. Es muss eine Person sein, die dafür eingetragen ist.",
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
     "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
+    "offerte_wert_ungueltig": "Betrag und Leistung müssen grösser als 0 sein.",
+    "kontakt_leer": "Bitte ein Ergebnis wählen oder eine Notiz schreiben.",
+    "offerte_entschieden": "Diese Offerte ist schon entschieden. Die Version lässt sich nur ablegen, nicht übernehmen.",
     "baustelle_zeit_pause_zu_lang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
     "baustelle_zeit_zu_lang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
     "baustelle_zeit_vor_start": "Vor dem Start der Zeiterfassung kann man keine Zeit erfassen.",
@@ -3863,13 +3878,14 @@
       "datei": "Dateien",
       "newsletter_test": "Newsletter-Testmail",
       "nicht_erreicht": "SMS «Nicht erreicht»",
-      "empfehlung_dank": "Dank für die Empfehlung",
+      "termin_link": "Termin-Link",
       "portal_einladung": "Einladung ins Kundenportal",
       "portal_antwort": "Antwort im Kundenportal",
-      "termin_link": "Termin-Link",
-      "wartung_ankuendigung": "Ankündigung Wartung",
       "wartung_angebot": "Wartungsangebot",
-      "bewertung": "Bitte um Bewertung"
+      "empfehlung_dank": "Dank für die Empfehlung",
+      "bewertung": "Bitte um Bewertung",
+      "ausschreibung": "Ausschreibung",
+      "wartung_ankuendigung": "Ankündigung Wartung"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
