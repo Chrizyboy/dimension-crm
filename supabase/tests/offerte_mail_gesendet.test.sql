@@ -30,9 +30,11 @@ set local session_replication_role = origin;
 select public.ausgang_ergebnis((select a from tm), true, null, 'x-1');
 
 select is((select status from public.offerten where id = (select o from tm)), 'offeriert', 'Offerte ist versendet');
-select is((select angebot_am from public.offerten where id = (select o from tm)), current_date, 'Versanddatum = heute');
+select is((select angebot_am from public.offerten where id = (select o from tm)), (now() at time zone 'Europe/Zurich')::date,
+  'Versanddatum = heute (Tag in Zürich, wie die Datenbank ihn setzt)');
 select is((select nachfassen_am from public.offerten where id = (select o from tm)),
-  current_date + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()), 'Nachfassen nach Plan');
+  (now() at time zone 'Europe/Zurich')::date + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()),
+  'Nachfassen nach Plan');
 select is((select stufe from public.verkaufschancen where id = (select vc from tm)), 'abgeschlossen',
   'Lead liegt nicht mehr in «Neue Offerten»');
 
