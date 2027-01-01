@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(37);
+select plan(40);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -90,6 +90,19 @@ insert into t values ('u1', public.portal_unterschreiben((select wert ->> 'token
 select ok((select wert @> '{"ok": true, "stand": "unterzeichnet"}' and wert -> 'unterzeichner' -> 0 ->> 'name' = 'Peter Probe'
              and (wert -> 'unterzeichner' -> 0 ->> 'ich')::boolean from t where name = 'u1'),
   'Mit dem richtigen Code ist die Fassung unterzeichnet');
+-- Empfangsbeleg per E-Mail: genau einmal, ohne Preis, und ohne einen Abschluss zu behaupten, den es nicht gibt.
+insert into t values ('e1', public.portal_unterschrift_empfang((select wert ->> 'token' from t where name = 'an'),
+  (select (wert ->> 'id')::uuid from t where name = 'w1')));
+select ok((select wert @> '{"senden": true, "nummer": "T96-W1", "stand": "unterzeichnet", "absender": "Halora Energie AG"}'
+             and wert ->> 'an' = 'peter@portal-unterschrift.test' and wert ->> 'am' is not null and wert ->> 'fuer_halora' is null
+             from t where name = 'e1'),
+  'Nach der Unterschrift bekommt der Portal-Server den Auftrag für den Empfangsbeleg');
+select is(public.portal_unterschrift_empfang((select wert ->> 'token' from t where name = 'an'),
+  (select (wert ->> 'id')::uuid from t where name = 'w1')), '{"senden": false}'::jsonb,
+  'Der Empfangsbeleg geht nur einmal hinaus');
+select ok(not has_function_privilege('authenticated', 'public.portal_unterschrift_empfang(text, uuid)', 'execute')
+      and has_function_privilege('service_role', 'public.portal_unterschrift_empfang(text, uuid)', 'execute'),
+  'Den Auftrag holt nur der Server');
 select ok((select t.wert -> 'unterzeichner' -> 0 -> 'zeichnung' = z.wert from t, t z where t.name = 'u1' and z.name = 'zeichnung'),
   'Die eigene Unterschrift kommt mit der Bestätigung zurück');
 select ok((select u.zeichnung = z.wert and not u.zeichnung ? 'bild' from public.portal_unterschriften u, t z

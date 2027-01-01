@@ -226,6 +226,92 @@ export function baueUnterschriftSms(a: UnterschriftAuftrag): { an: string; text:
   return { an: a.an, text: a.text.slice(0, 300), absender: a.sms_absender || 'Halora' }
 }
 
+/** Antwort der Datenbank auf «Empfangsbeleg nach der Unterschrift» (portal_unterschrift_empfang). */
+export interface EmpfangAuftrag {
+  senden: boolean
+  an?: string
+  sprache?: string
+  name?: string
+  absender?: string
+  nummer?: string | null
+  am?: string | null
+  stand?: string
+  fuer_halora?: string | null
+  telefon?: string | null
+}
+
+const TEXTE_EMPFANG = {
+  de: {
+    betreff: (n: string) => `Ihre Unterschrift ist eingegangen${n ? `: Werkvertrag ${n}` : ''}`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: (n: string, tag: string, zeit: string) =>
+      `Sie haben den Werkvertrag${n ? ` ${n}` : ''} am ${tag} um ${zeit} Uhr im Kundenportal unterschrieben. Vielen Dank.`,
+    beide: (p: string, a: string) => `Für ${a} hat ${p} unterschrieben. Der Vertrag ist damit abgeschlossen.`,
+    alle: 'Auf Ihrer Seite haben damit alle unterschrieben.',
+    teil: 'Der Vertrag ist abgeschlossen, sobald alle eingetragenen Personen unterschrieben haben.',
+    wo: 'Den unterschriebenen Vertrag und den Nachweis Ihrer Unterschrift finden Sie im Kundenportal unter «Unterlagen».',
+    fuss: (t: string) =>
+      `Haben Sie nicht unterschrieben? Dann melden Sie sich bitte sofort bei uns${t ? `: ${t}` : ''}.`,
+  },
+  fr: {
+    betreff: (n: string) => `Votre signature nous est parvenue${n ? ` : contrat ${n}` : ''}`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: (n: string, tag: string, zeit: string) =>
+      `Vous avez signé le contrat d’entreprise${n ? ` ${n}` : ''} le ${tag} à ${zeit} dans le portail client. Merci.`,
+    beide: (p: string, a: string) => `${p} a signé pour ${a}. Le contrat est ainsi conclu.`,
+    alle: 'De votre côté, toutes les personnes ont ainsi signé.',
+    teil: 'Le contrat est conclu dès que toutes les personnes inscrites ont signé.',
+    wo: 'Vous trouvez le contrat signé et la preuve de votre signature dans le portail client, sous « Documents ».',
+    fuss: (t: string) => `Vous n’avez pas signé ? Contactez-nous immédiatement${t ? ` : ${t}` : ''}.`,
+  },
+}
+
+/** Tag und Uhrzeit in der Schweiz, wie sie in der Mail stehen. */
+function schweiz(iso: string): { tag: string; zeit: string } | null {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  const teile = new Intl.DateTimeFormat('de-CH', {
+    timeZone: 'Europe/Zurich',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(d)
+  const t = (art: string) => teile.find((x) => x.type === art)?.value ?? ''
+  return { tag: `${t('day')}.${t('month')}.${t('year')}`, zeit: `${t('hour')}:${t('minute')}` }
+}
+
+/**
+ * Empfangsbeleg nach der Unterschrift: was, wann, und wo Vertrag und Nachweis liegen. Ohne Link und ohne Preis, wie
+ * die Code-Mails. Geht von selbst hinaus (Chris 29.12.2026: «Nur Anmelde-Codes und Empfangsbelege»).
+ */
+export function baueEmpfangMail(a: EmpfangAuftrag): { an: string; betreff: string; html: string } | null {
+  const wann = a.am ? schweiz(a.am) : null
+  if (!a.senden || !a.an || !wann) return null
+  const t = TEXTE_EMPFANG[a.sprache === 'fr' ? 'fr' : 'de']
+  const absender = sicher(a.absender || 'Halora Energie')
+  const nummer = sicher(a.nummer ?? '')
+  const telefon = /^\+?[0-9][0-9 ]{6,20}$/.test(a.telefon ?? '') ? (a.telefon ?? '') : ''
+  const stand = a.stand !== 'unterzeichnet' ? t.teil : a.fuer_halora ? t.beide(sicher(a.fuer_halora), absender) : t.alle
+  const zeile = (text: string, stil = 'font-size:16px;margin:0 0 12px 0') => `<p style="${stil}">${text}</p>`
+  return {
+    an: a.an,
+    betreff: t.betreff(a.nummer ?? ''),
+    html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">
+<tr><td style="padding:28px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f">
+<p style="font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 16px 0">${absender}</p>
+${zeile(t.hallo(sicher(a.name || '')), 'font-size:16px;margin:0 0 8px 0')}
+${zeile(t.text(nummer, wann.tag, wann.zeit))}
+${zeile(stand)}
+${zeile(t.wo)}
+${zeile(t.fuss(telefon), 'font-size:13px;color:#4b4b52;margin:24px 0 28px 0')}
+</td></tr></table></td></tr></table>`,
+  }
+}
+
 type CodeTexte = (typeof TEXTE)['de']
 
 /** Gemeinsames Gerüst der Mails mit einem Code. */

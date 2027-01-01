@@ -36,6 +36,10 @@ halora.ch gingen an die zuständigen Threads.
   der Aufgabe, im Service-Fall oder wie bisher in der Kundenakte (`PortalAntwort`, gemeinsamer Baustein). Die Aufgabe zu
   einer Frage lässt sich nicht ohne Antwort erledigen (Trigger `portal_antwort`), weil die Meldung im Portal sonst für
   immer «offen» bliebe. Wünsche aus der Auswahl und Störungen sind davon nicht betroffen.
+- **Empfangsbeleg nach der Unterschrift.** Wer im Portal unterschreibt, bekommt gleich eine kurze E-Mail (Vertrag, Tag,
+  Uhrzeit, wo Vertrag und Nachweis liegen), ohne Link und ohne Preis. Sie geht von selbst hinaus: Chris hat am
+  29.12.2026 «Nur Anmelde-Codes und Empfangsbelege» dafür freigegeben. Die Datenbank gibt den Auftrag genau einmal je
+  Person und Fassung (`portal_unterschrift_empfang`); scheitert der Versand, gilt die Unterschrift trotzdem.
 - **Anmeldung.** Der Code lässt sich mit Abstand einfügen, die Seite merkt sich nach dem Neuladen den Schritt, leere
   und unvollständige Adressen bekommen einen eigenen Satz, und ein Link auf eine Seite des Portals führt nach der
   Anmeldung dorthin.

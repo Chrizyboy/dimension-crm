@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { baueCodeMail, portalAnfrage, baueUnterschriftMail, baueUnterschriftSms } from './portal'
+import { baueCodeMail, baueEmpfangMail, portalAnfrage, baueUnterschriftMail, baueUnterschriftSms } from './portal'
 
 const TOKEN = 'a'.repeat(43)
 
@@ -408,5 +408,53 @@ describe('portalAnfrage: Wunsch zur Offerte', () => {
     ])
       expect(portalAnfrage({ ...gut, auswahl: falsch })).toEqual({ art: 'fehler', fehler: 'auswahl' })
     expect(portalAnfrage({ ...gut, bemerkung: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})
+
+describe('Empfangsbeleg nach der Unterschrift', () => {
+  const auftrag = {
+    senden: true,
+    an: 'anna@beispiel.test',
+    sprache: 'de',
+    name: 'Anna <b>Probe</b>',
+    absender: 'Halora Energie AG',
+    nummer: '200031',
+    // 23:41 Weltzeit ist in der Schweiz schon der nächste Tag.
+    am: '2027-01-16T23:41:00Z',
+    stand: 'unterzeichnet',
+    fuer_halora: 'Berta Beispiel',
+    telefon: '+41 56 555 01 23',
+  }
+
+  it('nennt Vertrag, Tag und Uhrzeit in Schweizer Zeit, ohne Link und ohne Preis', () => {
+    const mail = baueEmpfangMail(auftrag)
+    expect(mail?.an).toBe('anna@beispiel.test')
+    expect(mail?.betreff).toBe('Ihre Unterschrift ist eingegangen: Werkvertrag 200031')
+    expect(mail?.html).toContain('am 17.01.2027 um 00:41 Uhr im Kundenportal unterschrieben')
+    expect(mail?.html).toContain(
+      'Für Halora Energie AG hat Berta Beispiel unterschrieben. Der Vertrag ist damit abgeschlossen.',
+    )
+    expect(mail?.html).toContain('unter «Unterlagen»')
+    expect(mail?.html).toContain('+41 56 555 01 23')
+    expect(mail?.html).toContain('Anna &lt;b&gt;Probe&lt;/b&gt;')
+    expect(mail?.html).not.toMatch(/href=|https?:|CHF/)
+  })
+
+  it('behauptet keinen Abschluss, solange jemand fehlt oder unsere Unterschrift nicht feststeht', () => {
+    expect(baueEmpfangMail({ ...auftrag, stand: 'teil' })?.html).toContain(
+      'sobald alle eingetragenen Personen unterschrieben haben',
+    )
+    const ohne = baueEmpfangMail({ ...auftrag, fuer_halora: null })
+    expect(ohne?.html).toContain('Auf Ihrer Seite haben damit alle unterschrieben.')
+    expect(ohne?.html).not.toContain('abgeschlossen')
+  })
+
+  it('französisch, und ohne Auftrag oder ohne Zeitpunkt gibt es keine Mail', () => {
+    const fr = baueEmpfangMail({ ...auftrag, sprache: 'fr' })
+    expect(fr?.betreff).toBe('Votre signature nous est parvenue : contrat 200031')
+    expect(fr?.html).toContain('Berta Beispiel a signé pour Halora Energie AG.')
+    expect(baueEmpfangMail({ senden: false })).toBeNull()
+    expect(baueEmpfangMail({ ...auftrag, am: null })).toBeNull()
+    expect(baueEmpfangMail({ ...auftrag, telefon: 'javascript:alert(1)' })?.html).not.toContain('javascript')
   })
 })

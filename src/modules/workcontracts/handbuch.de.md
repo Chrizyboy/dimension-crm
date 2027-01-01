@@ -105,6 +105,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): Nach seiner Unterschrift bekommt der Kunde von selbst eine kurze E-Mail als **Empfangsbeleg**: welcher Vertrag, Tag und Uhrzeit, und dass Vertrag und Nachweis im Portal unter «Unterlagen» liegen. Die Mail hat keinen Link und nennt keinen Preis. Du musst dafür nichts tun.
 - 01.01.2027: Kundenportal (Halora, noch aus): **Fürs Portal freigeben** fragt beim Werkvertrag neu **Für uns unterschreibt**. Wählbar ist, wer dafür eingetragen ist und seine Unterschrift in **Mein Konto** hinterlegt und fürs Kundenportal freigegeben hat; sonst steht der Grund da und die Freigabe geht nicht. Die Unterschrift kommt erst in den Vertrag, wenn der Kunde unterschrieben hat. So ist ein Vertrag nie «abgeschlossen», ohne dass unsere Unterschrift darin steht.
 - 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
 - 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.

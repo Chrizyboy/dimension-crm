@@ -13,10 +13,12 @@ import { sendeAlsApp } from '../_shared/graph_app.ts'
 import { smsSenden } from '../_shared/aspsms.ts'
 import {
   baueCodeMail,
+  baueEmpfangMail,
   baueUnterschriftMail,
   baueUnterschriftSms,
   portalAnfrage,
   type CodeAuftrag,
+  type EmpfangAuftrag,
   type UnterschriftAuftrag,
 } from '../_shared/portal.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
@@ -130,7 +132,17 @@ Deno.serve(async (req) => {
         p_fassung: a.fassung,
         p_code: a.code,
       })
-      return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
+      if (!r.ok) return antwort(401, { ok: false, fehler: 'code' })
+      // Empfangsbeleg per E-Mail. Die Unterschrift gilt auch, wenn die Mail nicht hinausgeht: Sie steht im Portal.
+      try {
+        const beleg = baueEmpfangMail(
+          await dienst.rpc<EmpfangAuftrag>('portal_unterschrift_empfang', { p_token: a.token, p_fassung: a.fassung }),
+        )
+        if (beleg && !(await sendeAlsApp(absender, beleg))) throw new Error('versand')
+      } catch {
+        console.error('portal: Empfangsbeleg nach der Unterschrift nicht gesendet')
+      }
+      return antwort(200, r)
     }
     if (a.art === 'anliegen') {
       // Frage, Nachricht, Störung oder Mangel. Die Datenbank macht daraus genau einen Vorgang, auch bei Wiederholung.

@@ -105,6 +105,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Portail client (Halora, encore désactivé) : après sa signature, le client reçoit automatiquement un court e-mail servant d’**accusé de réception** : quel contrat, le jour et l’heure, et que le contrat et la preuve se trouvent dans le portail sous « Documents ». L’e-mail ne contient ni lien ni prix. Tu n’as rien à faire.
 - 01.01.2027: Portail client (Halora, encore désactivé) : **Libérer pour le portail** demande désormais, pour le contrat d’entreprise, **Signe pour nous**. On peut choisir une personne inscrite pour cela, qui a déposé sa signature dans **Mon compte** et l’a autorisée pour le portail client ; sinon la raison s’affiche et la libération est impossible. La signature n’entre dans le contrat qu’après celle du client. Un contrat n’est ainsi jamais « conclu » sans notre signature.
 - 31.12.2026 : Portail client (Halora, encore désactivé) : le contrat d’entreprise peut naître dans le portail à partir du choix du client et y est signé directement. Dans le dossier de contrat, **Contrat signé (PDF)** ouvre le contrat avec les signatures. La personne qui signe pour nous autorise sa signature pour cela sous **Mon compte**.
 - 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la preuve en PDF.

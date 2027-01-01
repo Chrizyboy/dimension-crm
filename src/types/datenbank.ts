@@ -23759,6 +23759,7 @@ export type Database = {
         Args: { p_erklaerungen: Json; p_fassung: string; p_token: string; p_zeichnung?: Json }
         Returns: Json
       }
+      portal_unterschrift_empfang: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
       portal_unterzeichner_setzen: {
         Args: { p_fassung: string; p_funktion?: string; p_zugang: string }
