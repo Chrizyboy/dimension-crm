@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(11);
+select plan(15);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -69,6 +69,36 @@ values ('test-erneut-1', 'website', 'ergaenzt', '00000000-0000-0000-0000-0000000
 select ok(exists (select 1 from public.aufgaben where bezug_id = '00000000-0000-0000-0000-00000000a7f2'
                    and person_id = '00000000-0000-0000-0000-00000000a7e2' and titel like 'Erneute Anfrage:%'),
   'Erneute Anfrage: Aufgabe an die Person des Leads');
+
+-- «Kein Interesse» und wieder angefragt: der Lead ist wieder offen, mit Verlauf.
+update public.aufgaben set erledigt_am = now()
+ where bezug_id = '00000000-0000-0000-0000-00000000a7f2' and titel like 'Erneute Anfrage:%';
+update public.verkaufschancen set stufe = 'kein_interesse', verlustgrund = 'Test', wiedervorlage_am = '2028-01-01'
+ where id = '00000000-0000-0000-0000-00000000a7f2';
+insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, mail_kennung)
+values ('aenderung', 'Erneute Anfrage über Website (02.01.2027)', '00000000-0000-0000-0000-00000000a7c2',
+        '00000000-0000-0000-0000-00000000a7f2', 'test-erneut-2');
+insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
+values ('test-erneut-2', 'website', 'ergaenzt', '00000000-0000-0000-0000-00000000a7f2');
+select is((select stufe || '/' || coalesce(wiedervorlage_am::text, '-') from public.verkaufschancen
+            where id = '00000000-0000-0000-0000-00000000a7f2'), 'neu/-', 'Kein Interesse: Lead wieder offen');
+select ok(exists (select 1 from public.aktivitaeten where verkaufschance_id = '00000000-0000-0000-0000-00000000a7f2'
+                   and text like 'Wieder offen:%'), 'Wieder offen steht im Verlauf');
+
+-- Telefon der Firma in Kunden-Nachrichten je Mandat.
+insert into public.ausgangskorb (id, kanal, an, text, mandant, kontakt_id) values
+  ('00000000-0000-0000-0000-00000000a7d1', 'sms', '+41761234567',
+   'Rufen Sie mich an: ' || (select wert ->> 'telefon_de' from public.einstellungen where schluessel = 'verkauf'),
+   'halora', '00000000-0000-0000-0000-00000000a7c1'),
+  ('00000000-0000-0000-0000-00000000a7d2', 'sms', '+41761234568',
+   'Rufen Sie mich an: ' || (select wert ->> 'telefon_de' from public.einstellungen where schluessel = 'verkauf'),
+   'dimension', '00000000-0000-0000-0000-00000000a7c2');
+select is((select text from public.ausgangskorb where id = '00000000-0000-0000-0000-00000000a7d1'),
+  'Rufen Sie mich an: ' || (select telefon from public.firmen where mandant = 'halora' order by name limit 1),
+  'Halora: Nummer der Halora-Firma');
+select is((select text from public.ausgangskorb where id = '00000000-0000-0000-0000-00000000a7d2'),
+  'Rufen Sie mich an: ' || (select wert ->> 'telefon_de' from public.einstellungen where schluessel = 'verkauf'),
+  'Dimension: Nummer bleibt');
 
 select * from finish();
 rollback;

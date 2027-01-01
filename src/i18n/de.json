@@ -4190,7 +4190,7 @@
     "vertragTitel": "Werkvertrag {{nummer}} per Mail",
     "offerte": {
       "betreff": "Ihre Offerte {{nummer}} von {{eigeneFirma}}",
-      "text": "Guten Tag\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "werkvertrag": {
       "betreff": "Ihr Werkvertrag {{nummer}} von {{eigeneFirma}}",
@@ -4201,13 +4201,17 @@
     "nachfassTitel": "Nachfass-Mail zur Offerte {{nummer}}",
     "nachfassen": {
       "betreff": "Ihre Offerte {{nummer}} von {{eigeneFirma}}",
-      "text": "Guten Tag\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "auftragsbestaetigung": {
       "betreff": "Ihre Auftragsbestätigung {{nummer}} von {{eigeneFirma}}",
       "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
       "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von {{eigeneFirma}}",
       "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+    },
+    "anrede": {
+      "mitName": "Guten Tag {{name}}",
+      "ohneName": "Guten Tag"
     }
   },
   "ausschreibungen": {

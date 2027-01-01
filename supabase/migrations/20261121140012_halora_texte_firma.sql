@@ -137,11 +137,26 @@ declare
   kunde text;
 begin
   select * into v from public.verkaufschancen where id = new.verkaufschance_id and geloescht_am is null;
-  if v.id is null or v.tour_person_id is null then return null; end if;
+  if v.id is null then return null; end if;
   -- Nur eine echte zweite Anfrage: «Ergänzung» (folgt oft Minuten nach dem Lead), Messe und Grossprojekt nicht.
   if not exists (select 1 from public.aktivitaeten a where a.mail_kennung = new.kennung and a.verkaufschance_id = v.id
                   and a.text like 'Erneute Anfrage über %') then
     return null;
+  end if;
+  -- Ohne Person (alter Lead): an wen die Regeln neue Leads geben, damit die Anfrage nicht untergeht.
+  if v.tour_person_id is null then
+    update public.verkaufschancen x
+       set tour_person_id = intern.verkauf_zustaendig(k.sprache, x.standort_id, x.region_id, x.interesse)
+      from public.kontakte k where x.id = v.id and k.id = x.kontakt_id
+    returning x.* into v;
+    if v.tour_person_id is null then return null; end if;
+  end if;
+  -- «Kein Interesse» und der Kunde fragt wieder an: der Lead ist wieder offen (Prüfung 01.01.2027, B3).
+  if v.stufe = 'kein_interesse' then
+    update public.verkaufschancen set stufe = 'neu', wiedervorlage_am = null, wiedervorlage_grund = null
+     where id = v.id;
+    perform intern.vermerke(v.kontakt_id, v.id, null, 'Wieder offen: Kunde hat nach «Kein Interesse» erneut angefragt',
+                            jsonb_build_object('automatisch', true));
   end if;
   -- Schon eine offene Aufgabe dazu: nicht noch eine.
   if exists (select 1 from public.aufgaben a where a.bezug_tabelle = 'verkaufschancen' and a.bezug_id = v.id
@@ -164,6 +179,40 @@ create trigger erneut_melden after insert on intern.mail_eingang
   execute function intern.anfrage_erneut_melden();
 revoke execute on function intern.lead_uebergeben(), intern.anfrage_erneut_melden() from public, anon, authenticated;
 
+
+-- 4. Telefon der Firma in Kunden-Nachrichten (Prüfung 01.01.2027): Vorlagen setzen als Rückfall die Nummer von
+--    Dimension Solaire ein (einstellungen.verkauf.telefon_de/_fr, werkvertrag.telefon_*). Im anderen Mandat steht
+--    dort die Nummer seiner Firma (firmen.telefon). Dimension bleibt unverändert.
+/** Tauscht in Text und Betreff eines Ausgangs-Eintrags die Firmennummern von Dimension gegen die des Mandats. */
+create or replace function intern.ausgang_telefon_im_mandat() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  eigene text;
+  fremd text;
+begin
+  if coalesce(new.mandant, 'dimension') = 'dimension' then return new; end if;
+  select nullif(f.telefon, '') into eigene from public.firmen f
+   where f.mandant = new.mandant and f.geloescht_am is null order by f.name limit 1;
+  if eigene is null then return new; end if;
+  for fremd in
+    select distinct x from (
+      select e.wert ->> k as x from public.einstellungen e, unnest(array['telefon_de', 'telefon_fr']) k
+       where e.schluessel in ('verkauf', 'werkvertrag')
+      union all
+      select f.telefon from public.firmen f where f.mandant = 'dimension' and f.geloescht_am is null) t
+     where nullif(x, '') is not null and x <> eigene
+  loop
+    new.text := replace(new.text, fremd, eigene);
+    new.html := replace(new.html, fremd, eigene);
+  end loop;
+  return new;
+end
+$$;
+drop trigger if exists telefon_im_mandat on public.ausgangskorb;
+create trigger telefon_im_mandat before insert on public.ausgangskorb
+  for each row execute function intern.ausgang_telefon_im_mandat();
+revoke execute on function intern.ausgang_telefon_im_mandat() from public, anon, authenticated;
+
 -- marke_im_text liest nur Konfiguration (mandanten, firmen) und muss die Firma des Ziel-Mandats finden, auch wenn
 -- die Person gerade im anderen Mandat arbeitet. Darum wie firma_fuer_beleg ohne Mandats-Filter (Ausnahme).
 create or replace function intern.mandatslogik_ausnahme(p_oid oid)
@@ -172,10 +221,12 @@ language sql
 stable
 as $function$
   select p.proname in ('mandant', 'mandant_setzen', 'meine_mandate', 'mandant_wechseln', 'kunde_mandant_setzen',
-                       'mandat_verschieben', 'firma_fuer_beleg', 'marke_im_text')
+                       'mandat_verschieben', 'firma_fuer_beleg', 'marke_im_text',
+                       'ausgang_telefon_im_mandat')
       or pg_get_functiondef(p.oid) ~* '(vault\.|\mnet\.|\mcron\.|storage\.|auth\.users|auth\.identities|auth\.sessions|supabase_migrations|(alter|create|drop)\s+(table|policy|trigger|index|function|role))'
     from pg_proc p where p.oid = p_oid
 $function$;
 alter function intern.marke_im_text(text, text) owner to postgres;
+alter function intern.ausgang_telefon_im_mandat() owner to postgres;
 
 select intern.mandatslogik_einrichten();

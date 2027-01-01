@@ -51,7 +51,7 @@ export function Sammelaenderung({ gewaehlt, onFertig }: SammelaenderungProps) {
 
   const ausfuehren = useVerkaufAenderung(async () => {
     const ids = leads.map((g) => g.verkaufschanceId as string)
-    if (was === 'person') await aendereLeads(ids, { tour_person_id: wert || null })
+    if (was === 'person' && wert) await aendereLeads(ids, { tour_person_id: wert })
     if (was === 'region') await aendereLeads(ids, { region_id: wert || null })
     if (was === 'quelle') await aendereLeads(ids, { quelle: wert || null })
     if (was === 'stand')

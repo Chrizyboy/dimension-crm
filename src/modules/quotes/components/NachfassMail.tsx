@@ -1,3 +1,4 @@
+import { mailAnrede } from '../lib/mailAnrede'
 import { useTranslation } from 'react-i18next'
 import { MailDialog } from '@/components/shared/MailDialog'
 import i18n from '@/i18n'
@@ -25,6 +26,7 @@ export default function NachfassMail({ o, onSchliessen }: { o: Offerte; onSchlie
         an: o.email ?? '',
         betreff: tk('mail.nachfassen.betreff', { nummer: o.nummer }),
         text: tk('mail.nachfassen.text', {
+          anrede: mailAnrede(tk, o.name),
           datum: o.angebotAm ? formatDatum(o.angebotAm) : '',
           absender: ich?.name ?? '',
         }),
