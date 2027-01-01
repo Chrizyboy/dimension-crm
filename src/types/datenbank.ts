@@ -11135,6 +11135,7 @@ export type Database = {
           mandate: string[]
           nachfolge_id: string | null
           name: string
+          portrait: string | null
           profil: NonNullable<Json>
           rechte: string[]
           rolle: string
@@ -11164,6 +11165,7 @@ export type Database = {
           mandate?: string[]
           nachfolge_id?: string | null
           name: string
+          portrait?: string | null
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -11192,6 +11194,7 @@ export type Database = {
           mandate?: string[]
           nachfolge_id?: string | null
           name?: string
+          portrait?: string | null
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -22781,6 +22784,7 @@ export type Database = {
       anfrage_uebernehmen: { Args: { p: Json }; Returns: Json }
       anfrage_uebersprungen: { Args: { p_kennung: string; p_quelle: string }; Returns: undefined }
       anlage_akte: { Args: { p_id: string }; Returns: Json }
+      anlage_live_setzen: { Args: { p_anlage: string; p_werte: Json }; Returns: undefined }
       anmelde_sprache: { Args: { p_email: string; p_sprache: string }; Returns: undefined }
       anschreiben_ablehnen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       anschreiben_aendern: { Args: { p_betreff: string; p_id: string; p_text: string }; Returns: undefined }
@@ -23932,6 +23936,8 @@ export type Database = {
         Returns: Json
       }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
+      portal_zugang_anlegen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }
+      portrait_setzen: { Args: { p_bild: string }; Returns: boolean }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }
       posteingang_aufgabe: {
         Args: { p_faellig: string; p_id: string; p_person: string; p_titel: string }

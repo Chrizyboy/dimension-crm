@@ -206,6 +206,18 @@
         "an": "Ta signature est autorisée pour le portail client.",
         "aus": "Ta signature n'est plus utilisée dans le portail client."
       }
+    },
+    "portrait": {
+      "titel": "Ma photo",
+      "text": "Elle apparaît dans le portail client et dans les e-mails aux clients de Halora, à côté de ton nom. Toi seul peux la déposer ou la retirer. Sans photo, c’est ton initiale qui s’affiche.",
+      "bild": "Ta photo",
+      "keines": "Aucune photo déposée.",
+      "hochladen": "Déposer une photo",
+      "ersetzen": "Remplacer la photo",
+      "entfernen": "Retirer",
+      "gespeichert": "Photo enregistrée",
+      "entfernt": "Photo retirée",
+      "fehler": "Photo non enregistrée. Merci d’essayer une autre image (JPEG, PNG ou WebP)."
     }
   },
   "fehler": {
@@ -3898,7 +3910,9 @@
     "werkvertrag_freigabe_fehlt": "Ce contrat n’est pas encore validé. Merci de demander d’abord la validation.",
     "werkvertrag_freigabe_unnoetig": "Tu peux valider ce contrat toi-même, pas besoin de demande.",
     "werkvertrag_freigabe_zu_spaet": "Ce contrat est déjà signé ou annulé.",
-    "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat."
+    "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat.",
+    "portrait_nur_selbst": "Seule la personne elle-même peut déposer sa photo.",
+    "portrait_form": "L’image n’a pas un format valable ou est trop grande."
   },
   "ausgang": {
     "knopf": {

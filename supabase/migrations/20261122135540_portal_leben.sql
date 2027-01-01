@@ -1,7 +1,8 @@
 -- Kundenportal «mit Leben» (Chris, 1.1.2027: «wirkt so leer wie Spital», «auch das Bild vom Berater», «wie im
 -- Herstellerportal»), dazu der Zugang ohne Einladungs-Mail für die Offert-Mails (Absprache mit dem Bereich Offerten).
 --
---  1. Foto der Ansprechperson: `personen.portrait` (kleines Bild als Daten-Adresse). Setzen kann es nur die Person
+--  1. Foto der Ansprechperson: `personen.portrait` (kleines Bild als Daten-Adresse, JPEG oder PNG: Outlook zeigt
+--     WebP in Mails oft nicht). Setzen kann es nur die Person
 --     selbst (`portrait_setzen`, Trigger `portrait_nur_selbst`); entfernen darf es auch die Administration.
 --  2. Live-Werte der Anlage: `intern.anlagen_live` hält je Anlage den letzten Stand vom Hersteller (Leistung Dach,
 --     Haus, Speicher, Netz). Geschrieben nur vom Server (`anlage_live_setzen`, service_role), gelesen nur über die
@@ -15,7 +16,7 @@ alter table public.personen add column if not exists portrait text;
 alter table public.personen drop constraint if exists personen_portrait_form;
 alter table public.personen add constraint personen_portrait_form check (
   portrait is null
-  or (length(portrait) <= 120000 and portrait ~ '^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$'));
+  or (length(portrait) <= 120000 and portrait ~ '^data:image/(jpeg|png);base64,[A-Za-z0-9+/]+=*$'));
 comment on column public.personen.portrait is
   'Eigenes Foto (quadratisch, klein, als Daten-Adresse) für Kundenportal und Kundenmails. Setzt nur die Person selbst über portrait_setzen.';
 
@@ -46,7 +47,7 @@ declare
 begin
   if ich is null then raise exception using errcode = '42501', message = 'recht.fehlt'; end if;
   if p_bild is not null
-     and (length(p_bild) > 120000 or p_bild !~ '^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/]+=*$') then
+     and (length(p_bild) > 120000 or p_bild !~ '^data:image/(jpeg|png);base64,[A-Za-z0-9+/]+=*$') then
     raise exception using errcode = 'P0001', message = 'portrait.form';
   end if;
   update public.personen set portrait = p_bild where id = ich;
@@ -251,9 +252,11 @@ declare
   link text;
   text_ text;
   aus uuid;
+  zugang uuid;
 begin
-  select * into z from public.portal_zugaenge
-   where id = (public.portal_zugang_anlegen(p_kontakt, p_objekt, p_rolle) ->> 'zugang_id')::uuid;
+  -- Erst anlegen, dann lesen: in einer einzigen Abfrage sähe das Lesen die eben angelegte Zeile noch nicht.
+  zugang := (public.portal_zugang_anlegen(p_kontakt, p_objekt, p_rolle) ->> 'zugang_id')::uuid;
+  select * into z from public.portal_zugaenge where id = zugang;
   select * into k from public.kontakte where id = p_kontakt;
   sprache := case when k.sprache = 'fr' then 'fr' else 'de' end;
 

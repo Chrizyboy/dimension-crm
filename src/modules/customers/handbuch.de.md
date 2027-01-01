@@ -113,6 +113,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): Das Portal zeigt **Bilder** zu Offerte, Varianten, Anlage und «Weitere Leistungen» und neben dem Namen der Ansprechperson ihr **Foto** (aus Mein Konto › **Mein Foto**, sonst der Anfangsbuchstabe). Bei der Anlage steht «Jetzt gerade» mit den Live-Werten, sobald die Anlage beim Hersteller angebunden ist; ohne Anbindung steht dort nichts.
 - 01.01.2027: Kundenportal (Halora, noch aus): Hat eine Offerte mehrere **Varianten**, sieht der Kunde sie unter «Unterlagen» mit Preis und PDF und wählt eine. Seine Wahl steht im Verlauf des Kunden. Bei einer Richtofferte sind es Richtpreise zum Vergleichen, mit **Termin anfragen**.
 - 01.01.2027: Kundenportal (Halora, noch aus): Unter «Projekt» sieht der Kunde die **offenen Punkte** nach der Abnahme (Vorbehalte aus dem Rapport, eigene Meldungen). Gepflegt werden sie im Projekt unter Mängel; von Hand erfasste bleiben intern.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde findet das **Inbetriebnahme-Protokoll** unter «Unterlagen» und bei seiner Anlage, sobald es im IBN-Rapport freigegeben ist (Baustelle › Rapport › **Fürs Kundenportal freigeben**).

@@ -113,6 +113,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Portail client (Halora, encore désactivé) : le portail montre des **images** pour l’offre, les variantes, l’installation et « Autres prestations » et, à côté du nom de l’interlocuteur, sa **photo** (depuis Mon compte › **Ma photo**, sinon l’initiale). Pour l’installation, « En ce moment » affiche les valeurs en direct dès que l’installation est reliée chez le fabricant ; sans liaison, rien n’y figure.
 - 01.01.2027: Portail client (Halora, encore désactivé) : si une offre comporte plusieurs **variantes**, le client les voit sous « Documents » avec le prix et le PDF et en choisit une. Son choix figure dans l’historique du client. Pour une offre indicative, ce sont des prix indicatifs pour comparer, avec **Demander un rendez-vous**.
 - 01.01.2027: Portail client (Halora, encore désactivé) : sous « Projet », le client voit les **points en suspens** après la réception (réserves du rapport, ses propres signalements). Ils se gèrent dans le projet sous Défauts ; ceux saisis à la main restent internes.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le client trouve le **procès-verbal de mise en service** sous « Documents » et dans son installation dès qu’il est validé dans le rapport de mise en service (Chantier › Rapport › **Valider pour le portail client**).

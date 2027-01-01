@@ -206,6 +206,18 @@
         "an": "Deine Unterschrift ist fürs Kundenportal freigegeben.",
         "aus": "Deine Unterschrift wird im Kundenportal nicht mehr verwendet."
       }
+    },
+    "portrait": {
+      "titel": "Mein Foto",
+      "text": "Erscheint im Kundenportal und in Kundenmails von Halora neben deinem Namen. Nur du kannst es hochladen oder entfernen. Ohne Foto steht dort dein Anfangsbuchstabe.",
+      "bild": "Dein Foto",
+      "keines": "Noch kein Foto hinterlegt.",
+      "hochladen": "Foto hochladen",
+      "ersetzen": "Foto ersetzen",
+      "entfernen": "Entfernen",
+      "gespeichert": "Foto gespeichert",
+      "entfernt": "Foto entfernt",
+      "fehler": "Foto nicht gespeichert. Bitte ein anderes Bild versuchen (JPEG, PNG oder WebP)."
     }
   },
   "fehler": {
@@ -3898,7 +3910,9 @@
     "werkvertrag_freigabe_fehlt": "Dieser Vertrag ist noch nicht freigegeben. Bitte frage zuerst die Freigabe an.",
     "werkvertrag_freigabe_unnoetig": "Du kannst diesen Vertrag selbst freigeben, eine Anfrage braucht es nicht.",
     "werkvertrag_freigabe_zu_spaet": "Dieser Vertrag ist schon unterschrieben oder storniert.",
-    "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage."
+    "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage.",
+    "portrait_nur_selbst": "Ein Foto kann nur die Person selbst hinterlegen.",
+    "portrait_form": "Das Bild hat kein gültiges Format oder ist zu gross."
   },
   "ausgang": {
     "knopf": {
