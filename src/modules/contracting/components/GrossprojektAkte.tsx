@@ -12,6 +12,7 @@ import { melde } from '@/services/meldungen'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { useDarfUebernehmen, useGrossprojekte, useNeuLaden } from '../hooks/useGrossprojekte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { adresse, kartenLink, STAND_TON } from '../lib/anzeige'
 import { anreichern, entscheiden } from '../services/grossprojekte'
 import type { Grossprojekt } from '../types'
@@ -47,6 +48,7 @@ export function GrossprojektAkte({
   const [holt, setHolt] = useState(false)
   const g = useGrossprojekte().data?.find((x) => x.id === id)
   const darfBewilligen = useDarfUebernehmen()
+  const ich = useAnmeldung((z) => z.ich?.id)
 
   // Gebäudedaten jetzt holen. Ist der Dienst des Bundes nicht erreichbar, holt der Zeitplan sie später.
   async function holen(projekt: string) {
@@ -83,18 +85,22 @@ export function GrossprojektAkte({
         </Button>
       )
     }
+    // Nein und Später wie «Übernehmen»: Andy, seine Vertretung oder die verantwortliche Person.
+    const darfNein = darfBewilligen || (!!x.verantwortlich_id && x.verantwortlich_id === ich)
     return (
       <>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            onAktion('verwerfen')
-          }}
-        >
-          <X />
-          {t('grossprojekte.entscheid.verwerfen')}
-        </Button>
-        {x.stand === 'pruefen' && (
+        {darfNein && (
+          <Button
+            variant="ghost"
+            onClick={() => {
+              onAktion('verwerfen')
+            }}
+          >
+            <X />
+            {t('grossprojekte.entscheid.verwerfen')}
+          </Button>
+        )}
+        {darfNein && x.stand === 'pruefen' && (
           <Button
             variant="secondary"
             onClick={() => {

@@ -67,9 +67,9 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await expect(akte.getByRole('combobox', { name: /Verantwortlich bei uns/ })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  await akte.getByRole('button', { name: 'Verwerfen' }).click()
-  let frage = page.getByRole('dialog', { name: 'Grossprojekt verwerfen' })
-  await frage.getByRole('button', { name: 'Verwerfen' }).click()
+  await akte.getByRole('button', { name: 'Nein', exact: true }).click()
+  let frage = page.getByRole('dialog', { name: 'Nein zu diesem Grossprojekt' })
+  await frage.getByRole('button', { name: 'Nein', exact: true }).click()
   await expect(frage.getByText('Bitte ausfüllen.')).toBeVisible()
   await frage.getByRole('button', { name: 'Abbrechen' }).click()
 

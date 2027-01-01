@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(59);
+select plan(60);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -137,9 +137,16 @@ select throws_ok($$ select public.grossprojekt_entscheiden((select id from t whe
   '42501', 'grossprojekt.nicht_bewilligen', 'Verkauf darf nicht bewilligen');
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'verwerfen') $$,
   'P0001', 'grossprojekt.grund_fehlt', 'Verwerfen braucht einen Grund');
+reset role;
+update public.grossprojekte set verantwortlich_id = '00000000-0000-0000-0000-0000000008d1' where id = (select id from t where name = 'hand');
+set local role authenticated;
+select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'verwerfen',
+  '{"grund": "passt nicht"}') $$, '42501', 'grossprojekt.nicht_bewilligen', 'Nein sagt nicht der Verkauf, sondern wer übernimmt');
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000008c1", "role": "authenticated"}', true);
 select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'beobachten',
   jsonb_build_object('wiedervorlage_am', current_date - 1, 'grund', 'Baubewilligung abwarten'));
 select is((select stand from public.grossprojekte where id = (select id from t where name = 'hand')), 'beobachten', 'beobachten');
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000008c2", "role": "authenticated"}', true);
 
 select throws_ok($$ select public.grossprojekt_an_verkauf((select id from t where name = 'hand')) $$,
   'P0001', 'grossprojekt.nicht_bewilligt', 'An Verkauf erst, wenn übernommen');

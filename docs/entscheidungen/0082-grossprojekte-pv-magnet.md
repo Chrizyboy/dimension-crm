@@ -51,6 +51,9 @@ Was der Code bis dahin tat:
    wiederhergestellt hängt er wieder daran. Baumeldungen zählen nur mit einem Stichwort für Betriebsbauten
    (`magnet.stichworte_gross`, am Wortanfang: «stall» trifft nicht «Installation»), und nur Funde der Dachsuche zählen
    gegen `pro_woche`. Der Vorrat kennt kein Mandat: `pro_woche` gilt für beide zusammen (offen für Chris).
+   Nein und Später entscheidet wie Übernehmen nur Andy, seine Vertretung oder die verantwortliche Person. Eine
+   Website-Anfrage zu einem noch nicht übernommenen Fund läutet nur bei diesen, nicht bei der Person im Verkauf.
+   «An Verkauf übergeben» verknüpft einen offenen Lead der Firma nur für dasselbe Gebäude (PLZ und Strasse).
 4. **Ruhe.** Glocke gebündelt je Person und Lauf: eine für neue Treffer («3 neue Grossprojekte»), eine für fällige
    Schritte («2 Grossprojekte brauchen dich»). Glocke für neue Treffer ab `melden_ab` = 55 Punkten. «Mein Tag» zeigt
    die Karte zuunterst und nur, wenn die Person verantwortlich ist und etwas fällig ist oder (nur wer übernehmen darf)

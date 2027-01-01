@@ -43,7 +43,7 @@ export function EntscheidDialog({
     }
     const fertig = await aus(
       () => entscheiden(id, art, { grund: grund.trim(), ...(art === 'beobachten' ? { wiedervorlage_am: datum } : {}) }),
-      art === 'verwerfen' ? { de: 'Verworfen', fr: 'Écarté' } : { de: 'Später wieder', fr: 'Plus tard' },
+      art === 'verwerfen' ? { de: 'Nein vermerkt', fr: 'Non noté' } : { de: 'Später wieder', fr: 'Plus tard' },
     )
     if (fertig) onSchliessen()
   }

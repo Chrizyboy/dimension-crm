@@ -1801,7 +1801,7 @@
       "wiedervorlage": "Reprendre le {{datum}}.",
       "aus": "Clos : {{grund}}",
       "gewonnen": "Gagné. La suite se passe dans le projet.",
-      "imGrossprojekt": "Pas d’appel nécessaire d’ici : la prochaine étape figure dans le grand projet."
+      "imGrossprojekt": "Issu d’un grand projet : saisir ici le rendez-vous ou l’offre, l’historique et les documents sont dans le grand projet."
     },
     "dach": {
       "titel": "Toit et bâtiment",
@@ -11322,7 +11322,7 @@
     "reiter": {
       "pruefen": "Cette semaine",
       "beobachten": "Plus tard",
-      "bewilligt": "Approuvés",
+      "bewilligt": "Repris",
       "alle": "Tous",
       "annahmen": "Hypothèses",
       "pipeline": "En cours"
@@ -11346,8 +11346,8 @@
     "stand": {
       "pruefen": "À examiner",
       "beobachten": "Plus tard",
-      "bewilligt": "Approuvé",
-      "verworfen": "Écarté"
+      "bewilligt": "Repris",
+      "verworfen": "Non"
     },
     "art": {
       "pv": "PV",
@@ -11481,7 +11481,7 @@
       "spaeter": "Le service fédéral est indisponible. Dimension Work récupère les données dans l’heure.",
       "anVerkauf": "Transmettre à la vente",
       "anVerkaufTitel": "Transmettre « {{name}} » à la vente ?",
-      "anVerkaufHinweis": "Crée le client et le lead. Ce n’est qu’alors que les affaires courantes voient ce grand projet."
+      "anVerkaufHinweis": "Crée le client et le lead (si l’entreprise a déjà un lead ouvert pour ce bâtiment, il est lié). Ce n’est qu’alors que les affaires courantes voient ce grand projet."
     },
     "schaetzung": {
       "pv": "Photovoltaïque",
@@ -11496,9 +11496,9 @@
     "entscheid": {
       "bewilligen": "Reprendre",
       "beobachten": "Plus tard",
-      "verwerfen": "Écarter",
+      "verwerfen": "Non",
       "zurueck": "Réexaminer",
-      "verwerfenTitel": "Écarter le grand projet",
+      "verwerfenTitel": "Non à ce grand projet",
       "verwerfenText": "Pourquoi ne convient-il pas ? La raison aide à améliorer le moniteur.",
       "beobachtenTitel": "Revoir le grand projet plus tard",
       "beobachtenText": "À cette date, il revient dans « Cette semaine », par exemple après le permis de construire.",

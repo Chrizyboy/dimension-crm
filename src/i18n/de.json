@@ -1801,7 +1801,7 @@
       "wiedervorlage": "Wieder vorlegen am {{datum}}.",
       "aus": "Abgeschlossen: {{grund}}",
       "gewonnen": "Gewonnen. Weiter geht es im Projekt.",
-      "imGrossprojekt": "Kein Anruf von hier aus nötig: Der nächste Schritt steht im Grossprojekt."
+      "imGrossprojekt": "Aus einem Grossprojekt: Termin oder Offerte hier erfassen, Verlauf und Unterlagen stehen im Grossprojekt."
     },
     "dach": {
       "titel": "Dach und Gebäude",
@@ -11322,7 +11322,7 @@
     "reiter": {
       "pruefen": "Diese Woche",
       "beobachten": "Später",
-      "bewilligt": "Bewilligt",
+      "bewilligt": "Übernommen",
       "alle": "Alle",
       "annahmen": "Annahmen",
       "pipeline": "In Arbeit"
@@ -11346,8 +11346,8 @@
     "stand": {
       "pruefen": "Prüfen",
       "beobachten": "Später",
-      "bewilligt": "Bewilligt",
-      "verworfen": "Verworfen"
+      "bewilligt": "Übernommen",
+      "verworfen": "Nein"
     },
     "art": {
       "pv": "PV",
@@ -11481,7 +11481,7 @@
       "spaeter": "Der Bund ist gerade nicht erreichbar. Dimension Work holt die Gebäudedaten innert einer Stunde.",
       "anVerkauf": "An Verkauf übergeben",
       "anVerkaufTitel": "«{{name}}» an den Verkauf übergeben?",
-      "anVerkaufHinweis": "Legt Kunde und Lead an. Erst dann sieht das Tagesgeschäft dieses Grossprojekt."
+      "anVerkaufHinweis": "Legt Kunde und Lead an (hat die Firma für dieses Gebäude schon einen offenen Lead, wird er verknüpft). Erst dann sieht das Tagesgeschäft dieses Grossprojekt."
     },
     "schaetzung": {
       "pv": "Photovoltaik",
@@ -11496,9 +11496,9 @@
     "entscheid": {
       "bewilligen": "Übernehmen",
       "beobachten": "Später",
-      "verwerfen": "Verwerfen",
+      "verwerfen": "Nein",
       "zurueck": "Wieder prüfen",
-      "verwerfenTitel": "Grossprojekt verwerfen",
+      "verwerfenTitel": "Nein zu diesem Grossprojekt",
       "verwerfenText": "Warum passt es nicht? Der Grund hilft, den Monitor zu verbessern.",
       "beobachtenTitel": "Grossprojekt später anschauen",
       "beobachtenText": "Am Datum kommt es wieder in «Diese Woche», zum Beispiel nach der Baubewilligung.",

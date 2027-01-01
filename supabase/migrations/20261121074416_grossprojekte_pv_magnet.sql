@@ -282,12 +282,14 @@ create trigger a0_gp_mandat before insert on public.grossprojekte
 create or replace function intern.gp_uebernommen_pruefen(g public.grossprojekte) returns void
 language plpgsql security definer set search_path = '' as $$
 begin
+  -- Nein und Später entscheidet wie «Übernehmen» Andy, seine Vertretung oder die verantwortliche Person
+  -- (Zeitplan ohne Login bleibt frei).
+  if auth.uid() is not null and not (intern.gp_darf_bewilligen() or g.verantwortlich_id = intern.meine_person_id()) then
+    raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
+  end if;
   if g.stand <> 'bewilligt' then return; end if;
   if exists (select 1 from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is null) then
     raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
-  end if;
-  if not (intern.gp_darf_bewilligen() or g.verantwortlich_id = intern.meine_person_id()) then
-    raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
   end if;
   update public.aufgaben a
      set erledigt_am = now(), erledigt_von = intern.meine_person_id(), erledigt_notiz = 'Grossprojekt zurückgenommen'
@@ -388,7 +390,10 @@ begin
    limit 1;
   -- Hat die Firma schon einen offenen Lead (frühere Anfrage), ist das derselbe Vorgang: verknüpfen statt ein zweiter.
   select v.id into v_lead from public.verkaufschancen v
+   join public.objekte o on o.id = v.objekt_id
    where v.kontakt_id = v_kontakt and v.geloescht_am is null and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart', 'zur_offerte')
+     -- Nur für dasselbe Gebäude: ein Lead der Firma für ein anderes Gebäude ist ein anderes Geschäft.
+     and o.plz = g.plz and intern.gp_norm_strasse(o.strasse) = intern.gp_norm_strasse(g.strasse)
      and not exists (select 1 from public.grossprojekte x where x.verkaufschance_id = v.id and x.id <> g.id and x.geloescht_am is null)
    order by v.erstellt_am desc limit 1;
   if v_lead is not null then
@@ -572,6 +577,54 @@ update public.verkaufschancen v set tour_person_id = g.verantwortlich_id
    and g.stand = 'bewilligt';
 select set_config('gp.eine_person', '', true);
 
+
+/** Website-Anfrage zu einem Grossprojekt vermerken (wie bisher), Glocke vor dem Übernehmen nur an wer entscheidet. */
+create or replace function intern.gp_anfrage_vermerken(p_id uuid, p jsonb, p_text text, p_schritt boolean) returns void
+language plpgsql security definer set search_path = '' as $$
+declare
+  g public.grossprojekte;
+  kd jsonb := coalesce(p -> 'kontakt', '{}');
+  v_name text := coalesce(nullif(trim(concat_ws(' ', kd ->> 'vorname', kd ->> 'nachname')), ''), kd ->> 'email', kd ->> 'telefon', '?');
+  v_neu boolean;
+  v_schritt text;
+  v_am date;
+begin
+  select * into g from public.grossprojekte where id = p_id;
+  v_neu := not exists (select 1 from jsonb_array_elements(g.kontakte) k
+                        where (nullif(kd ->> 'email', '') is not null and lower(k ->> 'email') = lower(kd ->> 'email'))
+                           or (length(intern.telefon_ziffern(kd ->> 'telefon')) >= 9
+                               and intern.telefon_ziffern(k ->> 'telefon') = intern.telefon_ziffern(kd ->> 'telefon')));
+  if p_schritt then
+    select v.schritt, v.am into v_schritt, v_am from intern.gp_schritt_vorgabe('website', g.sprache) v;
+  end if;
+  perform set_config('gp.ablauf', 'ja', true);
+  update public.grossprojekte x set
+    kontakte = case when v_neu then x.kontakte || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
+                 'name', v_name, 'rolle', 'andere', 'funktion', 'Anfrage über die Website',
+                 'email', nullif(trim(kd ->> 'email'), ''), 'telefon', nullif(trim(kd ->> 'telefon'), ''))))
+                    else x.kontakte end,
+    naechster_schritt = coalesce(v_schritt || ': ' || v_name, x.naechster_schritt),
+    naechster_schritt_am = case when v_schritt is not null then v_am else x.naechster_schritt_am end,
+    schritt_gemeldet_am = case when v_schritt is not null then null else x.schritt_gemeldet_am end
+  where x.id = p_id;
+  perform set_config('gp.ablauf', '', true);
+  perform intern.gp_vermerk(p_id, concat_ws(E'\n', p_text || ': ' || v_name,
+      nullif(trim(p -> 'lead' ->> 'kommentar_kunde'), ''),
+      case when v_schritt is not null and g.naechster_schritt is not null
+           then 'Bisher geplant: ' || g.naechster_schritt || coalesce(' (bis ' || to_char(g.naechster_schritt_am, 'DD.MM.YYYY') || ')', '') end),
+    jsonb_build_object('art', 'website', 'kennung', p ->> 'kennung'));
+  insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel, popup)
+  select x, 'warnung', p_text || ': ' || coalesce(g.bauherr, g.titel), 'Demande du site web : ' || coalesce(g.bauherr, g.titel),
+         concat_ws(' · ', v_name, nullif(trim(kd ->> 'telefon'), ''), g.nummer),
+         concat_ws(' · ', v_name, nullif(trim(kd ->> 'telefon'), ''), g.nummer),
+         '/contracting?projekt=' || g.id, true
+    -- Noch nicht übernommen: nur an wer entscheidet. Die Person im Verkauf hat ihren Lead und braucht keine zweite
+    -- Glocke mit «bitte entscheiden», die sie gar nicht darf.
+    from (select distinct y from unnest(case when g.stand = 'bewilligt' then intern.gp_empfaenger(g)
+                                             else intern.gp_personen('bewilligen') end) y
+           where y is not null) d(x);
+end
+$$;
 
 -- ---------- 5. Glocke gebündelt ----------
 

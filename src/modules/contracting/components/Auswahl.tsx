@@ -11,6 +11,7 @@ import { useTaste } from '@/hooks/useTaste'
 import { cn } from '@/lib/utils'
 import { useAktion } from '../hooks/useAktion'
 import { useDarfUebernehmen, useGrossprojekte, useRegeln, useSucheStand } from '../hooks/useGrossprojekte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { name, zahl } from '../lib/anzeige'
 import { auftragPv, fehlt, magnetGruende, magnetMax, summe } from '../lib/magnet'
 import { inArbeit, kwpVon } from '../lib/pipeline'
@@ -35,12 +36,15 @@ function AuswahlKarte({
   g,
   aktiv,
   darf,
+  darfNein,
   onWahl,
   onOeffnen,
 }: {
   g: Grossprojekt
   aktiv: boolean
   darf: boolean
+  /** Später und Nein: wer übernehmen darf oder verantwortlich ist (wie `grossprojekt_entscheiden`). */
+  darfNein: boolean
   onWahl: (art: 'ja' | 'beobachten' | 'verwerfen') => void
   onOeffnen: () => void
 }) {
@@ -135,24 +139,28 @@ function AuswahlKarte({
             {t('grossprojekte.auswahl.ja')}
           </Button>
         )}
-        <Button
-          variant="secondary"
-          onClick={() => {
-            onWahl('beobachten')
-          }}
-        >
-          <Eye />
-          {t('grossprojekte.auswahl.spaeter')}
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            onWahl('verwerfen')
-          }}
-        >
-          <X />
-          {t('grossprojekte.auswahl.nein')}
-        </Button>
+        {darfNein && (
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                onWahl('beobachten')
+              }}
+            >
+              <Eye />
+              {t('grossprojekte.auswahl.spaeter')}
+            </Button>
+            <Button
+              variant="ghost"
+              onClick={() => {
+                onWahl('verwerfen')
+              }}
+            >
+              <X />
+              {t('grossprojekte.auswahl.nein')}
+            </Button>
+          </>
+        )}
       </div>
     </Karte>
   )
@@ -187,6 +195,8 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
   const [index, setIndex] = useState(0)
   const [frage, setFrage] = useState<{ id: string; art: 'verwerfen' | 'beobachten' } | null>(null)
   const darf = useDarfUebernehmen()
+  const ich = useAnmeldung((z) => z.ich?.id)
+  const darfNein = (g: Grossprojekt | undefined) => darf || (!!g?.verantwortlich_id && g.verantwortlich_id === ich)
   const offen = (daten.data ?? []).filter((g) => g.stand === 'pruefen' && !g.ausschluss)
   const seit = montag()
   const woche = (daten.data ?? []).filter((g) => g.entschieden_am && g.entschieden_am.slice(0, 10) >= seit)
@@ -231,7 +241,7 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
     () => {
       wahl(aktiv, 'beobachten')
     },
-    tasten,
+    tasten && darfNein(aktiv),
     t('grossprojekte.auswahl.tasteB'),
   )
   useTaste(
@@ -239,7 +249,7 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
     () => {
       wahl(aktiv, 'verwerfen')
     },
-    tasten,
+    tasten && darfNein(aktiv),
     t('grossprojekte.auswahl.tasteN'),
   )
   useTaste(
@@ -279,6 +289,7 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
               g={g}
               aktiv={g.id === aktiv?.id}
               darf={darf}
+              darfNein={darfNein(g)}
               onWahl={(a) => {
                 wahl(g, a)
               }}
