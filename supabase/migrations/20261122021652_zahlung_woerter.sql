@@ -20,6 +20,7 @@ declare
   v_inkl boolean := false;
   v_pos jsonb := '[]';
   v_titel text;
+  v_zw_nr integer;
   v_sprache text;
   v_cfg jsonb := intern.fin_cfg();
   v_id uuid;
@@ -41,8 +42,11 @@ begin
     v_projekt := v_zp.projekt_id;
     -- Art nach der Reihenfolge im Zahlungsplan, nicht nach der Reihenfolge der Entwürfe: erste Tranche =
     -- Anzahlung, letzte = Schluss, dazwischen Teilrechnung (Prüfung 1.1.2027).
-    select case when x.n > 1 and x.nr = x.n then 'schluss' when x.nr = 1 then 'anzahlung' else 'teilzahlung' end
-      into v_art
+    -- Bei vier Raten gibt es zwei Zwischenrechnungen: sie bekommen eine Nummer («1. Zwischenrechnung»), damit
+    -- man sie in Liste, PDF und Portal unterscheiden kann.
+    select case when x.n > 1 and x.nr = x.n then 'schluss' when x.nr = 1 then 'anzahlung' else 'teilzahlung' end,
+           case when x.n > 3 and x.nr > 1 and x.nr < x.n then x.nr - 1 end
+      into v_art, v_zw_nr
       from (select z.id, row_number() over (order by z.reihenfolge nulls last, z.faellig_am nulls last, z.erstellt_am, z.id) as nr,
                    count(*) over () as n
               from public.zahlungsplan z where z.projekt_id = v_projekt and z.geloescht_am is null) x
@@ -148,7 +152,10 @@ begin
     from public.kontakte k where k.id = v_kontakt;
   v_titel := coalesce(nullif(trim(p ->> 'titel'), ''),
     case v_art when 'anzahlung' then case v_sprache when 'fr' then 'Facture d''acompte' else 'Anzahlungsrechnung' end
-               when 'teilzahlung' then case v_sprache when 'fr' then 'Facture intermédiaire' else 'Zwischenrechnung' end
+               when 'teilzahlung' then case v_sprache
+                 when 'fr' then coalesce(v_zw_nr || case v_zw_nr when 1 then 're' else 'e' end || ' facture intermédiaire',
+                                         'Facture intermédiaire')
+                 else coalesce(v_zw_nr || '. ', '') || 'Zwischenrechnung' end
                when 'schluss' then case v_sprache when 'fr' then 'Facture finale' else 'Schlussrechnung' end
                when 'service' then case v_sprache when 'fr' then 'Facture de service' else 'Service-Rechnung' end
                when 'wartung' then case v_sprache when 'fr' then 'Facture d''entretien' else 'Wartungsrechnung' end
