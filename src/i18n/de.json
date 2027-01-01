@@ -2986,6 +2986,7 @@
     "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen.",
     "freigabe": {
       "regel": "Werkverträge freigeben können: {{namen}}.",
+      "aufhebenNur": "Stornieren und in den Papierkorb legen können nur: {{namen}}.",
       "regelText": "Senden und fürs Kundenportal freigeben kann nur, wer für die Firma unterschreibt. Frage die Freigabe an, sobald der Vertrag stimmt. Du bekommst die Glocke, wenn er draussen ist.",
       "notiz": "Nachricht dazu (freiwillig)",
       "anfragen": "Freigabe anfragen",
@@ -3908,6 +3909,8 @@
     "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar.",
     "werkvertrag_nur_zeichner": "Werkverträge senden und freigeben können nur die Personen, die für die Firma unterschreiben. Bitte frage die Freigabe an.",
     "werkvertrag_freigabe_fehlt": "Dieser Vertrag ist noch nicht freigegeben. Bitte frage zuerst die Freigabe an.",
+    "werkvertrag_storno_nur_zeichner": "Einen Werkvertrag stornieren können nur die Personen, die für die Firma unterschreiben.",
+    "werkvertrag_loeschen_nur_zeichner": "Einen Werkvertrag in den Papierkorb legen können nur die Personen, die für die Firma unterschreiben.",
     "werkvertrag_freigabe_unnoetig": "Du kannst diesen Vertrag selbst freigeben, eine Anfrage braucht es nicht.",
     "werkvertrag_freigabe_zu_spaet": "Dieser Vertrag ist schon unterschrieben oder storniert.",
     "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage.",

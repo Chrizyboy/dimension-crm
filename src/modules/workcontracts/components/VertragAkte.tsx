@@ -17,7 +17,7 @@ import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
 import { useVertragAenderung, useVertragFreigabe } from '../hooks/useWerkvertraege'
-import { darfSenden, darfUnterschriebenSetzen } from '../lib/freigabe'
+import { darfAufheben, darfSenden, darfUnterschriebenSetzen } from '../lib/freigabe'
 import { NAECHSTE, VERTRAG_TON } from '../lib/status'
 import { vertragInhalt, vorlagePasst } from '../lib/vertragInhalt'
 import { ladePositionen } from '../services/auftragsdaten'
@@ -67,6 +67,8 @@ export default function VertragAkte({
   // Freigabe (nur in Mandaten mit Regel): Solange sie lädt, zeigen wir die Knöpfe zum Senden noch nicht.
   const freigabe = useVertragFreigabe(w?.id ?? null)
   const senden = !freigabe.isPending && darfSenden(freigabe.data)
+  // Stornieren und Papierkorb: bei Halora nur, wer zeichnet. Alle anderen lesen darunter, wen sie fragen.
+  const aufheben = !freigabe.isPending && darfAufheben(freigabe.data)
 
   async function setze(ziel: WerkvertragStatus) {
     try {
@@ -204,7 +206,7 @@ export default function VertragAkte({
                   {t('werkvertraege.akte.offerte')}
                 </Button>
               )}
-              {moeglich.includes('storniert') && (
+              {aufheben && moeglich.includes('storniert') && (
                 <Button
                   size="sm"
                   variant="ghost"
@@ -216,13 +218,20 @@ export default function VertragAkte({
                   {t('werkvertraege.akte.stornieren')}
                 </Button>
               )}
-              <InPapierkorbKnopf
-                tabelle="werkvertraege"
-                id={w.id}
-                name={`${t('werkvertraege.akte.titel')} ${w.nummer}`}
-                onFertig={onSchliessen}
-              />
+              {aufheben && (
+                <InPapierkorbKnopf
+                  tabelle="werkvertraege"
+                  id={w.id}
+                  name={`${t('werkvertraege.akte.titel')} ${w.nummer}`}
+                  onFertig={onSchliessen}
+                />
+              )}
             </Knopfleiste>
+            {freigabe.data && !darfAufheben(freigabe.data) && (
+              <p className="text-muted-foreground mt-2 text-xs">
+                {t('werkvertraege.freigabe.aufhebenNur', { namen: freigabe.data.freigeber.join(', ') })}
+              </p>
+            )}
             <VertragFreigabe w={w} stand={freigabe.data} />
             <VertragPortal w={w} />
             <AkteAbschnitt titel={t('werkvertraege.akte.angaben')}>

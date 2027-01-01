@@ -24,7 +24,11 @@ Varianten». Das Portal bleibt für Kunden ausgeschaltet.
 - **Werkvertrag freigeben nur die Zeichnenden.** Je Mandat in `einstellungen.werkvertrag.mandate.<m>.zeichner`
   (Halora: Chris, Andreas). Auch die Administration darf nicht. Alle anderen fragen die Freigabe an
   (`werkvertrag_freigabe_anfragen`), Zeichnende geben mit Grund zurück (`werkvertrag_freigabe_zurueck`). Trigger auf
-  Ausgangskorb, Fassungen und Werkverträgen setzen es durch.
+  Ausgangskorb, Fassungen und Werkverträgen setzen es durch. Seit dem Abend des 01.01.2027 (Chris: «Nur du und
+  Andreas») gilt dasselbe für **Stornieren und Papierkorb**: `intern.vertrag_status_pruefen` (Ziel `storniert`),
+  Trigger `vertrag_papierkorb` und der Zweig `werkvertraege` in `intern.papierkorb_sperre`; auch ein Entwurf, auch
+  die Administration nicht. Ohne Zeichnende im Mandat (Dimension) bleibt die alte Regel. Wiederherstellen und
+  «Storniert → Erstellt» sind nicht eingeschränkt (danach nicht gefragt).
 - **Zahlungsbedingungen** bei «Vertrag aus der Auswahl» aus derselben Liste wie beim Auftrag
   (`einstellungen.werkvertrag.konditionen`, `max_raten`), eigene Raten mit Text und Prozent.
 - **Ein Wort je Zahlung:** Anzahlung, Anzahlungsrechnung, Zwischenrechnung, Schlussrechnung (FR: Acompte, Facture

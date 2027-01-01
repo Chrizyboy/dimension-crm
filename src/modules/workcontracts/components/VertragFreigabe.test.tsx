@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import '@/i18n'
 import type { VertragFreigabeStand } from '../services/freigabe'
 import type { Werkvertrag } from '../types'
-import { darfSenden, darfUnterschriebenSetzen } from '../lib/freigabe'
+import { darfAufheben, darfSenden, darfUnterschriebenSetzen } from '../lib/freigabe'
 import { VertragFreigabe } from './VertragFreigabe'
 
 const dienst = vi.hoisted(() => ({ frageFreigabeAn: vi.fn(), gibFreigabeZurueck: vi.fn() }))
@@ -37,6 +37,13 @@ function zeige(stand: VertragFreigabeStand | undefined, w: Werkvertrag = W) {
 }
 
 describe('VertragFreigabe', () => {
+  it('stornieren und in den Papierkorb legen: mit Regel nur, wer zeichnet, ohne Regel alle wie bisher', () => {
+    expect(darfAufheben(REGEL)).toBe(false)
+    expect(darfAufheben({ ...REGEL, darf: true })).toBe(true)
+    expect(darfAufheben({ ...REGEL, regel: false })).toBe(true)
+    expect(darfAufheben(undefined)).toBe(true)
+  })
+
   beforeEach(() => {
     vi.clearAllMocks()
     dienst.frageFreigabeAn.mockResolvedValue(false)

@@ -40,6 +40,7 @@ Im Mandat Halora geben nur die Personen einen Werkvertrag frei, die für die Fir
 1. Du unterschreibst nicht für die Firma: Vertrag öffnen, unter den Knöpfen wenn nötig eine Nachricht schreiben und **Freigabe anfragen**. Beide bekommen die Glocke. **An Kunden senden** und **Versendet** siehst du nicht.
 2. Du unterschreibst für die Firma: Der Vertrag zeigt oben, wer um die Freigabe bittet. Prüfen, dann **An Kunden senden** (mit **Mit meiner Unterschrift unterschreiben**) oder **Fürs Portal freigeben**. Damit ist er freigegeben, die Person erfährt es über die Glocke.
 3. Stimmt etwas nicht: **Zurück an …** mit Grund. Die Person bekommt die Glocke, passt an und wählt **Erneut anfragen**.
+4. **Stornieren** und **In den Papierkorb** sehen im Mandat Halora ebenfalls nur die beiden. Alle anderen lesen unter den Knöpfen, wen sie fragen.
 
 ### Den Werkvertrag fürs Kundenportal freigeben (Halora)
 
@@ -95,6 +96,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
 - Im Mandat Halora senden und geben nur die Personen einen Werkvertrag frei, die für die Firma unterschreiben (Andreas Meyer, Chris Rosenberg, eine Unterschrift genügt), auch die Administration nicht. Alle anderen fragen die Freigabe an. **Unterschrieben** lässt sich erst eintragen, wenn der Vertrag freigegeben oder versendet ist. Bei Dimension Solaire gibt fürs Kundenportal die Administration frei oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
+- Im Mandat Halora **stornieren** und **in den Papierkorb legen** ebenfalls nur Andreas Meyer und Chris Rosenberg, auch bei einem Entwurf und auch die Administration nicht. Bei Dimension Solaire bleibt es wie bisher: Stornieren mit Grund, Unterschriebenes in den Papierkorb nur die Administration.
 - Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
 - Unsere Unterschrift kommt in einen Werkvertrag aus dem Kundenportal nur von der Person, die beim Freischalten gewählt wurde, nur wenn sie ihre Unterschrift dafür selbst freigegeben hat, und erst nachdem der Kunde unterschrieben hat.
 
@@ -114,6 +116,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora: **Stornieren** und **In den Papierkorb** gibt es an einem Werkvertrag nur noch für Andreas Meyer und Chris Rosenberg. Alle anderen sehen die Knöpfe nicht und lesen darunter, wen sie fragen.
 - 01.01.2027: Halora: Wird ein freigegebener Werkvertrag geändert, gilt die Freigabe nicht mehr. Das grüne Band verschwindet, und Chris und Andreas bekommen die Glocke. Hat eine der beiden Personen den Vertrag mit Grund zurückgegeben, sieht das auch die andere, bevor sie sendet.
 - 01.01.2027: Im Mandat Halora gibt jeden Werkvertrag Andreas Meyer oder Chris Rosenberg frei, per E-Mail genauso wie fürs Kundenportal, und nur sie unterschreiben für die Firma. Alle anderen wählen in der Vertrags-Akte **Freigabe anfragen**; die beiden bekommen die Glocke und senden, geben frei oder geben den Vertrag mit **Zurück an …** und Grund zurück.
 - 01.01.2027: Die Vertrags-Akte zeigt bis zur Unterschrift **Bis zum Vertrag**. **Vor dem Versand prüfen** zeigt, was fehlt, ohne Häkchen.

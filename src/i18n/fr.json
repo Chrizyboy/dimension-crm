@@ -2986,6 +2986,7 @@
     "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi.",
     "freigabe": {
       "regel": "Peuvent valider les contrats d’entreprise : {{namen}}.",
+      "aufhebenNur": "Seuls {{namen}} peuvent annuler ce contrat ou le mettre à la corbeille.",
       "regelText": "Seules les personnes qui signent pour l’entreprise peuvent envoyer un contrat ou le valider pour le portail client. Demande la validation dès que le contrat est correct. Tu reçois une notification quand il est parti.",
       "notiz": "Message (facultatif)",
       "anfragen": "Demander la validation",
@@ -3908,6 +3909,8 @@
     "wahl_richtofferte": "Une offre indicative n’a pas de choix dans le portail : c’est un prix indicatif, sans commande possible.",
     "werkvertrag_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent envoyer et valider des contrats d’entreprise. Merci de demander la validation.",
     "werkvertrag_freigabe_fehlt": "Ce contrat n’est pas encore validé. Merci de demander d’abord la validation.",
+    "werkvertrag_storno_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent annuler un contrat d’entreprise.",
+    "werkvertrag_loeschen_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent mettre un contrat d’entreprise à la corbeille.",
     "werkvertrag_freigabe_unnoetig": "Tu peux valider ce contrat toi-même, pas besoin de demande.",
     "werkvertrag_freigabe_zu_spaet": "Ce contrat est déjà signé ou annulé.",
     "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat.",

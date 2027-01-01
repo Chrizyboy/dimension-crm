@@ -40,6 +40,7 @@ Dans le mandat Halora, seules les personnes qui signent pour l’entreprise vali
 1. Tu ne signes pas pour l’entreprise : ouvrir le contrat, écrire au besoin un message sous les boutons et **Demander la validation**. Les deux reçoivent une notification. Tu ne vois pas **Envoyer au client** ni **Envoyé**.
 2. Tu signes pour l’entreprise : le contrat montre en haut qui demande la validation. Vérifier, puis **Envoyer au client** (avec **Signer avec ma signature**) ou **Valider pour le portail**. Le contrat est alors validé, la personne l’apprend par notification.
 3. Quelque chose ne va pas : **Renvoyer à …** avec le motif. La personne reçoit une notification, corrige et choisit **Redemander la validation**.
+4. **Annuler** et **Mettre à la corbeille** ne sont visibles, dans le mandat Halora, que pour ces deux personnes. Les autres lisent sous les boutons à qui s’adresser.
 
 ### Valider le contrat pour le portail client (Halora)
 
@@ -95,6 +96,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
 - Dans le mandat Halora, seules les personnes qui signent pour l’entreprise (Andreas Meyer, Chris Rosenberg, une signature suffit) envoient et valident un contrat d’entreprise, l’administration non plus. Les autres demandent la validation. **Signé** ne peut être saisi que si le contrat est validé ou envoyé. Chez Dimension Solaire, l’administration ou une personne désignée valide pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
+- Dans le mandat Halora, seuls Andreas Meyer et Chris Rosenberg peuvent aussi **annuler** un contrat ou le **mettre à la corbeille**, même un brouillon, et l’administration non plus. Chez Dimension Solaire, rien ne change : annuler avec motif, un contrat signé ne va à la corbeille que par l’administration.
 - Une version signée dans le portail ne peut être ni retirée ni remplacée. Une modification ultérieure est un avenant.
 - Notre signature n’entre dans un contrat d’entreprise du portail client que de la personne choisie lors de l’activation, seulement si elle a elle-même autorisé sa signature pour cela, et seulement après la signature du client.
 
@@ -114,6 +116,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Halora : **Annuler** et **Mettre à la corbeille** ne sont proposés sur un contrat d’entreprise qu’à Andreas Meyer et Chris Rosenberg. Les autres ne voient pas ces boutons et lisent dessous à qui s’adresser.
 - 01.01.2027: Halora : si un contrat validé est modifié, la validation n’est plus valable. Le bandeau vert disparaît et Chris et Andreas reçoivent la cloche. Si l’une des deux personnes a renvoyé le contrat avec un motif, l’autre le voit aussi avant d’envoyer.
 - 01.01.2027: Dans le mandat Halora, chaque contrat d’entreprise est validé par Andreas Meyer ou Chris Rosenberg, par e-mail comme pour le portail client, et eux seuls signent pour l’entreprise. Les autres choisissent **Demander la validation** dans le dossier du contrat ; les deux reçoivent une notification et envoient, valident ou renvoient le contrat avec **Renvoyer à …** et le motif.
 - 01.01.2027 : Le dossier de contrat montre **Jusqu’au contrat** jusqu’à la signature. **À vérifier avant l’envoi** montre ce qui manque, sans cases à cocher.
