@@ -3,6 +3,9 @@
 import http from 'node:http'
 
 import { belegDaten } from './attrappeBeleg.mjs'
+import { anlageSicht } from './attrappeAnlage.mjs'
+import { projektAn, projektSicht } from './attrappeProjekt.mjs'
+import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 import {
@@ -23,11 +26,24 @@ const FASSUNG = '11111111-1111-4111-8111-111111111111'
 const OFFERTE = '22222222-2222-4222-8222-222222222222'
 const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
+/** Erfundene Angaben der Firma, wie sie `portal_kontakt` aus den Einstellungen liefert. */
+const KONTAKT = {
+  firma: 'Halora Energie AG',
+  adresse: 'Beispielweg 1, 5000 Probe',
+  telefon: '+41 56 555 01 23',
+  email: 'info@test.local',
+  impressum: 'https://www.halora.test/impressum/',
+  datenschutz: 'https://www.halora.test/datenschutz/',
+}
 
 /** Der Anfangszustand. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
 const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
+  plan: false,
+  // Eine zweite Person muss mitunterschreiben; und: die angemeldete Person ist nur Mitunterzeichnerin.
+  zweite: false,
+  nurZeichner: false,
   zeichnung: null,
   gesperrt: false,
   anliegen: [],
@@ -35,6 +51,7 @@ const anfang = () => ({
   termin: null,
   wahl: null,
   vertrag: null,
+  projekt: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -55,6 +72,7 @@ const anfang = () => ({
     vertragAbgelegt: 0,
     vertragFassungen: 0,
     vertragPdf: 0,
+    rechnungGeoeffnet: 0,
   },
 })
 
@@ -72,7 +90,16 @@ function sicht() {
   // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
   // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
   const { vertrag, dokument } = vertragSicht(welt)
-  return { ...grundSicht(), ...wahlSicht(welt, vertrag, dokument), ...terminSicht(welt) }
+  return {
+    ...grundSicht(),
+    ...wahlSicht(welt, vertrag, dokument),
+    ...terminSicht(welt),
+    ...projektSicht(welt),
+    ...anlageSicht(welt),
+    ...rechnungenSicht(welt),
+    // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
+    ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
+  }
 }
 
 function grundSicht() {
@@ -101,6 +128,7 @@ function grundSicht() {
       },
     ],
     absender: 'Halora Energie',
+    kontakt: KONTAKT,
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
     anliegen: [...welt.anliegen].reverse(),
     ...uploadSicht(welt),
@@ -131,10 +159,23 @@ function grundSicht() {
         annahme_bis: '2027-02-17T22:59:59Z',
         offen: true,
         unterschrift: {
-          stand: fertig ? 'unterzeichnet' : 'offen',
+          stand: fertig ? (welt.zweite ? 'teil' : 'unterzeichnet') : 'offen',
           ich: fertig ? 'unterzeichnet' : 'offen',
           kann: !fertig,
           zeichnung: true,
+          // Wohin der Code geht, und ob schon einer unterwegs ist (mit der Unterschrift dazu): wie in der Datenbank.
+          ...(fertig
+            ? {}
+            : {
+                code: {
+                  kanal: 'sms',
+                  an: '… 67',
+                  gueltig_min: 10,
+                  ...(welt.codeAngefordert
+                    ? { offen_bis: new Date(Date.now() + 8 * 60000).toISOString(), zeichnung: welt.zeichnung }
+                    : {}),
+                },
+              }),
           unterzeichner: [
             {
               name: 'Hans Meier',
@@ -144,6 +185,9 @@ function grundSicht() {
               ich: true,
               zeichnung: fertig ? welt.zeichnung : null,
             },
+            ...(welt.zweite
+              ? [{ name: 'Petra Meier', funktion: 'Miteigentümerin', am: null, weg: null, ich: false }]
+              : []),
           ],
           erklaerungen: {
             zustimmung: 'Ich habe den Werkvertrag und die Bedingungen gelesen und bin damit einverstanden.',
@@ -163,7 +207,7 @@ function grundSicht() {
       },
     ],
     vorgaenge: [
-      fertig
+      fertig && !welt.zweite
         ? {
             id: 'v1',
             titel: 'Solaranlage mit Speicher',
@@ -172,6 +216,7 @@ function grundSicht() {
             satz: 'Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.',
             rueckmeldung: null,
             zustaendig: { name: 'Loris Pisciotta' },
+            werkvertrag_id: 'wv1',
           }
         : {
             id: 'v1',
@@ -181,6 +226,7 @@ function grundSicht() {
             satz: 'Ihr Werkvertrag ist bereit.',
             rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
             zustaendig: { name: 'Loris Pisciotta' },
+            werkvertrag_id: 'wv1',
           },
     ],
   }
@@ -192,6 +238,7 @@ const istVertrag = (id) => id === FASSUNG || (!!id && id === vertragFassung(welt
 /** Beantwortet eine Anfrage wie die Edge Function. */
 export function antworte(schluessel, a) {
   if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
+  if (a.aktion === 'kontakt') return [200, { ok: true, kontakt: KONTAKT }]
   if (a.aktion === 'code') return (welt.zaehler.code++, [200, { ok: true }])
   if (a.aktion === 'anmelden') {
     if (a.email !== EMAIL || a.code !== CODE || welt.gesperrt) return [401, { ok: false, fehler: 'code' }]
@@ -207,6 +254,8 @@ export function antworte(schluessel, a) {
     welt.sprache = a.sprache
     return [200, { ok: true, sprache: a.sprache }]
   }
+  const rechnung = rechnungAktion(welt, a, PORT)
+  if (rechnung) return rechnung
   if (a.aktion === 'dokument') {
     // Der Vertrag aus der Auswahl ist das echte PDF, das der Portal-Server gezeichnet und abgelegt hat.
     if (a.fassung && a.fassung === vertragFassung(welt))
@@ -248,17 +297,22 @@ export function antworte(schluessel, a) {
     if (!ok) return [400, { ok: false, fehler: 'zeichnung' }]
     welt.zeichnung = { striche }
     welt.codeAngefordert = true
-    return [200, { ok: true, kanal: 'sms', an: '••• •• 45 67', gueltig_min: 10 }]
+    return [200, { ok: true, kanal: 'sms', an: '… 67', gueltig_min: 10 }]
   }
   if (a.aktion === 'unterschreiben') {
     welt.zaehler.unterschreiben++
     if (!istVertrag(a.fassung)) return [404, { ok: false, fehler: 'dokument' }]
     // Dieselbe Anfrage zweimal gibt dieselbe Antwort, abgeschlossen wird genau einmal.
     if (welt.unterzeichnet) return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    // «999999» steht für einen Code, der nicht mehr gilt (abgelaufen oder gesperrt).
+    if (welt.codeAngefordert && a.code === '999999') {
+      welt.codeAngefordert = false
+      return [401, { ok: false, fehler: 'code_weg' }]
+    }
     if (!welt.codeAngefordert || a.code !== SMS_CODE) return [401, { ok: false, fehler: 'code' }]
     welt.unterzeichnet = new Date().toISOString()
     welt.zaehler.abschluss++
-    return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    return [200, { ok: true, stand: welt.zweite ? 'teil' : 'unterzeichnet', unterzeichner: [] }]
   }
   if (a.aktion === 'anliegen') {
     welt.zaehler.anliegen++
@@ -315,7 +369,7 @@ export function beantworte() {
 
 export const PORT = Number(process.env.ATTRAPPE_PORT ?? 8799)
 
-/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu, /offerte und /offerte-vertrag. */
+/** Startet die Attrappe als kleinen Server. Zusätzlich für die Tests: /zustand (lesen), /zuruecksetzen, /sperren, /antworten, /termin, /termin-neu, /offerte, /offerte-vertrag, /projekt und /projekt-fertig. */
 export function starte() {
   return http
     .createServer(async (req, res) => {
@@ -331,6 +385,12 @@ export function starte() {
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
+      // Der Werkvertrag hat einen Zahlungsplan, verrechnet ist noch nichts.
+      if (req.url === '/zahlungsplan') return ((welt.plan = true), sende(200, { ok: true }))
+      if (req.url === '/zweite-person') return ((welt.zweite = true), sende(200, { ok: true }))
+      if (req.url === '/nur-zeichner') return ((welt.nurZeichner = true), sende(200, { ok: true }))
+      if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
+      if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)
         return vertrag.datei

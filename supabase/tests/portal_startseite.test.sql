@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 4 (Entscheid 0074): Startseite des Kunden aus dem CRM gerechnet.
 -- Ausführen: npm run db:test
 begin;
-select plan(16);
+select plan(18);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000095a1', 'start-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -65,6 +65,13 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000095a1", "role": "authenticated"}', true);
 select public.portal_fassung_freigeben('offerte', '00000000-0000-0000-0000-0000000095a9', 'halora/start-o.pdf', repeat('a', 64), 1000);
 select is(pg_temp.v() ->> 'phase', 'offerte_bereit', 'Fürs Portal freigegeben: «Ihre Offerte ist bereit»');
+reset role;
+update public.offerten set status = 'in_arbeit' where id = '00000000-0000-0000-0000-0000000095a9';
+select is(pg_temp.v() ->> 'phase', 'offerte_bereit',
+  'Liegt die Offerte im Portal, ist sie für den Kunden bereit, auch wenn der Stand im Verkauf noch «in Arbeit» ist');
+update public.offerten set status = 'offeriert' where id = '00000000-0000-0000-0000-0000000095a9';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000095a1", "role": "authenticated"}', true);
 select ok((select jsonb_array_length(s -> 'vorgaenge') = 1 and jsonb_array_length(s -> 'dokumente') = 1
              from public.portal_vorschau('00000000-0000-0000-0000-000000009591') s),
   '«So sieht es der Kunde» enthält die Vorhaben und die Dokumente');
@@ -110,6 +117,14 @@ insert into public.verkaufschancen (id, kontakt_id, objekt_id, mandant, stufe) v
   ('00000000-0000-0000-0000-0000000095f3', '00000000-0000-0000-0000-0000000095c1', '00000000-0000-0000-0000-0000000095d1', 'halora', 'kein_interesse');
 select is(jsonb_array_length(intern.portal_vorgaenge_fuer('00000000-0000-0000-0000-000000009591')), 1,
   'Ein Vorhaben an einem Gebäude ohne Rolle und eine Anfrage ohne Interesse erscheinen nicht');
+
+-- ---------- Verlorene Offerte ----------
+reset role;
+select set_config('request.jwt.claims', '', true);
+update public.offerten set status = 'verloren' where id = '00000000-0000-0000-0000-0000000095a9';
+select is((select count(*)::int from public.dokument_fassungen f
+            where f.art = 'offerte' and f.bezug_id = '00000000-0000-0000-0000-0000000095a9' and f.zurueckgezogen_am is null), 0,
+  'Eine verlorene Offerte liegt nicht mehr als gültige Fassung im Portal');
 
 select * from finish();
 rollback;

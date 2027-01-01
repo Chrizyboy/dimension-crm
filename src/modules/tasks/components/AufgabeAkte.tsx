@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { WarumKnopf } from '@/components/shared/automatik/WarumKnopf'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
+import { PortalAntwort } from '@/components/shared/portal/PortalAntwort'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
@@ -81,6 +82,9 @@ export function AufgabeAkte({
         ) : (
           <div className="flex flex-col gap-3">
             <AkteAktionen aufgabe={a} personen={personen} onFertig={neuLaden} />
+            {a.herkunft === 'portal' && a.bezug_tabelle === 'kontakte' && a.bezug_id && (
+              <PortalAntwort kontaktId={a.bezug_id} aufgabeId={a.id} onFertig={neuLaden} />
+            )}
             <Input
               aria-label={t('aufgaben.feld.titel')}
               className="h-9 text-base font-semibold"

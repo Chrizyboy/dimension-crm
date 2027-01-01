@@ -60,6 +60,8 @@ async function arbeiteAb(ctx) {
       // Dieselbe Kennung bleibt: Ein zweiter Versuch ist für die Datenbank dieselbe Datei.
       e.stand = 'fehler'
       e.grund = grund(ctx.t.hochladen, r.status, ctx.sicht?.upload?.max_mb ?? 15)
+      // Lehnt der Server die Datei selbst ab (Format, Grösse, leer, kein Recht), hilft kein zweiter Versuch.
+      if ([400, 403, 413, 415].includes(r.status)) e.nochmal = false
     }
     zeichneOffen()
   }
@@ -96,7 +98,8 @@ export function hochladenKarte(ctx) {
   const stelleEin = () => {
     hilfe.textContent = `${t.hilfe[wahl]} ${fuelle(t.grenze, { mb: grenze.max_mb })}`
     knopfText.textContent = t.waehlen[wahl]
-    eingabe.multiple = wahl === 'foto'
+    // Auch eine Stromrechnung kann aus mehreren Fotos bestehen.
+    eingabe.multiple = true
   }
   stelleEin()
 
@@ -131,7 +134,7 @@ export function hochladenKarte(ctx) {
                           arbeiteAb(ctx)
                         },
                       },
-                      t.nochmal,
+                      e.doppelt ? t.trotzdem : t.nochmal,
                     )
                   : null,
                 h(
@@ -155,12 +158,21 @@ export function hochladenKarte(ctx) {
   zeichneOffen()
 
   eingabe.addEventListener('change', () => {
+    // Eine neue Auswahl beginnt sauber: Der Dank von vorhin und Abgelehntes, das sich nicht wiederholen lässt, gehen weg.
+    karteEl.querySelector('#u-dank')?.remove()
+    for (const alt of offen.filter((x) => x.stand === 'fehler' && !x.nochmal)) offen.splice(offen.indexOf(alt), 1)
+    const schonDa = (datei) =>
+      (ctx.sicht.uploads ?? []).some((u) => Number(u.bytes) === datei.size && u.art === wahl) ||
+      offen.some((x) => x.datei.size === datei.size && x.datei.name === datei.name)
     for (const datei of eingabe.files ?? []) {
       const e = { id: crypto.randomUUID(), art: wahl, objekt, datei, stand: 'wartet', grund: '', nochmal: true }
+      // Dieselbe Datei noch einmal: nachfragen statt still doppelt ablegen.
+      if (schonDa(datei)) Object.assign(e, { stand: 'fehler', doppelt: true, grund: t.gruende.doppelt })
       // Was sicher abgelehnt würde, gar nicht erst schicken (spart am Handy Zeit und Datenvolumen).
       const zuGross = datei.size > grenze.max_mb * 1048576
       if (!grenze.typen.includes(datei.type) || zuGross || !datei.size) {
         e.stand = 'fehler'
+        e.doppelt = false
         e.nochmal = false
         e.grund = grund(t, zuGross ? 413 : datei.size ? 415 : 400, grenze.max_mb)
       }
@@ -180,7 +192,7 @@ export function hochladenKarte(ctx) {
   const gesagt = dank
   dank = ''
   const da = ctx.sicht.uploads ?? []
-  return karte(
+  const karteEl = karte(
     t.titel,
     { id: 'hochladen' },
     h('p', null, t.text),
@@ -244,4 +256,5 @@ export function hochladenKarte(ctx) {
         )
       : null,
   )
+  return karteEl
 }

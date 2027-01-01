@@ -81,10 +81,10 @@ select throws_ok($$ select public.portal_person_einladen('00000000-0000-0000-000
   'P0001', 'ausgang.empfaenger_fehlt', 'Ohne gültige Mail-Adresse keine Einladung');
 select is((select count(*)::int from public.kontakte where lower(email) = 'max@portal-zugang.test'), 0,
   'Abgewiesene Einladungen legen keinen Kontakt an');
-select ok((select jsonb_array_length(l) = 2 and l -> 0 @> '{"eigen": true, "name": "Peter Probe"}'
+select ok((select jsonb_array_length(l) = 2 and l -> 0 @> '{"eigen": true, "name": "Peter Probe", "sms_fehlt": true}'
               and l -> 1 @> '{"eigen": false, "name": "Sandra Probe", "status": "eingeladen", "rolle": "bevollmaechtigt"}'
              from public.portal_personen('00000000-0000-0000-0000-0000000098c1') l),
-  'Die Kundenakte zeigt beide Personen am Gebäude, den Kunden zuerst');
+  'Die Kundenakte zeigt beide Personen am Gebäude, den Kunden zuerst, und dass die Handynummer für den Code fehlt');
 
 -- ---------- Peter sieht, wer Zugang hat ----------
 set local role service_role;

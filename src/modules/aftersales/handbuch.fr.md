@@ -80,6 +80,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 
 - Seule l’administration règle délais de réaction, listes de contrôle, responsables et textes de confirmation.
 - Ce qui part vers le client passe par la boîte d’envoi.
+- Halora avec portail client : le client y voit son installation telle qu’elle figure dans la fiche d’installation (composants, numéros de série, dates de garantie, lien de monitoring, contrat d’entretien), et chaque cas de service avec numéro, type, état et rendez-vous. Il ne voit jamais le titre, la description, l’historique ni la liste de contrôle d’un cas.
 
 ## Questions fréquentes {#fragen}
 
@@ -93,6 +94,9 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Quand un client signale une **panne** ou un **défaut** dans le portail client (Halora, encore désactivé), le cas est rattaché d’emblée à son installation s’il n’y en a qu’une sur le bâtiment. Le projet et la garantie sont ainsi déjà là. Le titre commence par le texte du client. Le délai de réaction ne dépasse jamais le jour promis au client dans le portail.
+- 01.01.2027: Si un cas vient du portail client (Halora), le **Message du portail client** figure dans le dossier du cas, au-dessus de l’historique. Avec **Répondre**, tu écris au client directement dans le portail, sans ouvrir le dossier client. La réponse figure aussi dans l’historique du cas.
+- 01.01.2027 : Halora, dès que le portail client est activé : le client dispose d’une rubrique **Installation**. On y trouve la puissance, la mise en service, les composants avec fabricant, modèle et numéro de série, les dates de garantie de la fiche d’installation, le lien vers le monitoring du fabricant, le contrat d’entretien avec le prochain entretien et tous les cas de service avec leur état (signalé, en cours, rendez-vous fixé, terminé). Un délai de garantie n’apparaît que si une date est saisie ici. Le client y voit aussi les cas que vous saisissez par téléphone.
 - 01.01.2027 : Sous **Choisir le collaborateur**, **Attribuer à** et **Responsable**, seules les personnes qui peuvent ouvrir l’après-vente apparaissent. S’il manque quelqu’un, activer d’abord le domaine après-vente sous Paramètres › Personnes.
 - 01.01.2027 : **Terminé** demande ce qui a été fait et signale les points ouverts de la liste de contrôle et une intervention encore à venir. Une intervention antérieure à l’entrée du cas est refusée ; l’historique indique les noms de l’équipe. **Planifier** avertit si la date est dans le passé ; avant la réception du cas, la base de données la refuse.
 - 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.

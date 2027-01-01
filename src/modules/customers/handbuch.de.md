@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -110,6 +110,8 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus), nach der unabhängigen Prüfung: Die Startseite des Kunden zeigt dieselben Meilensteine wie **Projekt** und zuoberst **Das steht für Sie an** (offene Zahlung mit Betrag und Tag, nächster Service-Einsatz). Unten stehen Firma, Adresse, **Impressum** und **Datenschutz**. Als Ansprechperson sieht der Kunde, wer seinen laufenden Lead oder seine Offerte betreut; dieselbe Person bekommt seine Fragen als Aufgabe. Fragen beantwortest du jetzt auch direkt in der Aufgabe oder im Service-Fall.
+- 01.01.2027: Im Kundenportal (Halora) stehen **Telefon und E-Mail von Halora** auf der Anmeldeseite und unter **Hilfe**. Es ist dieselbe Nummer wie im Werkvertrag; wer eine andere fürs Portal will, meldet es der Administration.
 - 30.12.2026: Der Kunde kann im Portal seine **Stromrechnung, Fotos und andere Dokumente** hochladen. Sie liegen unter **Dokumente** im Ordner **Vom Kunden (Kundenportal)**, die zuständige Person bekommt eine Glocke.
 - 30.12.2026: Im Abschnitt **Kundenportal** neu **Personen**: sehen, wer Zugang hat, und **Weitere Person einladen**. Im Portal wählt der Kunde seine Sprache und kann sich auf allen Geräten abmelden.
 - 30.12.2026: **Fragen und Meldungen aus dem Portal** in der Kundenakte: lesen, mit **Antworten** direkt ins Portal antworten. Störungen und Mängel aus dem Portal sind Service-Fälle.

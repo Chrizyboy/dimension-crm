@@ -84,6 +84,19 @@ describe('Portal-Server: Schnittstelle', () => {
     expect(r.headers.get('set-cookie')).toBeNull()
   })
 
+  it('gibt Telefon und E-Mail der Firma ohne Sitzung, schickt dabei nie ein Token mit', async () => {
+    const { abruf, gesehen } = edge(200, { ok: true, kontakt: { telefon: '+41 56 555 01 23' } })
+    const r = await behandleApi(
+      anfrage('/api/kontakt', { sprache: 'fr', token: 'x', mandant: 'dimension' }, { cookie: `${COOKIE}=${TOKEN}` }),
+      env,
+      abruf,
+    )
+    expect(r.status).toBe(200)
+    expect(await r.json()).toEqual({ ok: true, kontakt: { telefon: '+41 56 555 01 23' } })
+    expect(gesehen[0]?.koerper).toEqual({ aktion: 'kontakt', sprache: 'fr' })
+    expect(r.headers.get('set-cookie')).toBeNull()
+  })
+
   it('verlangt für die Sicht eine Sitzung und nimmt das Token nur aus dem Cookie', async () => {
     const { abruf, gesehen } = edge(200, { ok: true, sicht: { person: { vorname: 'Hans' } } })
     const ohne = await behandleApi(anfrage('/api/sicht', { token: TOKEN }), env, abruf)

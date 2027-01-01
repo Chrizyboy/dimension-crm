@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { baueCodeMail, portalAnfrage, baueUnterschriftMail, baueUnterschriftSms } from './portal'
+import {
+  baueCodeMail,
+  baueEmpfangMail,
+  baueMeldungMail,
+  portalAnfrage,
+  baueUnterschriftMail,
+  baueUnterschriftSms,
+} from './portal'
 
 const TOKEN = 'a'.repeat(43)
 
@@ -14,6 +21,11 @@ describe('portalAnfrage', () => {
     for (const email of ['', 'peter', 'peter@', 'a b@c.ch', `${'x'.repeat(260)}@c.ch`, 12]) {
       expect(portalAnfrage({ aktion: 'code', email })).toEqual({ art: 'fehler', fehler: 'email' })
     }
+  })
+  it('gibt die Angaben der Firma ohne Sitzung, Sprache nur Deutsch oder Französisch', () => {
+    expect(portalAnfrage({ aktion: 'kontakt', sprache: 'fr' })).toEqual({ art: 'kontakt', sprache: 'fr' })
+    expect(portalAnfrage({ aktion: 'kontakt' })).toEqual({ art: 'kontakt', sprache: 'de' })
+    expect(portalAnfrage({ aktion: 'kontakt', sprache: "de'; drop" })).toEqual({ art: 'kontakt', sprache: 'de' })
   })
   it('nimmt beim Anmelden sechs Ziffern, auch mit Leerschlag getippt', () => {
     expect(portalAnfrage({ aktion: 'anmelden', email: 'a@b.ch', code: '123 456' })).toEqual({
@@ -43,6 +55,17 @@ describe('portalAnfrage', () => {
       fehler: 'dokument',
     })
     expect(portalAnfrage({ aktion: 'dokument', token: 'kurz', fassung })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    // Rechnung öffnen: gleiche Strenge wie beim Dokument.
+    expect(portalAnfrage({ aktion: 'rechnung', token, rechnung: fassung })).toEqual({
+      art: 'rechnung',
+      token,
+      rechnung: fassung.toLowerCase(),
+    })
+    expect(portalAnfrage({ aktion: 'rechnung', token, rechnung: 'R-1' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    expect(portalAnfrage({ aktion: 'rechnung', token: 'kurz', rechnung: fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
     // Der Beleg zur Bestätigung braucht dasselbe: Sitzung und eine echte Kennung der Fassung.
     expect(portalAnfrage({ aktion: 'beleg', token, fassung })).toEqual({
       art: 'beleg',
@@ -392,5 +415,96 @@ describe('portalAnfrage: Wunsch zur Offerte', () => {
     ])
       expect(portalAnfrage({ ...gut, auswahl: falsch })).toEqual({ art: 'fehler', fehler: 'auswahl' })
     expect(portalAnfrage({ ...gut, bemerkung: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})
+
+describe('Empfangsbeleg nach der Unterschrift', () => {
+  const auftrag = {
+    senden: true,
+    an: 'anna@beispiel.test',
+    sprache: 'de',
+    name: 'Anna <b>Probe</b>',
+    absender: 'Halora Energie AG',
+    nummer: '200031',
+    // 23:41 Weltzeit ist in der Schweiz schon der nächste Tag.
+    am: '2027-01-16T23:41:00Z',
+    stand: 'unterzeichnet',
+    fuer_halora: 'Berta Beispiel',
+    telefon: '+41 56 555 01 23',
+  }
+
+  it('nennt Vertrag, Tag und Uhrzeit in Schweizer Zeit, ohne Link und ohne Preis', () => {
+    const mail = baueEmpfangMail(auftrag)
+    expect(mail?.an).toBe('anna@beispiel.test')
+    expect(mail?.betreff).toBe('Ihre Unterschrift ist eingegangen: Werkvertrag 200031')
+    expect(mail?.html).toContain('am 17.01.2027 um 0.41 Uhr im Kundenportal unterschrieben')
+    expect(mail?.html).toContain(
+      'Für Halora Energie AG hat Berta Beispiel unterschrieben. Der Vertrag ist damit abgeschlossen.',
+    )
+    expect(mail?.html).toContain('unter «Unterlagen»')
+    expect(mail?.html).toContain('+41 56 555 01 23')
+    expect(mail?.html).toContain('Anna &lt;b&gt;Probe&lt;/b&gt;')
+    expect(mail?.html).not.toMatch(/href=|https?:|CHF/)
+  })
+
+  it('behauptet keinen Abschluss, solange jemand fehlt oder unsere Unterschrift nicht feststeht', () => {
+    expect(baueEmpfangMail({ ...auftrag, stand: 'teil' })?.html).toContain(
+      'sobald alle eingetragenen Personen unterschrieben haben',
+    )
+    const ohne = baueEmpfangMail({ ...auftrag, fuer_halora: null })
+    expect(ohne?.html).toContain('Auf Ihrer Seite haben damit alle unterschrieben.')
+    expect(ohne?.html).not.toContain('abgeschlossen')
+  })
+
+  it('französisch, und ohne Auftrag oder ohne Zeitpunkt gibt es keine Mail', () => {
+    const fr = baueEmpfangMail({ ...auftrag, sprache: 'fr' })
+    expect(fr?.betreff).toBe('Votre signature nous est parvenue : contrat 200031')
+    expect(fr?.html).toContain('Berta Beispiel a signé pour Halora Energie AG.')
+    expect(baueEmpfangMail({ senden: false })).toBeNull()
+    expect(baueEmpfangMail({ ...auftrag, am: null })).toBeNull()
+    expect(baueEmpfangMail({ ...auftrag, telefon: 'javascript:alert(1)' })?.html).not.toContain('javascript')
+  })
+})
+
+describe('Empfangsbeleg für eine Meldung aus dem Portal', () => {
+  const auftrag = {
+    senden: true,
+    an: 'anna@beispiel.test',
+    sprache: 'de',
+    name: 'Anna <b>Probe</b>',
+    absender: 'Halora Energie AG',
+    art: 'stoerung',
+    am: '2027-01-16T23:41:00Z',
+    bis: '2027-01-20',
+    nummer: 'S004',
+    telefon: '+41 56 555 01 23',
+  }
+
+  it('nennt Art, Nummer, Frist und Telefon, ohne Link und ohne den Text des Kunden', () => {
+    const mail = baueMeldungMail(auftrag)
+    expect(mail?.betreff).toBe('Ihre Störungsmeldung ist bei uns eingegangen (S004)')
+    expect(mail?.html).toContain('Ihre Störungsmeldung vom 17.01.2027, 0.41 Uhr, ist bei uns eingegangen.')
+    expect(mail?.html).toContain('unter der Nummer S004')
+    expect(mail?.html).toContain('bis spätestens 20.01.2027')
+    expect(mail?.html).toContain('Ist es dringend? Dann rufen Sie uns bitte an: +41 56 555 01 23.')
+    expect(mail?.html).toContain('Anna &lt;b&gt;Probe&lt;/b&gt;')
+    expect(mail?.html).not.toMatch(/href=|https?:/)
+  })
+
+  it('ohne Nummer und Frist bleiben die Sätze weg; Französisch richtet sich nach dem Wort', () => {
+    const frage = baueMeldungMail({ ...auftrag, art: 'frage', nummer: null, bis: null })
+    expect(frage?.betreff).toBe('Ihre Frage ist bei uns eingegangen')
+    expect(frage?.html).not.toMatch(/Nummer|spätestens/)
+    const fr = baueMeldungMail({ ...auftrag, sprache: 'fr', art: 'nachricht', nummer: null })
+    expect(fr?.betreff).toBe('Votre message nous est bien parvenu')
+    expect(fr?.html).toContain('Votre message du 17.01.2027 à 0 h 41 nous est bien parvenu. Merci.')
+    expect(baueMeldungMail({ ...auftrag, sprache: 'fr' })?.betreff).toBe(
+      'Votre annonce de panne nous est bien parvenue (S004)',
+    )
+  })
+
+  it('ohne Auftrag keine Mail', () => {
+    expect(baueMeldungMail({ senden: false })).toBeNull()
+    expect(baueMeldungMail({ ...auftrag, am: null })).toBeNull()
   })
 })

@@ -48,7 +48,7 @@ insert into public.offerten (id, nummer, kontakt_id, objekt_id, verkaufschance_i
    '00000000-0000-0000-0000-0000000098f1', 'halora', 'in_arbeit');
 select is(pg_temp.zahl('offerte_bereit'), 0, 'Offerte in Arbeit: noch kein Satz');
 update public.offerten set status = 'offeriert' where id = '00000000-0000-0000-0000-0000000098a1';
-select is(pg_temp.zahl('offerte_bereit'), 1, 'Offerte gesendet: «Ihre Offerte steht bereit»');
+select is(pg_temp.zahl('offerte_bereit'), 1, 'Offerte gesendet: «Wir haben Ihre Offerte erstellt»');
 update public.offerten set status = 'angenommen' where id = '00000000-0000-0000-0000-0000000098a1';
 select is(pg_temp.zahl('offerte_bereit'), 1, 'Angenommen nimmt den Satz nicht zurück');
 

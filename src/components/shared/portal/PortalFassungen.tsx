@@ -15,6 +15,7 @@ import {
   gueltigeFassung,
   imPortalUnterschrieben,
   istAbgeschlossen,
+  ladeFassungZeichner,
   ladeFassungen,
   unterschriebenPfad,
   type FassungArt,
@@ -37,7 +38,8 @@ export function PortalFassungen({
 }: {
   art: FassungArt
   bezugId: string
-  erzeuge?: () => Promise<Blob>
+  /** Hält den jetzigen Stand als PDF fest; `fuerUns` ist der Name der Person, die für uns unterschreibt. */
+  erzeuge?: (fuerUns?: string) => Promise<Blob>
   /** Kunde des Vertrags: damit lassen sich weitere Personen eintragen, die unterzeichnen müssen. */
   kontaktId?: string
 }) {
@@ -47,6 +49,12 @@ export function PortalFassungen({
   const schluessel = ['portal', 'fassungen', art, bezugId]
   const fassungen = useQuery({ queryKey: schluessel, queryFn: () => ladeFassungen(art, bezugId) })
   const [offen, setOffen] = useState<'freigeben' | PortalFassung | null>(null)
+  // Wer für uns unterschreibt, fragt nur der Werkvertrag, und erst wenn der Dialog offen ist.
+  const zeichner = useQuery({
+    queryKey: ['portal', 'zeichner', art, bezugId],
+    queryFn: () => ladeFassungZeichner(art, bezugId),
+    enabled: art === 'werkvertrag' && offen === 'freigeben',
+  })
   const [laeuft, setLaeuft] = useState(false)
   const liste = fassungen.data ?? []
   const gueltig = gueltigeFassung(liste)
@@ -186,15 +194,18 @@ export function PortalFassungen({
         <FreigebenDialog
           mitDatei={!erzeuge}
           ersetzt={gueltig?.fassung ?? null}
-          laeuft={laeuft}
+          laeuft={laeuft || (art === 'werkvertrag' && zeichner.isPending)}
+          zeichner={zeichner.data}
           onSchliessen={() => {
             setOffen(null)
           }}
-          onFreigeben={(datei) =>
+          onFreigeben={(datei, fuerUns) =>
             void aus(async () => {
-              const pdf = erzeuge ? await erzeuge() : datei
+              const pdf = erzeuge ? await (fuerUns ? erzeuge(fuerUns.name) : erzeuge()) : datei
               if (!pdf) return
-              const neu = await fassungFreigeben(art, bezugId, pdf, mandant)
+              const neu = fuerUns
+                ? await fassungFreigeben(art, bezugId, pdf, mandant, fuerUns.id)
+                : await fassungFreigeben(art, bezugId, pdf, mandant)
               melde('ok', zweisprachig('portalFassung.freigegeben', { n: neu.fassung }))
             })
           }

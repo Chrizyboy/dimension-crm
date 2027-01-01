@@ -179,6 +179,8 @@ export type Database = {
           name_fr: string
           pflicht: boolean
           phase: string
+          portal_de: string | null
+          portal_fr: string | null
           reihenfolge: number
           schluessel: string
         }
@@ -203,6 +205,8 @@ export type Database = {
           name_fr: string
           pflicht?: boolean
           phase: string
+          portal_de?: string | null
+          portal_fr?: string | null
           reihenfolge: number
           schluessel: string
         }
@@ -226,6 +230,8 @@ export type Database = {
           name_fr?: string
           pflicht?: boolean
           phase?: string
+          portal_de?: string | null
+          portal_fr?: string | null
           reihenfolge?: number
           schluessel?: string
         }
@@ -3783,6 +3789,7 @@ export type Database = {
           sha256: string | null
           speicher_pfad: string | null
           titel: string | null
+          unterzeichner_id: string | null
           zurueckgezogen_am: string | null
           zurueckgezogen_grund: string | null
         }
@@ -3807,6 +3814,7 @@ export type Database = {
           sha256?: string | null
           speicher_pfad?: string | null
           titel?: string | null
+          unterzeichner_id?: string | null
           zurueckgezogen_am?: string | null
           zurueckgezogen_grund?: string | null
         }
@@ -3830,6 +3838,7 @@ export type Database = {
           sha256?: string | null
           speicher_pfad?: string | null
           titel?: string | null
+          unterzeichner_id?: string | null
           zurueckgezogen_am?: string | null
           zurueckgezogen_grund?: string | null
         }
@@ -3854,6 +3863,20 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'mandanten'
             referencedColumns: ['schluessel']
+          },
+          {
+            foreignKeyName: 'dokument_fassungen_unterzeichner_id_fkey'
+            columns: ['unterzeichner_id']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'dokument_fassungen_unterzeichner_id_fkey'
+            columns: ['unterzeichner_id']
+            isOneToOne: false
+            referencedRelation: 'personen'
+            referencedColumns: ['id']
           },
         ]
       }
@@ -23761,6 +23784,7 @@ export type Database = {
       portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
       portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
       portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
+      portal_anliegen_empfang: { Args: { p_anliegen: string; p_token: string }; Returns: Json }
       portal_anliegen_erfassen: {
         Args: { p_art: string; p_fassung?: string; p_id: string; p_objekt?: string; p_text: string; p_token: string }
         Returns: Json
@@ -23781,10 +23805,13 @@ export type Database = {
           p_pfad: string
           p_sha256: string
           p_titel?: string
+          p_unterzeichner?: string
         }
         Returns: Json
       }
+      portal_fassung_zeichner: { Args: { p_art: string; p_bezug: string }; Returns: Json }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
+      portal_kontakt: { Args: { p_mandant: string; p_sprache: string }; Returns: Json }
       portal_offerte_wunsch: {
         Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
         Returns: Json
@@ -23804,6 +23831,7 @@ export type Database = {
           was: string
         }[]
       }
+      portal_rechnung_datei: { Args: { p_rechnung: string; p_token: string }; Returns: Json }
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
       portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }
@@ -23818,6 +23846,7 @@ export type Database = {
         Args: { p_erklaerungen: Json; p_fassung: string; p_token: string; p_zeichnung?: Json }
         Returns: Json
       }
+      portal_unterschrift_empfang: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
       portal_unterzeichner_setzen: {
         Args: { p_fassung: string; p_funktion?: string; p_zugang: string }

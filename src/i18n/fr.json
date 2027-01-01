@@ -1003,7 +1003,9 @@
         "hinweis": "La réponse apparaît ensuite dans le portail et ne peut plus être modifiée. Le client reçoit un court e-mail sans le contenu.",
         "senden": "Envoyer la réponse",
         "gesendet": "La réponse est dans le portail",
-        "antwortVon": "Réponse de {{name}} le {{am}}"
+        "antwortVon": "Réponse de {{name}} le {{am}}",
+        "eine": "Message du portail client",
+        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée."
       },
       "was": {
         "anliegen": "Question ou demande écrite",
@@ -3711,6 +3713,7 @@
     "portal_anliegen_beantwortet": "Cette demande a déjà une réponse. Une réponse ne peut plus être modifiée.",
     "portal_anliegen_unbekannt": "Cette demande n’existe pas (ou plus).",
     "portal_anliegen_text": "Veuillez écrire une réponse de 4000 caractères au maximum.",
+    "portal_antwort_fehlt": "Cette tâche vient du portail client. Elle est terminée dès que tu réponds au client : en haut de la tâche, sous « Message du portail client ».",
     "portal_url_fehlt": "L’adresse du portail client manque dans les réglages.",
     "portal_zugang_unbekannt": "Cet accès n’existe pas (plus).",
     "team_taetigkeit_unbekannt": "Cette activité n’existe pas (plus).",
@@ -14884,14 +14887,25 @@
     "unterzeichnerText": "Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.",
     "unterzeichnerWer": "Qui signe également ?",
     "unterzeichnerKeine": "Personne d’autre n’a accès à ce bâtiment. Invite d’abord la personne dans la fiche client, section « Portail client », sous « Personnes ».",
+    "unterzeichnerOhneHandy": "Aucun numéro de mobile n’est enregistré pour cette personne. Le code de signature arrive par SMS et ne lui parviendrait pas. Saisis d’abord le numéro dans le contact, ou la personne signe sur papier.",
     "unterzeichnerEintragen": "Inscrire",
     "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
     "unterzeichnerEntfernen": "{{name}} ne doit pas signer",
     "unterzeichnerEntfernt": "{{name}} ne doit plus signer.",
+    "unterzeichnerFrage": "Vraiment retirer {{name}} ? Le contrat sera alors valable sans cette signature.",
+    "unterzeichnerJa": "Oui, retirer",
+    "nichtBerechtigt": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Adresse-toi à l’administration.",
+    "nichtBerechtigtWer": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Peuvent le faire : {{namen}}.",
     "unterschrieben": "Contrat signé (PDF)",
     "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail."
   },
   "portalWahl": {
+    "wunsch": {
+      "titel": "Souhait du client depuis le portail, le {{datum}}",
+      "offen": "pas encore répondu",
+      "beantwortet": "répondu",
+      "zurAufgabe": "Vers la tâche avec la réponse"
+    },
     "titel": "Choix dans le portail",
     "an": "Le client peut choisir",
     "aus": "Désactivé",
