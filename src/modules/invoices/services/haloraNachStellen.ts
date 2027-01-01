@@ -1,6 +1,7 @@
 import type { TFunction } from 'i18next'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import { ladeRechnung, rechnungPdfAblegen } from '@/services/rechnungsdaten'
+import { rufeFunktion, type VerbindungsStatus } from '@/services/integrationen'
 import { anAbaninja, db } from './rechnungen'
 
 /**
@@ -16,6 +17,10 @@ export async function haloraNachStellen(id: string, t: (sprache: string) => TFun
     const { data } = await db().from('rechnungen').select('dokument_id').eq('id', id).single()
     if (!data?.dokument_id) await rechnungPdfAblegen(r, await rechnungPdf(r, t(r.sprache)))
     if (r.abaninja_uuid) return true
+    // Nur wenn die Server-Funktion das Halora-Konto kennt: Eine ältere Fassung in der Cloud würde die Rechnung
+    // sonst ins Konto von Dimension schreiben (Karte 1.1.2027: nie ins Dimension-Konto).
+    const status = await rufeFunktion<VerbindungsStatus>('verbindungen', 'status')
+    if (status.eingerichtet.abaninja_halora !== true) return false
     await anAbaninja(id)
     return true
   } catch {

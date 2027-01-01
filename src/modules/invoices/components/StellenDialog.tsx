@@ -41,7 +41,12 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
   })
   // Halora: Stellen ist die Freigabe, nur Chris oder Andy (Chris 1.1.2027); die Datenbank prüft es auch.
   const halora = r.firma_daten.mandant === 'halora'
-  const freigabe = useQuery({ queryKey: ['rechnungen', 'darf-freigeben'], queryFn: darfFreigeben, enabled: halora })
+  const freigabe = useQuery({
+    queryKey: ['rechnungen', 'darf-freigeben'],
+    queryFn: darfFreigeben,
+    enabled: halora,
+    retry: false,
+  })
   const keineFreigabe = halora && freigabe.data === false
   // Schlussrechnung mit offenen Mängeln (auch Vorbehalt der Abnahme, Kundenmangel): nur Hinweis, nicht gesperrt.
   const maengel = useQuery({

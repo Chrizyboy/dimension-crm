@@ -16,6 +16,7 @@ export function HaloraAbaninja({ r }: { r: RechnungVoll }) {
     queryKey: ['rechnungen', 'halora-stand', r.id, r.status, r.abaninja_uuid],
     queryFn: () => ladeHaloraStand(r.id),
     enabled: gestellt,
+    retry: false,
   })
   const verbindungen = useVerbindungsStatus()
   if (!gestellt || !stand.data) return null
