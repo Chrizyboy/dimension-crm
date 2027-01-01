@@ -125,7 +125,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
-- 01.01.2027 : Qui transmet un lead via **Rendez-vous chez** transmet aussi les tâches ouvertes ; la nouvelle personne reçoit une cloche, l'historique nomme les deux. Si un client connu refait une demande, la personne du lead reçoit une cloche et la tâche **Nouvelle demande**. Un double-clic sur **Enregistrer** ne crée plus qu'un seul lead.
+- 01.01.2027 : Qui transmet un lead via **Rendez-vous avec** transmet aussi les tâches ouvertes ; la nouvelle personne reçoit une cloche, l'historique nomme les deux. Si un client connu refait une demande, la personne du lead reçoit une cloche et la tâche **Nouvelle demande**. Un double-clic sur **Enregistrer** ne crée plus qu'un seul lead.
 - 01.01.2027 : Dans le mandat Halora, **Bulle** est masqué dans la tournée et le choix de départ ; le rapport mensuel porte la société du mandat actif. Le SMS « pas atteint » et le **lien de rendez-vous** indiquent **Halora Energie AG** dans Halora ; le lien n'y existe que lorsque le site web a une page de rendez-vous.
 - 31.12.2026 : Rendez-vous sur place complété : check-list qui réfléchit, consignes de sécurité et amiante, autorisation des photos, **Impossible**, travail sans réseau, clôture avec résultat et transmission au service interne.
 - 31.12.2026 : Mode sur place pour la tablette : tuile **Sur place** sous Apps et **Démarrer sur place** dans le dossier du lead, check-lists pour solaire, pompe à chaleur, climatisation et toiture avec photos obligatoires, enregistrement automatique.
