@@ -1,6 +1,6 @@
 import { mailAnrede } from '@/lib/mailAnrede'
 import { useQueryClient } from '@tanstack/react-query'
-import { FileText, ListChecks, Mail, PenLine, Receipt } from 'lucide-react'
+import { CheckCircle2, CircleAlert, FileText, ListChecks, Mail, PenLine, Receipt } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { MailDialog } from '@/components/shared/MailDialog'
@@ -65,7 +65,6 @@ export function SendenDialog({
   // Eigene Unterschrift (Mein Konto): undefined = lädt, null = keine abgelegt.
   const [unterschrift, setUnterschrift] = useState<Uint8Array | null | undefined>(undefined)
   const [mitUnterschrift, setMitUnterschrift] = useState(true)
-  const [geprueft, setGeprueft] = useState<ReadonlySet<Pruefpunkt>>(new Set())
   const ab = w.angaben.art === 'auftragsbestaetigung'
   const fehlt: Record<Pruefpunkt, boolean> = {
     positionen: false,
@@ -166,11 +165,7 @@ export function SendenDialog({
             <Button variant="secondary" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>
-            <Button
-              laedt={laeuft}
-              disabled={!w.email || geprueft.size < PRUEFPUNKTE.length}
-              onClick={() => void vorbereiten()}
-            >
+            <Button laedt={laeuft} disabled={!w.email} onClick={() => void vorbereiten()}>
               <Mail />
               {t('werkvertraege.senden.weiter')}
             </Button>
@@ -189,34 +184,33 @@ export function SendenDialog({
               sprache: w.sprache === 'fr' ? 'Français' : 'Deutsch',
             })}
           </p>
-          <fieldset className="bg-muted/40 flex flex-col gap-2 rounded-md p-3">
-            <legend className="flex items-center gap-2 text-xs font-medium">
+          {/* Früher vier Häkchen zum Abhaken; jetzt zeigt die Liste, was fehlt (Chris 1.1.2027: eine gemeinsame Liste). */}
+          <div className="bg-muted/40 flex flex-col gap-2 rounded-md p-3">
+            <p className="flex items-center gap-2 text-xs font-medium">
               <ListChecks className="text-muted-foreground size-4" />
               {t('werkvertraege.senden.pruefen')}
-            </legend>
-            {PRUEFPUNKTE.map((p) => (
-              <label key={p} className="flex items-start gap-2">
-                <Checkbox
-                  checked={geprueft.has(p)}
-                  onCheckedChange={(an) => {
-                    const neu = new Set(geprueft)
-                    if (an === true) neu.add(p)
-                    else neu.delete(p)
-                    setGeprueft(neu)
-                  }}
-                />
-                <span className="flex flex-col gap-0.5">
-                  <span>
-                    {t(`werkvertraege.senden.punkt.${p}`, {
-                      nummer: w.offerteNummer ?? '',
-                      sprache: w.sprache === 'fr' ? 'Français' : 'Deutsch',
-                    })}
+            </p>
+            <ul className="flex flex-col gap-1.5">
+              {PRUEFPUNKTE.map((p) => (
+                <li key={p} className="flex items-start gap-2">
+                  {fehlt[p] ? (
+                    <CircleAlert aria-hidden="true" className="text-warn mt-0.5 size-4 shrink-0" />
+                  ) : (
+                    <CheckCircle2 aria-hidden="true" className="text-ok mt-0.5 size-4 shrink-0" />
+                  )}
+                  <span className="flex flex-col gap-0.5">
+                    <span>
+                      {t(`werkvertraege.senden.punkt.${p}`, {
+                        nummer: w.offerteNummer ?? '',
+                        sprache: w.sprache === 'fr' ? 'Français' : 'Deutsch',
+                      })}
+                    </span>
+                    {fehlt[p] && <span className="text-warn text-xs">{t(`werkvertraege.senden.fehlt.${p}`)}</span>}
                   </span>
-                  {fehlt[p] && <span className="text-warn text-xs">{t(`werkvertraege.senden.fehlt.${p}`)}</span>}
-                </span>
-              </label>
-            ))}
-          </fieldset>
+                </li>
+              ))}
+            </ul>
+          </div>
           <label className="flex items-start gap-2">
             <Checkbox
               checked={mitRechnung}

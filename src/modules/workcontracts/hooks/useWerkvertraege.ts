@@ -33,6 +33,7 @@ export function useVertragAenderung<A, R = unknown>(aktion: (a: A) => Promise<R>
         qc.invalidateQueries({ queryKey: VERTRAG_SCHLUESSEL }),
         qc.invalidateQueries({ queryKey: ['offerten'] }),
         qc.invalidateQueries({ queryKey: ['verkauf'] }),
+        qc.invalidateQueries({ queryKey: ['weg-zum-vertrag'] }),
       ])
     },
   })

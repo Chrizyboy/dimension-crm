@@ -15,12 +15,15 @@ import {
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
+import { WegZumVertrag } from '@/components/shared/WegZumVertrag'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
 import { AufgabeKnopf } from '@/components/shared/AufgabeKnopf'
 import { MandatVerschiebenKnopf } from '@/components/shared/mandat/MandatVerschieben'
 import { useMandatZiel } from '@/hooks/useMandatZiel'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { meldeFehler } from '@/services/fehler'
+import { melde } from '@/services/meldungen'
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Karte } from '@/components/ui/karte'
@@ -29,9 +32,9 @@ import { Menue, MenueAusloeser, MenueEintrag, MenueInhalt } from '@/components/u
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatKundennummer, tonVonFarbe } from '@/lib/kontakt'
 import { OutlookMailsKnopf } from '@/components/shared/OutlookMailsKnopf'
-import { useLeadAkte, VERKAUF_SCHLUESSEL } from '../hooks/useVerkauf'
+import { useLeadAkte, useVerkaufAenderung, VERKAUF_SCHLUESSEL } from '../hooks/useVerkauf'
 import { erlaubteZiele, istLiegengeblieben, liegtSeit } from '../lib/geschaeft'
-import { ladeGeschaeft } from '../services/geschaefte'
+import { ladeGeschaeft, setzeStand } from '../services/geschaefte'
 import type { Geschaeft } from '../types'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
@@ -42,8 +45,6 @@ import { KiZusammenfassung } from '@/components/shared/ki/KiZusammenfassung'
 import { GrossprojektHinweis } from './GrossprojektHinweis'
 import { LeadAngaben } from './LeadAngaben'
 import { OutlookTermin } from './OutlookTermin'
-import { besichtigungStand, type Besichtigung } from '../lib/besichtigung'
-import { LeadBesichtigung } from './LeadBesichtigung'
 import type { VorOrtDaten } from '../lib/vorOrt'
 import { VorOrtUebergabe } from './VorOrtUebergabe'
 import { TerminLinkKnopf } from './TerminLinkKnopf'
@@ -59,8 +60,12 @@ const TerminblattDialog = lazy(() => import('./TerminblattDialog'))
 const VorOrt = lazy(() => import('./VorOrt'))
 
 /** Wurde der Termin im Vor-Ort-Modus erfasst? Dann zeigt die Akte die Übergabe an den Innendienst. */
-function istVorOrt(b: unknown): boolean {
-  return !!b && typeof b === 'object' && ('ergebnis' in b || 'bereiche' in b)
+/**
+ * Gibt es schon Angaben vom Termin? Alte Besichtigungen (Fläche, Ausrichtung …) haben dieselben Felder wie der
+ * Vor-Ort-Modus und erscheinen darum in derselben Übergabe (Chris 1.1.2027: eine gemeinsame Liste).
+ */
+function hatAngaben(b: unknown): boolean {
+  return !!b && typeof b === 'object' && Object.values(b).some((w) => w !== '' && w !== null && w !== undefined)
 }
 
 interface LeadAkteProps {
@@ -95,6 +100,16 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
   const akte = useLeadAkte(g?.verkaufschanceId ?? null)
   const dateiOrdner = (akte.dateien.data ?? []).map((d) => d.ordner)
   const [wechsel, setWechsel] = useState<string | null>(null)
+  const zurOfferte = useVerkaufAenderung(async () => {
+    try {
+      if (!g) return
+      await setzeStand(g.id, 'offerte')
+      melde('ok', { de: 'Der Lead geht an die Offerte', fr: 'Le lead passe à l’offre' })
+    } catch (f) {
+      meldeFehler(f, 'vor-ort-offerte')
+      setWechsel('offerte')
+    }
+  })
   const [kontakt, setKontakt] = useState(false)
   const [blatt, setBlatt] = useState(false)
 
@@ -146,8 +161,9 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
           }}
           onErgebnis={(ergebnis) => {
             onVorOrt?.(false)
-            // Nur «offertbereit» geht an die Offerte; «kein Interesse» schlägt den Stand «Kein Interesse» vor.
-            if (g.stand === 'termin' && ergebnis === 'offertbereit') setWechsel('offerte')
+            // Nur «offertbereit» geht an die Offerte, und zwar gleich: Termin → Offerte braucht keine weiteren Angaben,
+            // ein dritter Dialog liess den Stand sonst stehen (Prüfung S5, 1.1.2027). «Kein Interesse» fragt den Grund.
+            if (g.stand === 'termin' && ergebnis === 'offertbereit') zurOfferte.mutate()
             else if (ergebnis === 'kein_interesse') setWechsel('kein')
           }}
         />
@@ -303,6 +319,11 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
           {g.verkaufschanceId && g.stand === 'termin' && g.terminAm && akte.details.isSuccess && (
             <OutlookTermin verkaufschanceId={g.verkaufschanceId} outlook={akte.details.data.outlook} />
           )}
+          {g.verkaufschanceId && (
+            <Karte className="min-w-0 px-3">
+              <WegZumVertrag hier="termin" anker={{ verkaufschanceId: g.verkaufschanceId }} />
+            </Karte>
+          )}
           <Karte className="min-w-0 px-3">
             {g.verkaufschanceId && (
               <AkteAbschnitt titel={t('verkauf.akte.verlauf')} zusatz={akte.verlauf.data?.length}>
@@ -325,34 +346,32 @@ export default function LeadAkte({ id, geschaeft, onSchliessen, vorOrt = false, 
               </AkteAbschnitt>
             )}
             {g.verkaufschanceId && (
-              <AkteAbschnitt
-                titel={t('verkauf.akte.besichtigung')}
-                zusatz={besichtigungStand(akte.details.data?.besichtigung as Besichtigung | null, dateiOrdner)}
-                offen={g.stand === 'termin'}
-              >
-                {akte.details.isSuccess && istVorOrt(akte.details.data.besichtigung) && (
+              <AkteAbschnitt titel={t('verkauf.akte.besichtigung')} offen={g.stand === 'termin'}>
+                {!akte.details.isSuccess ? (
+                  <Skelett className="h-32" />
+                ) : hatAngaben(akte.details.data.besichtigung) ? (
                   <VorOrtUebergabe
                     g={g}
                     verkaufschanceId={g.verkaufschanceId}
                     daten={akte.details.data.besichtigung as VorOrtDaten}
                     ordner={dateiOrdner}
                   />
-                )}
-                {akte.details.isSuccess ? (
-                  <LeadBesichtigung
-                    verkaufschanceId={g.verkaufschanceId}
-                    wert={akte.details.data.besichtigung as Besichtigung | null}
-                    dateiOrdner={dateiOrdner}
-                    onAbschliessen={
-                      g.stand === 'termin'
-                        ? () => {
-                            setWechsel('offerte')
-                          }
-                        : undefined
-                    }
-                  />
                 ) : (
-                  <Skelett className="h-32" />
+                  <div className="flex flex-col items-start gap-2">
+                    <p className="text-muted-foreground text-sm">{t('verkauf.akte.nochNichtVorOrt')}</p>
+                    {onVorOrt && (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => {
+                          onVorOrt(true)
+                        }}
+                      >
+                        <ClipboardCheck />
+                        {t('verkauf.vorOrt.starten')}
+                      </Button>
+                    )}
+                  </div>
                 )}
               </AkteAbschnitt>
             )}

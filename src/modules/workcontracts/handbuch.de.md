@@ -30,7 +30,7 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
 ### Vertrag und Anzahlungsrechnung senden
 
 1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Halora Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
-2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
+2. **An Kunden senden** und unter **Vor dem Versand prüfen** ansehen, was noch fehlt (Kundenziele, Montagetermin); abhaken musst du nichts mehr. Dann **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
 
 ### Den Werkvertrag fürs Kundenportal freigeben (Halora)
@@ -106,6 +106,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Die Vertrags-Akte zeigt bis zur Unterschrift **Bis zum Vertrag**. **Vor dem Versand prüfen** zeigt, was fehlt, ohne Häkchen.
 - 01.01.2027: Kundenportal (Halora, noch aus), nach der vierten Prüfung: Unterschreiben zwei Personen, sieht auch die zweite auf ihrer Startseite **Ein Werkvertrag wartet auf Ihre Unterschrift**, und wer schon unterschrieben hat, liest, wessen Unterschrift noch fehlt. Unter **Weitere Person unterschreibt** warnt Halora Work, wenn bei der Person keine Handynummer erfasst ist: Der Code kommt per SMS und käme nicht an. Ein abgelaufener oder gesperrter Code führt den Kunden zurück zu **Code anfordern**.
 - 01.01.2027: Kundenportal (Halora, noch aus): Vor der Unterschrift sieht der Kunde **Werklohn, seine Auswahl und die Raten** aus dem Zahlungsplan und liest, an welche Handynummer der Code geht. Lädt er die Seite neu oder wechselt er zur SMS, geht es beim Code weiter. Nach der Unterschrift steht **Ihre erste Rate** mit Betrag da, solange noch keine Rechnung verschickt ist.
 - 01.01.2027: Kundenportal (Halora, noch aus): **… muss nicht unterschreiben** fragt neu zuerst nach (**Ja, entfernen**). Entfernen kann nur, wer Werkverträge fürs Portal freigeben darf. Hat der Kunde schon unterschrieben und fällt die zweite Person weg, gilt der Vertrag sofort als unterschrieben. **Fürs Portal freigeben** sagt gleich beim Öffnen, wenn du nicht freigeben darfst, und nennt, wer es kann.

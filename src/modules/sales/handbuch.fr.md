@@ -45,9 +45,9 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Visite sur le portable et transmettre pour l’offre
 
-1. Ouvrir le lead, section **Visite**. La **Check-list** montre ce qui manque : toit (surface, orientation, inclinaison, matériau), raccordement, consommation et quatre photos.
-2. Pour chaque photo, **Prendre une photo** ouvre directement l’appareil photo du portable.
-3. **Terminer · Commander l’offre** enregistre et transmet le lead à Andy. Il apparaît au service interne sous « Nouvelles offres ».
+1. Ouvrir le lead. La carte **Jusqu’au contrat** montre sous **Rendez-vous sur place** ce qui manque. La même liste figure dans l’offre et le contrat, rien ne se coche à la main.
+2. **Démarrer sur place** ouvre le mode sur place avec toutes les données et photos (voir ci-dessous).
+3. **Terminer la visite** › **Prêt pour l’offre** transmet tout de suite le lead à l’offre. Il apparaît au service interne sous « Nouvelles offres ».
 4. Sans visite : **Offre indicative**, le service interne fait l’offre selon les indications au téléphone.
 
 ### Rendez-vous client sur place avec la tablette
@@ -126,6 +126,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Une liste commune **Jusqu’au contrat** remplace la check-list de visite dans le dossier : rendez-vous, offre et contrat montrent les mêmes points, les données viennent du mode sur place. **Prêt pour l’offre** transmet tout de suite le lead à l’offre.
 - 01.01.2027 : **Saisir un contact** n’enregistre plus d’entrée vide, une nouvelle date de rappel convenue vaut aussi pour « Recontacter plus tard », et « Pas joint » n’avance plus un rappel convenu. Sans date de rendez-vous, la fenêtre indique ce qui manque. Un double-clic sur « Enregistrer » ne crée plus qu’une entrée.
 - 01.01.2027 : Qui transmet un lead via **Rendez-vous avec** transmet aussi les tâches ouvertes ; la nouvelle personne reçoit une cloche, l'historique nomme les deux. Si un client connu refait une demande, la personne du lead reçoit une cloche et la tâche **Nouvelle demande**. Un double-clic sur **Enregistrer** ne crée plus qu'un seul lead.
 - 01.01.2027 : une nouvelle demande d’un client dont le mandat est terminé devient un nouveau lead chez lui. Un même numéro avec un autre nom ou une autre adresse e-mail est une nouvelle personne.

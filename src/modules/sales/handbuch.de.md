@@ -45,9 +45,9 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 ### Besichtigung am Handy und zur Offerte geben
 
-1. Lead öffnen, Abschnitt **Besichtigung**. Die **Checkliste** zeigt, was noch fehlt: Dach (Fläche, Ausrichtung, Neigung, Material), Hausanschluss, Verbrauch und vier Fotos.
-2. Bei jedem Foto **Foto aufnehmen** öffnet am Handy direkt die Kamera.
-3. **Abschliessen · Offerte bestellen** speichert und gibt den Lead an Andy. Er erscheint beim Innendienst unter «Neue Offerten».
+1. Lead öffnen. Die Karte **Bis zum Vertrag** zeigt beim **Termin vor Ort**, was noch fehlt. Dieselbe Liste steht in Offerte und Vertrag, abgehakt wird nichts von Hand.
+2. **Vor Ort starten** öffnet den Vor-Ort-Modus mit allen Angaben und Fotos (siehe unten).
+3. **Besichtigung abschliessen** › **Offertbereit** gibt den Lead gleich an die Offerte. Er erscheint beim Innendienst unter «Neue Offerten».
 4. Ohne Besichtigung geht **Richtofferte**: der Innendienst offeriert nach Angaben am Telefon.
 
 ### Kundentermin vor Ort mit dem Tablet
@@ -126,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: Eine gemeinsame Liste **Bis zum Vertrag** ersetzt die Checkliste der Besichtigung in der Akte: Termin, Offerte und Vertrag zeigen dieselben Punkte, die Angaben kommen aus dem Vor-Ort-Modus. **Offertbereit** gibt den Lead gleich an die Offerte.
 - 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt. Ein Doppelklick auf «Speichern» gibt nur noch einen Eintrag.
 - 01.01.2027: Wer einen Lead über **Termin bei** an jemanden gibt, gibt die offenen Aufgaben mit; die neue Person bekommt eine Glocke, der Verlauf nennt beide. Fragt ein bekannter Kunde nochmals an, bekommt die Person des Leads Glocke und Aufgabe **Erneute Anfrage**. Ein Doppelklick auf **Speichern** legt nur noch einen Lead an.
 - 01.01.2027: Neue Anfrage eines Kunden mit erledigtem Auftrag wird ein eigener Lead bei ihm. Eine gleiche Telefonnummer mit anderem Namen oder anderer Mail ist eine neue Person.

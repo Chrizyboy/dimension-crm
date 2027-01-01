@@ -62,11 +62,12 @@ test('Lead anlegen und Kontakt erfassen', async ({ page }) => {
   await expect(akte.getByText('Lead neu').first()).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
 
-  // Besichtigung: Checkliste mit Kamera für jedes der vier Fotos (03.11.2026).
+  // Eine gemeinsame Liste vom Termin bis zum Vertrag (Chris 1.1.2027), die Besichtigung kommt aus «Vor Ort».
+  const weg = akte.getByRole('list', { name: 'Bis zum Vertrag' })
+  await expect(weg.getByRole('listitem').filter({ hasText: 'Termin vor Ort' }).first()).toBeVisible()
+  await expect(weg.getByText('Termin vereinbaren')).toBeVisible()
   await akte.getByRole('button', { name: /^Besichtigung/ }).click()
-  const checkliste = akte.getByRole('list', { name: 'Checkliste' })
-  await expect(checkliste.getByRole('listitem')).toHaveCount(7)
-  await expect(checkliste.getByRole('button', { name: /Foto aufnehmen/ })).toHaveCount(4)
+  await expect(akte.getByText(/Noch nichts vor Ort erfasst/)).toBeVisible()
 
   // Termin-Link (03.11.2026): ohne «Termin bei» sagt das CRM, was fehlt (mit Person: pgTAP termin_link.test.sql).
   await akte.getByRole('button', { name: /Termin-Link senden/ }).click()

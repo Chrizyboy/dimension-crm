@@ -1454,7 +1454,8 @@
       "grossprojekt": {
         "text": "Fait partie du grand projet {{nummer}} {{name}}. La prochaine étape y est gérée.",
         "oeffnen": "Ouvrir le grand projet"
-      }
+      },
+      "nochNichtVorOrt": "Rien encore saisi sur place. Les données et photos viennent du mode sur place."
     },
     "besichtigung": {
       "datum": "Visité le",
@@ -2513,7 +2514,7 @@
       "annahmen": "Hypothèses (figurent dans le PDF)",
       "annahmenHinweis": "Une ligne par hypothèse. Ce que tu modifies ici est conservé.",
       "checkliste": "À vérifier avant de créer",
-      "erstCheckliste": "Cocher d'abord tous les points de la check-list.",
+      "erstCheckliste": "D’abord « Voir le PDF » : ensuite seulement l’offre indicative peut être créée.",
       "pdfAnsehen": "Voir le PDF",
       "anlegen": "Créer l'offre",
       "angelegt": "Offre indicative créée, le PDF est joint à l'offre.",
@@ -2693,7 +2694,6 @@
         "preise": "Prix et fourchette vérifiés",
         "foerderung": "Subvention (Pronovo) correcte",
         "fragen": "Les questions ouvertes figurent dans les hypothèses",
-        "seiten": "PDF regardé, les deux pages sont justes",
         "leitung": "Longueur du câble vers la borne vérifiée",
         "zev": "RCP discuté pour l'immeuble"
       },
@@ -15007,6 +15007,38 @@
         "nichtErlaubtIch": "Tu n'as pas encore autorisé ta signature pour le portail client. Tu coches la case sous « Mon compte ».",
         "anzahlung": "Saisis le montant de l'acompte."
       }
+    }
+  },
+  "weg": {
+    "titel": "Jusqu’au contrat",
+    "hier": "ici",
+    "erledigt": "fait",
+    "stand": "{{n}} sur {{von}}",
+    "offen_one": "{{count}} point ouvert",
+    "offen_other": "{{count}} points ouverts",
+    "hierFertig": "tout est fait ici",
+    "schritt": {
+      "termin": "Rendez-vous sur place",
+      "offerte": "Offre",
+      "vertrag": "Contrat"
+    },
+    "punkt": {
+      "termin": "Fixer le rendez-vous",
+      "vorOrt": "Saisir sur place (mode sur place) et clôturer",
+      "offertbereit": "Clôturer le rendez-vous avec « Prêt pour l’offre », sinon il manque encore quelque chose pour l’offre",
+      "angelegt": "Créer l’offre (PDF Eturnity ou offre indicative)",
+      "verbindlich": "Offre indicative : importer l’offre ferme depuis Eturnity",
+      "preis": "Saisir le montant",
+      "pdf": "Déposer le PDF de l’offre",
+      "variante": "Choisir la variante voulue par le client",
+      "versendet": "Envoyer l’offre",
+      "angenommen": "Saisir l’acceptation du client",
+      "vorbereitet": "Préparer le contrat (créer la commande)",
+      "ziele": "Saisir les objectifs du client (sinon envoyer sans)",
+      "beginn": "Saisir la date de montage (sinon « à convenir »)",
+      "email": "Saisir l’e-mail du client",
+      "vertragVersendet": "Envoyer le contrat au client",
+      "unterschrieben": "Signature du client (portail ou « Signé »)"
     }
   }
 }

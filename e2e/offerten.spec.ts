@@ -227,10 +227,9 @@ test('Werkvertrag 70/30 vorbereiten und ohne Anzahlungsrechnung in den Ausgangsk
   await expect(senden.getByRole('checkbox', { name: /Anzahlungsrechnung/ })).not.toBeChecked()
   await expect(senden.getByText(/folgt, sobald der Kunde unterschrieben hat/)).toBeVisible()
   await expect(senden.getByRole('checkbox', { name: /Mit meiner Unterschrift/ })).toBeChecked()
-  // Ohne die Prüfung vor dem Versand geht es nicht weiter
-  await expect(senden.getByRole('button', { name: 'Mail vorbereiten' })).toBeDisabled()
-  for (const punkt of [/Positionen/, /Kundenziele/, /Montagetermin/, /Sprache/])
-    await senden.getByRole('checkbox', { name: punkt }).check()
+  // Vor dem Versand zeigt die Liste, was fehlt; abgehakt wird nichts mehr von Hand (Chris 1.1.2027)
+  await expect(senden.getByText('Kundenziele erfasst')).toBeVisible()
+  await expect(senden.getByRole('checkbox', { name: /Kundenziele/ })).toHaveCount(0)
   await senden.getByRole('button', { name: 'Mail vorbereiten' }).click()
   const mail = page.getByRole('dialog', { name: /Werkvertrag .* per Mail/ })
   await expect(mail.getByText(/^Werkvertrag-\d+\.pdf$/)).toBeVisible()
