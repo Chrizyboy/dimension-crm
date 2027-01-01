@@ -4187,25 +4187,25 @@
     "offerteTitel": "Offre {{nummer}} par e-mail",
     "vertragTitel": "Contrat {{nummer}} par e-mail",
     "offerte": {
-      "betreff": "Votre offre {{nummer}} de Dimension Solaire",
-      "text": "Bonjour\n\nMerci de votre intérêt. Vous trouverez notre offre en pièce jointe. Nous restons à votre disposition pour toute question.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire"
+      "betreff": "Votre offre {{nummer}} de {{firma}}",
+      "text": "Bonjour\n\nMerci de votre intérêt. Vous trouverez notre offre en pièce jointe. Nous restons à votre disposition pour toute question.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "werkvertrag": {
-      "betreff": "Votre contrat d'entreprise {{nummer}} de Dimension Solaire",
-      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez le contrat d'entreprise en pièce jointe. Merci de nous retourner un exemplaire signé.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Votre contrat d'entreprise {{nummer}} et la facture d'acompte de Dimension Solaire",
-      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe le contrat d'entreprise et la facture d'acompte de {{betrag}}. Merci de nous retourner le contrat signé et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire"
+      "betreff": "Votre contrat d'entreprise {{nummer}} de {{firma}}",
+      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez le contrat d'entreprise en pièce jointe. Merci de nous retourner un exemplaire signé.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
+      "betreffMitRechnung": "Votre contrat d'entreprise {{nummer}} et la facture d'acompte de {{firma}}",
+      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe le contrat d'entreprise et la facture d'acompte de {{betrag}}. Merci de nous retourner le contrat signé et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "nachfassTitel": "E-mail de relance pour l'offre {{nummer}}",
     "nachfassen": {
-      "betreff": "Votre offre {{nummer}} de Dimension Solaire",
-      "text": "Bonjour\n\nLe {{datum}}, nous vous avons envoyé notre offre. Avez-vous pu la consulter tranquillement ? Nous répondons volontiers à vos questions ou adaptons l'offre à vos souhaits.\n\nDans l'attente de votre retour.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire"
+      "betreff": "Votre offre {{nummer}} de {{firma}}",
+      "text": "Bonjour\n\nLe {{datum}}, nous vous avons envoyé notre offre. Avez-vous pu la consulter tranquillement ? Nous répondons volontiers à vos questions ou adaptons l'offre à vos souhaits.\n\nDans l'attente de votre retour.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "auftragsbestaetigung": {
-      "betreff": "Votre confirmation de commande {{nummer}} de Dimension Solaire",
-      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée. Merci de vérifier les indications et de nous contacter si quelque chose ne correspond pas.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de Dimension Solaire",
-      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire"
+      "betreff": "Votre confirmation de commande {{nummer}} de {{firma}}",
+      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée. Merci de vérifier les indications et de nous contacter si quelque chose ne correspond pas.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
+      "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de {{firma}}",
+      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     }
   },
   "ausschreibungen": {
@@ -6819,7 +6819,7 @@
       "pdf": "Création du PDF …",
       "beschreibung": "Le PDF avec signature et photos est joint. L’envoi passe par la boîte d’envoi depuis ta messagerie.",
       "betreff": "Votre rapport {{nummer}} ({{art}} du {{datum}})",
-      "text": "Bonjour\n\nVous trouverez en annexe le rapport {{nummer}} de notre intervention du {{datum}}. Nous restons volontiers à votre disposition.\n\nMeilleures salutations\nDimension Solaire"
+      "text": "Bonjour\n\nVous trouverez en annexe le rapport {{nummer}} de notre intervention du {{datum}}. Nous restons volontiers à votre disposition.\n\nMeilleures salutations\n{{firma}}"
     },
     "woche": {
       "titel": "Planning hebdomadaire par personne",
@@ -11844,7 +11844,7 @@
       "ohneEinverstaendnis": "L’accord du client pour transmettre les données n’est pas encore coché (documents). N’envoie le dossier qu’une fois l’accord obtenu.",
       "dossier": {
         "betreff": "Demande contracting {{nummer}} : {{name}}",
-        "text": "Bonjour à tous\n\nEn annexe le dossier pour {{name}} à {{gemeinde}} : objet, installation, consommation, interlocuteurs, documents et visite. Dimension Solaire se charge de la construction et de la maintenance.\n\nPouvez-vous nous envoyer une offre avec prix par kWh et durée ? S’il manque quelque chose, nous revenons vers vous.\n\nMerci et meilleures salutations"
+        "text": "Bonjour à tous\n\nEn annexe le dossier pour {{name}} à {{gemeinde}} : objet, installation, consommation, interlocuteurs, documents et visite. {{firma}} se charge de la construction et de la maintenance.\n\nPouvez-vous nous envoyer une offre avec prix par kWh et durée ? S’il manque quelque chose, nous revenons vers vous.\n\nMerci et meilleures salutations"
       },
       "einverstaendnisPflicht": "L’accord du client pour transmettre les données manque. Cochez-le sous « Documents » dès qu’il est là. Avant, le dossier ne part pas chez le partenaire."
     },

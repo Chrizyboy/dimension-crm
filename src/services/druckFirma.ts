@@ -1,3 +1,4 @@
+import i18n from 'i18next'
 import type { Mandant } from '@/lib/mandat'
 import { useMandat } from '@/stores/mandat'
 
@@ -36,4 +37,21 @@ const FIRMEN: Record<Mandant, DruckFirma> = {
  */
 export function druckFirma(mandant: Mandant = useMandat.getState().aktiv): DruckFirma {
   return FIRMEN[mandant]
+}
+
+/**
+ * Setzt `{{firma}}` in allen Texten (z. B. Kunden-Mails zu Offerte, Werkvertrag, Rapport) auf die Firma des
+ * aktiven Mandats und folgt dem Umschalter. Warum global: so kann kein Aufruf die Firma vergessen, und im Mandat
+ * Dimension bleibt der Text wörtlich wie bisher («Dimension Solaire»). Ein eigenes `firma` im Aufruf gewinnt.
+ */
+export function starteFirmaInTexten(): void {
+  const setze = (m: Mandant) => {
+    const opt = i18n.options.interpolation ?? {}
+    opt.defaultVariables = { ...opt.defaultVariables, firma: FIRMEN[m].name }
+    i18n.options.interpolation = opt
+  }
+  setze(useMandat.getState().aktiv)
+  useMandat.subscribe((z) => {
+    setze(z.aktiv)
+  })
 }

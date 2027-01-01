@@ -139,7 +139,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
-- 01.01.2027: Im Mandat Halora sind die Knöpfe **Bulle** ausgeblendet (Reiter und Filter), weil Halora nur in Muri arbeitet.
+- 01.01.2027: Im Mandat Halora sind die Knöpfe **Bulle** ausgeblendet (Reiter und Filter), weil Halora nur in Muri arbeitet. Die Mails zu Offerte und Nachfassen lauten im Mandat Halora auf **Halora Energie AG**.
 - 31.12.2026: **Kunde kann den Werkvertrag gleich unterschreiben** im Abschnitt **Auswahl im Portal** (Halora, noch aus): Aus der Auswahl des Kunden entsteht sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst die Zahlungsbedingung und wer für uns unterschreibt.
 - 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt unter **Regeln ändern** an, was zusammengehört, und klickst **Auswahl freischalten**. Zwei Speicher (oder zwei Wechselrichter) kann der Kunde nie zusammen wählen, ausser du erlaubst es ausdrücklich. Sein Wunsch kommt als Aufgabe zu dir.
 - 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.

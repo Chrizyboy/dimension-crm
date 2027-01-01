@@ -4187,25 +4187,25 @@
     "offerteTitel": "Offerte {{nummer}} per Mail",
     "vertragTitel": "Werkvertrag {{nummer}} per Mail",
     "offerte": {
-      "betreff": "Ihre Offerte {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Offerte {{nummer}} von {{firma}}",
+      "text": "Guten Tag\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "werkvertrag": {
-      "betreff": "Ihr Werkvertrag {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Ihr Werkvertrag {{nummer}} und die Anzahlungsrechnung von Dimension Solaire",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihr Werkvertrag {{nummer}} von {{firma}}",
+      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
+      "betreffMitRechnung": "Ihr Werkvertrag {{nummer}} und die Anzahlungsrechnung von {{firma}}",
+      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "nachfassTitel": "Nachfass-Mail zur Offerte {{nummer}}",
     "nachfassen": {
-      "betreff": "Ihre Offerte {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Offerte {{nummer}} von {{firma}}",
+      "text": "Guten Tag\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "auftragsbestaetigung": {
-      "betreff": "Ihre Auftragsbestätigung {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von Dimension Solaire",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Auftragsbestätigung {{nummer}} von {{firma}}",
+      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
+      "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von {{firma}}",
+      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     }
   },
   "ausschreibungen": {
@@ -6819,7 +6819,7 @@
       "pdf": "PDF wird erstellt …",
       "beschreibung": "Das PDF mit Unterschrift und Fotos ist angehängt. Gesendet wird über den Ausgangskorb aus deinem Postfach.",
       "betreff": "Ihr Rapport {{nummer}} ({{art}} vom {{datum}})",
-      "text": "Guten Tag\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\nDimension Solaire"
+      "text": "Guten Tag\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{firma}}"
     },
     "woche": {
       "titel": "Wochenplan je Person",
@@ -11844,7 +11844,7 @@
       "ohneEinverstaendnis": "Das Einverständnis des Kunden zur Weitergabe der Daten ist noch nicht abgehakt (Unterlagen). Sende das Dossier erst, wenn es vorliegt.",
       "dossier": {
         "betreff": "Contracting-Anfrage {{nummer}}: {{name}}",
-        "text": "Hallo zusammen\n\nIm Anhang das Dossier für {{name}} in {{gemeinde}} mit Objekt, Anlage, Verbrauch, Ansprechpersonen, Unterlagen und Besichtigung. Bau und Wartung übernimmt Dimension Solaire.\n\nKönnt ihr uns ein Angebot mit Preis pro kWh und Laufzeit schicken? Fehlt etwas, melden wir uns gleich.\n\nBesten Dank und freundliche Grüsse"
+        "text": "Hallo zusammen\n\nIm Anhang das Dossier für {{name}} in {{gemeinde}} mit Objekt, Anlage, Verbrauch, Ansprechpersonen, Unterlagen und Besichtigung. Bau und Wartung übernimmt {{firma}}.\n\nKönnt ihr uns ein Angebot mit Preis pro kWh und Laufzeit schicken? Fehlt etwas, melden wir uns gleich.\n\nBesten Dank und freundliche Grüsse"
       },
       "einverstaendnisPflicht": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Hake es unter «Unterlagen» ab, sobald es vorliegt. Vorher geht das Dossier nicht an den Partner."
     },
