@@ -3530,7 +3530,7 @@
     "grossprojekt_titel_fehlt": "Bitte einen Titel eingeben.",
     "grossprojekt_quelle_fehlt": "Bitte die Quelle angeben (Link oder Fundort).",
     "grossprojekt_weg": "Dieses Grossprojekt gibt es nicht mehr.",
-    "grossprojekt_nicht_bewilligen": "Übernehmen und an den Verkauf übergeben dürfen nur Andy, seine Vertretung oder die verantwortliche Person.",
+    "grossprojekt_nicht_bewilligen": "Das dürfen nur Andy, seine Vertretung oder die verantwortliche Person.",
     "grossprojekt_bauherr_fehlt": "Für Kunde und Lead braucht es die Firma (Eigentümer). Bitte unter «Angaben ändern» eintragen.",
     "grossprojekt_grund_fehlt": "Bitte einen Grund angeben.",
     "grossprojekt_schon_lead": "Dieses Grossprojekt ist schon beim Verkauf. Bitte im Lead weiterarbeiten.",
@@ -11575,7 +11575,8 @@
       "alle_other": "{{count}} zu prüfen",
       "nichts": "Kein Grossprojekt wartet auf einen Entscheid.",
       "faellig": "Heute fällig",
-      "entscheiden": "Zum Entscheiden"
+      "entscheiden": "Zum Entscheiden",
+      "zurListe": "Zu den Grossprojekten"
     },
     "suche": {
       "titel": "Dachsuche",

@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(50);
+select plan(55);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -80,12 +80,16 @@ select is((select ausschluss from public.grossprojekte where id = (select id fro
   'Gemeinde-Bau: läuft über Ausschreibungen, nicht hier');
 
 -- Treffer aus dem Ausschreibungs-Monitor
-select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b1", "art": "baugesuch",
+select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b0", "art": "baugesuch",
   "titel": "Neubau Überbauung mit 24 Wohnungen", "gemeinde": "Wohlen AG", "plz": "5610",
+  "bauherr": "Wohnbaugenossenschaft Test", "quell_url": "https://amtsblattportal.ch/test/gp-b0"}') ->> 'grossprojekt', null,
+  'Wohnüberbauung ist kein Betriebsbau: bleibt draussen');
+select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b1", "art": "baugesuch",
+  "titel": "Neubau Gewerbehalle mit Büro und 24 Wohnungen", "gemeinde": "Wohlen AG", "plz": "5610",
   "bauherr": "Wohnbaugenossenschaft Test", "quell_url": "https://amtsblattportal.ch/test/gp-b1"}') ->> 'grossprojekt'), null,
-  'Überbauung im Amtsblatt wird Grossprojekt');
-select is((select bauherr_art || '/' || nutzung || '/' || wohnungen from public.grossprojekte where quell_id = 'gp-b1'),
-  'genossenschaft/ueberbauung/24', 'Art der Bauherrschaft, Nutzung und Wohnungen aus dem Text');
+  'Gewerbehalle im Amtsblatt wird Grossprojekt');
+select is((select bauherr_art || '/' || wohnungen from public.grossprojekte where quell_id = 'gp-b1'),
+  'genossenschaft/24', 'Art der Bauherrschaft, Nutzung und Wohnungen aus dem Text');
 select isnt((select ausschreibung_id from public.grossprojekte where quell_id = 'gp-b1'), null, 'mit Dossier des Ausschreibungs-Monitors verknüpft');
 select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b2", "art": "baugesuch",
   "titel": "Heizungsersatz Ölheizung durch Wärmepumpe, Gewerbehaus", "gemeinde": "Bulle", "plz": "1630",
@@ -143,11 +147,24 @@ select is((select quelle || '/' || stufe from public.verkaufschancen where id = 
   'grossprojekt/neu', 'An Verkauf übergeben: Lead mit Quelle «Grossprojekt»');
 select is((select (verkaufschance_id = (select id from t where name = 'lead'))::text from public.grossprojekte
   where id = (select id from t where name = 'hand')), 'true', 'und mit dem Grossprojekt verknüpft, zweiter Klick gibt denselben');
+select is(public.grossprojekt_an_verkauf((select id from t where name = 'hand')), (select id from t where name = 'lead'),
+  'zweiter Klick gibt denselben Lead');
 select is((select (v.tour_person_id = g.verantwortlich_id)::text from public.grossprojekte g
   join public.verkaufschancen v on v.id = g.verkaufschance_id where g.id = (select id from t where name = 'hand')), 'true',
   'Lead geht an die verantwortliche Person, nicht an den Verkauf der PLZ');
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'verwerfen',
   '{"grund": "x"}') $$, 'P0001', 'grossprojekt.schon_lead', 'mit Lead: nicht mehr verwerfen');
+select public.grossprojekt_verantwortlich_setzen((select id from t where name = 'hand'), '00000000-0000-0000-0000-0000000008d2');
+select is((select v.tour_person_id from public.verkaufschancen v where v.id = (select id from t where name = 'lead')),
+  '00000000-0000-0000-0000-0000000008d2'::uuid, 'neue verantwortliche Person: der Lead wandert mit');
+reset role;
+update public.verkaufschancen set tour_person_id = '00000000-0000-0000-0000-0000000008d1' where id = (select id from t where name = 'lead');
+select is((select verantwortlich_id from public.grossprojekte where id = (select id from t where name = 'hand')),
+  '00000000-0000-0000-0000-0000000008d1'::uuid, 'Lead neu zugeteilt: das Grossprojekt folgt (ein Geschäft, eine Person)');
+update public.verkaufschancen set geloescht_am = now() where id = (select id from t where name = 'lead');
+select is((select verkaufschance_id from public.grossprojekte where id = (select id from t where name = 'hand')), null,
+  'Lead im Papierkorb hängt nicht mehr am Grossprojekt');
+set local role authenticated;
 select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'bewilligen');
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000008c2", "role": "authenticated"}', true);
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'verwerfen',

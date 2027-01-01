@@ -40,7 +40,9 @@ export default function HeuteKarte() {
       <KarteKopf className="flex items-center justify-between">
         <KarteTitel>{t('grossprojekte.heute.titel')}</KarteTitel>
         <Link to="/contracting" className="text-muted-foreground hover:text-foreground flex items-center gap-1 text-xs">
-          {t('grossprojekte.heute.alle', { count: offen.length })}
+          {offen.length > 0
+            ? t('grossprojekte.heute.alle', { count: offen.length })
+            : t('grossprojekte.heute.zurListe')}
           <ArrowRight className="size-3.5" />
         </Link>
       </KarteKopf>

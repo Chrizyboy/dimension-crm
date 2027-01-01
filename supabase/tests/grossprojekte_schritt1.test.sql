@@ -4,7 +4,7 @@
 -- (Entscheid 0082) legt Übernehmen in keinem Mandat einen Lead an.
 -- Ausführen: npm run db:test
 begin;
-select plan(27);
+select plan(28);
 
 create temporary table t (name text primary key, id uuid) on commit drop;
 grant all on t to authenticated;
@@ -120,6 +120,9 @@ select set_config('app.mandant', '', true);
 set local role authenticated;
 select is(public.grossprojekt_entscheiden('00000000-0000-0000-0000-0000000097c1', 'bewilligen'), (select id from t where name = 'web_lead'),
   'Bewilligen übernimmt ihn statt einen zweiten anzulegen');
+select is((select (v.tour_person_id = g.verantwortlich_id)::text from public.grossprojekte g
+  join public.verkaufschancen v on v.id = g.verkaufschance_id where g.id = '00000000-0000-0000-0000-0000000097c1'), 'true',
+  'Lead der Anfrage und Grossprojekt liegen bei derselben Person');
 
 -- ---------- Abschluss räumt auf ----------
 insert into public.aufgaben (id, titel, bezug_tabelle, bezug_id)

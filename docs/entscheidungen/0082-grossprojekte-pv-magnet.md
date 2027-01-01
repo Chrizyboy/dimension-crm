@@ -29,7 +29,7 @@ Was der Code bis dahin tat:
    Firma auf eigenem Dach vorne), Anlass «warum jetzt» (bis 10: Neubau/Umbau gemeldet, Heizungsersatz, fossile
    Heizung) und Nähe (bis 10); dazu wie bisher die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach (eine
    Firma kann kaufen und einspeisen); die Youdera-Anlage auf den Verbrauch zeigt die Akte separat. Von Hand Erfasstes,
-   Website-Anfragen und Übernommenes werden nie ausgeschlossen, sie bekommen nur die Punkte. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
+   Website-Anfragen und Übernommenes fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur die Punkte. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
    laufen über «Ausschreibungen») und reine Heizungen ohne Dach sind ausgeschlossen. Die Schätzung (kWp, Ertrag,
    Investition) bleibt die alte Rechnung (`intern.gp_bewerten_alt`). Ohne `magnet.aktiv` gilt die alte Bewertung.
 2. **Quellen schärfer.** Dachsuche ab 850 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
@@ -42,6 +42,10 @@ Was der Code bis dahin tat:
    hängt am Grossprojekt (in Arbeit: an die verantwortliche Person, nächster Schritt heute, Glocke). Ausgeschlossene
    Grossprojekte nehmen keine Anfrage auf. Zurücknehmen (Nein, wieder prüfen) eines übernommenen Grossprojekts ohne
    Lead darf nur, wer übernehmen darf oder verantwortlich ist; Stufe, Schritt und Aufgaben werden dabei geleert.
+   **Ein Geschäft, eine Person:** Grossprojekt und verknüpfter Lead haben immer dieselbe Person (Trigger
+   `gp_eine_person`, `gp_lead_folgen`). Beim Verknüpfen gewinnt das Grossprojekt, solange der Lead «neu» ist, sonst
+   die Person am Lead. Ein Lead im Papierkorb hängt nicht mehr am Grossprojekt. Baumeldungen zählen nur mit einem
+   Stichwort für Betriebsbauten (`magnet.stichworte_gross`), und nur Funde der Dachsuche zählen gegen `pro_woche`.
 4. **Ruhe.** Glocke gebündelt je Person und Lauf: eine für neue Treffer («3 neue Grossprojekte»), eine für fällige
    Schritte («2 Grossprojekte brauchen dich»). Glocke für neue Treffer ab `melden_ab` = 55 Punkten. «Mein Tag» zeigt
    die Karte zuunterst und nur, wenn die Person verantwortlich ist und etwas fällig ist oder (nur wer übernehmen darf)

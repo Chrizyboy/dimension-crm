@@ -3530,7 +3530,7 @@
     "grossprojekt_titel_fehlt": "Merci d’indiquer un titre.",
     "grossprojekt_quelle_fehlt": "Merci d’indiquer la source (lien ou provenance).",
     "grossprojekt_weg": "Ce grand projet n’existe plus.",
-    "grossprojekt_nicht_bewilligen": "Seuls Andy, son remplaçant ou la personne responsable peuvent reprendre et transmettre à la vente.",
+    "grossprojekt_nicht_bewilligen": "Seuls Andy, son remplaçant ou la personne responsable peuvent le faire.",
     "grossprojekt_bauherr_fehlt": "Le client et le lead nécessitent l’entreprise (propriétaire). Merci de la saisir sous « Modifier les données ».",
     "grossprojekt_grund_fehlt": "Merci d’indiquer une raison.",
     "grossprojekt_schon_lead": "Ce grand projet est déjà à la vente. Merci de continuer dans le lead.",
@@ -11575,7 +11575,8 @@
       "alle_other": "{{count}} à examiner",
       "nichts": "Aucun grand projet n’attend de décision.",
       "faellig": "À faire aujourd’hui",
-      "entscheiden": "À décider"
+      "entscheiden": "À décider",
+      "zurListe": "Vers les grands projets"
     },
     "suche": {
       "titel": "Recherche de toits",
