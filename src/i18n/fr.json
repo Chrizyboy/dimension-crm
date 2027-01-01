@@ -14998,7 +14998,7 @@
         "raten": "Chaque tranche a besoin d’une désignation et de plus de 0 %, au total exactement 100 %."
       },
       "nurBerechtigteWer": "Seules ces personnes règlent si le client peut signer le contrat d’entreprise dans le portail : {{namen}}. D’ici là, son choix t’arrive comme souhait.",
-      "raten": "Propres tranches ({{max}} au maximum)",
+      "raten": "Échéances libres ({{max}} au maximum)",
       "rateText": "Désignation tranche {{nr}}",
       "rateProzent": "Pour cent tranche {{nr}}",
       "rateHinzu": "Ajouter une tranche",
