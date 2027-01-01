@@ -6,7 +6,42 @@
 import { DienstFehler, leseJson, rufe } from './http.ts'
 import { brauche, env } from './umgebung.ts'
 
-const basis = () => `${env('ABANINJA_URL') ?? 'https://api.abaninja.ch'}/accounts/${brauche('ABANINJA_KONTO')}`
+// Ein AbaNinja-Konto je Mandat (Chris 1.1.2027: Halora bekommt ein eigenes Konto). Dimension liest ABANINJA_KONTO
+// und ABANINJA_TOKEN, Halora ABANINJA_KONTO_HALORA und ABANINJA_TOKEN_HALORA. Ohne eigenes Konto schreibt ein
+// Mandat nie ins Konto eines anderen, sondern meldet «abaninja_mandat_fehlt».
+// Das Konto gilt für alles in imMandat; Aufrufe laufen darum nacheinander (eine Kette), damit zwei gleichzeitige
+// Anfragen verschiedener Mandate sich das Konto nie gegenseitig umstellen.
+let aktivesMandat: string | undefined
+let kette: Promise<unknown> = Promise.resolve()
+
+/** Name des Secrets für ein Mandat: ABANINJA_KONTO bzw. ABANINJA_KONTO_HALORA. */
+export function secretName(basisName: string, m: string | null | undefined): string {
+  return !m || m === 'dimension' ? basisName : `${basisName}_${m.toUpperCase()}`
+}
+
+/** Ist das AbaNinja-Konto des Mandats eingerichtet? */
+export function eingerichtet(m?: string | null): boolean {
+  return Boolean(env(secretName('ABANINJA_KONTO', m)) && env(secretName('ABANINJA_TOKEN', m)))
+}
+
+/** Alle AbaNinja-Aufrufe in f gehen an das Konto des Mandats m. */
+export function imMandat<T>(m: string | null | undefined, f: () => Promise<T>): Promise<T> {
+  if (!eingerichtet(m))
+    return Promise.reject(new DienstFehler('abaninja_mandat_fehlt', 409, 'AbaNinja für dieses Mandat'))
+  const lauf = kette.then(async () => {
+    aktivesMandat = m || 'dimension'
+    try {
+      return await f()
+    } finally {
+      aktivesMandat = undefined
+    }
+  })
+  kette = lauf.catch(() => undefined)
+  return lauf
+}
+
+const zugang = (name: string) => brauche(secretName(name, aktivesMandat))
+const basis = () => `${env('ABANINJA_URL') ?? 'https://api.abaninja.ch'}/accounts/${zugang('ABANINJA_KONTO')}`
 
 async function aba<T>(pfad: string, methode = 'GET', inhalt?: unknown): Promise<T> {
   const res = await rufe(
@@ -14,7 +49,7 @@ async function aba<T>(pfad: string, methode = 'GET', inhalt?: unknown): Promise<
     {
       method: methode,
       headers: {
-        Authorization: `Bearer ${brauche('ABANINJA_TOKEN')}`,
+        Authorization: `Bearer ${zugang('ABANINJA_TOKEN')}`,
         Accept: 'application/json',
         ...(inhalt !== undefined ? { 'Content-Type': 'application/json' } : {}),
       },

@@ -348,6 +348,11 @@ export interface Mangel {
   verantwortlich: string | null
   subunternehmer_id: string | null
   subunternehmer: string | null
+  /** Herkunft: von Hand, Vorbehalt der Abnahme, Reklamation aus dem Portal oder als Service-Fall. */
+  quelle?: 'hand' | 'abnahme' | 'portal' | 'service'
+  /** Nummer des Rapports oder Service-Falls, aus dem der Mangel kommt. */
+  herkunft?: string | null
+  service_fall_id?: string | null
 }
 
 /** Beteiligter am Projekt: Kontakt mit Rolle aus der Auswahlliste «projekt_rolle». */

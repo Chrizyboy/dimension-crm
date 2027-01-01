@@ -36,6 +36,7 @@ import { anAbaninja } from '../services/rechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import type { RechnungVoll } from '../types'
 import { AngabenDialog, AusbuchenDialog, SperreDialog } from './AkteDialoge'
+import { HaloraAbaninja } from './HaloraAbaninja'
 import { MahnenDialog } from './MahnenDialog'
 import { PositionenEditor } from './PositionenEditor'
 import { RechnungSenden } from './RechnungSenden'
@@ -184,21 +185,25 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
           {t('rechnungen.akte.mahnen')}
         </Button>
       )}
-      {gestellt && !r.abaninja_uuid && verbindungen.data?.eingerichtet.abaninja && (
-        <Button
-          variant="secondary"
-          laedt={laeuft}
-          onClick={() =>
-            void aus(() => anAbaninja(r.id), {
-              de: 'In AbaNinja als Entwurf angelegt',
-              fr: 'Créée comme brouillon dans AbaNinja',
-            })
-          }
-        >
-          <Send />
-          {t('rechnungen.akte.abaninja')}
-        </Button>
-      )}
+      {gestellt &&
+        !r.abaninja_uuid &&
+        (r.firma_daten.mandant === 'halora'
+          ? verbindungen.data?.eingerichtet.abaninja_halora
+          : verbindungen.data?.eingerichtet.abaninja) && (
+          <Button
+            variant="secondary"
+            laedt={laeuft}
+            onClick={() =>
+              void aus(() => anAbaninja(r.id), {
+                de: 'In AbaNinja als Entwurf angelegt',
+                fr: 'Créée comme brouillon dans AbaNinja',
+              })
+            }
+          >
+            <Send />
+            {t('rechnungen.akte.abaninja')}
+          </Button>
+        )}
       {gestellt && (
         <Button
           variant="secondary"
@@ -259,6 +264,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
             </div>
             <Schritte r={r} />
             <Hinweise r={r} />
+            {r.firma_daten.mandant === 'halora' && <HaloraAbaninja r={r} />}
             {gestellt && zahlFehlt.length > 0 && (
               <p id="rechnung-ohne-zahlteil" className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
                 {t('rechnungen.senden.ohneZahlteil')}

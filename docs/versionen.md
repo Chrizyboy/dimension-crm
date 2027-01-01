@@ -6,7 +6,7 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.66
+## 1.3.67
 
 - Kundenportal (Halora, noch aus): **vierte unabhängige Prüfung**. Meilensteine gelten erst als abgeschlossen, wenn wirklich gebaut wurde. Unterschreiben zwei Personen, sieht jede ihren Vertrag und liest, wessen Unterschrift noch fehlt; Halora Work warnt, wenn der zweiten Person die Handynummer für den Code fehlt. Ein abgelaufener Code führt zurück zu «Code anfordern». Wer die Offerte betreut, steht schon vor dem Vertrag als Ansprechperson da.
 - Kundenportal (Halora, noch aus): **dritte unabhängige Prüfung**. Vor der Unterschrift stehen Werklohn, Auswahl und Raten da und wohin der Code geht; die Meldung zum falschen Code steht beim Feld; Neuladen verliert den Schritt nicht. Nach der Unterschrift nennt das Portal die erste Rate mit Betrag. Eine Rechnung erscheint beim Kunden erst, wenn sie **versendet** ist, nicht schon beim Stellen. Die SMS nennt den Code vor der Vertragsnummer. Eine Störung aus dem Portal hängt gleich an der Anlage, und ihre Frist endet nie später als die Zusage an den Kunden.
@@ -22,6 +22,18 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Kundenportal (Halora, noch aus): Nach der Unterschrift bekommt der Kunde von selbst eine kurze E-Mail als **Empfangsbeleg** (Vertrag, Tag, Uhrzeit, wo Vertrag und Nachweis liegen). Ohne Link und ohne Preis.
 - Aufgaben und Aftersales (Halora, Kundenportal noch aus): Eine Frage aus dem Kundenportal beantwortest du direkt in der Aufgabe oder im Service-Fall (**Nachricht aus dem Kundenportal**, **Antworten**). Die Aufgabe ist mit der Antwort erledigt; ohne Antwort lässt sie sich nicht abhaken. Sie geht an die Person, die den Lead oder die Offerte des Kunden betreut.
 - Projekte: Der Schritt **Anzahlung** im Fahrplan wird jetzt sicher erledigt, sobald die erste Rate bezahlt ist. Vorher konnte er offen bleiben, wenn die Raten kein Fälligkeitsdatum hatten.
+
+## 1.3.66
+
+- Richtofferte: «Termin vor Ort ab» schlägt den ersten freien Termin aus dem Kalender von Chris und Loris vor (Outlook, Abwesenheiten, gebuchte Besichtigungen, über beide Mandate).
+- Richtofferte: das Titelbild passt zur Auswahl (Solar, Wärmepumpe, Ladestation und Kombinationen), dieselben Bilder wie der Rechner auf halora.ch.
+
+## 1.3.65
+
+- Halora: Kundenrechnungen (Anzahlung, Zwischenrechnung, Schlussrechnung) geben nur Chris oder Andy frei, mit **Freigeben und stellen**. Danach liegt das PDF im Halora-Stil bei der Rechnung und sie geht als Entwurf ins eigene AbaNinja von Halora (sobald der Zugang eingetragen ist).
+- Halora: Hochgeladene Lieferantenrechnungen gehen nach der Freigabe von Chris oder Andy an die Beleg-Adresse von Halora (Rechnungen › Firmen & Einstellungen).
+- Mängel an einem Ort: Vorbehalte der Abnahme und Mängel aus dem Portal stehen im Projekt mit ihrer Herkunft; beim Stellen der Schlussrechnung steht, wie viele noch offen sind.
+- Ein Wort je Zahlung: «Zwischenrechnung» statt «Teilrechnung», bei vier Raten «1. Zwischenrechnung» und «2. Zwischenrechnung»; das PDF heisst «Anzahlungsrechnung».
 
 ## 1.3.64
 

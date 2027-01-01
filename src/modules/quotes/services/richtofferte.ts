@@ -170,3 +170,11 @@ export async function ladeOffertNummer(id: string): Promise<string> {
   if (error) throw error
   return data.nummer
 }
+
+/** Erster freier Besichtigungstermin im Kalender von Chris und Loris (Chris 28.12.2026), sonst null. */
+export async function ladeRichtofferteTermin(): Promise<{ beginn: string; name: string } | null> {
+  const { data, error } = await db().rpc('richtofferte_termin_ab')
+  if (error) throw error
+  const d = data as { beginn?: string; name?: string } | null
+  return d?.beginn ? { beginn: d.beginn, name: d.name ?? '' } : null
+}
