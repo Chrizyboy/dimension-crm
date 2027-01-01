@@ -56,7 +56,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 2. Oben **Was wird angeschaut?**: **Solar**, **Wärmepumpe**, **Klima**, **Dach** antippen, auch mehrere. Vorgeschlagen ist, wofür sich der Kunde interessiert.
 3. **Bei jedem Termin**: Objekt, Baujahr, wer entscheidet, ob Fotos im Haus erlaubt sind (den Satz darunter dem Kunden vorlesen), Wünsche, was am wichtigsten ist, was offeriert werden soll, Zeitplan, Finanzierung, Zugang, nächster Schritt mit Datum, Foto der Strom- oder Heizkostenrechnung (bleibt intern) und vom Haus mit Umgebung.
 4. Die Checkliste denkt mit: es erscheint nur, was zutrifft (z. B. Tank nur bei Ölheizung). Bei Baujahr vor 1990 oder Eternit kommt **Sicherheit: Asbest möglich**, beim Mehrfamilienhaus und beim Gewerbe je ein eigener Teil.
-5. Je Bereich die Angaben ausfüllen und bei jedem Foto **Foto** antippen: die Kamera geht direkt auf. **Noch eines** für weitere Bilder. Fotos im Haus gehen erst, wenn oben die Fotofreigabe gewählt ist.
+5. Je Bereich die Angaben ausfüllen und bei jedem Foto **Foto** antippen: das Handy bietet Kamera, Fotomediathek oder Datei an (die Rechnung geht auch als PDF). **Noch eines** für weitere Bilder. Fotos im Haus gehen erst, wenn oben die Fotofreigabe gewählt ist.
 6. Sicher arbeiten: keine Schaltschränke oder Abdeckungen öffnen, nie den Hausanschlusskasten. Geht ein Foto nicht (verschlossen, nicht sicher, Kunde will nicht), **Geht nicht** antippen und den Grund wählen. Andy sieht ihn als offenen Punkt.
 7. Alles liegt sofort im Tablet und geht von selbst in Halora Work, auch nach einem Funkloch im Keller. Unten steht **Alles übertragen**, **Im Gerät gespeichert, wird übertragen** oder **Ohne Netz: im Gerät gespeichert**. Die App beim Kunden mit Netz öffnen, danach geht es auch ohne.
 8. **Besichtigung abschliessen** fragt **Wie geht es weiter?**: **Offertbereit** (nur mit vollständiger Checkliste, der Lead geht an die Offerte), **Unterlagen fehlen**, **Technische Abklärung nötig**, **Entscheid ausstehend**, **Zweite Besichtigung nötig**, **Kunde entscheidet später** (je eine Aufgabe mit dem, was fehlt) oder **Kein Interesse**.
@@ -126,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: Vor Ort: **Foto** bietet Kamera, Fotomediathek und Dateien an (Rechnung auch als PDF). Bricht man die Kamera ab, dreht der Knopf nicht mehr weiter.
 - 01.01.2027: Halora nur noch Deutsch: Im Mandat Halora fällt am Lead das Feld **Sprache** weg. Dimension Solaire bleibt unverändert.
 - 01.01.2027: Die Uhr «ohne Anruf» ruht an Feiertagen und am Wochenende, und die Aufgabe «Erstkontakt» wird nie an einem freien Tag fällig. Ein Termin aus **Kontakt erfassen** bleibt auch stehen, wenn der Lead schon bei der Offerte ist. Eine Anfrage hängt nur noch bei gleicher Firma oder Adresse an einem Grossprojekt, nicht mehr nur wegen derselben Telefonnummer.
 - 01.01.2027: Anfragen von halora.ch bringen die **Gebäudeart** mit (Einfamilienhaus, Mehrfamilienhaus, Gewerbe, Landwirtschaft, neu auch «Gemeinde, öffentliches Gebäude»). Hat der Rechner mit einem Speicher gerechnet, steht **Batterie** beim Interesse; 0 kWh zählt nicht. Eine Gemeinde wird nie ein Grossprojekt, ihr Wunsch steht in der Notiz.
