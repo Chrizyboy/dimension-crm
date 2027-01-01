@@ -184,5 +184,10 @@ export interface AuftragsOfferte {
   /** Positionen der Offerte (Stückliste); leer, wenn die Offerte keine hat. */
   positionen?: OffertPosition[]
   /** Bestehender Vertrag zur Offerte (für «Bearbeiten»): Angaben und Wert inkl. MWST. */
-  vertrag?: { angaben: VertragAngaben; betragRappen: number | null; unterzeichnet: string | null } | null
+  vertrag?: {
+    angaben: VertragAngaben
+    betragRappen: number | null
+    unterzeichnet: string | null
+    unterschrieben?: boolean
+  } | null
 }

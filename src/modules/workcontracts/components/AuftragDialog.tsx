@@ -122,7 +122,8 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
     if (nurVorbereiten) return vorbereiteAuftrag(o.id, gemeinsam)
     const vertrag = await erstelleAuftrag(o.id, { ...gemeinsam, unterzeichnet_am: datum, werkvertrag: mitVertrag })
     // Neu auf Papier unterschrieben: der Vertrag steht gleich auf «Unterschrieben».
-    if (istWerkvertrag && vertrag && !alt?.unterzeichnet) await setzeVertragStatus(vertrag, 'unterschrieben', { datum })
+    if (istWerkvertrag && vertrag && !alt?.unterschrieben)
+      await setzeVertragStatus(vertrag, 'unterschrieben', { datum })
     return vertrag
   })
 

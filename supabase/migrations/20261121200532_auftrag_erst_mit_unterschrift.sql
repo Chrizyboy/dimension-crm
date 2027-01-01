@@ -27,6 +27,38 @@ $$;
 create trigger richtofferte_pruefen before insert or update of status, entscheid, richtofferte on public.offerten
   for each row execute function intern.richtofferte_pruefen();
 
+/**
+ * Kommt die definitive Offerte aus Eturnity in denselben Datensatz (Eturnity-Nummer oder Stückliste), ist sie
+ * verbindlich: das Merkmal Richtofferte fällt weg. Läuft vor der Prüfung oben (Name «a_…» sortiert zuerst).
+ */
+create or replace function intern.richtofferte_verbindlich() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if old.richtofferte and ((new.eturnity_id is not null and new.eturnity_id is distinct from old.eturnity_id)
+       or (new.stueckliste is not null and new.stueckliste is distinct from old.stueckliste)) then
+    new.richtofferte := false;
+    if new.status = 'offeriert' and new.gueltig_bis is null and new.angebot_am is not null then
+      new.gueltig_bis := new.angebot_am + coalesce((intern.offerten_cfg() ->> 'gueltig_tage')::int, 30);
+    end if;
+  end if;
+  return new;
+end
+$$;
+create trigger a_richtofferte_verbindlich before update of eturnity_id, stueckliste on public.offerten
+  for each row execute function intern.richtofferte_verbindlich();
+
+/** Ein neues Projekt zu einer Offerte hängt den vorbereiteten Werkvertrag an (auch bei «Auftrag erstellen» nach Portal-Unterschrift). */
+create or replace function intern.projekt_vertrag_verbinden() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  update public.werkvertraege set projekt_id = new.id
+   where offerte_id = new.offerte_id and projekt_id is null and status <> 'storniert' and geloescht_am is null;
+  return null;
+end
+$$;
+create trigger vertrag_verbinden after insert on public.projekte
+  for each row when (new.offerte_id is not null) execute function intern.projekt_vertrag_verbinden();
+
 /** Kein Werkvertrag zu einer Richtofferte. */
 create or replace function intern.werkvertrag_richtofferte() returns trigger
 language plpgsql security definer set search_path = '' as $$
@@ -208,6 +240,9 @@ begin
         update public.projekte set unterzeichnet_am = d where id = w.projekt_id;
       elsif w.offerte_id is not null then
         -- Chris 1.1.2027: Projekt, Datum «Unterschrieben» und Raten entstehen erst mit der Unterschrift.
+        -- Hat der Kunde unterschrieben, ist die Offerte nicht verloren (inzwischen so gesetzt).
+        update public.offerten set status = 'offeriert', entscheid = null
+         where id = w.offerte_id and status = 'verloren';
         w.projekt_id := public.auftrag_erstellen(w.offerte_id, coalesce(w.angaben -> 'zahlung', '{}'::jsonb)
           || jsonb_build_object('vertragswert_rappen', w.betrag_rappen, 'unterzeichnet_am', d, 'sprache', w.sprache,
                                 'werkvertrag', false, 'standort_id', w.angaben ->> 'standort_id'));

@@ -1,7 +1,7 @@
 -- Chris 1.1.2027: Projekt, Datum «Unterschrieben» und Raten erst mit der Unterschrift; eine Richtofferte ist nie
 -- annehmbar und gibt keinen Werkvertrag. Ausführen: npm run db:test
 begin;
-select plan(14);
+select plan(16);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000096a1', 'au-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -54,6 +54,12 @@ select throws_ok(format($$ select public.auftrag_vorbereiten(%L, '{"vertragswert
   'offerte.richtofferte', 'kein Werkvertrag aus einer Richtofferte');
 update public.offerten set status = 'offeriert', angebot_am = current_date where id = (select r from t96);
 select ok((select gueltig_bis is null from public.offerten where id = (select r from t96)), 'kein «annehmbar bis»');
+-- Kommt die definitive Offerte aus Eturnity in denselben Datensatz, ist sie verbindlich
+update public.offerten set eturnity_id = 'ET-96-1' where id = (select r from t96);
+select ok((select not richtofferte and gueltig_bis is not null from public.offerten where id = (select r from t96)),
+  'Eturnity-Offerte ist verbindlich und hat ein «annehmbar bis»');
+select lives_ok(format($$ select public.auftrag_vorbereiten(%L, '{"vertragswert_rappen": 1945800}') $$, (select r from t96)),
+  'jetzt geht der Werkvertrag');
 
 select * from finish();
 rollback;
