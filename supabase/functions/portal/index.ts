@@ -164,6 +164,34 @@ Deno.serve(async (req) => {
       }
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
+    if (a.art === 'anfrage') {
+      // Termin vor Ort zur Richtofferte oder eine weitere Leistung: eine Nachricht mit genau einer Aufgabe.
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string; doppelt?: boolean }>(
+        'portal_anfrage_erfassen',
+        {
+          p_token: a.token,
+          p_id: a.id,
+          p_zweck: a.zweck,
+          p_text: a.text,
+          p_fassung: a.fassung,
+          p_objekt: a.objekt,
+          p_leistungen: a.leistungen,
+        },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg wie bei jeder Meldung, einmal je Anfrage (nicht, wenn es die Anfrage schon gab).
+      if (!r.doppelt) {
+        try {
+          const beleg = baueMeldungMail(
+            await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+          )
+          if (beleg) await sendeAlsApp(absender, beleg)
+        } catch {
+          console.error('portal: Empfangsbeleg zur Anfrage nicht gesendet')
+        }
+      }
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
+    }
     if (a.art === 'termin_bestaetigen') {
       // Gilt für genau den Zeitpunkt, den die Kundin gesehen hat. Wurde der Termin verschoben: 409, Portal lädt neu.
       await dienst.rpc('portal_termin_bestaetigen', { p_token: a.token, p_termin: a.termin, p_am: a.am })
@@ -329,7 +357,9 @@ Deno.serve(async (req) => {
     if (code === 'portal.nicht_berechtigt') return antwort(403, { ok: false, fehler: 'berechtigung' })
     if (code === 'portal.anliegen_unbekannt') return antwort(404, { ok: false, fehler: 'anliegen' })
     if (code === 'portal.anliegen_text') return antwort(400, { ok: false, fehler: 'text' })
-    if (code === 'portal.anliegen_art') return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.anliegen_art' || code === 'portal.anfrage_zweck')
+      return antwort(400, { ok: false, fehler: 'art' })
+    if (code === 'portal.anfrage_leistung') return antwort(400, { ok: false, fehler: 'leistung' })
     if (code === 'portal.wahl_ungueltig' || code === 'portal.wahl_leer')
       return antwort(400, { ok: false, fehler: 'auswahl' })
     if (

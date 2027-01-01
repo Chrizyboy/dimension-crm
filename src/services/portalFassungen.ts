@@ -134,7 +134,7 @@ export async function fassungFreigeben(
   datei: Blob,
   mandant: string,
   unterzeichnerId?: string | null,
-): Promise<{ fassung: number }> {
+): Promise<{ id: string; fassung: number }> {
   const bytes = await datei.arrayBuffer()
   if (!istPdf(bytes)) throw new Error('fassung.kein_pdf')
   if (bytes.byteLength > FASSUNG_MAX_BYTES) throw new Error('fassung.zu_gross')
@@ -152,7 +152,18 @@ export async function fassungFreigeben(
     ...(unterzeichnerId ? { p_unterzeichner: unterzeichnerId } : {}),
   })
   if (error) throw error
-  return data as { fassung: number }
+  return data as { id: string; fassung: number }
+}
+
+/**
+ * Schickt dem Kunden die kurze Hinweis-Mail «In Mein Halora liegt etwas für Sie bereit» (ohne Preis, mit dem Link
+ * zur Anmeldung). Der Klick der Person ist die Freigabe dieser Mail; je Person und Fassung geht sie nur einmal raus.
+ * `gesendet` = neu in den Ausgang gelegt, `schon` = diese Person hat den Hinweis zu dieser Fassung bereits.
+ */
+export async function fassungHinweis(fassungId: string): Promise<{ gesendet: number; schon: number }> {
+  const { data, error } = await db().rpc('portal_fassung_hinweis', { p_fassung: fassungId })
+  if (error) throw error
+  return data as { gesendet: number; schon: number }
 }
 
 /** Person, die für uns einen Werkvertrag im Portal unterschreiben kann. `bereit` = hinterlegt und fürs Portal erlaubt. */

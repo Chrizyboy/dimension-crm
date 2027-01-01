@@ -9,6 +9,7 @@ import { PortalFassungen } from './PortalFassungen'
 const dienst = vi.hoisted(() => ({
   ladeFassungen: vi.fn(),
   fassungFreigeben: vi.fn(),
+  fassungHinweis: vi.fn(),
   fassungZurueckziehen: vi.fn(),
   fassungAdresse: vi.fn(),
   ladeFassungZeichner: vi.fn(),
@@ -58,7 +59,8 @@ function zeige(erzeuge?: () => Promise<Blob>, kontaktId?: string) {
 describe('PortalFassungen', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    dienst.fassungFreigeben.mockResolvedValue({ fassung: 1 })
+    dienst.fassungFreigeben.mockResolvedValue({ id: 'f-neu', fassung: 1 })
+    dienst.fassungHinweis.mockResolvedValue({ gesendet: 1, schon: 0 })
     dienst.fassungZurueckziehen.mockResolvedValue(undefined)
     dienst.ladeFassungZeichner.mockResolvedValue({ noetig: false, personen: [] })
   })
@@ -162,6 +164,62 @@ describe('PortalFassungen', () => {
     await waitFor(() => {
       expect(dienst.fassungFreigeben).toHaveBeenCalledWith('offerte', 'o1', datei, expect.any(String))
     })
+  })
+
+  it('Freigeben schickt die Hinweis-Mail gleich mit; ohne Häkchen geht keine raus', async () => {
+    const { melde } = await import('@/services/meldungen')
+    dienst.ladeFassungen.mockResolvedValue([])
+    const nutzer = userEvent.setup()
+    zeige()
+    await nutzer.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    const haken = screen.getByRole('checkbox', { name: /Kunde per E-Mail informieren/ })
+    expect(haken).toBeChecked()
+    await nutzer.upload(
+      screen.getByLabelText(/PDF/),
+      new File(['%PDF-1.4'], 'offerte.pdf', { type: 'application/pdf' }),
+    )
+    await nutzer.click(screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1) as HTMLElement)
+    await waitFor(() => {
+      expect(dienst.fassungHinweis).toHaveBeenCalledWith('f-neu')
+    })
+    expect(melde).toHaveBeenCalledWith(
+      'ok',
+      expect.objectContaining({ de: 'Fassung 1 ist freigegeben, die Hinweis-Mail ist unterwegs.' }),
+    )
+
+    vi.clearAllMocks()
+    dienst.fassungFreigeben.mockResolvedValue({ id: 'f-neu', fassung: 1 })
+    dienst.ladeFassungen.mockResolvedValue([])
+    await nutzer.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    await nutzer.click(screen.getByRole('checkbox', { name: /Kunde per E-Mail informieren/ }))
+    await nutzer.upload(
+      screen.getByLabelText(/PDF/),
+      new File(['%PDF-1.4'], 'offerte.pdf', { type: 'application/pdf' }),
+    )
+    await nutzer.click(screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1) as HTMLElement)
+    await waitFor(() => {
+      expect(dienst.fassungFreigeben).toHaveBeenCalled()
+    })
+    expect(dienst.fassungHinweis).not.toHaveBeenCalled()
+    expect(melde).toHaveBeenCalledWith('ok', expect.objectContaining({ de: 'Fassung 1 ist fürs Portal freigegeben.' }))
+  })
+
+  it('Ohne Zugang des Kunden sagt die Meldung, dass keine E-Mail rausging; «Kunde informieren» holt es nach', async () => {
+    const { melde } = await import('@/services/meldungen')
+    dienst.ladeFassungen.mockResolvedValue([GUELTIG])
+    dienst.fassungHinweis.mockResolvedValue({ gesendet: 0, schon: 0 })
+    const nutzer = userEvent.setup()
+    zeige()
+    await nutzer.click(await screen.findByRole('button', { name: 'Kunde informieren' }))
+    await waitFor(() => {
+      expect(dienst.fassungHinweis).toHaveBeenCalledWith('f2')
+    })
+    expect(melde).toHaveBeenCalledWith(
+      'info',
+      expect.objectContaining({
+        de: 'Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal. Lade ihn zuerst in der Kundenakte ein.',
+      }),
+    )
   })
 
   it('hält den Werkvertrag ohne Dateiwahl als PDF fest', async () => {

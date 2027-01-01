@@ -27,6 +27,7 @@ export interface Zustand {
     vertragFassungen: number
     vertragPdf: number
     rechnungGeoeffnet: number
+    anfrage: number
   }
 }
 

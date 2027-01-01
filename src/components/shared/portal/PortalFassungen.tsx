@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Eye, FileSignature, Globe, Undo2 } from 'lucide-react'
+import { Eye, FileSignature, Globe, Mail, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
@@ -11,6 +11,7 @@ import { melde } from '@/services/meldungen'
 import {
   fassungAdresse,
   fassungFreigeben,
+  fassungHinweis,
   fassungZurueckziehen,
   gueltigeFassung,
   imPortalUnterschrieben,
@@ -88,6 +89,14 @@ export function PortalFassungen({
     }
   }
 
+  /** Sagt, ob die Hinweis-Mail rausging, schon draussen ist oder (ohne Zugang des Kunden) nicht gehen konnte. */
+  function meldeHinweis(h: { gesendet: number; schon: number }, n?: number) {
+    const vorne = n === undefined ? '' : 'freigegebenUnd.'
+    if (h.gesendet > 0) melde('ok', zweisprachig(`portalFassung.hinweis.${vorne}gesendet`, { n, anzahl: h.gesendet }))
+    else if (h.schon > 0) melde('info', zweisprachig(`portalFassung.hinweis.${vorne}schon`, { n }))
+    else melde('info', zweisprachig(`portalFassung.hinweis.${vorne}niemand`, { n }))
+  }
+
   /** Der Vertrag mit den Unterschriften im Unterschriftsfeld; ihn legt der Portal-Server nach der Unterschrift ab. */
   async function unterschriebenAnsehen(f: PortalFassung) {
     try {
@@ -134,6 +143,21 @@ export function PortalFassungen({
             <Button size="sm" variant="ghost" onClick={() => void unterschriebenAnsehen(f)}>
               <FileSignature />
               {t('portalFassung.unterschrieben')}
+            </Button>
+          )}
+          {!f.zurueckgezogen_am && !istAbgeschlossen(f) && (
+            <Button
+              size="sm"
+              variant="ghost"
+              disabled={laeuft}
+              onClick={() =>
+                void aus(async () => {
+                  meldeHinweis(await fassungHinweis(f.id))
+                })
+              }
+            >
+              <Mail />
+              {t('portalFassung.hinweis.knopf')}
             </Button>
           )}
           {!f.zurueckgezogen_am && !istAbgeschlossen(f) && (
@@ -199,14 +223,24 @@ export function PortalFassungen({
           onSchliessen={() => {
             setOffen(null)
           }}
-          onFreigeben={(datei, fuerUns) =>
+          onFreigeben={(datei, fuerUns, informieren) =>
             void aus(async () => {
               const pdf = erzeuge ? await (fuerUns ? erzeuge(fuerUns.name) : erzeuge()) : datei
               if (!pdf) return
               const neu = fuerUns
                 ? await fassungFreigeben(art, bezugId, pdf, mandant, fuerUns.id)
                 : await fassungFreigeben(art, bezugId, pdf, mandant)
-              melde('ok', zweisprachig('portalFassung.freigegeben', { n: neu.fassung }))
+              if (!informieren) {
+                melde('ok', zweisprachig('portalFassung.freigegeben', { n: neu.fassung }))
+                return
+              }
+              // Freigegeben ist die Fassung in jedem Fall; scheitert nur die Mail, sagt die Meldung genau das.
+              try {
+                meldeHinweis(await fassungHinweis(neu.id), neu.fassung)
+              } catch (f) {
+                meldeFehler(f, 'kundenportal')
+                melde('warnung', zweisprachig('portalFassung.hinweis.fehler', { n: neu.fassung }))
+              }
             })
           }
         />

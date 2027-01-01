@@ -2,6 +2,7 @@
 // nach einer Minute erlischt; die Datenbank vermerkt jedes Öffnen.
 
 import { oeffneDatei } from './api.js'
+import { terminKnopf } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
 import { hochladenKarte } from './hochladen.js'
 import { zahlungenKarte } from './rechnungen.js'
@@ -54,6 +55,8 @@ function zeile(ctx, d, meldung) {
           .filter(Boolean)
           .join(' · '),
       ),
+      // Ein Richtpreis ist keine Offerte zum Bestellen: Das sagt die Zeile, nicht nur der Titel.
+      d.richtpreis ? marke(ctx.t.anfrage.richtpreis.marke, 'offen') : null,
       standMarke(t, d.unterschrift),
     ),
     h(
@@ -62,6 +65,8 @@ function zeile(ctx, d, meldung) {
       d.unterschrift?.kann
         ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
         : null,
+      // Richtpreis: Der nächste Schritt ist der Termin bei der Kundin, nicht die Bestellung.
+      d.richtpreis ? terminKnopf(ctx, d) : null,
       // Zusammenstellen, solange noch gewählt werden kann. Ist der Vertrag dazu unterschrieben, nicht mehr.
       (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === d.id && w.vertrag?.stand !== 'unterzeichnet')
         ? h(
@@ -111,12 +116,13 @@ export function zeigeUnterlagen(ctx) {
   const t = ctx.t.unterlagen
   const alle = ctx.sicht.dokumente ?? []
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
-  const gruppe = (titel, art) => {
-    const liste = alle.filter((d) => d.art === art)
+  const gruppe = (titel, art, richtpreis = false) => {
+    const liste = alle.filter((d) => d.art === art && !!d.richtpreis === richtpreis)
     return liste.length
       ? karte(
           titel,
           null,
+          richtpreis ? h('p', { klasse: 'leise' }, ctx.t.anfrage.richtpreis.hinweis) : null,
           h(
             'ul',
             { klasse: 'zeilen' },
@@ -136,6 +142,7 @@ export function zeigeUnterlagen(ctx) {
         // In der Hauptspalte, damit eine offene Rechnung am Handy nicht ganz unten steht.
         zahlungenKarte(ctx),
         gruppe(t.offerten, 'offerte'),
+        gruppe(ctx.t.anfrage.richtpreis.gruppe, 'offerte', true),
         hochladenKarte(ctx),
       ],
       [

@@ -508,3 +508,78 @@ describe('Empfangsbeleg für eine Meldung aus dem Portal', () => {
     expect(baueMeldungMail({ ...auftrag, am: null })).toBeNull()
   })
 })
+
+describe('portalAnfrage: Anfrage mit Zweck (Termin zur Richtofferte, weitere Leistung)', () => {
+  const token = 'd'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e12'
+  const fassung = '7c1d2e3f-5a0c-4a57-9a53-3f1f0c2d9e13'
+
+  it('Termin: braucht die Fassung, die Bemerkung ist freiwillig', () => {
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung: fassung.toUpperCase() })).toEqual({
+      art: 'anfrage',
+      token,
+      id,
+      zweck: 'termin',
+      text: null,
+      fassung,
+      objekt: null,
+      leistungen: null,
+    })
+    expect(
+      portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung, text: ' ab 17 Uhr ' }),
+    ).toMatchObject({
+      text: 'ab 17 Uhr',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung: 'x' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
+  it('Leistung: mindestens eine, keine doppelt, nur Schlüssel; das Gebäude ist freiwillig', () => {
+    expect(
+      portalAnfrage({
+        aktion: 'anfrage',
+        token,
+        id,
+        zweck: 'leistung',
+        leistungen: ['batterie', 'wartung'],
+        objekt: fassung,
+      }),
+    ).toEqual({
+      art: 'anfrage',
+      token,
+      id,
+      zweck: 'leistung',
+      text: null,
+      fassung: null,
+      objekt: fassung,
+      leistungen: ['batterie', 'wartung'],
+    })
+    for (const leistungen of [undefined, [], ['batterie', 'batterie'], ['Batterie!'], 'batterie']) {
+      expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'leistung', leistungen })).toEqual({
+        art: 'fehler',
+        fehler: 'leistung',
+      })
+    }
+  })
+
+  it('weist Unbekanntes ab: Zweck, Kennung, zu lange Bemerkung', () => {
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'bestellen', fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'art',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id: 'x', zweck: 'termin', fassung })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    expect(portalAnfrage({ aktion: 'anfrage', token, id, zweck: 'termin', fassung, text: 'x'.repeat(501) })).toEqual({
+      art: 'fehler',
+      fehler: 'text',
+    })
+  })
+})

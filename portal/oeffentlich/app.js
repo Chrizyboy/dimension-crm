@@ -1,6 +1,7 @@
 // Einstieg der Oberfläche «Mein Halora»: lädt, was die Person sehen darf, und zeigt die gewählte Seite.
 // Die Seite rechnet nichts selbst aus. Stand, Sätze und Rechte kommen fertig aus der Datenbank (portal_sicht).
 
+import { zeigeAnfrage } from './anfrage.js'
 import { zeigeAnlage } from './anlage.js'
 import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
@@ -30,6 +31,7 @@ const REITER = [
 ]
 const SEITEN = {
   start: zeigeStart,
+  anfrage: zeigeAnfrage,
   anlage: zeigeAnlage,
   offerte: zeigeOfferte,
   projekt: zeigeProjekt,

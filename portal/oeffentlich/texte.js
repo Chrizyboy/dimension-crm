@@ -1,6 +1,7 @@
 // Alle Wörter der Oberfläche, Deutsch und Französisch mit denselben Schlüsseln. Sätze zum Stand eines Vorhabens
 // kommen dagegen aus der Datenbank (einstellungen.portal.phasen), nicht von hier.
 
+import { ANFRAGE } from './texte-anfrage.js'
 import { ANLAGE } from './texte-anlage.js'
 import { ANLIEGEN } from './texte-anliegen.js'
 import { HOCHLADEN } from './texte-hochladen.js'
@@ -11,6 +12,7 @@ import { TERMIN } from './texte-termin.js'
 import { ZUGANG } from './texte-zugang.js'
 
 const DE = {
+  anfrage: ANFRAGE.de,
   anliegen: ANLIEGEN.de,
   zugang: ZUGANG.de,
   hochladen: HOCHLADEN.de,
@@ -229,6 +231,7 @@ const DE = {
 }
 
 const FR = {
+  anfrage: ANFRAGE.fr,
   anliegen: ANLIEGEN.fr,
   zugang: ZUGANG.fr,
   hochladen: HOCHLADEN.fr,

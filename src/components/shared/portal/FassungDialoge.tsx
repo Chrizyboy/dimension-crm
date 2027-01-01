@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Textarea } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/schalter'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { zeichnerGrund, type FassungZeichner, type ZeichnerStand } from '@/services/portalFassungen'
 
@@ -25,11 +26,13 @@ export function FreigebenDialog({
   ersetzt: number | null
   laeuft: boolean
   zeichner?: ZeichnerStand | undefined
-  onFreigeben: (datei: File | null, fuerUns: FassungZeichner | null) => void
+  /** `informieren` = die kurze Hinweis-Mail an den Kunden geht gleich mit (der Klick ist ihre Freigabe). */
+  onFreigeben: (datei: File | null, fuerUns: FassungZeichner | null, informieren: boolean) => void
   onSchliessen: () => void
 }) {
   const { t } = useTranslation()
   const [datei, setDatei] = useState<File | null>(null)
+  const [informieren, setInformieren] = useState(true)
   // Gibt es nur eine Person mit bereitliegender Unterschrift, ist sie vorgewählt.
   const bereite = zeichner?.personen.filter((p) => p.bereit) ?? []
   const [wahl, setWahl] = useState<string | null>(null)
@@ -56,7 +59,7 @@ export function FreigebenDialog({
               laedt={laeuft}
               disabled={(mitDatei && !datei) || grund !== null || zeichner?.darf === false}
               onClick={() => {
-                onFreigeben(datei, zeichner?.noetig ? fuerUns : null)
+                onFreigeben(datei, zeichner?.noetig ? fuerUns : null, informieren)
               }}
             >
               {t('portalFassung.freigeben')}
@@ -119,6 +122,18 @@ export function FreigebenDialog({
               )}
             </div>
           )}
+          <label className="flex items-start gap-2">
+            <Checkbox
+              checked={informieren}
+              onCheckedChange={(an) => {
+                setInformieren(an === true)
+              }}
+            />
+            <span className="flex flex-col gap-0.5">
+              <span>{t('portalFassung.informieren')}</span>
+              <span className="text-muted-foreground text-xs">{t('portalFassung.informierenHinweis')}</span>
+            </span>
+          </label>
           <p>{t('portalFassung.fest')}</p>
           {ersetzt !== null && <p className="text-muted-foreground">{t('portalFassung.ersetzt', { n: ersetzt })}</p>}
         </div>

@@ -3813,7 +3813,8 @@
     "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
     "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
-    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+    "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar."
   },
   "ausgang": {
     "knopf": {
@@ -3886,13 +3887,14 @@
       "newsletter_test": "Newsletter-Testmail",
       "nicht_erreicht": "SMS «Nicht erreicht»",
       "termin_link": "Termin-Link",
-      "portal_einladung": "Einladung ins Kundenportal",
-      "portal_antwort": "Antwort im Kundenportal",
+      "portal_einladung": "Kundenportal: Einladung",
+      "portal_antwort": "Kundenportal: Antwort",
       "wartung_angebot": "Wartungsangebot",
       "empfehlung_dank": "Dank für die Empfehlung",
       "bewertung": "Bitte um Bewertung",
       "ausschreibung": "Ausschreibung",
-      "wartung_ankuendigung": "Ankündigung Wartung"
+      "wartung_ankuendigung": "Ankündigung Wartung",
+      "portal_hinweis": "Kundenportal: Hinweis «liegt bereit»"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
@@ -14897,7 +14899,22 @@
     "nichtBerechtigt": "Du kannst Werkverträge nicht fürs Portal freigeben. Bitte wende dich an die Administration.",
     "nichtBerechtigtWer": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}.",
     "unterschrieben": "Unterschriebener Vertrag (PDF)",
-    "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet."
+    "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet.",
+    "richtpreis": "Richtofferte: Im Portal erscheint sie als Richtpreis, ohne Frist und nicht bestellbar. Der Kunde kann dort einen Termin vor Ort anfragen.",
+    "informieren": "Kunde per E-Mail informieren",
+    "informierenHinweis": "Kurze E-Mail ohne Preis, mit dem Link zur Anmeldung. Mit deinem Klick geht sie gleich raus.",
+    "hinweis": {
+      "knopf": "Kunde informieren",
+      "gesendet": "Die Hinweis-Mail ist unterwegs.",
+      "schon": "Der Kunde hat den Hinweis zu dieser Fassung schon bekommen.",
+      "niemand": "Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal. Lade ihn zuerst in der Kundenakte ein.",
+      "fehler": "Fassung {{n}} ist freigegeben. Die Hinweis-Mail ging nicht raus, bitte mit «Kunde informieren» nochmals versuchen.",
+      "freigegebenUnd": {
+        "gesendet": "Fassung {{n}} ist freigegeben, die Hinweis-Mail ist unterwegs.",
+        "schon": "Fassung {{n}} ist freigegeben. Den Hinweis hat der Kunde schon bekommen.",
+        "niemand": "Fassung {{n}} ist freigegeben. Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal."
+      }
+    }
   },
   "portalWahl": {
     "wunsch": {

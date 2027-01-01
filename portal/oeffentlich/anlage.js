@@ -2,6 +2,7 @@
 // repariert wurde. Alles kommt aus der Anlagenakte des CRM (portal_sicht.anlagen, .service). Die Seite rechnet nichts
 // und verspricht nichts: Ohne eingetragenes Datum steht keine Frist da.
 
+import { leistungKarte } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
 
@@ -150,5 +151,7 @@ export function zeigeAnlage(ctx) {
     ...(anlagen.length
       ? anlagen.map((a) => anlage(ctx, a, anlagen.length > 1))
       : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, ctx.t.anlage.leer))]),
+    // Speicher, Ladestation, Wartung: direkt bei der Anlage anfragen.
+    leistungKarte(ctx),
   ]
 }

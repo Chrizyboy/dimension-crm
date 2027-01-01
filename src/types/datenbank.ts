@@ -10319,6 +10319,7 @@ export type Database = {
           objekt_id: string | null
           portal_wahl: NonNullable<Json>
           rabatt_prozent: number | null
+          richtofferte: boolean
           sprache: string
           standort_id: string | null
           status: string
@@ -10373,6 +10374,7 @@ export type Database = {
           objekt_id?: string | null
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
+          richtofferte?: boolean
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -10426,6 +10428,7 @@ export type Database = {
           objekt_id?: string | null
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
+          richtofferte?: boolean
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -11326,6 +11329,7 @@ export type Database = {
         Row: {
           alt_daten: Json | null
           alt_id: string | null
+          angaben: Json | null
           antwort: string | null
           art: string
           aufgabe_id: string | null
@@ -11345,11 +11349,13 @@ export type Database = {
           text: string
           wunsch: Json | null
           zugang_id: string
+          zweck: string | null
         }
         ComputedFields: never
         Insert: {
           alt_daten?: Json | null
           alt_id?: string | null
+          angaben?: Json | null
           antwort?: string | null
           art: string
           aufgabe_id?: string | null
@@ -11369,10 +11375,12 @@ export type Database = {
           text: string
           wunsch?: Json | null
           zugang_id: string
+          zweck?: string | null
         }
         Update: {
           alt_daten?: Json | null
           alt_id?: string | null
+          angaben?: Json | null
           antwort?: string | null
           art?: string
           aufgabe_id?: string | null
@@ -11392,6 +11400,7 @@ export type Database = {
           text?: string
           wunsch?: Json | null
           zugang_id?: string
+          zweck?: string | null
         }
         Relationships: [
           {
@@ -23783,6 +23792,18 @@ export type Database = {
       portal_abmelden: { Args: { p_token: string }; Returns: undefined }
       portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
       portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
+      portal_anfrage_erfassen: {
+        Args: {
+          p_fassung?: string
+          p_id: string
+          p_leistungen?: string[]
+          p_objekt?: string
+          p_text?: string
+          p_token: string
+          p_zweck: string
+        }
+        Returns: Json
+      }
       portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
       portal_anliegen_empfang: { Args: { p_anliegen: string; p_token: string }; Returns: Json }
       portal_anliegen_erfassen: {
@@ -23809,6 +23830,7 @@ export type Database = {
         }
         Returns: Json
       }
+      portal_fassung_hinweis: { Args: { p_fassung: string }; Returns: Json }
       portal_fassung_zeichner: { Args: { p_art: string; p_bezug: string }; Returns: Json }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       portal_kontakt: { Args: { p_mandant: string; p_sprache: string }; Returns: Json }

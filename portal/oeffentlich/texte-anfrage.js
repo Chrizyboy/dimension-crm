@@ -1,0 +1,110 @@
+// Wörter für den Richtpreis (Richtofferte: nicht bestellbar, Termin vor Ort anfragen) und für «Weitere Leistungen»,
+// Deutsch und Französisch mit denselben Schlüsseln. Welche Leistungen zur Wahl stehen, kommt aus der Datenbank.
+
+export const ANFRAGE = {
+  de: {
+    richtpreis: {
+      gruppe: 'Richtpreis',
+      marke: 'Richtpreis',
+      hinweis:
+        'Der Richtpreis ist eine erste Schätzung ohne Besichtigung. Die verbindliche Offerte erhalten Sie nach dem Termin bei Ihnen vor Ort.',
+      startSatz:
+        'Ihr Richtpreis liegt bereit. Er ist eine erste Schätzung ohne Besichtigung. Die verbindliche Offerte erhalten Sie nach dem Termin bei Ihnen vor Ort.',
+      ansehen: 'Richtpreis ansehen',
+      termin: 'Termin anfragen',
+      angefragt: 'Termin angefragt am {tag}',
+    },
+    termin: {
+      titel: 'Termin bei Ihnen vor Ort anfragen',
+      zu: 'Zu Ihrem Richtpreis: {titel}',
+      text: 'Wir schauen uns Ihr Gebäude an und erstellen danach die verbindliche Offerte. Nach Ihrer Anfrage melden wir uns mit einem Terminvorschlag.',
+      wann: 'Wann passt es Ihnen? (freiwillig)',
+      wannHilfe: 'Zum Beispiel: «Werktags ab 17 Uhr oder am Samstagvormittag.»',
+      senden: 'Termin anfragen',
+      da: 'Ihre Terminanfrage ist bei uns angekommen.',
+      daBis: 'Ihre Terminanfrage ist bei uns angekommen. Wir melden uns bis spätestens {tag} mit einem Vorschlag.',
+      verzug:
+        'Ihre Terminanfrage ist bei uns. Wir wollten uns bis {tag} melden und sind in Verzug. Bitte entschuldigen Sie.',
+      zurueck: 'Zurück zu den Unterlagen',
+      fehlt: 'Diesen Richtpreis gibt es hier nicht mehr. Bitte sehen Sie unter «Unterlagen» nach.',
+    },
+    leistung: {
+      titel: 'Weitere Leistungen anfragen',
+      kurz: 'Weitere Leistungen',
+      satz: 'Sie möchten erweitern oder interessieren sich für eine weitere Leistung? Fragen Sie hier direkt an.',
+      text: 'Wählen Sie aus, was Sie interessiert. Wir melden uns bei Ihnen, unverbindlich.',
+      welche: 'Was interessiert Sie?',
+      haus: 'Für welches Gebäude?',
+      bemerkung: 'Bemerkung (freiwillig)',
+      bemerkungHilfe: 'Zum Beispiel: «Speicher zur bestehenden Anlage, gern im Frühling.»',
+      senden: 'Anfrage senden',
+      keine: 'Bitte wählen Sie mindestens eine Leistung.',
+      dank: 'Ihre Anfrage ist bei uns angekommen.',
+      dankBis: 'Ihre Anfrage ist bei uns angekommen. Wir melden uns bis spätestens {tag}.',
+      leer: 'Im Moment können Sie hier keine weitere Leistung anfragen. Schreiben Sie uns gern unter «Hilfe».',
+    },
+    sendet: 'Wird gesendet …',
+    nochmal: 'Noch einmal senden',
+    zeichen: '{n} von {max} Zeichen',
+    gruende: {
+      verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und senden Sie noch einmal.',
+      gebremst:
+        'Das waren viele Anfragen in kurzer Zeit. Bitte versuchen Sie es später noch einmal oder rufen Sie uns an.',
+      dokument: 'Diesen Richtpreis gibt es hier nicht mehr. Bitte laden Sie die Seite neu.',
+      leistung: 'Diese Auswahl können wir im Moment nicht annehmen. Bitte laden Sie die Seite neu.',
+      text: 'Die Bemerkung ist zu lang. Bitte kürzen Sie sie.',
+    },
+  },
+  fr: {
+    richtpreis: {
+      gruppe: 'Prix indicatif',
+      marke: 'Prix indicatif',
+      hinweis:
+        'Le prix indicatif est une première estimation sans visite. Vous recevrez l’offre ferme après le rendez-vous chez vous.',
+      startSatz:
+        'Votre prix indicatif est prêt. Il s’agit d’une première estimation sans visite. Vous recevrez l’offre ferme après le rendez-vous chez vous.',
+      ansehen: 'Voir le prix indicatif',
+      termin: 'Demander un rendez-vous',
+      angefragt: 'Rendez-vous demandé le {tag}',
+    },
+    termin: {
+      titel: 'Demander un rendez-vous chez vous',
+      zu: 'Pour votre prix indicatif : {titel}',
+      text: 'Nous venons voir votre bâtiment et établissons ensuite l’offre ferme. Après votre demande, nous vous proposons une date.',
+      wann: 'Quand cela vous convient-il ? (facultatif)',
+      wannHilfe: 'Par exemple : « En semaine dès 17 h ou le samedi matin. »',
+      senden: 'Demander un rendez-vous',
+      da: 'Votre demande de rendez-vous nous est bien parvenue.',
+      daBis: 'Votre demande de rendez-vous nous est bien parvenue. Nous vous proposons une date au plus tard le {tag}.',
+      verzug:
+        'Votre demande de rendez-vous nous est parvenue. Nous voulions vous répondre jusqu’au {tag} et sommes en retard. Veuillez nous en excuser.',
+      zurueck: 'Retour aux documents',
+      fehlt: 'Ce prix indicatif n’est plus disponible ici. Veuillez regarder sous « Documents ».',
+    },
+    leistung: {
+      titel: 'Demander d’autres prestations',
+      kurz: 'Autres prestations',
+      satz: 'Vous souhaitez compléter votre installation ou une autre prestation vous intéresse ? Demandez-la ici.',
+      text: 'Choisissez ce qui vous intéresse. Nous vous contactons, sans engagement.',
+      welche: 'Qu’est-ce qui vous intéresse ?',
+      haus: 'Pour quel bâtiment ?',
+      bemerkung: 'Remarque (facultatif)',
+      bemerkungHilfe: 'Par exemple : « Batterie pour l’installation existante, volontiers au printemps. »',
+      senden: 'Envoyer la demande',
+      keine: 'Veuillez choisir au moins une prestation.',
+      dank: 'Votre demande nous est bien parvenue.',
+      dankBis: 'Votre demande nous est bien parvenue. Nous vous répondons au plus tard le {tag}.',
+      leer: 'Pour le moment, aucune autre prestation ne peut être demandée ici. Écrivez-nous volontiers sous « Aide ».',
+    },
+    sendet: 'Envoi en cours …',
+    nochmal: 'Envoyer à nouveau',
+    zeichen: '{n} caractères sur {max}',
+    gruende: {
+      verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et envoyer à nouveau.',
+      gebremst: 'Beaucoup de demandes en peu de temps. Veuillez réessayer plus tard ou nous appeler.',
+      dokument: 'Ce prix indicatif n’est plus disponible ici. Veuillez recharger la page.',
+      leistung: 'Nous ne pouvons pas accepter ce choix pour le moment. Veuillez recharger la page.',
+      text: 'La remarque est trop longue. Veuillez la raccourcir.',
+    },
+  },
+}

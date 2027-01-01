@@ -2,6 +2,7 @@
 // Kunden. Hält sich an den Vertrag in docs/kundenportal.md: gleiche Aktionen, gleiche Antworten, gleiche Fehler.
 import http from 'node:http'
 
+import { anfrageAktion, anfrageSicht, richtAn } from './attrappeAnfrage.mjs'
 import { belegDaten } from './attrappeBeleg.mjs'
 import { anlageSicht } from './attrappeAnlage.mjs'
 import { projektAn, projektSicht } from './attrappeProjekt.mjs'
@@ -73,6 +74,7 @@ const anfang = () => ({
     vertragFassungen: 0,
     vertragPdf: 0,
     rechnungGeoeffnet: 0,
+    anfrage: 0,
   },
 })
 
@@ -97,6 +99,7 @@ function sicht() {
     ...projektSicht(welt),
     ...anlageSicht(welt),
     ...rechnungenSicht(welt),
+    ...anfrageSicht(welt),
     // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
     ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
   }
@@ -348,6 +351,7 @@ export function antworte(schluessel, a) {
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
+  if (a.aktion === 'anfrage') return anfrageAktion(welt, a)
   if (a.aktion === 'vertrag_vorbereiten' || a.aktion === 'vertrag_freigeben' || a.aktion === 'vertrag_unterschrieben')
     return vertragAktion(welt, a, PORT, FASSUNG)
   return [200, { ok: true, sicht: sicht() }]
@@ -384,6 +388,7 @@ export function starte() {
       if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
+      if (req.url === '/richtpreis') return (richtAn(welt), sende(200, { ok: true }))
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
       // Der Werkvertrag hat einen Zahlungsplan, verrechnet ist noch nichts.
       if (req.url === '/zahlungsplan') return ((welt.plan = true), sende(200, { ok: true }))

@@ -3813,7 +3813,8 @@
     "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
     "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
-    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora."
+    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora.",
+    "wahl_richtofferte": "Une offre indicative n’a pas de choix dans le portail : c’est un prix indicatif, sans commande possible."
   },
   "ausgang": {
     "knopf": {
@@ -3886,13 +3887,14 @@
       "newsletter_test": "Newsletter : e-mail de test",
       "nicht_erreicht": "SMS « Pas joint »",
       "termin_link": "Lien de rendez-vous",
-      "portal_einladung": "Invitation au portail client",
-      "portal_antwort": "Réponse dans le portail client",
+      "portal_einladung": "Portail client : invitation",
+      "portal_antwort": "Portail client : réponse",
       "wartung_angebot": "Offre d’entretien",
       "empfehlung_dank": "Remerciement pour la recommandation",
       "bewertung": "Demande d'avis",
       "ausschreibung": "Appel d'offres",
-      "wartung_ankuendigung": "Annonce d’entretien"
+      "wartung_ankuendigung": "Annonce d’entretien",
+      "portal_hinweis": "Portail client : avis « à disposition »"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",
@@ -14897,7 +14899,22 @@
     "nichtBerechtigt": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Adresse-toi à l’administration.",
     "nichtBerechtigtWer": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Peuvent le faire : {{namen}}.",
     "unterschrieben": "Contrat signé (PDF)",
-    "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail."
+    "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail.",
+    "richtpreis": "Offre indicative : dans le portail, elle apparaît comme prix indicatif, sans délai et sans commande possible. Le client peut y demander un rendez-vous sur place.",
+    "informieren": "Informer le client par e-mail",
+    "informierenHinweis": "Bref e-mail sans prix, avec le lien de connexion. Il part dès ton clic.",
+    "hinweis": {
+      "knopf": "Informer le client",
+      "gesendet": "L’e-mail d’information est en route.",
+      "schon": "Le client a déjà reçu l’information pour cette version.",
+      "niemand": "Aucun e-mail envoyé : le client n’a pas encore d’accès au portail. Invite-le d’abord dans le dossier client.",
+      "fehler": "La version {{n}} est validée. L’e-mail d’information n’est pas parti, réessaie avec « Informer le client ».",
+      "freigegebenUnd": {
+        "gesendet": "La version {{n}} est validée, l’e-mail d’information est en route.",
+        "schon": "La version {{n}} est validée. Le client a déjà reçu l’information.",
+        "niemand": "La version {{n}} est validée. Aucun e-mail envoyé : le client n’a pas encore d’accès au portail."
+      }
+    }
   },
   "portalWahl": {
     "wunsch": {

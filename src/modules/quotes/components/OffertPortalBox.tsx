@@ -1,7 +1,9 @@
+import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { PortalFassungen } from '@/components/shared/portal/PortalFassungen'
 import { PortalWahl } from '@/components/shared/portal/PortalWahl'
 import { usePortalAktiv } from '@/hooks/usePortalAktiv'
+import { istRichtofferte } from '../services/offerten'
 import type { Offerte } from '../types'
 import { Box } from './Box'
 
@@ -12,12 +14,20 @@ import { Box } from './Box'
  */
 export function OffertPortalBox({ o }: { o: Offerte }) {
   const { t } = useTranslation()
-  if (!usePortalAktiv()) return null
+  const an = usePortalAktiv()
+  const richt = useQuery({
+    queryKey: ['offerten', 'richtofferte', o.id],
+    queryFn: () => istRichtofferte(o.id),
+    enabled: an,
+  })
+  if (!an) return null
   return (
     <Box titel={t('portalFassung.titel')}>
       <p className="text-muted-foreground">{t('portalFassung.text')}</p>
+      {/* Eine Richtofferte ist im Portal ein Richtpreis: ohne Frist, nicht bestellbar, der Kunde fragt den Termin an. */}
+      {richt.data && <p className="text-muted-foreground">{t('portalFassung.richtpreis')}</p>}
       <PortalFassungen art="offerte" bezugId={o.id} />
-      <PortalWahl offerteId={o.id} />
+      {richt.data === false && <PortalWahl offerteId={o.id} />}
     </Box>
   )
 }
