@@ -2,7 +2,7 @@
 -- Zahlungsbedingung und wer für Halora unterschreibt, legt die Beraterin beim Freischalten fest; die hinterlegte
 -- Unterschrift gibt nur die Person selbst frei. Ausführen: npm run db:test
 begin;
-select plan(45);
+select plan(49);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -11,11 +11,17 @@ insert into t values ('zeichnung', '{"striche": [[40, 200, 120, 80, 200, 220, 30
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000093a1', 'vertrag-admin@test.local'),
   ('00000000-0000-0000-0000-0000000093a2', 'vertrag-zeichner@test.local'),
-  ('00000000-0000-0000-0000-0000000093a3', 'vertrag-berater@test.local');
+  ('00000000-0000-0000-0000-0000000093a3', 'vertrag-berater@test.local'),
+  ('00000000-0000-0000-0000-0000000093a4', 'vertrag-finanzen@test.local'),
+  ('00000000-0000-0000-0000-0000000093a5', 'vertrag-finanzen-ds@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
   ('00000000-0000-0000-0000-0000000093b1', 'vt_a', 'Anna Admin', '00000000-0000-0000-0000-0000000093a1', 'admin', '{admin}', '{dimension,halora}', 'halora'),
   ('00000000-0000-0000-0000-0000000093b2', 'vt_z', 'Zeno Zeichner', '00000000-0000-0000-0000-0000000093a2', 'verkauf', '{}', '{dimension,halora}', 'halora'),
-  ('00000000-0000-0000-0000-0000000093b3', 'vt_b', 'Beat Berater', '00000000-0000-0000-0000-0000000093a3', 'verkauf', '{}', '{dimension,halora}', 'halora');
+  ('00000000-0000-0000-0000-0000000093b3', 'vt_b', 'Beat Berater', '00000000-0000-0000-0000-0000000093a3', 'verkauf', '{}', '{dimension,halora}', 'halora'),
+  -- Die Buchhaltung arbeitet gerade im anderen Mandat: Die Anzahlung entsteht trotzdem im Mandat des Vertrags.
+  ('00000000-0000-0000-0000-0000000093b4', 'vt_f', 'Frieda Finanzen', '00000000-0000-0000-0000-0000000093a4', 'buchhaltung', '{finanzen}', '{dimension,halora}', 'dimension'),
+  -- Buchhaltung nur für Dimension Solaire: sieht Halora nicht.
+  ('00000000-0000-0000-0000-0000000093b5', 'vt_d', 'Dora Dimension', '00000000-0000-0000-0000-0000000093a5', 'buchhaltung', '{finanzen}', '{dimension}', 'dimension');
 insert into public.kontakte (id, vorname, nachname, email, telefon, mandant) values
   ('00000000-0000-0000-0000-0000000093c1', 'Petra', 'Probe', 'petra@portal-vertrag.test', '+41 79 555 01 93', 'halora');
 insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values
@@ -220,6 +226,44 @@ select ok((select p.status = 'auftrag' and p.vertragswert_rappen = w.betrag_rapp
              from public.werkvertraege w join public.projekte p on p.id = w.projekt_id
             where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2')),
   'Der Auftrag trägt Vertragswert und Zahlungsplan nach der gewählten Bedingung');
+
+-- ---------- Anzahlung: Aufgabe mit Entwurf für die Buchhaltung (Chris, 1.1.2027) ----------
+-- Das macht die Automation «Offerte angenommen: Auftrag vorbereiten» für jeden neuen Auftrag, auch für diesen.
+reset role;
+update public.automationen set aktiv = true, aktiv_seit = now() - interval '1 minute'
+ where vorlage = 'auftrag' and geloescht_am is null;
+select is((select count(*)::int from intern.automation_signale s join public.werkvertraege w on w.projekt_id = s.bezug_id
+            where s.ereignis = 'auftrag.erstellt' and w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2')), 1,
+  'Der Auftrag aus dem Portal meldet sich bei den Automationen wie jeder andere');
+set local role service_role;
+select set_config('request.jwt.claims', '{"role": "service_role"}', true);
+select public.automationen_abarbeiten(200);
+-- SharePoint und AbaNinja sind im Test nicht eingerichtet: Der Server überspringt sie, der Lauf geht weiter.
+select public.automation_server_ergebnis(l.id, l.schritt, 'uebersprungen', 'nicht_eingerichtet')
+  from public.automation_laeufe l join public.werkvertraege w on w.projekt_id = l.bezug_id
+ where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2') and l.stand = 'server';
+select public.automationen_abarbeiten(200);
+select public.automation_server_ergebnis(l.id, l.schritt, 'uebersprungen', 'nicht_eingerichtet')
+  from public.automation_laeufe l join public.werkvertraege w on w.projekt_id = l.bezug_id
+ where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2') and l.stand = 'server';
+select public.automationen_abarbeiten(200);
+reset role;
+-- Der Motor arbeitet im Namen einer Person; im Test (eine einzige Transaktion) wieder zurückstellen.
+select set_config('request.jwt.claim.sub', '', true);
+select ok((select count(*) = 1 and bool_and(r.status = 'entwurf' and r.art = 'anzahlung' and r.mandant = 'halora' and r.nummer is null)
+             from public.rechnungen r join public.zahlungsplan z on z.id = r.zahlungsplan_id
+             join public.werkvertraege w on w.projekt_id = z.projekt_id
+            where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2') and r.geloescht_am is null),
+  'Der Entwurf der Anzahlungsrechnung liegt im Mandat Halora bereit; gestellt ist nichts');
+select is((select count(*)::int from public.aufgaben a join public.werkvertraege w on w.projekt_id = a.bezug_id
+            where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2') and a.bezug_tabelle = 'projekte'
+              and a.person_id = '00000000-0000-0000-0000-0000000093b4' and a.erledigt_am is null and a.mandant = 'halora'
+              and a.titel like 'Anzahlungsrechnung prüfen und stellen:%'), 1,
+  'Die Buchhaltung mit dem Mandat Halora hat die Aufgabe «Anzahlungsrechnung prüfen und stellen»');
+select is((select count(*)::int from public.aufgaben a join public.werkvertraege w on w.projekt_id = a.bezug_id
+            where w.id = (select (wert ->> 'werkvertrag_id')::uuid from t where name = 'v2')
+              and a.person_id = '00000000-0000-0000-0000-0000000093b5'), 0,
+  'Wer Halora nicht sieht, bekommt keine unsichtbare Aufgabe');
 select ok((select a.person_id = '00000000-0000-0000-0000-0000000093b3' and a.bezug_tabelle = 'projekte' and a.mandant = 'halora'
              and a.text like '%mit Batteriespeicher 7 kWh%' and a.text like '%Der Auftrag ist angelegt%'
              from public.aufgaben a where a.titel like 'Werkvertrag T93-O1 im Kundenportal unterschrieben:%'),
