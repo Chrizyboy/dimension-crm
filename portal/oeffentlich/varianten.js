@@ -6,6 +6,7 @@
 import { terminKnopf } from './anfrage.js'
 import { oeffneDatei, ruf } from './api.js'
 import { chf, h, karte, marke, zeichen } from './bausteine.js'
+import { bildKachel, bildZu } from './bilder.js'
 import { fuelle } from './texte.js'
 
 /** Ein Satz, der nach dem Wählen einmal über den Varianten steht: [Kennung der Fassung, Text]. */
@@ -80,9 +81,12 @@ function feld(ctx, v, x, meldung) {
         )
       : null
   const eck = eckdaten(t, x)
+  // Mit Speicher das Bild des Speichers, sonst das der Solaranlage (oder was der Titel nennt).
+  const eigenes = bildZu(x.batterie ? `Speicher ${x.batterie}` : '', x.titel, x.text)
   return h(
     'li',
-    { klasse: gewaehlt ? 'variante gewaehlt' : 'variante', data: { variante: x.k } },
+    { klasse: `${gewaehlt ? 'variante gewaehlt' : 'variante'} mit-bild`, data: { variante: x.k } },
+    bildKachel(eigenes.datei ? eigenes : bildZu('solar')),
     h(
       'div',
       { klasse: 'variante-kopf' },

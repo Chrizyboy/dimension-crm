@@ -297,6 +297,21 @@ function bewege(inhalt, wechsel) {
   else delete inhalt.dataset.neu
 }
 
+/**
+ * Karten und Zeilen kommen nach einem Seitenwechsel nacheinander: Jedes Kind bekommt seine Nummer als «--n».
+ * Die Nummer wird über das Stil-Objekt gesetzt (die Seite erlaubt keine Stil-Angaben im HTML).
+ */
+function staffle(inhalt) {
+  const gruppen = inhalt.querySelectorAll('.spalte, .bausteine, .varianten, .wahl.bilder')
+  for (const gruppe of gruppen) {
+    let n = 0
+    for (const kind of gruppe.children) {
+      if (kind instanceof HTMLElement && kind.tagName !== 'LEGEND')
+        kind.style.setProperty('--n', String(Math.min(n++, 8)))
+    }
+  }
+}
+
 /** Zeichnet die ganze Seite neu. Der Fokus geht nach einem Seitenwechsel in den Inhalt, damit er vorgelesen wird. */
 function zeichne() {
   const t = ctx.t
@@ -335,7 +350,9 @@ function zeichne() {
   const knoten = SEITEN[seite](ctx, teil)
   const schluessel = `${seite}/${teil}`
   bewege(inhalt, zustand.zuletzt !== schluessel)
-  inhalt.replaceChildren(...knoten)
+  // Eine Seite darf «nichts» zurückgeben (eine Karte ohne Inhalt): Das wird nie als Text gezeichnet.
+  inhalt.replaceChildren(...knoten.filter(Boolean))
+  staffle(inhalt)
   document.title = `${inhalt.querySelector('h1')?.textContent ?? 'Mein Halora'} · Mein Halora`
   if (zustand.zuletzt && zustand.zuletzt !== schluessel) {
     window.scrollTo(0, 0)

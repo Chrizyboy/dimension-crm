@@ -332,6 +332,11 @@
 }
 /* Kein Platz für alle Wörter (grosse Schrift, schmales Handy): nur Zeichen, der aktuelle Bereich mit Namen. */
 @media (max-width: 899px) {
+  /* Was mit der Tastatur oder per Sprung ins Bild geholt wird, bleibt über der festen Leiste stehen
+     (sonst läge zum Beispiel ein Kästchen mit Fokus genau unter ihr). */
+  html {
+    scroll-padding-bottom: calc(var(--leiste) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
   #reiter[data-eng] a:not([aria-current='page']) > span {
     position: absolute;
     width: 1px;

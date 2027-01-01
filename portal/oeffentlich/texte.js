@@ -33,6 +33,10 @@ const DE = {
   },
   bereiche: 'Bereiche',
   beispielbild: 'Beispielbild',
+  bilder: {
+    quelle: 'Bilder: {namen}.',
+    beispiele: 'Beispielbilder, Ihr Gerät kann anders aussehen.',
+  },
   fehler: {
     verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und versuchen Sie es noch einmal.',
     allgemein: 'Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten noch einmal oder rufen Sie uns an.',
@@ -252,6 +256,10 @@ const FR = {
   },
   bereiche: 'Rubriques',
   beispielbild: 'Image d’exemple',
+  bilder: {
+    quelle: 'Images : {namen}.',
+    beispiele: 'Images d’exemple, votre appareil peut avoir un autre aspect.',
+  },
   fehler: {
     verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et réessayer.',
     allgemein: 'Cela n’a pas fonctionné. Veuillez réessayer dans quelques minutes ou nous appeler.',

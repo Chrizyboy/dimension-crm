@@ -6,6 +6,7 @@
 
 import { ruf } from './api.js'
 import { chf, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { bildKachel, bildKarte, bildQuellen, bildZu, vorhabenBild } from './bilder.js'
 import { fehlt, gleich, schalte, summe } from './offerteWahl.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
@@ -122,11 +123,13 @@ export function zeigeOfferte(ctx, teil) {
     })
     const zeichenFeld = h('span', { klasse: 'baustein-haken', 'aria-hidden': 'true' })
     const grund = h('small', { id: `baustein-h-${i}`, klasse: 'baustein-hinweis' })
+    const bild = bildZu(o.name)
     const label = h(
       'label',
-      { klasse: 'baustein' },
+      { klasse: 'baustein mit-bild' },
       kasten,
       zeichenFeld,
+      bildKachel(bild),
       h(
         'span',
         { klasse: 'baustein-text' },
@@ -151,7 +154,7 @@ export function zeigeOfferte(ctx, teil) {
       }
       zeige()
     })
-    return { o, kasten, zeichenFeld, grund, label }
+    return { o, kasten, zeichenFeld, grund, label, bild }
   })
 
   // ---------- Die Zusammenfassung ----------
@@ -423,10 +426,15 @@ export function zeigeOfferte(ctx, teil) {
   )
   zeige()
 
+  const quellen = bildQuellen(
+    zeilen.map((z) => z.bild),
+    ctx.t.bilder,
+  )
   const seite = spalten(
     [
-      karte(
+      bildKarte(
         t.grund,
+        vorhabenBild(w.titel, ctx.t.beispielbild),
         null,
         h(
           'div',
@@ -464,6 +472,8 @@ export function zeigeOfferte(ctx, teil) {
           { klasse: 'bausteine' },
           zeilen.map((z) => h('li', null, z.label)),
         ),
+        // Wessen Bilder das sind, und dass es Beispielbilder sind.
+        quellen ? h('p', { klasse: 'bild-quelle' }, quellen) : null,
       ),
       leiste,
     ],

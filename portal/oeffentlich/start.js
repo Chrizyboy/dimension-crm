@@ -4,6 +4,7 @@
 import { leistungKarte, richtpreisZu, terminKnopf } from './anfrage.js'
 import { anliegenKarte } from './anliegen.js'
 import { chf, dp, h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { fotoVon, personBild } from './bilder.js'
 import { kontaktLinks } from './kontakt.js'
 import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
@@ -320,7 +321,7 @@ export function zeigeStart(ctx) {
         h(
           'p',
           { klasse: 'person' },
-          h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
+          personBild(p.name, fotoVon(ctx, p.name)),
           h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
         ),
         // Ein Weg zuerst: die Nachricht im Portal (sie bleibt sichtbar, mit Antwort). Daneben Telefon und E-Mail zum

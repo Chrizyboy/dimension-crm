@@ -4,7 +4,8 @@ import http from 'node:http'
 
 import { anfrageAktion, anfrageSicht, richtAn } from './attrappeAnfrage.mjs'
 import { belegDaten } from './attrappeBeleg.mjs'
-import { anlageSicht } from './attrappeAnlage.mjs'
+import { portraitSicht } from './attrappePortrait.mjs'
+import { anlageSicht, liveSicht } from './attrappeAnlage.mjs'
 import { projektAn, projektSicht } from './attrappeProjekt.mjs'
 import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
@@ -58,6 +59,9 @@ const anfang = () => ({
   // Zeit «Richtpreis liegt bereit»: muss hier stehen, sonst bleibt sie nach dem Zurücksetzen für den nächsten Test an.
   richt: null,
   protokollWeg: false,
+  // Werte von jetzt zur Anlage: «an» oder «alt». Und: Die Ansprechperson hat ein Bild von sich hinterlegt.
+  live: null,
+  portrait: false,
   // Offene Punkte nach der Abnahme: «alle» oder «erledigt» (nur noch der erledigte).
   maengel: null,
   // Die Offerte (und die Richtofferte) hat mehrere Varianten; `gewaehlt` ist der Buchstabe oder nichts.
@@ -114,6 +118,8 @@ function sicht() {
     ...terminSicht(welt),
     ...projektSicht(welt),
     ...anlageSicht(welt),
+    ...liveSicht(welt),
+    ...portraitSicht(welt),
     ...protokollSicht(welt),
     ...maengelSicht(welt),
     ...rechnungenSicht(welt),
@@ -421,6 +427,9 @@ export function starte() {
       if (req.url === '/protokoll-weg') return ((welt.protokollWeg = true), sende(200, { ok: true }))
       if (req.url === '/maengel') return ((welt.maengel = 'alle'), sende(200, { ok: true }))
       if (req.url === '/varianten') return (variantenAn(welt), sende(200, { ok: true }))
+      if (req.url === '/live') return ((welt.live = 'an'), sende(200, { ok: true }))
+      if (req.url === '/live-alt') return ((welt.live = 'alt'), sende(200, { ok: true }))
+      if (req.url === '/portrait') return ((welt.portrait = true), sende(200, { ok: true }))
       if (req.url === '/maengel-erledigt') return ((welt.maengel = 'erledigt'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)

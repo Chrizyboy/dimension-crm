@@ -5,6 +5,7 @@
 import { ruf } from './api.js'
 import { adresse, h, karte, marke, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { anliegenKarte } from './anliegen.js'
+import { bildZu } from './bilder.js'
 import { fuelle } from './texte.js'
 
 const MERK = 'mh-anfrage'
@@ -157,11 +158,28 @@ function leistungSeite(ctx) {
   if (!liste.length) return karte('', { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.leer))
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const kaesten = liste.map((l) => ({ k: l.k, feld: h('input', { type: 'checkbox', name: 'n-leistung', value: l.k }) }))
+  // Jede Leistung als Bildkachel. Fehlt zu einer Leistung ein Bild, bleibt die ganze Liste schlicht (nie halb und halb).
+  const bilder = liste.map((l) => bildZu(l.k, l.name).gross)
+  const mitBild = bilder.every(Boolean)
   const wahl = h(
     'fieldset',
-    { klasse: 'wahl' },
+    { klasse: mitBild ? 'wahl bilder' : 'wahl' },
     h('legend', null, t.leistung.welche),
-    liste.map((l, i) => h('label', null, kaesten[i].feld, h('span', null, l.name))),
+    liste.map((l, i) =>
+      h(
+        'label',
+        null,
+        kaesten[i].feld,
+        mitBild
+          ? h(
+              'span',
+              null,
+              h('img', { src: bilder[i], alt: '', loading: 'lazy', width: 960, height: 640 }),
+              h('b', null, l.name),
+            )
+          : h('span', null, l.name),
+      ),
+    ),
   )
   wahl.addEventListener('change', () => {
     if (meldung.textContent === t.leistung.keine) meldung.textContent = ''
@@ -216,12 +234,29 @@ function leistungSeite(ctx) {
  */
 export function leistungKarte(ctx) {
   const t = ctx.t.anfrage.leistung
-  if (!(ctx.sicht.leistungen ?? []).length) return null
-  return karte(
-    t.kurz,
-    { klasse: 'karte leistungen' },
-    h('p', { klasse: 'leise' }, t.satz),
-    h('a', { klasse: 'knopf', href: '#anfrage/leistung' }, zeichen('plus'), t.titel),
+  const liste = ctx.sicht.leistungen ?? []
+  if (!liste.length) return null
+  // Ein Streifen kleiner Bilder zeigt, worum es geht. Die Namen stehen auf der Seite dahinter.
+  const bilder = [...new Set(liste.map((l) => bildZu(l.k, l.name).datei).filter(Boolean))].slice(0, 4)
+  const streifen =
+    bilder.length > 1
+      ? h(
+          'div',
+          { klasse: 'bild-streifen', 'aria-hidden': 'true' },
+          bilder.map((b) => h('img', { src: b, alt: '', loading: 'lazy', width: 240, height: 240 })),
+        )
+      : null
+  return h(
+    'section',
+    { klasse: streifen ? 'karte leistungen mit-streifen' : 'karte leistungen' },
+    streifen,
+    h(
+      'div',
+      { klasse: 'karten-inhalt' },
+      h('h2', { klasse: 'karten-titel' }, t.kurz),
+      h('p', { klasse: 'leise' }, t.satz),
+      h('a', { klasse: 'knopf', href: '#anfrage/leistung' }, zeichen('plus'), t.titel),
+    ),
   )
 }
 
@@ -247,5 +282,9 @@ export function zeigeAnfrage(ctx, teil = '') {
           ),
     ]
   }
-  return [h('h1', { klasse: 'seitentitel' }, t.leistung.titel), leistungSeite(ctx), anliegenKarte(ctx, { kurz: true })]
+  return [
+    h('h1', { klasse: 'seitentitel' }, t.leistung.titel),
+    leistungSeite(ctx),
+    anliegenKarte(ctx, { kurz: true }),
+  ].filter(Boolean)
 }
