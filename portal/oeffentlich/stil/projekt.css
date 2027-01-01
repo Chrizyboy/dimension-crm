@@ -225,3 +225,8 @@
 .nachzug-text {
   margin: 2px 0 8px;
 }
+
+/* Offene Punkte: die Nummer des Service-Falls bleibt auf einer Zeile. */
+.punkte .nr {
+  white-space: nowrap;
+}

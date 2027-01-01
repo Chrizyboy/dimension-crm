@@ -32,8 +32,8 @@ insert into t values ('c2', public.portal_code_anfordern('halora', 'fremd@portal
 insert into t values ('a2', public.portal_anmelden('halora', 'fremd@portal-upload.test', (select wert ->> 'code' from t where name = 'c2')));
 
 select is((select public.portal_sicht((select wert ->> 'token' from t where name = 'a1')) -> 'upload'),
-  '{"max_mb": 15, "typen": ["application/pdf", "image/jpeg", "image/png", "image/webp"]}'::jsonb,
-  'Die Sicht nennt Grösse und erlaubte Dateitypen');
+  '{"max_mb": 15, "typen": ["application/pdf", "image/jpeg", "image/png", "image/webp"], "pro_anliegen": 3}'::jsonb,
+  'Die Sicht nennt Grösse, erlaubte Dateitypen und wie viele Fotos eine Meldung nimmt');
 
 -- ---------- Schritt 1: beginnen ----------
 insert into t values ('b1', public.portal_upload_beginnen((select wert ->> 'token' from t where name = 'a1'),

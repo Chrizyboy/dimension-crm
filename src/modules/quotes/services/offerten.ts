@@ -154,6 +154,13 @@ export async function ladeRichtwerte(offerteId: string): Promise<Richtwerte | nu
     : null
 }
 
+/** Ist diese Offerte eine Richtofferte? (Die Liste `offerten_liste` führt das Kennzeichen nicht.) */
+export async function istRichtofferte(offerteId: string): Promise<boolean> {
+  const { data, error } = await db().from('offerten').select('richtofferte').eq('id', offerteId).maybeSingle()
+  if (error) throw error
+  return data?.richtofferte === true
+}
+
 /** Zuständige Person ändern (V193: offerPerson von Hand überschreiben). */
 export async function setzeVerantwortlich(offerteId: string, personId: string | null): Promise<void> {
   const { error } = await db().from('offerten').update({ verantwortlich_id: personId }).eq('id', offerteId)

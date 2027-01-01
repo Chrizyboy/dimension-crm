@@ -1,4 +1,4 @@
--- Gemeinsamer Rahmen für Kundenmails (Chris 1.1.2027, Entscheid 0088). Der Versand (Edge Function ausgang,
+-- Gemeinsamer Rahmen für Kundenmails (Chris 1.1.2027, Entscheid 0089). Der Versand (Edge Function ausgang,
 -- _shared/versand.ts) fragt je Mail hier nach, ob sie den Halora-Rahmen bekommt und mit welchen Angaben:
 -- zuständige Person (wie im Kundenportal), Firmenangaben und, nur wenn das Portal an ist und die Empfängerin
 -- dort mit genau dieser Adresse Zugang hat, die Adresse des Portals.

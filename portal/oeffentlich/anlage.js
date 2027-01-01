@@ -2,7 +2,11 @@
 // repariert wurde. Alles kommt aus der Anlagenakte des CRM (portal_sicht.anlagen, .service). Die Seite rechnet nichts
 // und verspricht nichts: Ohne eingetragenes Datum steht keine Frist da.
 
+import { leistungKarte } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { bildFlaeche, bildKachel, bildQuellen, bildZu } from './bilder.js'
+import { liveKarte } from './live.js'
+import { protokollKnopf, protokolleVon } from './protokolle.js'
 import { fuelle } from './texte.js'
 
 const TON = { erledigt: 'gut', termin: 'laeuft', in_arbeit: 'laeuft', gemeldet: 'offen' }
@@ -15,12 +19,16 @@ function garantieMarke(t, bis, laeuft, ganze = false) {
     : marke(fuelle(t.garantieVorbei, { tag: tagKurz(bis) }), 'offen')
 }
 
+/** Bild zu einer Komponente: das Gerät des Herstellers, sonst ein Bild zur Art. */
+const komponentenBild = (k) => bildZu(k.art, k.art_text, k.hersteller, k.modell)
+
 /** Eine Komponente: Art, Hersteller und Modell, Stückzahl, Seriennummer, eigene Garantie-Frist. */
 function komponente(t, k) {
   const was = [k.hersteller, k.modell].filter(Boolean).join(' ')
   return h(
     'li',
-    null,
+    { klasse: 'mit-kachel' },
+    bildKachel(komponentenBild(k)),
     h(
       'div',
       { klasse: 'zeile-text' },
@@ -62,14 +70,30 @@ function anlage(ctx, a, mehrere) {
   const t = ctx.t.anlage
   const haus = (ctx.sicht.gebaeude ?? []).find((g) => g.id === a.objekt_id)
   const faelle = (ctx.sicht.service ?? []).filter((f) => f.anlage_id === a.id || (!f.anlage_id && !mehrere))
+  const protokoll = protokolleVon(ctx, mehrere ? a.objekt_id : null)[0]
+  const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const kopf = h(
     'section',
-    { klasse: 'karte gold' },
-    haus ? h('p', { klasse: 'etikett' }, adresse(haus)) : null,
-    h('h2', null, a.leistung_kwp ? fuelle(t.leistung, { kwp: String(a.leistung_kwp).replace(/\.?0+$/, '') }) : t.titel),
-    a.ibn_am ? h('p', null, fuelle(t.inBetrieb, { tag: tagKurz(a.ibn_am) })) : null,
-    a.garantie_bis ? h('p', null, garantieMarke(t, a.garantie_bis, a.garantie_laeuft, true)) : null,
+    { klasse: 'karte gold mit-bild neben' },
+    bildFlaeche('/bild/thema/module.webp', ctx.t.beispielbild),
+    h('div', { klasse: 'karten-inhalt' }, kopfInhalt()),
   )
+  /** Was im Kopf steht: Adresse, Leistung, seit wann in Betrieb, Garantie, Protokoll. */
+  function kopfInhalt() {
+    return [
+      haus ? h('p', { klasse: 'etikett' }, adresse(haus)) : null,
+      h(
+        'h2',
+        null,
+        a.leistung_kwp ? fuelle(t.leistung, { kwp: String(a.leistung_kwp).replace(/\.?0+$/, '') }) : t.titel,
+      ),
+      a.ibn_am ? h('p', null, fuelle(t.inBetrieb, { tag: tagKurz(a.ibn_am) })) : null,
+      a.garantie_bis ? h('p', null, garantieMarke(t, a.garantie_bis, a.garantie_laeuft, true)) : null,
+      // Das Inbetriebnahme-Protokoll gehört zur Anlage: hier öffnen, ohne unter «Unterlagen» zu suchen.
+      ...(protokoll ? [h('p', null, protokollKnopf(ctx, protokoll, meldung, t.protokollOeffnen)), meldung] : []),
+    ]
+  }
+  const quellen = bildQuellen((a.komponenten ?? []).map(komponentenBild), ctx.t.bilder)
   const teile = (a.komponenten ?? []).length
     ? karte(
         t.komponenten,
@@ -80,6 +104,7 @@ function anlage(ctx, a, mehrere) {
           a.komponenten.map((k) => komponente(t, k)),
         ),
         h('p', { klasse: 'leise fein' }, t.garantieHinweis),
+        quellen ? h('p', { klasse: 'bild-quelle' }, quellen) : null,
       )
     : null
   const service = karte(
@@ -133,7 +158,9 @@ function anlage(ctx, a, mehrere) {
     h('p', { klasse: 'leise' }, t.meldenSatz),
     h('a', { klasse: 'knopf dunkel', href: '#hilfe/stoerung' }, zeichen('warnung'), t.melden),
   )
-  const beide = spalten([kopf, teile, service], [monitoring, wartung, melden])
+  // Werte von jetzt, wenn Halora sie beim Hersteller abholen darf (sonst gibt es die Karte nicht).
+  const live = liveKarte(ctx, ctx.sicht.live?.[a.id])
+  const beide = spalten([kopf, live, teile, service], [monitoring, wartung, melden])
   beide.classList.add('projekt-spalten')
   return beide
 }
@@ -150,5 +177,7 @@ export function zeigeAnlage(ctx) {
     ...(anlagen.length
       ? anlagen.map((a) => anlage(ctx, a, anlagen.length > 1))
       : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, ctx.t.anlage.leer))]),
+    // Speicher, Ladestation, Wartung: direkt bei der Anlage anfragen.
+    leistungKarte(ctx),
   ]
 }

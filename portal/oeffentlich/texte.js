@@ -1,6 +1,7 @@
 // Alle Wörter der Oberfläche, Deutsch und Französisch mit denselben Schlüsseln. Sätze zum Stand eines Vorhabens
 // kommen dagegen aus der Datenbank (einstellungen.portal.phasen), nicht von hier.
 
+import { ANFRAGE } from './texte-anfrage.js'
 import { ANLAGE } from './texte-anlage.js'
 import { ANLIEGEN } from './texte-anliegen.js'
 import { HOCHLADEN } from './texte-hochladen.js'
@@ -11,6 +12,7 @@ import { TERMIN } from './texte-termin.js'
 import { ZUGANG } from './texte-zugang.js'
 
 const DE = {
+  anfrage: ANFRAGE.de,
   anliegen: ANLIEGEN.de,
   zugang: ZUGANG.de,
   hochladen: HOCHLADEN.de,
@@ -31,6 +33,11 @@ const DE = {
   },
   bereiche: 'Bereiche',
   beispielbild: 'Beispielbild',
+  bilder: {
+    quelle: 'Bilder: {namen}.',
+    beispiele: 'Beispielbilder, Ihr Gerät kann anders aussehen.',
+    haus: 'Beispielbilder: dasselbe Haus, je nach Variante ausgestattet. Ihr Haus und Ihre Geräte sehen anders aus.',
+  },
   fehler: {
     verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und versuchen Sie es noch einmal.',
     allgemein: 'Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten noch einmal oder rufen Sie uns an.',
@@ -163,13 +170,13 @@ const DE = {
     belegText: 'Wer hat wann welche Fassung unterschrieben, mit Datum und Uhrzeit: schwarz auf weiss, zum Ablegen.',
     werklohn: 'Werklohn inkl. MWST',
     gewaehlt: 'Ihre Auswahl',
-    raten: 'Zahlung in Raten',
+    raten: 'Zahlungsplan',
     wohinSms: 'Den Code schicken wir per SMS an die Nummer {an}.',
     wohinMail: 'Den Code schicken wir per E-Mail an {an}.',
     wohinFalsch: 'Stimmt das nicht? Schreiben Sie uns.',
     wiederSms: 'Ihr Code ist unterwegs: per SMS an {an}. Er gilt noch {min} Minuten.',
     wiederMail: 'Ihr Code ist unterwegs: per E-Mail an {an}. Er gilt noch {min} Minuten.',
-    ersteRate: 'Ihre erste Rate',
+    ersteRate: 'Ihre Anzahlung',
     wartetAuf:
       'Sie haben unterschrieben. Es fehlt noch die Unterschrift von {namen}. Der Vertrag gilt, sobald alle unterschrieben haben.',
     fehltNoch: 'Es fehlt noch: {was}.',
@@ -221,6 +228,7 @@ const DE = {
   fuss: { impressum: 'Impressum', datenschutz: 'Datenschutz', neuesFenster: '(öffnet in einem neuen Fenster)' },
   anreden: { Herr: 'Herr', Frau: 'Frau', Familie: 'Familie' },
   neuesZeichen: '{n} neue Antwort',
+  neuesZeichenMehr: '{n} neue Antworten',
   stoerung: {
     titel: 'Mein Halora ist gerade nicht erreichbar',
     text: 'Ihre Angaben sind sicher. Sie müssen sich nicht neu anmelden. Ist es dringend, rufen Sie uns bitte an.',
@@ -229,6 +237,7 @@ const DE = {
 }
 
 const FR = {
+  anfrage: ANFRAGE.fr,
   anliegen: ANLIEGEN.fr,
   zugang: ZUGANG.fr,
   hochladen: HOCHLADEN.fr,
@@ -249,6 +258,11 @@ const FR = {
   },
   bereiche: 'Rubriques',
   beispielbild: 'Image d’exemple',
+  bilder: {
+    quelle: 'Images : {namen}.',
+    beispiele: 'Images d’exemple, votre appareil peut avoir un autre aspect.',
+    haus: 'Images d’exemple : la même maison, équipée selon la variante. Votre maison et vos appareils sont différents.',
+  },
   fehler: {
     verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et réessayer.',
     allgemein: 'Cela n’a pas fonctionné. Veuillez réessayer dans quelques minutes ou nous appeler.',
@@ -379,13 +393,13 @@ const FR = {
     belegText: 'Qui a signé quelle version et quand, avec date et heure : noir sur blanc, à classer.',
     werklohn: 'Prix de l’ouvrage, TVA incluse',
     gewaehlt: 'Votre choix',
-    raten: 'Paiement par acomptes',
+    raten: 'Plan de paiement',
     wohinSms: 'Nous envoyons le code par SMS au numéro {an}.',
     wohinMail: 'Nous envoyons le code par e-mail à {an}.',
     wohinFalsch: 'Ce n’est pas correct ? Écrivez-nous.',
     wiederSms: 'Votre code est en route : par SMS au {an}. Il est encore valable {min} minutes.',
     wiederMail: 'Votre code est en route : par e-mail à {an}. Il est encore valable {min} minutes.',
-    ersteRate: 'Votre premier acompte',
+    ersteRate: 'Votre acompte',
     wartetAuf:
       'Vous avez signé. Il manque encore la signature de : {namen}. Le contrat est valable dès que toutes les personnes ont signé.',
     fehltNoch: 'Il manque encore : {was}.',
@@ -438,6 +452,7 @@ const FR = {
   },
   anreden: { Herr: 'Monsieur', Frau: 'Madame', Familie: 'Famille' },
   neuesZeichen: '{n} nouvelle réponse',
+  neuesZeichenMehr: '{n} nouvelles réponses',
   stoerung: {
     titel: 'Mein Halora est momentanément inaccessible',
     text: 'Vos données sont en sécurité. Vous n’avez pas besoin de vous reconnecter. En cas d’urgence, appelez-nous.',

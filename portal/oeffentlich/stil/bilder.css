@@ -1,0 +1,460 @@
+/* Bilder, Bewegung und Illustration: Das Portal zeigt, worum es geht (Haus, Geräte, Menschen), und bewegt sich dort,
+   wo Bewegung etwas sagt (Strom fliesst, ein Schritt ist geschafft). Wer weniger Bewegung eingestellt hat, sieht
+   alles ruhig (siehe grund.css). */
+
+/* ---------- Kleine Bildfläche neben einer Zeile ---------- */
+.bild-kachel {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ton);
+  color: var(--leise);
+}
+.bild-kachel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--kurve);
+}
+/* Produktbilder stehen frei auf der hellen Fläche; weisser Grund im Bild verschwindet darin. */
+.bild-kachel.produkt img {
+  object-fit: contain;
+  padding: 6px;
+  mix-blend-mode: multiply;
+}
+.bild-kachel .zeichen {
+  width: 22px;
+  height: 22px;
+}
+.bild-kachel.gross {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+}
+
+/* ---------- Grosses Bild in einer Karte ---------- */
+.bild-flaeche {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--ton);
+  aspect-ratio: 16 / 9;
+}
+.bild-flaeche img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ruhe 1.6s var(--kurve) both;
+}
+/* Das Hausbild der Offerte folgt der Auswahl: Das neue Bild liegt über dem alten und blendet ein. */
+.bild-flaeche.szene img {
+  position: absolute;
+  inset: 0;
+}
+.bild-flaeche.szene img.szene-neu {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.6s var(--kurve);
+}
+.bild-flaeche.szene img.szene-neu.da {
+  opacity: 1;
+}
+/* Rechts im Bild stehen Speicher und Auto: Das Wort «Beispielbild» weicht nach links. */
+.bild-flaeche.szene figcaption {
+  right: auto;
+  left: 10px;
+}
+.bild-flaeche.produkt img {
+  object-fit: contain;
+  padding: 18px;
+  mix-blend-mode: multiply;
+  animation: none;
+}
+.bild-flaeche figcaption {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: rgba(22, 24, 28, 0.66);
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.2;
+}
+/* Karte mit Bild oben: Das Bild läuft bis an den Rand der Karte. */
+.karte.mit-bild {
+  overflow: hidden;
+}
+.karte.mit-bild > .bild-flaeche {
+  margin: -22px -20px 18px;
+  border-radius: 0;
+  aspect-ratio: 5 / 2;
+}
+.bild-quelle {
+  color: var(--leise);
+  font-size: 0.75rem;
+}
+
+/* ---------- Offerte: Baustein mit Bild ---------- */
+.baustein.mit-bild {
+  grid-template-columns: auto auto minmax(0, 1fr);
+}
+.baustein.mit-bild .baustein-preis {
+  grid-column: 3;
+}
+.baustein[data-stand='zu'] .bild-kachel img {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.baustein:hover .bild-kachel img {
+  transform: scale(1.06);
+}
+.baustein.mit-bild:hover .bild-kachel.produkt img {
+  transform: scale(1.04);
+}
+
+/* ---------- Varianten mit Bild ----------
+   Jede Variante ist eine Karte mit ihrem Bild oben. Am PC stehen sie nebeneinander, damit man Bild, Eckdaten und
+   Preis auf einer Höhe vergleicht; am Handy untereinander. */
+.varianten:has(.bild-oben) {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  align-items: stretch;
+}
+.variante.bild-oben {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+.variante.bild-oben > * {
+  margin-bottom: 4px;
+}
+.variante.bild-oben > .variante-bild {
+  margin: -16px -16px 12px;
+  border-radius: 0;
+  aspect-ratio: 3 / 2;
+}
+/* Näher am Haus: Dach und Unterstand füllen das Bild, dort liegt der Unterschied zwischen den Varianten. */
+.variante.bild-oben .variante-bild img[src^='/bild/haus/'] {
+  transform: scale(1.3);
+  transform-origin: 78% 58%;
+  animation: none;
+  transition: transform 0.5s var(--kurve);
+}
+.variante.bild-oben:hover .variante-bild img[src^='/bild/haus/'] {
+  transform: scale(1.38);
+}
+.variante.bild-oben > .variante-text {
+  flex: 1;
+}
+.variante.bild-oben > .variante-preis {
+  margin-top: 10px;
+  text-align: left;
+}
+.variante.bild-oben > .variante-knoepfe {
+  display: grid;
+  align-content: start;
+  margin-bottom: 0;
+}
+.variante.bild-oben > .variante-knoepfe .knopf {
+  justify-content: center;
+}
+.variante.gewaehlt.bild-oben {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+/* Nebeneinander stehen Bild, Titel, Eckdaten, Preis und Knöpfe aller Varianten auf derselben Höhe. */
+@supports (grid-template-rows: subgrid) {
+  .variante.bild-oben {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+    row-gap: 0;
+  }
+  .variante.bild-oben > .variante-bild {
+    grid-row: 1;
+  }
+  .variante.bild-oben > .variante-kopf {
+    grid-row: 2;
+  }
+  .variante.bild-oben > .variante-titel {
+    grid-row: 3;
+  }
+  .variante.bild-oben > .variante-eck {
+    grid-row: 4;
+  }
+  .variante.bild-oben > .variante-text {
+    grid-row: 5;
+  }
+  .variante.bild-oben > .variante-preis {
+    grid-row: 6;
+  }
+  .variante.bild-oben > .variante-knoepfe {
+    grid-row: 7;
+  }
+  .variante.bild-oben > * {
+    grid-column: 1;
+  }
+}
+.varianten-karte > .bild-quelle {
+  margin: 12px 0 0;
+}
+
+/* ---------- Weitere Leistungen: Auswahl mit Bild ---------- */
+.wahl.bilder {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.wahl.bilder legend {
+  grid-column: 1 / -1;
+}
+.wahl.bilder span {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  height: 100%;
+}
+.wahl.bilder label {
+  display: block;
+}
+.wahl.bilder img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ton);
+  transition: transform 0.5s var(--kurve);
+}
+.wahl.bilder label:hover img {
+  transform: scale(1.04);
+}
+.wahl.bilder span {
+  position: relative;
+}
+/* Das unsichtbare Kästchen liegt über der ganzen Kachel: Jeder Tipp auf Bild oder Name trifft es direkt. */
+.wahl.bilder input {
+  z-index: 1;
+}
+.wahl.bilder b {
+  display: block;
+  padding: 12px 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  background: inherit;
+}
+/* Das Kästchen sitzt oben rechts auf dem Bild, damit der Name die ganze Breite hat. */
+.wahl.bilder b::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--rand);
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 18%);
+}
+.wahl.bilder input:checked + span b::before {
+  border-color: var(--gold);
+  background: var(--gold) url('/bild/haken.svg') center / 12px no-repeat;
+}
+
+/* ---------- Karte «Weitere Leistungen»: Bilderstreifen ---------- */
+.bild-streifen {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+.bild-streifen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--ton);
+}
+
+/* ---------- Ansprechperson mit Bild ---------- */
+.rund.foto {
+  overflow: hidden;
+  background: var(--ton);
+}
+.rund.foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.person .rund {
+  width: 56px;
+  height: 56px;
+}
+
+/* ---------- Gezeichnete Bilder für leere Zustände und Bestätigungen ---------- */
+.skizze {
+  display: block;
+  width: 132px;
+  height: 96px;
+  color: var(--tinte);
+}
+.skizze .gold {
+  stroke: var(--gold);
+}
+.skizze .fuell {
+  fill: var(--gold-hell);
+  stroke: none;
+}
+.skizze path,
+.skizze circle,
+.skizze rect,
+.skizze line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.skizze .zieh {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: zieh 1.1s var(--kurve) 0.15s forwards;
+}
+.skizze .zieh.spaet {
+  animation-delay: 0.6s;
+}
+@keyframes zieh {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.mit-skizze {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+/* ---------- Bewegung: Karten kommen nacheinander, Zeilen in Listen ebenso ---------- */
+[data-neu] .spalte > .karte,
+[data-neu] .bausteine > li,
+[data-neu] .varianten > li,
+[data-neu] .wahl.bilder > label {
+  animation: auf 0.5s var(--kurve) both;
+  animation-delay: calc(var(--n, 0) * 55ms + 80ms);
+}
+.karte {
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+@media (hover: hover) {
+  .karte:hover {
+    border-color: #d3d6db;
+    box-shadow: 0 6px 24px -18px rgba(22, 24, 28, 0.35);
+  }
+}
+.knopf .zeichen {
+  transition: transform 0.25s var(--kurve);
+}
+.knopf:hover .zeichen {
+  transform: translateX(2px);
+}
+/* Ein gesetztes Häkchen zeichnet sich. */
+.baustein[data-stand='an'] .baustein-haken .zeichen {
+  animation: haken 0.3s var(--kurve);
+}
+@keyframes haken {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (min-width: 560px) {
+  .baustein.mit-bild {
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+  }
+  .baustein.mit-bild .baustein-preis {
+    grid-column: auto;
+  }
+  .wahl.bilder {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .bild-kachel {
+    width: 60px;
+    height: 60px;
+  }
+  /* Varianten zum Vergleichen brauchen Breite: Die Hauptspalte wird breiter, die Nebenspalte schmal. */
+  .spalten:has(.variante.bild-oben) {
+    grid-template-columns: minmax(0, 1fr) 260px;
+  }
+  .karte.mit-bild > .bild-flaeche {
+    margin: -28px -30px 22px;
+  }
+  /* Bild neben dem Text: Der Text steht links, das Bild füllt die rechte Seite der Karte. */
+  .karte.mit-bild.neben {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    column-gap: 30px;
+  }
+  .karte.mit-bild.neben > .bild-flaeche {
+    grid-column: 2;
+    grid-row: 1;
+    margin: -28px -30px -28px 0;
+    aspect-ratio: auto;
+    min-height: 220px;
+  }
+  .karte.mit-bild.neben > .karten-inhalt {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  .karte.leistungen.mit-streifen {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 26px;
+    align-items: center;
+  }
+  .karte.leistungen.mit-streifen > * {
+    margin-top: 0;
+  }
+  .spalte .karte.leistungen.mit-streifen {
+    display: block;
+  }
+  .spalte .karte.leistungen.mit-streifen > * + * {
+    margin-top: 12px;
+  }
+}
+.karten-inhalt > * + * {
+  margin-top: 12px;
+}
+@media print {
+  .bild-flaeche,
+  .bild-kachel,
+  .bild-streifen,
+  .skizze {
+    display: none !important;
+  }
+}
+
+/* Ohne Bewegung stehen die Skizzen sofort fertig da (sonst blieben die Striche unsichtbar). */
+@media (prefers-reduced-motion: reduce) {
+  .skizze .zieh {
+    stroke-dashoffset: 0;
+  }
+}

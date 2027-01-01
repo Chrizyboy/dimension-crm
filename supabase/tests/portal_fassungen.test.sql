@@ -26,6 +26,8 @@ insert into storage.objects (bucket_id, name) values
   ('portal', 'halora/offerte-1.pdf'), ('portal', 'halora/offerte-2.pdf'), ('portal', 'halora/vertrag-1.pdf'),
   ('portal', 'dimension/fremd.pdf');
 update public.einstellungen set wert = wert || '{"aktiv": true, "mandate": ["halora"], "vertrag_freigabe": []}' where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 
 -- ---------- Freigeben aus Halora Work ----------
 set local role authenticated;

@@ -84,6 +84,19 @@ export function terminTests() {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })
 
+    test('Termin schon bald: statt eines Datums nach dem Termin bittet die Seite um einen Anruf', async ({ page }) => {
+      await fetch(`${ATTRAPPE}/termin-bald`)
+      await anmelden(page)
+      const karte = page.locator('.termin')
+      await karte.getByText('Der Termin passt Ihnen nicht?').click()
+      await karte.getByLabel('Wann passt es Ihnen besser?').fill('Am Freitag ab 16 Uhr')
+      await karte.getByRole('button', { name: 'Wunsch senden' }).click()
+      await expect(karte.getByText(/Ihr Termin ist schon bald: Rufen Sie uns bitte an/)).toBeVisible()
+      await expect(karte).not.toContainText('Wir melden uns bis spätestens')
+      await expect(karte.locator('.erreichen a[href^="tel:"]')).toBeVisible()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    })
+
     test('Halora hat den Termin inzwischen verschoben: der alte lässt sich nicht mehr bestätigen', async ({ page }) => {
       await anmelden(page)
       const karte = page.locator('.termin')

@@ -1,4 +1,6 @@
 // Wörter der Seite «Zahlungen und Rechnungen». Die Bezeichnung einer Rate kommt aus dem Zahlungsplan des Vertrags.
+// Ein Wort je Zahlung, wie in Halora Work: Anzahlungsrechnung, Zwischenrechnung, Schlussrechnung (FR: Facture
+// d’acompte, Facture intermédiaire, Facture finale). Nicht: «erste Rate», «Teilrechnung», «Akontorechnung».
 
 export const RECHNUNGEN = {
   de: {
@@ -15,8 +17,8 @@ export const RECHNUNGEN = {
     folgt: 'Wird später verrechnet',
     rechnung: 'Rechnung {nr} vom {tag}',
     art: {
-      anzahlung: 'Anzahlung',
-      teilzahlung: 'Teilzahlung',
+      anzahlung: 'Anzahlungsrechnung',
+      teilzahlung: 'Zwischenrechnung',
       schluss: 'Schlussrechnung',
       service: 'Service',
       wartung: 'Wartung',
@@ -49,8 +51,8 @@ export const RECHNUNGEN = {
     folgt: 'Sera facturé plus tard',
     rechnung: 'Facture {nr} du {tag}',
     art: {
-      anzahlung: 'Acompte',
-      teilzahlung: 'Paiement partiel',
+      anzahlung: 'Facture d’acompte',
+      teilzahlung: 'Facture intermédiaire',
       schluss: 'Facture finale',
       service: 'Service',
       wartung: 'Entretien',

@@ -2,16 +2,20 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { belegTests } from './portalBeleg'
 import { kontaktTests } from './portalKontakt'
+import { lebenTests } from './portalLeben'
 import { meldungenTests } from './portalMeldungen'
 import { offerteTests } from './portalOfferte'
 import { anlageTests } from './portalAnlage'
 import { projektTests } from './portalProjekt'
 import { pruefrundeTests } from './portalPruefrunde'
 import { pruefrunde3Tests } from './portalPruefrunde3'
+import { anfrageTests } from './portalAnfrage'
+import { ergaenzungenTests } from './portalErgaenzungen'
 import { pruefrunde4Tests } from './portalPruefrunde4'
 import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
+import { variantenTests } from './portalVarianten'
 import { vertragTests } from './portalVertrag'
 import { zugangTests } from './portalZugang'
 import { ATTRAPPE, EMAIL, anmelden, unterschreibeVonHand, zustand } from './portalHilfen'
@@ -252,3 +256,7 @@ anlageTests()
 pruefrundeTests()
 pruefrunde3Tests()
 pruefrunde4Tests()
+anfrageTests()
+ergaenzungenTests()
+variantenTests()
+lebenTests()

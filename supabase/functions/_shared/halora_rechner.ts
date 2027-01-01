@@ -19,6 +19,10 @@ export interface RechnerWerte {
   verbrauch_kwh?: number
   /** Der Kunde plant einen Neubau (Energierechner, Feld `neubau`): Standort und heutiger Verbrauch können fehlen. */
   neubau?: true
+  /** Gewählter Speicher in kWh. Fehlt bei 0 («ohne Speicher») und ohne Rechner-Bericht. */
+  speicher_kwh?: number
+  /** Gebäude aus dem Rechner-Bericht («efh», «mfh», «betrieb»), nur als Rückfall, wenn `kundenart` leer ist. */
+  gebaeude?: string
   zeilen: string[]
 }
 
@@ -111,6 +115,8 @@ export function rechnerWerte(k: Record<string, unknown>): RechnerWerte {
     dach,
     ...(verbrauch ? { verbrauch_kwh: Math.round(verbrauch) } : {}),
     ...(neubau ? { neubau: true as const } : {}),
+    ...(speicher ? { speicher_kwh: speicher } : {}),
+    ...(typeof r.gebaeude === 'string' && r.gebaeude.trim() ? { gebaeude: r.gebaeude.trim().slice(0, 40) } : {}),
     zeilen: [
       neubau ? NEUBAU : '',
       anlage.length ? `Rechner Anlage: ${anlage.join(', ')}` : '',

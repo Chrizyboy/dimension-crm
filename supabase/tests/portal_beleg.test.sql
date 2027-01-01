@@ -27,6 +27,8 @@ update public.einstellungen
    set wert = jsonb_set(wert || '{"aktiv": true, "mandate": ["halora"], "vertrag_freigabe": [], "codes_pro_stunde": 20, "vertrag": {"unterzeichner": ["bel_a"]}}',
                         '{unterschrift,aktiv}', 'true')
  where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 insert into public.portal_zugaenge (id, kontakt_id, email, sprache, mandant, status) values
   ('00000000-0000-0000-0000-000000009791', '00000000-0000-0000-0000-0000000097c2', 'anna@portal-beleg.test', 'fr', 'halora', 'aktiv');
 insert into public.portal_rollen (zugang_id, objekt_id, rolle, mandant) values

@@ -18,6 +18,8 @@ insert into public.portal_zugaenge (id, kontakt_id, email, sprache, mandant, sta
 insert into public.portal_rollen (zugang_id, objekt_id, rolle, mandant) values
   ('00000000-0000-0000-0000-000000009591', '00000000-0000-0000-0000-0000000095d1', 'eigentuemer', 'halora');
 update public.einstellungen set wert = wert || '{"aktiv": true, "mandate": ["halora"]}' where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 update public.einstellungen set wert = wert || '{"ziel_arbeitstage": 5}' where schluessel = 'offerten';
 
 /** Das eine Vorhaben am Startweg, wie es der Kunde sieht. */

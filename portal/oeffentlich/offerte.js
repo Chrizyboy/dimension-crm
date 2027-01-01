@@ -6,9 +6,12 @@
 
 import { ruf } from './api.js'
 import { chf, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { bildKachel, bildKarte, bildQuellen, bildZu, vorhabenBild } from './bilder.js'
+import { hausSzene, merkmale, optionenBilder, variantenMerkmale } from './bildWahl.js'
 import { fehlt, gleich, schalte, summe } from './offerteWahl.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
+import { gewaehlteVariante } from './varianten.js'
 
 const MERK = 'mh_wahl'
 /** Ein Satz, der nach dem Senden oder Neuladen einmal über der Auswahl steht: [Text, Ton]. */
@@ -74,6 +77,7 @@ export function zeigeOfferte(ctx, teil) {
     ]
 
   const optionen = w.optionen ?? []
+  const variante = gewaehlteVariante(ctx, w.fassung_id)
   const name = (k) => optionen.find((o) => o.k === k)?.name ?? ''
   const offen = w.wunsch?.offen ? w.wunsch : null
   /** Namen einer Auswahl in der Reihenfolge der Offerte, oder «ohne Zusätze». */
@@ -108,6 +112,19 @@ export function zeigeOfferte(ctx, teil) {
   const einmal = nachricht
   nachricht = null
 
+  // ---------- Die Bilder ----------
+  // Jede Option hat ihr eigenes Bild. Das grosse Bild zeigt bei einer Solaranlage das Haus, wie es offeriert ist,
+  // und folgt der Auswahl; Wärmepumpe, Klima und Dach behalten das Bild ihres Themas.
+  const bilder = optionenBilder(optionen.map((o) => o.name))
+  const liste = (ctx.sicht.varianten ?? []).find((x) => x.fassung_id === w.fassung_id)?.liste ?? []
+  const wieOfferiert = variante
+    ? variantenMerkmale(liste)[liste.findIndex((x) => x.k === variante.k)]
+    : { ...merkmale(w.titel), gross: false }
+  const szene =
+    wieOfferiert && !['waermepumpe', 'klima', 'dach'].includes(bildZu(w.titel).art ?? '')
+      ? hausSzene(wieOfferiert, ctx.t.beispielbild)
+      : null
+
   // ---------- Die Bausteine ----------
   const zeilen = optionen.map((o, i) => {
     // Der Name fürs Vorlesen ist Komponente und Preis; Empfehlung und Grund einer Sperre folgen als Beschreibung.
@@ -120,11 +137,13 @@ export function zeigeOfferte(ctx, teil) {
     })
     const zeichenFeld = h('span', { klasse: 'baustein-haken', 'aria-hidden': 'true' })
     const grund = h('small', { id: `baustein-h-${i}`, klasse: 'baustein-hinweis' })
+    const bild = bilder[i]
     const label = h(
       'label',
-      { klasse: 'baustein' },
+      { klasse: 'baustein mit-bild' },
       kasten,
       zeichenFeld,
+      bildKachel(bild),
       h(
         'span',
         { klasse: 'baustein-text' },
@@ -149,7 +168,7 @@ export function zeigeOfferte(ctx, teil) {
       }
       zeige()
     })
-    return { o, kasten, zeichenFeld, grund, label }
+    return { o, kasten, zeichenFeld, grund, label, bild }
   })
 
   // ---------- Die Zusammenfassung ----------
@@ -210,6 +229,7 @@ export function zeigeOfferte(ctx, teil) {
     }
     const zeile = (text, betrag) => h('li', null, h('span', null, text), h('span', { klasse: 'betrag' }, betrag))
     const dabei = optionen.filter((o) => gewaehlt.has(o.k))
+    szene?.zeige(dabei.map((o) => o.name))
     rechnung.replaceChildren(
       zeile(t.wieGeschickt, chf(w.grund_inkl_rappen)),
       ...(dabei.length
@@ -421,10 +441,15 @@ export function zeigeOfferte(ctx, teil) {
   )
   zeige()
 
+  const quellen = bildQuellen(
+    zeilen.map((z) => z.bild),
+    ctx.t.bilder,
+  )
   const seite = spalten(
     [
-      karte(
+      bildKarte(
         t.grund,
+        szene?.el ?? vorhabenBild(w.titel, ctx.t.beispielbild),
         null,
         h(
           'div',
@@ -434,7 +459,14 @@ export function zeigeOfferte(ctx, teil) {
             'span',
             { klasse: 'baustein-text' },
             h('strong', null, w.titel),
-            h('small', { klasse: 'baustein-hinweis' }, t.fest),
+            // Bei mehreren Varianten steht, für welche hier zusammengestellt wird.
+            h(
+              'small',
+              { klasse: 'baustein-hinweis' },
+              [variante ? fuelle(t.varianten.kurz, { k: variante.k }) : '', variante?.titel ?? '', t.fest]
+                .filter(Boolean)
+                .join(' · '),
+            ),
           ),
           h('span', { klasse: 'baustein-preis' }, chf(w.grund_inkl_rappen)),
         ),
@@ -455,6 +487,8 @@ export function zeigeOfferte(ctx, teil) {
           { klasse: 'bausteine' },
           zeilen.map((z) => h('li', null, z.label)),
         ),
+        // Wessen Bilder das sind, und dass es Beispielbilder sind.
+        quellen ? h('p', { klasse: 'bild-quelle' }, quellen) : null,
       ),
       leiste,
     ],

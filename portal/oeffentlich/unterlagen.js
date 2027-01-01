@@ -2,10 +2,14 @@
 // nach einer Minute erlischt; die Datenbank vermerkt jedes Öffnen.
 
 import { oeffneDatei } from './api.js'
+import { terminKnopf } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
+import { bildKarte, vorhabenBild } from './bilder.js'
 import { hochladenKarte } from './hochladen.js'
+import { protokolleKarte, protokolleVon } from './protokolle.js'
 import { zahlungenKarte } from './rechnungen.js'
 import { fuelle } from './texte.js'
+import { variantenKarten } from './varianten.js'
 
 /**
  * Öffnet die freigegebene Fassung einer Offerte oder eines Werkvertrags.
@@ -54,6 +58,8 @@ function zeile(ctx, d, meldung) {
           .filter(Boolean)
           .join(' · '),
       ),
+      // Ein Richtpreis ist keine Offerte zum Bestellen: Das sagt die Zeile, nicht nur der Titel.
+      d.richtpreis ? marke(ctx.t.anfrage.richtpreis.marke, 'offen') : null,
       standMarke(t, d.unterschrift),
     ),
     h(
@@ -62,6 +68,8 @@ function zeile(ctx, d, meldung) {
       d.unterschrift?.kann
         ? h('a', { klasse: 'knopf haupt klein', href: `#vertrag/${d.id}` }, zeichen('stift'), t.bestaetigen)
         : null,
+      // Richtpreis: Der nächste Schritt ist der Termin bei der Kundin, nicht die Bestellung.
+      d.richtpreis ? terminKnopf(ctx, d) : null,
       // Zusammenstellen, solange noch gewählt werden kann. Ist der Vertrag dazu unterschrieben, nicht mehr.
       (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === d.id && w.vertrag?.stand !== 'unterzeichnet')
         ? h(
@@ -111,19 +119,22 @@ export function zeigeUnterlagen(ctx) {
   const t = ctx.t.unterlagen
   const alle = ctx.sicht.dokumente ?? []
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
-  const gruppe = (titel, art) => {
-    const liste = alle.filter((d) => d.art === art)
-    return liste.length
-      ? karte(
-          titel,
-          null,
-          h(
-            'ul',
-            { klasse: 'zeilen' },
-            liste.map((d) => zeile(ctx, d, meldung)),
-          ),
-        )
-      : null
+  // Mit Varianten tragen diese die Bilder; sonst steht beim Richtpreis das Bild zum Vorhaben.
+  const richtVarianten = (ctx.sicht.varianten ?? []).some((v) => v.richtpreis && (v.liste ?? []).length > 1)
+  const gruppe = (titel, art, richtpreis = false) => {
+    const liste = alle.filter((d) => d.art === art && !!d.richtpreis === richtpreis)
+    if (!liste.length) return null
+    const inhalt = [
+      richtpreis ? h('p', { klasse: 'leise' }, ctx.t.anfrage.richtpreis.hinweis) : null,
+      h(
+        'ul',
+        { klasse: 'zeilen' },
+        liste.map((d) => zeile(ctx, d, meldung)),
+      ),
+    ]
+    return richtpreis && !richtVarianten
+      ? bildKarte(titel, vorhabenBild(liste[0].titel, ctx.t.beispielbild), null, ...inhalt)
+      : karte(titel, null, ...inhalt)
   }
   const haeuser = ctx.sicht.gebaeude ?? []
   return [
@@ -131,11 +142,16 @@ export function zeigeUnterlagen(ctx) {
     meldung,
     spalten(
       [
-        alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
+        alle.length || protokolleVon(ctx).length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
         gruppe(t.vertraege, 'werkvertrag'),
         // In der Hauptspalte, damit eine offene Rechnung am Handy nicht ganz unten steht.
         zahlungenKarte(ctx),
         gruppe(t.offerten, 'offerte'),
+        // Mehrere Varianten einer Offerte: direkt unter der Offerte, zum Vergleichen und Wählen.
+        ...variantenKarten(ctx, meldung, false),
+        gruppe(ctx.t.anfrage.richtpreis.gruppe, 'offerte', true),
+        ...variantenKarten(ctx, meldung, true),
+        protokolleKarte(ctx, meldung),
         hochladenKarte(ctx),
       ],
       [

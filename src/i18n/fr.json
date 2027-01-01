@@ -206,6 +206,18 @@
         "an": "Ta signature est autorisée pour le portail client.",
         "aus": "Ta signature n'est plus utilisée dans le portail client."
       }
+    },
+    "portrait": {
+      "titel": "Ma photo",
+      "text": "Elle apparaît dans le portail client et dans les e-mails aux clients de Halora, à côté de ton nom. Toi seul peux la déposer ou la retirer. Sans photo, c’est ton initiale qui s’affiche.",
+      "bild": "Ta photo",
+      "keines": "Aucune photo déposée.",
+      "hochladen": "Déposer une photo",
+      "ersetzen": "Remplacer la photo",
+      "entfernen": "Retirer",
+      "gespeichert": "Photo enregistrée",
+      "entfernt": "Photo retirée",
+      "fehler": "Photo non enregistrée. Merci d’essayer une autre image (JPEG, PNG ou WebP)."
     }
   },
   "fehler": {
@@ -1005,7 +1017,10 @@
         "gesendet": "La réponse est dans le portail",
         "antwortVon": "Réponse de {{name}} le {{am}}",
         "eine": "Message du portail client",
-        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée."
+        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée.",
+        "rueckfrage": "Question complémentaire",
+        "fotos": "Photos de la cliente : {{namen}}",
+        "fotosWo": "Les photos se trouvent dans les fichiers du cas de service."
       },
       "was": {
         "anliegen": "Question ou demande écrite",
@@ -2979,7 +2994,31 @@
       "schluss": "Facture finale"
     },
     "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi.",
-    "unterzeichnerBeiFreigabe": "sera désigné lors de la validation"
+    "unterzeichnerBeiFreigabe": "sera désigné lors de la validation",
+    "freigabe": {
+      "regel": "Peuvent valider les contrats d’entreprise : {{namen}}.",
+      "aufhebenNur": "Seuls {{namen}} peuvent annuler ce contrat ou le mettre à la corbeille.",
+      "regelText": "Seules les personnes qui signent pour l’entreprise peuvent envoyer un contrat ou le valider pour le portail client. Demande la validation dès que le contrat est correct. Tu reçois une notification quand il est parti.",
+      "notiz": "Message (facultatif)",
+      "anfragen": "Demander la validation",
+      "erneut": "Redemander la validation",
+      "angefragtMeldung": "Validation demandée. {{namen}} reçoit une notification.",
+      "wartet": "Validation demandée le {{am}}. En attente de {{namen}}.",
+      "angefragtVon": "Demandée par {{name}}.",
+      "bittet": "{{name}} demande la validation ({{am}}).",
+      "soGehts": "Vérifie le contrat. Avec «Envoyer au client» ou «Valider pour le portail», il est validé et {{name}} reçoit une notification.",
+      "zurueckAn": "Renvoyer à {{name}}",
+      "zurueckgeben": "Renvoyer",
+      "grund": "Que faut-il modifier ?",
+      "grundHinweis": "Reste ensuite sur le contrat et part en notification à la personne.",
+      "zurueckMeldung": "Renvoyé. {{name}} reçoit une notification.",
+      "zurueckgegeben": "{{name}} a renvoyé le contrat : {{grund}}",
+      "freigegeben": {
+        "mail": "Validé : {{name}} a envoyé le contrat par e-mail le {{am}}.",
+        "portal": "Validé : {{name}} a validé le contrat pour le portail client le {{am}}.",
+        "hand": "Validé : {{name}} a enregistré le contrat comme envoyé le {{am}}."
+      }
+    }
   },
   "preise": {
     "titel": "Prix",
@@ -3878,7 +3917,18 @@
     "offerte_variante_waehlen": "Cette offre a plusieurs variantes. Choisissez d’abord celle que le client souhaite.",
     "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora.",
     "offerte_verbindlich_pdf": "L’offre ferme nécessite le PDF Eturnity.",
-    "offerte_verbindlich_betrag": "L’offre ferme nécessite le montant HT."
+    "offerte_verbindlich_betrag": "L’offre ferme nécessite le montant HT.",
+    "protokoll_nicht_bereit": "Pour le portail client, seul le procès-verbal d’un rapport de mise en service clôturé, dont le projet a un bâtiment, est possible.",
+    "wahl_richtofferte": "Une offre indicative n’a pas de choix dans le portail : c’est un prix indicatif, sans commande possible.",
+    "werkvertrag_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent envoyer et valider des contrats d’entreprise. Merci de demander la validation.",
+    "werkvertrag_freigabe_fehlt": "Ce contrat n’est pas encore validé. Merci de demander d’abord la validation.",
+    "werkvertrag_storno_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent annuler un contrat d’entreprise.",
+    "werkvertrag_loeschen_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent mettre un contrat d’entreprise à la corbeille.",
+    "werkvertrag_freigabe_unnoetig": "Tu peux valider ce contrat toi-même, pas besoin de demande.",
+    "werkvertrag_freigabe_zu_spaet": "Ce contrat est déjà signé ou annulé.",
+    "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat.",
+    "portrait_nur_selbst": "Seule la personne elle-même peut déposer sa photo.",
+    "portrait_form": "L’image n’a pas un format valable ou est trop grande."
   },
   "ausgang": {
     "knopf": {
@@ -3957,7 +4007,8 @@
       "empfehlung_dank": "Remerciement pour la recommandation",
       "bewertung": "Demande d'avis",
       "ausschreibung": "Appel d'offres",
-      "wartung_ankuendigung": "Annonce d’entretien"
+      "wartung_ankuendigung": "Annonce d’entretien",
+      "portal_hinweis": "Avis « à disposition dans le portail client »"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",
@@ -7269,6 +7320,15 @@
         "comfort": "Comfort",
         "premium": "Premium avec mesures"
       }
+    },
+    "portal": {
+      "titel": "Portail client",
+      "hinweis": "Le client voit le procès-verbal de mise en service dans le portail client sous « Documents » dès que tu le valides. C’est le même PDF que celui que tu peux lui envoyer par e-mail.",
+      "freigeben": "Valider pour le portail client",
+      "ok": "Le procès-verbal est dans le portail client",
+      "freigegeben": "Dans le portail client depuis le {{am}}, validé par {{name}}.",
+      "zurueckziehen": "Retirer du portail",
+      "zurueckgezogen": "Le procès-verbal n’est plus dans le portail client"
     }
   },
   "unterschrift": {
@@ -14974,7 +15034,24 @@
     "nichtBerechtigt": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Adresse-toi à l’administration.",
     "nichtBerechtigtWer": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Peuvent le faire : {{namen}}.",
     "unterschrieben": "Contrat signé (PDF)",
-    "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail."
+    "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail.",
+    "richtpreis": "Offre indicative : dans le portail, elle apparaît comme prix indicatif, sans délai et sans commande possible. Le client peut y demander un rendez-vous sur place.",
+    "informieren": "Informer le client par e-mail",
+    "informierenHinweis": "Bref e-mail sans prix, avec le lien de connexion. Il part dès ton clic.",
+    "ohneZugang": "Le client n’a pas encore d’accès au portail. Il ne verra cette version qu’après l’invitation (dossier client › « Inviter au portail »). Aucun e-mail ne part maintenant.",
+    "hinweis": {
+      "knopf": "Informer le client",
+      "gesendet": "L’e-mail d’information est en route.",
+      "schon": "Le client a déjà reçu l’information pour cette version.",
+      "niemand": "Aucun e-mail envoyé : le client n’a pas encore d’accès au portail. Invite-le d’abord dans le dossier client.",
+      "fehler": "La version {{n}} est validée. L’e-mail d’information n’est pas parti, réessaie avec « Informer le client ».",
+      "freigegebenUnd": {
+        "gesendet": "La version {{n}} est validée, l’e-mail d’information est en route.",
+        "schon": "La version {{n}} est validée. Le client a déjà reçu l’information.",
+        "niemand": "La version {{n}} est validée. Aucun e-mail envoyé : le client n’a pas encore d’accès au portail."
+      }
+    },
+    "nichtBerechtigtAnfragen": "Tu ne peux pas valider de contrats d’entreprise pour le portail. Peuvent le faire : {{namen}}. Demande la validation en haut du contrat."
   },
   "portalWahl": {
     "wunsch": {
@@ -15025,8 +15102,26 @@
         "fehltIch": "Tu n'as pas encore déposé de signature. Tu le fais sous « Mon compte ». Avant cela, l'activation n'est pas possible.",
         "nichtErlaubt": "{{name}} a déposé une signature, mais ne l'a pas encore autorisée pour le portail client. {{name}} coche lui-même la case sous « Mon compte ».",
         "nichtErlaubtIch": "Tu n'as pas encore autorisé ta signature pour le portail client. Tu coches la case sous « Mon compte ».",
-        "anzahlung": "Saisis le montant de l'acompte."
-      }
+        "anzahlung": "Saisis le montant de l'acompte.",
+        "raten": "Chaque tranche a besoin d’une désignation et de plus de 0 %, au total exactement 100 %."
+      },
+      "nurBerechtigteWer": "Seules ces personnes règlent si le client peut signer le contrat d’entreprise dans le portail : {{namen}}. D’ici là, son choix t’arrive comme souhait.",
+      "raten": "Échéances libres ({{max}} au maximum)",
+      "rateText": "Désignation tranche {{nr}}",
+      "rateProzent": "Pour cent tranche {{nr}}",
+      "rateHinzu": "Ajouter une tranche",
+      "rateEntfernen": "Supprimer la tranche {{nr}}",
+      "ratenSumme": "Total {{summe}} %. Il faut exactement 100 %.",
+      "ratenHinweis": "Les désignations figurent telles quelles dans le contrat. La première tranche est l’acompte (échéance 10 jours après la signature)."
+    },
+    "varianten": {
+      "titel": "{{anzahl}} variantes dans le portail",
+      "gewaehlt": "Choisie : variante {{k}}",
+      "offen": "Aucune choisie",
+      "text": "Après la validation, le client voit toutes les variantes avec le prix et le PDF (s’il y en a un) et en choisit une. Son choix fixe le montant, la puissance et la liste de pièces de l’offre comme ici dans Halora Work, tu reçois une notification. « Composer » n’apparaît dans le portail qu’après le choix et ne montre que les composants de cette variante.",
+      "textRichtpreis": "Après la validation, le client voit toutes les variantes comme prix indicatifs pour comparer. Il ne peut ni choisir ni commander, il demande le rendez-vous sur place.",
+      "vorkommen": "Dans la variante {{liste}}",
+      "nichtWaehlbar": "Dans la variante {{liste}}, le client ne peut pas choisir cet élément : il y manque ce qu’il requiert, ou un élément fixe ne s’y accorde pas."
     }
   },
   "weg": {

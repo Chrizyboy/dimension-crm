@@ -4,6 +4,7 @@
 
 import { ruf } from './api.js'
 import { h, marke, tagLang, zeichen } from './bausteine.js'
+import { kontaktLinks } from './kontakt.js'
 import { fuelle } from './texte.js'
 
 const MERK = 'mh-termin-wunsch'
@@ -111,7 +112,17 @@ function verschieben(ctx, termin, nr) {
 }
 
 /** Was hilft: Liste zum Abhaken mit den Augen. Was die Kundin schon hochgeladen hat, ist abgehakt. */
-function vorbereitung(t, liste) {
+function vorbereitung(t, alle) {
+  // Bei mehreren Leistungen kann ein Punkt im andern schon enthalten sein («Zugang zum Zählerkasten» in «Zugang zum
+  // Zählerkasten und zum Estrich»): Dann steht nur der ausführlichere da.
+  const kurz = (p) =>
+    String(p.text ?? '')
+      .trim()
+      .replace(/[.!]$/, '')
+      .toLowerCase()
+  const liste = alle.filter(
+    (p) => !alle.some((q) => q !== p && kurz(q).length > kurz(p).length && kurz(q).startsWith(kurz(p))),
+  )
   if (!liste.length) return null
   return [
     h('h3', { klasse: 'termin-zwischen' }, t.hilft),
@@ -137,10 +148,17 @@ function vorbereitung(t, liste) {
 }
 
 /** Karte eines Termins. */
+/** Kalendertag eines Zeitpunkts in der Schweiz, als JJJJ-MM-TT. */
+const tagZuerich = (zeit) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date(zeit))
+
 function terminKarte(ctx, termin, nr) {
   const t = ctx.t.termin
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const w = termin.verschieben
+  // Läge die zugesagte Antwort erst am Tag des Termins oder danach, verspricht die Seite kein Datum: Sie bittet
+  // um einen Anruf und nennt die Nummer.
+  const knapp = !!w && !w.ueberfaellig && String(w.rueckmeldung_bis ?? '').slice(0, 10) >= tagZuerich(termin.am)
+  const satz = !w ? '' : w.ueberfaellig ? t.wunschVerzug : knapp ? t.wunschKnapp : t.wunsch
   return h(
     'section',
     { klasse: 'karte termin', 'aria-labelledby': `termin-${nr}` },
@@ -158,12 +176,11 @@ function terminKarte(ctx, termin, nr) {
           'p',
           { klasse: `notiz ${w.ueberfaellig ? 'ernst' : 'gold'}` },
           zeichen(w.ueberfaellig ? 'warnung' : 'uhr'),
-          h(
-            'span',
-            null,
-            fuelle(w.ueberfaellig ? t.wunschVerzug : t.wunsch, { tag: tagLang(w.rueckmeldung_bis, ctx.sprache) }),
-          ),
+          h('span', null, fuelle(satz, { tag: tagLang(w.rueckmeldung_bis, ctx.sprache) })),
         )
+      : null,
+    knapp
+      ? h('div', { klasse: 'erreichen' }, kontaktLinks({ telefon: ctx.sicht.kontakt?.telefon }, ctx.t.hilfe))
       : null,
     meldung,
     h(

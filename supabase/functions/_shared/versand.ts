@@ -135,7 +135,7 @@ export async function mailSenden(personId: string, a: Ausgang, inline: InlineBil
 }
 
 /**
- * Kundenmail im Halora-Rahmen (Entscheid 0088): fragt die Datenbank, ob der Eintrag ihn bekommt, und setzt ihn um den
+ * Kundenmail im Halora-Rahmen (Entscheid 0089): fragt die Datenbank, ob der Eintrag ihn bekommt, und setzt ihn um den
  * Text. Scheitert die Abfrage, geht die Mail schlicht raus: der Rahmen darf den Versand nie verhindern.
  */
 export async function mitRahmen(a: Ausgang): Promise<{ a: Ausgang; inline: InlineBild[] }> {
