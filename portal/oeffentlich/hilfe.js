@@ -1,8 +1,10 @@
-// Hilfe und Kontakt: Frage oder Meldung schreiben, die bisherigen ansehen, dazu der eigene Zugang mit «Abmelden».
+// Hilfe und Kontakt: Frage oder Meldung schreiben, die bisherigen ansehen, Telefon und E-Mail der Firma, dazu der
+// eigene Zugang mit «Abmelden».
 
 import { anliegenFormular, anliegenKarte } from './anliegen.js'
 import { ruf } from './api.js'
 import { anrede, h, karte, spalten, zeichen } from './bausteine.js'
+import { kontaktLinks } from './kontakt.js'
 import { fuelle } from './texte.js'
 
 /**
@@ -34,6 +36,12 @@ export function zeigeHilfe(ctx, teil = '') {
       : h('p', null, t.ohne),
     p?.email ? h('a', { klasse: 'knopf dunkel', href: `mailto:${p.email}` }, zeichen('brief'), t.schreiben) : null,
   )
+  // Die Firma selbst, für alles, was nicht warten kann: dieselbe Nummer wie auf der Anmeldeseite.
+  const links = kontaktLinks(ctx.sicht.kontakt, t)
+  const firma = ctx.sicht.kontakt?.firma || ctx.sicht.absender || 'Halora'
+  const direkt = links.length
+    ? karte(fuelle(t.direkt, { firma }), null, h('div', { klasse: 'erreichen' }, links))
+    : null
   const zugang = karte(
     t.zugang,
     null,
@@ -47,6 +55,6 @@ export function zeigeHilfe(ctx, teil = '') {
   )
   return [
     h('h1', { klasse: 'seitentitel' }, t.titel),
-    spalten([anliegenFormular(ctx, teil), anliegenKarte(ctx)], [person, zugang]),
+    spalten([anliegenFormular(ctx, teil), anliegenKarte(ctx)], [person, direkt, zugang].filter(Boolean)),
   ]
 }

@@ -11,6 +11,7 @@ import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
 export type PortalAnfrage =
   | { art: 'code'; email: string }
   | { art: 'anmelden'; email: string; code: string }
+  | { art: 'kontakt'; sprache: 'de' | 'fr' }
   | { art: 'sicht'; token: string }
   | { art: 'abmelden'; token: string }
   | { art: 'abmelden_alle'; token: string }
@@ -65,6 +66,8 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'anmelden', email, code }
   }
+  // Telefon und E-Mail der Firma für die Anmeldeseite: öffentliche Angaben, darum ohne Sitzung.
+  if (o.aktion === 'kontakt') return { art: 'kontakt', sprache: o.sprache === 'fr' ? 'fr' : 'de' }
   if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'abmelden_alle') {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }

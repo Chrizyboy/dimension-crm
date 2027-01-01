@@ -26,6 +26,8 @@ const FASSUNG = '11111111-1111-4111-8111-111111111111'
 const OFFERTE = '22222222-2222-4222-8222-222222222222'
 const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
+/** Erfundene Angaben der Firma, wie sie `portal_kontakt` aus den Einstellungen liefert. */
+const KONTAKT = { firma: 'Halora Energie AG', telefon: '+41 56 555 01 23', email: 'info@test.local' }
 
 /** Der Anfangszustand. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
 const anfang = () => ({
@@ -113,6 +115,7 @@ function grundSicht() {
       },
     ],
     absender: 'Halora Energie',
+    kontakt: KONTAKT,
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
     anliegen: [...welt.anliegen].reverse(),
     ...uploadSicht(welt),
@@ -204,6 +207,7 @@ const istVertrag = (id) => id === FASSUNG || (!!id && id === vertragFassung(welt
 /** Beantwortet eine Anfrage wie die Edge Function. */
 export function antworte(schluessel, a) {
   if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
+  if (a.aktion === 'kontakt') return [200, { ok: true, kontakt: KONTAKT }]
   if (a.aktion === 'code') return (welt.zaehler.code++, [200, { ok: true }])
   if (a.aktion === 'anmelden') {
     if (a.email !== EMAIL || a.code !== CODE || welt.gesperrt) return [401, { ok: false, fehler: 'code' }]

@@ -3,6 +3,7 @@
 
 import { ruf } from './api.js'
 import { h } from './bausteine.js'
+import { holeKontakt, kontaktLinks } from './kontakt.js'
 
 /** Was die Person schon eingegeben hat. Bleibt beim Neuzeichnen (Sprachwechsel) erhalten. */
 const lage = { schritt: 'email', email: '', meldung: '', ton: '' }
@@ -26,6 +27,7 @@ export function zeigeAnmelden(ctx, hinweis) {
     kiste.replaceChildren(...kopf.filter(Boolean), lage.schritt === 'email' ? emailForm() : codeForm())
     kiste.append(
       h('p', { klasse: 'leise oben' }, t.hinweis),
+      erreichen(),
       h(
         'button',
         {
@@ -37,6 +39,16 @@ export function zeigeAnmelden(ctx, hinweis) {
         t.sprache,
       ),
     )
+  }
+
+  /** Telefon und E-Mail von Halora. Der Platz steht sofort da, die Angaben füllen ihn, sobald sie geladen sind. */
+  const erreichen = () => {
+    const platz = h('div', { klasse: 'erreichen' })
+    void holeKontakt(ctx.sprache).then((k) => {
+      const links = kontaktLinks(k, ctx.t.hilfe)
+      if (links.length) platz.replaceChildren(h('p', { klasse: 'leise' }, t.erreichen), ...links)
+    })
+    return platz
   }
 
   /** Sperrt den Knopf, solange die Anfrage läuft: ein Doppelklick löst nur eine Anfrage aus. */

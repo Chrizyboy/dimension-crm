@@ -15,6 +15,11 @@ describe('portalAnfrage', () => {
       expect(portalAnfrage({ aktion: 'code', email })).toEqual({ art: 'fehler', fehler: 'email' })
     }
   })
+  it('gibt die Angaben der Firma ohne Sitzung, Sprache nur Deutsch oder Französisch', () => {
+    expect(portalAnfrage({ aktion: 'kontakt', sprache: 'fr' })).toEqual({ art: 'kontakt', sprache: 'fr' })
+    expect(portalAnfrage({ aktion: 'kontakt' })).toEqual({ art: 'kontakt', sprache: 'de' })
+    expect(portalAnfrage({ aktion: 'kontakt', sprache: "de'; drop" })).toEqual({ art: 'kontakt', sprache: 'de' })
+  })
   it('nimmt beim Anmelden sechs Ziffern, auch mit Leerschlag getippt', () => {
     expect(portalAnfrage({ aktion: 'anmelden', email: 'a@b.ch', code: '123 456' })).toEqual({
       art: 'anmelden',

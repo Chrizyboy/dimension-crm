@@ -78,6 +78,28 @@
   margin-top: 8px;
 }
 
+/* Telefon und E-Mail der Firma: ganze Zeile zum Antippen, am Handy gross genug für den Daumen. */
+.erreichen {
+  display: grid;
+  justify-items: start;
+}
+.erreichen > p {
+  margin: 12px 0 0;
+}
+.kontaktlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--tinte);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.kontaktlink .zeichen {
+  flex: none;
+}
+
 .feld {
   display: grid;
   gap: 6px;

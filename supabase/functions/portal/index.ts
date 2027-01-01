@@ -58,6 +58,13 @@ Deno.serve(async (req) => {
       })
       return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
     }
+    if (a.art === 'kontakt') {
+      const kontakt = await dienst.rpc<Record<string, string>>('portal_kontakt', {
+        p_mandant: MANDANT,
+        p_sprache: a.sprache,
+      })
+      return antwort(200, { ok: true, kontakt: kontakt ?? {} })
+    }
     if (a.art === 'abmelden_alle') {
       await dienst.rpc('portal_abmelden_alle', { p_token: a.token })
       return antwort(200, { ok: true })
