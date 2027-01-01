@@ -2,7 +2,7 @@
 -- Nachtragen mit Grenzen, Stempeln ohne Überschneidung, Wochenblatt mit Soll der Zeiterfassung, Ausgangskorb.
 -- Ausführen: npm run db:test
 begin;
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000fe1a1', 'tp-ich@test.local');
 insert into public.personen (id, kuerzel, name, email, auth_user_id, rolle, rechte, sprache, standort_id) values
@@ -35,6 +35,11 @@ select throws_ok($$ select public.zeit_speichern('{"start": "2026-12-21T11:00:00
                  'P0001', 'baustelle.zeit_ueberschneidung', 'Überschneidung abgelehnt');
 select lives_ok($$ select public.zeit_speichern('{"start": "2026-12-21T12:00:00+01", "stopp": "2026-12-21T17:00:00+01", "pause_min": 30, "intern": "buero"}') $$,
                 'Direkt anschliessend geht');
+
+-- Kurzer Rest (1 Min.) aus einem verspäteten Handy-Auftrag sperrt das Korrigieren der Zeit darum herum nicht.
+select public.zeit_speichern('{"start": "2026-12-22T10:00:00+01", "stopp": "2026-12-22T10:01:00+01", "intern": "buero"}');
+select lives_ok($$ select public.zeit_speichern('{"start": "2026-12-22T09:00:00+01", "stopp": "2026-12-22T16:00:00+01", "pause_min": 30, "intern": "buero"}') $$,
+                'Kurzer Rest sperrt nicht');
 
 -- ---------- Stempeln: neue Zeit beendet die laufende genau beim Start ----------
 select public.zeit_starten(jsonb_build_object('intern', 'lager', 'start', now() - interval '3 minutes'));

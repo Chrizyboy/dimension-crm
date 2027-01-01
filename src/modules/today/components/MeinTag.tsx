@@ -271,6 +271,7 @@ export default function MeinTag({
       {mail && d && (
         <TagesMail
           tag={d}
+          listeErlaubt={listeErlaubt}
           onSchliessen={() => {
             setMail(false)
           }}

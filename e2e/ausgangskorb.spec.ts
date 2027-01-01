@@ -49,8 +49,22 @@ async function foto(page: Page, name: string) {
   if (ordner) await page.screenshot({ path: `${ordner}/${name}.png`, fullPage: false })
 }
 
+// Rote Prüfung sperrt die Freigabe (Prüfung 1.1.2027): für den Ablauf hat Anna für die Dauer dieses Tests ein
+// erfundenes verbundenes Outlook; Rückgängig verhindert das Senden, danach wird die Verbindung wieder entfernt.
+let outlookErfunden = false
+
+test.afterAll(() => {
+  if (outlookErfunden)
+    sql(
+      `delete from intern.microsoft_verbindungen where person_id = ${person('admin@test.local')} and konto = 'e2e-erfunden'`,
+    )
+})
+
 test.beforeAll(() => {
   const admin = person('admin@test.local')
+  outlookErfunden =
+    sql(`insert into intern.microsoft_verbindungen (person_id, konto, token) values (${admin}, 'e2e-erfunden', 'erfunden')
+         on conflict (person_id) do nothing returning person_id`).trim() !== ''
   const kunde = sql(
     `insert into public.kontakte (vorname, nachname, email, sprache) values ('Familie', 'Beispiel ${lauf}', 'familie.beispiel-${lauf}@beispiel.test', 'de') returning id`,
   )

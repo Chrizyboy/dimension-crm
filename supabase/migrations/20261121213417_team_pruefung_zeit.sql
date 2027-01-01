@@ -181,6 +181,8 @@ begin
   end if;
   if exists (select 1 from public.zeiten z
               where z.person_id = v_person and z.id <> v_id and z.geloescht_am is null
+                -- Kurze Reste (1 Min.) aus verspäteten Handy-Aufträgen sperren das Korrigieren nicht.
+                and not (z.stopp is not null and z.stopp - z.start <= interval '1 minute')
                 and z.start < coalesce(v_stopp, now()) - interval '1 minute'
                 and coalesce(z.stopp, now()) > v_start + interval '1 minute') then
     raise exception using errcode = 'P0001', message = 'baustelle.zeit_ueberschneidung';
@@ -247,6 +249,56 @@ begin
               or exists (select 1 from public.einsaetze es where pe.id = any (es.personen) and es.geloescht_am is null
                           and es.von <= p_montag + 6 and es.bis >= p_montag))
     ) y), '[]'));
+end
+$$;
+
+-- Rapport: Teamleitung startet für mehrere (kopiert aus 20261114002000, nur das Beenden der laufenden Zeit geändert).
+/**
+ * Teamleitung startet die Zeit für mehrere Personen auf einmal (p: rapport_id, start, personen [{person_id, id, art}]).
+ * Erlaubt für alle im Einsatz des Rapports und mit Recht preise. Eine laufende Zeit der Person endet. Wiederholbar.
+ */
+create or replace function public.zeit_team_starten(p jsonb)
+returns int
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_ich uuid := intern.meine_person_id();
+  r public.rapporte;
+  v_team uuid[];
+  v_start timestamptz := coalesce(nullif(p ->> 'start', '')::timestamptz, now());
+  x jsonb;
+  v_person uuid;
+  v_id uuid;
+  n int := 0;
+begin
+  if v_ich is null then raise exception using errcode = 'P0001', message = 'baustelle.keine_person'; end if;
+  select * into r from public.rapporte where id = nullif(p ->> 'rapport_id', '')::uuid and geloescht_am is null;
+  if not found then raise exception using errcode = 'P0001', message = 'baustelle.rapport_nicht_gefunden'; end if;
+  select coalesce(es.personen, '{}') into v_team from public.einsaetze es where es.id = r.einsatz_id;
+  v_team := coalesce(v_team, '{}') || r.team || coalesce(r.person_id, v_ich);
+  if not (v_ich = any (v_team) or intern.hat_recht('preise')) then
+    raise exception using errcode = 'P0001', message = 'baustelle.nicht_im_team';
+  end if;
+  if v_start > now() + interval '10 minutes' then raise exception using errcode = 'P0001', message = 'baustelle.zeit_zukunft'; end if;
+  for x in select * from jsonb_array_elements(coalesce(p -> 'personen', '[]')) loop
+    v_person := (x ->> 'person_id')::uuid;
+    v_id := coalesce(nullif(x ->> 'id', '')::uuid, gen_random_uuid());
+    if not (v_person = any (v_team) or intern.hat_recht('preise')) then
+      raise exception using errcode = 'P0001', message = 'baustelle.nicht_im_team';
+    end if;
+    continue when exists (select 1 from public.zeiten where id = v_id);
+    -- Laufende Zeit genau beim neuen Start beenden (ohne Überschneidung, TEAM-03), wie zeit_starten.
+    update public.zeiten set stopp = v_start
+     where person_id = v_person and stopp is null and geloescht_am is null and start < v_start;
+    update public.zeiten set stopp = start + interval '1 minute'
+     where person_id = v_person and stopp is null and geloescht_am is null and start >= v_start;
+    insert into public.zeiten (id, person_id, rapport_id, projekt_id, start, art)
+    values (v_id, v_person, r.id, r.projekt_id, v_start, coalesce(nullif(x ->> 'art', ''), 'arbeit'));
+    n := n + 1;
+  end loop;
+  update public.rapporte set team = (select array_agg(distinct t) from unnest(team || array(
+           select (x2 ->> 'person_id')::uuid from jsonb_array_elements(coalesce(p -> 'personen', '[]')) x2)) t)
+   where id = r.id;
+  return n;
 end
 $$;
 

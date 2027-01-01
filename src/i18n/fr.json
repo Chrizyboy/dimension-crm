@@ -6828,7 +6828,10 @@
       "datum": "Merci de choisir une date.",
       "uhrzeit": "Merci de saisir une heure comme 07:30.",
       "pause": "Pause entre 0 et 600 minutes.",
-      "stoppVorStart": "La fin doit être après le début."
+      "stoppVorStart": "La fin doit être après le début.",
+      "pauseZuLang": "La pause est aussi longue que le temps de travail, ou plus.",
+      "zuLang": "Plus de 14 heures d’affilée : vérifier et partager.",
+      "zukunft": "Le temps est dans le futur."
     },
     "senden": {
       "knopf": "Envoyer au client",
@@ -13926,7 +13929,8 @@
       "posten": "Veuillez choisir pour quoi.",
       "zukunft": "Le jour est dans le futur.",
       "pauseZuLang": "La pause est aussi longue que le temps de travail ou plus.",
-      "zuLang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir."
+      "zuLang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
+      "startZukunft": "Le début est dans le futur."
     },
     "einstellungen": {
       "leitung": "Direction du temps",

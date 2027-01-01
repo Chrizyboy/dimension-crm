@@ -6828,7 +6828,10 @@
       "datum": "Bitte ein Datum wählen.",
       "uhrzeit": "Bitte eine Uhrzeit wie 07:30 eingeben.",
       "pause": "Pause zwischen 0 und 600 Minuten.",
-      "stoppVorStart": "Stopp muss nach dem Start liegen."
+      "stoppVorStart": "Stopp muss nach dem Start liegen.",
+      "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+      "zukunft": "Die Zeit liegt in der Zukunft."
     },
     "senden": {
       "knopf": "An Kunde senden",
@@ -13926,7 +13929,8 @@
       "posten": "Bitte wählen, wofür.",
       "zukunft": "Der Tag liegt in der Zukunft.",
       "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
-      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen."
+      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+      "startZukunft": "Der Beginn liegt in der Zukunft."
     },
     "einstellungen": {
       "leitung": "Zeit-Leitung",

@@ -27,9 +27,10 @@ export const ZEIT_MAX_MIN = 14 * 60
 
 /**
  * Zeit nachtragen: Tag (nicht in der Zukunft, `heute` als «JJJJ-MM-TT»), von–bis (über Mitternacht nicht), Pause
- * kürzer als die Zeit, höchstens 14 Stunden, interner Posten.
+ * kürzer als die Zeit, höchstens 14 Stunden, interner Posten. Mit `uhrJetzt` («HH:MM») auch heute nicht später als
+ * jetzt + 10 Minuten (wie `zeit_speichern`; nur übergeben, wenn der Beginn neu ist oder geändert wurde).
  */
-export const zeitSchemaFuer = (heute: string) =>
+export const zeitSchemaFuer = (heute: string, uhrJetzt: string | null = null) =>
   z
     .object({
       tag: datum,
@@ -42,6 +43,8 @@ export const zeitSchemaFuer = (heute: string) =>
     .superRefine((w, ctx) => {
       if (w.tag > heute) ctx.addIssue({ code: 'custom', message: 'zeit.fehler.zukunft', path: ['tag'] })
       if (!/^\d{2}:\d{2}$/.test(w.von) || !/^\d{2}:\d{2}$/.test(w.bis)) return
+      if (uhrJetzt && w.tag === heute && minutenVon(w.von) > minutenVon(uhrJetzt) + 10)
+        ctx.addIssue({ code: 'custom', message: 'zeit.fehler.startZukunft', path: ['tag'] })
       const dauer = minutenVon(w.bis) - minutenVon(w.von)
       if (dauer <= 0) ctx.addIssue({ code: 'custom', message: 'zeit.fehler.bisVorVon', path: ['bis'] })
       else if (w.pause_min >= dauer)

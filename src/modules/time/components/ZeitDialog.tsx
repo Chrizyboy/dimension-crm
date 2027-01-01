@@ -48,7 +48,10 @@ export function ZeitDialog({
     intern: zeit?.intern ?? (posten.some((p) => p.schluessel === 'buero') ? 'buero' : (posten[0]?.schluessel ?? '')),
     notiz: zeit?.notiz ?? '',
   })
-  const pruefung = zeitSchemaFuer(jetzt).safeParse(w)
+  // Uhrzeit beim Öffnen reicht für «nicht in der Zukunft»; die Datenbank prüft beim Speichern genau.
+  const [uhrJetzt] = useState(() => zuerich(new Date()).zeit)
+  const startGeaendert = !zeit || zuerich(zeit.start).datum !== w.tag || zuerich(zeit.start).zeit !== w.von
+  const pruefung = zeitSchemaFuer(jetzt, startGeaendert ? uhrJetzt : null).safeParse(w)
   const fehler = pruefung.success
     ? {}
     : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
