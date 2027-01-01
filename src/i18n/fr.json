@@ -3024,8 +3024,8 @@
     },
     "druck": {
       "titel": "Liste de prix",
-      "fussInkl": "Prix en CHF TVA {{satz}} % incluse, sans montage. Sous réserve de modifications. Dimension Solaire",
-      "fussExkl": "Prix en CHF hors TVA {{satz}} %, sans montage. Sous réserve de modifications. Dimension Solaire"
+      "fussInkl": "Prix en CHF TVA {{satz}} % incluse, sans montage. Sous réserve de modifications. {{firma}}",
+      "fussExkl": "Prix en CHF hors TVA {{satz}} %, sans montage. Sous réserve de modifications. {{firma}}"
     },
     "kalk": {
       "katalog": "Catalogue",
@@ -5800,7 +5800,7 @@
       "proJahr": "par an TVA incl.",
       "bedingungen": "Le contrat est reconduit d’année en année s’il n’est pas résilié par écrit trois mois avant son échéance. Le matériel et les travaux hors des prestations mentionnées sont facturés selon le temps passé.",
       "unterschriftKunde": "Lieu, date, signature du client",
-      "unterschriftFirma": "Lieu, date, Dimension Solaire",
+      "unterschriftFirma": "Lieu, date, {{firma}}",
       "proJahrExkl": "par an hors TVA",
       "paket": "Formule",
       "anlage": "Installation",
@@ -10402,7 +10402,8 @@
     "bericht": {
       "knopf": "Rapport mensuel PDF",
       "titel": "Rapport mensuel {{monat}}",
-      "untertitel": "Dimension Solaire, Muri et Bulle",
+      "untertitel": "{{firma}}, Muri et Bulle",
+      "untertitelHalora": "{{firma}}, Muri",
       "kennzahl": "Indicateur",
       "ziel": "Objectif",
       "fuss": "Créé le {{datum}} avec Halora Work",

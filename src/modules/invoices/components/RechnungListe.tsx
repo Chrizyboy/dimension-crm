@@ -99,7 +99,10 @@ export function RechnungListe({
           <Filterchips
             einzeln
             beschriftung={t('rechnungen.standort')}
-            optionen={(halora ? (['alle', 'muri'] as const) : (['alle', 'muri', 'bulle'] as const)).map((w) => ({
+            optionen={(halora && standort !== 'bulle'
+              ? (['alle', 'muri'] as const)
+              : (['alle', 'muri', 'bulle'] as const)
+            ).map((w) => ({
               wert: w,
               text: t(`rechnungen.standortwert.${w}`),
             }))}

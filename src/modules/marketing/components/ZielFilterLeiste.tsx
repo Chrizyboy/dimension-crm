@@ -6,6 +6,7 @@ import { Auswahl } from '@/components/ui/auswahl'
 import { Input } from '@/components/ui/input'
 import { Switch } from '@/components/ui/schalter'
 import { GRUPPEN, type Gruppe, type ZielFilter } from '../types'
+import { useMandat } from '@/stores/mandat'
 
 const ALLE = '_alle'
 
@@ -27,6 +28,8 @@ export function ZielFilterLeiste({
   kantone: Map<string, number>
 }) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora kein Bulle.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const setze = <K extends keyof ZielFilter>(k: K, w: ZielFilter[K]) => {
     onFilter({ ...filter, [k]: w })
   }
@@ -81,7 +84,7 @@ export function ZielFilterLeiste({
       >
         <div className="flex flex-wrap items-center gap-2">
           {wahl('sprache', ['de', 'fr'], 'marketing.sprache')}
-          {wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
+          {!halora && wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
           {wahl('kontakt', ['mail', 'post'], 'marketing.kontaktweg')}
           {wahl('anlage', ['ohne_batterie', 'ohne_wallbox', 'ohne_waermepumpe', 'alt', 'oel_gas'], 'marketing.anlage')}
           <label className="flex items-center gap-2 text-sm">

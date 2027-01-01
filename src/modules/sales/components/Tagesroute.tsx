@@ -206,7 +206,7 @@ export default function Tagesroute({ geschaefte, onOeffnen }: TagesrouteProps) {
                     ? [{ wert: 'heim', text: t('verkauf.route.zuhause') }]
                     : []),
                   { wert: 'muri', text: 'Muri' },
-                  ...(halora ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
+                  ...(halora && z !== 'bulle' ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
                   { wert: 'andere', text: t('verkauf.route.andere') },
                   { wert: 'keins', text: t('verkauf.route.keinZiel') },
                 ]}

@@ -151,7 +151,7 @@ export default function Nachfassen({ offerten, onOeffnen }: { offerten: Offerte[
                 onChange={(w) => {
                   setStandort(w[0] ?? 'alle')
                 }}
-                optionen={(halora ? ['alle', 'muri'] : ['alle', 'muri', 'bulle']).map((s) => ({
+                optionen={(halora && standort !== 'bulle' ? ['alle', 'muri'] : ['alle', 'muri', 'bulle']).map((s) => ({
                   wert: s,
                   text: t(`offerten.standort.${s}`),
                 }))}

@@ -40,7 +40,7 @@ export function StartWahl({ id, label, art, andere, personId, onArt, onAndere }:
           optionen={[
             ...(heim ? [{ wert: 'heim', text: t('verkauf.route.zuhause') }] : []),
             { wert: 'muri', text: 'Muri' },
-            ...(halora ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
+            ...(halora && art !== 'bulle' ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
             { wert: 'andere', text: t('verkauf.route.andere') },
           ]}
         />

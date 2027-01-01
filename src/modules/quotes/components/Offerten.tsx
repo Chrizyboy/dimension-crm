@@ -39,7 +39,7 @@ export default function Offerten({ ansicht, offerteId, leadId, onAdresse }: Offe
   const { t } = useTranslation()
   // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
   const halora = useMandat((z) => z.aktiv) === 'halora'
-  const reiter = halora ? OFFERT_REITER_V234.filter((a) => a !== 'bulle') : OFFERT_REITER_V234
+  const reiter = halora && ansicht !== 'bulle' ? OFFERT_REITER_V234.filter((a) => a !== 'bulle') : OFFERT_REITER_V234
   const offerten = useOfferten()
   const eingang = useEingang()
   const [suche, setSuche] = useState('')

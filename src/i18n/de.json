@@ -3024,8 +3024,8 @@
     },
     "druck": {
       "titel": "Preisliste",
-      "fussInkl": "Preise in CHF inkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. Dimension Solaire",
-      "fussExkl": "Preise in CHF exkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. Dimension Solaire"
+      "fussInkl": "Preise in CHF inkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. {{firma}}",
+      "fussExkl": "Preise in CHF exkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. {{firma}}"
     },
     "kalk": {
       "katalog": "Katalog",
@@ -5800,7 +5800,7 @@
       "proJahr": "pro Jahr inkl. MWST",
       "bedingungen": "Der Vertrag verlängert sich jeweils um ein Jahr, wenn er nicht drei Monate vor Ablauf schriftlich gekündigt wird. Material und Arbeiten ausserhalb der aufgeführten Leistungen werden nach Aufwand verrechnet.",
       "unterschriftKunde": "Ort, Datum, Unterschrift Kunde",
-      "unterschriftFirma": "Ort, Datum, Dimension Solaire",
+      "unterschriftFirma": "Ort, Datum, {{firma}}",
       "proJahrExkl": "pro Jahr exkl. MWST",
       "paket": "Paket",
       "anlage": "Anlage",
@@ -10402,7 +10402,8 @@
     "bericht": {
       "knopf": "Monatsbericht PDF",
       "titel": "Monatsbericht {{monat}}",
-      "untertitel": "Dimension Solaire, Muri und Bulle",
+      "untertitel": "{{firma}}, Muri und Bulle",
+      "untertitelHalora": "{{firma}}, Muri",
       "kennzahl": "Kennzahl",
       "ziel": "Ziel",
       "fuss": "Erstellt am {{datum}} mit Halora Work",

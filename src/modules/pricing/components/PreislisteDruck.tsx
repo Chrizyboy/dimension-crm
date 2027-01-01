@@ -83,7 +83,7 @@ export function PreislisteDruck({
         ))}
       </table>
       <footer style={{ marginTop: 14, fontSize: 8.5, color: '#555', borderTop: '1px solid #999', paddingTop: 4 }}>
-        {t(inkl ? 'preise.druck.fussInkl' : 'preise.druck.fussExkl', { satz })}
+        {t(inkl ? 'preise.druck.fussInkl' : 'preise.druck.fussExkl', { satz, firma: druckFirma().name })}
       </footer>
     </div>,
     document.body,

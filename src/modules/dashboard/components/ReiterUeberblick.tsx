@@ -15,6 +15,7 @@ import type { Fakt } from '../types'
 import { Legende, LinienDiagramm } from './Diagramme'
 import { BalkenZeile, Kpi } from './Kpi'
 import type { ReiterProps } from './reiterProps'
+import { useMandat } from '@/stores/mandat'
 
 /** Reiter «Überblick» (Startreiter der Geschäftsleitung): acht Kernzahlen, Verlauf, Auffälliges, Firmen, Woche. */
 export function Ueberblick(p: ReiterProps) {
@@ -268,7 +269,9 @@ function fuerText(w: Record<string, string | number>, t: (k: string) => string) 
 /** Karte «Muri und Bulle»: die wichtigsten Zahlen beider Firmen nebeneinander. */
 function Firmen(p: ReiterProps) {
   const { t } = useTranslation()
-  const zeilen = (['muri', 'bulle'] as const).map((s) => {
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora kein Bulle.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
+  const zeilen = (halora ? (['muri'] as const) : (['muri', 'bulle'] as const)).map((s) => {
     const f = p.fakten.filter((x) => x.standort === s)
     const a = von(f, 'angenommen')
     return {

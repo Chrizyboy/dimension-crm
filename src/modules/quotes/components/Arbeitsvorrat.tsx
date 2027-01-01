@@ -90,7 +90,10 @@ export default function Arbeitsvorrat({
         onChange={(w) => {
           setFilter((w[0] as Filter | undefined) ?? 'alle')
         }}
-        optionen={(halora ? (['alle', 'meine'] as const) : (['alle', 'meine', 'muri', 'bulle'] as const)).map((f) => ({
+        optionen={(halora && filter !== 'bulle'
+          ? (['alle', 'meine', 'muri'] as const)
+          : (['alle', 'meine', 'muri', 'bulle'] as const)
+        ).map((f) => ({
           wert: f,
           text: t(`offerten.vorrat.f_${f}`),
         }))}

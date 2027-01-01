@@ -127,11 +127,13 @@ export function VertragDruck({ vertrag: v, katalog }: { vertrag: Vertrag; katalo
         <p style={{ lineHeight: 1.5 }}>{t('wartung.druck.bedingungen')}</p>
       )}
       <div style={{ display: 'flex', gap: '20mm', marginTop: '16mm' }}>
-        {[t('wartung.druck.unterschriftKunde'), t('wartung.druck.unterschriftFirma')].map((u) => (
-          <p key={u} style={{ flex: 1, borderTop: '1px solid #10263f', paddingTop: '1.5mm', margin: 0 }}>
-            {u}
-          </p>
-        ))}
+        {[t('wartung.druck.unterschriftKunde'), t('wartung.druck.unterschriftFirma', { firma: druckFirma().name })].map(
+          (u) => (
+            <p key={u} style={{ flex: 1, borderTop: '1px solid #10263f', paddingTop: '1.5mm', margin: 0 }}>
+              {u}
+            </p>
+          ),
+        )}
       </div>
     </div>,
     document.body,
