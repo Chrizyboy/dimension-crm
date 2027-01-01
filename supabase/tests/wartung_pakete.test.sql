@@ -28,14 +28,16 @@ update public.wartungsvertraege set preis_netto_rappen = 62100 where notiz = 'wp
 select is((select tarif_netto_rappen from public.wartungsvertraege where notiz = 'wp-1'), 69000, 'Tarif bleibt neben dem Rabattpreis');
 
 -- Essentiel hat keine Inspektionen
+-- Beginn 300 Tage zurück statt eines festen Datums: Ein Beginn, der mehr als ein Jahr zurückliegt, wird abgelehnt
+-- (wartung.beginn_ungueltig), ein festes Datum liesse den Test darum eines Tages scheitern.
 insert into public.wartungsvertraege (kontakt_id, start_am, paket, anlage_kwp, notiz) values
-  ('00000000-0000-0000-0000-0000000036c1', '2026-01-01', 'essentiel', 9, 'wp-2');
+  ('00000000-0000-0000-0000-0000000036c1', current_date - 300, 'essentiel', 9, 'wp-2');
 select is((select naechste_wartung from public.wartungsvertraege where notiz = 'wp-2'), null, 'Essentiel: keine Inspektion');
 select is((select verrechnet_bis from public.wartungsvertraege where notiz = 'wp-2'),
-  (public.wartung_laeuft_bis('2026-01-01', 1, current_date) + 1 - interval '1 year')::date - 1,
+  (public.wartung_laeuft_bis(current_date - 300, 1, current_date) + 1 - interval '1 year')::date - 1,
   'Rückdatiert: erste Rechnung für das laufende Vertragsjahr, keine alten Jahre');
 select throws_ok($$ insert into public.wartungsvertraege (kontakt_id, start_am, paket) values
-  ('00000000-0000-0000-0000-0000000036c1', '2026-01-01', 'gold') $$, 'wartung.paket_unbekannt', 'Unbekanntes Paket abgelehnt');
+  ('00000000-0000-0000-0000-0000000036c1', current_date - 300, 'gold') $$, 'wartung.paket_unbekannt', 'Unbekanntes Paket abgelehnt');
 
 -- Laufzeit: 3 Jahre Mindestlaufzeit, danach jeweils 1 Jahr
 select is(public.wartung_laeuft_bis('2023-11-01', 3, '2026-11-02'), '2027-10-31'::date, 'Nach der Mindestlaufzeit +1 Jahr');
