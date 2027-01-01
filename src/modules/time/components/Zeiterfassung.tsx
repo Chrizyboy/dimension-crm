@@ -70,7 +70,7 @@ export default function Zeiterfassung({
             }}
           >
             <CalendarPlus />
-            {d?.leitung ? t('zeit.abwesenheit.erfassen') : t('zeit.abwesenheit.beantragen')}
+            {d?.aendern ? t('zeit.abwesenheit.erfassen') : t('zeit.abwesenheit.beantragen')}
           </Button>
         }
       />

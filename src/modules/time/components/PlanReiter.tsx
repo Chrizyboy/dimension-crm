@@ -10,18 +10,11 @@ import { cn } from '@/lib/utils'
 import { useAktion } from '../hooks/useAktion'
 import { usePlan } from '../hooks/useZeit'
 import { PLAN_FARBE, planFeld, planGruppen, planWoche, type PlanWahl } from '../lib/plan'
-import { heute, plusTage, wochenStart } from '../lib/zeit'
+import { heute, kalenderwoche, plusTage, wochenStart } from '../lib/zeit'
 import { planEinteilen, planEntfernen } from '../services/plan'
 import type { PlanPerson } from '../types'
 import { PlanZelle } from './PlanZelle'
 import { PlanWahlDialog } from './PlanWahlDialog'
-
-/** ISO-Kalenderwoche eines Montags (für «Woche 50»). */
-function kalenderwoche(montag: string): number {
-  const d = new Date(`${plusTage(montag, 3)}T12:00:00Z`)
-  const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4))
-  return 1 + Math.round((d.getTime() - jan4.getTime()) / 86_400_000 / 7 - ((jan4.getUTCDay() + 6) % 7) / 7 + 3 / 7)
-}
 
 /**
  * «Plan»: die Woche Mo–Fr fürs ganze Team, nach Standort. Projekte, Service, Büro/Lager, Abwesenheiten und

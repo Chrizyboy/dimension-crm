@@ -35,7 +35,7 @@ export function AbwesenheitListe({
   const feiertage = daten.feiertage.map((f) => f.tag)
   const liste = [...daten.abwesenheiten].sort((a, b) => b.von.localeCompare(a.von))
   const darf = (a: Abwesenheit) =>
-    !a.kurs && (daten.leitung || (a.person_id === daten.ich && (a.status !== 'bewilligt' || a.von > jetzt)))
+    !a.kurs && (daten.aendern || (a.person_id === daten.ich && (a.status !== 'bewilligt' || a.von > jetzt)))
 
   return (
     <section aria-labelledby="ab-liste" className="flex flex-col gap-2">

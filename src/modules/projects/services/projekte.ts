@@ -175,10 +175,13 @@ export async function schrittSetzen(
   if (error) throw error
 }
 
-/** In den Bau übernehmen, mit oder ohne Termin; gibt «ohne_termin», «geplant» oder «gebaut» zurück. */
+/**
+ * In den Bau übernehmen, mit oder ohne Termin; ein Termin in der Vergangenheit braucht `gebaut: true` (Altprojekt).
+ * Gibt «ohne_termin», «geplant» oder «gebaut» zurück.
+ */
 export async function bauPlanen(
   projektId: string,
-  p: { standort_id?: string; von?: string; bis?: string },
+  p: { standort_id?: string; von?: string; bis?: string; gebaut?: boolean },
 ): Promise<'ohne_termin' | 'geplant' | 'gebaut'> {
   const { data, error } = await db().rpc('projekt_bau_planen', { p_id: projektId, p })
   if (error) throw error
@@ -189,6 +192,14 @@ export async function bauPlanen(
 export async function bauZuruecknehmen(projektId: string): Promise<void> {
   const { error } = await db().rpc('projekt_bau_zuruecknehmen', { p_id: projektId })
   if (error) throw error
+}
+
+/** Feiertage am Standort des Projekts für die nächsten gut zwei Jahre (ISO-Tage), wie in der Zeiterfassung. */
+export async function ladeFeiertage(projektId: string, von: string): Promise<Set<string>> {
+  const bis = `${String(Number(von.slice(0, 4)) + 2)}${von.slice(4)}`
+  const { data, error } = await db().rpc('projekt_feiertage', { p_projekt: projektId, p_von: von, p_bis: bis })
+  if (error) throw error
+  return new Set((data as string[] | null) ?? [])
 }
 
 /** Den letzten Bau-Schritt rückgängig machen. */

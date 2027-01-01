@@ -42,29 +42,35 @@ export function kalenderwoche(d: Date): number {
   return 1 + Math.floor((x.getTime() - Date.UTC(x.getUTCFullYear(), 0, 1)) / TAG / 7)
 }
 
-const istWerktag = (d: Date) => d.getDay() !== 0 && d.getDay() !== 6
+/** Feiertage als ISO-Tage («2027-01-01»), z. B. aus `projekt_feiertage`; leer = nur Wochenende. */
+export type Feiertage = ReadonlySet<string>
+const KEINE: Feiertage = new Set()
 
-/** Werktage (Mo–Fr) von bis, beide mitgezählt. */
-export function werktage(von: string, bis: string): number {
+/** Mo–Fr und kein Feiertag (Prüfung 1.1.2027: Neujahr war «nächster Werktag»). */
+export const istWerktag = (d: Date, frei: Feiertage = KEINE) =>
+  d.getDay() !== 0 && d.getDay() !== 6 && !frei.has(alsIso(d))
+
+/** Werktage (Mo–Fr ohne Feiertage) von bis, beide mitgezählt. */
+export function werktage(von: string, bis: string, frei: Feiertage = KEINE): number {
   let n = 0
-  for (let d = alsDatum(von); d <= alsDatum(bis); d = plusTage(d, 1)) if (istWerktag(d)) n++
+  for (let d = alsDatum(von); d <= alsDatum(bis); d = plusTage(d, 1)) if (istWerktag(d, frei)) n++
   return n
 }
 
 /** Erster Werktag am oder nach dem Datum. */
-export function naechsterWerktag(d: Date): Date {
+export function naechsterWerktag(d: Date, frei: Feiertage = KEINE): Date {
   let x = d
-  while (!istWerktag(x)) x = plusTage(x, 1)
+  while (!istWerktag(x, frei)) x = plusTage(x, 1)
   return x
 }
 
 /** Ende eines Einsatzes, der am Datum beginnt und `n` Werktage dauert (mindestens einen). */
-export function endeNachWerktagen(von: string, n: number): string {
+export function endeNachWerktagen(von: string, n: number, frei: Feiertage = KEINE): string {
   let d = alsDatum(von)
   let rest = Math.max(1, Math.ceil(n || 1)) - 1
   while (rest > 0) {
     d = plusTage(d, 1)
-    if (istWerktag(d)) rest--
+    if (istWerktag(d, frei)) rest--
   }
   return alsIso(d)
 }

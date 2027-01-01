@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
+import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
@@ -30,7 +31,8 @@ import { meldeFehler } from '@/services/fehler'
 import { useAktion } from '../hooks/useAktion'
 import { useDarfMahnen, useRechnung } from '../hooks/useRechnungen'
 import { heuteZuerich, mahnbar, pdfZeigen } from '../lib/rechnung'
-import { anAbaninja, stellen, zahlungEntfernen } from '../services/rechnungen'
+import { fehlendeZahlangaben } from '../lib/zahlteil'
+import { anAbaninja } from '../services/rechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import type { RechnungVoll } from '../types'
 import { AngabenDialog, AusbuchenDialog, SperreDialog } from './AkteDialoge'
@@ -38,6 +40,7 @@ import { MahnenDialog } from './MahnenDialog'
 import { PositionenEditor } from './PositionenEditor'
 import { RechnungSenden } from './RechnungSenden'
 import { statusTon } from './status'
+import { StellenDialog } from './StellenDialog'
 import { StornoDialog } from './StornoDialog'
 import { Schritte, Verlauf } from './Verlauf'
 import { ZahlungDialog } from './ZahlungDialog'
@@ -51,6 +54,7 @@ type Fenster =
   | 'sperre'
   | 'zusage'
   | 'ausbuchen'
+  | 'stellen'
   | { mahnung: number; vorschau: RechnungVoll }
   | null
 
@@ -68,6 +72,8 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
   const darfMahnen = useDarfMahnen().data === true
   const [fenster, setFenster] = useState<Fenster>(null)
   const [pdfLaeuft, setPdfLaeuft] = useState(false)
+  // Ungespeicherte Positionen: «Stellen» stellte sonst still den alten Betrag (Prüfung 1.1.2027).
+  const [ungespeichert, setUngespeichert] = useState(false)
   const r = daten.data
   const zu = () => {
     setFenster(null)
@@ -86,6 +92,8 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
   }
 
   const gestellt = r && (r.status === 'gestellt' || r.status === 'teilbezahlt')
+  // Eigenes PDF nur mit Zahlangaben (IBAN für den QR-Zahlteil, MWST-Nummer); sonst über AbaNinja senden.
+  const zahlFehlt = r ? fehlendeZahlangaben(r.firma_daten, r.mwst_rappen) : []
   const fuss = r && (
     <>
       <Button variant="ghost" laedt={pdfLaeuft} onClick={() => void pdf()}>
@@ -106,21 +114,24 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
       {r.status === 'entwurf' && (
         <Button
           laedt={laeuft}
-          disabled={r.positionen.length === 0 || r.total_rappen === 0}
-          onClick={() => void aus(() => stellen(r.id), { de: 'Rechnung gestellt', fr: 'Facture émise' })}
+          disabled={r.positionen.length === 0 || r.total_rappen === 0 || ungespeichert}
+          title={ungespeichert ? t('rechnungen.akte.zuerstSpeichern') : undefined}
+          onClick={() => {
+            setFenster('stellen')
+          }}
         >
           <CheckCircle2 />
           {t('rechnungen.akte.stellen')}
         </Button>
       )}
-      <Menue>
-        <MenueAusloeser asChild>
-          <Button variant="ghost" aria-label={t('rechnungen.akte.mehr')}>
-            <MoreHorizontal />
-          </Button>
-        </MenueAusloeser>
-        <MenueInhalt align="end">
-          {r.status !== 'storniert' && (
+      {r.status !== 'storniert' && (
+        <Menue>
+          <MenueAusloeser asChild>
+            <Button variant="ghost" aria-label={t('rechnungen.akte.mehr')}>
+              <MoreHorizontal />
+            </Button>
+          </MenueAusloeser>
+          <MenueInhalt align="end">
             <MenueEintrag
               onSelect={() => {
                 setFenster('angaben')
@@ -129,40 +140,40 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
               <PencilLine />
               {t('rechnungen.akte.angabenAendern')}
             </MenueEintrag>
-          )}
-          {gestellt && (
-            <MenueEintrag
-              onSelect={() => {
-                setFenster('sperre')
-              }}
-            >
-              <PauseCircle />
-              {t('rechnungen.akte.mahnsperre')}
-            </MenueEintrag>
-          )}
-          {gestellt && (
-            <MenueEintrag
-              onSelect={() => {
-                setFenster('zusage')
-              }}
-            >
-              <Handshake />
-              {t('rechnungen.akte.zusage')}
-            </MenueEintrag>
-          )}
-          {gestellt && r.offen_rappen > 0 && (
-            <MenueEintrag
-              onSelect={() => {
-                setFenster('ausbuchen')
-              }}
-            >
-              <CircleSlash />
-              {t('rechnungen.akte.ausbuchen')}
-            </MenueEintrag>
-          )}
-        </MenueInhalt>
-      </Menue>
-      {gestellt && darfMahnen && mahnbar(r, heuteZuerich()) && (
+            {gestellt && (
+              <MenueEintrag
+                onSelect={() => {
+                  setFenster('sperre')
+                }}
+              >
+                <PauseCircle />
+                {t('rechnungen.akte.mahnsperre')}
+              </MenueEintrag>
+            )}
+            {gestellt && (
+              <MenueEintrag
+                onSelect={() => {
+                  setFenster('zusage')
+                }}
+              >
+                <Handshake />
+                {t('rechnungen.akte.zusage')}
+              </MenueEintrag>
+            )}
+            {gestellt && r.offen_rappen > 0 && (
+              <MenueEintrag
+                onSelect={() => {
+                  setFenster('ausbuchen')
+                }}
+              >
+                <CircleSlash />
+                {t('rechnungen.akte.ausbuchen')}
+              </MenueEintrag>
+            )}
+          </MenueInhalt>
+        </Menue>
+      )}
+      {gestellt && darfMahnen && mahnbar(r, heuteZuerich(), einstellungen.mahnfrist_tage) && (
         <Button
           variant="secondary"
           onClick={() => {
@@ -191,6 +202,9 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
       {gestellt && (
         <Button
           variant="secondary"
+          disabled={zahlFehlt.length > 0}
+          title={zahlFehlt.length > 0 ? t('rechnungen.senden.ohneZahlteil') : undefined}
+          aria-describedby={zahlFehlt.length > 0 ? 'rechnung-ohne-zahlteil' : undefined}
           onClick={() => {
             setFenster('senden')
           }}
@@ -245,6 +259,11 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
             </div>
             <Schritte r={r} />
             <Hinweise r={r} />
+            {gestellt && zahlFehlt.length > 0 && (
+              <p id="rechnung-ohne-zahlteil" className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
+                {t('rechnungen.senden.ohneZahlteil')}
+              </p>
+            )}
             {r.status === 'entwurf' && (
               <p className={`mb-3 rounded-md p-3 text-sm ${r.visum.am ? 'bg-ok-soft' : 'bg-muted'}`}>
                 {r.visum.am
@@ -307,13 +326,22 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
               titel={t('rechnungen.akte.positionen')}
               zusatz={formatChf(r.total_rappen, { mitWaehrung: true })}
             >
-              <PositionenEditor key={`${JSON.stringify(r.positionen)}${String(r.inkl_mwst)}`} rechnung={r} />
+              <PositionenEditor
+                key={`${JSON.stringify(r.positionen)}${String(r.inkl_mwst)}`}
+                rechnung={r}
+                onGeaendert={setUngespeichert}
+              />
             </AkteAbschnitt>
             {r.status !== 'entwurf' && (
               <AkteAbschnitt
                 titel={t('rechnungen.akte.zahlungen')}
                 zusatz={`${formatChf(r.bezahlt_rappen)} / ${formatChf(r.total_rappen)}`}
               >
+                {r.offen_rappen < 0 && (
+                  <p className="bg-warn-soft text-warn mb-2 rounded-md px-3 py-2 text-sm">
+                    {t('rechnungen.akte.ueberzahlt', { betrag: formatChf(-r.offen_rappen, { mitWaehrung: true }) })}
+                  </p>
+                )}
                 {r.zahlungen.length === 0 ? (
                   <p className="text-muted-foreground text-sm">{t('rechnungen.akte.keineZahlung')}</p>
                 ) : (
@@ -330,14 +358,17 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
                         <span className="flex items-center gap-1">
                           <span className="zahlen">{formatChf(z.betrag_rappen)}</span>
                           {z.quelle === 'hand' && (
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label={t('rechnungen.akte.zahlungEntfernen')}
-                              onClick={() => void aus(() => zahlungEntfernen(z.id))}
-                            >
-                              <Trash2 />
-                            </Button>
+                            // Mit Rückfrage und 10 s «Rückgängig»; Entfernen steht im Verlauf der Rechnung.
+                            <InPapierkorbKnopf
+                              nurSymbol
+                              tabelle="rechnung_zahlungen"
+                              id={z.id}
+                              knopfText={t('rechnungen.akte.zahlungEntfernen')}
+                              name={t('rechnungen.akte.zahlungName', {
+                                betrag: formatChf(z.betrag_rappen, { mitWaehrung: true }),
+                                datum: formatDatum(z.datum),
+                              })}
+                            />
                           )}
                         </span>
                       </li>
@@ -350,6 +381,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
           </div>
         )}
         {r && fenster === 'zahlung' && <ZahlungDialog rechnung={r} onSchliessen={zu} />}
+        {r && fenster === 'stellen' && <StellenDialog rechnung={r} onSchliessen={zu} />}
         {r && fenster === 'storno' && (
           <StornoDialog rechnung={r} onSchliessen={zu} onFertig={r.status === 'entwurf' ? onSchliessen : zu} />
         )}

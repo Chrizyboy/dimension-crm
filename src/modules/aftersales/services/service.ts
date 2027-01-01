@@ -272,6 +272,13 @@ export async function anlageSpeichern(
 }
 
 /** Aktive Personen für «zuständig». */
+/** Wer für die Zuteilung eines Falls zur Wahl steht: nur Personen, die Aftersales öffnen können (Chris 1.1.2027). */
+export async function ladeZuteilbare(): Promise<Person[]> {
+  const { data, error } = await db().rpc('service_personen')
+  if (error) throw error
+  return data
+}
+
 export async function ladePersonen(): Promise<Person[]> {
   const { data, error } = await db()
     .from('personen')

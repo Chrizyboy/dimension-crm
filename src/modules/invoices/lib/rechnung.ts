@@ -21,11 +21,20 @@ export function summen(
 
 export { zeilenBetrag } from '@/lib/rechnung'
 
-/** Darf gemahnt werden? (gestellt oder teilbezahlt, fällig vorbei, noch nicht Stufe 3) */
-export function mahnbar(r: Pick<Rechnung, 'status' | 'faellig_am' | 'mahnstufe'>, heute: string): boolean {
-  return (
-    (r.status === 'gestellt' || r.status === 'teilbezahlt') && !!r.faellig_am && r.faellig_am < heute && r.mahnstufe < 3
-  )
+/**
+ * Darf gemahnt werden? Gestellt oder teilbezahlt, fällig vorbei, noch nicht Stufe 3, und die Frist der letzten
+ * Stufe ist abgelaufen: nach der Erinnerung `fristTage`, nach einer Mahnung deren Mahnfrist. Sonst liessen sich
+ * Rechnung, Erinnerung und 1. Mahnung am selben Tag schicken (Prüfung 1.1.2027).
+ */
+export function mahnbar(
+  r: Pick<Rechnung, 'status' | 'faellig_am' | 'mahnstufe'> & Partial<Pick<Rechnung, 'mahnfrist' | 'erinnert_am'>>,
+  heute: string,
+  fristTage = 10,
+): boolean {
+  if (!(r.status === 'gestellt' || r.status === 'teilbezahlt') || !r.faellig_am || r.faellig_am >= heute) return false
+  if (r.mahnstufe >= 3) return false
+  if (r.mahnstufe > 0) return !r.mahnfrist || r.mahnfrist < heute
+  return !r.erinnert_am || plusTage(r.erinnert_am, fristTage) < heute
 }
 
 /** Heutiges Datum in Zürich als JJJJ-MM-TT. */

@@ -24,7 +24,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 75 kWc d’entrepri
 ### Pourquoi et comment : la fiche de vente
 
 1. Chaque dossier montre en haut **Pourquoi et comment** : l’installation adaptée à la consommation, ce que le client économise par an, le mandat pour nous et un feu (**Convient**, **À clarifier**, **Ne convient pas ainsi**).
-2. En dessous, l’évaluation de trois côtés : **Client** (économie, toit), **Youdera** (30 kWc à 4 MWc, au moins 70 % d’autoconsommation, le propriétaire utilise lui-même l’électricité, solvabilité), **Dimension** (toit encore libre, trajet, mandat).
+2. En dessous, l’évaluation de trois côtés : **Client** (économie, toit), **Youdera** (30 kWc à 4 MWc, au moins 70 % d’autoconsommation, le propriétaire utilise lui-même l’électricité, solvabilité), **Nous** (toit encore libre, trajet, mandat).
 3. **Comment procéder** : pourquoi ce bâtiment, qui contacter, première phrase (avec **Copier**), arguments et réponses aux objections.
 4. **Ouvrir le registre foncier** : consultation du canton ; copier et coller parcelle et EGRID.
 5. Dès que la facture d’électricité est là, saisir la consommation dans le **calculateur** : le feu et les chiffres utilisent alors les vraies valeurs.
@@ -41,7 +41,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 75 kWc d’entrepri
 ### Analyse de potentiel au client
 
 1. Saisir ses propres valeurs dans le calculateur (consommation, prix de l’électricité, prix), en gris les propositions.
-2. **Analyse de potentiel** : PDF dans la langue du client, ne nomme que Dimension Solaire. **Voir le PDF**, puis **Envoyer**.
+2. **Analyse de potentiel** : PDF dans la langue du client, ne nomme que notre entreprise (dans le mandat Halora, Halora Energie AG). **Voir le PDF**, puis **Envoyer**.
 
 ### Visite sur place
 
@@ -80,11 +80,11 @@ Un aimant pour les grands mandats PV : trouve des toits dès 75 kWc d’entrepri
 - L’IA recherche en arrière-plan propriétaire, interlocuteur et étapes.
 - La cloche signale une fois et de manière groupée les nouveaux résultats forts (« 3 nouveaux grands projets »), seulement chez les personnes qui reprennent et la personne responsable. La carte sur Ma journée n’apparaît que chez elles, seulement s’il y a quelque chose à faire, et se trouve tout en bas.
 - Quand un projet revient de « Plus tard », la cloche sonne chez la personne qui a choisi « Plus tard » (« Grand projet de retour », avec son motif). S’il est entre-temps exclu, il revient sans bruit.
-- Dans le mandat Halora, chaque projet repris a une prochaine étape avec date : à la reprise et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable (une seule cloche : « 2 grands projets t’attendent ») et le projet figure sur sa Ma journée sous **À faire aujourd’hui**.
+- Dans le mandat Halora, chaque projet repris a une prochaine étape avec date : à la reprise et à chaque changement d’étape, Halora Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable (une seule cloche : « 2 grands projets t’attendent ») et le projet figure sur sa Ma journée sous **À faire aujourd’hui**.
 - Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant. S’il a déjà un lead, elle y va. Sinon le lead de la demande est créé et rattaché au grand projet ; s’il est déjà en cours, le lead va à la personne responsable, la cloche sonne et la prochaine étape s’appelle « Répondre à la demande du site web ». Un grand projet exclu (commune, trop petit) ne reprend jamais de demande.
 - Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui reprennent. À la reprise, le lead de la demande reste lié.
 - Une affaire est toujours chez une seule personne : le grand projet et le lead lié ont la même personne responsable. Si tu la changes dans le grand projet, le lead suit, et inversement. Si le lead va à la corbeille, il n’est plus lié au grand projet ; si tu le restaures, il est de nouveau lié. Si quelqu’un fait une demande pour un projet que personne n’a encore repris, la demande reste chez la personne de la vente, et le grand projet va chez elle.
-- Après l’envoi du dossier, Dimension Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
+- Après l’envoi du dossier, Halora Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
 
 ## Questions fréquentes {#fragen}
 
@@ -117,11 +117,12 @@ Youdera finance et possède l’installation, nous la construisons et l’entret
 - 01.01.2027: Désormais dès 75 kWc au lieu de 150, mais une forte consommation est obligatoire (moins de 100'000 kWh par an : pas de résultat). La carte indique si la consommation vient de la facture ou est estimée.
 - 01.01.2027: Les grands projets sont un aimant pour les grands mandats PV : points seulement pour le PV (taille dès 75 kWc avec forte consommation, autoconsommation, qui décide, pourquoi maintenant, proximité), communes et chauffages seuls sont écartés. **Reprendre** ne crée plus de lead, seulement **Transmettre à la vente**. Onglets **Cette semaine**, **En cours**, **Plus tard** ; cartes avec mandat en CHF et raisons en mots ; cloche groupée ; Ma journée seulement si tu as quelque chose à faire.
 
+- 01.01.2027 : Dans le mandat Halora, l'e-mail du dossier, l'analyse de potentiel et le dossier portent le nom et le logo de **Halora Energie AG**.
 - 29.12.2026: Les demandes de halora.ch par « Kauf prüfen » et « Contracting prüfen » apparaissent d’elles-mêmes comme grand projet « à examiner » dans le mandat Halora.
 - 29.12.2026: Dans le mandat Halora, un grand projet est un seul dossier de l’approbation au contrat : prochaine étape avec date obligatoire, **À faire aujourd’hui** sur Ma journée, demandes du site web de la même entreprise rattachées au projet existant, rappel pour Youdera, dossier seulement avec l’accord du client. La puissance indique d’où vient le chiffre (« dimensionné sur la consommation »). Dans le mandat Dimension, rien ne change.
 - 27.11.2026: Les grands projets n’ont plus d’entrée propre : ouvrir **Appels d’offres**, puis **Grands projets** en haut.
 - 19.11.2026: « À décider » affiche une erreur de chargement comme erreur avec « Réessayer » au lieu de « Rien à vérifier ».
-- 19.11.2026: **Pourquoi et comment** dans chaque dossier : évaluation Youdera avec feu (client, Youdera, Dimension), installation adaptée à la consommation, économie, fiche de vente et lien vers le registre foncier. Les toits avec PV existant sont écartés.
+- 19.11.2026: **Pourquoi et comment** dans chaque dossier : évaluation Youdera avec feu (client, Youdera, Nous), installation adaptée à la consommation, économie, fiche de vente et lien vers le registre foncier. Les toits avec PV existant sont écartés.
 - 04.11.2026: La fiche n’affiche les champs vides qu’après **+ autres informations** ; les champs remplis restent visibles.
 - 03.11.2026: «Mettre à la corbeille» pour les grands projets (dossier et page), avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).
 - 03.11.2026: Analyse de potentiel, dossier à Youdera et visite sur le portable.

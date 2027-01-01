@@ -49,6 +49,12 @@ describe('Mahnen', () => {
     expect(mahnbar({ ...r, mahnstufe: 3 }, '2026-10-22')).toBe(false)
     expect(mahnbar({ ...r, status: 'bezahlt' }, '2026-10-22')).toBe(false)
   })
+  it('nächste Stufe erst nach Ablauf der Frist', () => {
+    expect(mahnbar({ ...r, erinnert_am: '2026-10-20' }, '2026-10-22')).toBe(false)
+    expect(mahnbar({ ...r, erinnert_am: '2026-10-05' }, '2026-10-22')).toBe(true)
+    expect(mahnbar({ ...r, mahnstufe: 1, mahnfrist: '2026-10-30' }, '2026-10-22')).toBe(false)
+    expect(mahnbar({ ...r, mahnstufe: 1, mahnfrist: '2026-10-21' }, '2026-10-22')).toBe(true)
+  })
   it('Tage zählen über das Monatsende', () => {
     expect(plusTage('2026-10-25', 10)).toBe('2026-11-04')
   })

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, montage
 ---
 
@@ -16,7 +16,7 @@ La page d’accueil de tous. À l’ouverture, elle montre ce qui est prévu auj
 
 ### Commencer la journée
 
-1. Ouvrir Dimension Work. Ma journée est toujours la première page (aussi avec **G** puis **T**).
+1. Ouvrir Halora Work. Ma journée est toujours la première page (aussi avec **G** puis **T**).
 2. En haut, le nombre de points du jour. Ce qui est en retard est en rouge.
 3. Traiter carte par carte : un clic sur une ligne ouvre l’enregistrement (lead, offre, projet, cas).
 4. Revenir avec la touche retour ou **G** puis **T**.
@@ -107,6 +107,7 @@ Oui, les cartes sont les unes sous les autres. Les numéros de téléphone se to
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Ma journée n’affiche que les cartes des domaines que tu peux voir ; la météo ne renvoie au projet qu’avec l’accès. Le **Résumé par e-mail à moi-même** part toujours à ta propre adresse.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Ma journée** et **Frais**. Les tâches s’ouvrent avec le bouton **Tâche** sur Ma journée.
 - 27.11.2026 : Structure comme V234 : toutes les cartes dans une seule grille sans intertitre, les listes vides apparaissent cochées dans la carte **Rien en attente**. Boutons en haut **Tâche**, **Tableau de bord**, **Envoyer par e-mail**. La version se trouve sous Paramètres.
 - 27.11.2026 : Les cartes vides (rendez-vous, tâches, ma semaine, équipe et exploitation) n’apparaissent plus.

@@ -23,6 +23,8 @@ const OFFERTE_FERTIG = new Set(['angenommen', 'verloren', 'archiviert'])
  */
 export function GeschaefteBox({ akte }: { akte: Kundenakte }) {
   const { t } = useTranslation()
+  // Interessen als Text der Auswahlliste, nie der Schlüssel («pv, batterie»; Prüfung 01.01.2027).
+  const interessen = useAuswahl('interesse')
   const [alle, setAlle] = useState(false)
   const stufe = useAuswahl('verkaufsstufe')
   const ostatus = useAuswahl('offertstatus')
@@ -93,7 +95,9 @@ export function GeschaefteBox({ akte }: { akte: Kundenakte }) {
           href={`#/sales?lead=${v.id}`}
           status={marke(stufe, v.stufe)}
         >
-          {[v.interesse.join(', '), v.zustaendig, datumOderLeer(v.eingang_am)].filter(Boolean).join(' · ')}
+          {[v.interesse.map(interessen.text).join(', '), v.zustaendig, datumOderLeer(v.eingang_am)]
+            .filter(Boolean)
+            .join(' · ')}
         </Posten>
       ),
     })),

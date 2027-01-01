@@ -1,4 +1,5 @@
-import { Eye, Trash2 } from 'lucide-react'
+import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
+import { Eye } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -10,8 +11,8 @@ import { formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { heute, plusTage, stundenText, zeitpunkt, zuerich } from '../lib/zeit'
-import { zeitSchema } from '../schema'
-import { zeitEntfernen, zeitSpeichern } from '../services/zeit'
+import { zeitSchemaFuer } from '../schema'
+import { zeitSpeichern } from '../services/zeit'
 import type { Posten, Zeit } from '../types'
 
 const PAUSEN = [0, 15, 30, 45, 60] as const
@@ -48,7 +49,14 @@ export function ZeitDialog({
     intern: zeit?.intern ?? (posten.some((p) => p.schluessel === 'buero') ? 'buero' : (posten[0]?.schluessel ?? '')),
     notiz: zeit?.notiz ?? '',
   })
-  const pruefung = zeitSchema.safeParse(w)
+  // Uhrzeit beim Öffnen reicht für «nicht in der Zukunft»; die Datenbank prüft beim Speichern genau.
+  const [uhrJetzt] = useState(() => zuerich(new Date()).zeit)
+  const startGeaendert =
+    !zeit ||
+    zuerich(zeit.start).datum !== w.tag ||
+    zuerich(zeit.start).zeit !== w.von ||
+    (zeit.stopp ? zuerich(zeit.stopp).zeit : '') !== w.bis
+  const pruefung = zeitSchemaFuer(jetzt, startGeaendert ? uhrJetzt : null).safeParse(w)
   const fehler = pruefung.success
     ? {}
     : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
@@ -79,12 +87,6 @@ export function ZeitDialog({
     if (ok) onSchliessen()
   }
 
-  async function entfernen() {
-    if (!zeit) return
-    const ok = await aus(() => zeitEntfernen(zeit.id), { de: 'In den Papierkorb gelegt', fr: 'Mis à la corbeille' })
-    if (ok) onSchliessen()
-  }
-
   const uhr = (f: 'von' | 'bis') => (
     <Feld id={`zd-${f}`} label={t(`zeit.feld.${f}`)} {...(fehler[f] ? { fehler: fehler[f] } : {})}>
       <Input
@@ -111,10 +113,14 @@ export function ZeitDialog({
         fuss={
           <>
             {zeit && (
-              <Button variant="ghost" className="mr-auto" onClick={() => void entfernen()} disabled={laeuft}>
-                <Trash2 />
-                {t('zeit.entfernen')}
-              </Button>
+              // Mit Rückfrage und «Rückgängig» wie überall (Prüfung 1.1.2027, TEAM-25).
+              <InPapierkorbKnopf
+                tabelle="zeiten"
+                id={zeit.id}
+                name={formatDatum(zuerich(zeit.start).datum)}
+                onFertig={onSchliessen}
+                className="mr-auto"
+              />
             )}
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
@@ -152,6 +158,11 @@ export function ZeitDialog({
                 }}
               />
             </div>
+            {fehler['tag'] && (
+              <p role="alert" className="text-bad text-xs">
+                {fehler['tag']}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -170,6 +181,11 @@ export function ZeitDialog({
               }}
               optionen={PAUSEN.map((m) => ({ wert: String(m), text: t('zeit.dialog.minuten', { min: m }) }))}
             />
+            {fehler['pause_min'] && (
+              <p role="alert" className="text-bad text-xs">
+                {fehler['pause_min']}
+              </p>
+            )}
           </div>
 
           {posten.length > 1 && (

@@ -36,7 +36,7 @@ export function Logo({ className, variante = 'auto', kurz = false }: LogoProps) 
   return (
     <span
       role="img"
-      aria-label={`Dimension Work – Dimension Solaire, ${ALT[sprache]}`}
+      aria-label={`Halora Work – Dimension Solaire, ${ALT[sprache]}`}
       className={cn('inline-flex items-center', className)}
     >
       {variante === 'aufDunkel' ? (
@@ -85,5 +85,5 @@ export function Signet({ className }: { className?: string | undefined }) {
     // Dasselbe Symbol wie die App in Taskleiste, Tab und Handy (Chris 18.12.2026).
     return <img src={HALORA_SYMBOL} alt="Halora Work" className={className} />
   }
-  return <img src={SIGNET} alt="Dimension Work" className={className} />
+  return <img src={SIGNET} alt="Halora Work" className={className} />
 }

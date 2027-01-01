@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2027-01-01
 rollen: innendienst, verkauf, buchhaltung, geschaeftsleitung
 ---
 
@@ -18,16 +18,16 @@ Wartungsverträge nach den drei Paketen der Website: **Essentiel**, **Comfort** 
 ### Einen neuen Vertrag erfassen
 
 1. **Neuer Vertrag**, Kunde wählen.
-2. Anlage wählen: Leistung, Speicher, Inbetriebnahme und Wechselrichter werden aus der bestehenden Anlage übernommen. Ohne Anlage in Dimension Work: **Von Hand erfassen**. Nicht von uns gebaut: **Fremdanlage** ankreuzen.
+2. Anlage wählen: Leistung, Speicher, Inbetriebnahme und Wechselrichter werden aus der bestehenden Anlage übernommen. Ohne Anlage in Halora Work: **Von Hand erfassen**. Nicht von uns gebaut: **Fremdanlage** ankreuzen.
 3. **Paket** wählen. Der Preis pro Jahr exkl. MWST kommt als Tarif nach kWp-Stufe. Ein tieferer Preis ist möglich und wird als **Rabatt** angezeigt.
 4. Bei Fremdanlagen und Anlagen ab 2 Jahren erscheint **Bestandsaufnahme nötig**: **Verrechnen** oder **Erlassen**.
-5. **Vertragsbeginn** und **Sprache des Vertrags** setzen, **Speichern**. Nummer (W001 …), Rhythmus und erste Inspektion setzt Dimension Work.
+5. **Vertragsbeginn** und **Sprache des Vertrags** setzen, **Speichern**. Nummer (W001 …), Rhythmus und erste Inspektion setzt Halora Work.
 6. In der Akte **Vertrag als PDF**, ausdrucken oder per Mail schicken und unterschreiben lassen.
 
 ### Eine Inspektion eintragen
 
 1. Vertrag öffnen, **Wartung erledigt**.
-2. **Durchgeführt am** und kurz, was gemacht wurde. Die nächste Inspektion rechnet Dimension Work aus dem Paket.
+2. **Durchgeführt am** und kurz, was gemacht wurde. Die nächste Inspektion rechnet Halora Work aus dem Paket.
 
 ### Eine Inspektion planen
 
@@ -45,7 +45,7 @@ Wartungsverträge nach den drei Paketen der Website: **Essentiel**, **Comfort** 
 ### Eine Kündigung erfassen
 
 1. Vertrag öffnen, **Kündigung erfassen**, Datum des Eingangs eintragen.
-2. Dimension Work zeigt, wann der Vertrag endet (Ende des laufenden Vertragsjahrs). Bis dahin läuft er normal.
+2. Halora Work zeigt, wann der Vertrag endet (Ende des laufenden Vertragsjahrs). Bis dahin läuft er normal.
 3. Irrtum oder Kunde bleibt doch: **Kündigung zurücknehmen**.
 
 ### Eine Jahresrechnung von Hand erstellen
@@ -58,12 +58,12 @@ Wartungsverträge nach den drei Paketen der Website: **Essentiel**, **Comfort** 
 - **Aktiv**: läuft, Inspektionen und Rechnungen kommen.
 - **Kündbar in 90 Tagen**: die Kündigungsfrist (3 Monate vor Ablauf) naht.
 - **Gekündigt**: läuft bis **Endet am** aus.
-- **Beendet**: nach dem Ende, setzt Dimension Work selbst.
+- **Beendet**: nach dem Ende, setzt Halora Work selbst.
 
 ## Läuft automatisch {#automatisch}
 
-- 30 Tage vor jedem Vertragsjahr legt Dimension Work die Jahresrechnung als Entwurf an. «verrechnet bis» verhindert doppelte Rechnungen.
-- 14 Tage vor einem geplanten Termin legt Dimension Work die Ankündigung an den Kunden in den Ausgangskorb (wartet auf Freigabe). Nach «Wartung erledigt» ist der Termin wieder leer.
+- 30 Tage vor jedem Vertragsjahr legt Halora Work die Jahresrechnung als Entwurf an. «verrechnet bis» verhindert doppelte Rechnungen.
+- 14 Tage vor einem geplanten Termin legt Halora Work die Ankündigung an den Kunden in den Ausgangskorb (wartet auf Freigabe). Nach «Wartung erledigt» ist der Termin wieder leer.
 - Fällige Wartungen der nächsten 30 Tage stehen auf [Mein Tag](kapitel:today).
 - Nach Ablauf der Mindestlaufzeit (3 Jahre) verlängert sich der Vertrag um je 1 Jahr.
 
@@ -89,6 +89,7 @@ Nur Verträge mit Paket bekommen sie automatisch. Bei älteren Verträgen **Jahr
 
 ## Neu {#neu}
 
+- 01.01.2027: Ein Vertragsbeginn vor 2000, mehr als zwei Jahre voraus oder (bei neuen Verträgen) mehr als ein Jahr zurück wird abgewiesen. Die MWST steht auf den Rappen genau, der Preis inkl. MWST auf 5 Rappen gerundet; die Differenz zeigt die Zeile **Rundung**.
 - 09.12.2026: Oben im Vertrag steht die Kette **Kunde › … › Projekt › Wartung**, jeder Teil öffnet seine Akte. Die Zahlen oben zeigen nur, was nicht 0 ist.
 - 03.12.2026: Wie im alten CRM ohne Reiter: die Liste der Wartungsverträge. **Inspektionen** öffnet der Knopf oben.
 - 20.11.2026: Die Kacheln oben zeigen, welcher Filter gewählt ist (umrandet); der Jahreswert ist nur eine Zahl, kein Knopf.

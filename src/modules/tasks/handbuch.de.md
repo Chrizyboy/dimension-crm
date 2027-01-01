@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -51,6 +51,7 @@ Die Regeln stellt die Administration im Kapitel [Automationen](kapitel:automatio
 
 ## Neu {#neu}
 
+- 01.01.2027: Nach dem Abhaken in der Liste gibt es **Rückgängig** (nicht bei Aufgaben mit Wiederholung).
 - 03.12.2026: Aufgaben haben keinen eigenen Reiter mehr (wie im alten CRM): auf **Mein Tag** den Knopf **Aufgabe** benutzen.
 - 27.11.2026: Aufgaben haben keinen eigenen Eintrag mehr: **Mein Tag** öffnen, oben **Aufgaben** wählen, wie im alten CRM.
 - 27.11.2026: Wie im alten CRM: Wiederholung, Teilschritte, Kommentare und die Sicht **Team** sind ausgeblendet.

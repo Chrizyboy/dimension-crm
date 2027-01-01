@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { formatTelefon } from '@/lib/format'
 
 /**
  * Prüfregeln (Zod) für Formulare und Daten des Moduls «Einstellungen».
@@ -24,12 +25,20 @@ export type EinladungEingabe = z.infer<typeof einladungSchema>
  * Felder aus «Mein Konto», wie in der Vorlage (V181). Alle freiwillig. Privatadresse, Notfallkontakt und Pensum
  * stehen seit 33A in der Personal-Akte (nur die Person und die Administration sehen sie).
  */
+/** Freiwillige Telefonnummer: leer erlaubt, sonst nur Ziffern/Zeichen einer Nummer und mindestens 9 Ziffern; gespeichert wie «+41 76 123 45 67». */
+const telefonFrei = z
+  .string()
+  .trim()
+  .max(30)
+  .refine((v) => v === '' || (/^[\d\s+()/.-]+$/.test(v) && v.replace(/\D/g, '').length >= 9), 'pruefung.telefon')
+  .transform((v) => (v === '' ? v : formatTelefon(v)))
+
 export const kontoSchema = z.object({
   position: z.string().trim().max(80),
   funktion: z.string().trim().max(120),
   tage: z.string().trim().max(80),
-  direkt: z.string().trim().max(30),
-  mobil: z.string().trim().max(30),
+  direkt: telefonFrei,
+  mobil: telefonFrei,
   sprachen: z.string().trim().max(80),
   routeStart: z.string().trim().max(160),
 })

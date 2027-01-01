@@ -17,7 +17,7 @@ import { AusgangHeute, meta as ausgangMeta } from '@/modules/outbox'
 import { EinkaufHeute, meta as einkaufMeta } from '@/modules/purchasing'
 import { SpesenHeute, meta as spesenMeta } from '@/modules/expenses'
 import { FinanzenHeute, meta as finanzenMeta } from '@/modules/finance'
-import { VisumHeute, meta as rechnungenMeta } from '@/modules/invoices'
+import { VisumHeute } from '@/modules/invoices'
 import { TeamHeute, meta as teamMeta } from '@/modules/staff'
 import { AusschreibungenHeute, meta as ausschreibungenMeta } from '@/modules/tenders'
 import { KiBriefing } from '@/modules/ai'
@@ -47,7 +47,8 @@ const LISTE_MODUL: Partial<Record<TagListeName, ModulMeta>> = {
   neue_leads: verkaufMeta,
   wiedervorlagen: verkaufMeta,
   fristen: projekteMeta,
-  zahlungen: rechnungenMeta,
+  // Die Karte führt in die Finanzen (Liquidität) und zeigt Beträge: nur wer die Finanzen öffnen darf.
+  zahlungen: finanzenMeta,
   service: serviceMeta,
   kontrollen: serviceMeta,
 }
@@ -141,7 +142,7 @@ export function Startseite() {
           )
         }
         listeErlaubt={(l) => {
-          // Leere Listen unter «Nichts offen» nur aus Bereichen, die die Person hat (wie V234 nach Register).
+          // Karten und leere Listen unter «Nichts offen» nur aus Bereichen, die die Person hat (wie V234 nach Register).
           const modul = LISTE_MODUL[l]
           return !modul || darfModul(modul, ich)
         }}

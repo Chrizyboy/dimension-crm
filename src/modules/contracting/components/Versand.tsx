@@ -18,7 +18,7 @@ function kundenMail(g: Grossprojekt): string {
 }
 
 /**
- * Potenzialanalyse für den Kunden: PDF in seiner Sprache (nur Dimension Solaire genannt), mit Mail an wer entscheidet.
+ * Potenzialanalyse für den Kunden: PDF in seiner Sprache (nur die eigene Firma des Mandats genannt), mit Mail an wer entscheidet.
  * Nach dem Senden steht es im Verlauf.
  */
 export function PotenzialSenden({ g }: { g: Grossprojekt }) {

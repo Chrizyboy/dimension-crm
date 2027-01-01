@@ -8,6 +8,7 @@ import { heuteIso, summe } from '../lib/geschaeft'
 import { tagVon } from '../lib/stopps'
 import type { Geschaeft } from '../types'
 import { Karte, type KartenPunkt } from './Karte'
+import { useMandat } from '@/stores/mandat'
 
 const PIPE = ['lead_neu', 'lead_offen', 'lead_spaeter'] as const
 const OHNE = '_ohne'
@@ -40,6 +41,8 @@ export default function Regionen({
   onOeffnen: (id: string) => void
 }) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora kein Bulle.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const regionen = useRegionen()
   const staende = useAuswahl('kundenstand')
   const vierzehn = useMemo(() => tage(14), [])
@@ -71,7 +74,9 @@ export default function Regionen({
   }, [geschaefte])
   const kennzahlen = [
     { id: 'neueOfferten', liste: geschaefte.filter((g) => g.stand === 'offerte' || g.stand === 'pruefung') },
-    { id: 'offertenBulle', liste: geschaefte.filter((g) => g.gruppe === 'offeriert' && g.standort === 'bulle') },
+    ...(halora
+      ? []
+      : [{ id: 'offertenBulle', liste: geschaefte.filter((g) => g.gruppe === 'offeriert' && g.standort === 'bulle') }]),
     { id: 'offertenMuri', liste: geschaefte.filter((g) => g.gruppe === 'offeriert' && g.standort === 'muri') },
     { id: 'nachfassen', liste: geschaefte.filter((g) => g.stand === 'nachfassen') },
   ]

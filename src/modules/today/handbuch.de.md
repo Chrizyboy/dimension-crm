@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, montage
 ---
 
@@ -16,7 +16,7 @@ Die Startseite für alle. Sie zeigt beim Öffnen, was heute ansteht: Termine, Au
 
 ### Den Tag beginnen
 
-1. Dimension Work öffnen. Mein Tag ist immer die erste Seite (auch mit **G** dann **T**).
+1. Halora Work öffnen. Mein Tag ist immer die erste Seite (auch mit **G** dann **T**).
 2. Oben steht, wie viele Punkte heute anstehen. Überfälliges ist rot markiert.
 3. Karte für Karte abarbeiten: ein Klick auf eine Zeile öffnet den Datensatz (Lead, Offerte, Projekt, Fall).
 4. Zurück mit der Zurück-Taste oder **G** dann **T**.
@@ -107,6 +107,7 @@ Ja, die Karten stehen untereinander. Telefonnummern lassen sich direkt antippen.
 
 ## Neu {#neu}
 
+- 01.01.2027: Mein Tag zeigt nur Karten der Bereiche, die du sehen darfst; Wetter verlinkt das Projekt nur mit Zugriff. **Übersicht per Mail an mich** geht immer an deine eigene Adresse.
 - 03.12.2026: Reiter wie im alten CRM: **Mein Tag** und **Spesen**. Aufgaben öffnest du mit dem Knopf **Aufgabe** auf Mein Tag.
 - 27.11.2026: Aufbau wie V234: alle Karten in einem Raster ohne Zwischentitel, leere Listen stehen als Häkchen in der Karte **Nichts offen**. Knöpfe oben **Aufgabe**, **Dashboard**, **Per E-Mail senden**. Die Version steht unter Einstellungen.
 - 27.11.2026: Leere Karten (Termine, Aufgaben, Meine Woche, Team und Betrieb) erscheinen nicht mehr.

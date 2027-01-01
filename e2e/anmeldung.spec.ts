@@ -92,7 +92,7 @@ test('Abmelden führt zurück zur Anmeldung', async ({ page }) => {
   await anmelden(page, 'verkauf@test.local')
   await page.getByRole('button', { name: 'Konto und Einstellungen' }).click()
   await page.getByRole('menuitem', { name: 'Abmelden' }).click()
-  await expect(page.getByRole('heading', { name: 'Bei Dimension Work anmelden' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Bei Halora Work anmelden' })).toBeVisible()
 })
 
 test('Registrier-Link: Person ohne Mail registriert sich am Handy mit privater Adresse', async ({ page, browser }) => {

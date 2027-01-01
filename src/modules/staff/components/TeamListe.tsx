@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
-import { Avatar } from '@/components/ui/diverses'
+import { Kurzzeichen } from '@/components/shared/Kurzzeichen'
 import { Input } from '@/components/ui/input'
 import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zelle, Zeile } from '@/components/ui/tabelle'
 import { useAuswahl } from '@/hooks/useAuswahl'
@@ -138,7 +138,7 @@ export function TeamListe({
                       >
                         <Zelle>
                           <span className="flex min-w-44 items-center gap-2.5">
-                            <Avatar name={p.name} />
+                            <Kurzzeichen person={p} />
                             <span className="flex min-w-0 flex-col">
                               <span className="font-medium">{p.name}</span>
                               <span className="text-muted-foreground text-xs">

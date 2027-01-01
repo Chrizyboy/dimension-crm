@@ -35,6 +35,8 @@ export function MeineZeit({
   const person = daten.personen.find((p) => p.id === personId) ?? daten.personen[0]
   if (!person) return null
   const eigene = person.id === daten.ich
+  // Recht «personal» sieht fremde Zeiten, ändert sie aber nicht (Chris 1.1.2027).
+  const darf = eigene || daten.aendern
 
   return (
     <div className="flex flex-col gap-4">
@@ -73,15 +75,17 @@ export function MeineZeit({
             />
           )}
         </div>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            setDialog({ tag: '' })
-          }}
-        >
-          <Plus />
-          {t('zeit.nachtragen')}
-        </Button>
+        {darf && (
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setDialog({ tag: '' })
+            }}
+          >
+            <Plus />
+            {t('zeit.nachtragen')}
+          </Button>
+        )}
       </div>
       {/* Am Handy steht die Stempeluhr zuoberst, am PC die Zahlen über der Woche. */}
       <div className="order-2 lg:order-1">
@@ -94,15 +98,24 @@ export function MeineZeit({
           </div>
         )}
         <div className="flex min-w-0 flex-col gap-4">
-          <WocheTabelle
+          {darf ? (
+            <WocheTabelle
+              personId={person.id}
+              montag={montag}
+              onBearbeiten={setDialog}
+              onNachtragen={(tag) => {
+                setDialog({ tag })
+              }}
+            />
+          ) : (
+            <WocheTabelle personId={person.id} montag={montag} />
+          )}
+          <ZeitenListe
             personId={person.id}
             montag={montag}
-            onBearbeiten={setDialog}
-            onNachtragen={(tag) => {
-              setDialog({ tag })
-            }}
+            posten={daten.posten}
+            {...(darf ? { onBearbeiten: setDialog } : {})}
           />
-          <ZeitenListe personId={person.id} montag={montag} posten={daten.posten} onBearbeiten={setDialog} />
         </div>
       </div>
       {dialog && (

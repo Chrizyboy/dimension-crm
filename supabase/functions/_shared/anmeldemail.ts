@@ -1,7 +1,7 @@
 // Anmelde- und Einladungsmails über Microsoft 365 statt über den Supabase-Mailserver (Chris 01.11.2026:
 // Absender noreply@dimension-solaire.ch, ein freigegebenes Postfach in M365). Supabase ruft dafür den
 // «Send Email Hook» auf; diese Bausteine prüfen die Signatur (Standard Webhooks) und bauen die Mail im
-// Design von Dimension Work, nur in der Sprache der Person. Läuft in Deno und Node (Tests), ohne Pakete.
+// Design von Halora Work, nur in der Sprache der Person. Läuft in Deno und Node (Tests), ohne Pakete.
 
 /** Was Supabase an den Hook schickt (nur die Felder, die wir brauchen). */
 export interface HookDaten {
@@ -68,30 +68,31 @@ export async function signaturGueltig(
 
 const TEXTE = {
   de: {
-    codeBetreff: 'Dein Anmeldecode · Dimension Work',
-    codeHallo: 'Hallo, hier ist dein Code für die Anmeldung in Dimension Work:',
+    codeBetreff: 'Dein Anmeldecode · Halora Work',
+    codeHallo: 'Hallo, hier ist dein Code für die Anmeldung in Halora Work:',
     codeGueltig: 'Er gilt 10 Minuten. Hast du keine Anmeldung gestartet, kannst du diese Mail ignorieren.',
-    einladungBetreff: 'Einladung zu Dimension Work',
-    einladungHallo: 'Hallo, du hast jetzt Zugang zu Dimension Work.',
+    einladungBetreff: 'Einladung zu Halora Work',
+    einladungHallo: 'Hallo, du hast jetzt Zugang zu Halora Work.',
     einladungText:
       'Öffne die App und melde dich mit deinem Microsoft-Firmenkonto an, oder lass dir einen Code an diese Adresse schicken.',
-    knopf: 'Dimension Work öffnen',
-    fuss: 'Dimension Solaire · Muri AG · Bulle FR · Automatisch versendet, bitte nicht antworten.',
+    knopf: 'Halora Work öffnen',
+    fuss: 'Halora Work · Automatisch versendet, bitte nicht antworten.',
   },
   fr: {
-    codeBetreff: 'Ton code de connexion · Dimension Work',
-    codeHallo: 'Bonjour, voici ton code de connexion à Dimension Work&nbsp;:',
+    codeBetreff: 'Ton code de connexion · Halora Work',
+    codeHallo: 'Bonjour, voici ton code de connexion à Halora Work&nbsp;:',
     codeGueltig: 'Il est valable 10 minutes. Si tu n’as pas demandé de connexion, ignore ce message.',
-    einladungBetreff: 'Invitation à Dimension Work',
-    einladungHallo: 'Bonjour, tu as maintenant accès à Dimension Work.',
+    einladungBetreff: 'Invitation à Halora Work',
+    einladungHallo: 'Bonjour, tu as maintenant accès à Halora Work.',
     einladungText:
       'Ouvre l’application et connecte-toi avec ton compte Microsoft professionnel, ou demande un code à cette adresse.',
-    knopf: 'Ouvrir Dimension Work',
-    fuss: 'Dimension Solaire · Muri AG · Bulle FR · Message automatique, merci de ne pas répondre.',
+    knopf: 'Ouvrir Halora Work',
+    fuss: 'Halora Work · Message automatique, merci de ne pas répondre.',
   },
 } as const
 
-const LOGO = 'https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/public/logo/dimension-work-hell.png'
+// Chris 31.12.2026: überall «Halora Work», auch für Dimension (ein Login für beide Mandate).
+const LOGO = 'https://raw.githubusercontent.com/Chrizyboy/dimension-crm/main/public/halora/logo-hell.png'
 
 /** Nur Ziffern/Buchstaben im Code und eine http(s)-Adresse im Knopf; alles andere wird nicht eingesetzt. */
 const sicher = {
@@ -103,7 +104,7 @@ const sicher = {
 function rahmen(inhalt: string, fuss: string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:10px;border-top:4px solid #ef7c00">
-<tr><td style="padding:24px 28px 8px 28px"><img src="${LOGO}" width="240" height="37" alt="Dimension Work" style="display:block;border:0" /></td></tr>
+<tr><td style="padding:24px 28px 8px 28px"><img src="${LOGO}" width="160" height="40" alt="Halora Work" style="display:block;border:0" /></td></tr>
 <tr><td style="padding:8px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#02224f">
 ${inhalt}
 <p style="font-size:12px;color:#4a5568;margin:24px 0">${fuss}</p>

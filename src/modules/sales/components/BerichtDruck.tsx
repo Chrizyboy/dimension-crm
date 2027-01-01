@@ -1,5 +1,6 @@
 import { createPortal } from 'react-dom'
 import { formatDatum } from '@/lib/format'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * PDF des Berichts (V233 lbPdf): Logo, Titel, Quelle und Datum, darunter der Text. Über den Druckdialog
@@ -18,7 +19,7 @@ export function BerichtDruck({
 }) {
   return createPortal(
     <div className="druckbereich" style={{ fontFamily: 'Arial, sans-serif', fontSize: 11, color: '#10263f' }}>
-      <img src={`./logo/logo-hell-${sprache}.png`} alt="Dimension Solaire" style={{ height: 40 }} />
+      <img src={druckFirma().logo(sprache)} alt={druckFirma().name} style={{ height: 40 }} />
       <hr style={{ border: 0, borderTop: '2px solid #f7931e', margin: '10px 0 18px' }} />
       <h1 style={{ fontSize: 18, fontWeight: 700 }}>{titel}</h1>
       <p style={{ color: '#5a6473', margin: '4px 0 16px' }}>

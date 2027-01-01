@@ -18,6 +18,7 @@ import {
   sendeAnmeldecode,
   type Anmeldefehler,
 } from '@/services/anmeldung'
+import { useMandat } from '@/stores/mandat'
 import { useUi } from '@/stores/ui'
 
 /** Microsoft-Logo aus vier Quadraten (offizielle Farben), damit der Knopf sofort erkannt wird. */
@@ -39,6 +40,8 @@ function MicrosoftZeichen() {
  */
 export function Anmeldeseite() {
   const { t } = useTranslation()
+  // Vor der Anmeldung gilt das zuletzt benutzte Mandat (gemerkt im Gerät), damit Halora-Leute Halora sehen.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const { sprache, setSprache } = useUi()
   // Die Anmeldeseite liegt ausserhalb des App-Rahmens: ohne das hier blieb sie nach DE/FR in der alten Sprache.
   useOberflaeche()
@@ -161,7 +164,9 @@ export function Anmeldeseite() {
                   onChange={(e) => {
                     setEmail(e.target.value)
                   }}
-                  placeholder={registrieren ? 'name@beispiel.ch' : 'vorname@dimension-solaire.ch'}
+                  placeholder={
+                    registrieren ? 'name@beispiel.ch' : halora ? 'vorname@halora.ch' : 'vorname@dimension-solaire.ch'
+                  }
                 />
               </Feld>
             ) : (
@@ -217,7 +222,9 @@ export function Anmeldeseite() {
           </form>
         </Karte>
 
-        <p className="text-muted-foreground text-center text-xs">{t('anmeldung.fuss')}</p>
+        <p className="text-muted-foreground text-center text-xs">
+          {t(halora ? 'anmeldung.fussHalora' : 'anmeldung.fuss')}
+        </p>
       </div>
     </div>
   )

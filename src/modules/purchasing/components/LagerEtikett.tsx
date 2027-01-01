@@ -5,6 +5,7 @@ import { platzLink } from '../lib/lagerCode'
 import { dateiname } from '../lib/druckBlaetter'
 import { etikettPdf } from '../services/etikettPdf'
 import { usePdfVorschau } from './PdfVorschau'
+import { druckFirma } from '@/services/druckFirma'
 
 /** Was auf dem Etikett eines Lagerplatzes steht. */
 export interface EtikettInhalt {
@@ -38,7 +39,7 @@ export function LagerEtikettKnopf({ inhalt, deaktiviert = false }: { inhalt: Eti
           void pdf.zeige(text, dateiname('Etikett', inhalt.platz || inhalt.artikel), () =>
             etikettPdf({
               ...inhalt,
-              fuss: t('einkauf.lager.etikettFuss'),
+              fuss: t('einkauf.lager.etikettFuss', { firma: druckFirma().name }),
               link: inhalt.platz ? platzLink(inhalt.platz) : null,
             }),
           )

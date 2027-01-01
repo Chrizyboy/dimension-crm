@@ -1,5 +1,5 @@
 import { formatDatumZeit } from '@/lib/format'
-import type { AusgangEintrag, AusgangGruppe, AusgangOrdner, AusgangStatus } from '../types'
+import type { AusgangEintrag, AusgangGruppe, AusgangOrdner, AusgangPruefung, AusgangStatus } from '../types'
 
 /** Farbe der Statusmarke: offen = Info, raus = ok, Fehler = kritisch. */
 export const STATUS_TON: Record<AusgangStatus, 'neutral' | 'info' | 'ok' | 'warnung' | 'kritisch'> = {
@@ -151,4 +151,15 @@ export function fehlerLoesung(e: {
 export function alsText(html: string): string {
   const d = new DOMParser().parseFromString(html.replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n'), 'text/html')
   return d.body.textContent.trim()
+}
+
+/**
+ * Erste rote Prüfung, die das Freigeben sperrt (Prüfung 1.1.2027, TEAM-11). Ohne Absender geht die Mail aus dem
+ * Outlook der freigebenden Person, «Outlook fehlt» sperrt dann nicht.
+ */
+export function sperrendePruefung(
+  pruefungen: readonly AusgangPruefung[],
+  mitAbsender: boolean,
+): AusgangPruefung | undefined {
+  return pruefungen.find((p) => p.stufe === 'fehler' && !(p.code === 'outlook_fehlt' && !mitAbsender))
 }

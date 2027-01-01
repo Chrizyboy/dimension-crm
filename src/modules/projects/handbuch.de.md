@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -35,7 +35,7 @@ Jeder unterschriebene Auftrag läuft hier über Bewilligungen, Vorbereitung und 
 ### Einen neuen Auftrag einplanen
 
 1. Ansicht **Baustellen**, oben **Aufträge ohne Bautermin** (neueste zuerst).
-2. **Bautermin**: mit Datum (Termin fixiert, Einsatz des internen Teams), ohne Datum (**Ohne Termin übernehmen**) oder in der Vergangenheit (gilt als gebaut).
+2. **Bautermin**: mit Datum (Termin fixiert, Einsatz des internen Teams), ohne Datum (**Ohne Termin übernehmen**) oder in der Vergangenheit (gilt als gebaut, nur mit Häkchen **Ja, die Anlage ist schon gebaut**).
 3. Jede Übernahme lässt sich mit **Letzten Bau-Schritt rückgängig** zurücknehmen.
 
 ### Den Fahrplan eines Projekts abarbeiten
@@ -104,7 +104,7 @@ Er wird automatisch gesetzt; der Hinweis zeigt, woher er kommt (z. B. «Kommt vo
 
 ### Der Termin liegt in der Vergangenheit.
 
-Dann gilt die Anlage als gebaut: die Schritte bis zur Montage werden erledigt und die Anlage angelegt. Alles lässt sich rückgängig machen.
+Dann gilt die Anlage als gebaut: Projekt abgeschlossen, alle Schritte bis zur Inbetriebnahme erledigt, Anlage mit IBN-Datum angelegt. Das ist nur für Altprojekte gedacht; **Einplanen** geht erst mit dem Häkchen **Ja, die Anlage ist schon gebaut und in Betrieb**. Alles lässt sich rückgängig machen.
 
 ### Warum steht im Verlauf «Kundeninfo wartet auf Freigabe»?
 
@@ -112,6 +112,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 01.01.2027: **Bautermin** mit einem Datum in der Vergangenheit schliesst das Projekt nur noch ab, wenn das Häkchen **Ja, die Anlage ist schon gebaut und in Betrieb** gesetzt ist. Ein vertipptes Datum erfasst nichts mehr als gebaut. **Letzten Bau-Schritt rückgängig** fragt nach und geht nur, solange seither nicht am Projekt weitergearbeitet wurde (sonst von Hand korrigieren); der Schritt steht im Verlauf. Bautermin und Zeitplan schlagen keine Feiertage des Standorts mehr als Werktag vor (z. B. Neujahr) und rechnen die Dauer ohne sie. In der Kalkulation steht «noch keine Kosten gebucht» statt einer Marge von 100 %. Ein Schritt im Fahrplan nimmt kein Datum in der Zukunft, vor 2000 oder (bei neuen Projekten) mehr als ein Jahr vor dem Anlegen an.
 - 16.12.2026: In der Projekt-Akte **Zu Halora Energie verschieben** (im Menü **⋯**): der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 08.12.2026: Haben angenommene Offerten noch keinen Auftrag, zeigt die **Bauplanung** oben einen Hinweis mit **Als Aufträge übernehmen**: anhaken, dann **Als Auftrag übernehmen** (läuft noch, kommt in die Bauplanung und reserviert im Lager) oder **Schon gebaut** (kommt als abgeschlossen). Ohne Zahlungsplan und Werkvertrag. In der Projekt-Akte oben neu **Greiferzettel**.
 - 03.12.2026: Reiter wie im alten CRM: **Bauplanung**, **Zeitplanung**, **Bewilligungen**. Meine Woche und Alle Projekte sind ausgeblendet.

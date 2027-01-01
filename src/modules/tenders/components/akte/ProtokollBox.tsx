@@ -13,6 +13,7 @@ import { useProtokoll } from '../../hooks/useSubmission'
 import { protokollSpeichern } from '../../services/submission'
 import type { Angebot, Dossier } from '../../types'
 import { Box } from '../Box'
+import { druckFirma } from '@/services/druckFirma'
 
 const SICHTBAR = new Set(['eingereicht', 'zuschlag', 'absage'])
 
@@ -53,7 +54,7 @@ export function ProtokollBox({ d }: { d: Dossier }) {
       ? liste.map(alsEntwurf)
       : [
           {
-            anbieter: 'Dimension Solaire',
+            anbieter: druckFirma().name,
             ort: '',
             betrag: d.angebot_rappen ? formatChf(d.angebot_rappen) : '',
             wir: true,

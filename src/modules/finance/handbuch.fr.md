@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -55,6 +55,7 @@ En haut **Masquer les salaires**. La somme reste dans le calcul, seules les lign
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Entrées** : les tranches avec un brouillon de facture comptent désormais sous « Plan de paiement, pas encore facturé ». Ainsi, chaque franc figure dans une seule liste.
 - 03.12.2026: De nouveau une entrée propre avec les onglets de l’ancien CRM : **Aperçu**, **Paiements**, **Matériel**, **Frais fixes**, **Entrées**, **Banque**, puis **Projets & marge**.
 - 01.12.2026 : Frais fixes repris du plan financier (état au 19.11.2026), chacun avec son **Compte (AbaNinja)**. Les catégories de frais utilisent les comptes d’AbaNinja.
 - 27.11.2026: Les finances n’ont plus d’entrée propre : ouvrir **Factures**, puis **Finances** en haut.

@@ -14,6 +14,27 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Weniger Glocken: eine für alle neuen Treffer und eine für fällige Schritte. Die Karte auf Mein Tag erscheint nur, wenn du dort etwas tun musst.
 - Ein Geschäft liegt immer bei einer Person: Grossprojekt und Lead haben dieselbe verantwortliche Person. Später und Nein entscheidet wer übernimmt.
 
+## 1.3.62
+
+- Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.
+- Recht «Personal» sieht alle Zeiten, ändert aber nichts für andere. Bewilligt die Zeit-Leitung den eigenen Antrag oder Ferien ins Minus, fragt die App zuerst nach.
+- Service-Fälle nur an Personen, die Aftersales öffnen können. Mail-Fenster sagt, ob die Mail wirklich rausging, und warnt ohne Outlook-Verbindung. Mein Tag zeigt nur, was die Person sehen darf.
+
+## 1.3.61
+
+- Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.
+- Inbetriebnahme erst nach der Montage und mit gültigen Pflicht-Messwerten; der Sicherheits-Check lässt sich nicht mehr umgehen. Bautermin und Zeitplan überspringen die Feiertage des Standorts.
+- Rechnungs-Mail mit Name und Firma, «QR-Zahlteil»; oben in Rechnungen Sprünge zu «Zu verrechnen» und «Mahnlauf». Falsche Daten im Fahrplan und beim Wartungsvertrag werden abgewiesen, MWST im Wartungsvertrag auf den Rappen genau.
+
+## 1.3.60
+
+- Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG, und die Kunden-Mails zu Offerte, Nachfassen, Werkvertrag, Auftragsbestätigung und Rapport lauten auf Halora Energie AG, ebenso die automatischen Mails und SMS (Absender «Halora», Halora-Nummer). Den Termin-Link gibt es in Halora erst, wenn halora.ch eine Termin-Seite hat.
+- Offert- und Nachfass-Mail grüssen mit Namen. Ein Lead ist immer bei einer Person; fragt ein Kunde nach «Kein Interesse» wieder an, ist der Lead wieder offen (mit Aufgabe und Glocke).
+- Website- und Mail-Anfragen: Die Telefonnummer allein hängt eine Anfrage nicht mehr an eine fremde Person. Fragt ein Kunde mit erledigtem Auftrag neu an (z. B. Wärmepumpe), entsteht ein neuer Lead bei ihm. Werkvertrag-, Auftragsbestätigungs- und Rapport-Mail grüssen mit Namen.
+- Lager je Mandat: Halora hat nur das **Zwischenlager Sprinter Logistik** in Muri, Dimension behält Lager Bulle.
+- Leads: Übergabe nimmt die offenen Aufgaben mit und meldet sich per Glocke; eine erneute Anfrage eines bekannten Kunden gibt Glocke und Aufgabe; Doppelklick auf **Speichern** legt keinen zweiten Lead mehr an.
+- Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen-Übersicht). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
+
 ## 1.3.58
 
 - Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.
