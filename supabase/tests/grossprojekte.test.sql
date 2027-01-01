@@ -134,7 +134,7 @@ select is((select stand from public.grossprojekte where id = (select id from t w
 select throws_ok($$ update public.grossprojekte set stand = 'bewilligt' where id = (select id from t where name = 'hand') $$,
   '42501', 'grossprojekt.nur_ablauf', 'Stand nie direkt über die Tabelle');
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'bewilligen') $$,
-  '42501', 'grossprojekt.nicht_bewilligen', 'Verkauf darf nicht bewilligen');
+  '42501', 'grossprojekt.nur_andy', 'Verkauf darf nicht bewilligen');
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'verwerfen') $$,
   'P0001', 'grossprojekt.grund_fehlt', 'Verwerfen braucht einen Grund');
 reset role;

@@ -194,12 +194,14 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <InPapierkorbKnopf
-            tabelle="grossprojekte"
-            id={g.id}
-            name={[g.nummer, g.bauherr ?? g.titel].filter(Boolean).join(' ')}
-            onFertig={onZurueck}
-          />
+          {darfUebergeben && (
+            <InPapierkorbKnopf
+              tabelle="grossprojekte"
+              id={g.id}
+              name={[g.nummer, g.bauherr ?? g.titel].filter(Boolean).join(' ')}
+              onFertig={onZurueck}
+            />
+          )}
           {g.verkaufschance_id ? (
             <a href={`#/sales?lead=${g.verkaufschance_id}`} className={buttonVariants({ variant: 'secondary' })}>
               <ExternalLink />

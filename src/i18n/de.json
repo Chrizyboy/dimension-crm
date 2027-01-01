@@ -3531,6 +3531,7 @@
     "grossprojekt_quelle_fehlt": "Bitte die Quelle angeben (Link oder Fundort).",
     "grossprojekt_weg": "Dieses Grossprojekt gibt es nicht mehr.",
     "grossprojekt_nicht_bewilligen": "Das dürfen nur Andy, seine Vertretung oder die verantwortliche Person.",
+    "grossprojekt_nur_andy": "Übernehmen dürfen nur Andy oder seine Vertretung.",
     "grossprojekt_bauherr_fehlt": "Für Kunde und Lead braucht es die Firma (Eigentümer). Bitte unter «Angaben ändern» eintragen.",
     "grossprojekt_grund_fehlt": "Bitte einen Grund angeben.",
     "grossprojekt_schon_lead": "Dieses Grossprojekt ist schon beim Verkauf. Bitte im Lead weiterarbeiten.",
@@ -11330,10 +11331,10 @@
     "leer": {
       "pruefen": "Nichts zu prüfen",
       "beobachten": "Nichts für später",
-      "bewilligt": "Noch nichts bewilligt",
+      "bewilligt": "Noch nichts übernommen",
       "alle": "Noch keine Grossprojekte",
       "annahmen": "Keine Annahmen",
-      "text": "Der Monitor prüft jede Meldung von simap und dem Amtsblatt. Hinweise aus Gesprächen erfasst du oben rechts."
+      "text": "Die Dachsuche und das Amtsblatt liefern grosse PV-Dächer von Betrieben. Hinweise aus Gesprächen erfasst du oben rechts."
     },
     "spalte": {
       "punkte": "Punkte",
@@ -11474,7 +11475,7 @@
       "entschieden": "Entschieden",
       "bearbeiten": "Angaben ändern",
       "zumLead": "Zum Lead",
-      "bewilligtAndy": "Übernehmen darf Andy (Vertretung Chris). Es entsteht noch kein Lead.",
+      "bewilligtAndy": "Übernehmen, Später und Nein entscheidet Andy (Vertretung Chris). Es entsteht noch kein Lead.",
       "keineSchaetzung": "Noch keine Schätzung: Es fehlen Dachfläche oder Heizung.",
       "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Dimension Work Dach und Heizung beim Bund.",
       "geholt": "Gebäudedaten geholt: {{text}}",

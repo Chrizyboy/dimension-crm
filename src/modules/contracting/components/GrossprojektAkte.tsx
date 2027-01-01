@@ -77,7 +77,10 @@ export function GrossprojektAkte({
         </a>
       ) : null
     }
+    // Nein, Später und «Wieder prüfen» wie «Übernehmen»: Andy, seine Vertretung oder die verantwortliche Person.
+    const darfNein = darfBewilligen || (!!x.verantwortlich_id && x.verantwortlich_id === ich)
     if (x.stand === 'verworfen') {
+      if (!darfNein) return null
       return (
         <Button variant="secondary" laedt={laeuft} onClick={() => void aus(() => entscheiden(x.id, 'zurueck'))}>
           <RotateCcw />
@@ -85,8 +88,6 @@ export function GrossprojektAkte({
         </Button>
       )
     }
-    // Nein und Später wie «Übernehmen»: Andy, seine Vertretung oder die verantwortliche Person.
-    const darfNein = darfBewilligen || (!!x.verantwortlich_id && x.verantwortlich_id === ich)
     return (
       <>
         {darfNein && (
@@ -155,14 +156,17 @@ export function GrossprojektAkte({
                   {t('grossprojekte.akte.bis', { datum: formatDatum(g.wiedervorlage_am) })}
                 </span>
               )}
-              <InPapierkorbKnopf
-                tabelle="grossprojekte"
-                id={g.id}
-                name={[g.nummer, g.titel].filter(Boolean).join(' ')}
-                onFertig={onSchliessen}
-                size="sm"
-                className="ml-auto"
-              />
+              {/* Wegräumen ist wie Nein: nur wer entscheidet. */}
+              {(darfBewilligen || (!!g.verantwortlich_id && g.verantwortlich_id === ich)) && (
+                <InPapierkorbKnopf
+                  tabelle="grossprojekte"
+                  id={g.id}
+                  name={[g.nummer, g.titel].filter(Boolean).join(' ')}
+                  onFertig={onSchliessen}
+                  size="sm"
+                  className="ml-auto"
+                />
+              )}
             </div>
             {g.grund && <p className="text-muted-foreground pb-2 text-sm">{g.grund}</p>}
             <VerantwortlichWahl g={g} />

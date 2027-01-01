@@ -3531,6 +3531,7 @@
     "grossprojekt_quelle_fehlt": "Merci d’indiquer la source (lien ou provenance).",
     "grossprojekt_weg": "Ce grand projet n’existe plus.",
     "grossprojekt_nicht_bewilligen": "Seuls Andy, son remplaçant ou la personne responsable peuvent le faire.",
+    "grossprojekt_nur_andy": "Seuls Andy ou son remplaçant peuvent reprendre.",
     "grossprojekt_bauherr_fehlt": "Le client et le lead nécessitent l’entreprise (propriétaire). Merci de la saisir sous « Modifier les données ».",
     "grossprojekt_grund_fehlt": "Merci d’indiquer une raison.",
     "grossprojekt_schon_lead": "Ce grand projet est déjà à la vente. Merci de continuer dans le lead.",
@@ -11330,10 +11331,10 @@
     "leer": {
       "pruefen": "Rien à examiner",
       "beobachten": "Rien pour plus tard",
-      "bewilligt": "Rien d’approuvé pour l’instant",
+      "bewilligt": "Rien de repris pour l’instant",
       "alle": "Pas encore de grands projets",
       "annahmen": "Aucune hypothèse",
-      "text": "Le moniteur examine chaque publication de simap et de la feuille officielle. Saisis en haut à droite les indices issus de discussions."
+      "text": "La recherche de toits et la feuille officielle livrent de grands toits PV d’entreprises. Saisis en haut à droite les indices issus de discussions."
     },
     "spalte": {
       "punkte": "Points",
@@ -11474,7 +11475,7 @@
       "entschieden": "Décidé",
       "bearbeiten": "Modifier les données",
       "zumLead": "Vers le lead",
-      "bewilligtAndy": "Andy reprend (remplaçant Chris). Aucun lead n’est encore créé.",
+      "bewilligtAndy": "Andy décide de reprendre, plus tard ou non (remplaçant Chris). Aucun lead n’est encore créé.",
       "keineSchaetzung": "Pas encore d’estimation : il manque la surface de toit ou le chauffage.",
       "wenigDaten": "Il manque encore des données. Avec l’adresse, Dimension Work cherche toit et chauffage auprès de la Confédération.",
       "geholt": "Données du bâtiment récupérées : {{text}}",

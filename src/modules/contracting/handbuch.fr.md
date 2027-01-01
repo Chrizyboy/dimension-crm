@@ -10,7 +10,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 ## Qui travaille ici {#wer}
 
 - **Chris** : responsable des grands projets, recherche et prépare.
-- **Andy** : reprend, met à plus tard ou dit non.
+- **Andy** : reprend, met à plus tard ou dit non. Plus tard et Non peuvent aussi être choisis par Chris et la personne responsable (aussi la personne de la vente, si une demande du site web lui a amené le grand projet).
 
 ## Comment faire {#so}
 

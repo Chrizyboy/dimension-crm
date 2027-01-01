@@ -270,9 +270,13 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex min-w-0 flex-col gap-3">
-        <p className="text-muted-foreground text-xs">
-          {t('grossprojekte.auswahl.tasten')} <Kbd>J</Kbd> <Kbd>B</Kbd> <Kbd>N</Kbd> <Kbd>↓</Kbd>
-        </p>
+        {darf || darfNein(aktiv) ? (
+          <p className="text-muted-foreground text-xs">
+            {t('grossprojekte.auswahl.tasten')} {darf && <Kbd>J</Kbd>} <Kbd>B</Kbd> <Kbd>N</Kbd> <Kbd>↓</Kbd>
+          </p>
+        ) : (
+          offen.length > 0 && <p className="text-muted-foreground text-xs">{t('grossprojekte.akte.bewilligtAndy')}</p>
+        )}
         {/* Ein Ladefehler (z. B. Datenbank noch nicht aktualisiert) darf nie wie «Nichts zu prüfen» aussehen. */}
         {daten.error ? (
           <Fehlerzustand details={String(daten.error)} onNochmal={() => void daten.refetch()} />

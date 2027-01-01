@@ -313,7 +313,7 @@ begin
 
   if p_entscheid = 'bewilligen' then
     if not intern.gp_darf_bewilligen() then
-      raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
+      raise exception using errcode = '42501', message = 'grossprojekt.nur_andy';
     end if;
     if g.stand = 'bewilligt' then return g.verkaufschance_id; end if;
     -- Kein Lead: das Grossprojekt ist der Vorgang. Nur ein schon bestehender (Website-Anfrage derselben Firma,
@@ -392,8 +392,9 @@ begin
   select v.id into v_lead from public.verkaufschancen v
    join public.objekte o on o.id = v.objekt_id
    where v.kontakt_id = v_kontakt and v.geloescht_am is null and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart', 'zur_offerte')
-     -- Nur für dasselbe Gebäude: ein Lead der Firma für ein anderes Gebäude ist ein anderes Geschäft.
-     and o.plz = g.plz and intern.gp_norm_strasse(o.strasse) = intern.gp_norm_strasse(g.strasse)
+     -- Nur für dasselbe Gebäude: ein Lead der Firma für ein anderes Gebäude ist ein anderes Geschäft. Ohne Strasse
+     -- (Amtsblatt nennt oft nur die Gemeinde) genügt die PLZ.
+     and o.plz = g.plz and (g.strasse is null or intern.gp_norm_strasse(o.strasse) = intern.gp_norm_strasse(g.strasse))
      and not exists (select 1 from public.grossprojekte x where x.verkaufschance_id = v.id and x.id <> g.id and x.geloescht_am is null)
    order by v.erstellt_am desc limit 1;
   if v_lead is not null then
@@ -621,7 +622,12 @@ begin
     -- Noch nicht übernommen: nur an wer entscheidet. Die Person im Verkauf hat ihren Lead und braucht keine zweite
     -- Glocke mit «bitte entscheiden», die sie gar nicht darf.
     from (select distinct y from unnest(case when g.stand = 'bewilligt' then intern.gp_empfaenger(g)
-                                             else intern.gp_personen('bewilligen') end) y
+                                             when cardinality(intern.gp_personen('bewilligen')) > 0 then intern.gp_personen('bewilligen')
+                                             -- Niemand eingetragen: an die Administration, wie `grossprojekte_melden`.
+                                             else (select coalesce(array_agg(p.id), '{}') from public.personen p
+                                                     left join public.rollen ro on ro.schluessel = p.rolle
+                                                    where p.aktiv and p.geloescht_am is null
+                                                      and ('admin' = any (p.rechte) or 'admin' = any (coalesce(ro.rechte, '{}')))) end) y
            where y is not null) d(x);
 end
 $$;

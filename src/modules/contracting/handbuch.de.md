@@ -10,7 +10,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 ## Wer arbeitet hier {#wer}
 
 - **Chris**: verantwortlich für Grossprojekte, recherchiert und bereitet vor.
-- **Andy**: übernimmt, legt auf später oder sagt Nein.
+- **Andy**: übernimmt, legt auf später oder sagt Nein. Später und Nein können auch Chris und die verantwortliche Person wählen (auch die Person im Verkauf, wenn eine Website-Anfrage das Grossprojekt zu ihr gebracht hat).
 
 ## So geht's {#so}
 
