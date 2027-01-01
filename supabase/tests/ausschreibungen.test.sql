@@ -13,7 +13,7 @@ insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) val
   ('00000000-0000-0000-0000-00000008b0b1', 'as_andy', 'Andy Test', '00000000-0000-0000-0000-00000008b0a1', 'mitarbeit', '{}'),
   ('00000000-0000-0000-0000-00000008b0b2', 'as_chris', 'Chris Test', '00000000-0000-0000-0000-00000008b0a2', 'mitarbeit', '{}'),
   ('00000000-0000-0000-0000-00000008b0b3', 'as_vera', 'Vera Test', '00000000-0000-0000-0000-00000008b0a3', 'verkauf', '{}');
-update public.einstellungen set wert = wert || '{"bewilligen": ["as_andy"], "bewilligen_vertretung": [], "senden": ["as_chris"],
+update public.einstellungen set wert = wert || '{"mandant": "dimension", "bewilligen": ["as_andy"], "bewilligen_vertretung": [], "senden": ["as_chris"],
   "senden_vertretung": [], "innendienst": ["as_vera"], "alarm": ["as_chris"]}' where schluessel = 'ausschreibungen';
 
 create temporary table t (name text primary key, id uuid) on commit drop;
@@ -52,7 +52,7 @@ insert into t select 'privat', (public.ausschreibung_einlesen('{"quelle": "amtsb
 select is((select kanal from public.anschreiben where ausschreibung_id = (select id from t where name = 'privat')), 'brief',
   'Privatperson: Brief, nie Mail');
 insert into t select 'firma', (public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "t-b2", "art": "baugesuch",
-  "titel": "Neubau Gewerbehalle", "gemeinde": "Testdorf", "plz": "5600", "parzelle": "77", "bauherr": "Muster Immobilien AG",
+  "titel": "Neubau Mehrfamilienhaus mit 12 Wohnungen", "gemeinde": "Testdorf", "plz": "5600", "parzelle": "77", "bauherr": "Muster Immobilien AG",
   "bauherr_art": "firma", "kontakte": [{"rolle": "architekt", "art": "firma", "name": "Beispiel Architekten AG",
   "email": "info@architekten.test", "quelle_link": "https://amtsblattportal.ch/test/b2"}]}') ->> 'id')::uuid;
 select is((select status from public.ausschreibungen where id = (select id from t where name = 'firma')), 'entwurf', 'Entwurf ist bereit');

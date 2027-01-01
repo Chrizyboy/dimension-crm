@@ -4608,7 +4608,7 @@
       "ablehnenTitel": "Refuser le courrier"
     },
     "reiter": {
-      "leitstand": "Tableau de bord",
+      "leitstand": "Liste du jour",
       "bewilligen": "Approuver",
       "senden": "Envoyer",
       "fristen": "Délais",
@@ -4709,8 +4709,10 @@
       "fristen": "délais dans 7 jours",
       "quellen_still": "sources muettes",
       "pruefung": "Dépôts à contrôler (quatre yeux)",
-      "nachweise_ablauf": "Attestations expirent",
-      "gng": "Go/No-Go en attente"
+      "nachweise_ablauf": "Attestations bientôt échues",
+      "gng": "Go/No-Go en attente",
+      "fristen_ueberfaellig": "Délais dépassés",
+      "nachweise_fehlen": "Attestations manquantes"
     },
     "ja": "Oui",
     "nein": "Non",
@@ -4790,10 +4792,10 @@
       "ausloeser": "Déclencheur"
     },
     "verfahren": {
-      "offen": "Ouverte",
-      "selektiv": "Sélective",
-      "einladung": "Sur invitation",
-      "freihaendig": "De gré à gré"
+      "offen": "Procédure ouverte",
+      "selektiv": "Procédure sélective",
+      "einladung": "Procédure sur invitation",
+      "freihaendig": "Gré à gré"
     },
     "auftragsart": {
       "bau": "Construction",
@@ -4829,7 +4831,8 @@
       "fehlen_other": "{{count}} attestations manquent",
       "alleNachweise": "toutes valables jusqu’au dépôt",
       "kapazitaet": "Merci de vérifier vous-même la capacité de montage pendant l’exécution.",
-      "grund": "Motif : {{grund}}"
+      "grund": "Motif : {{grund}}",
+      "quoteKanton": "{{g}} sur {{e}} gagnés (dans le canton, aucune auprès de ce service)"
     },
     "nogo": {
       "kapazitaet": "Pas de capacité",
@@ -4875,7 +4878,8 @@
       "hilfe": "Tous les délais des dossiers ouverts par semaine. Contrôle et envoi postal sont des échéances internes, calculées à rebours depuis le dépôt.",
       "woche": "Sem. {{kw}} · dès le {{datum}}",
       "leer": "Aucun délai ouvert",
-      "leerText": "Les délais des dossiers apparaîtront ici."
+      "leerText": "Les délais des dossiers apparaîtront ici.",
+      "ueberfaellig": "En retard"
     },
     "nachweise": {
       "titel": "Attestations des sociétés",
@@ -4891,7 +4895,8 @@
       "bis": "jusqu’au {{datum}}",
       "fehlt": "manque",
       "erneuern": "Renouveler",
-      "oeffnen": "Ouvrir le fichier"
+      "oeffnen": "Ouvrir le fichier",
+      "ablegen": "Déposer"
     },
     "referenzen": {
       "titel": "Références pour les dépôts",
@@ -4929,14 +4934,14 @@
       "vorjahr": "L’an dernier",
       "monate12": "12 mois",
       "zahl": {
-        "gemeldet": "Soumissions signalées",
+        "gemeldet": "Annonces (toutes les pistes)",
         "go": "Go sur décidé",
         "eingereicht": "déposées",
         "gewonnen": "gagnées",
         "gewonnenChf": "gagné (hors TVA)",
         "offenChf": "déposé, en attente",
         "abstand": "Écart à l’adjudication",
-        "leads": "Leads issus des courriers"
+        "leads": "Leads / courriers envoyés"
       },
       "kantone": "Par canton",
       "nogo": "Motifs de No-Go",
@@ -4954,13 +4959,13 @@
     "v234": {
       "kachel": {
         "offen": "Ouvert à décider",
-        "ja": "Oui – à approuver",
+        "ja": "Oui – en cours",
         "umgesetzt": "Réalisé",
         "heute": "Nouveau aujourd’hui"
       },
       "kachelText": {
         "offen": "Faire + observer sans décision",
-        "ja": "Approuver et envoyer les courriers",
+        "ja": "Approuvé, pas encore envoyé ni déposé",
         "umgesetzt": "Courrier envoyé / lead créé",
         "heute": "du moniteur aujourd’hui"
       },
@@ -4973,10 +4978,10 @@
         "offen": "Ouvert",
         "ja": "Oui",
         "entschieden": "Décidé",
-        "alle": "Tous"
+        "alle": "Tous les états"
       },
       "empf": {
-        "alle": "Tous",
+        "alle": "Toutes les recommandations",
         "machen": "Faire",
         "beobachten": "Observer",
         "nicht": "Ne pas faire"
