@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Seitenkopf } from '@/components/shared/Seitenkopf'
 import { Leerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
-import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe, reiterWieAlt } from '@/components/ui/reiter'
+import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
 import { hatRecht } from '@/lib/rechte'
 import { supabase } from '@/services/supabase'
 import { useAnmeldung } from '@/stores/anmeldung'
@@ -26,10 +26,12 @@ const ZAHL: Partial<Record<ReiterTyp, (b: Tagesbericht) => number>> = {
   leitstand: (b) => b.pruefen + b.kontakt_fehlt + b.antworten + (b.darf_pruefen ? b.pruefung : 0),
   bewilligen: (b) => b.bewilligen,
   senden: (b) => b.senden,
-  fristen: (b) => b.fristen,
-  nachweise: (b) => b.nachweise_ablauf,
+  fristen: (b) => b.fristen + (b.fristen_ueberfaellig ?? 0),
+  nachweise: (b) => b.nachweise_ablauf + (b.nachweise_fehlen ?? 0),
   quellen: (b) => b.quellen_still,
 }
+
+const REITER: ReiterTyp[] = ['leitstand', 'bewilligen', 'senden', 'fristen', 'nachweise', 'auswertung', 'quellen']
 
 /**
  * Ausschreibungs-Monitor: findet öffentliche Ausschreibungen und Baugesuche (simap, Amtsblatt, von Hand)
@@ -97,21 +99,19 @@ export default function Ausschreibungen({
             onNavigation({ dossier: null, reiter: r as ReiterTyp })
           }}
         >
-          {/* Wie V234 ohne Reiter: nur der Leitstand. Bewilligen, Senden, Fristen … öffnen die Kacheln dort; dann steht
-              die Ansicht hinten dran, damit man zurückfindet. */}
-          {reiter !== 'leitstand' && (
-            <ReiterListe>
-              {reiterWieAlt<ReiterTyp>(['leitstand'], reiter).map((r) => {
-                const n = bericht.data && ZAHL[r]?.(bericht.data)
-                return (
-                  <ReiterKnopf key={r} value={r}>
-                    {t(`ausschreibungen.reiter.${r}`)}
-                    {n ? <span className="text-muted-foreground zahlen ml-1.5 text-xs">{n}</span> : null}
-                  </ReiterKnopf>
-                )
-              })}
-            </ReiterListe>
-          )}
+          {/* Tagesliste wie V234 zuerst; Bewilligen, Senden, Fristen, Nachweise, Auswertung und Quellen bleiben
+              immer erreichbar (Prüfung 01.01.2027: sonst nur über «Mein Tag»). */}
+          <ReiterListe>
+            {REITER.map((r) => {
+              const n = bericht.data && ZAHL[r]?.(bericht.data)
+              return (
+                <ReiterKnopf key={r} value={r}>
+                  {t(`ausschreibungen.reiter.${r}`)}
+                  {n ? <span className="text-muted-foreground zahlen ml-1.5 text-xs">{n}</span> : null}
+                </ReiterKnopf>
+              )
+            })}
+          </ReiterListe>
           <ReiterInhalt value="leitstand" className="pt-4">
             {AUSSCHREIBUNGEN_LEITSTAND ? (
               <Leitstand
@@ -121,12 +121,7 @@ export default function Ausschreibungen({
                 }}
               />
             ) : (
-              <MonitorListe
-                onOeffnen={oeffnen}
-                onBewilligen={() => {
-                  onNavigation({ dossier: null, reiter: 'bewilligen' })
-                }}
-              />
+              <MonitorListe onOeffnen={oeffnen} />
             )}
           </ReiterInhalt>
           <ReiterInhalt value="bewilligen" className="pt-4">

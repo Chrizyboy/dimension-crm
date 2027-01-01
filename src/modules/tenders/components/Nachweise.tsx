@@ -123,7 +123,7 @@ export function Nachweise() {
                                 setNeu({ firma_id: f.id, art: a.art })
                               }}
                             >
-                              {t('ausschreibungen.nachweise.erneuern')}
+                              {t(n ? 'ausschreibungen.nachweise.erneuern' : 'ausschreibungen.nachweise.ablegen')}
                             </Button>
                           )}
                         </span>

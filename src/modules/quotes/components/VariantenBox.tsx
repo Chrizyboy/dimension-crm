@@ -1,4 +1,4 @@
-import { Check, Pencil } from 'lucide-react'
+import { Check, FileText, Pencil } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
@@ -6,11 +6,14 @@ import { Button } from '@/components/ui/button'
 import { mitMwst, useMwst } from '@/hooks/useMwst'
 import { formatChf } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { dokumentAdresse } from '@/services/dokumente'
 import { meldeFehler } from '@/services/fehler'
+import { supabase } from '@/services/supabase'
 import { useOffertAenderung } from '../hooks/useOfferten'
 import { setzeAngaben } from '../services/ablauf'
 import type { Offerte } from '../types'
 import { Box } from './Box'
+import { VarianteAusPdf } from './VarianteAusPdf'
 
 const VariantenDialog = lazy(() => import('./VariantenDialog'))
 
@@ -47,9 +50,23 @@ function Netto({ o, betrag }: { o: Offerte; betrag: number }) {
   )
 }
 
+/** Öffnet das PDF einer Variante (Eturnity) in einem neuen Fenster. */
+async function oeffnePdf(dokumentId: string) {
+  if (!supabase) return
+  const { data, error } = await supabase
+    .from('dokumente')
+    .select('sharepoint_url, speicher_pfad')
+    .eq('id', dokumentId)
+    .single()
+  if (error) throw error
+  const url = await dokumentAdresse(data)
+  if (url) window.open(url, '_blank', 'noopener')
+}
+
 /**
- * Varianten der Offerte (nur PV, mit Batterie, mit Wallbox …) nebeneinander; der Kunde wählt eine, sie bestimmt
- * Betrag und Leistung. Darunter der Nettopreis für den Kunden.
+ * Varianten der Offerte (bis drei, Chris 1.1.2027) nebeneinander: aus der Richtofferte gerechnet, je ein
+ * Eturnity-PDF oder von Hand. Der Kunde wählt eine, sie bestimmt Betrag, Leistung und Stückliste.
+ * Darunter der Nettopreis für den Kunden.
  */
 export function VariantenBox({ o }: { o: Offerte }) {
   const { t } = useTranslation()
@@ -61,16 +78,19 @@ export function VariantenBox({ o }: { o: Offerte }) {
     <Box
       titel={t('offerten.varianten.titel')}
       rechts={
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            setBearbeiten(true)
-          }}
-        >
-          <Pencil />
-          {t(o.varianten.length ? 'offerten.varianten.bearbeiten' : 'offerten.varianten.erfassen')}
-        </Button>
+        <span className="flex flex-wrap justify-end gap-1">
+          {!o.richtofferte && <VarianteAusPdf o={o} />}
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              setBearbeiten(true)
+            }}
+          >
+            <Pencil />
+            {t(o.varianten.length ? 'offerten.varianten.bearbeiten' : 'offerten.varianten.erfassen')}
+          </Button>
+        </span>
       }
     >
       {o.varianten.length === 0 ? (
@@ -104,6 +124,24 @@ export function VariantenBox({ o }: { o: Offerte }) {
                 <span className="text-xs">
                   {[v.kwp ? `${v.kwp} kWp` : null, v.batterie, v.text].filter(Boolean).join(' · ')}
                 </span>
+                {v.quelle && v.quelle !== 'hand' && (
+                  <span className="text-muted-foreground text-xs">{t(`offerten.varianten.quelle_${v.quelle}`)}</span>
+                )}
+                {v.dokumentId && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    className="self-start"
+                    onClick={() => {
+                      oeffnePdf(v.dokumentId ?? '').catch((f: unknown) => {
+                        meldeFehler(f, 'offerten.varianten')
+                      })
+                    }}
+                  >
+                    <FileText />
+                    {t('offerten.varianten.pdf')}
+                  </Button>
+                )}
                 {!gewaehlt && (
                   <Button
                     size="sm"

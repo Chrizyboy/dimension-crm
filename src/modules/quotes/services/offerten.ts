@@ -115,8 +115,8 @@ export async function legeOfferteAn(angaben: Record<string, unknown>): Promise<s
 }
 
 /**
- * Kennzeichnet eine Offerte als Richtofferte (Entscheid 0086): Im Kundenportal erscheint sie als Richtpreis, nicht
- * bestellbar, mit «Termin anfragen». Die Datenbank lässt dazu keine Auswahl im Portal zu.
+ * Merkt eine Offerte als unverbindliche Richtofferte (Entscheid 0086): nie annehmbar, kein Werkvertrag daraus. Im
+ * Kundenportal erscheint sie als Richtpreis, nicht bestellbar, mit «Termin anfragen».
  */
 export async function markiereRichtofferte(offerteId: string): Promise<void> {
   const { error } = await db().from('offerten').update({ richtofferte: true }).eq('id', offerteId)
@@ -143,22 +143,26 @@ export async function setzeVerantwortlich(offerteId: string, personId: string | 
 export async function legePdfAb(
   o: { id: string; kontaktId: string },
   datei: File,
-): Promise<{ pfad: string; name: string }> {
+): Promise<{ pfad: string; name: string; id: string }> {
   const pfad = `offerten/${o.id}/${Date.now()}-${datei.name.replace(/[^\w.\- ]+/g, '_')}`
   const hoch = await db().storage.from('dokumente').upload(pfad, datei, { contentType: 'application/pdf' })
   if (hoch.error) throw hoch.error
-  const { error } = await db().from('dokumente').insert({
-    name: datei.name,
-    mime_typ: 'application/pdf',
-    bytes: datei.size,
-    ordner: 'offerte',
-    speicher: 'intern',
-    speicher_pfad: pfad,
-    bezug_tabelle: 'offerten',
-    bezug_id: o.id,
-  })
+  const { data, error } = await db()
+    .from('dokumente')
+    .insert({
+      name: datei.name,
+      mime_typ: 'application/pdf',
+      bytes: datei.size,
+      ordner: 'offerte',
+      speicher: 'intern',
+      speicher_pfad: pfad,
+      bezug_tabelle: 'offerten',
+      bezug_id: o.id,
+    })
+    .select('id')
+    .single()
   if (error) throw error
-  return { pfad, name: datei.name }
+  return { pfad, name: datei.name, id: data.id }
 }
 
 /** Dokumente einer Offerte (PDFs der Versionen). */

@@ -45,6 +45,7 @@ export function offerte(x: Partial<Offerte>): Offerte {
     geaendertAm: null,
     suchtext: '',
     gueltigBis: null,
+    richtofferte: false,
     abgelaufen: false,
     varianten: [],
     variante: null,

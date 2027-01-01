@@ -44,6 +44,9 @@ export function variantenAus(roh: Json | null): OffertVariante[] {
         kwp: zahlOderNull(r.kwp),
         batterie: textOderNull(r.batterie),
         text: textOderNull(r.text),
+        quelle: r.quelle === 'richtofferte' || r.quelle === 'eturnity' || r.quelle === 'hand' ? r.quelle : null,
+        dokumentId: textOderNull(r.dokument_id),
+        ...(Array.isArray(r.stueckliste) ? { stueckliste: r.stueckliste } : {}),
       },
     ]
   })
@@ -58,6 +61,9 @@ export function variantenFuerDb(v: OffertVariante[]): Json {
     kwp: x.kwp,
     batterie: x.batterie,
     text: x.text,
+    quelle: x.quelle ?? null,
+    dokument_id: x.dokumentId ?? null,
+    ...(x.stueckliste ? { stueckliste: x.stueckliste as Json } : {}),
   }))
 }
 
@@ -145,6 +151,7 @@ export function offerteAusZeile(z: OffertZeile): Offerte {
     geaendertAm: z.geaendert_am,
     suchtext: z.suchtext ?? '',
     gueltigBis: z.gueltig_bis,
+    richtofferte: z.richtofferte ?? false,
     abgelaufen: z.abgelaufen ?? false,
     varianten: variantenAus(z.varianten),
     variante: z.variante,

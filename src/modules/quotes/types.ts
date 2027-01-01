@@ -47,6 +47,12 @@ export interface OffertVariante {
   kwp: number | null
   batterie: string | null
   text: string | null
+  /** Woher die Variante kommt (Chris 1.1.2027): Richtofferte gerechnet, Eturnity-PDF oder von Hand. */
+  quelle?: 'richtofferte' | 'eturnity' | 'hand' | null
+  /** PDF dieser Variante (Tabelle `dokumente`), bei Eturnity-Varianten. */
+  dokumentId?: string | null
+  /** Stückliste dieser Variante in der Form der Datenbank; wird bei der Wahl zur Stückliste der Offerte. */
+  stueckliste?: unknown
 }
 
 /** Einstellungen der Offerten (einstellungen.offerten, nur Administration ändert). */
@@ -170,6 +176,8 @@ export interface Offerte {
   suchtext: string
   /** Neu (Entscheid 0046) */
   gueltigBis: string | null
+  /** Unverbindliche Richtofferte: nie annehmbar, kein Werkvertrag daraus (Chris 1.1.2027). */
+  richtofferte: boolean
   abgelaufen: boolean
   varianten: OffertVariante[]
   variante: string | null

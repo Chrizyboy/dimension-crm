@@ -21,9 +21,11 @@ function zusatz(t: TFunction, x: GngTeil): string {
     case 'eignung':
       return t('ausschreibungen.gng.referenzen', { count: Number(x.wert ?? 0), kwp: x.kwp ?? 0 })
     case 'quote':
-      return x.entschieden
-        ? t('ausschreibungen.gng.quote', { g: x.gewonnen, e: x.entschieden })
-        : t('ausschreibungen.gng.keineQuote')
+      if (!x.entschieden) return t('ausschreibungen.gng.keineQuote')
+      return t(x.bereich === 'kanton' ? 'ausschreibungen.gng.quoteKanton' : 'ausschreibungen.gng.quote', {
+        g: x.gewonnen,
+        e: x.entschieden,
+      })
     case 'nachweise':
       return x.fehlen?.length
         ? t('ausschreibungen.gng.fehlen', { count: x.fehlen.length })

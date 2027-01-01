@@ -53,11 +53,11 @@ export function berechneZahlungsplan(
 
 /**
  * Vorschlag für die Kondition: Batterie ohne Solaranlage → Einstellung «kondition_batterie» (70/30),
- * sonst «kondition_pv» (40/30/30).
+ * sonst «kondition_pv» (50/30/20).
  */
 export function vorschlagKondition(
   o: { kwp: number | null; anzahlModule: number | null; batterie: string | null },
-  standard: { pv: string; batterie: string } = { pv: '40_30_30', batterie: '70_30' },
+  standard: { pv: string; batterie: string } = { pv: 'normal', batterie: 'normal' },
 ): string {
   const pv = (o.kwp ?? 0) > 0 || (o.anzahlModule ?? 0) > 0
   return o.batterie && !pv ? standard.batterie : standard.pv

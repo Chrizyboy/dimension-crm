@@ -21025,6 +21025,7 @@ export type Database = {
           projekt_id: string | null
           projekt_nummer: string | null
           rabatt_prozent: number | null
+          richtofferte: boolean | null
           rueckfrage: string | null
           sprache: string | null
           stand: string | null
@@ -22815,6 +22816,7 @@ export type Database = {
       }
       auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       auftrag_erstellen: { Args: { p: Json; p_offerte: string }; Returns: string }
+      auftrag_vorbereiten: { Args: { p: Json; p_offerte: string }; Returns: string }
       ausgang_absender_ich: { Args: { p_id: string }; Returns: undefined }
       ausgang_aendern: { Args: { p: Json; p_id: string }; Returns: undefined }
       ausgang_als_gesendet: { Args: { p_id: string }; Returns: undefined }

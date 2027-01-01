@@ -31,6 +31,7 @@ import { useAuswahl } from '@/hooks/useAuswahl'
 import i18n from '@/i18n'
 import { formatDatum } from '@/lib/format'
 import { formatKundennummer } from '@/lib/kontakt'
+import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
 import type { Offerte } from '../types'
 import type { Entscheid } from './EntscheidDialog'
@@ -88,6 +89,7 @@ export function OffertKopf({
           <OffertStand stand={o.stand} />
           {versendet && <NachfassChip offerte={o} />}
           {o.imEingang && <Badge ton="info">{t('offerten.akte.imEingang')}</Badge>}
+          {o.richtofferte && <Badge ton="info">{t('offerten.akte.richtofferte')}</Badge>}
           {o.status !== 'angenommen' && o.status !== 'verloren' && (OFFERTEN_ZUSAETZE || o.chanceProzent !== null) && (
             <Badge>{t('offerten.chance.kurz', { p: o.chance })}</Badge>
           )}
@@ -119,15 +121,18 @@ export function OffertKopf({
       <Knopfleiste haupt="erste">
         {versendet && (
           <>
-            <Button
-              size="sm"
-              onClick={() => {
-                setEntscheid('angenommen')
-              }}
-            >
-              <Check />
-              {t('offerten.nachfassen.angenommen')}
-            </Button>
+            {/* Eine Richtofferte ist unverbindlich: annehmen geht erst mit der verbindlichen Offerte. */}
+            {!o.richtofferte && (
+              <Button
+                size="sm"
+                onClick={() => {
+                  setEntscheid('angenommen')
+                }}
+              >
+                <Check />
+                {t('offerten.nachfassen.angenommen')}
+              </Button>
+            )}
             <Button
               size="sm"
               variant="secondary"
@@ -193,16 +198,19 @@ export function OffertKopf({
             {t('offerten.akte.zurueck')}
           </Button>
         )}
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            void navigate({ to: '/pricing', search: { ansicht: 'kalkulation', offerte: o.id } })
-          }}
-        >
-          <Calculator />
-          {t('offerten.akte.kalkulation')}
-        </Button>
+        {/* Kalkulation nur mit Recht «Preise»: sonst endete der Knopf in einer leeren Preisliste (Prüfung 1.1.2027). */}
+        {hatRecht(ich, 'preise') && (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              void navigate({ to: '/pricing', search: { ansicht: 'kalkulation', offerte: o.id } })
+            }}
+          >
+            <Calculator />
+            {t('offerten.akte.kalkulation')}
+          </Button>
+        )}
         {o.email && (
           <Button
             size="sm"
