@@ -403,3 +403,53 @@
 .logo svg {
   overflow: visible;
 }
+
+/* Fusszeile: Die Links sind auch am Handy gross genug zum Antippen. */
+#fuss a {
+  display: inline-block;
+  padding: 9px 0;
+  margin: -9px 0;
+}
+
+/* Drucken: nur der Inhalt, ohne Leiste, Knöpfe und Formulare. Zugeklapptes öffnet app.js vor dem Druck. */
+@media print {
+  #reiter,
+  #konto,
+  #sprung,
+  #hausbild,
+  .knopf,
+  button,
+  form,
+  .zeile-knoepfe,
+  .nebenwege,
+  #hochladen,
+  #anliegen {
+    display: none !important;
+  }
+  body,
+  #rahmen,
+  .karte {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  #seite {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .spalten {
+    display: block;
+  }
+  .karte {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+    margin: 0 0 12px;
+  }
+  #fuss {
+    padding: 12px 0 0;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+  }
+}

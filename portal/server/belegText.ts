@@ -157,7 +157,8 @@ export function schweizerZeit(wert: string | null | undefined): { tag: string; z
     hour12: false,
   }).formatToParts(d)
   const t = (art: string) => teile.find((x) => x.type === art)?.value ?? ''
-  return { tag: `${t('day')}.${t('month')}.${t('year')}`, zeit: `${t('hour')}:${t('minute')}` }
+  // Uhrzeit wie im Portal: «14.32 Uhr».
+  return { tag: `${t('day')}.${t('month')}.${t('year')}`, zeit: `${Number(t('hour'))}.${t('minute')}` }
 }
 
 /**
@@ -196,7 +197,8 @@ export function belegInhalt(b: Beleg): BelegInhalt {
         ? fuelle(t.papier, { tag: z.tag })
         : fuelle(striche.length ? t.portalHand : t.portal, {
             tag: z.tag,
-            zeit: z.zeit,
+            // Französisch schreibt die Uhrzeit «14 h 32».
+            zeit: t === T.fr ? z.zeit.replace('.', ' h ') : z.zeit,
             kanal: p.kanal === 'mail' ? t.mail : t.sms,
           })
     return { name: rolle ? `${p.name} (${rolle})` : p.name, text: wie, ...(striche.length ? { striche } : {}) }

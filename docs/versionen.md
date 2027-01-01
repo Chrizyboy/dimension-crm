@@ -8,6 +8,9 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 ## 1.3.59
 
+- Kundenportal (Halora, noch aus): **zweite unabhängige Prüfung**. Nach der Unterschrift steht «So geht es weiter», der Nachweis liegt auch unter «Unterlagen», Abmelden gilt in jedem Fenster, bei einer Störung steht eine eigene Seite mit «Noch einmal versuchen». Fragen tragen den Bezug zu genau dem Projekt oder der Rechnung. Hochladen nimmt mehrere Dateien und fragt bei einer doppelten Datei nach. Es gibt eine Druckansicht.
+- Kundenportal (Halora, noch aus): Nach einer Frage, Nachricht oder Störungsmeldung bekommt der Kunde von selbst eine kurze **Eingangsbestätigung per E-Mail**: Nummer, bis wann wir uns melden, Telefon für Dringendes. Ohne seinen Text und ohne Link.
+- Offerten und Werkverträge: Der **Wunsch des Kunden aus dem Portal** steht in der Offert-Akte. **… muss nicht unterschreiben** fragt zuerst nach, und **Fürs Portal freigeben** sagt gleich, wer freigeben darf.
 - Kundenportal (Halora, noch aus): neuer Bereich **Projekt**. Der Kunde sieht den Weg vom Auftrag bis zur Übergabe als sechs Meilensteine mit den Schritten in seiner Sprache. Der Stand kommt direkt aus dem Fahrplan der Projekt-Akte: Was du dort erledigst oder als eingereicht setzt, sieht er sofort, mit Datum. Notizen, Fristen und interne Schritte sieht er nie.
 - Kundenportal (Halora, noch aus): **Zahlungen und Rechnungen**. Der Kunde sieht seinen Zahlungsplan mit jeder Rate (folgt, offen mit Zahlbar-bis, bezahlt am) und seine übrigen Rechnungen, mit denselben Zahlen wie hier. Das PDF kann er öffnen, wenn es hier abgelegt ist. Entwürfe, Stornos und Mahnstufen sieht er nie, und das Portal mahnt nicht.
 - Kundenportal (Halora, noch aus): **Anlage**. Der Kunde sieht seine Anlage aus der Anlage-Akte: Komponenten mit Seriennummer, Garantie-Daten, Link zum Monitoring des Herstellers, Wartungsvertrag und jeden Service-Fall mit Stand und Termin. Interne Texte eines Falls sieht er nie.

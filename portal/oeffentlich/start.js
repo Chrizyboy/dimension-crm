@@ -2,7 +2,8 @@
 // fertig aus der Datenbank; die Seite verspricht nichts, was dort nicht steht.
 
 import { anliegenKarte } from './anliegen.js'
-import { chf, h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { chf, dp, h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { kontaktLinks } from './kontakt.js'
 import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
 
@@ -34,8 +35,8 @@ function leiter(ctx, p) {
     fertig === alle.length
       ? t.alleFertig
       : [
-          `${fuelle(t.fortschritt, { n: fertig, alle: alle.length })}.`,
-          jetzt >= 0 ? `${t.jetzt}: ${alle[jetzt].titel}.` : '',
+          `${fertig === 0 ? t.anfang : fuelle(t.fortschritt, { n: fertig, alle: alle.length })}.`,
+          jetzt >= 0 ? `${t.jetzt}${dp(ctx.sprache)}${alle[jetzt].titel}.` : '',
         ]
           .filter(Boolean)
           .join(' ')
@@ -79,7 +80,7 @@ export function rueckmeldung(t, r, sprache) {
     'p',
     { klasse: 'rueck' },
     zeichen('uhr'),
-    h('span', null, h('strong', null, `${wort}: `), r.spaetestens ? `${t.spaetestens} ${tag}` : tag),
+    h('span', null, h('strong', null, `${wort}${dp(sprache)}`), r.spaetestens ? `${t.spaetestens} ${tag}` : tag),
   )
 }
 
@@ -129,7 +130,7 @@ function vorhaben(ctx, v, nr) {
             'p',
             { klasse: 'rueck' },
             zeichen('person'),
-            h('span', null, h('strong', null, `${t.zustaendig}: `), v.zustaendig.name),
+            h('span', null, h('strong', null, `${t.zustaendig}${dp(ctx.sprache)}`), v.zustaendig.name),
           )
         : null,
     ),
@@ -158,7 +159,7 @@ function ansteht(ctx) {
       h(
         'span',
         null,
-        h('strong', null, `${t.zahlung}: ${chf(betrag)}`),
+        h('strong', null, `${t.zahlung}${dp(ctx.sprache)}${chf(betrag)}`),
         h('br'),
         [x.text || ctx.t.rechnungen.art.frei, r?.faellig_am ? fuelle(t.zahlbarBis, { tag: tagKurz(r.faellig_am) }) : '']
           .filter(Boolean)
@@ -173,7 +174,7 @@ function ansteht(ctx) {
         'li',
         null,
         zeichen('uhr'),
-        h('span', null, h('strong', null, `${t.einsatz}: `), tagLang(f.termin_am, ctx.sprache)),
+        h('span', null, h('strong', null, `${t.einsatz}${dp(ctx.sprache)}`), tagLang(f.termin_am, ctx.sprache)),
       ),
     )
   if (!zahlungen.length && !einsaetze.length) return null
@@ -225,9 +226,14 @@ export function zeigeStart(ctx) {
           h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
           h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
         ),
-        p.email
-          ? h('a', { klasse: 'knopf', href: `mailto:${p.email}` }, zeichen('brief'), ctx.t.hilfe.schreiben)
-          : null,
+        // Ein Weg zuerst: die Nachricht im Portal (sie bleibt sichtbar, mit Antwort). Daneben Telefon und E-Mail zum
+        // Antippen, mit der Adresse ausgeschrieben, damit niemand raten muss, wohin die E-Mail geht.
+        h('a', { klasse: 'knopf dunkel', href: '#hilfe' }, zeichen('brief'), ctx.t.zugang.schreiben),
+        h(
+          'div',
+          { klasse: 'erreichen' },
+          kontaktLinks({ telefon: ctx.sicht.kontakt?.telefon, email: p.email }, ctx.t.hilfe),
+        ),
       )
     : null
   return [

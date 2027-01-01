@@ -14,11 +14,13 @@ import { smsSenden } from '../_shared/aspsms.ts'
 import {
   baueCodeMail,
   baueEmpfangMail,
+  baueMeldungMail,
   baueUnterschriftMail,
   baueUnterschriftSms,
   portalAnfrage,
   type CodeAuftrag,
   type EmpfangAuftrag,
+  type MeldungEmpfang,
   type UnterschriftAuftrag,
 } from '../_shared/portal.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
@@ -151,6 +153,15 @@ Deno.serve(async (req) => {
         { p_token: a.token, p_id: a.id, p_art: a.was, p_text: a.text, p_objekt: a.objekt, p_fassung: a.fassung },
       )
       if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg per E-Mail, einmal je Meldung. Die Meldung gilt auch, wenn die Mail nicht hinausgeht.
+      try {
+        const beleg = baueMeldungMail(
+          await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+        )
+        if (beleg) await sendeAlsApp(absender, beleg)
+      } catch {
+        console.error('portal: Empfangsbeleg zur Meldung nicht gesendet')
+      }
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
     if (a.art === 'termin_bestaetigen') {

@@ -62,6 +62,10 @@ function zeile(ctx, { titel, betrag, stand, r, rate }, meldung) {
       meldung && r && !r.pdf && stand !== 'bezahlt' && stand !== 'folgt'
         ? h('small', { klasse: 'ohne-pdf' }, t.ohnePdf)
         : null,
+      // Die Frage gehört zu genau dieser Rechnung: So muss bei uns niemand zurückfragen, welche gemeint ist.
+      meldung && r?.nummer && r.id
+        ? h('a', { klasse: 'textlink', href: `#hilfe/rechnung:${r.id}` }, t.frageZeile)
+        : null,
     ),
     h('div', { klasse: 'zahlung-rechts' }, h('span', { klasse: 'betrag' }, chf(betrag)), pdfKnopf(ctx, r, meldung)),
   )

@@ -169,6 +169,10 @@ export interface ZeichnerStand {
   /** Der Kunde kann im Portal unterschreiben: ohne unterschreibende Person lässt sich nicht freigeben. */
   noetig: boolean
   personen: FassungZeichner[]
+  /** Darf die angemeldete Person Werkverträge fürs Portal freigeben? Fehlt bei einem älteren Stand der Datenbank. */
+  darf?: boolean
+  /** Wer freigeben darf (Namen), damit der Dialog sagen kann, an wen man sich wendet. */
+  freigeber?: string[]
 }
 
 /** Braucht die Freigabe jemanden, der für uns unterschreibt, und wer kommt in Frage? (Nur beim Werkvertrag.) */
@@ -176,7 +180,12 @@ export async function ladeFassungZeichner(art: FassungArt, bezugId: string): Pro
   const { data, error } = await db().rpc('portal_fassung_zeichner', { p_art: art, p_bezug: bezugId })
   if (error) throw error
   const d = data as unknown as Partial<ZeichnerStand> | null
-  return { noetig: d?.noetig === true, personen: d?.personen ?? [] }
+  return {
+    noetig: d?.noetig === true,
+    personen: d?.personen ?? [],
+    darf: d?.darf !== false,
+    freigeber: d?.freigeber ?? [],
+  }
 }
 
 /**

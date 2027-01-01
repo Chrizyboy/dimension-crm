@@ -39,7 +39,7 @@ export function zugangTests() {
       await page.getByLabel('E-Mail-Adresse der Person').fill('petra.meier@test.local')
       await page.getByLabel('Mitlesen und Verträge mit mir unterschreiben').check()
       await page.getByRole('button', { name: 'Einladung wünschen' }).dblclick()
-      await expect(page.locator('#z-dank')).toContainText('Wir schicken Petra Meier eine Einladung')
+      await expect(page.locator('#z-dank')).toContainText('Ihr Wunsch ist bei uns angekommen. Wir prüfen ihn')
       expect((await zustand()).zaehler).toMatchObject({ anliegen: 1, vorgaenge: 1 })
       await page.goto('/#hilfe')
       await expect(page.locator('.meldungsliste li')).toContainText(
@@ -55,7 +55,11 @@ export function zugangTests() {
       await page.goto('/#zugang')
       await page.reload()
       await expect(page.getByText('Sie sind im Moment auf 2 Geräten angemeldet.')).toBeVisible()
+      // Erst die Rückfrage, dann wirklich abmelden.
       await page.getByRole('button', { name: 'Auf allen Geräten abmelden' }).click()
+      await expect(page.getByText('Sie werden auf allen Geräten abgemeldet, auch auf diesem.')).toBeVisible()
+      expect((await zustand()).sitzungen).toBe(2)
+      await page.getByRole('button', { name: 'Ja, überall abmelden' }).click()
       await expect(page.getByLabel('Ihre E-Mail-Adresse')).toBeVisible()
       expect((await zustand()).sitzungen).toBe(0)
       expect(await page.context().cookies()).toEqual([])

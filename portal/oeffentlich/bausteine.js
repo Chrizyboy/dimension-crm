@@ -115,6 +115,11 @@ export function anrede(person, worte) {
   return [person.vorname, person.nachname].filter(Boolean).join(' ') || person.firma || ''
 }
 
+/** Doppelpunkt nach einem Wort: im Französischen steht davor ein Abstand, der nicht umbricht («Paiement : …»). */
+export function dp(sprache) {
+  return sprache === 'fr' ? '\u00a0: ' : ': '
+}
+
 /** Adresse eines Gebäudes in einer Zeile. */
 export function adresse(g) {
   return [g?.strasse, [g?.plz, g?.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')

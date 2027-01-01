@@ -2,7 +2,7 @@
 -- Jede Meldung ist genau ein Vorgang mit genau einer Folge im CRM, auch bei Doppelklick oder zweitem Gerät.
 -- Ausführen: npm run db:test
 begin;
-select plan(36);
+select plan(39);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -185,6 +185,22 @@ select is((select jsonb_array_length(public.portal_anliegen_liste('00000000-0000
 select ok((select exists (select 1 from jsonb_array_elements(public.portal_anliegen_liste('00000000-0000-0000-0000-0000000097c1')) x
                            where x ->> 'art' = 'stoerung' and x ->> 'service_fall_id' is not null and x ->> 'von' = 'Sandra Probe')),
   'mit dem Service-Fall dazu und wer gemeldet hat');
+
+-- ---------- Empfangsbeleg per E-Mail ----------
+set local role service_role;
+select set_config('request.jwt.claims', '{"role": "service_role"}', true);
+select ok((select r @> '{"senden": true, "an": "peter@portal-anliegen.test", "art": "frage", "absender": "Halora Energie AG"}'
+             and r ->> 'bis' is not null
+           from public.portal_anliegen_empfang((select wert ->> 'token' from t where name = 'an'),
+                                               '00000000-0000-0000-0000-000000009701') r),
+  'Empfangsbeleg: die Datenbank gibt den Auftrag mit Art, Frist und Absender');
+select ok((select r = '{"senden": false}' from public.portal_anliegen_empfang(
+    (select wert ->> 'token' from t where name = 'an'), '00000000-0000-0000-0000-000000009701') r),
+  'Empfangsbeleg: je Meldung nur einmal');
+select ok((select r = '{"senden": false}' from public.portal_anliegen_empfang(
+    (select wert ->> 'token' from t where name = 'an_s'), '00000000-0000-0000-0000-000000009701') r),
+  'Empfangsbeleg: nicht für die Meldung einer anderen Person');
+reset role;
 
 -- ---------- Bremse und entzogener Zugang ----------
 reset role;

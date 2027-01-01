@@ -14685,10 +14685,20 @@
     "unterzeichnerGesetzt": "Die Person ist eingetragen. Sie sieht den Vertrag in ihrem Portal.",
     "unterzeichnerEntfernen": "{{name}} muss nicht unterschreiben",
     "unterzeichnerEntfernt": "{{name}} muss nicht mehr unterschreiben.",
+    "unterzeichnerFrage": "{{name}} wirklich entfernen? Der Vertrag gilt dann ohne diese Unterschrift.",
+    "unterzeichnerJa": "Ja, entfernen",
+    "nichtBerechtigt": "Du kannst Werkverträge nicht fürs Portal freigeben. Bitte wende dich an die Administration.",
+    "nichtBerechtigtWer": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}.",
     "unterschrieben": "Unterschriebener Vertrag (PDF)",
     "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet."
   },
   "portalWahl": {
+    "wunsch": {
+      "titel": "Wunsch des Kunden aus dem Portal vom {{datum}}",
+      "offen": "noch nicht beantwortet",
+      "beantwortet": "beantwortet",
+      "zurAufgabe": "Zur Aufgabe mit der Antwort"
+    },
     "titel": "Auswahl im Portal",
     "an": "Kunde kann wählen",
     "aus": "Aus",

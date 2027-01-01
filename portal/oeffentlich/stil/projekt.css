@@ -220,3 +220,8 @@
   font-size: 0.85rem;
   margin-top: 14px;
 }
+
+/* Ein Meilenstein, der hinter uns liegt und noch etwas offen hat: ein ruhiger Satz dazu. */
+.nachzug-text {
+  margin: 2px 0 8px;
+}

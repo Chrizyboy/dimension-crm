@@ -54,7 +54,7 @@ export function FreigebenDialog({
             <Button
               variant="primary"
               laedt={laeuft}
-              disabled={(mitDatei && !datei) || grund !== null}
+              disabled={(mitDatei && !datei) || grund !== null || zeichner?.darf === false}
               onClick={() => {
                 onFreigeben(datei, zeichner?.noetig ? fuerUns : null)
               }}
@@ -65,6 +65,14 @@ export function FreigebenDialog({
         }
       >
         <div className="flex flex-col gap-3 text-sm">
+          {/* Wer nicht freigeben darf, erfährt es gleich, nicht erst nach dem Ausfüllen. */}
+          {zeichner?.darf === false && (
+            <p className="text-warn text-sm" role="status">
+              {zeichner.freigeber?.length
+                ? t('portalFassung.nichtBerechtigtWer', { namen: zeichner.freigeber.join(', ') })
+                : t('portalFassung.nichtBerechtigt')}
+            </p>
+          )}
           {mitDatei && (
             <Feld
               id="portal-fassung-datei"

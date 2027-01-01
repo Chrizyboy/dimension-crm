@@ -6,6 +6,7 @@
 import { ruf } from './api.js'
 import { h, karte, marke, tagKurz, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
+import { rueckmeldung } from './start.js'
 import { oeffneDokument } from './unterlagen.js'
 import { istUnterschrift, unterschriftBild, unterschriftFeld } from './unterschriftFeld.js'
 
@@ -45,6 +46,32 @@ function personen(t, liste) {
 }
 
 /**
+ * «So geht es weiter» nach der Unterschrift. Der Satz und der Tag kommen aus der Datenbank (Stand des Vorhabens), die
+ * Seite verspricht nichts Eigenes. Steht eine Zahlung offen, führt ein Knopf direkt dorthin.
+ */
+function weiter(ctx) {
+  const t = ctx.t.vertrag
+  const v = (ctx.sicht.vorgaenge ?? []).find((x) => x.satz) ?? null
+  const offen = [...(ctx.sicht.zahlungen ?? []).flatMap((z) => z.raten ?? []), ...(ctx.sicht.rechnungen ?? [])].some(
+    (x) => x.stand === 'offen' || x.stand === 'teilbezahlt',
+  )
+  return karte(
+    t.weiterTitel,
+    { klasse: 'karte weiter' },
+    h('p', null, v?.satz ?? t.weiterText),
+    v ? rueckmeldung(ctx.t.start, v.rueckmeldung, ctx.sprache) : null,
+    h(
+      'div',
+      { klasse: 'zeile-knoepfe' },
+      offen
+        ? h('a', { klasse: 'knopf dunkel', href: '#rechnungen' }, zeichen('datei'), ctx.t.rechnungen.ansehen)
+        : null,
+      h('a', { klasse: 'knopf', href: '#start' }, zeichen('haus'), t.weiterStart),
+    ),
+  )
+}
+
+/**
  * Seite «Werkvertrag unterschreiben» für eine Fassung.
  * @param {any} ctx
  * @param {string} id Fassung aus der Adresse
@@ -52,13 +79,24 @@ function personen(t, liste) {
  */
 export function zeigeVertrag(ctx, id) {
   const t = ctx.t.vertrag
-  const d = (ctx.sicht.dokumente ?? []).find((x) => x.id === id && x.art === 'werkvertrag')
+  const vertraege = (ctx.sicht.dokumente ?? []).filter((x) => x.art === 'werkvertrag')
+  // Ohne Kennung (Zurück-Taste, alter Link) oder mit einer Fassung, die ersetzt wurde: der Werkvertrag, der jetzt gilt.
+  // Zuerst der, den die Person noch unterschreiben kann, sonst die jüngste Fassung.
+  const aktuell =
+    vertraege.find((x) => x.unterschrift?.kann) ??
+    [...vertraege].sort((a, b) => ((a.freigegeben_am ?? '') < (b.freigegeben_am ?? '') ? 1 : -1))[0]
+  const d = vertraege.find((x) => x.id === id) ?? aktuell
   const zurueck = h('a', { klasse: 'textlink', href: '#unterlagen' }, t.zurueck)
   if (!d)
     return [
-      h('h1', { klasse: 'seitentitel' }, t.titel),
-      h('section', { klasse: 'karte' }, h('p', null, t.gruende.dokument), zurueck),
+      h('h1', { klasse: 'seitentitel' }, t.titelFertig),
+      h('section', { klasse: 'karte' }, h('p', null, t.keiner), zurueck),
     ]
+  // Ein Link auf eine Fassung, die ersetzt wurde: Die Seite sagt es und zeigt die Fassung, die jetzt gilt.
+  const ersetzt = Boolean(id) && d.id !== id
+  // Die Adresse zeigt danach die Fassung, die wirklich offen ist.
+  if (d.id !== id) history.replaceState(null, '', `#vertrag/${d.id}`)
+  id = d.id
   if (lage.fassung !== id)
     Object.assign(lage, {
       fassung: id,
@@ -259,6 +297,7 @@ export function zeigeVertrag(ctx, id) {
   const zeichneKiste = () => {
     const ich = u?.ich === 'unterzeichnet'
     const teile = [meldung()]
+    if (ersetzt) teile.push(h('p', { klasse: 'notiz gold', role: 'status' }, h('span', null, t.ersetzt)))
     if (lage.fertig || ich || u?.stand === 'unterzeichnet') {
       teile.push(
         h(
@@ -297,6 +336,8 @@ export function zeigeVertrag(ctx, id) {
         ),
       )
     else teile.push(lesen())
+    // Nach der eigenen Unterschrift: was jetzt kommt, in den Worten und mit dem Tag aus unserer Planung.
+    if (lage.fertig || ich) teile.splice(teile.length - 1, 0, weiter(ctx))
     // Sobald jemand unterschrieben hat, gibt es den Nachweis. Ob diese Person ihn bekommt, prüft der Server.
     if (lage.fertig || u?.unterzeichner?.some((x) => x.am))
       teile.push(

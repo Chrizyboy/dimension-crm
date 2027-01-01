@@ -54,8 +54,8 @@ function eintrag(ctx, a, neu) {
       'div',
       { klasse: 'meldung-kopf' },
       h('strong', null, [t.namen[a.art] ?? t.namen.nachricht, a.nummer].filter(Boolean).join(' ')),
-      neu ? marke(t.neu, 'laeuft') : null,
-      marke(t.stand[a.stand] ?? t.stand.offen, TON[a.stand] ?? 'offen'),
+      // Eine Marke, nicht zwei: «neue Antwort» sagt schon, dass geantwortet ist. Nach dem Lesen steht der Stand da.
+      neu ? marke(t.neu, 'laeuft') : marke(t.stand[a.stand] ?? t.stand.offen, TON[a.stand] ?? 'offen'),
     ),
     h(
       'small',

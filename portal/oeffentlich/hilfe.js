@@ -35,7 +35,8 @@ export function zeigeHilfe(ctx, teil = '') {
           h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
         )
       : h('p', null, t.ohne),
-    p?.email ? h('a', { klasse: 'knopf dunkel', href: `mailto:${p.email}` }, zeichen('brief'), t.schreiben) : null,
+    // Die Adresse steht ausgeschrieben da: Man sieht, wohin die E-Mail geht, bevor das Mail-Programm aufgeht.
+    p?.email ? h('div', { klasse: 'erreichen' }, kontaktLinks({ email: p.email }, t)) : null,
   )
   // Die Firma selbst, für alles, was nicht warten kann: dieselbe Nummer wie auf der Anmeldeseite.
   const links = kontaktLinks(ctx.sicht.kontakt, t)

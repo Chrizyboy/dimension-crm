@@ -85,7 +85,7 @@ export function projektTests() {
       await expect(weg.nth(1)).toContainText('déposé le 28.01.2027')
       await expect(weg.nth(1)).toContainText('reste à faire')
       await expect(weg.nth(2)).toContainText('Nous en sommes ici')
-      await expect(page.getByText('Début du montage: lundi 8 mars')).toBeVisible()
+      await expect(page.getByText('Début du montage\u00a0: lundi 8 mars')).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 
       await fetch(`${ATTRAPPE}/projekt-fertig`)

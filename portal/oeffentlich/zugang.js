@@ -3,7 +3,7 @@
 // prüft ihn ein Mensch und gibt die Einladung frei.
 
 import { ruf } from './api.js'
-import { adresse, anrede, h, karte, tagLang, zeichen } from './bausteine.js'
+import { adresse, anrede, dp, h, karte, tagLang, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
 
 const MAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
@@ -33,7 +33,14 @@ function anmeldung(ctx) {
   const eins = h('button', { type: 'button', klasse: 'knopf' }, ctx.t.hilfe.abmelden)
   eins.addEventListener('click', () => ab('abmelden', eins))
   const alle = h('button', { type: 'button', klasse: 'knopf' }, t.alle)
-  alle.addEventListener('click', () => ab('abmelden-alle', alle))
+  // Zwei Schritte: Der erste Klick fragt nach, erst der zweite meldet überall ab.
+  let sicher = false
+  alle.addEventListener('click', () => {
+    if (sicher) return ab('abmelden-alle', alle)
+    sicher = true
+    alle.textContent = t.alleSicher
+    meldung.textContent = t.alleFrage
+  })
   return karte(
     t.anmeldung,
     { id: 'anmeldung' },
@@ -99,6 +106,7 @@ function einladen(ctx, haus) {
         ),
       ),
     ),
+    h('p', { klasse: 'leise' }, t.rechtHilfe),
     meldung,
     senden,
   )
@@ -108,6 +116,14 @@ function einladen(ctx, haus) {
     const wer = name.value.trim()
     const adr = mail.value.trim()
     if (wer.length < 2 || !MAIL.test(adr)) return (meldung.textContent = t.unvollstaendig)
+    // Die eigene Adresse oder jemand, der schon Zugang hat: Eine Einladung wäre sinnlos.
+    const gleich = (x) =>
+      String(x ?? '')
+        .trim()
+        .toLowerCase() === adr.toLowerCase()
+    if (gleich(ctx.sicht.zugang?.email)) return (meldung.textContent = t.eigene)
+    if ((ctx.sicht.personen ?? []).some((p) => p.objekt_id === haus.id && gleich(p.email)))
+      return (meldung.textContent = t.schonDa)
     senden.disabled = true
     meldung.textContent = ''
     const r = await ruf('anliegen', {
@@ -141,7 +157,7 @@ function personen(ctx, haus, mitAdresse) {
   const t = ctx.t.zugang
   const liste = (ctx.sicht.personen ?? []).filter((p) => p.objekt_id === haus.id)
   return karte(
-    mitAdresse ? `${t.personen}: ${adresse(haus)}` : t.personen,
+    mitAdresse ? `${t.personen}${dp(ctx.sprache)}${adresse(haus)}` : t.personen,
     { klasse: 'karte personen' },
     h('p', { klasse: 'leise' }, t.personenText),
     h(

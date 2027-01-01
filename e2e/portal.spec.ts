@@ -104,7 +104,10 @@ test.describe('Kundenportal am Handy', () => {
     await expect(page.getByText('Sie haben diesen Werkvertrag bereits unterschrieben.')).toBeVisible()
     // Die eigene Unterschrift steht bei der Person, als Zeichnung.
     await expect(page.getByRole('img', { name: 'Unterschrift von Hans Meier' })).toBeVisible()
-    await page.getByRole('link', { name: 'Start' }).click()
+    // Nach der Unterschrift steht da, wie es weitergeht, in den Worten aus der Planung.
+    const weiter = page.locator('section', { has: page.getByRole('heading', { name: 'So geht es weiter' }) })
+    await expect(weiter).toContainText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')
+    await page.getByRole('link', { name: 'Start', exact: true }).click()
     await expect(page.getByText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')).toBeVisible()
     await expect(page.getByRole('link', { name: /unterschreiben/ })).toHaveCount(0)
     await page.getByRole('link', { name: 'Unterlagen' }).click()

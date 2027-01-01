@@ -3,7 +3,7 @@
 // Datenbank sie daran und legt nichts doppelt an.
 
 import { ruf } from './api.js'
-import { adresse, h, karte, tagLang } from './bausteine.js'
+import { adresse, dp, h, karte, tagLang } from './bausteine.js'
 import { anliegenListe } from './anliegenListe.js'
 import { fuelle } from './texte.js'
 
@@ -50,6 +50,25 @@ function grund(ctx, r) {
 }
 
 /**
+ * Worauf sich eine Frage bezieht, in Worten: «Frage zum Projekt: Solaranlage» oder «Frage zur Rechnung RE-2027-0031».
+ * So weiss unsere Antwort-Person ohne Rückfrage, was gemeint ist. Ohne Kennung bleibt es beim Thema allein.
+ */
+function themaText(ctx, thema, id) {
+  const t = ctx.t.anliegen
+  if (thema === 'projekt') {
+    const alle = ctx.sicht.projekte ?? []
+    const p = alle.find((x) => x.id === id) ?? (alle.length === 1 ? alle[0] : null)
+    return p?.titel ? `${t.themen.projekt}${dp(ctx.sprache)}${p.titel}` : t.themen.projekt
+  }
+  const rechnungen = [
+    ...(ctx.sicht.zahlungen ?? []).flatMap((z) => z.raten ?? []).map((r) => r.rechnung),
+    ...(ctx.sicht.rechnungen ?? []),
+  ]
+  const r = rechnungen.find((x) => x?.id === id)
+  return r?.nummer ? fuelle(t.zuRechnung, { nr: r.nummer }) : t.themen.rechnung
+}
+
+/**
  * Formular «Wie können wir helfen?».
  * @param {any} ctx
  * @param {string} fassung Kennung eines Dokuments, wenn die Frage dazu gehört, sonst leer
@@ -62,7 +81,10 @@ export function anliegenFormular(ctx, fassung) {
   const alt = lese()
   // «Störung melden» bei der Anlage führt direkt zur Störung; «Frage zum Projekt» sagt uns, worum es geht.
   const gewuenscht = !dokument && arten.includes(fassung) ? fassung : ''
-  const thema = !dokument && Object.hasOwn(t.themen, fassung) ? fassung : ''
+  // «projekt:<id>» oder «rechnung:<id>»: die Frage gehört zu genau diesem Projekt oder dieser Rechnung.
+  const [themaName, themaId = ''] = String(fassung).split(':')
+  const thema = !dokument && Object.hasOwn(t.themen, themaName) ? themaName : ''
+  const bezug = thema ? themaText(ctx, thema, themaId) : ''
   const entwurf = {
     id: alt?.id ?? crypto.randomUUID(),
     wahl: gewuenscht || (!dokument && !thema && arten.includes(alt?.wahl) ? alt.wahl : 'nachricht'),
@@ -70,7 +92,7 @@ export function anliegenFormular(ctx, fassung) {
     objekt: alt?.objekt ?? '',
   }
   /** Zeile, die unserer Antwort-Person sagt, von welcher Seite die Frage kommt. Sie zählt zur Länge. */
-  const vorspann = thema ? `${t.themen[thema]}\n` : ''
+  const vorspann = thema ? `${bezug}\n` : ''
   const platz = LAENGE - vorspann.length
 
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
@@ -158,7 +180,13 @@ export function anliegenFormular(ctx, fassung) {
           ),
         )
       : null,
-    thema ? h('p', { klasse: 'notiz gold' }, h('span', null, t.themen[thema])) : null,
+    thema
+      ? h(
+          'p',
+          { klasse: 'notiz gold' },
+          h('span', null, fuelle(t.zuThema, { thema: bezug }), ' ', h('a', { href: '#hilfe' }, t.ohneBezug)),
+        )
+      : null,
     wahl,
     gefahr,
     hausFeld,
@@ -191,9 +219,12 @@ export function anliegenFormular(ctx, fassung) {
     }
     merke(null)
     const bis = tagLang(r.daten.rueckmeldung_bis, ctx.sprache)
+    const telefon = ctx.sicht.kontakt?.telefon
     dank = [
       bis ? fuelle(t.dankBis, { tag: bis }) : t.dank,
       r.daten.nummer ? fuelle(t.dankNummer, { nummer: r.daten.nummer }) : '',
+      // Eine Störung kann eilen: die Nummer für Dringendes steht gleich in der Bestätigung.
+      entwurf.wahl === 'stoerung' && telefon ? fuelle(t.dankDringend, { telefon }) : '',
     ]
       .filter(Boolean)
       .join(' ')

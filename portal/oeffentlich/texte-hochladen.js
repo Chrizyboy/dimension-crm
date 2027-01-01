@@ -17,6 +17,7 @@ export const HOCHLADEN = {
     laeuft: 'wird hochgeladen …',
     wartet: 'wartet',
     nochmal: 'Noch einmal versuchen',
+    trotzdem: 'Trotzdem hochladen',
     weg: 'Entfernen',
     dank: {
       eins: 'Vielen Dank. Ihre Datei ist bei uns angekommen.',
@@ -27,7 +28,9 @@ export const HOCHLADEN = {
     namen: { stromrechnung: 'Stromrechnung', foto: 'Foto', dokument: 'Dokument' },
     am: '{art} · {tag} · {groesse}',
     gruende: {
-      typ: 'Dieses Format können wir nicht annehmen. Bitte wählen Sie ein PDF oder ein Foto (JPG oder PNG).',
+      typ: 'Dieses Format können wir nicht annehmen. Bitte wählen Sie ein PDF oder ein Foto (JPG, PNG oder WebP).',
+      doppelt:
+        'Eine Datei mit dieser Grösse haben Sie uns schon geschickt. Ist es eine andere, laden Sie sie trotzdem hoch.',
       zuGross:
         'Diese Datei ist grösser als {mb} MB. Bitte wählen Sie eine kleinere Datei oder schicken Sie mehrere einzelne Seiten.',
       leer: 'Diese Datei ist leer.',
@@ -54,6 +57,7 @@ export const HOCHLADEN = {
     laeuft: 'envoi en cours …',
     wartet: 'en attente',
     nochmal: 'Réessayer',
+    trotzdem: 'Envoyer quand même',
     weg: 'Retirer',
     dank: { eins: 'Merci. Nous avons bien reçu votre fichier.', mehr: 'Merci. Nous avons bien reçu {n} fichiers.' },
     liste: 'Envoyé par vous',
@@ -61,7 +65,9 @@ export const HOCHLADEN = {
     namen: { stromrechnung: 'Facture d’électricité', foto: 'Photo', dokument: 'Document' },
     am: '{art} · {tag} · {groesse}',
     gruende: {
-      typ: 'Nous ne pouvons pas accepter ce format. Veuillez choisir un PDF ou une photo (JPG ou PNG).',
+      typ: 'Nous ne pouvons pas accepter ce format. Veuillez choisir un PDF ou une photo (JPG, PNG ou WebP).',
+      doppelt:
+        'Vous nous avez déjà envoyé un fichier de cette taille. S’il s’agit d’un autre fichier, envoyez-le quand même.',
       zuGross: 'Ce fichier dépasse {mb} Mo. Veuillez choisir un fichier plus petit ou envoyer les pages séparément.',
       leer: 'Ce fichier est vide.',
       verbindung: 'Pas encore envoyé : il n’y a pas de connexion. Veuillez réessayer.',

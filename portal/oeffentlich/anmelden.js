@@ -32,6 +32,8 @@ function merke(email, codes = 0) {
 
 const alt = gemerkt()
 /** Was die Person schon eingegeben hat. Bleibt beim Neuzeichnen (Sprachwechsel) und beim Neuladen erhalten. */
+/** Falsche Eingaben zum aktuellen Code. Ein neuer Code beginnt wieder bei null. */
+let falsch = 0
 const lage = {
   schritt: alt ? 'code' : 'email',
   email: alt?.email ?? '',
@@ -54,7 +56,9 @@ export function zeigeAnmelden(ctx, hinweis) {
     const meldung = lage.meldung || hinweis
     const kopf = [
       h('h1', { id: 'anmelden-titel', klasse: 'seitentitel' }, t.kopf),
-      meldung ? h('p', { klasse: `notiz ${lage.meldung ? lage.ton : 'gold'}`, role: 'status' }, meldung) : null,
+      meldung
+        ? h('p', { klasse: `notiz ${lage.meldung ? lage.ton : 'gold'}`, role: 'status', id: 'f-meldung' }, meldung)
+        : null,
     ]
     kiste.replaceChildren(...kopf.filter(Boolean), lage.schritt === 'email' ? emailForm() : codeForm())
     kiste.append(
@@ -100,6 +104,7 @@ export function zeigeAnmelden(ctx, hinweis) {
       merke(lage.email, lage.codes)
       // Ob es die Adresse gibt und ob gebremst wird, verrät der Server nie. Wer mehrmals anfordert, bekommt
       // deshalb hier den Satz, der in beiden Fällen stimmt.
+      falsch = 0
       const viele = lage.codes >= VIELE_CODES
       Object.assign(lage, { schritt: 'code', meldung: viele ? t.viele : t.gesendet, ton: viele ? 'gold' : 'gut' })
     } else Object.assign(lage, { meldung: r.status === 502 ? t.versand : ctx.fehlerText(r), ton: 'ernst' })
@@ -114,6 +119,9 @@ export function zeigeAnmelden(ctx, hinweis) {
       inputmode: 'email',
       required: true,
       value: lage.email,
+      // Eine Fehlermeldung gehört für Vorlese-Programme zum Feld.
+      'aria-invalid': lage.ton === 'ernst' ? 'true' : null,
+      'aria-describedby': lage.meldung ? 'f-meldung' : null,
     })
     const knopf = h('button', { klasse: 'knopf haupt voll' }, t.senden)
     return h(
@@ -151,6 +159,8 @@ export function zeigeAnmelden(ctx, hinweis) {
       // Keine Längengrenze am Feld: Wer «516 916» aus der E-Mail einfügt, soll alle sechs Ziffern behalten.
       pattern: '[0-9 ]*',
       required: true,
+      'aria-invalid': lage.ton === 'ernst' ? 'true' : null,
+      'aria-describedby': lage.meldung ? 'f-meldung' : null,
     })
     const knopf = h('button', { klasse: 'knopf haupt voll', disabled: true }, t.los)
     feld.addEventListener('input', () => {
@@ -173,7 +183,11 @@ export function zeigeAnmelden(ctx, hinweis) {
               await ctx.neuLaden()
               return
             }
-            Object.assign(lage, { meldung: r.status === 401 ? t.falsch : ctx.fehlerText(r), ton: 'ernst' })
+            // Nach fünf falschen Eingaben gilt der Code nicht mehr (Regel der Datenbank). Das sagt die Seite, statt
+            // weiter «stimmt nicht» zu melden.
+            if (r.status === 401) falsch++
+            const text = r.status !== 401 ? ctx.fehlerText(r) : falsch >= 5 ? t.verbraucht : t.falsch
+            Object.assign(lage, { meldung: text, ton: 'ernst' })
             zeichneKiste()
             kiste.querySelector('input')?.focus()
           })

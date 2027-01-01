@@ -33,7 +33,7 @@ export function anlageTests() {
         // Ohne eingetragenes Datum steht keine Frist da.
         await expect(teile.getByRole('listitem').nth(3)).not.toContainText('Garantie')
 
-        const monitoring = page.getByRole('link', { name: /Monitoring öffnen/ })
+        const monitoring = page.getByRole('link', { name: /Überwachung öffnen/ })
         await expect(monitoring).toHaveAttribute('href', 'https://eu5.fusionsolar.huawei.com/')
         await expect(monitoring).toHaveAttribute('target', '_blank')
         await expect(monitoring).toHaveAttribute('rel', /noopener/)

@@ -84,6 +84,19 @@ function zeile(ctx, d, meldung) {
             t.unterschrieben,
           )
         : oeffnen,
+      // Der Nachweis der Unterschrift liegt bei den Unterlagen, nicht nur auf der Seite des Vertrags.
+      d.art === 'werkvertrag' && d.unterschrift?.unterzeichner?.some((x) => x.am && x.weg !== 'papier')
+        ? h(
+            'a',
+            {
+              klasse: 'knopf klein',
+              href: `/api/beleg.pdf?f=${encodeURIComponent(d.id)}`,
+              download: 'halora-nachweis-unterschrift.pdf',
+            },
+            zeichen('schild'),
+            ctx.t.vertrag.belegTitel,
+          )
+        : null,
       h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
     ),
   )

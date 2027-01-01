@@ -137,10 +137,14 @@ export function vertragTests() {
         const z = await zustand()
         expect(z.zaehler.vertragFassungen).toBe(2)
 
-        // Die alte Fassung gibt es nicht mehr: Wer sie noch offen hat, kann sie nicht unterschreiben.
+        // Die alte Fassung gibt es nicht mehr: Wer ihren Link noch hat, sieht einen Satz dazu und die Fassung, die gilt.
         await page.goto('/#vertrag/44444444-4444-4444-8444-000000000001')
-        await expect(page.getByText(/Diese Fassung gibt es nicht mehr\./)).toBeVisible()
-        await expect(page.getByRole('button', { name: 'Code anfordern' })).toHaveCount(0)
+        await expect(page.getByText('Die Fassung aus Ihrem Link gilt nicht mehr.')).toBeVisible()
+        await expect(page).toHaveURL(/#vertrag\/44444444-4444-4444-8444-000000000002$/)
+        // Ohne Kennung (Zurück-Taste, alter Link) zeigt die Seite ebenfalls den Werkvertrag, der jetzt gilt.
+        await page.goto('/#vertrag')
+        await expect(page.getByRole('heading', { name: 'Werkvertrag unterschreiben' })).toBeVisible()
+        await expect(page).toHaveURL(/#vertrag\/44444444-4444-4444-8444-000000000002$/)
       })
 
       test('Start führt zum bereitliegenden Vertrag; ohne Zusätze gilt die Offerte, wie sie ist', async ({ page }) => {
@@ -148,7 +152,7 @@ export function vertragTests() {
         await page.getByRole('link', { name: 'Offerte ansehen und zusammenstellen' }).click()
         await page.getByRole('button', { name: 'Werkvertrag erstellen und unterschreiben' }).click()
         await expect(page.getByRole('heading', { name: 'Werkvertrag unterschreiben' })).toBeVisible()
-        await page.getByRole('navigation').getByRole('link', { name: 'Start' }).click()
+        await page.getByRole('navigation').getByRole('link', { name: 'Start', exact: true }).click()
         await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
         await expect(page).toHaveURL(/#vertrag\/44444444-4444-4444-8444-000000000001$/)
         await page.getByRole('link', { name: 'Auswahl ändern' }).click()

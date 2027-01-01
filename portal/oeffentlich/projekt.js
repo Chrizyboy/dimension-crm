@@ -2,7 +2,7 @@
 // Stand, Titel und Wortlaut kommen fertig aus der Datenbank (portal_sicht.projekte) und damit aus demselben Fahrplan,
 // mit dem die Projektleitung im CRM arbeitet. Die Seite zählt nur, was sie zeigt.
 
-import { h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { dp, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { rueckmeldung } from './start.js'
 import { fuelle } from './texte.js'
 
@@ -62,6 +62,8 @@ function meilenstein(t, m, nr) {
         m.jetzt ? 'laeuft' : TON[stand],
       ),
     ),
+    // Liegt der Meilenstein hinter uns und ist doch noch etwas offen: sagen, dass das kein Fehler ist.
+    m.nachzug && stand !== 'erledigt' ? h('p', { klasse: 'leise nachzug-text' }, t.nachzugText) : null,
     stand === 'erledigt' && n
       ? h('details', null, h('summary', null, n === 1 ? t.schritt : fuelle(t.schritte, { n })), liste)
       : liste,
@@ -88,7 +90,12 @@ function projekt(ctx, p, nr) {
             { klasse: 'balken', 'aria-hidden': 'true' },
             alle.map((m) => h('i', { klasse: `ist-${TON[m.stand] ? m.stand : 'offen'}` })),
           ),
-          fertig === alle.length ? t.alleFertig : fuelle(t.fortschritt, { n: fertig, alle: alle.length }),
+          // «0 von 6 abgeschlossen» klingt nach Stillstand: Am Anfang sagt die Seite, dass es losgegangen ist.
+          fertig === alle.length
+            ? t.alleFertig
+            : fertig === 0
+              ? t.anfang
+              : fuelle(t.fortschritt, { n: fertig, alle: alle.length }),
         )
       : null,
     h(
@@ -101,7 +108,12 @@ function projekt(ctx, p, nr) {
               'p',
               { klasse: 'rueck' },
               zeichen('uhr'),
-              h('span', null, h('strong', null, `${t.montageAb}: `), tagLang(p.montage_ab, ctx.sprache)),
+              h(
+                'span',
+                null,
+                h('strong', null, `${t.montageAb}${dp(ctx.sprache)}`),
+                tagLang(p.montage_ab, ctx.sprache),
+              ),
             )
           : null),
     ),
@@ -127,9 +139,13 @@ function projekt(ctx, p, nr) {
           h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.zustaendig.name.slice(0, 1)),
           h('span', null, h('strong', null, p.zustaendig.name), h('br'), ctx.sicht.absender ?? ''),
         ),
-        h('a', { klasse: 'knopf dunkel', href: '#hilfe/projekt' }, zeichen('brief'), t.frage),
+        h('a', { klasse: 'knopf dunkel', href: `#hilfe/projekt:${p.id}` }, zeichen('brief'), t.frage),
       )
-    : karte(t.leitung, null, h('a', { klasse: 'knopf dunkel', href: '#hilfe/projekt' }, zeichen('brief'), t.frage))
+    : karte(
+        t.leitung,
+        null,
+        h('a', { klasse: 'knopf dunkel', href: `#hilfe/projekt:${p.id}` }, zeichen('brief'), t.frage),
+      )
   const beide = spalten([weg], [leitung, alle.length ? h('p', { klasse: 'leise quelle' }, t.quelle) : null])
   beide.classList.add('projekt-spalten')
   return [kopf, beide]

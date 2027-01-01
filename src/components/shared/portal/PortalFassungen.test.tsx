@@ -178,6 +178,25 @@ describe('PortalFassungen', () => {
     })
   })
 
+  it('Wer Werkverträge nicht freigeben darf, liest es gleich beim Öffnen und erfährt, wer es kann', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    dienst.ladeFassungZeichner.mockResolvedValue({
+      noetig: true,
+      darf: false,
+      freigeber: ['Anna Beispiel', 'Bruno Beispiel'],
+      personen: [{ id: 'p2', name: 'Bruno Beispiel', ich: false, hinterlegt: true, bereit: true }],
+    })
+    const user = userEvent.setup()
+    zeige(vi.fn().mockResolvedValue(new Blob(['%PDF-1.7'], { type: 'application/pdf' })), 'k1')
+    await user.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    expect(
+      await screen.findByText(
+        'Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: Anna Beispiel, Bruno Beispiel.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1)).toBeDisabled()
+  })
+
   it('Werkvertrag zum Unterschreiben: ohne Person mit bereitliegender Unterschrift keine Freigabe', async () => {
     dienst.ladeFassungen.mockResolvedValue([])
     dienst.ladeFassungZeichner.mockResolvedValue({
@@ -259,7 +278,11 @@ describe('PortalFassungen', () => {
       expect(dienst.unterzeichnerSetzen).toHaveBeenCalledWith('f2', 'z-b')
     })
 
+    // Erst die Rückfrage, dann wirklich entfernen.
     await nutzer.click(await screen.findByRole('button', { name: 'Bruno Probe muss nicht unterschreiben' }))
+    expect(screen.getByText(/Bruno Probe wirklich entfernen\?/)).toBeInTheDocument()
+    expect(dienst.unterzeichnerEntfernen).not.toHaveBeenCalled()
+    await nutzer.click(screen.getByRole('button', { name: 'Ja, entfernen' }))
     await waitFor(() => {
       expect(dienst.unterzeichnerEntfernen).toHaveBeenCalledWith('b')
     })

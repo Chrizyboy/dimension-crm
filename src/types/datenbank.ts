@@ -23698,6 +23698,7 @@ export type Database = {
       portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
       portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
       portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
+      portal_anliegen_empfang: { Args: { p_anliegen: string; p_token: string }; Returns: Json }
       portal_anliegen_erfassen: {
         Args: { p_art: string; p_fassung?: string; p_id: string; p_objekt?: string; p_text: string; p_token: string }
         Returns: Json

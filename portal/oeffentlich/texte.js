@@ -49,6 +49,8 @@ const DE = {
     code: 'Code aus der E-Mail (sechs Ziffern)',
     los: 'Anmelden',
     falsch: 'Der Code stimmt nicht oder ist abgelaufen. Bitte prüfen Sie ihn oder fordern Sie einen neuen an.',
+    verbraucht:
+      'Nach mehreren falschen Eingaben gilt dieser Code nicht mehr. Bitte fordern Sie mit «Neuen Code senden» einen neuen an.',
     andere: 'Andere Adresse eingeben',
     neu: 'Neuen Code senden',
     versand: 'Wir konnten den Code gerade nicht senden. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
@@ -156,6 +158,12 @@ const DE = {
     belegText:
       'Wer hat wann welche Fassung unterschrieben, mit Datum, Uhrzeit und Code: schwarz auf weiss, zum Ablegen.',
     belegKnopf: 'Nachweis als PDF',
+    keiner:
+      'Im Moment liegt kein Werkvertrag für Sie bereit. Sobald es so weit ist, finden Sie ihn hier und unter «Unterlagen».',
+    ersetzt: 'Die Fassung aus Ihrem Link gilt nicht mehr. Hier sehen Sie die Fassung, die jetzt gilt.',
+    weiterTitel: 'So geht es weiter',
+    weiterText: 'Wir melden uns bei Ihnen für die nächsten Schritte.',
+    weiterStart: 'Zur Startseite',
     gruende: {
       keine_nummer:
         'Für den Code per SMS fehlt uns Ihre Handynummer. Bitte rufen Sie uns an. Sie können auch auf Papier unterschreiben.',
@@ -189,8 +197,13 @@ const DE = {
       'Sie melden sich immer mit einem Code an, den wir Ihnen per E-Mail schicken. Wir fragen Sie nie am Telefon oder per E-Mail nach diesem Code.',
   },
   fuss: { impressum: 'Impressum', datenschutz: 'Datenschutz', neuesFenster: '(öffnet in einem neuen Fenster)' },
-  anreden: { Herr: 'Herr', Frau: 'Frau' },
+  anreden: { Herr: 'Herr', Frau: 'Frau', Familie: 'Familie' },
   neuesZeichen: '{n} neue Antwort',
+  stoerung: {
+    titel: 'Mein Halora ist gerade nicht erreichbar',
+    text: 'Ihre Angaben sind sicher. Sie müssen sich nicht neu anmelden. Ist es dringend, rufen Sie uns bitte an.',
+    nochmal: 'Noch einmal versuchen',
+  },
 }
 
 const FR = {
@@ -232,6 +245,8 @@ const FR = {
     code: 'Code reçu par e-mail (six chiffres)',
     los: 'Se connecter',
     falsch: 'Le code est incorrect ou a expiré. Veuillez le vérifier ou en demander un nouveau.',
+    verbraucht:
+      'Après plusieurs saisies incorrectes, ce code n’est plus valable. Veuillez en demander un nouveau avec « Envoyer un nouveau code ».',
     andere: 'Saisir une autre adresse',
     neu: 'Envoyer un nouveau code',
     versand: 'Nous n’avons pas pu envoyer le code. Veuillez réessayer dans quelques minutes.',
@@ -336,6 +351,12 @@ const FR = {
     belegTitel: 'Preuve de la signature',
     belegText: 'Qui a signé quelle version et quand, avec date, heure et code : noir sur blanc, à classer.',
     belegKnopf: 'Preuve en PDF',
+    keiner:
+      'Aucun contrat d’entreprise n’est disponible pour vous en ce moment. Dès qu’il sera prêt, vous le trouverez ici et sous « Documents ».',
+    ersetzt: 'La version de votre lien n’est plus valable. Voici la version actuellement en vigueur.',
+    weiterTitel: 'Et maintenant ?',
+    weiterText: 'Nous vous contacterons pour les prochaines étapes.',
+    weiterStart: 'Vers l’accueil',
     gruende: {
       keine_nummer:
         'Il nous manque votre numéro de portable pour le code par SMS. Veuillez nous appeler. Vous pouvez aussi signer sur papier.',
@@ -370,8 +391,13 @@ const FR = {
     datenschutz: 'Protection des données',
     neuesFenster: '(s’ouvre dans une nouvelle fenêtre)',
   },
-  anreden: { Herr: 'Monsieur', Frau: 'Madame' },
+  anreden: { Herr: 'Monsieur', Frau: 'Madame', Familie: 'Famille' },
   neuesZeichen: '{n} nouvelle réponse',
+  stoerung: {
+    titel: 'Mein Halora est momentanément inaccessible',
+    text: 'Vos données sont en sécurité. Vous n’avez pas besoin de vous reconnecter. En cas d’urgence, appelez-nous.',
+    nochmal: 'Réessayer',
+  },
 }
 
 /** Die Texte einer Sprache. Unbekanntes fällt auf Deutsch zurück. */

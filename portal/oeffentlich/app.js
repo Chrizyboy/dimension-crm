@@ -54,7 +54,7 @@ function startSprache() {
   return navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'de'
 }
 
-const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '', geladen: 0 }
+const zustand = { sprache: startSprache(), sicht: null, hinweis: '', zuletzt: '', geladen: 0, stoerung: '' }
 /** Nach so vielen Millisekunden holt ein Seitenwechsel den Stand neu (zweites Gerät, Antwort von Halora). */
 const FRISCH_MS = 30_000
 const el = (id) => document.getElementById(id)
@@ -89,7 +89,9 @@ const ctx = {
   abgemeldet: () => {
     zustand.sicht = null
     zustand.hinweis = texte(zustand.sprache).anmelden.abgemeldet
-    location.hash = ''
+    // Die Adresse zeigt danach keine Seite mehr an, die es ohne Anmeldung nicht gibt.
+    history.replaceState(null, '', location.pathname)
+    sageAllenFenstern()
     zeichne()
   },
   /** Sprache vor der Anmeldung wechseln. */
@@ -111,6 +113,18 @@ const ctx = {
   },
 }
 
+/**
+ * Abmelden gilt in jedem offenen Fenster dieses Browsers: Das Fenster, in dem abgemeldet wird, sagt es den anderen
+ * über den gemeinsamen Speicher. Ohne Speicher (privater Modus) merkt es das andere Fenster beim nächsten Klick.
+ */
+function sageAllenFenstern() {
+  try {
+    localStorage.setItem('mh_abgemeldet', String(Date.now()))
+  } catch {
+    // Der Server kennt die Sitzung ohnehin nicht mehr.
+  }
+}
+
 /** Lädt die Sicht. «angemeldet: false» oder 401 heisst nur: nicht angemeldet. */
 async function lade() {
   const r = await ruf('sicht')
@@ -119,12 +133,37 @@ async function lade() {
     zustand.sicht = r.daten.sicht
     zustand.sprache = r.daten.sicht.person?.sprache === 'fr' ? 'fr' : 'de'
     zustand.hinweis = ''
+    zustand.stoerung = ''
     return
   }
   // Kurz ohne Verbindung: Was schon geladen ist, bleibt stehen. Niemand soll deswegen bei der Anmeldung landen.
   if (r.status === 0 && zustand.sicht) return
   zustand.sicht = null
-  if (r.status !== 401 && r.daten.angemeldet !== false) zustand.hinweis = ctx.fehlerText(r)
+  // Der Server antwortet nicht oder mit einem Fehler: Das ist keine Abmeldung. Die Seite sagt, was los ist, und
+  // bietet an, es noch einmal zu versuchen, statt nach einem neuen Code zu fragen.
+  zustand.stoerung = r.status !== 401 && r.daten.angemeldet !== false ? ctx.fehlerText(r) : ''
+}
+
+/** Seite bei einer Störung: ein Satz, ein Knopf «Noch einmal versuchen», darunter wie man uns erreicht. */
+function zeigeStoerung() {
+  const t = texte(zustand.sprache)
+  const knopf = h('button', { type: 'button', klasse: 'knopf haupt voll' }, t.stoerung.nochmal)
+  knopf.addEventListener('click', async () => {
+    if (knopf.disabled) return
+    knopf.disabled = true
+    await lade()
+    zeichne()
+  })
+  return [
+    h('h1', { klasse: 'seitentitel' }, t.stoerung.titel),
+    h(
+      'section',
+      { klasse: 'karte' },
+      h('p', { klasse: 'notiz ernst', role: 'alert' }, zeichen('warnung'), h('span', null, zustand.stoerung)),
+      h('p', null, t.stoerung.text),
+      knopf,
+    ),
+  ]
 }
 
 /** Seite und Zusatz aus der Adresse: «#vertrag/<id>» → ['vertrag', '<id>']. */
@@ -258,15 +297,16 @@ function zeichne() {
   el('hausbild-hinweis').textContent = t.beispielbild
   const inhalt = el('inhalt')
   if (!zustand.sicht) {
+    const seite = zustand.stoerung ? 'stoerung' : 'anmelden'
     el('rahmen').dataset.seite = 'anmelden'
     zeichneReiter('')
     zeichneKonto('')
     el('gruss-zeile').textContent = t.anmelden.zeile
     el('gruss-titel').textContent = t.anmelden.titel
-    document.title = `${t.anmelden.kopf} · Mein Halora`
-    bewege(inhalt, zustand.zuletzt !== 'anmelden')
-    inhalt.replaceChildren(...zeigeAnmelden(ctx, zustand.hinweis))
-    zustand.zuletzt = 'anmelden'
+    document.title = `${zustand.stoerung ? t.stoerung.titel : t.anmelden.kopf} · Mein Halora`
+    bewege(inhalt, zustand.zuletzt !== seite)
+    inhalt.replaceChildren(...(zustand.stoerung ? zeigeStoerung() : zeigeAnmelden(ctx, zustand.hinweis)))
+    zustand.zuletzt = seite
     const sprache = zustand.sprache
     void holeKontakt(sprache).then((k) => {
       if (!zustand.sicht && zustand.sprache === sprache) zeichneFuss(k)
@@ -312,6 +352,24 @@ document.addEventListener('visibilitychange', async () => {
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '')) return ctx.veraltet()
   await lade()
   zeichne()
+})
+// In einem anderen Fenster abgemeldet: Dieses Fenster zeigt sofort die Anmeldung, nicht mehr den alten Stand.
+window.addEventListener('storage', (e) => {
+  if (e.key !== 'mh_abgemeldet' || !e.newValue || !zustand.sicht) return
+  zustand.sicht = null
+  zustand.hinweis = texte(zustand.sprache).anmelden.abgemeldet
+  history.replaceState(null, '', location.pathname)
+  zeichne()
+})
+// Drucken: Zugeklapptes (erledigte Schritte, frühere Einträge) gehört aufs Papier. Danach ist es wieder zu.
+let vorDruck = []
+window.addEventListener('beforeprint', () => {
+  vorDruck = [...document.querySelectorAll('details:not([open])')]
+  for (const d of vorDruck) d.open = true
+})
+window.addEventListener('afterprint', () => {
+  for (const d of vorDruck) d.open = false
+  vorDruck = []
 })
 window.addEventListener('resize', pruefePlatz)
 await lade()
