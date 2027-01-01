@@ -23,7 +23,8 @@ export function TagesMail({ tag, onSchliessen }: { tag: MeinTag; onSchliessen: (
   const sprache = useUi((z) => z.sprache)
   const ich = useAnmeldung((z) => z.ich)
   const datum = formatDatum(tag.heute)
-  const [an, setAn] = useState(ich?.email ?? '')
+  // Nur an die eigene Adresse (Titel «an mich»); die Datenbank lehnt jede andere ab (Prüfung 1.1.2027, TEAM-04).
+  const an = ich?.email ?? ''
   const [text, setText] = useState(() =>
     tagesMailText(tag, (l) => t(`tag.liste.${l}`), t('tag.mail.kopf', { datum, name: tag.person.name })),
   )
@@ -67,14 +68,7 @@ export function TagesMail({ tag, onSchliessen }: { tag: MeinTag; onSchliessen: (
             label={t('tag.mail.an')}
             {...(ich?.email ? {} : { hinweis: t('tag.mail.ohneAdresse') })}
           >
-            <Input
-              id="tag-mail-an"
-              type="email"
-              value={an}
-              onChange={(e) => {
-                setAn(e.target.value)
-              }}
-            />
+            <Input id="tag-mail-an" type="email" value={an} readOnly />
           </Feld>
           <Textarea
             aria-label={t('tag.mail.titel')}

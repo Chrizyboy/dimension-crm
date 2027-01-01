@@ -65,12 +65,27 @@ export function AusgangDetail({
     })()
   }
 
+  /**
+   * «Aus meinem Outlook senden»: Absender (und Name in der Unterschrift) wechseln und gleich senden, statt die Mail mit
+   * der alten Meldung liegen zu lassen (Prüfung 1.1.2027, TEAM-11).
+   */
+  function ausMeinemSenden() {
+    void (async () => {
+      if (!(await ausfuehren(() => absenderIch(e.id)))) return
+      if (await freigebenUndSenden([e.id], null)) onSchliessen()
+    })()
+  }
+
+  // Eine rote Prüfung sperrt die Freigabe (vorher ging sie trotzdem durch und landete in «Fehler»).
+  const rot = akte.pruefungen.find((p) => p.stufe === 'fehler')
+  const sperre = rot ? t(`ausgang.pruefung.${rot.code}`, { wert: typeof rot.wert === 'string' ? rot.wert : '' }) : null
+
   useTaste(
     'f',
     () => {
       senden(null)
     },
-    e.status === 'wartet' && e.darf_freigeben && !laeuft,
+    e.status === 'wartet' && e.darf_freigeben && !laeuft && !sperre,
     t('ausgang.kuerzel.freigeben'),
   )
   useTaste(
@@ -136,12 +151,7 @@ export function AusgangDetail({
                   melde('ok', { de: 'Als gesendet vermerkt', fr: 'Marqué comme envoyé' })
                 })
               }
-              onAbsenderIch={() =>
-                void ausfuehren(async () => {
-                  await absenderIch(e.id)
-                  melde('ok', { de: 'Geht jetzt aus deinem Outlook', fr: 'Part maintenant de ton Outlook' })
-                })
-              }
+              onAbsenderIch={ausMeinemSenden}
             />
           )}
           {e.status === 'verworfen' && (
@@ -161,6 +171,8 @@ export function AusgangDetail({
         {offen ? (
           <DetailFuss
             darf={e.darf_freigeben}
+            sperre={sperre}
+            onAusMeinem={rot?.code === 'outlook_fehlt' && e.kanal === 'mail' ? ausMeinemSenden : undefined}
             mitFreigabe={e.status === 'wartet'}
             laeuft={laeuft}
             bearbeiten={bearbeiten}

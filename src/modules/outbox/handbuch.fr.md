@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -84,6 +84,7 @@ Oui, les e-mails partent de ta propre boîte et y figurent sous « Éléments en
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Si la vérification montre une erreur rouge, **Valider** et **Plus tard** sont bloqués et la raison s’affiche au-dessus ; si Microsoft manque, le bouton devient **Envoyer depuis mon Outlook** (expéditeur et nom dans la signature deviennent les tiens). **Envoyer plus tard** n’accepte pas d’heure passée, l’adresse en **Copie à** est vérifiée, le résumé de Ma journée ne part qu’à toi.
 - 09.12.2026 : Sur le téléphone, la corbeille de sortie tient dans la largeur : dossiers en haut, liste en dessous.
 - 27.11.2026: La boîte d’envoi n’a plus d’entrée dans la barre latérale : le bouton rond **Boîte d’envoi** en haut, à côté de la cloche, montre ce qui vous attend.
 - 27.11.2026 : Les séries sont masquées, chaque message est affiché seul. Pour les courriers, **Revenue signée** n’existe plus (jamais convenu).
