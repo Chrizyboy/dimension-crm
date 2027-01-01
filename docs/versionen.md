@@ -6,12 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.60
+## 1.3.61
 
 - Grossprojekte sind jetzt ein Magnet für grosse PV-Aufträge: In die Liste kommen nur Dächer ab 150 kWp von Firmen, die selbst entscheiden und viel Strom brauchen. Gemeinden, Kantone und reine Heizungen fallen heraus (die laufen über Ausschreibungen).
 - **Übernehmen** legt keinen Lead mehr an. Leads, Kunden und Kennzahlen bleiben sauber, bis du in der Akte **An Verkauf übergeben** drückst.
 - Reiter **Diese Woche**, **In Arbeit**, **Später**. Jede Karte zeigt den möglichen Auftrag in CHF, die Gründe in Worten, wer entscheidet und wen man anruft.
 - Weniger Glocken: eine für alle neuen Treffer und eine für fällige Schritte. Die Karte auf Mein Tag erscheint nur, wenn du dort etwas tun musst.
+- Ein Geschäft liegt immer bei einer Person: Grossprojekt und Lead haben dieselbe verantwortliche Person. Später und Nein entscheidet wer übernimmt.
 
 ## 1.3.58
 
