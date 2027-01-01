@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { anmelden, brauchtDatenbank } from './hilfen'
+import { ANON, API, anmelden, brauchtDatenbank } from './hilfen'
 
 // Phase 14: «Mein Tag» und Kennzahlen. Die Startseite ist «Mein Tag» mit eigener Aufgabe (anlegen, abhaken,
 // «Von mir vergeben»), die Übersicht per Mail zeigt den Text vor dem Senden; Kennzahlen mit sieben Reitern, Klick auf eine
@@ -91,9 +91,40 @@ test('Mein Tag: Aufgabe anlegen, vergeben sehen, abhaken; Mail-Vorschau', async 
   await page.keyboard.press('Escape')
 })
 
+/** RPC mit dem Login der Seite (wie in offerten.spec.ts). */
+async function rpc(page: Page, name: string, eingabe: object): Promise<unknown> {
+  const token = await page.evaluate(() => {
+    const k = Object.keys(localStorage).find((x) => x.startsWith('sb-') && x.endsWith('-auth-token'))
+    return k ? (JSON.parse(localStorage.getItem(k) ?? '{}') as { access_token?: string }).access_token : undefined
+  })
+  const res = await fetch(`${API}/rest/v1/rpc/${name}`, {
+    method: 'POST',
+    headers: { apikey: ANON, Authorization: `Bearer ${token ?? ''}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(eingabe),
+  })
+  expect(res.ok, await res.clone().text()).toBe(true)
+  return res.json()
+}
+
 test('Kennzahlen: Überblick, Klick auf eine Zahl, alle Reiter, Ziele', async ({ page }) => {
   test.slow()
   await anmelden(page, 'admin@test.local')
+  // Eine eigene angenommene Offerte mit Betrag: seit 1.1.2027 nimmt «Werkvertrag vorbereiten» die Offerte erst mit
+  // der Unterschrift an, andere Tests hinterlassen darum keine mehr (erfundene Daten).
+  await page.goto('/#/today')
+  const kz = Date.now().toString().slice(-6)
+  const lead = (await rpc(page, 'lead_anlegen', {
+    p: { kontakt: { vorname: 'Kurt', nachname: `Kennzahl${kz}` }, objekt: { plz: '5630', ort: 'Muri AG' } },
+  })) as string
+  await rpc(page, 'setze_stand', { p_geschaeft: lead, p_ziel: 'offerte', p_angaben: { notiz: 'E2E Kennzahlen' } })
+  const offerte = (await rpc(page, 'offerte_status_setzen', {
+    p_verkaufschance: lead,
+    p_status: 'bearbeitung',
+  })) as string
+  await rpc(page, 'auftrag_erstellen', {
+    p_offerte: offerte,
+    p: { vertragswert_rappen: 2_000_000, unterzeichnet_am: new Date().toISOString().slice(0, 10) },
+  })
   // Start wie im alten CRM: Person, Muri/Bulle, Zeitraum und die Tabellen «Muri · Bulle» und «Pro Person».
   await page.goto('/#/dashboard')
   await expect(page.getByTestId('kz-start')).toBeVisible()
