@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { haloraAnfrage, leistungenZuordnen, werbeHerkunft } from './halora_eingang.ts'
+import { haloraAnfrage, leistungenZuordnen, spracheAus, werbeHerkunft } from './halora_eingang.ts'
 
 const BEISPIEL = {
   firma: 'Halora',
@@ -225,5 +225,16 @@ describe('Halora: Werbe-Herkunft (Entscheid 0069)', () => {
     // Ohne das Objekt bleibt alles wie bisher.
     const ohne = haloraAnfrage(BEISPIEL)
     expect(ohne.art === 'ok' && ohne.lead.dach).toEqual({})
+  })
+})
+
+describe('Halora: Sprache der Anfrage (Prüfrunde 5, K5-11)', () => {
+  it('nimmt die angegebene Sprache, sonst französischen Text, sonst die PLZ der Westschweiz', () => {
+    expect(spracheAus({ sprache: 'fr' }, '5630', undefined)).toBe('fr')
+    expect(spracheAus({ lang: 'de-CH' }, '1630', undefined)).toBe('de')
+    expect(spracheAus({}, '5630', 'Merci de me répondre en français')).toBe('fr')
+    expect(spracheAus({}, '1630', undefined)).toBe('fr')
+    expect(spracheAus({}, '5610', 'Guten Tag, bitte um Rückruf')).toBe('de')
+    expect(spracheAus({}, '2500', undefined)).toBe('de')
   })
 })

@@ -56,6 +56,29 @@ const HERKUNFT: [string, string[], number][] = [
  * Herkunft aus der Anfrage, flach oder im Objekt `herkunft`/`attribution` (der Website-Chat wählt). Die Website
  * ersetzt eine ältere Herkunft, sobald in derselben Sitzung ein neuer Anzeigen-Klick kommt; hier wird nur übernommen.
  */
+
+/**
+ * Sprache der Anfrage (Prüfrunde 5, K5-11: «Merci de me répondre en français» wurde deutsch geführt): ausdrücklich
+ * mitgeschickt, sonst französischer Text, sonst die PLZ der Westschweiz (1000–2499, 2800–2999). Sonst Deutsch.
+ */
+export function spracheAus(
+  k: Record<string, unknown>,
+  plz: string | undefined,
+  nachricht: string | undefined,
+): 'de' | 'fr' {
+  const angegeben = (typeof k.sprache === 'string' ? k.sprache : typeof k.lang === 'string' ? k.lang : '').toLowerCase()
+  if (angegeben.startsWith('fr')) return 'fr'
+  if (angegeben.startsWith('de')) return 'de'
+  if (
+    nachricht &&
+    /\b(bonjour|merci|français|francais|madame|monsieur|je voudrais|nous aimerions|votre)\b/i.test(nachricht)
+  )
+    return 'fr'
+  const n = Number(plz)
+  if (Number.isInteger(n) && ((n >= 1000 && n <= 2499) || (n >= 2800 && n <= 2999))) return 'fr'
+  return 'de'
+}
+
 export function werbeHerkunft(k: Record<string, unknown>): Record<string, string> {
   const verschachtelt = [k.herkunft, k.attribution].find((v) => v && typeof v === 'object' && !Array.isArray(v)) as
     Record<string, unknown> | undefined
@@ -158,7 +181,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     art: 'neu',
     eingang_am:
       eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
-    sprache: 'de',
+    sprache: spracheAus(k, adresse.plz, nachricht),
     kontakt: {
       ...nameTeilen(text(k.name, 160)),
       ...(firma ? { firma } : {}),
