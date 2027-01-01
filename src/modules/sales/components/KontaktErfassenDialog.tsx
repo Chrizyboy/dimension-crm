@@ -82,14 +82,12 @@ export default function KontaktErfassenDialog({
       setFehler(t('fachfehler.kontakt_leer'))
       return
     }
-    const mitDatum = mitErgebnis && (ergebnis === 'termin' || MIT_DATUM.has(ergebnis))
-    if (mitDatum && (!datum || (ergebnis === 'termin' && !zeit))) {
-      setFehler(t(ergebnis === 'termin' ? 'fachfehler.stand_termin_fehlt' : 'fachfehler.stand_datum_fehlt'))
+    // Beim Termin sind Datum und Zeit Pflicht; sonst heisst leer oder heute «kein Wiedervorlage-Datum» wie bisher.
+    if (mitErgebnis && ergebnis === 'termin' && (!datum || !zeit)) {
+      setFehler(t('fachfehler.stand_termin_fehlt'))
       return
     }
-    // Rückruf und «meldet sich» brauchen einen Tag nach heute (wie setze_stand), sonst gilt heute.
-    const zuFrueh = ergebnis === 'rueckruf' || ergebnis === 'meldet_sich' ? datum <= heuteIso() : datum < heuteIso()
-    if (mitDatum && zuFrueh) {
+    if (mitErgebnis && (ergebnis === 'termin' || MIT_DATUM.has(ergebnis)) && datum && datum < heuteIso()) {
       setFehler(t('fachfehler.stand_datum_vergangen'))
       return
     }

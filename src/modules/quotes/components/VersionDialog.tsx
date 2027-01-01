@@ -32,7 +32,8 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   const [text, setText] = useState('')
   const [datei, setDatei] = useState<File | null>(null)
   // Angenommene oder abgelehnte Offerten bleiben, wie sie sind: die Version wird nur abgelegt.
-  const entschieden = o.status === 'angenommen' || o.status === 'verloren' || o.status === 'archiviert'
+  const entschieden =
+    o.status === 'angenommen' || o.status === 'verloren' || o.status === 'archiviert' || o.entscheid === 'angenommen'
   const [uebernehmen, setUebernehmen] = useState(!entschieden)
   const [fehler, setFehler] = useState<string | null>(null)
   const [wertFehler, setWertFehler] = useState<{ betrag?: string; kwp?: string }>({})

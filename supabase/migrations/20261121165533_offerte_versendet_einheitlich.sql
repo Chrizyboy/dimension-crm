@@ -49,6 +49,8 @@ begin
     new.nachfassen_am := greatest(
       new.angebot_am + coalesce(intern.nachfass_tag(coalesce(new.nachfass_schritt, 0)), intern.nachfassen_tage()),
       current_date);
+    -- Ohne Ergebnis hiesse ein Datum in der Zukunft «Vertagt» (intern.stand_offerte); es ist aber gesendet.
+    new.nachfass_ergebnis := coalesce(new.nachfass_ergebnis, 'gesendet');
   end if;
   if new.status = 'offeriert' and old.status is distinct from 'offeriert' and new.verkaufschance_id is not null then
     update public.verkaufschancen

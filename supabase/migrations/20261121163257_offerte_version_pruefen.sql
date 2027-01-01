@@ -57,7 +57,7 @@ begin
     if o.status = 'offeriert' then
       update public.offerten
          set angebot_am = d, entscheid = null, nachfass_schritt = 0, nachfass_ergebnis = 'gesendet',
-             nachfassen_am = d + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage())
+             nachfassen_am = greatest(d + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()), current_date)
        where id = o.id;
     end if;
   end if;
