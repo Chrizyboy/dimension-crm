@@ -260,6 +260,27 @@ describe('PortalWahl', () => {
     })
   })
 
+  it('zeigt den Wunsch des Kunden aus dem Portal bei der Offerte, mit dem Weg zur Aufgabe', async () => {
+    dienst.ladePortalWahl.mockResolvedValue({
+      ...STAND,
+      wunsch: {
+        am: '2027-01-14T09:30:00Z',
+        text: 'Wunsch zur Offerte 200001: bitte mit Batteriespeicher 10 kWh.',
+        auswahl: ['k10'],
+        aufgabe_id: 'a1',
+        offen: true,
+      },
+    })
+    zeige()
+    expect(await screen.findByText('Wunsch des Kunden aus dem Portal vom 14.01.2027')).toBeInTheDocument()
+    expect(screen.getByText('noch nicht beantwortet')).toBeInTheDocument()
+    expect(screen.getByText('Wunsch zur Offerte 200001: bitte mit Batteriespeicher 10 kWh.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Zur Aufgabe mit der Antwort' })).toHaveAttribute(
+      'href',
+      '#/tasks?aufgabe=a1',
+    )
+  })
+
   it('zeigt nichts, wenn die Offerte keine optionalen Komponenten hat', async () => {
     dienst.ladePortalWahl.mockResolvedValue({ ...STAND, optionen: [] })
     const { container } = zeige()

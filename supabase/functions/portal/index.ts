@@ -13,10 +13,14 @@ import { sendeAlsApp } from '../_shared/graph_app.ts'
 import { smsSenden } from '../_shared/aspsms.ts'
 import {
   baueCodeMail,
+  baueEmpfangMail,
+  baueMeldungMail,
   baueUnterschriftMail,
   baueUnterschriftSms,
   portalAnfrage,
   type CodeAuftrag,
+  type EmpfangAuftrag,
+  type MeldungEmpfang,
   type UnterschriftAuftrag,
 } from '../_shared/portal.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
@@ -58,6 +62,13 @@ Deno.serve(async (req) => {
       })
       return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
     }
+    if (a.art === 'kontakt') {
+      const kontakt = await dienst.rpc<Record<string, string>>('portal_kontakt', {
+        p_mandant: MANDANT,
+        p_sprache: a.sprache,
+      })
+      return antwort(200, { ok: true, kontakt: kontakt ?? {} })
+    }
     if (a.art === 'abmelden_alle') {
       await dienst.rpc('portal_abmelden_alle', { p_token: a.token })
       return antwort(200, { ok: true })
@@ -78,6 +89,14 @@ Deno.serve(async (req) => {
         p_fassung: a.fassung,
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('portal', d.pfad, 60) })
+    }
+    if (a.art === 'rechnung') {
+      // Wie beim Dokument: nur ein Link, der nach einer Minute erlischt. Rechnungen liegen im Speicher «dokumente».
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_rechnung_datei', {
+        p_token: a.token,
+        p_rechnung: a.rechnung,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
     }
     if (a.art === 'beleg') {
       // Nur die Tatsachen der Bestätigung. Das PDF zeichnet der Portal-Server daraus, jedes Mal gleich.
@@ -110,12 +129,22 @@ Deno.serve(async (req) => {
     }
     if (a.art === 'unterschreiben') {
       // Schritt 3: Die Datenbank prüft den Code und schliesst ab, genau einmal.
-      const r = await dienst.rpc<{ ok: boolean; stand?: string; unterzeichner?: unknown }>('portal_unterschreiben', {
-        p_token: a.token,
-        p_fassung: a.fassung,
-        p_code: a.code,
-      })
-      return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
+      const r = await dienst.rpc<{ ok: boolean; stand?: string; unterzeichner?: unknown; grund?: string }>(
+        'portal_unterschreiben',
+        { p_token: a.token, p_fassung: a.fassung, p_code: a.code },
+      )
+      // «code_weg»: abgelaufen oder nach zu vielen falschen Eingaben gesperrt. Die Seite bietet dann einen neuen an.
+      if (!r.ok) return antwort(401, { ok: false, fehler: r.grund === 'code_weg' ? 'code_weg' : 'code' })
+      // Empfangsbeleg per E-Mail. Die Unterschrift gilt auch, wenn die Mail nicht hinausgeht: Sie steht im Portal.
+      try {
+        const beleg = baueEmpfangMail(
+          await dienst.rpc<EmpfangAuftrag>('portal_unterschrift_empfang', { p_token: a.token, p_fassung: a.fassung }),
+        )
+        if (beleg && !(await sendeAlsApp(absender, beleg))) throw new Error('versand')
+      } catch {
+        console.error('portal: Empfangsbeleg nach der Unterschrift nicht gesendet')
+      }
+      return antwort(200, r)
     }
     if (a.art === 'anliegen') {
       // Frage, Nachricht, Störung oder Mangel. Die Datenbank macht daraus genau einen Vorgang, auch bei Wiederholung.
@@ -124,6 +153,15 @@ Deno.serve(async (req) => {
         { p_token: a.token, p_id: a.id, p_art: a.was, p_text: a.text, p_objekt: a.objekt, p_fassung: a.fassung },
       )
       if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg per E-Mail, einmal je Meldung. Die Meldung gilt auch, wenn die Mail nicht hinausgeht.
+      try {
+        const beleg = baueMeldungMail(
+          await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+        )
+        if (beleg) await sendeAlsApp(absender, beleg)
+      } catch {
+        console.error('portal: Empfangsbeleg zur Meldung nicht gesendet')
+      }
       return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null, nummer: r.nummer ?? null })
     }
     if (a.art === 'termin_bestaetigen') {

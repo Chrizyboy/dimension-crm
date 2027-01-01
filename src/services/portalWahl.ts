@@ -34,6 +34,20 @@ export interface PortalWahl {
   aktiv: boolean
   /** «Werkvertrag gleich unterschreiben» (Entscheid 0079). Fehlt bei einem älteren Stand der Datenbank. */
   vertrag?: WahlVertrag
+  /** Der jüngste Wunsch des Kunden aus dem Portal zu dieser Offerte, wenn es einen gibt. */
+  wunsch?: WahlWunsch | null
+}
+
+/** Was der Kunde im Portal gewählt und dazu geschrieben hat. */
+export interface WahlWunsch {
+  am: string
+  /** Der Text, wie er auch in der Aufgabe «Wunsch zur Offerte» steht. */
+  text: string
+  /** Schlüssel der gewählten Komponenten. */
+  auswahl: string[] | null
+  aufgabe_id: string | null
+  /** Noch nicht beantwortet. */
+  offen: boolean
 }
 
 /** Wer für uns unterschreiben kann, und ob die Unterschrift dafür bereitliegt. */

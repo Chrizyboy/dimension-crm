@@ -16,34 +16,71 @@ mit. Im Browser liegt nie ein Schlüssel.
 `POST https://<projekt>.supabase.co/functions/v1/portal`, Kopf `Authorization: Bearer <PORTAL_SCHLUESSEL>`,
 Körper JSON, höchstens 12 KB.
 
-| `aktion`              | Felder                                                                                                                                         | Antwort                                                                                                                                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `code`                | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                                                    |
-| `anmelden`            | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                                                     |
-| `sicht`               | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[], uploads[], upload, termine[] } }` oder 401 `sitzung` |
-| `abmelden`            | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                                                             |
-| `dokument`            | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                                                 |
-| `unterschrift_code`   | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                                                     |
-| `unterschreiben`      | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                                                    |
-| `anliegen`            | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                                                            |
-| `sprache`             | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                                                  |
-| `abmelden_alle`       | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                                                        |
-| `upload_beginnen`     | `token`, `id` (UUID vom Gerät), `was` (`stromrechnung`, `foto`, `dokument`), `name`, `typ`, `bytes`, wahlweise `objekt`                        | `{ "ok": true, "fertig", "vorhanden", "url" }` (`url` = Link zum Ablegen per PUT, `null` wenn die Datei schon da ist); 415 `typ`, 413 `zu_gross`, 429 `gebremst`                                             |
-| `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                           |
-| `termin_bestaetigen`  | `token`, `termin` (UUID der Anfrage), `am` (Zeitpunkt, den die Kundin gesehen hat)                                                             | `{ "ok": true }`; 409 `geaendert`, wenn der Termin inzwischen verschoben wurde; 404 `termin`                                                                                                                 |
-| `termin_verschieben`  | `token`, `id` (UUID vom Gerät), `termin`, `am`, `text` (2 bis 500 Zeichen)                                                                     | `{ "ok": true, "rueckmeldung_bis" }`; 409 `geaendert`, 404 `termin`, 429 `gebremst`                                                                                                                          |
-| `offerte_wunsch`      | `token`, `id` (UUID vom Gerät), `fassung`, `auswahl` (Schlüssel der gewählten Komponenten), wahlweise `bemerkung` (bis 500 Zeichen)            | `{ "ok": true, "rueckmeldung_bis", "summe_inkl_rappen" }`; 400 `auswahl` (geht nicht zusammen oder leer), 409 `geaendert` (Auswahl aus oder Frist vorbei), 404 `dokument`, 429 `gebremst`                    |
-| `beleg`               | `token`, `fassung`                                                                                                                             | `{ "ok": true, "beleg": { … } }` mit den Tatsachen der Bestätigung; 404 `beleg`, solange niemand bestätigt hat; 404 `dokument`                                                                               |
+| `aktion`              | Felder                                                                                                                                         | Antwort                                                                                                                                                                                                               |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`                | `email`                                                                                                                                        | immer `{ "ok": true }`, ob es die Adresse gibt oder nicht                                                                                                                                                             |
+| `kontakt`             | wahlweise `sprache` (`de` oder `fr`), keine Sitzung                                                                                            | `{ "ok": true, "kontakt": { firma?, telefon?, email? } }`, die öffentlichen Angaben der Firma für die Anmeldeseite                                                                                                    |
+| `anmelden`            | `email`, `code` (sechs Ziffern)                                                                                                                | `{ "ok": true, "token", "gueltig_bis" }` oder 401 `code`                                                                                                                                                              |
+| `sicht`               | `token`                                                                                                                                        | `{ "ok": true, "sicht": { person, absender, ansprechperson, gebaeude[], erledigt[], dokumente[], vorgaenge[], anliegen[], melden[], zugang, personen[], uploads[], upload, termine[], kontakt } }` oder 401 `sitzung` |
+| `abmelden`            | `token`                                                                                                                                        | `{ "ok": true }`                                                                                                                                                                                                      |
+| `dokument`            | `token`, `fassung` (UUID)                                                                                                                      | `{ "ok": true, "titel", "url" }` (Link gilt eine Minute) oder 404 `dokument`                                                                                                                                          |
+| `unterschrift_code`   | `token`, `fassung`, `zustimmung`, `berechtigung` (beide `true`)                                                                                | `{ "ok": true, "kanal", "an" (gekürzt), "gueltig_min" }` oder 409 (`keine_nummer`, `gebremst`, `unterzeichnet`, `frist`)                                                                                              |
+| `unterschreiben`      | `token`, `fassung`, `code`                                                                                                                     | `{ "ok": true, "stand": "teil" oder "unterzeichnet", "unterzeichner"[] }` oder 401 `code`                                                                                                                             |
+| `anliegen`            | `token`, `id` (UUID vom Gerät), `was` (`frage`, `nachricht`, `stoerung`, `mangel`), `text` (2 bis 2000 Zeichen), wahlweise `objekt`, `fassung` | `{ "ok": true, "rueckmeldung_bis", "nummer" }`; dieselbe `id` nochmals gibt dieselbe Antwort ohne zweiten Vorgang; 429 `gebremst`                                                                                     |
+| `sprache`             | `token`, `sprache` (`de` oder `fr`)                                                                                                            | `{ "ok": true, "sprache" }`                                                                                                                                                                                           |
+| `abmelden_alle`       | `token`                                                                                                                                        | `{ "ok": true }`, beendet jede Sitzung dieses Zugangs                                                                                                                                                                 |
+| `upload_beginnen`     | `token`, `id` (UUID vom Gerät), `was` (`stromrechnung`, `foto`, `dokument`), `name`, `typ`, `bytes`, wahlweise `objekt`                        | `{ "ok": true, "fertig", "vorhanden", "url" }` (`url` = Link zum Ablegen per PUT, `null` wenn die Datei schon da ist); 415 `typ`, 413 `zu_gross`, 429 `gebremst`                                                      |
+| `upload_abschliessen` | `token`, `id`                                                                                                                                  | `{ "ok": true }`; 409 `datei_fehlt`, wenn nichts im Speicher liegt                                                                                                                                                    |
+| `termin_bestaetigen`  | `token`, `termin` (UUID der Anfrage), `am` (Zeitpunkt, den die Kundin gesehen hat)                                                             | `{ "ok": true }`; 409 `geaendert`, wenn der Termin inzwischen verschoben wurde; 404 `termin`                                                                                                                          |
+| `termin_verschieben`  | `token`, `id` (UUID vom Gerät), `termin`, `am`, `text` (2 bis 500 Zeichen)                                                                     | `{ "ok": true, "rueckmeldung_bis" }`; 409 `geaendert`, 404 `termin`, 429 `gebremst`                                                                                                                                   |
+| `offerte_wunsch`      | `token`, `id` (UUID vom Gerät), `fassung`, `auswahl` (Schlüssel der gewählten Komponenten), wahlweise `bemerkung` (bis 500 Zeichen)            | `{ "ok": true, "rueckmeldung_bis", "summe_inkl_rappen" }`; 400 `auswahl` (geht nicht zusammen oder leer), 409 `geaendert` (Auswahl aus oder Frist vorbei), 404 `dokument`, 429 `gebremst`                             |
+| `beleg`               | `token`, `fassung`                                                                                                                             | `{ "ok": true, "beleg": { … } }` mit den Tatsachen der Bestätigung; 404 `beleg`, solange niemand bestätigt hat; 404 `dokument`                                                                                        |
 
 Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `art`, `text`, `objekt`, `sprache`, `auswahl`, `aktion`), 403 (`unterschrift_aus`, `berechtigung`), 401 `schluessel`, 413 `zu_gross`, 502 `versand`,
 503 `nicht_eingerichtet`.
 
 ## Einrichten (wenn es so weit ist)
 
-1. Secrets in Supabase: `PORTAL_SCHLUESSEL` (`openssl rand -hex 24`) und `PORTAL_ABSENDER` (Postfach von Halora in
-   Microsoft 365, die App braucht dafür Mail.Send wie für die Anmeldemail, `docs/anmeldung.md` 3a).
-2. Denselben `PORTAL_SCHLUESSEL` als Geheimnis beim Portal-Server hinterlegen, nie im Browser-Code.
-3. In `einstellungen.portal` die Adresse prüfen (`url.halora`) und `aktiv` auf `true` stellen (nur Administration).
+Eingeschaltet wird erst mit dem ausdrücklichen Ja von Chris. Die Reihenfolge ist so gewählt, dass bis zum letzten
+Schritt kein Kunde etwas merkt und jeder Schritt einzeln zurückgenommen werden kann.
+
+Was es dazu von der Geschäftsleitung braucht: bei Cloudflare den Plan «Workers Paid» (kostet, entscheidet Chris),
+ein freigegebenes Postfach von Halora in Microsoft 365, den SMS-Absender «Halora» bei ASPSMS, die eigene Unterschrift
+samt Häkchen in «Mein Konto» (jede Person für sich), für Messwerte die Installateur-Zugänge der Hersteller. Vor dem
+ersten echten Vertrag: Halora Energie AG eingetragen, Online-Unterschrift und AGB vom Anwalt geprüft.
+
+1. **Cloud-Update** (Doppelklick «Dimension Work aktualisieren»): bringt die Migrationen `portal_*` und die Edge
+   Function `portal`. Danach ist das Portal da, aber aus (`einstellungen.portal.aktiv = false`).
+2. **Secrets in Supabase:** `PORTAL_SCHLUESSEL` (`openssl rand -hex 24`) und `PORTAL_ABSENDER` (Postfach von Halora in
+   Microsoft 365, die App braucht dafür Mail.Send wie für die Anmeldemail, `docs/anmeldung.md` 3a). Für den Code bei
+   der Unterschrift das SMS-Konto wie im CRM (`docs/integrationen.md`), Absender in
+   `einstellungen.portal.unterschrift.sms_absender`.
+3. **Portal-Server:** `npx wrangler deploy --config portal/wrangler.jsonc`, dann
+   `npx wrangler secret put PORTAL_SCHLUESSEL --config portal/wrangler.jsonc` (derselbe Wert wie in Supabase, nie im
+   Browser-Code, nie in Git, nie im Chat), dann die Adresse `mein.halora.ch` zuweisen. Das PDF des Werkvertrags
+   braucht den Plan «Workers Paid».
+   Prüfen: `https://mein.halora.ch` zeigt die Anmeldung; eine Adresse ohne Zugang bekommt dieselbe ruhige Antwort
+   wie eine mit Zugang und keine Mail.
+4. **Einstellungen prüfen** (nur Administration): `einstellungen.portal.url.halora`, `mandate` (`["halora"]`),
+   `absender`, Wortlaut der Meilensteine (`meilensteine`) und der Schritte (`ablauf_schritte.portal_de/fr`).
+5. **Testlauf mit einem erfundenen Kunden,** bevor ein echter Kunde eingeladen wird: `aktiv` auf `true`, im Mandat
+   Halora einen Testkunden mit eigener Mail-Adresse anlegen, «Ins Portal einladen», die Mail im Ausgangskorb
+   freigeben. Dann der Reihe nach: Anmeldung mit Code, Termin bestätigen, Stromrechnung hochladen, Frage stellen und
+   im CRM beantworten, Offerte öffnen und zusammenstellen, Werkvertrag unterschreiben (braucht
+   `unterschrift.aktiv = true` und eine hinterlegte, freigegebene Unterschrift in «Mein Konto»), Projekt, Zahlungen
+   mit einer Rechnung als PDF, Anlage, Störung melden. Einmal am iPhone, einmal am PC. Danach den Testkunden in den
+   Papierkorb.
+6. **Erst jetzt echte Kunden einladen.** Einladen ist immer ein Klick in der Kundenakte und eine Freigabe im
+   Ausgangskorb; von selbst bekommt niemand einen Zugang.
+
+**Zurück:** `einstellungen.portal.aktiv = false` schaltet das Portal für alle sofort aus: Niemand bekommt mehr einen
+Code, offene Sitzungen enden beim nächsten Aufruf, die Daten bleiben. Nur die Unterschrift aus: `unterschrift.aktiv = false`. Ein einzelner Zugang:
+«Zugang sperren» in der Kundenakte.
+
+**Lokal gegen die echte Datenbank prüfen** (ohne Cloud, nur erfundene Daten): Edge Functions mit
+`PORTAL_SCHLUESSEL`, `PORTAL_ABSENDER`, `MS_LOGIN_URL`/`MS_GRAPH_URL` auf einen Ersatz-Server und
+`SPEICHER_URL=http://127.0.0.1:54321` starten, dann `portal/dev.mjs` ohne `--attrappe` (`portal/README.md`). So
+lief der Testlauf vom 01.01.2027 (Anmeldung mit Code aus der Mail, Projekt, Rechnung als PDF, Anlage).
 
 ## In Halora Work
 
@@ -194,6 +231,22 @@ stellt bei einem Dokument eine Frage dazu. Daraus wird in der Datenbank genau ei
 
 Geprüft in `supabase/tests/portal_anliegen.test.sql` und im Browser (`e2e/portalMeldungen.ts`).
 
+## Halora erreichen
+
+Viele Sätze im Portal sagen «rufen Sie uns an». Telefon und E-Mail der Firma stehen darum auf der Anmeldeseite (wer
+nicht hineinkommt, muss uns erreichen können) und unter «Hilfe» in der Karte «… direkt erreichen», beide als Links
+zum Antippen.
+
+- Quelle ist `intern.portal_kontakt(mandat, sprache)`: zuerst `einstellungen.portal.kontakt.<mandat>` (`telefon_de`,
+  `telefon_fr`, `email`, `firma`), sonst die Vertragspartei in `einstellungen.werkvertrag.mandate.<mandat>`. Ohne
+  Eintrag fürs Portal steht also dieselbe Nummer da wie im Werkvertrag. Ohne französische Nummer gilt die deutsche.
+- Ins Portal geht nur, was eine Telefonnummer bzw. eine Mail-Adresse ist; die Oberfläche prüft es vor dem Link noch
+  einmal. Ohne Angaben steht nichts da.
+- Angemeldet kommt `kontakt` mit der Sicht. Ohne Anmeldung fragt die Seite `POST /api/kontakt` (Aktion `kontakt`, ohne
+  Sitzung): Es sind öffentliche Angaben, aufrufen kann die Datenbank-Funktion trotzdem nur der Server.
+
+Geprüft in `supabase/tests/portal_kontakt.test.sql` und im Browser (`e2e/portalKontakt.ts`).
+
 ## Mein Zugang und weitere Personen
 
 - Im Portal (Seite «Ihr Zugang»): Sprache wählen (`portal_sprache_setzen`, gilt für Portal und Mails), abmelden, auf
@@ -323,6 +376,83 @@ Chris 31.12.2026: «aber sie sollen den werkvertrag unterschreiben», Karte «So
 Geprüft in `supabase/tests/portal_vertrag_aus_auswahl.test.sql`, `portal/server/vertrag.test.ts`,
 `portal/server/vertragUnterschrieben.test.ts`, `src/components/shared/portal/PortalWahl.test.tsx` und im Browser
 (`e2e/portalVertrag.ts`).
+
+## Projekt: Meilensteine
+
+Migration `…_portal_projekt` (Entscheid 0080, Chris 29.12.2026 «Nur Meilensteine»). Sobald der Auftrag bestätigt ist
+(Station 3 oder später), liefert `portal_sicht` zusätzlich `projekte[]`, gebaut aus den Vorhaben des Zugangs
+(`intern.portal_projekte_aus`) und dem Fahrplan des Projekts (`intern.portal_fahrplan`, liest die Sicht
+`projekt_fahrplan`, also denselben Stand wie die Projekt-Akte im CRM).
+
+| Feld           | Inhalt                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `titel`  | wie das Vorhaben; dazu `station`, `phase`, `satz`, `rueckmeldung`, `zustaendig`                                           |
+| `montage_ab`   | `projekte.baubeginn`, nur wenn `bau_status = 'terminiert'`                                                                |
+| `meilensteine` | je Phase der Ablauf-Vorlage `{ phase, titel, stand, jetzt, nachzug?, schritte: [{ text, stand, am?, eingereicht_am? }] }` |
+
+- **Was der Kunde sieht, ist Daten:** Ein Schritt erscheint nur, wenn `ablauf_schritte.portal_de` gefüllt ist
+  (französisch `portal_fr`, sonst der deutsche Wortlaut). Interne Schritte (Installationsanzeige, IAT, Kontrollorgan,
+  Beglaubigung) haben keinen Wortlaut. Titel der Meilensteine: `einstellungen.portal.meilensteine.<phase>.<sprache>`.
+- **Stand:** `erledigt` (mit `am`), `laeuft` (Stand «teilweise» oder eingereicht, mit `eingereicht_am`) oder `offen`.
+  «Nicht nötig» erscheint nicht. Ein Meilenstein ist erledigt, wenn alle seine sichtbaren Schritte es sind. Die
+  Schlusszahlung ist für den Kunden erst «erledigt» oder «offen», nie «läuft» (im CRM heisst «teilweise» dort nur:
+  eine frühere Rate ist bezahlt).
+- **«Hier stehen wir» (`jetzt`)** trägt der Meilenstein, bis zu dem die Arbeit gekommen ist, nicht stur der erste
+  unfertige: Im Alltag wird nicht der Reihe nach abgehakt. Läuft am weitesten Meilenstein noch etwas, ist er es; ist
+  er fertig, der nächste unfertige danach. Was davor nicht fertig ist, trägt `nachzug`: dort heisst ein offener
+  Schritt «noch offen» statt «folgt».
+- **Nie dabei:** Fristen, Notizen, Beträge. Wer am Gebäude keine Preise sieht (Rolle ohne `preise`), sieht auch die
+  Schritte zu Zahlungen nicht (Anzahlung, Schlussrechnung).
+- Niemand pflegt fürs Portal etwas doppelt: Wer im CRM einen Schritt erledigt oder «eingereicht» setzt, ändert damit
+  die Seite des Kunden. Auch die automatischen Schritte (Vertrag, Zahlungen, Termin, Montage, IBN) erscheinen so.
+- Oberfläche: `portal/oeffentlich/projekt.js`, Bereich «Projekt» in der Leiste nur, solange es `projekte` gibt; die
+  Startkarte führt mit «Projekt im Detail ansehen» hin. Attrappe: `curl 127.0.0.1:8799/projekt` (und
+  `/projekt-fertig`).
+
+## Zahlungen und Rechnungen
+
+Migration `…_portal_rechnungen` (Entscheid 0080). `portal_sicht` liefert zusätzlich:
+
+| Feld         | Inhalt                                                                                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `zahlungen`  | je Projekt `{ projekt_id, titel, summe_rappen, bezahlt_rappen, raten: [{ text, betrag_rappen, stand, bezahlt_am?, verrechnet_am?, rechnung? }] }` aus `zahlungsplan` |
+| `rechnungen` | Rechnungen, die zu keiner gezeigten Rate gehören (Service, Wartung, einzelne)                                                                                        |
+
+Eine Rechnung: `{ id, nummer, art, titel?, datum, faellig_am, betrag_rappen, bezahlt_rappen, offen_rappen, stand, bezahlt_am?, pdf }`.
+`nummer` ist die auf dem Papier (aus AbaNinja, sonst die eigene). Stand einer Rate: `folgt` (noch nicht verrechnet,
+ein Entwurf zählt nicht), `offen`, `teilbezahlt`, `bezahlt`.
+
+- **Wer sieht was:** nur Rechnungen auf den Kontakt des Zugangs im selben Mandat, nur `gestellt`, `teilbezahlt`,
+  `bezahlt`. Bei Projekten nur mit einer Rolle am Gebäude, die Preise sieht (`intern.portal_preise_am`). Nie:
+  Entwürfe, Stornos, Mahnstufen, Notizen, Rechnungen anderer Kontakte.
+- **Das Portal mahnt nicht.** Es sagt «Offen, zahlbar bis …»; Erinnerungen und Mahnungen bleiben der Mahnlauf im CRM
+  mit Freigabe. Eine Zahlung erscheint, sobald sie im CRM verbucht ist (Abgleich AbaNinja oder Kontoauszug).
+- **PDF:** nur wenn es im CRM abgelegt ist (`rechnungen.dokument_id`, Speicher `dokumente`), zum Beispiel nach
+  **Per Mail** oder der Anzahlungsrechnung zum Werkvertrag. `POST /api/rechnung` → Aktion `rechnung` →
+  `portal_rechnung_datei` (prüft, vermerkt `rechnung_geoeffnet`) → Link, der nach einer Minute erlischt. Rechnungen,
+  die nur in AbaNinja liegen, zeigt das Portal ohne PDF.
+- Oberfläche: `portal/oeffentlich/rechnungen.js`, Seite `#rechnungen` unter «Unterlagen» (dort die Karte
+  «Zahlungen und Rechnungen» mit «n offen»). Attrappe: mit `/projekt` und `/projekt-fertig`.
+
+## Anlage, Garantie und Service
+
+Migration `…_portal_anlage` (Entscheid 0081). `portal_sicht` liefert zusätzlich:
+
+| Feld      | Inhalt                                                                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anlagen` | je Anlage an einem Gebäude des Zugangs: `{ id, objekt_id, leistung_kwp, ibn_am, garantie_bis, garantie_laeuft, naechste_kontrolle?, komponenten[], monitoring?, wartung? }` |
+| `service` | Service-Fälle dieser Gebäude, neueste zuerst, höchstens 30: `{ id, nummer, objekt_id, anlage_id?, art, art_text, stand, gemeldet_am, termin_am?, erledigt_am?, garantie? }` |
+
+- `komponenten[]`: `{ art, art_text, hersteller?, modell?, anzahl?, seriennummer?, garantie_bis?, garantie_laeuft? }`,
+  Bezeichnung aus der Auswahlliste `komponente` in der Sprache des Zugangs. Frist nur mit gültigem Datum.
+- `monitoring`: `{ name, link }`, nur wenn der Link mit `https://` beginnt. Die Kennung beim Hersteller bleibt intern.
+- `wartung`: `{ paket, naechste?, termin_von?, termin_bis?, gekuendigt_per? }` des aktiven Vertrags, ohne Preis.
+- Stand eines Falls für Kunden: `gemeldet` (neu), `termin`, `erledigt`, sonst `in_arbeit`. Nie: Titel, Beschreibung,
+  Verlauf, Checkliste, Fehlercode, Priorität, Zuständige, Reaktionsfrist.
+- Sehen darf es, wer am Gebäude eine gültige Rolle hat (`intern.portal_haeuser`), im selben Mandat.
+- Oberfläche: `portal/oeffentlich/anlage.js`, Bereich «Anlage» (nur wenn `anlagen` nicht leer ist). Attrappe: mit
+  `/projekt-fertig`.
+- Messwerte im Portal selbst sind noch nicht gebaut: Sie brauchen die Zugänge der Hersteller.
 
 ## Regeln
 

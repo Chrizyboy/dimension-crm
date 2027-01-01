@@ -80,6 +80,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 
 - Reaktionszeiten, Checklisten, Verantwortliche und Bestätigungstexte stellt nur die Administration ein.
 - Was an den Kunden geht, läuft über den Ausgangskorb.
+- Halora mit Kundenportal: Der Kunde sieht dort seine Anlage so, wie sie in der Anlage-Akte steht (Komponenten, Seriennummern, Garantie-Daten, Monitoring-Link, Wartungsvertrag), und jeden Service-Fall mit Nummer, Art, Stand und Termin. Titel, Beschreibung, Verlauf und Checkliste eines Falls sieht er nie.
 
 ## Häufige Fragen {#fragen}
 
@@ -93,6 +94,9 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
+- 01.01.2027: Meldet ein Kunde im Kundenportal (Halora, noch aus) eine **Störung** oder einen **Mangel**, hängt der Fall gleich an seiner Anlage, wenn auf dem Gebäude genau eine steht. So stehen Projekt und Garantie schon da. Der Titel beginnt mit dem Text des Kunden. Die Frist für die Reaktion endet nie später als der Tag, der dem Kunden im Portal zugesagt ist.
+- 01.01.2027: Kommt ein Fall aus dem Kundenportal (Halora), steht in der Fall-Akte über dem Verlauf die **Nachricht aus dem Kundenportal**. Mit **Antworten** schreibst du dem Kunden direkt ins Portal, ohne die Kundenakte zu öffnen. Die Antwort steht auch im Verlauf des Falls.
+- 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde hat einen Bereich **Anlage**. Dort stehen Leistung, Inbetriebnahme, die Komponenten mit Hersteller, Modell und Seriennummer, die Garantie-Daten aus der Anlage-Akte, der Link zum Monitoring des Herstellers, der Wartungsvertrag mit der nächsten Wartung und alle Service-Fälle mit Stand (gemeldet, in Arbeit, Termin vereinbart, erledigt). Eine Garantie-Frist erscheint nur, wenn hier ein Datum eingetragen ist. Auch Fälle, die ihr am Telefon erfasst, sieht der Kunde dort.
 - 01.01.2027: Bei **Mitarbeiter wählen**, **Zuteilen an** und **Zuständig** stehen nur noch Personen, die Aftersales öffnen können. Fehlt jemand, zuerst unter Einstellungen › Personen den Bereich Aftersales freigeben.
 - 01.01.2027: **Erledigt** fragt nach, was gemacht wurde, und zeigt offene Checklisten-Punkte und einen späteren Einsatz. Ein Einsatz vor dem Eingang des Falls wird abgewiesen, im Verlauf stehen die Namen des Teams. **Einsatz planen** warnt, wenn der Termin in der Vergangenheit liegt; vor dem Eingang des Falls nimmt die Datenbank ihn nicht an.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.

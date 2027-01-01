@@ -187,3 +187,27 @@
   font-size: 1.05rem;
   font-weight: 500;
 }
+
+/* Startseite: lange Nachrichten nur anreissen, ganz stehen sie unter «Hilfe». */
+.meldungsliste.kurz > li > .meldung-text,
+.meldungsliste.kurz > li > .antwort > .meldung-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.zaehler {
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+.zaehler.ernst {
+  color: var(--ernst);
+  font-weight: 500;
+}
+.ohne-pdf {
+  display: block;
+  margin-top: 4px;
+  color: var(--leise);
+  max-width: 52ch;
+}

@@ -13,7 +13,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
 }
@@ -69,7 +69,7 @@
   display: flex;
   padding: 0 max(8px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px)
     max(8px, env(safe-area-inset-left, 0px));
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: saturate(1.4) blur(14px);
   -webkit-backdrop-filter: saturate(1.4) blur(14px);
   border-top: 1px solid var(--linie);
@@ -180,8 +180,11 @@
   max-width: 820px;
 }
 [data-seite='start'] #inhalt,
+[data-seite='anlage'] #inhalt,
 [data-seite='hilfe'] #inhalt,
 [data-seite='offerte'] #inhalt,
+[data-seite='projekt'] #inhalt,
+[data-seite='rechnungen'] #inhalt,
 [data-seite='unterlagen'] #inhalt {
   max-width: none;
 }
@@ -193,7 +196,7 @@
 }
 .laden {
   color: var(--leise);
-  padding: 30px 8px;
+  padding: 30px 0;
 }
 
 @media (min-width: 900px) {
@@ -310,5 +313,143 @@
   }
   #seite {
     padding-top: 14px;
+  }
+}
+
+/* Beschriftungen der Leiste dürfen nie ineinanderlaufen: ein Wort, eine Zeile, notfalls gekürzt. */
+#reiter a {
+  min-width: 0;
+}
+#reiter a > span {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#reiter .zeichen {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+/* Kein Platz für alle Wörter (grosse Schrift, schmales Handy): nur Zeichen, der aktuelle Bereich mit Namen. */
+@media (max-width: 899px) {
+  #reiter[data-eng] a:not([aria-current='page']) > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+  #reiter[data-eng] a[aria-current='page'] {
+    flex: 2.2;
+  }
+}
+/* Punkt für eine ungelesene Antwort. */
+.neu-punkt {
+  position: absolute;
+  top: 9px;
+  left: calc(50% + 9px);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 2px #fff;
+}
+@media (min-width: 900px) {
+  .neu-punkt {
+    top: 8px;
+    left: auto;
+    right: 6px;
+  }
+}
+
+/* Fusszeile: wer hinter dem Portal steht. Am Handy steht sie über der Leiste der Bereiche. */
+#fuss {
+  max-width: var(--breite);
+  margin: 0 auto;
+  padding: 18px 18px calc(var(--leiste) + 26px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  border-top: 1px solid var(--linie);
+  color: var(--leise);
+  font-size: 0.85rem;
+}
+/* Ohne Angaben bleibt nur der Abstand, damit am Handy nichts unter der Leiste der Bereiche verschwindet. */
+#fuss[hidden] {
+  display: block;
+  border: 0;
+  padding-top: 0;
+}
+#fuss a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+#fuss a:hover {
+  color: var(--tinte);
+}
+#seite {
+  padding-bottom: 36px;
+}
+[data-seite='anmelden'] #fuss {
+  padding-bottom: 26px;
+}
+@media (min-width: 900px) {
+  #fuss {
+    padding: 22px 32px 30px;
+  }
+  #seite {
+    padding-bottom: 56px;
+  }
+}
+.logo svg {
+  overflow: visible;
+}
+
+/* Fusszeile: Die Links sind auch am Handy gross genug zum Antippen. */
+#fuss a {
+  display: inline-block;
+  padding: 9px 0;
+  margin: -9px 0;
+}
+
+/* Drucken: nur der Inhalt, ohne Leiste, Knöpfe und Formulare. Zugeklapptes öffnet app.js vor dem Druck. */
+@media print {
+  #reiter,
+  #konto,
+  #sprung,
+  #hausbild,
+  .knopf,
+  button,
+  form,
+  .zeile-knoepfe,
+  .nebenwege,
+  #hochladen,
+  #anliegen {
+    display: none !important;
+  }
+  body,
+  #rahmen,
+  .karte {
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  #seite {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .spalten {
+    display: block;
+  }
+  .karte {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+    margin: 0 0 12px;
+  }
+  #fuss {
+    padding: 12px 0 0;
+  }
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
   }
 }

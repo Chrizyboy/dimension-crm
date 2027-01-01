@@ -51,6 +51,7 @@ L’administration règle les règles dans le chapitre [Automatisations](kapitel
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Les tâches venant du **portail client** (Halora, dès que le portail est activé) affichent en haut le **Message du portail client**. Avec **Répondre**, tu écris directement au client : la réponse apparaît dans le portail et la tâche est terminée. Sans réponse, une telle tâche ne peut pas être marquée comme terminée, sinon le client n’apprendrait jamais rien. La tâche va à la personne qui suit le lead ou l’offre en cours du client.
 - 01.01.2027: Après avoir coché une tâche dans la liste, **Annuler** est proposé (pas pour les tâches récurrentes).
 - 03.12.2026: Les tâches n’ont plus d’onglet propre (comme dans l’ancien CRM) : utiliser le bouton **Tâche** sur **Ma journée**.
 - 27.11.2026: Les tâches n’ont plus d’entrée propre : ouvrir **Ma journée**, puis **Tâches** en haut, comme dans l’ancien CRM.

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { KiAkteAbschnitt } from '@/components/shared/ki/KiAkteAbschnitt'
+import { PortalAntwort } from '@/components/shared/portal/PortalAntwort'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Karte } from '@/components/ui/karte'
 import { Skelett } from '@/components/ui/diverses'
@@ -47,6 +48,7 @@ export function FallSeite({ id, onZurueck }: { id: string; onZurueck: () => void
               {f.beschreibung}
             </Karte>
           )}
+          {f.kontakt_id && <PortalAntwort kontaktId={f.kontakt_id} serviceFallId={f.id} />}
           <VerlaufBox f={f} akte={a} />
           <AnhaengeBox
             id={f.id}

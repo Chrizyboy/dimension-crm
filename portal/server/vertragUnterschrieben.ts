@@ -110,7 +110,7 @@ export async function unterschriebenesPdf(d: UnterschriebenDaten): Promise<Uint8
     return t.vermerk
       .replace('{kanal}', u.kanal === 'mail' ? t.mail : 'SMS')
       .replace('{tag}', z.tag)
-      .replace('{zeit}', z.zeit)
+      .replace('{zeit}', d.sprache === 'fr' ? z.zeit.replace('.', ' h ') : z.zeit)
   }
   const bild = d.halora?.bild ? await pdf.embedPng(d.halora.bild).catch(() => null) : null
   const tagHalora = schweizerZeit(d.halora?.am ?? d.unterschriften.at(-1)?.am).tag

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/schalter'
-import { formatChf } from '@/lib/format'
+import { formatChf, formatDatum } from '@/lib/format'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
@@ -124,6 +124,30 @@ export function PortalWahl({ offerteId }: { offerteId: string }) {
       <p className="text-muted-foreground">
         {t(mitVertrag && vertrag.aktiv ? 'portalWahl.textVertrag' : 'portalWahl.text')}
       </p>
+      {/* Was der Kunde im Portal gewählt hat, steht hier bei der Offerte, nicht nur in einer Aufgabe. */}
+      {stand.wunsch && (
+        <div className="border-border bg-surface flex flex-col gap-1 rounded-md border p-3" role="status">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-medium">{t('portalWahl.wunsch.titel', { datum: formatDatum(stand.wunsch.am) })}</span>
+            <Badge ton={stand.wunsch.offen ? 'warnung' : 'ok'}>
+              {t(stand.wunsch.offen ? 'portalWahl.wunsch.offen' : 'portalWahl.wunsch.beantwortet')}
+            </Badge>
+          </div>
+          {(stand.wunsch.auswahl ?? []).length > 0 && (
+            <ul className="list-disc pl-5">
+              {(stand.wunsch.auswahl ?? []).map((k) => (
+                <li key={k}>{stand.optionen.find((o) => o.k === k)?.name ?? k}</li>
+              ))}
+            </ul>
+          )}
+          <p className="text-muted-foreground whitespace-pre-line">{stand.wunsch.text}</p>
+          {stand.wunsch.aufgabe_id && (
+            <a className="text-primary underline" href={`#/tasks?aufgabe=${stand.wunsch.aufgabe_id}`}>
+              {t('portalWahl.wunsch.zurAufgabe')}
+            </a>
+          )}
+        </div>
+      )}
       <ul className="flex flex-col gap-2">
         {stand.optionen.map((o) => {
           const andere = stand.optionen.filter((x) => x.k !== o.k)

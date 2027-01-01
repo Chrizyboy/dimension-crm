@@ -59,6 +59,8 @@ export function Unterzeichner({
 }) {
   const { t } = useTranslation()
   const [offen, setOffen] = useState(false)
+  /** Unterzeichner, bei dem gerade nachgefragt wird, ob er wirklich wegfallen soll. */
+  const [sicher, setSicher] = useState<string | null>(null)
   const [wahl, setWahl] = useState('')
   const alle = unterzeichner(f)
   const aenderbar = Boolean(kontaktId) && !f.zurueckgezogen_am && alle.length > 0 && !istAbgeschlossen(f)
@@ -88,21 +90,47 @@ export function Unterzeichner({
             {u.status === 'unterzeichnet' && (
               <Unterschrift zeichnung={u.zeichnung} name={t('portalFassung.unterschriftVon', { name: u.name })} />
             )}
-            {aenderbar && u.status === 'offen' && alle.length > 1 && (
+            {aenderbar && u.status === 'offen' && alle.length > 1 && sicher !== u.id && (
               <Button
                 size="sm"
                 variant="ghost"
                 disabled={laeuft}
                 aria-label={t('portalFassung.unterzeichnerEntfernen', { name: u.name })}
-                onClick={() =>
-                  void aus(async () => {
-                    await unterzeichnerEntfernen(u.id)
-                    melde('ok', zweisprachig('portalFassung.unterzeichnerEntfernt', { name: u.name }))
-                  })
-                }
+                onClick={() => {
+                  setSicher(u.id)
+                }}
               >
                 <X />
               </Button>
+            )}
+            {/* Zwei Schritte: Ohne diese Unterschrift gilt der Vertrag anders, darum erst die Rückfrage. */}
+            {sicher === u.id && (
+              <span className="text-foreground flex flex-wrap items-center gap-1" role="status">
+                {t('portalFassung.unterzeichnerFrage', { name: u.name })}
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={laeuft}
+                  onClick={() =>
+                    void aus(async () => {
+                      await unterzeichnerEntfernen(u.id)
+                      setSicher(null)
+                      melde('ok', zweisprachig('portalFassung.unterzeichnerEntfernt', { name: u.name }))
+                    })
+                  }
+                >
+                  {t('portalFassung.unterzeichnerJa')}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => {
+                    setSicher(null)
+                  }}
+                >
+                  {t('allgemein.abbrechen')}
+                </Button>
+              </span>
             )}
           </li>
         ))}
@@ -184,6 +212,12 @@ export function Unterzeichner({
                     </label>
                   ))}
                 </fieldset>
+              )}
+              {/* Ohne Handynummer käme der Code nicht an: vor dem Eintragen sagen, nicht erst die Kundin scheitern lassen. */}
+              {frei.some((k) => k.zugang_id === wahl && k.sms_fehlt) && (
+                <p role="status" className="text-warn">
+                  {t('portalFassung.unterzeichnerOhneHandy')}
+                </p>
               )}
             </div>
           </DialogInhalt>

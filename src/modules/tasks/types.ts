@@ -9,7 +9,8 @@ export interface Teilschritt {
 export type Wiederholung = 'woche' | 'monat' | 'quartal' | 'jahr'
 
 /** Woher eine Aufgabe kommt (von der Datenbank hergeleitet, siehe Sicht `aufgaben_liste`). */
-export type Herkunft = 'automation' | 'monitor' | 'frist' | 'system' | 'selbst' | 'person' | 'ki' | 'posteingang'
+export type Herkunft =
+  'automation' | 'monitor' | 'frist' | 'system' | 'selbst' | 'person' | 'ki' | 'posteingang' | 'portal'
 
 /** Eine Aufgabe aus der Sicht `aufgaben_liste`: mit Bezug-Name, Herkunft, Kommentaren und Vertretung. */
 export interface Aufgabe {

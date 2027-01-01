@@ -158,9 +158,18 @@ export function zeigeOfferte(ctx, teil) {
   const preisWort = h('span', null)
   const leistePreis = h('strong', null)
   const leisteWort = h('small', null)
-  const bemerkung = h('textarea', { id: 'o-bemerkung', rows: 2, maxlength: 500 })
+  const bemerkung = h('textarea', { id: 'o-bemerkung', rows: 2, maxlength: 500, 'aria-describedby': 'o-zaehler' })
   bemerkung.value = entwurf?.bemerkung ?? ''
+  // Wie bei den Nachrichten: Ab vier Fünfteln steht da, wie viel Platz bleibt, damit nichts still abgeschnitten wird.
+  const zaehler = h('p', { klasse: 'leise zaehler', id: 'o-zaehler', 'aria-live': 'polite' })
+  const zaehle = () => {
+    const n = bemerkung.value.length
+    zaehler.textContent = n >= 400 ? fuelle(ctx.t.anliegen.zeichen, { n, max: 500 }) : ''
+    zaehler.classList.toggle('ernst', n >= 500)
+  }
+  zaehle()
   bemerkung.addEventListener('input', () => {
+    zaehle()
     merke({ fassung: w.fassung_id, id: kennung, auswahl: [...gewaehlt], bemerkung: bemerkung.value })
   })
   const senden = h('button', { type: 'button', klasse: 'knopf haupt voll' }, offen ? t.aendern : t.senden)
@@ -179,6 +188,7 @@ export function zeigeOfferte(ctx, teil) {
     { klasse: 'feld' },
     h('label', { for: 'o-bemerkung' }, mitVertrag ? tv.bemerkung : t.bemerkung),
     bemerkung,
+    zaehler,
   )
   const fuss = h('p', { klasse: 'leise' }, mitVertrag ? '' : t.unverbindlich)
 

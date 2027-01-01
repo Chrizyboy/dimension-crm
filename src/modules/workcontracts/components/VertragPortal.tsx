@@ -18,8 +18,10 @@ export function VertragPortal({ w }: { w: Werkvertrag }) {
   const an = usePortalAktiv()
   if (!an || w.status === 'storniert') return null
 
-  async function erzeuge(): Promise<Blob> {
-    const bytes = await werkvertragPdf(vertragInhalt(w, await ladeEinstellung(), await ladePositionen(w.offerteId)))
+  /** Unter der Linie der Unternehmerin steht, wer für uns unterschreibt; die Unterschrift selbst kommt erst danach. */
+  async function erzeuge(fuerUns?: string): Promise<Blob> {
+    const inhalt = vertragInhalt(w, await ladeEinstellung(), await ladePositionen(w.offerteId))
+    const bytes = await werkvertragPdf(fuerUns ? { ...inhalt, unterzeichner: fuerUns } : inhalt)
     return new Blob([bytes as BlobPart], { type: 'application/pdf' })
   }
 

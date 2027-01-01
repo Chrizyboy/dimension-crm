@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/input'
+import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { naechsterArbeitstag, naechsterMontag } from '../lib/faelligkeit'
@@ -38,7 +39,10 @@ export function AkteAktionen({
       setNotiz('')
       onFertig()
     } catch (e) {
-      meldeFehler(e, 'aufgaben')
+      // Fachliche Gründe der Datenbank (z. B. «zuerst der Kundin antworten») stehen in einfachen Worten da.
+      const s = fachFehlerSchluessel(e)
+      if (s) melde('kritisch', zweisprachig(s))
+      else meldeFehler(e, 'aufgaben')
     } finally {
       setLaeuft(false)
     }

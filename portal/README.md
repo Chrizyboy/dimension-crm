@@ -61,11 +61,12 @@ PORTAL_EDGE_URL=http://127.0.0.1:54321/functions/v1/portal PORTAL_SCHLUESSEL=…
 
 ## Im Betrieb einrichten (noch offen, entscheidet Chris)
 
-1. Cloudflare: `npx wrangler deploy --config portal/wrangler.jsonc`, danach die Domain `mein.halora.ch` zuweisen.
-2. Geheimnis setzen: `npx wrangler secret put PORTAL_SCHLUESSEL --config portal/wrangler.jsonc` (derselbe Wert wie
-   das Supabase-Secret `PORTAL_SCHLUESSEL`). Der Wert gehört nie in Git und nie in den Chat.
-3. In Dimension Work unter Einstellungen das Portal einschalten (`einstellungen.portal.aktiv`). Die Unterschrift
-   im Portal hat einen eigenen Schalter (`einstellungen.portal.unterschrift.aktiv`).
+Die Reihenfolge mit Prüfung je Schritt, Testlauf und Rückweg steht in `docs/kundenportal.md`, Abschnitt «Einrichten».
+Kurz: `npx wrangler deploy --config portal/wrangler.jsonc`, dann
+`npx wrangler secret put PORTAL_SCHLUESSEL --config portal/wrangler.jsonc` (derselbe Wert wie das Supabase-Secret,
+nie in Git und nie im Chat), Domain `mein.halora.ch` zuweisen, und erst nach dem Testlauf
+`einstellungen.portal.aktiv` einschalten. Die Unterschrift hat einen eigenen Schalter
+(`einstellungen.portal.unterschrift.aktiv`).
 
 Die Datei `wrangler.jsonc` wurde ohne Zugriff auf die Cloudflare-Dokumentation geschrieben und wird beim ersten
 Einrichten geprüft.
