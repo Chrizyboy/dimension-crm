@@ -6,7 +6,7 @@
 -- Beträge mit Apostroph im Verlauf.
 -- Ausführen: npm run db:test
 begin;
-select plan(28);
+select plan(30);
 set local timezone = 'Europe/Zurich';
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000ab0a1', 'ab-gl@test.local');
@@ -143,6 +143,12 @@ insert into public.service_faelle (id, kontakt_id, titel, status, alt_id) values
   ('00000000-0000-0000-0000-0000000ab042', '00000000-0000-0000-0000-0000000ab0c1', 'Altfall aus V233', 'neu', 'v233-test');
 select lives_ok($$ select public.service_einsatz('00000000-0000-0000-0000-0000000ab042', '2020-01-01 08:00+01', 120,
   '00000000-0000-0000-0000-0000000ab0b1', '{}') $$, 'übernommener Fall: früherer Einsatz bleibt möglich');
+
+-- Keine Funktion formatiert Beträge mehr mit «G»/«D» (gab «CHF 33,824.00» je nach Spracheinstellung).
+select is((select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+            where n.nspname in ('public', 'intern') and p.prosrc ~ '9G9|G99|99G|9D0|0D0'), 0,
+  'keine Zahlenformate mit G/D in Funktionen');
+select is(intern.spesen_chf(3382400), 'CHF 33''824.00', 'Spesen-Beträge mit Apostroph');
 
 select * from finish();
 rollback;

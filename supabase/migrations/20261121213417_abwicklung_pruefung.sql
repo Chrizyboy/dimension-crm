@@ -11,6 +11,7 @@
 --  7. Beträge in Texten mit Apostroph (CHF 33'858.65 statt 33,858.65); Glocke «Bezahlt» nennt den Betrag.
 --  8. Service-Einsatz: nicht vor dem Eingang des Falls, Namen statt technischer Schlüssel im Verlauf.
 --  9. Anzahlungsrechnung zum Werkvertrag wird nur mit IBAN (und MWST-Nummer) der Firma gestellt.
+-- 10. Apostroph statt Komma auch in Einkauf, Ausschreibungen, Wartung, Fuhrpark und Spesen.
 
 -- 1. Bautermin ---------------------------------------------------------------------------------------------
 create or replace function public.projekt_bau_planen(p_id uuid, p jsonb default '{}')
@@ -1080,5 +1081,285 @@ end
 $function$
 
 ;
+
+-- 10. Beträge und Kilometer mit Apostroph auch in Einkauf, Ausschreibungen, Wartung, Fuhrpark und Spesen -----------
+-- to_char mit «G»/«D» hängt an der Spracheinstellung der Datenbank und gab «CHF 33,824.00» (Prüfung 1.1.2027,
+-- TEAM-23). Feste Trennzeichen, dann Apostroph wie intern.chf_text. Sonst unverändert übernommen.
+CREATE OR REPLACE FUNCTION public.ausschreibung_entscheiden(p_id uuid, p_entscheid text, p_angaben jsonb DEFAULT '{}'::jsonb)
+ RETURNS text
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  c jsonb := intern.as_cfg();
+  a public.ausschreibungen;
+  v_grund text := nullif(trim(coalesce(p_angaben ->> 'grund', '')), '');
+  d date := nullif(p_angaben ->> 'datum', '')::date;
+  v_betrag bigint := nullif(p_angaben ->> 'betrag_rappen', '')::bigint;
+  v_kontakt uuid;
+  v_offerte uuid;
+  v_projekt uuid;
+  v_status text;
+  v_nogo text := nullif(p_angaben ->> 'nogo', '');
+  v_ohne text := nullif(trim(coalesce(p_angaben ->> 'ohne_protokoll', '')), '');
+begin
+  if not intern.hat_recht('basis') then raise exception using errcode = '42501', message = 'ausschreibung.kein_recht'; end if;
+  if p_entscheid in ('teilnehmen', 'nicht_teilnehmen', 'eingereicht', 'verwerfen') and not intern.as_darf('bewilligen') then
+    raise exception using errcode = '42501', message = 'ausschreibung.kein_recht';
+  end if;
+  select * into a from public.ausschreibungen where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0002', message = 'ausschreibung.unbekannt'; end if;
+
+  case p_entscheid
+    when 'teilnehmen' then
+      if a.spur <> 'angebot' then raise exception using errcode = 'P0001', message = 'ausschreibung.falsche_spur'; end if;
+      v_kontakt := a.vergabestelle_kontakt_id;
+      if v_kontakt is null then
+        v_kontakt := intern.as_kontakt_finden(null, a.vergabestelle);
+        if v_kontakt is null then
+          insert into public.kontakte (art, kontaktart, firma, sprache, notiz)
+          values ('firma', 'firma', coalesce(a.vergabestelle, 'Vergabestelle ' || a.nummer), a.sprache,
+                  'Vergabestelle aus ' || a.nummer || '. Fragen nur über das simap-Forum.')
+          returning id into v_kontakt;
+        end if;
+      end if;
+      v_offerte := coalesce(a.offerte_id, public.offerte_anlegen(jsonb_build_object(
+        'kontakt_id', v_kontakt, 'standort_id', a.standort_id, 'titel', 'Submission: ' || left(a.titel, 200))));
+      update public.offerten set art = 'submission',
+             leistung_kwp = coalesce(leistung_kwp, a.leistung_kwp)
+       where id = v_offerte;
+      update public.ausschreibungen set status = 'teilnahme', entscheid_von = intern.meine_person_id(), entscheid_am = now(),
+             vergabestelle_kontakt_id = v_kontakt, offerte_id = v_offerte,
+             gng_entscheid = 'go', gng_grund = v_grund, gng_von = intern.meine_person_id(), gng_am = now(),
+             gng_vorschlag = public.ausschreibung_gng(p_id),
+             verantwortlich_id = coalesce(verantwortlich_id, intern.meine_person_id())
+       where id = p_id returning * into a;
+      perform intern.as_fristen(a);
+      v_status := 'teilnahme';
+    when 'nicht_teilnehmen', 'verwerfen' then
+      if p_entscheid = 'nicht_teilnehmen' then
+        if v_nogo is null or not (coalesce(c -> 'nogo_gruende', '[]') ? v_nogo) then
+          raise exception using errcode = 'P0001', message = 'ausschreibung.nogo_fehlt';
+        end if;
+        update public.ausschreibungen set gng_entscheid = 'nogo', gng_grund = v_nogo, gng_von = intern.meine_person_id(),
+               gng_am = now(), gng_vorschlag = public.ausschreibung_gng(p_id)
+         where id = p_id;
+        v_grund := coalesce(v_grund, v_nogo);
+      end if;
+      update public.ausschreibungen set status = case when p_entscheid = 'verwerfen' then 'verworfen' else 'nicht_teilnehmen' end,
+             grund = intern.pflicht(v_grund, 'ausschreibung.grund_fehlt'), entscheid_von = intern.meine_person_id(), entscheid_am = now()
+       where id = p_id returning status into v_status;
+      update public.anschreiben set status = 'abgelehnt', abgelehnt_grund = v_grund
+       where ausschreibung_id = p_id and status in ('entwurf', 'bewilligt');
+      if a.offerte_id is not null then
+        update public.offerten set status = 'verloren', entscheid = 'verloren', entscheid_am = current_date,
+               verlustgrund = 'Nicht eingereicht: ' || v_grund
+         where id = a.offerte_id and status not in ('angenommen', 'verloren');
+      end if;
+    when 'spaeter' then
+      if d is null or d <= current_date then raise exception using errcode = 'P0001', message = 'ausschreibung.datum_fehlt'; end if;
+      update public.ausschreibungen set status = 'spaeter', wiedervorlage_am = d, grund = v_grund where id = p_id;
+      v_status := 'spaeter';
+    when 'kalkulation' then
+      if a.status not in ('teilnahme', 'kalkulation') then raise exception using errcode = 'P0001', message = 'ausschreibung.erst_teilnehmen'; end if;
+      update public.ausschreibungen set status = 'kalkulation' where id = p_id;
+      v_status := 'kalkulation';
+    when 'eingereicht' then
+      if a.offerte_id is null then raise exception using errcode = 'P0001', message = 'ausschreibung.erst_teilnehmen'; end if;
+      v_betrag := coalesce(v_betrag, a.angebot_rappen);
+      if v_betrag is null or v_betrag <= 0 then raise exception using errcode = 'P0001', message = 'ausschreibung.betrag_fehlt'; end if;
+      if v_betrag >= coalesce((c ->> 'pruefen_ab_rappen')::bigint, 10000000) and a.pruefung_am is null then
+        raise exception using errcode = 'P0001', message = 'ausschreibung.pruefung_fehlt';
+      end if;
+      update public.ausschreibungen set status = 'eingereicht', eingereicht_am = coalesce(d, current_date), angebot_rappen = v_betrag,
+             eingereicht_form = intern.pflicht(nullif(p_angaben ->> 'form', ''), 'ausschreibung.form_fehlt'),
+             checkliste = checkliste || jsonb_build_object('versand', jsonb_build_object('am', now(), 'von', intern.meine_person_id()))
+       where id = p_id;
+      update public.offerten set status = 'offeriert', angebot_am = coalesce(d, current_date),
+             betrag_rappen = coalesce(betrag_rappen, v_betrag)
+       where id = a.offerte_id;
+      v_status := 'eingereicht';
+    when 'zuschlag', 'absage' then
+      if a.status <> 'eingereicht' then raise exception using errcode = 'P0001', message = 'ausschreibung.erst_eingeben'; end if;
+      if v_ohne is null and not exists (select 1 from public.ausschreibung_angebote
+                                          where ausschreibung_id = p_id and wir and geloescht_am is null) then
+        raise exception using errcode = 'P0001', message = 'ausschreibung.protokoll_fehlt';
+      end if;
+      update public.ausschreibungen set status = p_entscheid, entscheid_datum = coalesce(d, current_date), ohne_protokoll = v_ohne,
+             zuschlag_rappen = case when p_entscheid = 'zuschlag' then coalesce(v_betrag, angebot_rappen)
+                                    else coalesce(v_betrag, (select min(betrag_rappen) from public.ausschreibung_angebote x
+                                                               where x.ausschreibung_id = p_id and x.geloescht_am is null and not x.wir)) end,
+             gewinner = case when p_entscheid = 'zuschlag' then null
+                             else coalesce(nullif(trim(p_angaben ->> 'gewinner'), ''),
+                                           (select anbieter from public.ausschreibung_angebote x
+                                             where x.ausschreibung_id = p_id and x.geloescht_am is null and not x.wir
+                                             order by rang limit 1)) end,
+             beschwerde_bis = case when p_entscheid = 'absage'
+                                   then coalesce(d, current_date) + coalesce((c ->> 'beschwerde_tage')::int, 20) end
+       where id = p_id returning * into a;
+      if p_entscheid = 'zuschlag' then
+        update public.offerten set betrag_rappen = coalesce(a.zuschlag_rappen, betrag_rappen) where id = a.offerte_id;
+        -- Projekt wie bei jedem Auftrag (Vergabestelle ist schon Kunde der Offerte); kein Werkvertrag, es gilt der Vertrag der Vergabestelle.
+        v_projekt := public.auftrag_erstellen(a.offerte_id, jsonb_build_object(
+          'vertragswert_rappen', round(coalesce(a.zuschlag_rappen, a.angebot_rappen) * (1 + public.mwst_satz() / 100))::bigint,
+          'unterzeichnet_am', a.entscheid_datum, 'werkvertrag', false));
+        update public.projekte set verantwortlich_id = coalesce(verantwortlich_id, a.verantwortlich_id) where id = v_projekt;
+        update public.ausschreibungen set projekt_id = v_projekt where id = p_id;
+        update public.kontaktsperren set aufgehoben_am = now() where ausschreibung_id = p_id and aufgehoben_am is null;
+      else
+        update public.offerten set status = 'verloren', entscheid = 'verloren', entscheid_am = a.entscheid_datum,
+               verlustgrund = coalesce(v_grund, 'Zuschlag an ' || coalesce(a.gewinner, 'andere Firma'))
+         where id = a.offerte_id;
+        update public.kontaktsperren set aufgehoben_am = now() where ausschreibung_id = p_id and aufgehoben_am is null;
+      end if;
+      v_status := p_entscheid;
+    when 'beobachten' then
+      update public.ausschreibungen set spur = 'beobachten', status = 'beobachten', beobachten_seit = current_date,
+             ausloeser = coalesce(nullif(p_angaben ->> 'ausloeser', ''), 'datum'), ausloeser_am = d
+       where id = p_id;
+      if coalesce(nullif(p_angaben ->> 'ausloeser', ''), 'datum') = 'datum' and d is null then
+        raise exception using errcode = 'P0001', message = 'ausschreibung.datum_fehlt';
+      end if;
+      v_status := 'beobachten';
+    when 'akquise' then
+      update public.ausschreibungen set spur = 'akquise', status = 'kontakt_fehlt', ausloeser = null where id = p_id;
+      perform intern.akquise_vorbereiten(p_id);
+      select status into v_status from public.ausschreibungen where id = p_id;
+    when 'angebot' then
+      update public.ausschreibungen set spur = 'angebot', status = 'pruefen', ausloeser = null where id = p_id;
+      v_status := 'pruefen';
+    when 'wieder_oeffnen' then
+      v_status := intern.as_grundstatus(a);
+      update public.ausschreibungen set status = v_status, grund = null, wiedervorlage_am = null,
+             gng_entscheid = case when v_status = 'pruefen' then null else gng_entscheid end
+       where id = p_id;
+    else
+      raise exception using errcode = 'P0001', message = 'ausschreibung.unbekannt';
+  end case;
+  perform intern.as_vermerk(p_id, concat_ws(' · ', 'Entscheid: ' || p_entscheid, v_grund, d::text, p_angaben ->> 'form',
+    case when v_betrag is not null then 'CHF ' || replace(to_char(v_betrag / 100.0, 'FM999,999,999,990.00'), ',', '''') end),
+    jsonb_build_object('entscheid', p_entscheid, 'projekt_id', v_projekt));
+  return v_status;
+end
+$function$;
+
+CREATE OR REPLACE FUNCTION public.fuhrpark_km_erinnern(p_heute date DEFAULT NULL::date)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  heute date := coalesce(p_heute, (now() at time zone 'Europe/Zurich')::date);
+  monat date := date_trunc('month', heute)::date;
+  r record;
+  n int := 0;
+  k int;
+begin
+  if not coalesce((select (wert ->> 'km_monatlich')::boolean from public.einstellungen
+                    where schluessel = 'ressourcen'), true) then
+    return 0;
+  end if;
+  for r in
+    select f.id, f.bezeichnung, f.kennzeichen, f.person_id, f.km_stand
+      from public.fahrzeuge f
+      join public.personen p on p.id = f.person_id and p.aktiv and p.geloescht_am is null
+     where f.geloescht_am is null and not f.ausser_betrieb and f.art <> 'anhaenger'
+       and coalesce(f.km_stand_am, '1900-01-01') < monat
+  loop
+    insert into intern.fristen_gemeldet (schluessel) values ('km:' || r.id || ':' || to_char(monat, 'YYYY-MM'))
+    on conflict do nothing;
+    get diagnostics k = row_count;
+    continue when k = 0;
+    n := n + 1;
+    insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel)
+    values (r.person_id, 'info',
+            'Kilometerstand eintragen: ' || r.bezeichnung || ' ' || r.kennzeichen,
+            'Saisir le kilométrage : ' || r.bezeichnung || ' ' || r.kennzeichen,
+            'Zuletzt ' || coalesce(replace(to_char(r.km_stand, 'FM999,999,999'), ',', '''') || ' km', 'nichts eingetragen'),
+            'Dernier relevé ' || coalesce(replace(to_char(r.km_stand, 'FM999,999,999'), ',', '''') || ' km', 'aucun'),
+            '/fleet?fahrzeug=' || r.id || '&km=1');
+  end loop;
+  return n;
+end
+$function$;
+
+CREATE OR REPLACE FUNCTION public.wartung_angebot_senden(p_anlagen uuid[], p_paket text DEFAULT NULL::text)
+ RETURNS integer
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  v_cfg jsonb := (select wert from public.einstellungen where schluessel = 'wartung_pakete');
+  r record;
+  v_paket jsonb;
+  v_preis int;
+  v_vorlage jsonb;
+  v_werte jsonb;
+  v_ausgang uuid;
+  v_n int := 0;
+  -- Tag in der Schweiz, nicht der Datenbank (UTC): kurz nach Mitternacht wäre «heute» sonst noch gestern.
+  v_heute date := (now() at time zone 'Europe/Zurich')::date;
+begin
+  for r in select * from public.wartung_ohne_vertrag where anlage_id = any (p_anlagen) loop
+    continue when nullif(trim(r.email), '') is null;
+    continue when r.angebot_am is not null and (r.angebot_am at time zone 'Europe/Zurich')::date = v_heute;
+    select p into v_paket from jsonb_array_elements(v_cfg -> 'pakete') p where p ->> 'id' = coalesce(p_paket, r.paket);
+    if v_paket is null then raise exception using errcode = 'P0001', message = 'wartung.paket_unbekannt'; end if;
+    v_preis := public.wartung_tarif(v_paket ->> 'id', r.leistung_kwp);
+    continue when v_preis is null; -- über 100 kWp: Preis auf Anfrage, Offerte von Hand
+    v_vorlage := v_cfg -> 'angebot' -> r.sprache;
+    v_werte := jsonb_build_object(
+      'name', r.kunde, 'paket', v_paket ->> 'name',
+      'preis', replace(to_char(v_preis / 100.0, 'FM999,999,990.00'), ',', ''''),
+      'kwp', trim(to_char(r.leistung_kwp, 'FM9990.0')),
+      'ibn', to_char(r.ibn_am, 'MM.YYYY'),
+      'leistungen', (select string_agg('– ' || (l ->> r.sprache), E'\n') from jsonb_array_elements(v_paket -> 'leistungen') l));
+    v_ausgang := public.ausgang_anlegen(jsonb_build_object(
+      'kanal', 'mail', 'art', 'wartung_angebot', 'an', r.email, 'sprache', r.sprache, 'kontakt_id', r.kontakt_id,
+      'projekt_id', r.projekt_id, 'bezug_tabelle', 'anlagen', 'bezug_id', r.anlage_id,
+      'schluessel', 'wartung-angebot-' || r.anlage_id || '-' || to_char(v_heute, 'YYYYMMDD'),
+      'betreff', intern.wartung_fuelle(v_vorlage ->> 'betreff', v_werte),
+      'text', intern.wartung_fuelle(v_vorlage ->> 'text', v_werte),
+      'freigeben', true));
+    insert into public.wartung_angebote (anlage_id, kontakt_id, paket, preis_netto_rappen, ausgang_id)
+    values (r.anlage_id, r.kontakt_id, v_paket ->> 'id', v_preis, v_ausgang);
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+end
+$function$;
+
+CREATE OR REPLACE FUNCTION public.bestellung_vorlegen(p_id uuid)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  b public.bestellungen_liste;
+begin
+  if not intern.hat_recht('preise') then raise exception using errcode = 'P0001', message = 'einkauf.kein_recht'; end if;
+  select * into b from public.bestellungen_liste where id = p_id;
+  if not found or b.status <> 'entwurf' then raise exception using errcode = 'P0001', message = 'einkauf.nicht_entwurf'; end if;
+  update public.bestellungen set vorgelegt_am = now() where id = p_id;
+  insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel)
+  select x, 'info', 'Bestellung freigeben: ' || b.nummer, 'Valider la commande : ' || b.nummer,
+         b.lieferant || ' · CHF ' || replace(to_char(coalesce(b.total_rappen, 0) / 100.0, 'FM999,999,999,990.00'), ',', ''''),
+         b.lieferant || ' · CHF ' || replace(to_char(coalesce(b.total_rappen, 0) / 100.0, 'FM999,999,999,990.00'), ',', ''''),
+         '/purchasing?bestellung=' || b.id
+    from unnest(intern.einkauf_freigeber()) x;
+end
+$function$;
+
+CREATE OR REPLACE FUNCTION intern.spesen_chf(p_rappen bigint)
+ RETURNS text
+ LANGUAGE sql
+ IMMUTABLE
+ SET search_path TO ''
+AS $function$
+  select 'CHF ' || replace(to_char(p_rappen / 100.0, 'FM999,999,999,990.00'), ',', '''')
+$function$;
 
 select intern.mandatslogik_einrichten();
