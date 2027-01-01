@@ -25,7 +25,7 @@ insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) val
   ('00000000-0000-0000-0000-0000000009f2', 'gp_chef', 'Chef Test', '00000000-0000-0000-0000-0000000009f1', 'verkauf', '{}'),
   ('00000000-0000-0000-0000-0000000009f4', 'gp_andere', 'Andere Test', '00000000-0000-0000-0000-0000000009f3', 'verkauf', '{}');
 update public.einstellungen set wert = jsonb_set(wert, '{verantwortlich}', '["gp_chef"]') where schluessel = 'grossprojekte';
-insert into public.grossprojekte (titel, quelle, quell_url, plz, gemeinde) values ('Gebiet Test', 'hand', 'von Hand', '5630', 'Muri (AG)');
+insert into public.grossprojekte (titel, quelle, quell_url, plz, gemeinde) values ('Gebiet Test', 'hand', 'von Hand', '1630', 'Bulle');
 select is((select verantwortlich_id from public.grossprojekte where titel = 'Gebiet Test'),
   '00000000-0000-0000-0000-0000000009f2'::uuid, 'neues Grossprojekt: Chris (Einstellung) ist verantwortlich');
 
