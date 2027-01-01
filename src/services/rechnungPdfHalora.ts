@@ -7,6 +7,7 @@ import type { RechnungVoll } from '@/types/rechnung'
 import { Blatt, BREITE, MM, RAND } from './haloraPdf/blatt'
 import { kaesten, klein, type Reihe, type Spalte, tabelle, titel, unterzeile } from './haloraPdf/teile'
 import { zahlteilZeichnen } from './zahlteil'
+import { mwstNummerOhneZusatz } from '@/lib/mwstNummer'
 
 const chf = (rappen: number) => formatChf(rappen, { mitWaehrung: false })
 
@@ -23,14 +24,19 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
     ? t('rechnungen.pdf.mahnung', { stufe: mahnstufe, nummer: r.nummer ?? '' })
     : t(`rechnungen.pdf.art.${r.art}`, { defaultValue: t('rechnungen.pdf.art.frei') })
   const ort = [f.plz, f.ort].filter(Boolean).join(' ')
-  const firmaZeile = [f.name, [f.strasse, ort].filter(Boolean).join(', '), f.mwst_nr ? `UID ${f.mwst_nr}` : '', f.email]
+  const firmaZeile = [
+    f.name,
+    [f.strasse, ort].filter(Boolean).join(', '),
+    f.mwst_nr ? `UID ${mwstNummerOhneZusatz(f.mwst_nr)}` : '',
+    f.email,
+  ]
     .filter(Boolean)
     .join(' · ')
   const b = await Blatt.neu(`${kopfTitel} ${r.nummer ?? ''}`.trim(), {
     firma: f.name,
     zeilen: [
       [f.strasse, ort].filter(Boolean).join(', '),
-      f.mwst_nr ? t('rechnungen.pdf.uidMwst', { nummer: f.mwst_nr }) : '',
+      f.mwst_nr ? t('rechnungen.pdf.uidMwst', { nummer: mwstNummerOhneZusatz(f.mwst_nr) }) : '',
       [f.email, HALORA_WEB].filter(Boolean).join(' · '),
     ].filter(Boolean),
     fuss: firmaZeile,
@@ -134,7 +140,8 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
   if (f.iban) {
     klein(
       b,
-      t(iban ? 'rechnungen.pdf.bankQr' : 'rechnungen.pdf.bank', {
+      // Ohne Bankname nicht «auf , IBAN …» (Prüfung 1.1.2027).
+      t(`rechnungen.pdf.${iban ? 'bankQr' : 'bank'}${f.bank?.trim() ? '' : 'OhneName'}`, {
         bank: f.bank ?? '',
         iban: ibanAnzeige(f.iban),
         firma: f.name,

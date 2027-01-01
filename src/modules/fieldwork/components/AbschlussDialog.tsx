@@ -12,6 +12,7 @@ import { melde } from '@/services/meldungen'
 import { useBilder, usePflichtfotos, usePruefpunkte, useRapportNachtraege } from '../hooks/useBaustelle'
 import { useRapportInfo } from '../hooks/useLeitung'
 import { fehlendePflichtfotos, pflichtFuer } from '../lib/pflichtfotos'
+import { istPflicht, messwertFalsch, pruefpunktGueltig } from '../lib/pruefpunkte'
 import { rapportAbschliessen } from '../services/monteur'
 import { useUi } from '@/stores/ui'
 import type { Rapport, Verrechnung } from '../types'
@@ -44,21 +45,26 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const sprache = useUi((z) => z.sprache)
   const bilder = useBilder(r.id)
   const jeArt = pflichtFuer(usePflichtfotos().data, r.art)
-  // IBN-Protokoll: ohne jeden Prüfpunkt sperrt auch die Datenbank. Nicht jeder Punkt passt zu jeder Anlage
-  // (Wärmepumpe, ohne Batterie): einzelne offene Punkte bestätigt die Person ausdrücklich.
+  // IBN-Protokoll, gleiche Regeln wie die Datenbank (rapport_abschliessen): erst nach der Montage, Pflichtpunkte des
+  // Ablaufs (Einstellung «pflicht») gültig beantwortet, Messwerte als Zahl > 0. Nicht jeder Punkt passt zu jeder
+  // Anlage (Wärmepumpe, ohne Batterie): die übrigen offenen Punkte bestätigt die Person ausdrücklich.
   const punkte = usePruefpunkte()
-  const ausgefuellt = (v: string | boolean | null | undefined) =>
-    typeof v === 'boolean' || (v != null && v.trim() !== '')
-  const punkteOffen =
-    r.art === 'ibn' ? (punkte.data ?? []).filter((p) => !ausgefuellt(r.pruefpunkte[p.schluessel])) : []
-  // Wie die Datenbank: gar kein eingestellter Punkt ausgefüllt sperrt. Ist die Liste (offline) nicht geladen, zählt
-  // jeder ausgefüllte Punkt des Rapports.
+  const werteIbn = r.pruefpunkte
+  const istIbn = r.art === 'ibn'
+  const montageOffen =
+    istIbn && r.projekt_id != null && ['ausstehend', 'terminiert'].includes(r.projekt_bau_status ?? '')
+  const falsch = istIbn ? (punkte.data ?? []).filter((p) => messwertFalsch(p, werteIbn[p.schluessel])) : []
+  const nichtGueltig = istIbn ? (punkte.data ?? []).filter((p) => !pruefpunktGueltig(p, werteIbn[p.schluessel])) : []
+  const pflichtOffen = nichtGueltig.filter((p) => istPflicht(p, r.ablauf))
+  const punkteOffen = nichtGueltig.filter((p) => !istPflicht(p, r.ablauf))
+  // Gar kein Punkt beantwortet sperrt. Ist die Liste (offline) nicht geladen, zählt jeder ausgefüllte Punkt.
   const keinerBeantwortet =
-    r.art === 'ibn' &&
+    istIbn &&
     (punkte.data
-      ? punkte.data.length > 0 && !punkte.data.some((p) => ausgefuellt(r.pruefpunkte[p.schluessel]))
-      : !Object.values(r.pruefpunkte).some(ausgefuellt))
-  const punkteListe = punkteOffen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', ')
+      ? punkte.data.length > 0 && !punkte.data.some((p) => pruefpunktGueltig(p, werteIbn[p.schluessel]))
+      : !Object.values(werteIbn).some((v) => (typeof v === 'boolean' ? v : v != null && v.trim() !== '')))
+  const name_ = (p: { de: string; fr: string }) => (sprache === 'fr' ? p.fr : p.de)
+  const punkteListe = punkteOffen.map(name_).join(', ')
   // Montage mit Einsatz: Pflichtfotos gelten für die ganze Baustelle und erst bei der Abnahme.
   const fotosFehlen =
     r.art === 'montage' && info
@@ -73,21 +79,27 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const fehlt =
     !r.arbeiten?.trim() && !schritteHeute
       ? t('baustelle.abschluss.arbeitenFehlen')
-      : keinerBeantwortet
-        ? t('baustelle.abschluss.pruefpunkteFehlen')
-        : punkteOffen.length > 0 && !punkteOk
-          ? t('baustelle.abschluss.pruefpunkteBestaetigen')
-          : fotosFehlen.length > 0
-            ? t('baustelle.abschluss.fotosFehlen', {
-                liste: fotosFehlen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', '),
-              })
-            : (r.art === 'service' || r.art === 'wartung') && !verrechnung
-              ? t('baustelle.abschluss.verrechnungFehlt')
-              : !brauchtUnterschrift
-                ? false
-                : ohne
-                  ? !grund.trim() && t('baustelle.abschluss.grundFehlt')
-                  : (!bild || !name.trim()) && t('baustelle.abschluss.unterschriftFehlt')
+      : montageOffen
+        ? t('baustelle.abschluss.montageOffen')
+        : falsch.length > 0
+          ? t('baustelle.abschluss.messwertFalsch', { liste: falsch.map(name_).join(', ') })
+          : keinerBeantwortet
+            ? t('baustelle.abschluss.pruefpunkteFehlen')
+            : pflichtOffen.length > 0
+              ? t('baustelle.abschluss.pruefpunktePflicht', { liste: pflichtOffen.map(name_).join(', ') })
+              : punkteOffen.length > 0 && !punkteOk
+                ? t('baustelle.abschluss.pruefpunkteBestaetigen')
+                : fotosFehlen.length > 0
+                  ? t('baustelle.abschluss.fotosFehlen', {
+                      liste: fotosFehlen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', '),
+                    })
+                  : (r.art === 'service' || r.art === 'wartung') && !verrechnung
+                    ? t('baustelle.abschluss.verrechnungFehlt')
+                    : !brauchtUnterschrift
+                      ? false
+                      : ohne
+                        ? !grund.trim() && t('baustelle.abschluss.grundFehlt')
+                        : (!bild || !name.trim()) && t('baustelle.abschluss.unterschriftFehlt')
 
   async function abschliessen() {
     setLaeuft(true)
@@ -140,7 +152,7 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
         }
       >
         <div className="flex flex-col gap-4">
-          {punkteOffen.length > 0 && !keinerBeantwortet && (
+          {punkteOffen.length > 0 && !keinerBeantwortet && pflichtOffen.length === 0 && falsch.length === 0 && (
             <div role="alert" className="bg-warn-soft flex flex-col gap-2 rounded-md p-3 text-sm">
               <p>{t('baustelle.abschluss.pruefpunkteOffen', { liste: punkteListe })}</p>
               <label className="flex items-start gap-2">

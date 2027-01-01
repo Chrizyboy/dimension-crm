@@ -12,6 +12,9 @@
 --  8. Service-Einsatz: nicht vor dem Eingang des Falls, Namen statt technischer Schlüssel im Verlauf.
 --  9. Anzahlungsrechnung zum Werkvertrag wird nur mit IBAN (und MWST-Nummer) der Firma gestellt.
 -- 10. Apostroph statt Komma auch in Einkauf, Ausschreibungen, Wartung, Fuhrpark und Spesen.
+-- 11. IBN: Pflichtpunkte je Ablauf, gültige Messwerte, erst nach der Montage.
+-- 12. Stellen vor dem Meilenstein nur nach ausdrücklicher Bestätigung (App), Meilenstein lesbar.
+-- 13. Bautermin und Einsätze kennen die Feiertage des Standorts.
 
 -- 1. Bautermin ---------------------------------------------------------------------------------------------
 create or replace function public.projekt_bau_planen(p_id uuid, p jsonb default '{}')
@@ -120,6 +123,41 @@ end
 $$;
 
 -- 2. IBN-Protokoll ----------------------------------------------------------------------------------------
+/**
+ * Ist ein Prüfpunkt des IBN-Protokolls gültig beantwortet? Ja/Nein: eingeschaltet (aus = nicht geprüft). Messwert: mindestens eine
+ * Zahl und keine Zahl kleiner oder gleich null («420 / 418» ja, «abc», «−5», «0» nein).
+ */
+create or replace function intern.pruefpunkt_gueltig(p_punkt jsonb, p_wert jsonb) returns boolean
+language sql immutable set search_path = '' as $$
+  select case
+    when p_wert is null or p_wert = 'null'::jsonb then false
+    when p_punkt ->> 'art' = 'wert' then
+      jsonb_typeof(p_wert) in ('string', 'number')
+      and (p_wert #>> '{}') ~ '[0-9]'
+      and (p_wert #>> '{}') !~ '[-−–]\s*[0-9]'
+      and not exists (select 1 from regexp_matches(p_wert #>> '{}', '[0-9]+(?:[.,][0-9]+)?', 'g') z
+                       where replace(z[1], ',', '.')::numeric <= 0)
+    when jsonb_typeof(p_wert) = 'boolean' then p_wert = 'true'::jsonb
+    else nullif(trim(p_wert #>> '{}'), '') is not null
+  end
+$$;
+
+-- Pflicht je Ablauf: Sicherheit und Messungen bei PV, Erdung und Wechselrichter auch beim Speicher, Instruktion
+-- überall. Batterie und Monitoring bleiben freiwillig. Nur setzen, wo die Administration noch nichts festgelegt hat.
+update public.einstellungen e
+   set wert = (select jsonb_agg(case when x ? 'pflicht' then x
+                                     else x || jsonb_build_object('pflicht', case x ->> 'schluessel'
+                                       when 'sichtpruefung' then '["pv"]'::jsonb
+                                       when 'leerlaufspannung' then '["pv"]'::jsonb
+                                       when 'kurzschlussstrom' then '["pv"]'::jsonb
+                                       when 'isolation' then '["pv"]'::jsonb
+                                       when 'erdung' then '["pv", "speicher"]'::jsonb
+                                       when 'wechselrichter' then '["pv", "speicher"]'::jsonb
+                                       when 'instruktion' then '["pv", "speicher", "wallbox", "waermepumpe"]'::jsonb
+                                       else '[]'::jsonb end) end order by o)
+                 from jsonb_array_elements(e.wert) with ordinality t(x, o))
+ where e.schluessel = 'ibn_pruefpunkte' and jsonb_typeof(e.wert) = 'array' and jsonb_array_length(e.wert) > 0;
+
 CREATE OR REPLACE FUNCTION public.rapport_abschliessen(p_id uuid, p jsonb DEFAULT '{}'::jsonb)
  RETURNS void
  LANGUAGE plpgsql
@@ -130,6 +168,9 @@ declare
   v_unterschrift jsonb;
   v_fehlt text;
   v_beantwortet int;
+  v_falsch text;
+  v_ablauf text;
+  v_bau text;
   v_stopp timestamptz := coalesce(nullif(p ->> 'stopp', '')::timestamptz, now());
   v_text text;
   v_fertig boolean;
@@ -159,17 +200,31 @@ begin
   if r.art in ('service', 'wartung') and coalesce(nullif(p ->> 'verrechnung', ''), r.verrechnung) is null then
     raise exception using errcode = 'P0001', message = 'baustelle.verrechnung_fehlt';
   end if;
-  -- IBN-Protokoll: ohne einen einzigen Prüfpunkt gilt die Anlage als in Betrieb, ohne dass geprüft wurde
-  -- (Prüfung 1.1.2027: 0 von 9 schloss das Projekt ab). Nicht jeder Punkt passt zu jeder Anlage (Wärmepumpe,
-  -- ohne Batterie): einzelne offene Punkte bestätigt die Person in der App, hier sperrt nur «gar nichts geprüft».
+  -- IBN-Protokoll (Prüfung 1.1.2027, zwei Runden): ohne einen einzigen Prüfpunkt galt die Anlage als in Betrieb;
+  -- danach liess ein Häkchen «treffen nicht zu» auch Erdung und Isolation weg, und «−5» galt als Messwert.
+  -- Nicht jeder Punkt passt zu jeder Anlage (Wärmepumpe, ohne Batterie): Pflicht ist ein Punkt nur für die
+  -- Abläufe in seinem Feld «pflicht» (Einstellung ibn_pruefpunkte), die übrigen bestätigt die Person in der App.
   if r.art = 'ibn' then
-    select string_agg(x ->> 'de', ', ') filter (
-             where nullif(trim(coalesce(r.pruefpunkte ->> (x ->> 'schluessel'), '')), '') is null),
-           count(*) filter (where nullif(trim(coalesce(r.pruefpunkte ->> (x ->> 'schluessel'), '')), '') is not null)
-      into v_fehlt, v_beantwortet
+    select coalesce(av.schluessel, 'pv'), p.bau_status into v_ablauf, v_bau
+      from public.projekte p left join public.ablauf_vorlagen av on av.id = p.ablauf_vorlage_id
+     where p.id = r.projekt_id;
+    -- Inbetriebnahme erst nach der Montage: «Montage fertig» im Montage-Rapport setzt das Projekt auf «ibn».
+    if r.projekt_id is not null and v_bau in ('ausstehend', 'terminiert') then
+      raise exception using errcode = 'P0001', message = 'baustelle.montage_offen';
+    end if;
+    select string_agg(x ->> 'de', ', ') filter (where not intern.pruefpunkt_gueltig(x, r.pruefpunkte -> (x ->> 'schluessel'))
+                                                 and coalesce(x -> 'pflicht', '[]') ? v_ablauf),
+           string_agg(x ->> 'de', ', ') filter (where x ->> 'art' = 'wert'
+                                                 and nullif(trim(coalesce(r.pruefpunkte ->> (x ->> 'schluessel'), '')), '') is not null
+                                                 and not intern.pruefpunkt_gueltig(x, r.pruefpunkte -> (x ->> 'schluessel'))),
+           count(*) filter (where intern.pruefpunkt_gueltig(x, r.pruefpunkte -> (x ->> 'schluessel')))
+      into v_fehlt, v_falsch, v_beantwortet
       from jsonb_array_elements(coalesce((select e.wert from public.einstellungen e where e.schluessel = 'ibn_pruefpunkte'), '[]')) x;
-    if v_fehlt is not null and v_beantwortet = 0 then
-      raise exception using errcode = 'P0001', message = 'baustelle.pruefpunkte_fehlen', detail = v_fehlt;
+    if v_falsch is not null then
+      raise exception using errcode = 'P0001', message = 'baustelle.messwert_ungueltig', detail = v_falsch;
+    end if;
+    if v_fehlt is not null or v_beantwortet = 0 then
+      raise exception using errcode = 'P0001', message = 'baustelle.pruefpunkte_fehlen', detail = coalesce(v_fehlt, '');
     end if;
   end if;
 
@@ -360,7 +415,11 @@ begin
     faellig_am = coalesce(faellig_am, v_datum + coalesce((select zahlungsfrist_tage from public.firmen where id = r.firma_id), 30))
   where id = p_id;
   if r.zahlungsplan_id is not null then
-    update public.zahlungsplan set rechnung_nr = v_nr, rechnung_am = v_datum where id = r.zahlungsplan_id;
+    -- Die Rechnung bestimmt die Zahlungsfrist: Vertrag, Projekt und Mein Tag zeigten sonst die geplante Fälligkeit
+    -- der Rate (z. B. 08.01.), Rechnung, Mail und Portal die Frist der Rechnung (31.01.) (Prüfung 1.1.2027).
+    update public.zahlungsplan z set rechnung_nr = v_nr, rechnung_am = v_datum,
+           faellig_am = coalesce((select x.faellig_am from public.rechnungen x where x.id = p_id), z.faellig_am)
+     where z.id = r.zahlungsplan_id;
   end if;
   update public.nachtraege set status = 'verrechnet'
    where id in (select (x ->> 'bezug_id')::uuid from jsonb_array_elements(r.positionen) x where x ->> 'bezug' = 'nachtrag');
@@ -1361,5 +1420,101 @@ CREATE OR REPLACE FUNCTION intern.spesen_chf(p_rappen bigint)
 AS $function$
   select 'CHF ' || replace(to_char(p_rappen / 100.0, 'FM999,999,999,990.00'), ',', '''')
 $function$;
+
+-- 11. Rapporte mit Ablauf und Bau-Stand, damit das Handy Pflicht-Prüfpunkte und «Montage zuerst» kennt ------
+create or replace view public.rapporte_liste with (security_invoker = true) as
+ SELECT r.id,
+    r.projekt_id,
+    r.service_fall_id,
+    r.art,
+    r.datum,
+    r.person_id,
+    r.team,
+    r.arbeiten,
+    r.material,
+    r.fotos,
+    r.unterschrift_kunde,
+    r.abgeschlossen_am,
+    r.erstellt_am,
+    r.erstellt_von,
+    r.geaendert_am,
+    r.geloescht_am,
+    r.alt_id,
+    r.alt_daten,
+    r.nummer,
+    r.einsatz_id,
+    r.wartungsvertrag_id,
+    r.montage_fertig,
+    r.verrechnung,
+    r.pruefpunkte,
+    r.notiz_intern,
+    r.fotos_werbung,
+    r.schritte,
+    r.sicherheit,
+    r.seriennummern,
+    r.vorbehalte,
+    r.visiert_am,
+    r.visiert_von,
+    r.rueckfrage,
+    r.rueckfrage_am,
+    p.nummer AS projekt_nummer,
+    COALESCE(NULLIF(TRIM(BOTH FROM (COALESCE(k.vorname, ''::text) || ' '::text) || COALESCE(k.nachname, ''::text)), ''::text), k.firma) AS kunde,
+    o.strasse AS objekt_strasse,
+    o.plz AS objekt_plz,
+    o.ort AS objekt_ort,
+    pe.name AS person,
+    f.nummer AS service_nummer,
+    COALESCE(( SELECT round(sum(EXTRACT(epoch FROM COALESCE(z.stopp, now()) - z.start) / 3600.0 - z.pause_min::numeric / 60.0), 2) AS round
+           FROM zeiten z
+          WHERE z.rapport_id = r.id AND z.geloescht_am IS NULL), 0::numeric) AS stunden,
+    (( SELECT count(*) AS count
+           FROM dokumente d
+          WHERE d.bezug_tabelle = 'rapporte'::text AND d.bezug_id = r.id AND d.ordner = 'fotos'::text AND d.geloescht_am IS NULL))::integer AS fotos_anzahl,
+    (( SELECT count(*) AS count
+           FROM nachtraege n
+          WHERE n.rapport_id = r.id AND n.geloescht_am IS NULL))::integer AS nachtraege_anzahl,
+    vi.name AS visiert_von_name,
+    COALESCE(av.schluessel, 'pv'::text) AS ablauf,
+    p.bau_status AS projekt_bau_status
+   FROM rapporte r
+     LEFT JOIN projekte p ON p.id = r.projekt_id
+     LEFT JOIN service_faelle f ON f.id = r.service_fall_id
+     LEFT JOIN anlagen a ON a.id = f.anlage_id
+     LEFT JOIN wartungsvertraege w ON w.id = r.wartungsvertrag_id
+     LEFT JOIN kontakte k ON k.id = COALESCE(p.kontakt_id, f.kontakt_id, w.kontakt_id)
+     LEFT JOIN objekte o ON o.id = COALESCE(p.objekt_id, a.objekt_id)
+     LEFT JOIN personen pe ON pe.id = r.person_id
+     LEFT JOIN personen vi ON vi.id = r.visiert_von
+     LEFT JOIN ablauf_vorlagen av ON av.id = p.ablauf_vorlage_id
+  WHERE r.geloescht_am IS NULL;
+
+-- 12. Meilenstein einer Tranche für die Rückfrage beim Stellen ---------------------------------------------------
+-- Prüfung 1.1.2027: die Schlussrechnung liess sich am Tag der Unterschrift stellen, einziger Hinweis war das Erstvisum.
+/** Meilenstein der Tranche ({erreicht, grund}); sieht nur, wer die Tranche sieht (Rechte des Aufrufers). */
+create or replace function public.tranche_meilenstein(p_id uuid) returns jsonb
+language sql stable security invoker set search_path = '' as $$
+  -- Ohne Bau-Stand liefert intern.tranche_meilenstein «erreicht: null»; für die Rückfrage heisst das «noch nicht».
+  select m || jsonb_build_object('erreicht', coalesce((m ->> 'erreicht')::boolean, false))
+    from public.zahlungsplan z, lateral intern.tranche_meilenstein(z.id) m
+   where z.id = p_id and z.geloescht_am is null
+$$;
+revoke execute on function public.tranche_meilenstein(uuid) from public, anon;
+grant execute on function public.tranche_meilenstein(uuid) to authenticated;
+
+-- 13. Feiertage für Bautermin und Einsätze ------------------------------------------------------------------------
+-- Prüfung 1.1.2027: «Nächster Werktag: 01.01.2027» (Neujahr). Gleiche Feiertage wie die Zeiterfassung, nach dem
+-- Standort des Projekts (ohne Standort wie die Zeiterfassung: Muri).
+/** Feiertage am Standort eines Projekts zwischen zwei Tagen (nur das Datum; sieht, wer das Projekt sieht). */
+create or replace function public.projekt_feiertage(p_projekt uuid, p_von date, p_bis date) returns setof date
+language sql stable security invoker set search_path = '' as $$
+  select f.tag
+    from public.projekte p
+    left join public.standorte s on s.id = p.standort_id,
+    lateral intern.feiertage(lower(s.kuerzel), p_von, least(p_bis, p_von + 800)) f
+   where p.id = p_projekt
+   order by 1
+$$;
+revoke execute on function public.projekt_feiertage(uuid, date, date) from public, anon;
+grant execute on function public.projekt_feiertage(uuid, date, date) to authenticated;
 
 select intern.mandatslogik_einrichten();

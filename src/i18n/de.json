@@ -3764,7 +3764,7 @@
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
     "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
     "projekt_termin_vergangen": "Der Termin liegt in der Vergangenheit. Für ein schon gebautes Altprojekt das Häkchen setzen, sonst ein Datum ab heute wählen.",
-    "baustelle_pruefpunkte_fehlen": "Im IBN-Protokoll ist noch kein Prüfpunkt ausgefüllt.",
+    "baustelle_pruefpunkte_fehlen": "Im IBN-Protokoll fehlen Pflicht-Prüfpunkte.",
     "finanzen_zahlung_negativ": "Eine Zahlung muss über 0 sein. Falsche Zahlungen in der Liste entfernen.",
     "finanzen_zahlung_zukunft": "Das Zahlungsdatum liegt in der Zukunft.",
     "finanzen_rechnung_negativ": "Eine Rechnung über einen negativen Betrag lässt sich nicht stellen.",
@@ -3772,7 +3772,9 @@
     "service_termin_vor_eingang": "Der Einsatz liegt vor dem Eingang des Falls.",
     "werkvertrag_zahlangaben_fehlen": "Für die Anzahlungsrechnung fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne Rechnung senden oder über AbaNinja verrechnen.",
     "projekt_rueckgaengig_spaeter": "Seit diesem Bau-Schritt wurde am Projekt weitergearbeitet (Schritte, Einsätze oder Anlage). Rückgängig würde das überschreiben: bitte im Zeitplan oder Fahrplan von Hand korrigieren.",
-    "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück."
+    "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück.",
+    "baustelle_montage_offen": "Die Inbetriebnahme kommt nach der Montage: zuerst «Montage ist fertig» melden.",
+    "baustelle_messwert_ungueltig": "Ein Messwert im IBN-Protokoll ist keine Zahl grösser null."
   },
   "ausgang": {
     "knopf": {
@@ -5266,7 +5268,7 @@
       "verrechnen": "Zu verrechnen"
     },
     "hinweis": {
-      "material_fehlt": "{{anzahl}} Positionen fehlen",
+      "material_fehlt": "Fehlende Positionen: {{anzahl}}",
       "bewilligung_spaet": "Bewilligung überfällig",
       "zahlung_ueberfaellig": "Zahlung {{tage}} Tage überfällig",
       "ohne_termin": "ohne Bautermin",
@@ -5275,7 +5277,7 @@
       "material_ok": "Material komplett",
       "material_bestellen": "Material nicht bestellt",
       "frist": "Frist vorbei",
-      "maengel": "{{anzahl}} Mängel offen"
+      "maengel": "Offene Mängel: {{anzahl}}"
     },
     "woche": {
       "wer": "Wessen Projekte",
@@ -5336,7 +5338,8 @@
       "stundenSollIst": "Stunden geplant / erfasst",
       "materialSollIst": "Material Soll / Ist",
       "verrechnet": "Verrechnet",
-      "stunden": "{{stunden}} Std."
+      "stunden": "{{stunden}} Std.",
+      "nochKeineKosten": "noch keine Kosten gebucht"
     },
     "verlauf": {
       "art": {
@@ -6738,7 +6741,10 @@
       "pruefpunkteFehlen": "Im IBN-Protokoll ist noch kein Prüfpunkt ausgefüllt.",
       "pruefpunkteOffen": "Im IBN-Protokoll sind noch offen: {{liste}}.",
       "pruefpunkteTreffenNicht": "Diese Punkte treffen bei dieser Anlage nicht zu.",
-      "pruefpunkteBestaetigen": "Bitte die offenen Prüfpunkte ausfüllen oder bestätigen, dass sie nicht zutreffen."
+      "pruefpunkteBestaetigen": "Bitte die offenen Prüfpunkte ausfüllen oder bestätigen, dass sie nicht zutreffen.",
+      "montageOffen": "Die Inbetriebnahme kommt nach der Montage: zuerst im Montage-Rapport «Montage ist fertig» melden.",
+      "messwertFalsch": "Bitte als Zahl grösser null eintragen: {{liste}}.",
+      "pruefpunktePflicht": "Diese Prüfpunkte sind bei dieser Anlage Pflicht: {{liste}}."
     },
     "neu": {
       "knopf": "Neuer Rapport",
@@ -7434,7 +7440,9 @@
       "an": "Rechnung an",
       "nummer": "Rechnungsnummer",
       "totalInkl": "Total inkl. MWST",
-      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
+      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}».",
+      "bankOhneName": "Bitte überweisen Sie den Betrag auf IBAN {{iban}}, Mitteilung {{nummer}}.",
+      "bankQrOhneName": "Zahlung mit dem QR-Zahlteil oder auf IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
     },
     "qr": {
       "empfangsschein": "Empfangsschein",
@@ -7777,13 +7785,15 @@
       "titel": "Rechnung stellen?",
       "text": "Die Rechnung über {{betrag}} bekommt eine Nummer und das Datum von heute. Danach lässt sie sich nur noch stornieren.",
       "abweichung": "Im Zahlungsplan steht {{plan}}, die Rechnung lautet auf {{rechnung}}.",
-      "ohneVisum": "Die Projektleitung hat noch kein Erstvisum gegeben.",
+      "ohneVisum": "Die Projektleitung hat noch kein Erstvisum gegeben (Karte «Rechnungen zum Visum» auf Mein Tag).",
       "fehlt": {
         "iban": "In den Firmenangaben fehlt eine gültige IBAN: das eigene PDF hat keinen QR-Zahlteil. Versand dann über AbaNinja.",
         "mwst": "In den Firmenangaben fehlt die MWST-Nummer: das eigene PDF ist keine gültige MWST-Rechnung."
       },
       "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
-      "allesGut": "Betrag und Angaben sind vollständig."
+      "allesGut": "Betrag und Angaben sind vollständig.",
+      "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
     },
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen»."

@@ -194,6 +194,14 @@ export async function bauZuruecknehmen(projektId: string): Promise<void> {
   if (error) throw error
 }
 
+/** Feiertage am Standort des Projekts für die nächsten gut zwei Jahre (ISO-Tage), wie in der Zeiterfassung. */
+export async function ladeFeiertage(projektId: string, von: string): Promise<Set<string>> {
+  const bis = `${String(Number(von.slice(0, 4)) + 2)}${von.slice(4)}`
+  const { data, error } = await db().rpc('projekt_feiertage', { p_projekt: projektId, p_von: von, p_bis: bis })
+  if (error) throw error
+  return new Set((data as string[] | null) ?? [])
+}
+
 /** Den letzten Bau-Schritt rückgängig machen. */
 export async function bauRueckgaengig(projektId: string): Promise<void> {
   const { error } = await db().rpc('projekt_bau_rueckgaengig', { p_id: projektId })

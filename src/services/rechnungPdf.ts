@@ -4,6 +4,7 @@ import { formatChf, formatDatum } from '@/lib/format'
 import { ibanPruefen, zeilenBetrag } from '@/lib/rechnung'
 import type { RechnungVoll } from '@/types/rechnung'
 import { sicher, zahlteilZeichnen } from './zahlteil'
+import { mwstNummerOhneZusatz } from '@/lib/mwstNummer'
 
 /**
  * Rechnung oder Mahnung als PDF (A4) in der Sprache des Kunden, mit QR-Zahlteil, wenn die Firma eine
@@ -106,7 +107,7 @@ export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0):
       : []),
     ...(r.projekt_nummer ? [[t('rechnungen.pdf.projekt'), r.projekt_nummer] as [string, string]] : []),
     ...(r.kunden_referenz ? [[t('rechnungen.pdf.referenz'), r.kunden_referenz] as [string, string]] : []),
-    ...(f.mwst_nr ? [[t('rechnungen.pdf.mwstNr'), f.mwst_nr] as [string, string]] : []),
+    ...(f.mwst_nr ? [[t('rechnungen.pdf.mwstNr'), mwstNummerOhneZusatz(f.mwst_nr)] as [string, string]] : []),
   ]
   for (const [l, w] of angaben) {
     text(l, 50, { grau: true })
@@ -167,7 +168,14 @@ export async function rechnungPdf(r: RechnungVoll, t: TFunction, mahnstufe = 0):
   }
   y -= 10
   if (!mitQr && f.iban) {
-    text(t('rechnungen.pdf.bank', { bank: f.bank ?? '', iban: f.iban, nummer: r.nummer ?? '' }), 50)
+    text(
+      t(`rechnungen.pdf.bank${f.bank?.trim() ? '' : 'OhneName'}`, {
+        bank: f.bank ?? '',
+        iban: f.iban,
+        nummer: r.nummer ?? '',
+      }),
+      50,
+    )
     y -= 14
   }
   text(t('rechnungen.pdf.gruss'), 50)

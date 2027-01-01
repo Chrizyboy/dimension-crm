@@ -1,7 +1,16 @@
 import { abaninja } from '@/services/integrationen'
 import { supabase } from '@/services/supabase'
 import type { TablesUpdate } from '@/types/datenbank'
-import type { EntwurfVorgabe, Firma, OffenerRapport, Position, Rechnung, RechnungFilter, Tranche } from '../types'
+import type {
+  EntwurfVorgabe,
+  Firma,
+  Meilenstein,
+  OffenerRapport,
+  Position,
+  Rechnung,
+  RechnungFilter,
+  Tranche,
+} from '../types'
 import { FIRMA_SPALTEN as FIRMA } from '@/services/rechnungsdaten'
 import { heuteZuerich } from '../lib/rechnung'
 
@@ -121,6 +130,13 @@ export async function ladeTrancheBetrag(id: string): Promise<number | null> {
   const { data, error } = await db().from('zahlungsplan').select('betrag_rappen').eq('id', id).maybeSingle()
   if (error) throw error
   return data?.betrag_rappen ?? null
+}
+
+/** Meilenstein einer Tranche (erreicht? und wonach: Unterschrift, Baubeginn, Montage, IBN, Datum). */
+export async function ladeTrancheMeilenstein(id: string): Promise<Meilenstein | null> {
+  const { data, error } = await db().rpc('tranche_meilenstein', { p_id: id })
+  if (error) throw error
+  return (data as Meilenstein | null) ?? null
 }
 
 /** Gestellte Rechnung als Entwurf an AbaNinja. */

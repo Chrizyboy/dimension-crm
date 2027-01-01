@@ -104,7 +104,7 @@ Le rattraper dans l’onglet **Heures** ou le signaler au bureau ; la comptabili
 
 ## Nouveautés {#neu}
 
-- 01.01.2027 : le protocole de MES ne se clôture plus sans points de contrôle. La fenêtre indique les points ouverts ; ce qui ne concerne pas l’installation se confirme avec une case.
+- 01.01.2027 : le protocole de MES ne se clôture qu’une fois le montage annoncé avec **Montage terminé, prêt pour la MES**. Selon l’installation, les points de sécurité et de mesure sont obligatoires (pour le PV p. ex. mise à terre, isolement, tension à vide), les valeurs mesurées sous forme de nombre supérieur à zéro. La fenêtre indique ce qui manque ; seuls les autres points ouverts (p. ex. batterie) se confirment avec une case.
 - 27.11.2026: Chantier & rapports se trouve sous **Planification** (bascule en haut). Les monteurs sans Planification le voient toujours directement.
 - 04.11.2026: Chaque temps a besoin d’une affectation (**Pour quoi**) : chantier, cas de service ou dépôt / atelier, véhicule, formation. «Sans chantier» n’existe plus ; l’export salaires montre l’affectation. Un bouton démarre et arrête le temps de toute l’équipe. Photo du jour par chantier : pas de stop sans photo, rappel à 18:00. Un rapport par chantier et par jour pour l’équipe (**Continuer le rapport**) ; sur mobile, le montage ne voit que **Ma journée**, **Planning** et **Temps**.
 - 03.11.2026: «Mettre à la corbeille» pour les rapports et les temps; rapports clôturés seulement par l'administration, temps exportés jamais, avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).

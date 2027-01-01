@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Checkbox } from '@/components/ui/schalter'
@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
-import { useNeuLaden, useStandorte } from '../hooks/useProjekte'
+import { useFeiertage, useNeuLaden, useStandorte } from '../hooks/useProjekte'
 import { alsIso, endeNachWerktagen, naechsterWerktag } from '../lib/zeitplan'
 import { bauPlanen, bauRueckgaengig } from '../services/projekte'
 import type { Projekt } from '../types'
@@ -32,7 +32,8 @@ export function BauDialog({
   const { laeuft, aus } = useAktion()
   const neuLaden = useNeuLaden()
   const standorte = useStandorte()
-  const [start] = useState(() => alsIso(naechsterWerktag(new Date())))
+  const frei = useFeiertage(projekt.id).data
+  const start = useMemo(() => alsIso(naechsterWerktag(new Date(), frei)), [frei])
   const [w, setW] = useState({
     standort: projekt.standort_id ?? '',
     von: '',
@@ -41,7 +42,7 @@ export function BauDialog({
   const tage = projekt.werktage ?? 3
   // Termin vor heute = Altprojekt «als gebaut» (Anlage, IBN, abgeschlossen): nur mit ausdrücklichem Häkchen.
   const [gebaut, setGebaut] = useState(false)
-  const bis = w.bis || (w.von ? endeNachWerktagen(w.von, tage) : '')
+  const bis = w.bis || (w.von ? endeNachWerktagen(w.von, tage, frei) : '')
   // «Heute» wie die Datenbank (Zürich), sonst sind App und Datenbank um Mitternacht verschiedener Meinung.
   const vergangen = Boolean(bis) && bis < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
 
@@ -117,7 +118,7 @@ export function BauDialog({
               value={w.von}
               onChange={(e) => {
                 const von = e.target.value
-                setW({ ...w, von, bis: von ? endeNachWerktagen(von, tage) : '' })
+                setW({ ...w, von, bis: von ? endeNachWerktagen(von, tage, frei) : '' })
               }}
             />
           </Feld>

@@ -3764,7 +3764,7 @@
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
     "unterschrift_fehlt": "Dépose d'abord ta signature.",
     "projekt_termin_vergangen": "La date est dans le passé. Pour un ancien projet déjà construit, cocher la case, sinon choisir une date à partir d’aujourd’hui.",
-    "baustelle_pruefpunkte_fehlen": "Aucun point de contrôle n’est encore rempli dans le protocole de mise en service.",
+    "baustelle_pruefpunkte_fehlen": "Des points de contrôle obligatoires manquent dans le protocole MES.",
     "finanzen_zahlung_negativ": "Un paiement doit être supérieur à 0. Supprimer les paiements erronés dans la liste.",
     "finanzen_zahlung_zukunft": "La date de paiement est dans le futur.",
     "finanzen_rechnung_negativ": "Une facture d’un montant négatif ne peut pas être émise.",
@@ -3772,7 +3772,9 @@
     "service_termin_vor_eingang": "L’intervention est antérieure à l’entrée du cas.",
     "werkvertrag_zahlangaben_fehlen": "Pour la facture d’acompte, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Envoyer sans facture ou facturer par AbaNinja.",
     "projekt_rueckgaengig_spaeter": "Le projet a évolué depuis cette étape de chantier (étapes, interventions ou installation). Annuler l’écraserait : merci de corriger à la main dans le planning ou la feuille de route.",
-    "papierkorb_zahlung_storniert": "La facture est annulée : le paiement n’y revient plus."
+    "papierkorb_zahlung_storniert": "La facture est annulée : le paiement n’y revient plus.",
+    "baustelle_montage_offen": "La mise en service vient après le montage : annoncer d’abord « Montage terminé ».",
+    "baustelle_messwert_ungueltig": "Une valeur mesurée du protocole MES n’est pas un nombre supérieur à zéro."
   },
   "ausgang": {
     "knopf": {
@@ -5266,7 +5268,7 @@
       "verrechnen": "À facturer"
     },
     "hinweis": {
-      "material_fehlt": "{{anzahl}} positions manquent",
+      "material_fehlt": "Positions manquantes : {{anzahl}}",
       "bewilligung_spaet": "Autorisation en retard",
       "zahlung_ueberfaellig": "Paiement en retard de {{tage}} jours",
       "ohne_termin": "sans date de chantier",
@@ -5275,7 +5277,7 @@
       "material_ok": "Matériel complet",
       "material_bestellen": "Matériel pas commandé",
       "frist": "Délai dépassé",
-      "maengel": "{{anzahl}} défauts ouverts"
+      "maengel": "Défauts ouverts : {{anzahl}}"
     },
     "woche": {
       "wer": "Projets de qui",
@@ -5336,7 +5338,8 @@
       "stundenSollIst": "Heures prévues / saisies",
       "materialSollIst": "Matériel prévu / réel",
       "verrechnet": "Facturé",
-      "stunden": "{{stunden}} h"
+      "stunden": "{{stunden}} h",
+      "nochKeineKosten": "aucun coût saisi"
     },
     "verlauf": {
       "art": {
@@ -6738,7 +6741,10 @@
       "pruefpunkteFehlen": "Aucun point de contrôle n’est encore rempli dans le protocole de mise en service.",
       "pruefpunkteOffen": "Encore ouverts dans le protocole de mise en service : {{liste}}.",
       "pruefpunkteTreffenNicht": "Ces points ne concernent pas cette installation.",
-      "pruefpunkteBestaetigen": "Merci de remplir les points ouverts ou de confirmer qu’ils ne concernent pas cette installation."
+      "pruefpunkteBestaetigen": "Merci de remplir les points ouverts ou de confirmer qu’ils ne concernent pas cette installation.",
+      "montageOffen": "La mise en service vient après le montage : annoncer d’abord « Montage terminé, prêt pour la MES » dans le rapport de montage.",
+      "messwertFalsch": "Saisir un nombre supérieur à zéro : {{liste}}.",
+      "pruefpunktePflicht": "Ces points de contrôle sont obligatoires pour cette installation : {{liste}}."
     },
     "neu": {
       "knopf": "Nouveau rapport",
@@ -7434,7 +7440,9 @@
       "an": "Facture à",
       "nummer": "Numéro de facture",
       "totalInkl": "Total TVA incluse",
-      "bankQr": "Paiement avec la section paiement QR ou sur {{bank}}, IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} »."
+      "bankQr": "Paiement avec la section paiement QR ou sur {{bank}}, IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} ».",
+      "bankOhneName": "Merci de verser le montant sur l’IBAN {{iban}}, communication {{nummer}}.",
+      "bankQrOhneName": "Paiement avec la section paiement QR ou sur l’IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} »."
     },
     "qr": {
       "empfangsschein": "Récépissé",
@@ -7777,13 +7785,15 @@
       "titel": "Émettre la facture ?",
       "text": "La facture de {{betrag}} reçoit un numéro et la date du jour. Ensuite, elle ne peut plus qu’être annulée.",
       "abweichung": "Le plan de paiement prévoit {{plan}}, la facture est de {{rechnung}}.",
-      "ohneVisum": "La direction de projet n’a pas encore donné son premier visa.",
+      "ohneVisum": "La direction de projet n’a pas encore donné son premier visa (carte « Factures à viser » dans Ma journée).",
       "fehlt": {
         "iban": "Il manque un IBAN valable dans les données de l’entreprise : le PDF n’a pas de section de paiement QR. Envoi alors par AbaNinja.",
         "mwst": "Il manque le numéro TVA dans les données de l’entreprise : le PDF n’est pas une facture TVA valable."
       },
       "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
-      "allesGut": "Montant et données sont complets."
+      "allesGut": "Montant et données sont complets.",
+      "vorMeilenstein": "L’étape de cette tranche ({{meilenstein}}) n’est pas encore atteinte.",
+      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client."
     },
     "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
     "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer »."

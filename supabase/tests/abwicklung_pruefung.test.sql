@@ -6,7 +6,7 @@
 -- Beträge mit Apostroph im Verlauf.
 -- Ausführen: npm run db:test
 begin;
-select plan(30);
+select plan(36);
 set local timezone = 'Europe/Zurich';
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000ab0a1', 'ab-gl@test.local');
@@ -60,10 +60,24 @@ select throws_ok($$ select public.rapport_abschliessen('00000000-0000-0000-0000-
   'P0001', 'baustelle.pruefpunkte_fehlen', 'IBN ohne Prüfpunkte lässt sich nicht abschliessen');
 select is((select status || '/' || bau_status from public.projekte where id = '00000000-0000-0000-0000-0000000ab0e2'), 'im_bau/ibn',
   'Projekt bleibt offen');
--- Nicht jeder Punkt passt zu jeder Anlage (z. B. Wärmepumpe): die offenen bestätigt die Person in der App.
+-- Ein Häkchen darf Sicherheit und Messungen nicht ersetzen (Prüfung 1.1.2027, Runde 3), «−5» ist kein Messwert.
 update public.rapporte set pruefpunkte = '{"sichtpruefung": true, "batterie": false}' where id = '00000000-0000-0000-0000-0000000ab011';
+select throws_ok($$ select public.rapport_abschliessen('00000000-0000-0000-0000-0000000ab011', '{"ohne_unterschrift": "Kunde nicht da"}') $$,
+  'P0001', 'baustelle.pruefpunkte_fehlen', 'bei PV fehlen Erdung, Isolation, Messungen: kein Abschluss');
+update public.rapporte set pruefpunkte = '{"sichtpruefung": true, "leerlaufspannung": "420 / 418", "kurzschlussstrom": "11.2", "isolation": "200", "erdung": true, "wechselrichter": true, "instruktion": true}'::jsonb || '{"leerlaufspannung": "-5"}' where id = '00000000-0000-0000-0000-0000000ab011';
+select throws_ok($$ select public.rapport_abschliessen('00000000-0000-0000-0000-0000000ab011', '{"ohne_unterschrift": "Kunde nicht da"}') $$,
+  'P0001', 'baustelle.messwert_ungueltig', '«−5» als Leerlaufspannung wird abgewiesen');
+-- Wärmepumpe: nur die Instruktion ist Pflicht, PV-Messungen passen nicht.
+update public.projekte set ablauf_vorlage_id = (select id from public.ablauf_vorlagen where schluessel = 'waermepumpe')
+ where id = '00000000-0000-0000-0000-0000000ab0e2';
+update public.rapporte set pruefpunkte = '{"instruktion": true, "batterie": false}' where id = '00000000-0000-0000-0000-0000000ab011';
+-- Vor «Montage fertig» keine Inbetriebnahme.
+update public.projekte set bau_status = 'terminiert' where id = '00000000-0000-0000-0000-0000000ab0e2';
+select throws_ok($$ select public.rapport_abschliessen('00000000-0000-0000-0000-0000000ab011', '{"ohne_unterschrift": "Kunde nicht da"}') $$,
+  'P0001', 'baustelle.montage_offen', 'IBN vor dem Ende der Montage wird abgewiesen');
+update public.projekte set bau_status = 'ibn' where id = '00000000-0000-0000-0000-0000000ab0e2';
 select lives_ok($$ select public.rapport_abschliessen('00000000-0000-0000-0000-0000000ab011', '{"ohne_unterschrift": "Kunde nicht da"}') $$,
-  'mit ausgefüllten Prüfpunkten (auch «Nein», nicht alle) geht der Abschluss');
+  'Wärmepumpe mit Instruktion: Abschluss geht, offene PV-Punkte passen nicht');
 select is((select bau_status from public.projekte where id = '00000000-0000-0000-0000-0000000ab0e2'), 'fertig', 'IBN setzt das Projekt fertig');
 
 -- 3. Rechnungsentwürfe: Art nach Reihenfolge, nicht nach Erstellung ---------------------------------------------
@@ -79,6 +93,13 @@ insert into public.aufgaben (titel, faellig_am, bezug_tabelle, bezug_id)
 select public.rechnung_stellen((select id from t_r where name = 'anz'));
 select ok((select erledigt_am is not null from public.aufgaben where bezug_id = '00000000-0000-0000-0000-0000000ab0e1'
             and titel like 'Anzahlungsrechnung prüfen%'), 'Aufgabe «Anzahlungsrechnung prüfen und stellen» erledigt sich beim Stellen');
+select is((select faellig_am from public.zahlungsplan where id = '00000000-0000-0000-0000-0000000ab0f1'),
+  (select faellig_am from public.rechnungen where id = (select id from t_r where name = 'anz')),
+  'Rate übernimmt die Zahlungsfrist der gestellten Rechnung');
+select is(public.tranche_meilenstein('00000000-0000-0000-0000-0000000ab0f3') ->> 'erreicht', 'false',
+  'Meilenstein «nach Inbetriebnahme» ist für die App lesbar und noch offen');
+select ok('2027-01-01'::date in (select public.projekt_feiertage('00000000-0000-0000-0000-0000000ab0e1', '2027-01-01', '2027-01-31')),
+  'Neujahr ist am Standort Muri kein Werktag');
 -- Als Anhang einer gesendeten Mail (z. B. mit dem Werkvertrag) gilt die Rechnung als versendet, auch wenn danach
 -- eine neuere Fassung des PDFs abgelegt wurde.
 insert into public.dokumente (id, name, speicher, bezug_tabelle, bezug_id) values
