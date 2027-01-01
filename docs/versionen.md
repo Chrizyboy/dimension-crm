@@ -6,6 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.68
+
+- Ausschreibungen laufen jetzt im Mandat Halora: Treffer, Anschreiben mit Halora-Signatur, Nachweise der Halora Energie AG. Gebiet nur noch um Muri.
+- Ein Zuschlag an uns wird nie mehr als Absage eingetragen, sondern kommt als Aufgabe «Zuschlag erfassen». Zuschlag und Absage tragen nur Andy, seine Vertretung oder die verantwortliche Person ein.
+- Ein Lead je Dossier, bei Andy. Baugesuche von Firmen laufen über Grossprojekte.
+- Mein Tag zeigt «Nachweise fehlen» und «Fristen überfällig» getrennt. Alle Reiter der Ausschreibungen sind immer sichtbar.
+
 ## 1.3.67
 
 - Kundenportal (Halora, noch aus): **vierte unabhängige Prüfung**. Meilensteine gelten erst als abgeschlossen, wenn wirklich gebaut wurde. Unterschreiben zwei Personen, sieht jede ihren Vertrag und liest, wessen Unterschrift noch fehlt; Halora Work warnt, wenn der zweiten Person die Handynummer für den Code fehlt. Ein abgelaufener Code führt zurück zu «Code anfordern». Wer die Offerte betreut, steht schon vor dem Vertrag als Ansprechperson da.

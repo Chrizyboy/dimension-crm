@@ -28,7 +28,11 @@ export function Leitstand({ onOeffnen, onReiter }: { onOeffnen: (id: string) => 
   const bericht = useTagesbericht().data
   const regeln = useRegeln().data
   const plan = useMemo(
-    () => fristenplan(daten.data ?? [], { postTage: regeln?.post_arbeitstage ?? 2 }).slice(0, 8),
+    () =>
+      fristenplan(daten.data ?? [], {
+        postTage: regeln?.post_arbeitstage ?? 2,
+        pruefenAb: regeln?.pruefen_ab_rappen,
+      }).slice(0, 8),
     [daten.data, regeln],
   )
 

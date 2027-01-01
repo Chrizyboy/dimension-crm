@@ -1,15 +1,15 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: innendienst, verkauf, geschaeftsleitung, buchhaltung
 ---
 
 # Ausschreibungen
 
-Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund um Muri und Bulle, sortiert sie in drei Spuren und führt sie bis zum Zuschlag oder zum Anschreiben. Es geht keine Mail automatisch raus: Andy bewilligt, Chris sendet.
+Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge bis 60 Minuten um Muri, sortiert sie in drei Spuren und führt sie bis zum Zuschlag oder zum Anschreiben. Es geht keine Mail automatisch raus: Andy bewilligt, Chris sendet.
 
 ## Wer arbeitet hier {#wer}
 
-- **Innendienst**: prüft neue Treffer, erfasst Meldungen der Kantone AG, LU, FR, VD und NE von Hand und führt die Checkliste der Eingabe.
+- **Innendienst**: prüft neue Treffer, erfasst Meldungen der Kantone AG und LU von Hand und führt die Checkliste der Eingabe.
 - **Andy (Geschäftsleitung)**: entscheidet Go oder No-Go und bewilligt Anschreiben.
 - **Chris**: prüft grosse Eingaben (Vier-Augen) und sendet bewilligte Anschreiben.
 - **Buchhaltung**: legt Nachweise wie Betreibungsauszug, SUVA und AHV ab.
@@ -33,13 +33,15 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 ### Öffnung und Zuschlag
 
 1. Im Block **Öffnungsprotokoll** auf **Erfassen**: alle Angebote mit Betrag, unseres mit «wir» markieren.
-2. **Zuschlag erhalten**: Halora Work legt das Projekt an. Oder **Absage** mit Gewinner; die Beschwerdefrist steht dann bei den Fristen.
+2. **Zuschlag erhalten**: Halora Work legt das Projekt an, bei der verantwortlichen Person. Oder **Absage** mit Gewinner; die Beschwerdefrist steht dann bei den Fristen. Beides tragen nur Andy, seine Vertretung oder die verantwortliche Person ein.
+3. Meldet der Monitor einen Zuschlag an uns, entsteht die Aufgabe «Zuschlag erfassen»; erfasst wird er wie oben.
 
 ### Eine Firma anschreiben (Spur Akquise)
 
 1. In der Liste die Zeile anklicken (Akte), Kontakt hinzufügen, Entwurf prüfen.
 2. Reiter **Bewilligen**: Andy gibt den Entwurf frei.
-3. Reiter **Senden**: Chris sendet über den [Ausgangskorb](kapitel:outbox). Es entsteht ein Lead «Angeschrieben» mit Wiedervorlage nach 5 Arbeitstagen.
+3. Reiter **Senden**: Chris sendet über den [Ausgangskorb](kapitel:outbox). Es entsteht ein Lead «Angeschrieben» bei Andy mit Wiedervorlage nach 5 Arbeitstagen. Pro Dossier gibt es nur einen Lead; wer zusätzlich angeschrieben wird (zum Beispiel Architekt und Bauherr), hängt am selben Lead.
+4. Baugesuche von Firmen (Halle, Gewerbe, Industrie) laufen über [Grossprojekte](kapitel:contracting): Hier steht dann «Firma: läuft über Grossprojekte», ohne Anschreiben. Nimmt Grossprojekte es später nicht (z. B. Dach zu klein), kommt das Dossier zurück in die Akquise.
 
 ### Nachweise und Referenzen
 
@@ -61,9 +63,12 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge rund 
 ## Läuft automatisch {#automatisch}
 
 - simap wird um 06:52, 12:00 und 17:00 gelesen, das Amtsblatt um 06:52 (Montag bis Samstag).
-- Doppelte erkennt die Datenbank; eine Vergabestelle bleibt bis zum Zuschlag gesperrt.
+- Doppelte erkennt die Datenbank; eine Vergabestelle bleibt bis zum Zuschlag gesperrt, nach «nicht teilnehmen» nicht mehr.
 - Prüfung und Postversand plant der Reiter **Fristen** rückwärts ab der Eingabe.
-- 30 Tage vor Ablauf eines Nachweises entsteht eine Aufgabe «Nachweis erneuern».
+- 30 Tage vor Ablauf eines Nachweises entsteht eine Aufgabe «Nachweis erneuern», für fehlende «Nachweis fehlt». Es zählen nur die Nachweise der Halora Energie AG.
+- Frist-Erinnerungen («Eingabe in 7 Tagen») bekommt die verantwortliche Person; nach Eingabe, Zuschlag, Absage oder «nicht teilnehmen» sind sie erledigt.
+- Dringende Entscheide gehen an Andy; seine Vertretung bekommt sie erst, wenn er abwesend ist.
+- Elektro-Gesamtlose (Titel nennt «Gesamtlos», «BKP 23» oder «lot électricité») kommen immer zu **Beobachten**, auch wenn PV darin ist. Eine PV-Ausschreibung, die nur die Elektroinstallation erwähnt, bleibt ein Angebot.
 - Jede Meldung prüft auch der Monitor für [Grossprojekte](kapitel:contracting).
 
 ## Regeln {#regeln}
@@ -89,6 +94,7 @@ Im Reiter **Auswertung**, zusammen mit Quote, Mitbewerbern und No-Go-Gründen.
 
 ## Neu {#neu}
 
+- 01.01.2027: Alles im Mandat Halora: Treffer, Anschreiben mit Halora-Signatur, Nachweise der Halora Energie AG, Zuschlag an Halora. Gebiet nur noch um Muri. Reiter **Tagesliste**, **Bewilligen**, **Senden**, **Fristen**, **Nachweise & Referenzen**, **Auswertung**, **Quellen & Regeln** sind immer sichtbar. Kachel **Ja – in Arbeit**, Filter **Alle Stände** und **Alle Empfehlungen**. Mein Tag zeigt «Nachweise fehlen» und «Fristen überfällig» getrennt; der Reiter **Fristen** zeigt Überfälliges oben. Ein Lead je Dossier, bei Andy; Firmen-Baugesuche laufen über Grossprojekte.
 - 03.12.2026: Wie im alten CRM ohne Reiter. Vorne steht wie dort die **Tagesliste des Monitors**: Kacheln **Offen zur Entscheidung**, **Ja – zu bewilligen**, **Umgesetzt**, **Heute neu**, Filter **Offen · Ja · Entschieden · Alle** und **Machen · Beobachten · Nicht machen**, Kanton und Suche. Ein Klick öffnet die Akte.
 - 04.11.2026: Die Akte zeigt leere Felder erst nach **+ weitere Angaben**; ausgefüllte stehen wie bisher da.
 - 03.11.2026: «In den Papierkorb» für Ausschreibungen, Kontakte und Nachweise, mit Rückfrage und «Rückgängig». Zurückholen unter Papierkorb (Menü oben rechts).

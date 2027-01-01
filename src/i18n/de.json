@@ -4556,7 +4556,7 @@
       "ablehnenTitel": "Anschreiben ablehnen"
     },
     "reiter": {
-      "leitstand": "Leitstand",
+      "leitstand": "Tagesliste",
       "bewilligen": "Bewilligen",
       "senden": "Senden",
       "fristen": "Fristen",
@@ -4657,8 +4657,10 @@
       "fristen": "Fristen in 7 Tagen",
       "quellen_still": "Quellen still",
       "pruefung": "Eingaben zu prüfen (Vier-Augen)",
-      "nachweise_ablauf": "Nachweise laufen ab",
-      "gng": "Go/No-Go offen"
+      "nachweise_ablauf": "Nachweise laufen bald ab",
+      "gng": "Go/No-Go offen",
+      "fristen_ueberfaellig": "Fristen überfällig",
+      "nachweise_fehlen": "Nachweise fehlen"
     },
     "ja": "Ja",
     "nein": "Nein",
@@ -4738,9 +4740,9 @@
       "ausloeser": "Auslöser"
     },
     "verfahren": {
-      "offen": "Offen",
-      "selektiv": "Selektiv",
-      "einladung": "Einladung",
+      "offen": "Offenes Verfahren",
+      "selektiv": "Selektives Verfahren",
+      "einladung": "Einladungsverfahren",
       "freihaendig": "Freihändig"
     },
     "auftragsart": {
@@ -4777,7 +4779,8 @@
       "fehlen_other": "{{count}} Nachweise fehlen",
       "alleNachweise": "alle gültig bis zur Eingabe",
       "kapazitaet": "Montage-Kapazität im Ausführungszeitraum bitte selbst prüfen.",
-      "grund": "Grund: {{grund}}"
+      "grund": "Grund: {{grund}}",
+      "quoteKanton": "{{g}} von {{e}} gewonnen (im Kanton, bei dieser Stelle noch keine)"
     },
     "nogo": {
       "kapazitaet": "Keine Kapazität",
@@ -4823,7 +4826,8 @@
       "hilfe": "Alle Fristen der offenen Dossiers nach Woche. Prüfung und Postversand sind interne Termine, rückwärts ab der Eingabe gerechnet.",
       "woche": "KW {{kw}} · ab {{datum}}",
       "leer": "Keine offenen Fristen",
-      "leerText": "Sobald ein Dossier Fristen hat, stehen sie hier."
+      "leerText": "Sobald ein Dossier Fristen hat, stehen sie hier.",
+      "ueberfaellig": "Überfällig"
     },
     "nachweise": {
       "titel": "Nachweise der Firmen",
@@ -4839,7 +4843,8 @@
       "bis": "bis {{datum}}",
       "fehlt": "fehlt",
       "erneuern": "Erneuern",
-      "oeffnen": "Datei öffnen"
+      "oeffnen": "Datei öffnen",
+      "ablegen": "Ablegen"
     },
     "referenzen": {
       "titel": "Referenzen für Eingaben",
@@ -4877,14 +4882,14 @@
       "vorjahr": "Letztes Jahr",
       "monate12": "12 Monate",
       "zahl": {
-        "gemeldet": "Submissionen gemeldet",
+        "gemeldet": "Meldungen (alle Spuren)",
         "go": "Go von entschieden",
         "eingereicht": "eingereicht",
         "gewonnen": "gewonnen",
         "gewonnenChf": "gewonnen (exkl. MWST)",
         "offenChf": "eingereicht, offen",
         "abstand": "Abstand zum Zuschlag",
-        "leads": "Leads aus Anschreiben"
+        "leads": "Leads / gesendete Anschreiben"
       },
       "kantone": "Nach Kanton",
       "nogo": "Gründe für No-Go",
@@ -4902,13 +4907,13 @@
     "v234": {
       "kachel": {
         "offen": "Offen zur Entscheidung",
-        "ja": "Ja – zu bewilligen",
+        "ja": "Ja – in Arbeit",
         "umgesetzt": "Umgesetzt",
         "heute": "Heute neu"
       },
       "kachelText": {
         "offen": "Machen + Beobachten ohne Entscheid",
-        "ja": "Anschreiben bewilligen und senden",
+        "ja": "Bewilligt, noch nicht gesendet oder eingereicht",
         "umgesetzt": "Anschreiben gesendet / Lead angelegt",
         "heute": "vom Monitor heute"
       },
@@ -4921,10 +4926,10 @@
         "offen": "Offen",
         "ja": "Ja",
         "entschieden": "Entschieden",
-        "alle": "Alle"
+        "alle": "Alle Stände"
       },
       "empf": {
-        "alle": "Alle",
+        "alle": "Alle Empfehlungen",
         "machen": "Machen",
         "beobachten": "Beobachten",
         "nicht": "Nicht machen"

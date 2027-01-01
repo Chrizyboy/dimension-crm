@@ -36,7 +36,9 @@ export function FristenBox({ d }: { d: Dossier }) {
           )
         })}
       </ul>
-      {d.spur === 'angebot' && <p className="text-muted-foreground text-xs">{t('ausschreibungen.akte.forum')}</p>}
+      {d.spur === 'angebot' && ['pruefen', 'teilnahme', 'kalkulation', 'eingereicht'].includes(d.status) && (
+        <p className="text-muted-foreground text-xs">{t('ausschreibungen.akte.forum')}</p>
+      )}
     </Box>
   )
 }

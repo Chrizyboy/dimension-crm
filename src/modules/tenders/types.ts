@@ -118,6 +118,8 @@ export interface GngTeil {
   wert?: string | number | null
   gewonnen?: number
   entschieden?: number
+  /** Quote bei der Vergabestelle oder (noch ohne Entscheid dort) im Kanton. */
+  bereich?: 'vergabestelle' | 'kanton'
   fehlen?: string[]
   kwp?: number
 }
@@ -301,6 +303,10 @@ export interface Tagesbericht {
   pruefung: number
   eingereicht_rappen: number
   nachweise_ablauf: number
+  /** Nachweise, die fehlen oder abgelaufen sind (ältere Datenbank ohne Feld: fehlt). */
+  nachweise_fehlen?: number
+  /** Offene Dossiers mit vergangener Frist. */
+  fristen_ueberfaellig?: number
   darf_pruefen: boolean
 }
 

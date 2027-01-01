@@ -33,13 +33,7 @@ const EMPF_TON = { machen: 'ok', beobachten: 'warnung', nicht: 'neutral' } as co
  * Ausschreibungen wie im alten CRM V234 (Entscheid 0068): Kacheln, Filter nach Stand, Empfehlung und Kanton,
  * darunter die Treffer nach Monitor-Tag. Ein Klick öffnet die Akte; dort wird entschieden.
  */
-export function MonitorListe({
-  onOeffnen,
-  onBewilligen,
-}: {
-  onOeffnen: (id: string) => void
-  onBewilligen: () => void
-}) {
+export function MonitorListe({ onOeffnen }: { onOeffnen: (id: string) => void }) {
   const { t } = useTranslation()
   const daten = useLeitstand()
   const [status, setStatus] = useState<V234Status>('offen')
@@ -78,7 +72,13 @@ export function MonitorListe({
         setStatus('offen')
       },
     },
-    { id: 'ja', wert: alle.filter(istJa).length, onKlick: onBewilligen },
+    {
+      id: 'ja',
+      wert: alle.filter(istJa).length,
+      onKlick: () => {
+        setStatus('ja')
+      },
+    },
     {
       id: 'umgesetzt',
       wert: alle.filter(istUmgesetzt).length,

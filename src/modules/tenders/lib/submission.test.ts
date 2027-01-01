@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Dossier } from '../types'
 import { naechsteFrist, verteile } from './board'
-import { arbeitstageZurueck, fristenplan, wochenbeginn } from './fristen'
+import { arbeitstageZurueck, fristenplan, ueberfaellig, wochenbeginn } from './fristen'
 import { schritte } from './schritte'
 
 const basis = {
@@ -22,6 +22,7 @@ const basis = {
   gng_entscheid: 'go',
   gng_am: '2026-11-02T10:00:00Z',
   angebot_rappen: null,
+  schaetzung_rappen: 20_000_000,
   anbieter_anzahl: null,
   ohne_protokoll: null,
   eingereicht_am: null,
@@ -50,6 +51,17 @@ describe('Fristen', () => {
     ])
     const geprueft = { ...basis, pruefung_am: '2026-11-20', checkliste: { versand: { am: 'x', von: null } } }
     expect(fristenplan([geprueft], { von: '2026-11-01' }).map((f) => f.art)).toEqual(['eingabe'])
+  })
+  it('plant die Vier-Augen-Prüfung nur ab der Grenze', () => {
+    const klein = { ...basis, angebot_rappen: 4_500_000, schaetzung_rappen: null }
+    expect(fristenplan([klein], { von: '2026-11-01', pruefenAb: 10_000_000 }).map((f) => f.art)).toEqual([
+      'post',
+      'eingabe',
+    ])
+  })
+  it('zeigt offene Dossiers mit vergangener Frist als überfällig', () => {
+    expect(ueberfaellig([basis], '2026-11-28').map((d) => d.id)).toEqual([basis.id])
+    expect(ueberfaellig([basis], '2026-11-20')).toEqual([])
   })
 })
 
