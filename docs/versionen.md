@@ -11,6 +11,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - **Halora nur noch Deutsch:** Das Kundenportal von Halora gibt es nur auf Deutsch (Anmeldeseite ohne Umschalter, Codes, Belege, Einladung). Neue Offerten, Werkverträge, Rechnungen und Wartungsverträge von Halora sind deutsch.
 - Im Mandat Halora ist Halora Work deutsch, die Wahl **Sprache** fällt dort weg (oben im Menü, in Mein Konto, am Lead, am Kunden, am Auftrag). Die Monteure behalten ihre Sprache. Dimension Solaire bleibt bei Deutsch und Französisch.
 - Französisch ist nur ausgeblendet und lässt sich über eine Einstellung wieder einschalten.
+
 ## 1.3.72
 
 - Rechnungen (Halora): Wer freigibt, steht mit Namen da. Wer nicht freigeben darf, drückt **Zur Freigabe geben**, die Freigebenden bekommen eine Glocke. Eine gestellte Halora-Rechnung stornieren nur die Freigebenden.
