@@ -104,7 +104,7 @@ const sicher = {
 function rahmen(inhalt: string, fuss: string): string {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:24px 0"><tr><td align="center">
 <table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:10px;border-top:4px solid #ef7c00">
-<tr><td style="padding:24px 28px 8px 28px"><img src="${LOGO}" width="240" height="37" alt="Halora Work" style="display:block;border:0" /></td></tr>
+<tr><td style="padding:24px 28px 8px 28px"><img src="${LOGO}" width="160" height="40" alt="Halora Work" style="display:block;border:0" /></td></tr>
 <tr><td style="padding:8px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#02224f">
 ${inhalt}
 <p style="font-size:12px;color:#4a5568;margin:24px 0">${fuss}</p>

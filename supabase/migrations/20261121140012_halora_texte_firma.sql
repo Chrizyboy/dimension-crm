@@ -106,10 +106,14 @@ declare
   alt text := (select name from public.personen where id = old.tour_person_id);
   neu_ text := (select name from public.personen where id = new.tour_person_id);
   kunde text := (select intern.kontaktname(k) from public.kontakte k where k.id = new.kontakt_id);
+  mit int;
 begin
   update public.aufgaben set person_id = new.tour_person_id
-   where bezug_id = new.id and person_id = old.tour_person_id and erledigt_am is null and geloescht_am is null;
-  if new.tour_person_id is distinct from intern.meine_person_id() then
+   where bezug_tabelle = 'verkaufschancen' and bezug_id = new.id and person_id = old.tour_person_id
+     and erledigt_am is null and geloescht_am is null;
+  get diagnostics mit = row_count;
+  -- Wandern Aufgaben mit, meldet schon deren Glocke «Neue Aufgabe»; sonst eine eigene, damit es nie zwei sind.
+  if mit = 0 and new.tour_person_id is distinct from intern.meine_person_id() then
     perform intern.glocke(array[new.tour_person_id], 'info',
       'Lead übergeben: ' || coalesce(kunde, new.nummer), 'Lead transmis : ' || coalesce(kunde, new.nummer),
       'Von ' || coalesce(alt, '?') || ' an dich.', 'De ' || coalesce(alt, '?') || ' à toi.', '/sales?lead=' || new.id);
@@ -134,10 +138,20 @@ declare
 begin
   select * into v from public.verkaufschancen where id = new.verkaufschance_id and geloescht_am is null;
   if v.id is null or v.tour_person_id is null then return null; end if;
+  -- Nur eine echte zweite Anfrage: «Ergänzung» (folgt oft Minuten nach dem Lead), Messe und Grossprojekt nicht.
+  if not exists (select 1 from public.aktivitaeten a where a.mail_kennung = new.kennung and a.verkaufschance_id = v.id
+                  and a.text like 'Erneute Anfrage über %') then
+    return null;
+  end if;
+  -- Schon eine offene Aufgabe dazu: nicht noch eine.
+  if exists (select 1 from public.aufgaben a where a.bezug_tabelle = 'verkaufschancen' and a.bezug_id = v.id
+              and a.titel like 'Erneute Anfrage:%' and a.erledigt_am is null and a.geloescht_am is null) then
+    return null;
+  end if;
   select intern.kontaktname(k) into kunde from public.kontakte k where k.id = v.kontakt_id;
   insert into public.aufgaben (titel, faellig_am, person_id, bezug_tabelle, bezug_id, text)
   values ('Erneute Anfrage: ' || coalesce(kunde, v.nummer), current_date, v.tour_person_id, 'verkaufschancen', v.id,
-          'Der Kunde hat nochmals angefragt (' || new.quelle || '). Wunsch und Nachricht stehen im Verlauf des Leads.');
+          'Der Kunde hat nochmals angefragt. Wunsch und Nachricht stehen im Verlauf des Leads.');
   perform intern.glocke(array[v.tour_person_id], 'warnung',
     'Erneute Anfrage: ' || coalesce(kunde, v.nummer), 'Nouvelle demande : ' || coalesce(kunde, v.nummer),
     'Der Kunde hat nochmals angefragt.', 'Le client a fait une nouvelle demande.', '/sales?lead=' || v.id);

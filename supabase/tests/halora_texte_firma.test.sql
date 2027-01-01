@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(10);
+select plan(11);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -49,12 +49,21 @@ update public.verkaufschancen set tour_person_id = '00000000-0000-0000-0000-0000
  where id = '00000000-0000-0000-0000-00000000a7f2';
 select is((select person_id from public.aufgaben where id = '00000000-0000-0000-0000-00000000a7b1'),
   '00000000-0000-0000-0000-00000000a7e2'::uuid, 'Übergabe: offene Aufgabe geht mit');
-select ok(exists (select 1 from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-00000000a7e2'
-                   and titel_de like 'Lead übergeben:%'), 'Übergabe: Glocke an die neue Person');
+select is((select count(*)::int from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-00000000a7e2'
+                   and titel_de like 'Lead übergeben:%'), 0, 'Übergabe mit Aufgaben: keine zweite Glocke');
 select ok(exists (select 1 from public.aktivitaeten where verkaufschance_id = '00000000-0000-0000-0000-00000000a7f2'
                    and text = 'Lead übergeben von Tina Termin an Nina Neu'), 'Übergabe: Verlauf nennt beide');
 
 -- Erneute Anfrage: Aufgabe und Glocke an die Person des Leads.
+insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, mail_kennung)
+values ('aenderung', 'Erneute Anfrage über Website (01.01.2027)', '00000000-0000-0000-0000-00000000a7c2',
+        '00000000-0000-0000-0000-00000000a7f2', 'test-erneut-1'),
+       ('aenderung', 'Ergänzung über Website (01.01.2027)', '00000000-0000-0000-0000-00000000a7c2',
+        '00000000-0000-0000-0000-00000000a7f2', 'test-ergaenzung-1');
+insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
+values ('test-ergaenzung-1', 'website', 'ergaenzt', '00000000-0000-0000-0000-00000000a7f2');
+select is((select count(*)::int from public.aufgaben where bezug_id = '00000000-0000-0000-0000-00000000a7f2'
+            and titel like 'Erneute Anfrage:%'), 0, 'Ergänzung ist keine erneute Anfrage');
 insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
 values ('test-erneut-1', 'website', 'ergaenzt', '00000000-0000-0000-0000-00000000a7f2');
 select ok(exists (select 1 from public.aufgaben where bezug_id = '00000000-0000-0000-0000-00000000a7f2'
