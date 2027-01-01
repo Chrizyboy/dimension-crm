@@ -4223,7 +4223,9 @@
       "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire",
       "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von Dimension Solaire",
       "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
-    }
+    },
+    "ohneOutlook": "Dein Outlook ist nicht verbunden: «Senden» legt die Mail nur in den Ausgangskorb.",
+    "zuKonto": "Mit Microsoft verbinden"
   },
   "ausschreibungen": {
     "titel": "Ausschreibungen",
@@ -11268,7 +11270,9 @@
       "zweck": "Wofür",
       "zweckBeispiel": "z. B. Material beim Lieferanten holen",
       "titel": "Fahrzeug oder Gerät reservieren",
-      "titelEinsatz": "Reservation bearbeiten"
+      "titelEinsatz": "Reservation bearbeiten",
+      "bisVorVon": "«Bis» liegt vor «Von».",
+      "belegt": "In diesem Zeitraum ist es schon reserviert oder verplant."
     },
     "schaden": {
       "stand": {

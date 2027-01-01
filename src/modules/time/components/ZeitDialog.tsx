@@ -1,4 +1,5 @@
-import { Eye, Trash2 } from 'lucide-react'
+import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
+import { Eye } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
@@ -11,7 +12,7 @@ import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { heute, plusTage, stundenText, zeitpunkt, zuerich } from '../lib/zeit'
 import { zeitSchemaFuer } from '../schema'
-import { zeitEntfernen, zeitSpeichern } from '../services/zeit'
+import { zeitSpeichern } from '../services/zeit'
 import type { Posten, Zeit } from '../types'
 
 const PAUSEN = [0, 15, 30, 45, 60] as const
@@ -86,12 +87,6 @@ export function ZeitDialog({
     if (ok) onSchliessen()
   }
 
-  async function entfernen() {
-    if (!zeit) return
-    const ok = await aus(() => zeitEntfernen(zeit.id), { de: 'In den Papierkorb gelegt', fr: 'Mis à la corbeille' })
-    if (ok) onSchliessen()
-  }
-
   const uhr = (f: 'von' | 'bis') => (
     <Feld id={`zd-${f}`} label={t(`zeit.feld.${f}`)} {...(fehler[f] ? { fehler: fehler[f] } : {})}>
       <Input
@@ -118,10 +113,14 @@ export function ZeitDialog({
         fuss={
           <>
             {zeit && (
-              <Button variant="ghost" className="mr-auto" onClick={() => void entfernen()} disabled={laeuft}>
-                <Trash2 />
-                {t('zeit.entfernen')}
-              </Button>
+              // Mit Rückfrage und «Rückgängig» wie überall (Prüfung 1.1.2027, TEAM-25).
+              <InPapierkorbKnopf
+                tabelle="zeiten"
+                id={zeit.id}
+                name={formatDatum(zuerich(zeit.start).datum)}
+                onFertig={onSchliessen}
+                className="mr-auto"
+              />
             )}
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}

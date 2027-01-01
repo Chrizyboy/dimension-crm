@@ -58,10 +58,19 @@ export function FotoAbschnitt({
 
   async function hinzufuegen(dateien: FileList | null) {
     if (!dateien?.length) return
+    // Nur Bilder (Prüfung 1.1.2027, TEAM-18: eine Textdatei wurde still als Foto abgelegt).
+    const bilderListe = Array.from(dateien).filter((d) => d.type.startsWith('image/'))
+    if (bilderListe.length < dateien.length)
+      melde('warnung', { de: 'Nur Fotos lassen sich hier ablegen', fr: 'Seules les photos peuvent être ajoutées ici' })
+    if (!bilderListe.length) {
+      if (eingabe.current) eingabe.current.value = ''
+      return
+    }
     setLaedt(true)
     try {
-      for (const d of Array.from(dateien)) await bildAblegen(rapportId, await verkleinern(d), 'fotos', { kategorie })
+      for (const d of bilderListe) await bildAblegen(rapportId, await verkleinern(d), 'fotos', { kategorie })
       await qc.invalidateQueries({ queryKey: ['baustelle', 'bilder', rapportId] })
+      melde('ok', { de: 'Foto gespeichert', fr: 'Photo enregistrée' })
     } catch {
       melde('kritisch', { de: 'Foto nicht gespeichert', fr: 'Photo non enregistrée' })
     } finally {

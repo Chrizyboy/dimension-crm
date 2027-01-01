@@ -4223,7 +4223,9 @@
       "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée. Merci de vérifier les indications et de nous contacter si quelque chose ne correspond pas.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire",
       "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de Dimension Solaire",
       "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\nDimension Solaire"
-    }
+    },
+    "ohneOutlook": "Ton Outlook n’est pas connecté : « Envoyer » dépose seulement l’e-mail dans la boîte d’envoi.",
+    "zuKonto": "Se connecter à Microsoft"
   },
   "ausschreibungen": {
     "titel": "Appels d’offres",
@@ -11268,7 +11270,9 @@
       "zweck": "Pour quoi",
       "zweckBeispiel": "p. ex. chercher du matériel chez le fournisseur",
       "titel": "Réserver un véhicule ou un appareil",
-      "titelEinsatz": "Modifier la réservation"
+      "titelEinsatz": "Modifier la réservation",
+      "bisVorVon": "« Au » est avant « Du ».",
+      "belegt": "Déjà réservé ou planifié pendant cette période."
     },
     "schaden": {
       "stand": {

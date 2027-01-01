@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-18
+stand: 2027-01-01
 rollen: projektleitung, montage, buchhaltung, geschaeftsleitung
 ---
 
@@ -83,6 +83,7 @@ Dans la fiche sous **Documents**, avec la date et le type dans le nom.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Archiver** propose ensuite **Annuler**. Lors d’une réservation, un message indique si « Au » est avant « Du » ou si la période est déjà occupée ; l’enregistrement reste possible.
 - 18.12.2026 : Les véhicules appartiennent à un mandat. Chez Halora Energie, seuls la Kia EV9 et la Cupra Tavascan apparaissent ; tous les autres chez Dimension Solaire.
 - 01.12.2026 : **Attribuer un conducteur**, **Modifier** et **Archiver** en haut de la fiche ; champ **Conducteur** dans le formulaire ; filtre **Archivés**.
 - 04.11.2026: La fiche n’affiche les champs vides qu’après **+ autres informations** ; les champs remplis restent visibles.
