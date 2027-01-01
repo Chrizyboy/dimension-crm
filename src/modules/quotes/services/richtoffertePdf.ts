@@ -112,7 +112,6 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   // ---------- Seite 1 ----------
   const s1 = neueSeite()
   await kopf(s1, p('titel'))
-  if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 764, { groesse: 7.5, farbe: pal.grau })
 
   const headline =
     r.kwp > 0
