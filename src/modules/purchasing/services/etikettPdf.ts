@@ -1,5 +1,6 @@
 import qrcode from 'qrcode-generator'
 import { sicher } from './listePdf'
+import { druckFirma } from '@/services/druckFirma'
 
 const MM = 72 / 25.4
 
@@ -22,7 +23,7 @@ export async function etikettPdf(e: EtikettDaten): Promise<Uint8Array> {
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(`Etikett ${e.platz}`))
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const mono = await doc.embedFont(StandardFonts.Courier)

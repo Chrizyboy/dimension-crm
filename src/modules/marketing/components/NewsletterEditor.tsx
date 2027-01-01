@@ -22,6 +22,7 @@ import { KiWunschZeile } from '@/components/shared/ki/KiWunschZeile'
 import { KampagneWahl } from './KampagneWahl'
 import { abmeldeLink, ladeEmpfaenger, newsletterPapierkorb, senden, speichereNewsletter } from '../services/marketing'
 import { GRUPPEN, type Gruppe, type Newsletter, type NewsletterSegment, type Sprache } from '../types'
+import { druckFirma } from '@/services/druckFirma'
 
 const ALLE = '_alle'
 
@@ -66,7 +67,7 @@ export function NewsletterEditor({
     sprachen.filter((s) => !empf.data || neu.some((e) => e.sprache === s)),
     vorlagen.data?.newsletter_max_woerter ?? 450,
   )
-  const unterschrift = ich?.name ?? 'Dimension Solaire'
+  const unterschrift = ich?.name ?? druckFirma().name
 
   async function speichern() {
     const r = await aus(() =>

@@ -1,6 +1,7 @@
 import { formatDatum } from '@/lib/format'
 import type { Sprache, Zielkontakt } from '../types'
 import { fuellen } from './zielgruppe'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Serienbrief als ein PDF mit einem Brief je Empfänger (V233): Logo, Absenderzeile, Adresse im Fenster rechts
@@ -51,14 +52,14 @@ export async function serienbriefPdf(
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle('Serienbrief')
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const farbe = (c: readonly [number, number, number]) => rgb(c[0], c[1], c[2])
   const logos: Partial<Record<Sprache, Awaited<ReturnType<typeof doc.embedPng>> | null>> = {}
   const logo = async (s: Sprache) => {
     if (!(s in logos)) {
-      const roh = await fetch(`./logo/logo-hell-${s}.png`)
+      const roh = await fetch(druckFirma().logo(s))
         .then((r) => (r.ok ? r.arrayBuffer() : null))
         .catch(() => null)
       logos[s] = roh ? await doc.embedPng(roh) : null

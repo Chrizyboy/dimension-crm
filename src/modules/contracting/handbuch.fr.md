@@ -5,7 +5,7 @@ rollen: geschaeftsleitung, verkauf
 
 # Grands projets
 
-Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la peine : grands toits, artisanat, industrie, communes, lotissements, anciens chauffages au mazout ou au gaz. Chaque résultat reçoit 0 à 100 points et une estimation de taille, d’investissement et de prix de contracting. Chaque semaine, les dix meilleurs entrent dans la liste. Tout reste dans Dimension Work, aucun e-mail.
+Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la peine : grands toits, artisanat, industrie, communes, lotissements, anciens chauffages au mazout ou au gaz. Chaque résultat reçoit 0 à 100 points et une estimation de taille, d’investissement et de prix de contracting. Chaque semaine, les dix meilleurs entrent dans la liste. Tout reste dans Halora Work, aucun e-mail.
 
 ## Qui travaille ici {#wer}
 
@@ -76,10 +76,10 @@ Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la
 - Les résultats vont d’abord dans une réserve ; chaque semaine, seuls les meilleurs entrent dans la liste.
 - L’IA recherche en arrière-plan propriétaire, interlocuteur et étapes.
 - La cloche signale une fois les résultats forts, la carte sur Ma journée montre les meilleurs.
-- Dans le mandat Halora, chaque projet approuvé a une prochaine étape avec date : à l’approbation et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable et le projet figure sur Ma journée sous **À faire aujourd’hui**.
+- Dans le mandat Halora, chaque projet approuvé a une prochaine étape avec date : à l’approbation et à chaque changement d’étape, Halora Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable et le projet figure sur Ma journée sous **À faire aujourd’hui**.
 - Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant : pas de deuxième lead, la cloche sonne, la prochaine étape s’appelle « Répondre à la demande du site web ».
 - Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui approuvent. À l’approbation, le lead de la demande est repris.
-- Après l’envoi du dossier, Dimension Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
+- Après l’envoi du dossier, Halora Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
 
 ## Questions fréquentes {#fragen}
 

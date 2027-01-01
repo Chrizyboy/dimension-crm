@@ -29,6 +29,7 @@ import type { Offerte } from '../types'
 import type { Entscheid } from './EntscheidDialog'
 import { NachfassDialoge, type NachfassWahl } from './NachfassDialoge'
 import { NachfassZeile, type NachfassAktion } from './NachfassZeile'
+import { useMandat } from '@/stores/mandat'
 
 const EntscheidDialog = lazy(() => import('./EntscheidDialog'))
 
@@ -62,6 +63,8 @@ function Kennzahl({ titel, wert }: { titel: string; wert: string | number }) {
  */
 export default function Nachfassen({ offerten, onOeffnen }: { offerten: Offerte[]; onOeffnen: (id: string) => void }) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const ich = useAnmeldung((z) => z.ich)
   const [standort, setStandort] = useState('alle')
   const [seit, setSeit] = useState<FaelligSeit>('alle')
@@ -148,7 +151,10 @@ export default function Nachfassen({ offerten, onOeffnen }: { offerten: Offerte[
                 onChange={(w) => {
                   setStandort(w[0] ?? 'alle')
                 }}
-                optionen={['alle', 'muri', 'bulle'].map((s) => ({ wert: s, text: t(`offerten.standort.${s}`) }))}
+                optionen={(halora ? ['alle', 'muri'] : ['alle', 'muri', 'bulle']).map((s) => ({
+                  wert: s,
+                  text: t(`offerten.standort.${s}`),
+                }))}
               />
             </Gruppe>
             <Feld id="nachfassen-sort" label={t('offerten.nachfassen.sortierung')} className="w-44">

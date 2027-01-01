@@ -13,6 +13,7 @@ import { RECHNUNG_FILTER_V234, type RechnungFilter } from '../types'
 import { useFirmen } from '../hooks/useRechnungen'
 import { rechnungSpalten } from './rechnungSpalten'
 import { Suchfeld, Werkzeugleiste } from '@/components/shared/Werkzeugleiste'
+import { useMandat } from '@/stores/mandat'
 
 /**
  * Liste der Rechnungen mit Filtern (offen, überfällig, gemahnt, nicht versendet, Mahnsperre, Entwürfe, bezahlt,
@@ -33,6 +34,8 @@ export function RechnungListe({
   quelle?: 'crm' | 'abaninja'
 }) {
   const { t, i18n } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const [suche, setSuche] = useState('')
   const [standort, setStandort] = useState<'alle' | 'muri' | 'bulle'>('alle')
   const firmen = useFirmen()
@@ -96,7 +99,7 @@ export function RechnungListe({
           <Filterchips
             einzeln
             beschriftung={t('rechnungen.standort')}
-            optionen={(['alle', 'muri', 'bulle'] as const).map((w) => ({
+            optionen={(halora ? (['alle', 'muri'] as const) : (['alle', 'muri', 'bulle'] as const)).map((w) => ({
               wert: w,
               text: t(`rechnungen.standortwert.${w}`),
             }))}

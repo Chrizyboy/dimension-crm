@@ -4,6 +4,7 @@ import { mitMwst } from '@/hooks/useMwst'
 import { formatChf, formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import type { Artikel } from '../types'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Preisliste als PDF für Kunden (V96): Logo, je Kategorie ein Balken, Zebra-Zeilen, Fusszeile mit Datum
@@ -31,7 +32,7 @@ export function PreislisteDruck({
   return createPortal(
     <div className="druckbereich" style={{ fontFamily: 'Arial, sans-serif', fontSize: 10 }}>
       <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: 14 }}>
-        <img src={`./logo/logo-hell-${sprache}.png`} alt="Dimension Solaire" style={{ height: 42 }} />
+        <img src={druckFirma().logo(sprache)} alt={druckFirma().name} style={{ height: 42 }} />
         <div style={{ textAlign: 'right' }}>
           <div style={{ fontSize: 16, fontWeight: 700 }}>{t('preise.druck.titel')}</div>
           <div style={{ fontSize: 9 }}>{formatDatum(new Date())}</div>

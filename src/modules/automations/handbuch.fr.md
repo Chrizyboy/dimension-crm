@@ -5,7 +5,7 @@ rollen: administration
 
 # Automatisations
 
-Quand quelque chose se passe, Dimension Work fait les étapes suivantes : tâches, notifications, brouillons. Chaque automatisation suit le schéma **Quand** (déclencheur) → **Seulement si** (conditions) → **Alors** (actions dans l’ordre). Le **Journal** montre chaque exécution avec toutes ses étapes.
+Quand quelque chose se passe, Halora Work fait les étapes suivantes : tâches, notifications, brouillons. Chaque automatisation suit le schéma **Quand** (déclencheur) → **Seulement si** (conditions) → **Alors** (actions dans l’ordre). Le **Journal** montre chaque exécution avec toutes ses étapes.
 
 ## Qui travaille ici {#wer}
 
@@ -44,7 +44,7 @@ Quand quelque chose se passe, Dimension Work fait les étapes suivantes : tâche
 
 ## Automatique {#automatisch}
 
-- Le moteur tourne sur le serveur chaque minute, même si personne n’a Dimension Work ouvert.
+- Le moteur tourne sur le serveur chaque minute, même si personne n’a Halora Work ouvert.
 - Seul le nouveau déclenche : ce qui s’est passé avant l’activation ou vient de la reprise ne compte pas.
 - Les tâches apparaissent sous [Tâches](kapitel:tasks) et sur [Ma journée](kapitel:today).
 

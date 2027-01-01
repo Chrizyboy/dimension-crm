@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -24,15 +24,15 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 ### Saisir un nouveau lead
 
 1. **Nouveau** (ou touche **N**), saisir nom, téléphone, adresse avec NPA, langue et source.
-2. Si la personne existe déjà, Dimension Work propose le contact existant : le prendre, pour éviter les doublons.
+2. Si la personne existe déjà, Halora Work propose le contact existant : le prendre, pour éviter les doublons.
 3. **Enregistrer**. Localité, région et situation viennent du NPA ; la base de données attribue la personne responsable.
 
 ### Appeler un lead et saisir le contact
 
 1. Ouvrir le lead, **Saisir un contact**.
 2. Choisir le résultat : atteint, pas joint, rappel convenu, veut d’abord un prix, pas intéressé ou invalide (avec motif).
-3. Pour « pas joint », Dimension Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
-4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Dimension Work propose **Reprendre dans 12 mois**.
+3. Pour « pas joint », Halora Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
+4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Halora Work propose **Reprendre dans 12 mois**.
 5. Pour « plus tard », fixer une date sous **Quand recontacter**. Le lead revient alors comme rappel sur [Ma journée](kapitel:today).
 
 ### Fixer un rendez-vous
@@ -69,7 +69,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Planifier une tournée ou l’agenda
 
-1. **Tournée** : choisir la personne, le jour et le départ (Muri, Bulle ou autre adresse), cocher des leads sans rendez-vous ou coller des adresses. Dimension Work propose l’ordre et montre les trajets.
+1. **Tournée** : choisir la personne, le jour et le départ (Muri, Bulle ou autre adresse), cocher des leads sans rendez-vous ou coller des adresses. Halora Work propose l’ordre et montre les trajets.
 2. **Agenda** : les plages libres sont vertes, un clic planifie un lead ; les rendez-vous se déplacent par glisser.
 
 ### SMS de rappel pour demain
@@ -101,7 +101,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 - Nouvelles demandes du site web : après 15 minutes de travail sans appel, une notification à la personne responsable, après 2 heures à Chris.
 - Si un client réserve par le lien de rendez-vous, le lead passe à « Rendez-vous fixé » et tu reçois une notification. Le site ne propose pas les heures occupées dans Outlook, les absences et les jours fériés.
 - Après l’envoi d’une offre, des e-mails de relance attendent comme brouillon au jour 3, 10 et 21 dans la [Boîte d’envoi](kapitel:outbox).
-- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par Dimension Work. Pas à la main.
+- Les statuts après l’offre (envoyée, à relancer, acceptée, chantier) sont posés par Halora Work. Pas à la main.
 
 ## Règles {#regeln}
 
@@ -113,7 +113,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 
 ### Pourquoi ne puis-je pas tirer le statut sur « Offre envoyée » ?
 
-Dimension Work pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
+Halora Work pose ce statut dès que l’offre est envoyée. Ainsi, le pipeline concorde toujours avec les offres.
 
 ### La carte est grise.
 
@@ -121,10 +121,11 @@ La carte vient de swisstopo. Si elle est bloquée ou hors ligne, elle reste gris
 
 ### Comment enregistrer mes filtres ?
 
-Dimension Work mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
+Halora Work mémorise tout seul personne, source, région et colonnes. Pour plusieurs vues fixes : **Vues enregistrées**, **Enregistrer la vue actuelle**. Avec **Visible pour toute l’équipe**, tout le monde la voit.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Dans le mandat Halora, **Bulle** est masqué dans la tournée et le choix de départ ; le rapport mensuel porte la société du mandat actif.
 - 31.12.2026 : Rendez-vous sur place complété : check-list qui réfléchit, consignes de sécurité et amiante, autorisation des photos, **Impossible**, travail sans réseau, clôture avec résultat et transmission au service interne.
 - 31.12.2026 : Mode sur place pour la tablette : tuile **Sur place** sous Apps et **Démarrer sur place** dans le dossier du lead, check-lists pour solaire, pompe à chaleur, climatisation et toiture avec photos obligatoires, enregistrement automatique.
 - 30.12.2026 : Portail client (visible seulement une fois activé) : la cliente voit son rendez-vous dans le portail et peut le confirmer ; c’est alors noté dans l’historique du lead. Si le rendez-vous ne lui convient pas, la personne qui se rend sur place reçoit la tâche « Termin verschieben (Kundenportal) » avec une notification. Le rendez-vous reste inscrit jusqu’à ce que tu le modifies dans le dossier du lead. La demande de la cliente est alors traitée et la tâche terminée.
@@ -132,7 +133,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 - 29.12.2026 : Si un lead appartient à un grand projet, c’est indiqué en haut du dossier du lead avec **Ouvrir le grand projet**. Dans le mandat Halora, ces leads ne figurent plus sous « Appeler maintenant » : la prochaine étape est suivie dans le grand projet.
 - 29.12.2026 : La tâche « Premier contact sous 24 h » se termine d’elle-même dès que le premier appel, e-mail ou SMS est saisi. Après « pas atteint », le brouillon de SMS n’est créé que pour un numéro de portable, pas pour un numéro fixe suisse. Dans le mandat Halora, le bouton **Bulle** n’apparaît plus sous Site, et le SMS mentionne Halora Energie.
 - 27.12.2026 : Les leads sélectionnés peuvent être supprimés d’un coup en bas de la barre avec **Mettre à la corbeille**, avec confirmation et **Annuler**.
-- 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 16.12.2026 : Dans la fiche du lead, **Déplacer vers Halora Energie** (sous **Plus**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 09.12.2026 : Le domaine s’appelle partout **Leads**, aussi dans la barre en bas sur le téléphone.
 - 03.12.2026 : Plus calme au-dessus de la liste : restent visibles la recherche et **Muri**/**Bulle** ; **Achetés**/**Trouvés** et les personnes sont sous **Filtres**. **Par statut**/**Tableau** devient un petit sélecteur.
 - 03.12.2026 : Onglets à nouveau comme dans l’ancien CRM : **Leads**, **Tournée**, **Agenda**, **Rapport mensuel** (touches 1–4). Au-dessus de la liste, boutons avec le nombre pour **Muri**/**Bulle**, **Achetés**/**Trouvés** et chaque personne.
@@ -150,4 +151,4 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 - 03.11.2026: Planification dans un onglet (calendrier, tournée du jour, tournée) ; visite avec check-list, appareil photo et « Terminer · Commander l’offre ».
 - 02.11.2026: Vue de départ « À faire » avec chrono de 15 minutes, fiche du lead en pleine page, résultat d’appel avec rappel et brouillon de SMS, pipeline en six étapes, pilotage pour la direction, demandes du site web en direct.
 - 01.11.2026: Créer un lead directement depuis un e-mail de la boîte de réception.
-- 31.10.2026: Dimension Work répartit les nouveaux leads et offres selon Paramètres › Responsabilités.
+- 31.10.2026: Halora Work répartit les nouveaux leads et offres selon Paramètres › Responsabilités.

@@ -4,12 +4,7 @@ import { mitMwst, useMwst } from '@/hooks/useMwst'
 import { formatChf, formatDatum } from '@/lib/format'
 import { mindestBis, findePaket } from '../lib/tarif'
 import type { Katalog, Vertrag } from '../types'
-
-/** Absender je Sprache: Deutsch aus Muri, Französisch aus Bulle (wie Briefe und Signaturen). */
-const FIRMA = {
-  de: ['Dimension Solaire GmbH', 'Luzernerstrasse 35', '5630 Muri AG'],
-  fr: ['Dimension Solaire Sàrl', 'Chemin des Crêts 4', '1630 Bulle'],
-}
+import { druckFirma } from '@/services/druckFirma'
 
 const GRAU = '#5a6473'
 const LINIE = '1px solid #d5dbe3'
@@ -50,15 +45,17 @@ export function VertragDruck({ vertrag: v, katalog }: { vertrag: Vertrag; katalo
     .join(' · ')
   return createPortal(
     <div className="druckbereich" style={{ fontFamily: 'Arial, sans-serif', fontSize: 10, color: '#10263f' }}>
-      <img src={`./logo/logo-hell-${v.sprache}.png`} alt="Dimension Solaire" style={{ height: 36 }} />
+      <img src={druckFirma().logo(v.sprache)} alt={druckFirma().name} style={{ height: 36 }} />
       <hr style={{ border: 0, borderTop: '2px solid #f7931e', margin: '8px 0 4mm' }} />
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10mm' }}>
         <p style={{ margin: 0, lineHeight: 1.4 }}>
-          {FIRMA[v.sprache].map((z) => (
-            <span key={z} style={{ display: 'block' }}>
-              {z}
-            </span>
-          ))}
+          {druckFirma()
+            .adresse(v.sprache)
+            .map((z) => (
+              <span key={z} style={{ display: 'block' }}>
+                {z}
+              </span>
+            ))}
         </p>
         <p style={{ margin: 0, lineHeight: 1.4, textAlign: 'right' }}>
           {v.adresse.map((z) => (

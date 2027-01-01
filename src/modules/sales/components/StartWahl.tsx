@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input'
 import { useOrte } from '../hooks/useVerkauf'
 
 import type { StartArt } from '../hooks/useStartOrt'
+import { useMandat } from '@/stores/mandat'
 
 interface StartWahlProps {
   id: string
@@ -22,6 +23,8 @@ interface StartWahlProps {
  */
 export function StartWahl({ id, label, art, andere, personId, onArt, onAndere }: StartWahlProps) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const orte = useOrte()
   const heim = personId ? orte.data?.heime[personId] : undefined
   return (
@@ -37,7 +40,7 @@ export function StartWahl({ id, label, art, andere, personId, onArt, onAndere }:
           optionen={[
             ...(heim ? [{ wert: 'heim', text: t('verkauf.route.zuhause') }] : []),
             { wert: 'muri', text: 'Muri' },
-            { wert: 'bulle', text: 'Bulle' },
+            ...(halora ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
             { wert: 'andere', text: t('verkauf.route.andere') },
           ]}
         />

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -24,15 +24,15 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 ### Einen neuen Lead erfassen
 
 1. **Neu** (oder Taste **N**), Name, Telefon, Adresse mit PLZ, Sprache und Quelle eintragen.
-2. Gibt es die Person schon, schlägt Dimension Work den bestehenden Kontakt vor: diesen nehmen, damit keine Doppelten entstehen.
+2. Gibt es die Person schon, schlägt Halora Work den bestehenden Kontakt vor: diesen nehmen, damit keine Doppelten entstehen.
 3. **Speichern**. Ort, Region und Lage kommen von selbst aus der PLZ; die zuständige Person teilt die Datenbank zu.
 
 ### Einen Lead anrufen und den Kontakt erfassen
 
 1. Lead öffnen, **Kontakt erfassen**.
 2. Ergebnis wählen: erreicht, nicht erreicht, Rückruf vereinbart, will zuerst einen Preis, kein Interesse oder ungültig (mit Grund).
-3. Bei «nicht erreicht» setzt Dimension Work den Rückruf auf den nächsten Arbeitstag; mit **SMS-Entwurf in den Ausgangskorb legen** liegt eine SMS zur Freigabe bereit.
-4. «Will zuerst einen Preis» gibt den Lead ohne Besuch an Andy zur Offerte. Bei «kein Interesse» schlägt Dimension Work **Wieder vorlegen in 12 Monaten** vor.
+3. Bei «nicht erreicht» setzt Halora Work den Rückruf auf den nächsten Arbeitstag; mit **SMS-Entwurf in den Ausgangskorb legen** liegt eine SMS zur Freigabe bereit.
+4. «Will zuerst einen Preis» gibt den Lead ohne Besuch an Andy zur Offerte. Bei «kein Interesse» schlägt Halora Work **Wieder vorlegen in 12 Monaten** vor.
 5. Bei «später» ein Datum unter **Wann wieder melden** setzen. Der Lead kommt dann als Wiedervorlage auf [Mein Tag](kapitel:today).
 
 ### Einen Termin vereinbaren
@@ -69,7 +69,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 ### Eine Route oder den Kalender planen
 
-1. **Route**: Person, Tag und Start (Muri, Bulle oder andere Adresse) wählen, Leads ohne Termin ankreuzen oder Adressen einfügen. Dimension Work schlägt die Reihenfolge vor und zeigt Fahrzeiten.
+1. **Route**: Person, Tag und Start (Muri, Bulle oder andere Adresse) wählen, Leads ohne Termin ankreuzen oder Adressen einfügen. Halora Work schlägt die Reihenfolge vor und zeigt Fahrzeiten.
 2. **Kalender**: freie Zeiten sind grün, ein Klick plant einen Lead ein; Termine lassen sich ziehen.
 
 ### Erinnerungs-SMS für morgen
@@ -101,7 +101,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 - Neue Anfragen von der Website: nach 15 Arbeitsminuten ohne Anruf eine Glocke an die zuständige Person, nach 2 Stunden an Chris.
 - Nach dem Senden einer Offerte liegen am Tag 3, 10 und 21 Nachfass-Mails als Entwurf im [Ausgangskorb](kapitel:outbox).
 - Bucht ein Kunde über den Termin-Link, steht der Lead auf «Termin vereinbart» und du bekommst eine Glocke. Besetzte Zeiten in Outlook, Abwesenheiten und Feiertage bietet die Seite nicht an.
-- Stände nach der Offerte (Offeriert, Nachfassen fällig, Angenommen, In Bau) setzt Dimension Work selbst. Von Hand geht das nicht.
+- Stände nach der Offerte (Offeriert, Nachfassen fällig, Angenommen, In Bau) setzt Halora Work selbst. Von Hand geht das nicht.
 
 ## Regeln {#regeln}
 
@@ -113,7 +113,7 @@ Vom ersten Kontakt bis zur Zusage: Leads erfassen und anrufen, Termine vereinbar
 
 ### Warum kann ich den Stand nicht auf «Offeriert» ziehen?
 
-Diesen Stand setzt Dimension Work, sobald die Offerte versendet ist. So stimmt die Pipeline immer mit den Offerten überein.
+Diesen Stand setzt Halora Work, sobald die Offerte versendet ist. So stimmt die Pipeline immer mit den Offerten überein.
 
 ### Die Karte ist grau.
 
@@ -121,10 +121,11 @@ Die Karte kommt von swisstopo. Ist sie gesperrt oder offline, bleibt sie grau; R
 
 ### Wie speichere ich meine Filter?
 
-Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbst. Für mehrere feste Ansichten: **Gespeicherte Ansichten**, **Aktuelle Ansicht speichern**. Mit **Für das ganze Team sichtbar** sehen sie alle.
+Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. Für mehrere feste Ansichten: **Gespeicherte Ansichten**, **Aktuelle Ansicht speichern**. Mit **Für das ganze Team sichtbar** sehen sie alle.
 
 ## Neu {#neu}
 
+- 01.01.2027: Im Mandat Halora sind **Bulle** in Route und Startwahl ausgeblendet; der Monatsbericht trägt die Firma des aktiven Mandats.
 - 31.12.2026: Vor-Ort-Termin ausgebaut: Checkliste denkt mit, Asbest- und Sicherheitshinweise, Fotofreigabe, **Geht nicht**, Arbeiten ohne Netz, Abschluss mit Ergebnis und Übergabe an den Innendienst.
 - 31.12.2026: Vor-Ort-Modus fürs Tablet: Kachel **Vor Ort** unter Apps und **Vor Ort starten** in der Lead-Akte, Checklisten für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos, speichert von selbst.
 - 30.12.2026: Kundenportal (erst sichtbar, wenn es eingeschaltet ist): Die Kundin sieht ihren Termin im Portal und kann ihn bestätigen; das steht dann im Verlauf des Leads. Passt ihr der Termin nicht, bekommt die Person, die zum Termin fährt, die Aufgabe «Termin verschieben (Kundenportal)» mit Glocke. Der Termin bleibt stehen, bis du ihn in der Lead-Akte neu setzt. Damit ist der Wunsch der Kundin beantwortet und die Aufgabe erledigt.
@@ -150,4 +151,4 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 - 03.11.2026: Planung in einem Reiter (Kalender, Tagesroute, Tour); Besichtigung mit Checkliste, Kamera und «Abschliessen · Offerte bestellen».
 - 02.11.2026: Startansicht «Zu tun» mit 15-Minuten-Uhr, Lead-Akte als ganze Seite, Anruf-Ergebnis mit Rückruf und SMS-Entwurf, Pipeline in sechs Schritten, Steuerung für die Geschäftsleitung, Website-Anfragen direkt.
 - 01.11.2026: Lead direkt aus einer Mail im Posteingang anlegen.
-- 31.10.2026: Neue Leads und Offerten verteilt Dimension Work nach Einstellungen › Zuständigkeiten.
+- 31.10.2026: Neue Leads und Offerten verteilt Halora Work nach Einstellungen › Zuständigkeiten.

@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.59
+
+- Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte) Name, Adresse und Logo der Halora Energie AG.
+- Im Mandat Halora sind die Knöpfe **Bulle** ausgeblendet (Offerten, Rechnungen, Leads), und das Lager heisst nur noch **Lager** (Zwischenlager Sprinter Logistik Muri). Dimension bleibt unverändert.
+
 ## 1.3.58
 
 - Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.

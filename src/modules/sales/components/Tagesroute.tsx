@@ -19,6 +19,7 @@ import { Karte } from './Karte'
 import { RoutenAblauf } from './RoutenAblauf'
 import { useStartOrt, type StartArt } from '../hooks/useStartOrt'
 import { StartWahl } from './StartWahl'
+import { useMandat } from '@/stores/mandat'
 
 interface TagesrouteProps {
   geschaefte: Geschaeft[]
@@ -49,6 +50,8 @@ function ersterTerminTag(geschaefte: readonly Geschaeft[], personId: string): st
  */
 export default function Tagesroute({ geschaefte, onOeffnen }: TagesrouteProps) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora keine Muri/Bulle-Wahl.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const personen = useAussendienst()
   const einstellungen = useTourEinstellungen()
   const ich = useAnmeldung((z) => z.ich?.id ?? '')
@@ -203,7 +206,7 @@ export default function Tagesroute({ geschaefte, onOeffnen }: TagesrouteProps) {
                     ? [{ wert: 'heim', text: t('verkauf.route.zuhause') }]
                     : []),
                   { wert: 'muri', text: 'Muri' },
-                  { wert: 'bulle', text: 'Bulle' },
+                  ...(halora ? [] : [{ wert: 'bulle', text: 'Bulle' }]),
                   { wert: 'andere', text: t('verkauf.route.andere') },
                   { wert: 'keins', text: t('verkauf.route.keinZiel') },
                 ]}

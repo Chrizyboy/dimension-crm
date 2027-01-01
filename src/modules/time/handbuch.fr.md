@@ -21,7 +21,7 @@ Ici, chaque personne pointe son temps de travail, voit le prévu, le solde et so
 1. Ouvrir l’onglet **Mon temps**.
 2. Dans la **Pointeuse** (aussi en haut à côté de la cloche), choisir pour quoi (par défaut **Bureau**) et cliquer **Arrivée**.
 3. Pour la pause, cliquer **Pause**, puis **Reprendre le travail**. Pendant la pause, « Pause 0:12 » s’affiche en orange en haut.
-4. Le soir, cliquer **Départ**. Dimension Work calcule les pauses lui-même, elles figurent avec l’heure dans la liste.
+4. Le soir, cliquer **Départ**. Halora Work calcule les pauses lui-même, elles figurent avec l’heure dans la liste.
 5. Le montage pointe chantier et service comme avant dans « Chantier & rapports » ; le temps apparaît aussi ici.
 
 ### Ajouter un temps oublié
