@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -24,11 +24,11 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
    - **Positionen der Offerte**: kommen 1:1 aus der Offerte. Bei Optionen ankreuzen, was der Kunde bestellt hat; die anderen stehen im Dokument als «nicht bestellt».
    - **Montagetermin**, **Kundenziele / vereinbarte Funktionen** (per Klick oder eigener Text) und **Bemerkungen des Kunden**.
    - **Zusätzlich vereinbart**: Monitoring, Wartungsvertrag, Diverses.
-4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Dimension Work auf ganze Franken.
+4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Halora Work auf ganze Franken.
 
 ### Vertrag und Anzahlungsrechnung senden
 
-1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Dimension Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
+1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Halora Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
 2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
 
@@ -105,6 +105,8 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Hat ein Auftrag weder Module noch Batterie (z. B. Wärmepumpe), warnt die Akte: die Vorlage würde eine Photovoltaikanlage versprechen. Vor **An Kunden senden** bitte den Text prüfen. Fehlen der Firma IBAN oder MWST-Nummer, meldet **Mail vorbereiten** das: dann ohne Anzahlungsrechnung senden oder über AbaNinja verrechnen; ältere Fassungen derselben Datei erscheinen nicht mehr mehrfach in der Mail. Unter «Notiz» steht nicht mehr der technische Schlüssel der Zahlungsbedingung (z. B. «40_30_30»).
+- 01.01.2027: Die Mails zu Werkvertrag und Auftragsbestätigung lauten im Mandat Halora auf **Halora Energie AG**.
 - 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
 - 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.
 - 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.

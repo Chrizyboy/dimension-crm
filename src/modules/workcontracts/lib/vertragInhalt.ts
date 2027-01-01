@@ -69,6 +69,14 @@ function adresse(w: Werkvertrag): string {
   return [a.strasse, [a.plz, a.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')
 }
 
+/**
+ * Passt die Vorlage (Photovoltaik oder Batteriespeicher) zum Auftrag? Für eine Wärmepumpe oder ein Klimagerät gibt
+ * es noch keinen eigenen Vertragstext; dann würde der Vertrag eine Photovoltaikanlage versprechen.
+ */
+export function vorlagePasst(w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batterie'>): boolean {
+  return (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0 || !!w.batterie
+}
+
 /** Vorschlag für die Zeile unter den Parteien, z. B. «19.2 kWp Photovoltaikanlage in Meisterschwanden». */
 export function vorschlagGegenstand(
   w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batterie' | 'objekt' | 'sprache' | 'titel'>,

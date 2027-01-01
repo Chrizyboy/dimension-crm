@@ -29,13 +29,13 @@ Die Preisliste der Firma mit Einkauf, Marge, Skonto, Lieferanten und Datenblätt
 
 1. In Eturnity die Komponenten-Bibliothek als Excel oder CSV exportieren.
 2. Reiter **Preisberechnung**, **Artikel und Preise aus Eturnity**, Datei hineinziehen.
-3. Hersteller und Produktgruppen anhaken, die wir brauchen. Vorgewählt ist, was wir in der Regel anbieten; «Auch möglich» und weitere Hersteller stehen darunter. Dimension Work merkt sich die Wahl für das nächste Mal.
+3. Hersteller und Produktgruppen anhaken, die wir brauchen. Vorgewählt ist, was wir in der Regel anbieten; «Auch möglich» und weitere Hersteller stehen darunter. Halora Work merkt sich die Wahl für das nächste Mal.
 4. **Zeilen vergleichen**, danach unter **Preisänderungen** prüfen und **Übernehmen**. Neue Artikel kommen dabei dazu.
 
 ### Preise aus Excel einlesen
 
 1. **Excel importieren**, **Excel-Datei wählen**.
-2. Dimension Work zeigt, was neu ist und was sich ändert. Prüfen und **Übernehmen**.
+2. Halora Work zeigt, was neu ist und was sich ändert. Prüfen und **Übernehmen**.
 
 ### Eine Anlage kalkulieren
 

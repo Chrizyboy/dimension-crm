@@ -1,6 +1,7 @@
 import { formatDatum } from '@/lib/format'
 import { HALORA_WEB } from '@/lib/haloraMarke'
 import type { Werkvertrag, WerkvertragEinstellung } from '../types'
+import { mwstNummerOhneZusatz } from '@/lib/mwstNummer'
 
 /**
  * Angaben für den Werkvertrag auf dem Halora-Briefblatt (Chris 30.12.2026: «in dem Style, wie wir ihn für das
@@ -48,7 +49,8 @@ export function vertragBlatt(
   const zeile = (a: { strasse: string | null; plz: string | null; ort: string | null }) =>
     [a.strasse, [a.plz, a.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')
   const kontakt = w.kontaktAdresse.strasse || w.kontaktAdresse.ort ? w.kontaktAdresse : w.objekt
-  const uid = e.uid?.trim() || (w.firma.name === o.firma ? w.firma.mwstNr : null)
+  const roh = e.uid?.trim() || (w.firma.name === o.firma ? w.firma.mwstNr : null)
+  const uid = roh ? mwstNummerOhneZusatz(roh) : null
   const ortDatum = [o.ort, w.erstelltDatum ? formatDatum(w.erstelltDatum) : ''].filter(Boolean).join(', ')
   const weiblich = /^(frau|madame|mme)/i.test(w.anrede ?? '')
   const adresse = e.adresse

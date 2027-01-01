@@ -36,14 +36,14 @@ La vue mobile pour le montage et la vue bureau correspondante : planning du jour
 ### Protocoler la mise en service (MES)
 
 1. Le dernier jour de montage, **Commencer la MES**.
-2. Saisir tous les points de contrôle et mesures, photos de l’onduleur et du compteur.
+2. Saisir tous les points de contrôle et mesures, photos de l’onduleur et du compteur. **Clôturer** ne fonctionne que si au moins un point est rempli. Les points qui ne concernent pas l’installation (p. ex. batterie pour une pompe à chaleur) se confirment avec la case « Ces points ne concernent pas cette installation ».
 3. Clôturer avec signature. L’installation est créée dans [Service & garantie](kapitel:aftersales).
 
 ### Faire une inspection (contrat d’entretien)
 
 1. L’inspection planifiée figure dans «Ma journée» avec plage horaire et formule. **Commencer la maintenance**.
 2. Cocher les points de contrôle et saisir les mesures. À côté figure la valeur de la dernière fois ; un écart de plus de 10 % est signalé. Les mesures ne concernent que la formule Premium.
-3. Comme tout rapport, **Clôturer**. Dimension Work calcule la prochaine inspection, le PDF montre les deux valeurs.
+3. Comme tout rapport, **Clôturer**. Halora Work calcule la prochaine inspection, le PDF montre les deux valeurs.
 
 ### Saisir un supplément (régie)
 
@@ -105,6 +105,8 @@ Le rattraper dans l’onglet **Heures** ou le signaler au bureau ; la comptabili
 ## Nouveautés {#neu}
 
 - 01.01.2027: Pour les photos, le rapport n’accepte que des images et affiche « Photo enregistrée ». **Saisir un temps** vérifie comme la saisie du temps : pause plus courte que le temps, 14 heures au plus, pas dans le futur.
+- 01.01.2027 : le protocole de MES ne se clôture qu’une fois le montage annoncé avec **Montage terminé, prêt pour la MES**. Selon l’installation, les points de sécurité et de mesure sont obligatoires (pour le PV p. ex. mise à terre, isolement, tension à vide), les valeurs mesurées sous forme de nombre supérieur à zéro. La fenêtre indique ce qui manque ; seuls les autres points ouverts (p. ex. batterie) se confirment avec une case. Un montage du jour ouvre aussi par **Continuer le rapport** d’abord le **Contrôle de sécurité**, tant qu’il manque.
+- 01.01.2027 : Dans le mandat Halora, l'e-mail du rapport et le rapport imprimé sont au nom de **Halora Energie AG**.
 - 27.11.2026: Chantier & rapports se trouve sous **Planification** (bascule en haut). Les monteurs sans Planification le voient toujours directement.
 - 04.11.2026: Chaque temps a besoin d’une affectation (**Pour quoi**) : chantier, cas de service ou dépôt / atelier, véhicule, formation. «Sans chantier» n’existe plus ; l’export salaires montre l’affectation. Un bouton démarre et arrête le temps de toute l’équipe. Photo du jour par chantier : pas de stop sans photo, rappel à 18:00. Un rapport par chantier et par jour pour l’équipe (**Continuer le rapport**) ; sur mobile, le montage ne voit que **Ma journée**, **Planning** et **Temps**.
 - 03.11.2026: «Mettre à la corbeille» pour les rapports et les temps; rapports clôturés seulement par l'administration, temps exportés jamais, avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).

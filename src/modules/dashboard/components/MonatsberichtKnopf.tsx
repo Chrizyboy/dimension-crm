@@ -10,6 +10,8 @@ import { vorjahr } from '../lib/zeitraum'
 import { ladeFakten, ladeZusatz } from '../services/kennzahlen'
 import { monatsberichtPdf } from '../services/monatsbericht'
 import type { KennzahlenEinstellungen } from '../types'
+import { druckFirma } from '@/services/druckFirma'
+import { useMandat } from '@/stores/mandat'
 
 /** Zeilen eines Zeitraums (Grund und Zusatz), für den Bericht ohne Zwischenspeicher. */
 async function zeilen(von: string, bis: string) {
@@ -47,7 +49,12 @@ export function MonatsberichtKnopf({
       const monatText = `${monat.slice(5)}.${monat.slice(0, 4)}`
       const bytes = await monatsberichtPdf(liste, {
         titel: t('kz.bericht.titel', { monat: monatText }),
-        untertitel: t('kz.bericht.untertitel'),
+        untertitel: t(
+          useMandat.getState().aktiv === 'halora' ? 'kz.bericht.untertitelHalora' : 'kz.bericht.untertitel',
+          {
+            firma: druckFirma().name,
+          },
+        ),
         spalten: [t('kz.bericht.kennzahl'), monatText, t('kz.vergleich.vorjahr'), t('kz.bericht.ziel')],
         zeilen: Object.fromEntries(liste.map((z) => [z.id, t(`kz.bericht.z.${z.id}`)])),
         fuss: t('kz.bericht.fuss', { datum: formatDatum(heute) }),

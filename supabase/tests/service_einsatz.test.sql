@@ -28,8 +28,8 @@ select lives_ok($$ select public.service_einsatz('00000000-0000-0000-0000-000000
 select is((select status from public.service_faelle where id = '00000000-0000-0000-0000-0000000029e1'), 'termin', 'Stand wird «Termin»');
 select is((select team from public.service_faelle where id = '00000000-0000-0000-0000-0000000029e1'),
   array['00000000-0000-0000-0000-0000000029b2']::uuid[], 'Team ohne die Leitung doppelt');
-select ok((select verlauf -> -1 ->> 'text' like 'Einsatz % · se_an, se_mo' from public.service_faelle where id = '00000000-0000-0000-0000-0000000029e1'),
-  'Planung im Verlauf mit Kürzeln');
+select ok((select verlauf -> -1 ->> 'text' like 'Einsatz % · Anna Einsatz, Mario Einsatz' from public.service_faelle where id = '00000000-0000-0000-0000-0000000029e1'),
+  'Planung im Verlauf mit Namen (nicht mit technischen Schlüsseln)');
 select is((select array[dauer_minuten, cardinality(personen)] from public.service_termine where id = '00000000-0000-0000-0000-0000000029e1'),
   array[180, 2], 'Zeitplan: 3 Stunden, zwei Personen');
 select is((select kunde from public.service_termine where id = '00000000-0000-0000-0000-0000000029e1'), 'Rita Gisler', 'Kunde aus der Anlage');

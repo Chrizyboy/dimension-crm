@@ -1,4 +1,5 @@
 import type { PDFDocument, PDFFont, PDFPage } from 'pdf-lib'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Kleiner Schreiber für A4-Seiten mit pdf-lib (Rapport, IBN-Protokoll, Anlagedossier): Text mit Umbruch,
@@ -40,7 +41,7 @@ export async function neuesPdf(titel: string, sprache: 'de' | 'fr'): Promise<Sch
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(titel))
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal: PDFFont = await doc.embedFont(StandardFonts.Helvetica)
   const fett: PDFFont = await doc.embedFont(StandardFonts.HelveticaBold)
   const farbe = (c: readonly [number, number, number]) => rgb(c[0], c[1], c[2])
@@ -130,7 +131,7 @@ export async function neuesPdf(titel: string, sprache: 'de' | 'fr'): Promise<Sch
   }
 
   try {
-    const logo = await fetch(`./logo/logo-hell-${sprache}.png`).then((r) => (r.ok ? r.arrayBuffer() : null))
+    const logo = await fetch(druckFirma().logo(sprache)).then((r) => (r.ok ? r.arrayBuffer() : null))
     if (logo) {
       const bild = await doc.embedPng(logo)
       s.seite.drawImage(bild, { x: RAND, y: s.y - 4, width: (bild.width / bild.height) * 30, height: 30 })

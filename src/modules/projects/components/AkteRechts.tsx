@@ -164,7 +164,12 @@ export function Kalkulation({ p, akte }: { p: Projekt; akte: Akte }) {
       />
       <Zeile
         links={t('projekte.seite.margeIst')}
-        rechts={`${chf(ist.marge_rappen)} · ${prozent(ist.marge_rappen, ist.umsatz_rappen)}`}
+        rechts={
+          // Ohne gebuchtes Material und ohne Stunden wäre die «Marge heute» immer 100 % (Prüfung 1.1.2027).
+          ist.material_rappen === 0 && ist.arbeit_rappen === 0
+            ? t('projekte.seite.nochKeineKosten')
+            : `${chf(ist.marge_rappen)} · ${prozent(ist.marge_rappen, ist.umsatz_rappen)}`
+        }
       />
       <Zeile links={t('projekte.seite.stundenSollIst')} rechts={`${soll.stunden ?? '–'} / ${akte.stunden}`} />
       <Zeile

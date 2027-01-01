@@ -96,14 +96,14 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 2. **Aperçu** : demandes du mois et de l’année face à l’objectif, le graphique (gris plan Solarguide, or objectif propre, noir réel), le feu **Réduire Solarguide ?** et le coût par commande selon l’origine.
 3. **Tâches** : par mois, cocher, cliquer pour modifier (texte, qui, note) ou **Ajouter une tâche**. En haut, filtrer par personne ou afficher **Ouvertes seulement**. Les tâches de Chris et Loris figurent aussi dans leurs **Tâches** ; les cocher là les coche aussi dans le plan.
 4. **Canaux et budget** : définir l’état de chaque canal et saisir les coûts publicitaires par mois. Solarguide se calcule à partir des leads, seul Chris libère la réserve.
-5. L’origine d’une demande figure dans le lead sous **Origine**. Dimension Work la reconnaît seul, tu peux la modifier.
+5. L’origine d’une demande figure dans le lead sous **Origine**. Halora Work la reconnaît seul, tu peux la modifier.
 
 ## Automatique {#automatisch}
 
-- Toutes les heures, Dimension Work récupère les chiffres du calculateur de halora.ch (35 derniers jours, un nouvel envoi écrase). Tant que le site ne les fournit pas, la carte reste vide.
+- Toutes les heures, Halora Work récupère les chiffres du calculateur de halora.ch (35 derniers jours, un nouvel envoi écrase). Tant que le site ne les fournit pas, la carte reste vide.
 - Google Ads envoie chaque matin à 05:00 les coûts des 7 derniers jours (script dans le compte Google Ads) ; un nouvel envoi écrase.
 - Chaque demande garde l'ID de clic et les données utm du site, et ses étapes avec date : demande, visite, offre, commande ou perdue.
-- Solarguide coûte CHF 85 par lead : Dimension Work calcule les coûts d'après le nombre de leads.
+- Solarguide coûte CHF 85 par lead : Halora Work calcule les coûts d'après le nombre de leads.
 - Google récupère les commandes avec clic Google et marge via une adresse protégée (conversions de clics), sans noms.
 - Les nouveaux leads reçoivent leur campagne dans la base de données : code, salon le même jour, réponse à un e-mail dans les 60 jours ou source.
 - Ouvertures et clics sont comptés, sans adresse IP.
@@ -112,7 +112,7 @@ Planifier campagnes et salons, écrire de façon ciblée aux clients (lettre en 
 
 ## Règles {#regeln}
 
-- Dimension Work n'active rien dans Google et n'y modifie aucun budget.
+- Halora Work n'active rien dans Google et n'y modifie aucun budget.
 - Ne jamais doubler un budget publicitaire en une fois ; chaque changement demande un motif.
 - Newsletter seulement aux clients ou avec accord, chaque e-mail avec lien de désinscription.
 - Les posts ne partent qu’après validation par l’administration (Halora : Loris ou Chris, Andreas ses propres publications LinkedIn).

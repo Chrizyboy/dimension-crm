@@ -19,9 +19,9 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 ### Saisir un nouveau cas
 
 1. **Nouveau cas**, choisir la source sous **Provenance ?** (appel, mail …).
-2. Choisir client et installation. Dimension Work indique tout de suite si une **Garantie** court encore.
+2. Choisir client et installation. Halora Work indique tout de suite si une **Garantie** court encore.
 3. Fixer **Gravité ?** (par exemple « Installation à l’arrêt »), puis **Composant**, **Code d’erreur**, **Sur place**, **Accès** et photos.
-4. **Enregistrer**. Numéro (S001 …), priorité, délai de réaction et liste de contrôle sont fixés par Dimension Work. Le cas va d’abord à Andy pour attribution.
+4. **Enregistrer**. Numéro (S001 …), priorité, délai de réaction et liste de contrôle sont fixés par Halora Work. Le cas va d’abord à Andy pour attribution.
 
 ### Attribuer un cas
 
@@ -46,11 +46,11 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 
 1. Après l’intervention, le rapport figure sous **Rapports et facturation**.
 2. Payant ? **Créer la facture** crée un brouillon dans [Factures](kapitel:invoices).
-3. Mettre le cas sur **Terminé**. Si le client revient : **Rouvrir**.
+3. **Terminé** et indiquer ce qui a été fait (va dans l’historique). Les points ouverts de la liste de contrôle et une intervention encore à venir sont signalés. Si le client revient : **Rouvrir**.
 
 ### Traiter une annonce du site web
 
-1. Filtre rapide **Site web**. Dimension Work a cherché client et installation via numéro de projet, adresse, mail ou téléphone.
+1. Filtre rapide **Site web**. Halora Work a cherché client et installation via numéro de projet, adresse, mail ou téléphone.
 2. Pas trouvé : filtre **Sans client**, ouvrir le cas et choisir le client ou **Créer comme nouveau client**.
 
 ### Gérer les installations
@@ -70,7 +70,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 ## Automatique {#automatisch}
 
 - Chaque nouveau cas, aussi du site ou d’un mail, va d’abord à Andy (en cas d’absence au remplaçant). Il reçoit une cloche.
-- Dimension Work complète projet, lieu, priorité, délai de réaction, liste de contrôle et garantie à l’enregistrement.
+- Halora Work complète projet, lieu, priorité, délai de réaction, liste de contrôle et garantie à l’enregistrement.
 - Les annonces du formulaire de panne du site deviennent des cas ; le client reçoit une confirmation via la [Boîte d’envoi](kapitel:outbox), les responsables une notification.
 - Un cas peut naître directement d’un mail dans la [Boîte de réception](kapitel:inbox).
 - Les installations sont créées avec la mise en service dans le [Projet](kapitel:projects).
@@ -94,7 +94,8 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 ## Nouveautés {#neu}
 
 - 01.01.2027 : Sous **Choisir le collaborateur**, **Attribuer à** et **Responsable**, seules les personnes qui peuvent ouvrir l’après-vente apparaissent. S’il manque quelqu’un, activer d’abord le domaine après-vente sous Paramètres › Personnes.
-- 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 01.01.2027 : **Terminé** demande ce qui a été fait et signale les points ouverts de la liste de contrôle et une intervention encore à venir. Une intervention antérieure à l’entrée du cas est refusée ; l’historique indique les noms de l’équipe. **Planifier** avertit si la date est dans le passé ; avant la réception du cas, la base de données la refuse.
+- 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la liste des cas avec les colonnes N°, Client, Sujet, Catégorie, Priorité, Responsable, Rendez-vous, État. Filtrer par état, catégorie et personne (en haut à droite **Toutes les personnes**). Les installations s’ouvrent depuis le cas ou Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.
 - 27.11.2026: « Service & garantie » s’appelle de nouveau **Après-vente**, sous Réalisation, comme dans l’ancien CRM.
