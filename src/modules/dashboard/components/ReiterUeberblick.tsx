@@ -296,14 +296,14 @@ function Firmen(p: ReiterProps) {
   return (
     <Karte>
       <KarteKopf>
-        <KarteTitel>{t('kz.firmen.titel')}</KarteTitel>
+        <KarteTitel>{halora ? t('kz.spalte.muri') : t('kz.firmen.titel')}</KarteTitel>
       </KarteKopf>
-      <Tabelle aria-label={t('kz.firmen.titel')}>
+      <Tabelle aria-label={halora ? t('kz.spalte.muri') : t('kz.firmen.titel')}>
         <TabelleKopf>
           <tr>
             <Kopfzelle />
             <Kopfzelle zahl>{t('kz.spalte.muri')}</Kopfzelle>
-            <Kopfzelle zahl>{t('kz.spalte.bulle')}</Kopfzelle>
+            {!halora && <Kopfzelle zahl>{t('kz.spalte.bulle')}</Kopfzelle>}
           </tr>
         </TabelleKopf>
         <TabelleKoerper>

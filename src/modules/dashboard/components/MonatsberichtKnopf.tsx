@@ -11,6 +11,7 @@ import { ladeFakten, ladeZusatz } from '../services/kennzahlen'
 import { monatsberichtPdf } from '../services/monatsbericht'
 import type { KennzahlenEinstellungen } from '../types'
 import { druckFirma } from '@/services/druckFirma'
+import { useMandat } from '@/stores/mandat'
 
 /** Zeilen eines Zeitraums (Grund und Zusatz), für den Bericht ohne Zwischenspeicher. */
 async function zeilen(von: string, bis: string) {
@@ -49,7 +50,7 @@ export function MonatsberichtKnopf({
       const bytes = await monatsberichtPdf(liste, {
         titel: t('kz.bericht.titel', { monat: monatText }),
         untertitel: t(
-          druckFirma().name === druckFirma('halora').name ? 'kz.bericht.untertitelHalora' : 'kz.bericht.untertitel',
+          useMandat.getState().aktiv === 'halora' ? 'kz.bericht.untertitelHalora' : 'kz.bericht.untertitel',
           {
             firma: druckFirma().name,
           },

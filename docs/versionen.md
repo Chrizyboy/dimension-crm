@@ -9,7 +9,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 ## 1.3.60
 
 - Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG.
-- Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
+- Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen-Übersicht). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
 
 ## 1.3.58
 

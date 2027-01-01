@@ -262,7 +262,12 @@ export function NewsletterEditor({
                   }}
                   optionen={[
                     { wert: ALLE, text: t(`marketing.filter.${k}Alle`) },
-                    ...(k === 'sprache' ? ['de', 'fr'] : halora ? ['muri'] : ['muri', 'bulle']).map((w) => ({
+                    ...(k === 'sprache'
+                      ? ['de', 'fr']
+                      : halora && segment.standort !== 'bulle'
+                        ? ['muri']
+                        : ['muri', 'bulle']
+                    ).map((w) => ({
                       wert: w,
                       text: t(`marketing.${k}.${w}`),
                     })),

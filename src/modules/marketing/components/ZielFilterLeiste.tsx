@@ -84,7 +84,7 @@ export function ZielFilterLeiste({
       >
         <div className="flex flex-wrap items-center gap-2">
           {wahl('sprache', ['de', 'fr'], 'marketing.sprache')}
-          {!halora && wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
+          {(!halora || filter.standort === 'bulle') && wahl('standort', ['muri', 'bulle'], 'marketing.standort')}
           {wahl('kontakt', ['mail', 'post'], 'marketing.kontaktweg')}
           {wahl('anlage', ['ohne_batterie', 'ohne_wallbox', 'ohne_waermepumpe', 'alt', 'oel_gas'], 'marketing.anlage')}
           <label className="flex items-center gap-2 text-sm">
