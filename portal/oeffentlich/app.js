@@ -236,7 +236,11 @@ function zeichneReiter(seite) {
           ? h(
               'b',
               { klasse: 'neu-punkt' },
-              h('span', { klasse: 'nur-vorlesen' }, fuelle(ctx.t.neuesZeichen, { n: neu })),
+              h(
+                'span',
+                { klasse: 'nur-vorlesen' },
+                fuelle(Number(neu) > 1 ? ctx.t.neuesZeichenMehr : ctx.t.neuesZeichen, { n: neu }),
+              ),
             )
           : null,
       ),

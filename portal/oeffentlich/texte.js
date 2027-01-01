@@ -228,6 +228,7 @@ const DE = {
   fuss: { impressum: 'Impressum', datenschutz: 'Datenschutz', neuesFenster: '(öffnet in einem neuen Fenster)' },
   anreden: { Herr: 'Herr', Frau: 'Frau', Familie: 'Familie' },
   neuesZeichen: '{n} neue Antwort',
+  neuesZeichenMehr: '{n} neue Antworten',
   stoerung: {
     titel: 'Mein Halora ist gerade nicht erreichbar',
     text: 'Ihre Angaben sind sicher. Sie müssen sich nicht neu anmelden. Ist es dringend, rufen Sie uns bitte an.',
@@ -451,6 +452,7 @@ const FR = {
   },
   anreden: { Herr: 'Monsieur', Frau: 'Madame', Familie: 'Famille' },
   neuesZeichen: '{n} nouvelle réponse',
+  neuesZeichenMehr: '{n} nouvelles réponses',
   stoerung: {
     titel: 'Mein Halora est momentanément inaccessible',
     text: 'Vos données sont en sécurité. Vous n’avez pas besoin de vous reconnecter. En cas d’urgence, appelez-nous.',
