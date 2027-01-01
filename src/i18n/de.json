@@ -3850,7 +3850,9 @@
       "portal_einladung": "Einladung ins Kundenportal",
       "portal_antwort": "Antwort im Kundenportal",
       "wartung_angebot": "Wartungsangebot",
-      "empfehlung_dank": "Dank für die Empfehlung"
+      "empfehlung_dank": "Dank für die Empfehlung",
+      "bewertung": "Bitte um Bewertung",
+      "ausschreibung": "Ausschreibung"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
