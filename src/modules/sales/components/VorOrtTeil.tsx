@@ -10,6 +10,7 @@ import {
   fotoPflicht,
   gilt,
   vorOrtOrdner,
+  vorOrtTeilAnker,
   type VorOrtDaten,
   type VorOrtFoto,
   type VorOrtTeil as Teil,
@@ -76,7 +77,8 @@ export function VorOrtTeil({
   }
 
   return (
-    <Karte>
+    // scroll-mt: die feste Kopfzeile verdeckt sonst den Titel nach dem Sprung aus der Foto-Übersicht.
+    <Karte id={vorOrtTeilAnker(teil.schluessel)} className="scroll-mt-24">
       <KarteKopf>
         <KarteTitel>{teil.text[sprache]}</KarteTitel>
       </KarteKopf>

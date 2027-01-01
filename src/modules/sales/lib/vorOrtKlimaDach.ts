@@ -1,5 +1,5 @@
 import type { VorOrtTeil } from './vorOrt'
-import { DACHFLAECHEN, DACHZUSTAND, FLAECHE, JA_NEIN_UNKLAR, MATERIAL, o, t } from './vorOrtBausteine'
+import { DACHFLAECHEN, DACHZUSTAND, FLAECHE, FOTO_VERTEILUNG, JA_NEIN_UNKLAR, MATERIAL, o, t } from './vorOrtBausteine'
 
 /** Checkliste Klima (Vor-Ort-Termin). */
 export const KLIMA: VorOrtTeil = {
@@ -50,6 +50,8 @@ export const KLIMA: VorOrtTeil = {
       privat: true,
     },
     { schluessel: 'fassade', text: t('Fassade beim Aussengerät', 'Façade à l’unité extérieure') },
+    // Eine Klimaanlage braucht eine eigene Sicherung: ob Platz ist, sieht man nur an der Verteilung.
+    FOTO_VERTEILUNG,
   ],
 }
 

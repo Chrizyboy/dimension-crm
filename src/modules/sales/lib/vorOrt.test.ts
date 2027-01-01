@@ -97,9 +97,27 @@ describe('Checkliste denkt mit', () => {
     expect(offen.find((p) => p.schluessel === 'verteilung')).toEqual({
       schluessel: 'verteilung',
       art: 'ohne_foto',
-      text: 'Verteilung: Verschlossen',
+      text: 'Elektroverteilung (Sicherungskasten): Verschlossen',
     })
     expect(offen.some((p) => p.art === 'abklaeren' && p.schluessel === 'sicherung')).toBe(true)
+  })
+})
+
+describe('Fotos je Bereich', () => {
+  const fotosVon = (bereiche: string[]) =>
+    vorOrtPunkte({ werte: { fotofreigabe: 'ja' } }, bereiche, [], E)
+      .filter((p) => p.art === 'foto')
+      .map((p) => `${p.teil}:${p.schluessel}`)
+
+  it('Elektroverteilung bei Solar, Wärmepumpe und Klima, aber nur einmal', () => {
+    expect(fotosVon(['klima'])).toContain('klima:verteilung')
+    expect(fotosVon(['waermepumpe'])).toContain('waermepumpe:verteilung')
+    expect(fotosVon(['pv', 'waermepumpe', 'klima']).filter((f) => f.endsWith(':verteilung'))).toEqual(['pv:verteilung'])
+  })
+
+  it('Dachstuhl bei Solar, Warmwasserspeicher und Zähler bei der Wärmepumpe', () => {
+    expect(fotosVon(['pv'])).toContain('pv:dachstuhl')
+    expect(fotosVon(['waermepumpe'])).toEqual(expect.arrayContaining(['waermepumpe:boiler', 'waermepumpe:zaehler']))
   })
 })
 

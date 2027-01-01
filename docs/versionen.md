@@ -10,6 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Vor Ort am Handy: Der Foto-Knopf dreht nicht mehr endlos, wenn man die Kamera abbricht.
 - Fotos lassen sich auch aus der Mediathek wählen, die Rechnung auch als PDF; das Feld «Bis wann» passt wieder in die Karte.
+- Neu oben: «Fotos: 3 von 15» mit Stand je Bereich, antippen springt hin. Dazu Fotos von Elektroverteilung (auch Klima), Dachstuhl, Warmwasserspeicher und Zähler mit Rundsteuerempfänger.
 
 ## 1.3.74
 

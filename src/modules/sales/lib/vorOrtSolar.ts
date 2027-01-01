@@ -5,6 +5,7 @@ import {
   DACHZUSTAND,
   FLAECHE,
   FOTO_VERTEILUNG,
+  FOTO_ZAEHLER,
   JA_NEIN_SPAETER,
   JA_NEIN_UNKLAR,
   MATERIAL,
@@ -123,7 +124,16 @@ export const SOLAR: VorOrtTeil = {
         'Depuis le sol, jamais sur le toit sans protection.',
       ),
     },
-    { schluessel: 'zaehler', text: t('Zähler', 'Compteur'), innen: true },
+    {
+      schluessel: 'dachstuhl',
+      text: t('Dachstuhl von innen (Sparren)', 'Charpente de l’intérieur (chevrons)'),
+      innen: true,
+      hinweis: t(
+        'Nur wenn der Estrich sicher zugänglich ist, sonst «Geht nicht».',
+        'Seulement si les combles sont accessibles sans danger, sinon « Impossible ».',
+      ),
+    },
+    FOTO_ZAEHLER,
     FOTO_VERTEILUNG,
     {
       schluessel: 'hak',

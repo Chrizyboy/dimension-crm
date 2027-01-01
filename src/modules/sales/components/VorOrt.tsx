@@ -24,6 +24,7 @@ import { tagIn } from '../lib/vorOrtAbgleich'
 import { vorOrtAufgabe } from '../services/vorOrt'
 import type { Geschaeft } from '../types'
 import { VorOrtAbschluss } from './VorOrtAbschluss'
+import { VorOrtFotoUebersicht } from './VorOrtFotoUebersicht'
 import { VorOrtNetzLeiste } from './VorOrtNetzLeiste'
 import { VorOrtTeil } from './VorOrtTeil'
 
@@ -188,6 +189,8 @@ export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, o
           </div>
         </fieldset>
       </header>
+
+      <VorOrtFotoUebersicht teile={teile.map((x) => x.teil)} punkte={punkte} sprache={sprache} />
 
       {teile.map(({ teil, vorher }) => (
         <VorOrtTeil
