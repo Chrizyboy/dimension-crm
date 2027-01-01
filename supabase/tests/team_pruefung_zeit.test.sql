@@ -2,7 +2,7 @@
 -- Nachtragen mit Grenzen, Stempeln ohne Überschneidung, Wochenblatt mit Soll der Zeiterfassung, Ausgangskorb.
 -- Ausführen: npm run db:test
 begin;
-select plan(18);
+select plan(19);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000fe1a1', 'tp-ich@test.local');
 insert into public.personen (id, kuerzel, name, email, auth_user_id, rolle, rechte, sprache, standort_id) values
@@ -27,6 +27,8 @@ select throws_ok($$ select public.zeit_speichern('{"start": "2026-12-21T00:00:00
                  'P0001', 'baustelle.zeit_zu_lang', 'Mehr als 14 Stunden am Stück');
 select throws_ok($$ select public.zeit_speichern(jsonb_build_object('start', now() + interval '2 days', 'stopp', now() + interval '2 days 4 hours', 'intern', 'buero')) $$,
                  'P0001', 'baustelle.zeit_zukunft', 'Nicht in der Zukunft');
+select throws_ok($$ select public.zeit_speichern(jsonb_build_object('start', now() - interval '2 hours', 'stopp', now() + interval '7 hours', 'intern', 'buero')) $$,
+                 'P0001', 'baustelle.zeit_zukunft', 'Auch das Ende nicht in der Zukunft');
 select throws_ok($$ select public.zeit_speichern('{"start": "2019-01-07T08:00:00+01", "stopp": "2019-01-07T12:00:00+01", "intern": "buero"}') $$,
                  'P0001', 'baustelle.zeit_vor_start', 'Nicht vor dem Start der Zeiterfassung');
 select lives_ok($$ select public.zeit_speichern('{"start": "2026-12-21T08:00:00+01", "stopp": "2026-12-21T12:00:00+01", "intern": "buero"}') $$,

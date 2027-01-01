@@ -14,7 +14,8 @@ import { supabase } from '@/services/supabase'
 import { useAusgang } from '../hooks/useAusgang'
 import { useAusgangAktionen, zeigeFehler } from '../hooks/useAusgangAktionen'
 import { useBreit } from '../hooks/useBreit'
-import { gruppiere, imOrdner, vorschau } from '../lib/anzeige'
+import { gruppiere, imOrdner, sperrendePruefung, vorschau } from '../lib/anzeige'
+import { pruefen } from '../services/ausgang'
 import { AUSGANG_ORDNER, type AusgangOrdner } from '../types'
 import { AuswahlLeiste } from './AuswahlLeiste'
 import { AusgangDetail } from './AusgangDetail'
@@ -156,12 +157,28 @@ export default function Ausgangskorb({
                   setGewaehlt(new Set())
                 }}
                 onFreigeben={(sendeAb) => {
-                  void freigebenUndSenden(
-                    auswahl.filter((e) => e.darf_freigeben).map((e) => e.id),
-                    sendeAb,
-                  ).then(() => {
+                  // Wie in der Akte: Einträge mit roter Prüfung bleiben liegen (Prüfung 1.1.2027, TEAM-11).
+                  void (async () => {
+                    const kandidaten = auswahl.filter((e) => e.darf_freigeben)
+                    const gesperrt = await Promise.all(
+                      kandidaten.map(async (e) =>
+                        sperrendePruefung(await pruefen(e.id).catch(() => []), Boolean(e.absender_person_id)),
+                      ),
+                    )
+                    const frei = kandidaten.filter((_, i) => !gesperrt[i])
+                    const liegen = kandidaten.length - frei.length
+                    if (liegen > 0)
+                      melde('warnung', {
+                        de: `${liegen} mit rotem Fehler nicht freigegeben, bitte einzeln öffnen`,
+                        fr: `${liegen} avec erreur rouge non validé(s), à ouvrir un par un`,
+                      })
+                    if (frei.length > 0)
+                      await freigebenUndSenden(
+                        frei.map((e) => e.id),
+                        sendeAb,
+                      )
                     setGewaehlt(new Set())
-                  })
+                  })()
                 }}
                 onVerwerfen={(grund) => {
                   void verwerfenMehrere(

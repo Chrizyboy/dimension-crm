@@ -10,7 +10,7 @@ import { ausgangJetztSenden } from '@/services/integrationen'
 import { melde } from '@/services/meldungen'
 import { useAusgangAkte } from '../hooks/useAusgang'
 import { useAusgangAktionen } from '../hooks/useAusgangAktionen'
-import { alsText, STATUS_TON, zeitpunkt } from '../lib/anzeige'
+import { alsText, sperrendePruefung, STATUS_TON, zeitpunkt } from '../lib/anzeige'
 import { aenderungSchema, type AusgangAenderung } from '../schema'
 import { absenderIch, aendern, alsGesendet, verwerfen, zurueckAn, zurueckholen } from '../services/ausgang'
 import type { AusgangEintrag } from '../types'
@@ -78,9 +78,7 @@ export function AusgangDetail({
 
   // Eine rote Prüfung sperrt die Freigabe (vorher ging sie trotzdem durch und landete in «Fehler», TEAM-11).
   // Ohne Absender geht die Mail aus dem Outlook der freigebenden Person; «Outlook fehlt» ist dann kein Grund zu sperren.
-  const rot = akte.pruefungen.find(
-    (p) => p.stufe === 'fehler' && !(p.code === 'outlook_fehlt' && !e.absender_person_id),
-  )
+  const rot = sperrendePruefung(akte.pruefungen, Boolean(e.absender_person_id))
   const sperre = rot ? t(`ausgang.pruefung.${rot.code}`, { wert: typeof rot.wert === 'string' ? rot.wert : '' }) : null
 
   useTaste(

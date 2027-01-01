@@ -50,7 +50,11 @@ export function ZeitDialog({
   })
   // Uhrzeit beim Öffnen reicht für «nicht in der Zukunft»; die Datenbank prüft beim Speichern genau.
   const [uhrJetzt] = useState(() => zuerich(new Date()).zeit)
-  const startGeaendert = !zeit || zuerich(zeit.start).datum !== w.tag || zuerich(zeit.start).zeit !== w.von
+  const startGeaendert =
+    !zeit ||
+    zuerich(zeit.start).datum !== w.tag ||
+    zuerich(zeit.start).zeit !== w.von ||
+    (zeit.stopp ? zuerich(zeit.stopp).zeit : '') !== w.bis
   const pruefung = zeitSchemaFuer(jetzt, startGeaendert ? uhrJetzt : null).safeParse(w)
   const fehler = pruefung.success
     ? {}

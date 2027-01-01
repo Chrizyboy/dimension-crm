@@ -13930,7 +13930,8 @@
       "zukunft": "Der Tag liegt in der Zukunft.",
       "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
       "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
-      "startZukunft": "Der Beginn liegt in der Zukunft."
+      "startZukunft": "Der Beginn liegt in der Zukunft.",
+      "endeZukunft": "Das Ende liegt in der Zukunft."
     },
     "einstellungen": {
       "leitung": "Zeit-Leitung",

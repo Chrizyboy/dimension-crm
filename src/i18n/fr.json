@@ -13930,7 +13930,8 @@
       "zukunft": "Le jour est dans le futur.",
       "pauseZuLang": "La pause est aussi longue que le temps de travail ou plus.",
       "zuLang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
-      "startZukunft": "Le début est dans le futur."
+      "startZukunft": "Le début est dans le futur.",
+      "endeZukunft": "La fin est dans le futur."
     },
     "einstellungen": {
       "leitung": "Direction du temps",

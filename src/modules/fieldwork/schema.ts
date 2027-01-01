@@ -8,7 +8,7 @@ const minuten = (uhr: string) => Number(uhr.slice(0, 2)) * 60 + Number(uhr.slice
 
 /**
  * Zeit von Hand: wie `zeit_speichern` in der Datenbank (Prüfung 1.1.2027): Pause kürzer als die Zeit, höchstens
- * 14 Stunden, nicht in der Zukunft (nur wenn der Start neu ist oder geändert wurde; `jetzt` in Schweizer Zeit).
+ * 14 Stunden, nicht in der Zukunft (nur wenn die Zeit neu ist oder geändert wurde; `jetzt` in Schweizer Zeit).
  */
 export const zeitSchemaFuer = (jetzt: { datum: string; zeit: string } | null) =>
   z
@@ -27,6 +27,7 @@ export const zeitSchemaFuer = (jetzt: { datum: string; zeit: string } | null) =>
       else if (dauer - w.pause_min > 14 * 60)
         ctx.addIssue({ code: 'custom', message: 'baustelle.pruefung.zuLang', path: ['stopp'] })
       // 10 Minuten Spielraum wie in der Datenbank.
-      if (jetzt && (w.datum > jetzt.datum || (w.datum === jetzt.datum && minuten(w.start) > minuten(jetzt.zeit) + 10)))
+      // Beginn oder Ende (TEAM-03: ein Ende in der Zukunft zählte mit der nächsten gestempelten Zeit doppelt).
+      if (jetzt && (w.datum > jetzt.datum || (w.datum === jetzt.datum && minuten(w.stopp) > minuten(jetzt.zeit) + 10)))
         ctx.addIssue({ code: 'custom', message: 'baustelle.pruefung.zukunft', path: ['start'] })
     })

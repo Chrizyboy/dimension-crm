@@ -11,11 +11,14 @@ language plpgsql security definer set search_path = '' as $$
 declare
   v_email text;
 begin
-  if new.kanal = 'mail' and nullif(trim(coalesce(new.cc, '')), '') is not null
+  -- Nur neue oder geänderte Kopie-Adressen, damit ältere Einträge weiter bearbeitet werden können.
+  if new.kanal = 'mail' and (tg_op = 'INSERT' or new.cc is distinct from old.cc)
+     and nullif(trim(coalesce(new.cc, '')), '') is not null
      and trim(new.cc) !~ '^[^@\s]+@[^@\s]+\.[^@\s]+(\s*[,;]\s*[^@\s]+@[^@\s]+\.[^@\s]+)*$' then
     raise exception using errcode = 'P0001', message = 'ausgang.adresse_ungueltig';
   end if;
-  if tg_op = 'INSERT' and new.art = 'tagesuebersicht' and auth.uid() is not null then
+  if new.art = 'tagesuebersicht' and auth.uid() is not null
+     and (tg_op = 'INSERT' or new.an is distinct from old.an or new.cc is distinct from old.cc) then
     select lower(trim(p.email)) into v_email from public.personen p where p.id = intern.meine_person_id();
     if v_email is null or lower(trim(new.an)) <> v_email or nullif(trim(coalesce(new.cc, '')), '') is not null then
       raise exception using errcode = 'P0001', message = 'ausgang.nur_an_mich';

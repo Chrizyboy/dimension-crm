@@ -157,11 +157,14 @@ returns uuid
 language plpgsql security invoker set search_path = '' as $$
 declare
   v_id uuid := coalesce(nullif(p ->> 'id', '')::uuid, gen_random_uuid());
-  v_person uuid := coalesce(nullif(p ->> 'person_id', '')::uuid, intern.meine_person_id());
+  v_person uuid := coalesce(nullif(p ->> 'person_id', '')::uuid,
+                            (select z.person_id from public.zeiten z where z.id = coalesce(nullif(p ->> 'id', '')::uuid, gen_random_uuid())),
+                            intern.meine_person_id());
   v_start timestamptz := (p ->> 'start')::timestamptz;
   v_stopp timestamptz := nullif(p ->> 'stopp', '')::timestamptz;
   v_pause int := coalesce(nullif(p ->> 'pause_min', '')::int, 0);
   v_alt timestamptz := (select z.start from public.zeiten z where z.id = v_id);
+  v_alt_stopp timestamptz := (select z.stopp from public.zeiten z where z.id = v_id);
   v_ab date := coalesce((intern.zeit_cfg() ->> 'aktiv_seit')::date, '2026-01-01');
 begin
   if v_start is null then raise exception using errcode = 'P0001', message = 'baustelle.zeit_start_fehlt'; end if;
@@ -172,6 +175,10 @@ begin
   end if;
   if v_stopp is not null and v_stopp - v_start - v_pause * interval '1 minute' > interval '14 hours' then
     raise exception using errcode = 'P0001', message = 'baustelle.zeit_zu_lang';
+  end if;
+  -- Auch das Ende nicht in der Zukunft, sonst zählt eine danach gestempelte Zeit doppelt (TEAM-03).
+  if v_stopp is distinct from v_alt_stopp and v_stopp > now() + interval '10 minutes' then
+    raise exception using errcode = 'P0001', message = 'baustelle.zeit_zukunft';
   end if;
   if v_start is distinct from v_alt then
     if v_start > now() + interval '10 minutes' then raise exception using errcode = 'P0001', message = 'baustelle.zeit_zukunft'; end if;
@@ -184,7 +191,8 @@ begin
                 -- Kurze Reste (1 Min.) aus verspäteten Handy-Aufträgen sperren das Korrigieren nicht.
                 and not (z.stopp is not null and z.stopp - z.start <= interval '1 minute')
                 and z.start < coalesce(v_stopp, now()) - interval '1 minute'
-                and coalesce(z.stopp, now()) > v_start + interval '1 minute') then
+                -- Vergessene laufende Zeit zählt wie in zeit_tage höchstens 14 Stunden.
+                and coalesce(z.stopp, least(now(), z.start + interval '14 hours')) > v_start + interval '1 minute') then
     raise exception using errcode = 'P0001', message = 'baustelle.zeit_ueberschneidung';
   end if;
   insert into public.zeiten as z (id, person_id, start, stopp, pause_min, art, projekt_id, service_fall_id, intern, rapport_id, notiz)

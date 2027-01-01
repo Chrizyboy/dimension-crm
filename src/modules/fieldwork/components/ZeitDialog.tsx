@@ -46,8 +46,9 @@ export function ZeitDialog({ zeit, onSchliessen }: { zeit: Zeit | null; onSchlie
   const [wahl, setWahl] = useState(bisher ? zielWert(bisher) : '')
   const ziel = zielAusWert(wahl)
 
-  // Zukunft nur prüfen, wenn der Start neu ist oder geändert wurde (wie zeit_speichern).
-  const startGeaendert = !s || s.datum !== datum || s.zeit !== start
+  // Zukunft nur prüfen, wenn die Zeit neu ist oder Beginn/Ende geändert wurden (wie zeit_speichern).
+  const startGeaendert =
+    !s || s.datum !== datum || s.zeit !== start || (zeit?.stopp ? zuerich(zeit.stopp).zeit : '') !== stopp
   const pruefung = zeitSchemaFuer(startGeaendert ? jetzt : null).safeParse({
     datum,
     start,
