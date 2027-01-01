@@ -78,8 +78,12 @@ export function variantenBilder(liste) {
   return verteile(
     liste.map((x, i) => {
       const m = merk[i]
-      // Eine andere Anlage (Wärmepumpe, Dach): das Bild ihres Themas.
-      if (!m) return [bildZu(x.titel, x.text).gross, HAUS]
+      // Eine andere Anlage (Wärmepumpe, Klima, Dach): das Bild ihrer Bauart, danach ihr Zubehör und die
+      // neutralen Bilder des Gewerks, damit auch hier jede Variante ihr eigenes Bild hat.
+      if (!m) {
+        const b = bildZu(x.titel, x.text)
+        return [b.gross, ...b.wuensche, HAUS]
+      }
       return [hausBild(m), hausBild({ ...m, gross: !m.gross }), themenBild('solar', true), themenBild('wartung', true)]
     }),
   )

@@ -22,7 +22,14 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
   Speicher in ein bis drei Modulen. In einer Liste steht kein Bild zweimal (`bildWahl.js`: `variantenBilder`,
   `optionenBilder`). «Ohne Speicher» zählt nicht als Speicher (`bereinigt`). Beim Zusammenstellen folgt das grosse
   Hausbild der Auswahl (`hausSzene`). Die Serie ist selbst erzeugt und als «Beispielbilder» bezeichnet.
-  Wärmepumpe, Klima und Dach haben je ein Themenbild, noch keine Serie.
+  Wärmepumpe, Klima und Dach haben seit dem Abend des 01.01.2027 ebenfalls eine Serie (`bildGewerke.js`, `feinZu`):
+  Je Gewerk gibt es «Typen», die das Bild verfeinern (aussen/innen aufgestellt, Erdsonde; Wandgerät, Multi-Split,
+  Truhe, Deckenkassette; Ziegel, Flachdach), und «Zubehör» mit eigenem Bild (Warmwasser, Puffer, Rückbau, Regelung;
+  Dachfenster, Dämmung, Spengler, Gerüst). Zubehör gewinnt nur, wenn es die Hauptsache des Namens ist: «Dachfenster»
+  zeigt das Dachfenster, «Neue Ziegel mit Dachfenstern» bei gleichnamigen Varianten erst das neue Dach. Sagen
+  mehrere Varianten dasselbe, kommen neutrale Bilder des Gewerks, keines behauptet eine Bauart. Alle Themenbilder
+  unter `bild/thema/` sind selbst erzeugt; die sieben älteren allgemeinen Bilder unklarer Herkunft sind ersetzt.
+  Fotos von Herstellern liegen nur unter `bild/produkt/` (mit Chris' Ja vom 01.01.2027).
 - **Aus der unabhängigen Prüfung vom 01.01.2027:** Der Werklohn steht am Werkvertrag selbst in der Sicht
   (`werklohn_rappen`), damit er vor der Unterschrift da ist, auch ohne Projekt. `intern.portal_zustaendig` nimmt bei
   der Anfrage zuerst die zugeteilte Person (`tour_person_id`). Läge die zugesagte Antwort auf einen

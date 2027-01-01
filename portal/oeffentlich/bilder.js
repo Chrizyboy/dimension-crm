@@ -4,6 +4,7 @@
 // daneben sagt alles.
 
 import { h, zeichen } from './bausteine.js'
+import { feinZu } from './bildGewerke.js'
 
 /** Art aus dem Namen einer Position oder Komponente (DE und FR). Die Reihenfolge entscheidet bei mehreren Treffern. */
 const ARTEN = [
@@ -14,8 +15,8 @@ const ARTEN = [
   ['ladestation', /ladestation|wallbox|borne|charger|wattpilot|elektroauto|voiture/i],
   ['speicher', /speicher|batter|stockage|luna|sigenstor|reserva/i],
   ['wechselrichter', /wechselrichter|onduleur|inverter|sun2000|gen24|symo|primo/i],
-  ['waermepumpe', /w(ä|ae)rmepumpe|pompe à chaleur|heizung|chauffage/i],
-  ['klima', /klima|climatis/i],
+  ['waermepumpe', /w(ä|ae)rmepumpe|pompe à chaleur|heizung|chauffage|luft.?wasser|sole.?wasser|air.?eau/i],
+  ['klima', /klima|climatis|split|truhenger(ä|ae)t|deckenkassette/i],
   ['wartung', /wartung|entretien|maintenance/i],
   ['solar', /modul|panneau|pv|solar|photovolta/i],
   ['dach', /dach|toit|spengler|ferblant/i],
@@ -42,8 +43,8 @@ const THEMA = {
   speicher: 'speicher',
   ladestation: 'laden',
   waermepumpe: 'waermepumpe',
-  klima: 'klima',
-  dach: 'dach',
+  klima: 'klima-wand',
+  dach: 'dach-ziegel',
   wartung: 'module',
   notstrom: 'notstrom',
   lastmanagement: 'lastmanagement',
@@ -66,38 +67,46 @@ const WASSER =
  * @param {string} text
  * @returns {string}
  */
-export const bereinigt = (text) =>
-  String(text ?? '')
-    .replace(
-      /(^|[^\p{L}])(ohne|kein\p{L}*|sans|pas d[e'’])(?=[^\p{L}])[^,.;:()]*?(?=[,.;:()]|[^\p{L}](mit|aber|avec|mais)[^\p{L}]|$)/giu,
-      '$1',
-    )
-    .replace(WASSER, ' ')
+export const bereinigt = (text) => ohneNein(text).replace(WASSER, ' ')
+
+/** Nur das Verneinte gestrichen; die Worte für Wärmespeicher bleiben (sie haben bei der Wärmepumpe ihr eigenes Bild). */
+const ohneNein = (text) =>
+  String(text ?? '').replace(
+    /(^|[^\p{L}])(ohne|kein\p{L}*|sans|pas d[e'’])(?=[^\p{L}])[^,.;:()]*?(?=[,.;:()]|[^\p{L}](mit|aber|avec|mais)[^\p{L}]|$)/giu,
+    '$1',
+  )
+
+const themaDatei = (thema, gross) => `/bild/thema/${thema}${gross ? '' : '-k'}.webp`
 
 /** Themenbild einer Art (`solar`, `speicher`, `notstrom` …), klein oder mit `gross` in voller Breite; sonst nichts. */
-export const themenBild = (art, gross = false) =>
-  THEMA[art] ? `/bild/thema/${THEMA[art]}${gross ? '' : '-k'}.webp` : null
+export const themenBild = (art, gross = false) => (THEMA[art] ? themaDatei(THEMA[art], gross) : null)
 
 /**
  * Welches Bild zu einem Namen passt.
  * @param {...(string | null | undefined)} worte Name, Art, Hersteller, Modell: was die Daten hergeben
- * @returns {{ art: string | null, datei: string | null, gross: string | null, quelle: string | null, zeichen: string }}
+ * @returns {{ art: string | null, datei: string | null, gross: string | null, quelle: string | null, zeichen: string, wuensche: string[] }}
+ *   `wuensche`: bei Wärmepumpe, Klima und Dach die grossen Bilder, die der Reihe nach passen
  */
 export function bildZu(...worte) {
-  const text = bereinigt(worte.filter(Boolean).join(' '))
-  const art = finde(ARTEN, text)
+  const klar = ohneNein(worte.filter(Boolean).join(' '))
+  const text = klar.replace(WASSER, ' ')
+  const haupt = finde(ARTEN, text)
   const marke = finde(HERSTELLER, text)
-  if (art && marke && PRODUKTE.has(`${marke}-${art}`)) {
-    const datei = `/bild/produkt/${marke}-${art}.webp`
-    return { art, datei, gross: datei, quelle: NAME[marke], zeichen: '' }
+  if (haupt && marke && PRODUKTE.has(`${marke}-${haupt}`)) {
+    const datei = `/bild/produkt/${marke}-${haupt}.webp`
+    return { art: haupt, datei, gross: datei, quelle: NAME[marke], zeichen: '', wuensche: [] }
   }
-  const thema = art ? THEMA[art] : null
+  // Wärmepumpe, Klima, Dach: das Bild der Bauart oder des Zubehörs, auch für «Warmwasserspeicher» allein.
+  const fein = feinZu(klar, haupt)
+  const art = haupt ?? fein?.art ?? null
+  const thema = fein?.thema ?? (art ? THEMA[art] : null)
   return {
     art,
-    datei: thema ? `/bild/thema/${thema}-k.webp` : null,
-    gross: thema ? `/bild/thema/${thema}.webp` : null,
+    datei: thema ? themaDatei(thema, false) : null,
+    gross: thema ? themaDatei(thema, true) : null,
     quelle: null,
     zeichen: (art && ZEICHEN[art]) || 'haus',
+    wuensche: (fein?.wuensche ?? []).map((name) => themaDatei(name, true)),
   }
 }
 

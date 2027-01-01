@@ -149,6 +149,77 @@ export function lebenTests() {
       })
     }
 
+    // Wärmepumpe, Klima, Dach: jede Variante mit dem Bild ihrer Bauart, jede Option mit ihrem eigenen Bild.
+    for (const [gewerk, varianten, optionen] of [
+      ['wp', ['wp-aussen', 'wp-innen', 'wp-erdsonde'], ['warmwasser', 'puffer', 'rueckbau', 'regelung']],
+      ['klima', ['klima-wand', 'klima-multi', 'klima-truhe'], ['klima-wand', 'klima-truhe', 'klima-kassette']],
+      [
+        'dach',
+        ['dach-ziegel', 'dach-daemmung', 'dach-fenster'],
+        ['dach-fenster', 'dach-daemmung', 'dach-spengler', 'dach-geruest'],
+      ],
+    ] as const) {
+      test(`Offerte als «${gewerk}»: Varianten und Optionen je mit eigenem Bild, am Handy und am PC`, async ({
+        page,
+      }) => {
+        await fetch(`${ATTRAPPE}/offerte`)
+        await fetch(`${ATTRAPPE}/varianten`)
+        await fetch(`${ATTRAPPE}/gewerk-${gewerk}`)
+        await anmelden(page)
+        for (const viewport of [
+          { width: 390, height: 844 },
+          { width: 1440, height: 900 },
+        ]) {
+          await page.setViewportSize(viewport)
+          await page.goto('/#unterlagen')
+          await expect(page.locator('.variante.bild-oben')).toHaveCount(3)
+          expect(await bildAdressen(page, '.variante .variante-bild img')).toEqual(
+            varianten.map((name) => `/bild/thema/${name}.webp`),
+          )
+          // Kein Hausbild: der Satz «dasselbe Haus» steht nur bei der Solaranlage.
+          await expect(page.locator('.varianten-karte .bild-quelle')).toHaveCount(0)
+          // Jedes Bild ist wirklich geladen.
+          expect(
+            await page.evaluate<boolean>(
+              "[...document.querySelectorAll('.variante .variante-bild img')].every((b) => b.complete && b.naturalWidth > 0)",
+            ),
+          ).toBe(true)
+          expect(await ohneQuerRollen(page)).toBe(true)
+        }
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+
+        // Variante A wählen, dann zusammenstellen: die Optionen dieses Gewerks mit ihren Bildern.
+        await page.locator('.variante').first().getByRole('button', { name: 'Variante A wählen' }).click()
+        await page.goto('/#offerte')
+        await expect(page.locator('.baustein.mit-bild').first()).toBeVisible()
+        const kacheln = await bildAdressen(page, '.baustein.mit-bild .bild-kachel img')
+        expect(kacheln).toEqual(optionen.map((name) => `/bild/thema/${name}-k.webp`))
+        // Oben das Bild des Gewerks, nicht das Solarhaus.
+        await expect(page.locator('.bild-flaeche.szene')).toHaveCount(0)
+        await expect(page.locator('.karte.mit-bild .bild-flaeche img').first()).toHaveAttribute(
+          'src',
+          /\/bild\/thema\//,
+        )
+        expect(await ohneQuerRollen(page)).toBe(true)
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      })
+    }
+
+    test('Alle Bilder der Gewerke liegen gross und klein vor', async ({ request }) => {
+      const namen = [
+        ...['waermepumpe', 'wp-aussen', 'wp-innen', 'wp-erdsonde', 'warmwasser', 'puffer', 'rueckbau', 'regelung'],
+        ...['klima-wand', 'klima-truhe', 'klima-kassette', 'klima-multi', 'klima-aussen'],
+        ...['dach-ziegel', 'dach-fenster', 'dach-daemmung', 'dach-spengler', 'dach-geruest', 'dach-flach'],
+        ...['solar', 'speicher', 'laden', 'module'],
+      ]
+      for (const name of namen)
+        for (const art of ['', '-k']) {
+          const antwort = await request.get(`/bild/thema/${name}${art}.webp`)
+          expect(antwort.status(), name + art).toBe(200)
+          expect(antwort.headers()['content-type'], name + art).toContain('image/webp')
+        }
+    })
+
     test('«Weitere Leistungen»: Auswahl als Bildkacheln, ohne das Wort «null», mit der Tastatur wählbar', async ({
       page,
     }) => {

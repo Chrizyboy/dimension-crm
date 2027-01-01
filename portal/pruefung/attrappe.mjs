@@ -12,6 +12,7 @@ import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 import { anhaengeVon, ergaenzungAktion, maengelSicht, protokollSicht } from './attrappeErgaenzung.mjs'
 import { variantenAktion, variantenAn, variantenSicht } from './attrappeVarianten.mjs'
+import { gewerkAn, gewerkSicht } from './attrappeGewerk.mjs'
 import {
   vertragAktion,
   vertragAn,
@@ -67,6 +68,8 @@ const anfang = () => ({
   maengel: null,
   // Die Offerte (und die Richtofferte) hat mehrere Varianten; `gewaehlt` ist der Buchstabe oder nichts.
   varianten: null,
+  // Die Offerte als Wärmepumpe, Klimaanlage oder Dachsanierung statt Solar (nur die Namen).
+  gewerk: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -113,21 +116,24 @@ function sicht() {
   // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
   // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
   const { vertrag, dokument } = vertragSicht(welt)
-  return variantenSicht(welt, {
-    ...grundSicht(),
-    ...wahlSicht(welt, vertrag, dokument),
-    ...terminSicht(welt),
-    ...projektSicht(welt),
-    ...anlageSicht(welt),
-    ...liveSicht(welt),
-    ...portraitSicht(welt),
-    ...protokollSicht(welt),
-    ...maengelSicht(welt),
-    ...rechnungenSicht(welt),
-    ...anfrageSicht(welt),
-    // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
-    ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
-  })
+  return gewerkSicht(
+    welt,
+    variantenSicht(welt, {
+      ...grundSicht(),
+      ...wahlSicht(welt, vertrag, dokument),
+      ...terminSicht(welt),
+      ...projektSicht(welt),
+      ...anlageSicht(welt),
+      ...liveSicht(welt),
+      ...portraitSicht(welt),
+      ...protokollSicht(welt),
+      ...maengelSicht(welt),
+      ...rechnungenSicht(welt),
+      ...anfrageSicht(welt),
+      // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
+      ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
+    }),
+  )
 }
 
 function grundSicht() {
@@ -430,6 +436,11 @@ export function starte() {
       if (req.url === '/protokoll-weg') return ((welt.protokollWeg = true), sende(200, { ok: true }))
       if (req.url === '/maengel') return ((welt.maengel = 'alle'), sende(200, { ok: true }))
       if (req.url === '/varianten') return (variantenAn(welt), sende(200, { ok: true }))
+      if (req.url.startsWith('/gewerk-'))
+        return (
+          gewerkAn(welt, { wp: 'waermepumpe', klima: 'klima', dach: 'dach' }[req.url.slice(8)]),
+          sende(200, { ok: true })
+        )
       if (req.url === '/live') return ((welt.live = 'an'), sende(200, { ok: true }))
       if (req.url === '/live-alt') return ((welt.live = 'alt'), sende(200, { ok: true }))
       if (req.url === '/portrait') return ((welt.portrait = true), sende(200, { ok: true }))
