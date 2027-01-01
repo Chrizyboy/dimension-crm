@@ -2063,7 +2063,8 @@
       "titel_offeriert": "Offre envoyée",
       "ok_rueckfrage": "Question enregistrée",
       "ok_pruefung": "Transmise pour vérification",
-      "ok_offeriert": "Offre enregistrée comme envoyée"
+      "ok_offeriert": "Offre enregistrée comme envoyée",
+      "datumZukunft": "La date d’envoi ne peut pas être dans le futur."
     },
     "akte": {
       "titel": "Offre",

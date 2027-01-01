@@ -49,6 +49,11 @@ export default function EingangStatusDialog({
       setFehler(t('fachfehler.offerte_notiz_fehlt'))
       return
     }
+    // Prüfung 1.1.2027 (Runde 4): ein Datum in der Zukunft ging durch und stand danach bis im Werkvertrag.
+    if (status === 'offeriert' && (!datum || datum > heuteIso())) {
+      setFehler(t('offerten.eingang.datumZukunft'))
+      return
+    }
     try {
       await speichern.mutateAsync(undefined)
       melde('ok', zweisprachig(`offerten.eingang.ok_${status}`))

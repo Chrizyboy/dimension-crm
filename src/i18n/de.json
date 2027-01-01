@@ -2063,7 +2063,8 @@
       "titel_offeriert": "Offerte versendet",
       "ok_rueckfrage": "Rückfrage gespeichert",
       "ok_pruefung": "Zur Prüfung weitergegeben",
-      "ok_offeriert": "Offerte als versendet erfasst"
+      "ok_offeriert": "Offerte als versendet erfasst",
+      "datumZukunft": "Das Versanddatum darf nicht in der Zukunft liegen."
     },
     "akte": {
       "titel": "Offerte",
