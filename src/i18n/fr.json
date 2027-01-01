@@ -436,7 +436,8 @@
       "gl": "Administration, voit tout",
       "keine": "seulement Ma journée, rien d’autorisé",
       "zuruecksetzen": "{{name}} : de nouveau comme le rôle",
-      "legende": "Les coches pâles viennent du rôle. La base de données protège en plus les données (droits)."
+      "legende": "Les coches pâles viennent du rôle. La base de données protège en plus les données (droits).",
+      "immer": "Visibles pour tous sans case à cocher : {{bereiche}}. Leur contenu dépend des droits (p. ex. chacun ne voit que soi-même dans la saisie du temps, sauf la direction du temps et le droit « Personnel »)."
     }
   },
   "rechte": {
@@ -3765,6 +3766,16 @@
     "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
     "unterschrift_fehlt": "Dépose d'abord ta signature.",
+    "baustelle_zeit_pause_zu_lang": "La pause est aussi longue que le temps de travail ou plus.",
+    "baustelle_zeit_zu_lang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
+    "baustelle_zeit_vor_start": "Impossible de saisir du temps avant le début de la saisie du temps.",
+    "baustelle_zeit_ueberschneidung": "Ce temps chevauche un autre temps de la même personne. Veuillez d’abord adapter l’autre.",
+    "ausgang_nur_an_mich": "Le résumé ne part qu’à ta propre adresse.",
+    "ausgang_zeit_vorbei": "Cette heure est déjà passée. Veuillez choisir une heure future.",
+    "spesen_datum_zukunft": "La date de la dépense est dans le futur.",
+    "spesen_zu_hoch": "Le montant ou les kilomètres sont irréalistes. Veuillez vérifier.",
+    "service_person_ohne_zugriff": "Cette personne ne peut pas ouvrir l'après-vente. Activez d’abord le domaine sous Paramètres › Personnes.",
+    "service_person_unbekannt": "Cette personne n'est plus active.",
     "projekt_termin_vergangen": "La date est dans le passé. Pour un ancien projet déjà construit, cocher la case, sinon choisir une date à partir d’aujourd’hui.",
     "baustelle_pruefpunkte_fehlen": "Des points de contrôle obligatoires manquent dans le protocole MES.",
     "finanzen_zahlung_negativ": "Un paiement doit être supérieur à 0. Supprimer les paiements erronés dans la liste.",
@@ -3850,7 +3861,15 @@
       "baugesuch": "Demande de permis",
       "brief": "Lettre",
       "datei": "Fichiers",
-      "newsletter_test": "Newsletter : e-mail de test"
+      "newsletter_test": "Newsletter : e-mail de test",
+      "nicht_erreicht": "SMS « Pas joint »",
+      "empfehlung_dank": "Remerciement pour la recommandation",
+      "portal_einladung": "Invitation au portail client",
+      "portal_antwort": "Réponse dans le portail client",
+      "termin_link": "Lien de rendez-vous",
+      "wartung_ankuendigung": "Annonce d’entretien",
+      "wartung_angebot": "Offre d’entretien",
+      "bewertung": "Demande d'avis"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",
@@ -4112,7 +4131,7 @@
       "speicher": "Impossible d’enregistrer l’image.",
       "unklar": "Pas de réponse : vérifie sur le réseau si la publication est parue.",
       "social_nicht_geplant": "La publication n’est pas validée.",
-      "ki_nicht_eingerichtet": "L’IA n’est pas encore configurée (clé manquante).",
+      "ki_nicht_eingerichtet": "Cette aide n’est pas encore configurée. Veuillez contacter l’administration.",
       "ki_aus": "L’IA est désactivée.",
       "ki_limit": "La limite journalière de l’IA est atteinte.",
       "ki_modell": "Aucun modèle n’est configuré pour cette fonction.",
@@ -4226,6 +4245,8 @@
       "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de {{eigeneFirma}}",
       "textMitRechnung": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
+    "ohneOutlook": "Ton Outlook n’est pas connecté : « Envoyer » dépose seulement l’e-mail dans la boîte d’envoi.",
+    "zuKonto": "Se connecter à Microsoft",
     "anrede": {
       "mitName": "Bonjour {{name}},",
       "ohneName": "Bonjour,"
@@ -6859,7 +6880,10 @@
       "datum": "Merci de choisir une date.",
       "uhrzeit": "Merci de saisir une heure comme 07:30.",
       "pause": "Pause entre 0 et 600 minutes.",
-      "stoppVorStart": "La fin doit être après le début."
+      "stoppVorStart": "La fin doit être après le début.",
+      "pauseZuLang": "La pause est aussi longue que le temps de travail, ou plus.",
+      "zuLang": "Plus de 14 heures d’affilée : vérifier et partager.",
+      "zukunft": "Le temps est dans le futur."
     },
     "senden": {
       "knopf": "Envoyer au client",
@@ -7873,7 +7897,7 @@
       "text": "D’abord photographier le justificatif : la KI remplit les champs, tu vérifies et enregistres.",
       "speichern": "Enregistrer",
       "kategorieWaehlen": "Choisir la catégorie",
-      "zweckBeispiel": "p. ex. parking rendez-vous client Fribourg",
+      "zweckBeispiel": "p. ex. parking au rendez-vous client",
       "notiz": "Note",
       "foto": "Photo",
       "datei": "Choisir un fichier",
@@ -7895,7 +7919,7 @@
       "personen": "Personnes",
       "projektHinweis": "Les coûts apparaissent dans le post-calcul.",
       "strecke": "Trajet",
-      "streckeBeispiel": "p. ex. Bulle – Romont aller-retour"
+      "streckeBeispiel": "p. ex. bureau – chantier aller-retour"
     },
     "storno": {
       "titel": "Annuler les frais",
@@ -7904,7 +7928,6 @@
     "auszahlen": {
       "titel_one": "Verser {{count}} frais",
       "titel_other": "Verser {{count}} frais",
-      "text": "Total {{betrag}} pour {{personen}} personnes. Ensuite les frais sont figés et chaque personne reçoit une notification.",
       "datum": "Versé le",
       "knopf": "Créer le versement",
       "knopfAuswahl_one": "Verser {{count}}",
@@ -7931,7 +7954,9 @@
       "laeufe": "Versements précédents",
       "keineLaeufe": "Aucun versement créé.",
       "personen_one": "{{count}} personne",
-      "personen_other": "{{count}} personnes"
+      "personen_other": "{{count}} personnes",
+      "text_one": "Total {{betrag}} pour 1 personne. Ensuite les frais sont figés et la personne reçoit une notification.",
+      "text_other": "Total {{betrag}} pour {{count}} personnes. Ensuite les frais sont figés et chaque personne reçoit une notification."
     },
     "mail": {
       "knopf_one": "{{count}} à la comptabilité",
@@ -8105,6 +8130,13 @@
       "leer": "Aucun relevé importé",
       "leerFilter": "Rien dans cette sélection",
       "leerText": "Importer le relevé de la carte d’entreprise en CSV. Chaque transaction apparaît ensuite ici, avec ou sans justificatif."
+    },
+    "fehler": {
+      "zukunft": "La date est dans le futur.",
+      "betrag": "Veuillez saisir un montant supérieur à 0, p. ex. 12.50.",
+      "betragZuHoch": "Plus de CHF 100'000.00 : veuillez vérifier le montant.",
+      "km": "Veuillez saisir les kilomètres en chiffres.",
+      "kmZuViel": "Plus de 5'000 km : veuillez vérifier."
     }
   },
   "finanzen": {
@@ -9641,7 +9673,8 @@
       "selbst": "Moi-même",
       "person": "Attribuée",
       "ki": "Proposition IA",
-      "posteingang": "Boîte de réception"
+      "posteingang": "Boîte de réception",
+      "portal": "Portail client"
     },
     "wiederholung": {
       "nie": "Jamais",
@@ -9701,7 +9734,7 @@
     "aufgabeVorschlag_one": "Proposition : « {{titel}} » demain",
     "aufgabeVorschlag_other": "Proposition : « {{titel}} » dans {{count}} jours",
     "status": {
-      "nichtEingerichtet": "L’IA n’est pas encore configurée (clé manquante). Voir docs/ki.md.",
+      "nichtEingerichtet": "Cette aide n’est pas encore configurée. Veuillez contacter l’administration.",
       "aus": "L’IA est désactivée (Assistant IA › Paramètres).",
       "limit": "La limite journalière de l’IA est atteinte. Demain cela refonctionne, ou l’administration augmente la limite."
     },
@@ -11091,7 +11124,7 @@
     "feld": {
       "kennzeichen": "Plaques",
       "bezeichnung": "Désignation",
-      "bezeichnungBeispiel": "p. ex. fourgon Bulle",
+      "bezeichnungBeispiel": "p. ex. fourgon 1",
       "marke_modell": "Marque et modèle",
       "jahrgang": "Année",
       "km_stand": "Kilométrage",
@@ -11314,7 +11347,11 @@
       "bis": "Au",
       "fuer": "Pour",
       "zweck": "Pour quoi",
-      "zweckBeispiel": "p. ex. chercher du matériel à Bulle"
+      "zweckBeispiel": "p. ex. chercher du matériel chez le fournisseur",
+      "titel": "Réserver un véhicule ou un appareil",
+      "titelEinsatz": "Modifier la réservation",
+      "bisVorVon": "« Au » est avant « Du ».",
+      "belegt": "Déjà réservé ou planifié pendant cette période."
     },
     "schaden": {
       "stand": {
@@ -12322,7 +12359,7 @@
       "vereinbarungBis": "Convention jusqu’au {{datum}}",
       "ohneDatum": "Date ouverte",
       "wartetAufDich": "attend ta décision",
-      "ohneBudget": "Aucun budget saisi pour cette année (paramètres › team).",
+      "ohneBudget": "Aucun budget saisi pour cette année (paramètres › équipe).",
       "neu": "Planifier un cours",
       "beantragen": "Demander un cours",
       "neuText": "Avec une date, le cours est inscrit et le jour bloqué dans la planification.",
@@ -13404,7 +13441,10 @@
       "finanz_konten": "Comptes bancaires",
       "zahllaeufe": "Lots de paiement",
       "rechnung_zahlungen": "Paiement"
-    }
+    },
+    "was": "Quoi",
+    "am": "Supprimé le",
+    "hinweis": "Les éléments restaurés réapparaissent dans leur domaine, avec tout ce qui en fait partie."
   },
   "zugehoerigkeit": {
     "hauptkontakt": "Contact principal",
@@ -13803,7 +13843,6 @@
     },
     "person": "Personne",
     "nachtragen": "Ajouter un temps",
-    "entfernen": "Mettre à la corbeille",
     "woche": {
       "titel": "Semaine",
       "vorher": "Semaine précédente",
@@ -13885,7 +13924,7 @@
     "liste": {
       "titel": "Pointé",
       "leer": "Rien de pointé cette semaine",
-      "leerText": "Saisir avec « Démarrer » ou « Ajouter un temps ».",
+      "leerText": "Saisir avec « Arrivée » ou « Ajouter un temps ».",
       "projekt": "Projet {{nummer}}",
       "service": "Service",
       "reise": "Trajet",
@@ -13896,7 +13935,7 @@
       "zurueckziehen": "Retirer",
       "abwesenheiten": "Absences {{jahr}}",
       "keineAbwesenheit": "Aucune absence",
-      "keineAbwesenheitText": "Saisir vacances et absences avec « Demander une absence ».",
+      "keineAbwesenheitText": "Saisir vacances et absences en haut avec le bouton « Absence ».",
       "pausen": "Pause {{zeiten}}",
       "inPause": "en pause",
       "nachgetragen": "Ajouté à la main le {{am}} (pas pointé)",
@@ -13920,7 +13959,13 @@
       "tage": "{{tage}} jours ouvrables",
       "restDanach": "ensuite {{tage}} jours de vacances restants",
       "bewilligen": "Valider",
-      "ablehnen": "Refuser"
+      "ablehnen": "Refuser",
+      "rueckfrage": {
+        "titel": "Vraiment valider ?",
+        "eigen": "C’est ta propre demande.",
+        "minus": "Le compte de vacances deviendrait négatif : ensuite {{tage}} jours de vacances.",
+        "trotzdem": "Valider quand même"
+      }
     },
     "ablehnen": {
       "titel": "Refuser la demande",
@@ -13970,7 +14015,12 @@
       "art": "Veuillez choisir un type.",
       "bisVorVon": "« Au » est avant « Du ».",
       "pause": "Pause entre 0 et 600 minutes.",
-      "posten": "Veuillez choisir pour quoi."
+      "posten": "Veuillez choisir pour quoi.",
+      "zukunft": "Le jour est dans le futur.",
+      "pauseZuLang": "La pause est aussi longue que le temps de travail ou plus.",
+      "zuLang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
+      "startZukunft": "Le début est dans le futur.",
+      "endeZukunft": "La fin est dans le futur."
     },
     "einstellungen": {
       "leitung": "Direction du temps",

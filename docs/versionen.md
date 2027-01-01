@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.62
+
+- Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.
+- Recht «Personal» sieht alle Zeiten, ändert aber nichts für andere. Bewilligt die Zeit-Leitung den eigenen Antrag oder Ferien ins Minus, fragt die App zuerst nach.
+- Service-Fälle nur an Personen, die Aftersales öffnen können. Mail-Fenster sagt, ob die Mail wirklich rausging, und warnt ohne Outlook-Verbindung. Mein Tag zeigt nur, was die Person sehen darf.
+
 ## 1.3.61
 
 - Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.

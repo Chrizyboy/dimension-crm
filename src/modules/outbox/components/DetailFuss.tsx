@@ -10,7 +10,9 @@ import { Menue, MenueAusloeser, MenueEintrag, MenueInhalt, MenueTrenner } from '
 import { spaeterZeiten, VERWERF_GRUENDE, zeitpunkt } from '../lib/anzeige'
 
 type Form =
-  { art: 'verwerfen'; grund: string; frei: string } | { art: 'zurueck'; notiz: string } | { art: 'zeit'; wert: string }
+  | { art: 'verwerfen'; grund: string; frei: string }
+  | { art: 'zurueck'; notiz: string }
+  | { art: 'zeit'; wert: string; vorbei: boolean }
 
 /**
  * Fusszeile einer wartenden Nachricht: Nicht senden (mit Grund), Zurück an (mit Notiz), Ändern, Später senden und
@@ -26,8 +28,14 @@ export function DetailFuss({
   onFreigeben,
   onVerwerfen,
   onZurueck,
+  sperre = null,
+  onAusMeinem,
 }: {
   darf: boolean
+  /** Rote Prüfung (z. B. Outlook des Absenders nicht verbunden): Freigabe gesperrt, mit diesem Grund. */
+  sperre?: string | null
+  /** Bei fehlendem Outlook des Absenders: stattdessen aus meinem Outlook senden. */
+  onAusMeinem?: (() => void) | undefined
   /** Bei Fehlern sendet der Lösungskasten oben nochmals; hier dann nur Nebenaktionen. */
   mitFreigabe?: boolean
   laeuft: boolean
@@ -149,7 +157,8 @@ export function DetailFuss({
               type="datetime-local"
               value={form.wert}
               onChange={(x) => {
-                setForm({ ...form, wert: x.target.value })
+                // Beim Tippen geprüft, nicht beim Zeichnen: vergangene Zeit darf man nicht planen (Server lehnt sie ab).
+                setForm({ ...form, wert: x.target.value, vorbei: new Date(x.target.value).getTime() <= Date.now() })
               }}
             />
           </Feld>
@@ -165,7 +174,7 @@ export function DetailFuss({
           <Button
             size="sm"
             laedt={laeuft}
-            disabled={!form.wert || !darf}
+            disabled={!form.wert || !darf || Boolean(sperre) || form.vorbei}
             onClick={() => {
               onFreigeben(new Date(form.wert))
             }}
@@ -175,6 +184,11 @@ export function DetailFuss({
         </div>
       )}
 
+      {sperre && mitFreigabe && (
+        <p role="status" className="bg-bad-soft rounded-lg px-3 py-2 text-sm">
+          {sperre}
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <Knopfleiste>
           <Button
@@ -210,7 +224,7 @@ export function DetailFuss({
           <div className="flex items-center gap-2">
             <Menue>
               <MenueAusloeser asChild>
-                <Button variant="secondary" disabled={laeuft || !darf}>
+                <Button variant="secondary" disabled={laeuft || !darf || Boolean(sperre)}>
                   <CalendarClock />
                   {t('ausgang.spaeter')}
                   <ChevronDown />
@@ -233,24 +247,31 @@ export function DetailFuss({
                 <MenueTrenner />
                 <MenueEintrag
                   onSelect={() => {
-                    setForm({ art: 'zeit', wert: '' })
+                    setForm({ art: 'zeit', wert: '', vorbei: false })
                   }}
                 >
                   {t('ausgang.eigeneZeit')}
                 </MenueEintrag>
               </MenueInhalt>
             </Menue>
-            <Button
-              variant="accent"
-              laedt={laeuft}
-              disabled={!darf}
-              onClick={() => {
-                onFreigeben(null)
-              }}
-            >
-              <Send />
-              {t('ausgang.freigebenSenden')}
-            </Button>
+            {sperre && onAusMeinem ? (
+              <Button variant="accent" laedt={laeuft} disabled={!darf} onClick={onAusMeinem}>
+                <Send />
+                {t('ausgang.loesungKnopf.ausMeinem')}
+              </Button>
+            ) : (
+              <Button
+                variant="accent"
+                laedt={laeuft}
+                disabled={!darf || Boolean(sperre)}
+                onClick={() => {
+                  onFreigeben(null)
+                }}
+              >
+                <Send />
+                {t('ausgang.freigebenSenden')}
+              </Button>
+            )}
           </div>
         )}
       </div>

@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: administration
 ---
 
@@ -140,6 +140,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Sous **Personnes › Domaines**, les domaines qui en suivent un autre (Stock comme Achats) n’apparaissent plus ; une ligne nomme les domaines que tout le monde voit toujours. **Mon compte** vérifie téléphone et mobile et les enregistre comme « +41 76 123 45 67 ». Une fois connecté, seuls les administrateurs voient le système de design.
 - 31.12.2026: [Mon compte](/konto), **Ma signature** : nouvelle coche **Ma signature peut être apposée sur les contrats d’entreprise du portail client** (seulement pour les personnes prévues pour cela). Toi seul la mets et la retires.
 - 23.12.2026 : **Clair** ou **Sombre**, chaque personne choisit dans [Mon compte](/konto) sous **Affichage** ou en haut dans le menu de l’image. Le choix vaut pour cette personne sur PC et mobile et reste au prochain démarrage.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Mon compte**, **Journal des modifications**, **Sauvegarde**, **Helpdesk**, **Corbeille**. Les paramètres de l’entreprise sont sous Mon compte dans la liste à gauche ; les automatisations sous **Automatisations**. Dans la **Corbeille**, filtre avec les boutons par domaine (avec le nombre).

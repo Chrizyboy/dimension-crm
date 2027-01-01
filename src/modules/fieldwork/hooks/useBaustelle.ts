@@ -207,12 +207,15 @@ export const useMeineMitarbeitenden = () =>
     queryFn: b.ladeMeineMitarbeitenden,
   })
 
-/** Nach einer Änderung alles zur Baustelle neu laden (auch Projekte und Service, die davon abhängen). */
+/**
+ * Nach einer Änderung alles zur Baustelle neu laden (auch Projekte und Service, die davon abhängen, und die
+ * Zeiterfassung: sonst zeigt die Stempeluhr oben «Kommen», obwohl am Handy schon eine Zeit läuft).
+ */
 export function useNeuLaden() {
   const qc = useQueryClient()
   return async () => {
     await Promise.all(
-      ['baustelle', 'projekte', 'service', 'wartung'].map((k) => qc.invalidateQueries({ queryKey: [k] })),
+      ['baustelle', 'projekte', 'service', 'wartung', 'zeit'].map((k) => qc.invalidateQueries({ queryKey: [k] })),
     )
   }
 }

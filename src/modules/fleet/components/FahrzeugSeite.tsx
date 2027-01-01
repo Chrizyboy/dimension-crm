@@ -1,4 +1,5 @@
 import { Archive, ArchiveRestore, ArrowLeft, CalendarPlus, CircleAlert, Pencil, Plus, UserRound } from 'lucide-react'
+import { melde } from '@/services/meldungen'
 import { useTranslation } from 'react-i18next'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Badge } from '@/components/ui/badge'
@@ -50,11 +51,19 @@ export function FahrzeugSeite({
         <p className="text-muted-foreground">{t('fuhrpark.akte.weg')}</p>
       </div>
     )
-  const archivieren = () =>
-    void aus(
-      () => fahrzeugSpeichern({ ausser_betrieb: !f.ausser_betrieb }, f.id),
-      f.ausser_betrieb ? { de: 'Wieder im Betrieb', fr: 'Remis en service' } : { de: 'Archiviert', fr: 'Archivé' },
-    )
+  // Archivieren wirkte sofort ohne Weg zurück (Prüfung 1.1.2027, TEAM-24): jetzt mit «Rückgängig» in der Meldung.
+  const archivieren = () => {
+    const vorher = f.ausser_betrieb
+    void aus(() => fahrzeugSpeichern({ ausser_betrieb: !vorher }, f.id)).then((ok) => {
+      if (!ok) return
+      melde('ok', vorher ? { de: 'Wieder in Betrieb', fr: 'Remis en service' } : { de: 'Archiviert', fr: 'Archivé' }, {
+        aktion: {
+          text: { de: 'Rückgängig', fr: 'Annuler' },
+          ausfuehren: () => void aus(() => fahrzeugSpeichern({ ausser_betrieb: vorher }, f.id)),
+        },
+      })
+    })
+  }
   const knopf = (a: AkteAktion, icon: typeof Plus, haupt = false, text?: string) => {
     const Icon = icon
     return (

@@ -10,7 +10,7 @@ import { ausgangJetztSenden } from '@/services/integrationen'
 import { melde } from '@/services/meldungen'
 import { useAusgangAkte } from '../hooks/useAusgang'
 import { useAusgangAktionen } from '../hooks/useAusgangAktionen'
-import { alsText, STATUS_TON, zeitpunkt } from '../lib/anzeige'
+import { alsText, sperrendePruefung, STATUS_TON, zeitpunkt } from '../lib/anzeige'
 import { aenderungSchema, type AusgangAenderung } from '../schema'
 import { absenderIch, aendern, alsGesendet, verwerfen, zurueckAn, zurueckholen } from '../services/ausgang'
 import type { AusgangEintrag } from '../types'
@@ -65,12 +65,28 @@ export function AusgangDetail({
     })()
   }
 
+  /**
+   * «Aus meinem Outlook senden»: nur Absender (und Name in der Unterschrift) auf mich wechseln. Gesendet wird erst mit
+   * «Freigeben und senden», damit man den geänderten Text vorher sieht (Regel 6).
+   */
+  function ausMeinem() {
+    void ausfuehren(async () => {
+      await absenderIch(e.id)
+      melde('ok', { de: 'Geht jetzt aus deinem Outlook', fr: 'Part maintenant de ton Outlook' })
+    })
+  }
+
+  // Eine rote Prüfung sperrt die Freigabe (vorher ging sie trotzdem durch und landete in «Fehler», TEAM-11).
+  // Ohne Absender geht die Mail aus dem Outlook der freigebenden Person; «Outlook fehlt» ist dann kein Grund zu sperren.
+  const rot = sperrendePruefung(akte.pruefungen, Boolean(e.absender_person_id))
+  const sperre = rot ? t(`ausgang.pruefung.${rot.code}`, { wert: typeof rot.wert === 'string' ? rot.wert : '' }) : null
+
   useTaste(
     'f',
     () => {
       senden(null)
     },
-    e.status === 'wartet' && e.darf_freigeben && !laeuft,
+    e.status === 'wartet' && e.darf_freigeben && !laeuft && !sperre,
     t('ausgang.kuerzel.freigeben'),
   )
   useTaste(
@@ -136,12 +152,7 @@ export function AusgangDetail({
                   melde('ok', { de: 'Als gesendet vermerkt', fr: 'Marqué comme envoyé' })
                 })
               }
-              onAbsenderIch={() =>
-                void ausfuehren(async () => {
-                  await absenderIch(e.id)
-                  melde('ok', { de: 'Geht jetzt aus deinem Outlook', fr: 'Part maintenant de ton Outlook' })
-                })
-              }
+              onAbsenderIch={ausMeinem}
             />
           )}
           {e.status === 'verworfen' && (
@@ -161,6 +172,8 @@ export function AusgangDetail({
         {offen ? (
           <DetailFuss
             darf={e.darf_freigeben}
+            sperre={sperre}
+            onAusMeinem={rot?.code === 'outlook_fehlt' && e.kanal === 'mail' ? ausMeinem : undefined}
             mitFreigabe={e.status === 'wartet'}
             laeuft={laeuft}
             bearbeiten={bearbeiten}

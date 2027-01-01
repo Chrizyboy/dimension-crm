@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-03
+stand: 2027-01-01
 rollen: administration, projektleitung, montage, geschaeftsleitung
 ---
 
@@ -80,6 +80,7 @@ Soit la date de naissance manque dans le dossier, soit tu as cliqué **Ne pas m�
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: La liste de l’équipe et l’en-tête affichent l’abréviation définie dans Paramètres › Personnes (p. ex. « CR »), et non plus deux lettres tirées du nom.
 - 03.11.2026: «Mettre à la corbeille» pour les cours (sauf ceux suivis) et les documents du dossier personnel, avec confirmation et «Annuler» ; restaurer depuis la corbeille (menu en haut à droite).
 - 03.11.2026: Permis obligatoires par activité avec avertissement dans la planification ; anniversaires et jubilés sur « Ma journée ».
 - 02.11.2026: Onglet Équipe avec « Aujourd’hui », cours avec demande, approbation, coûts et permis ensuite, exigences par rôle.

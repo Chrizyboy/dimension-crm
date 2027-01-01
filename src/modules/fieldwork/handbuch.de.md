@@ -104,6 +104,7 @@ Im Reiter **Zeiten** nachtragen oder dem Büro melden; die Buchhaltung korrigier
 
 ## Neu {#neu}
 
+- 01.01.2027: Beim Foto nimmt der Rapport nur Bilder an und meldet «Foto gespeichert». **Zeit erfassen** prüft wie die Zeiterfassung: Pause kürzer als die Zeit, höchstens 14 Stunden, nicht in der Zukunft.
 - 01.01.2027: Das IBN-Protokoll lässt sich erst abschliessen, wenn die Montage mit **Montage ist fertig** gemeldet ist. Pflicht sind je nach Anlage die Punkte zu Sicherheit und Messung (bei PV z. B. Erdung, Isolation, Leerlaufspannung), Messwerte als Zahl grösser null. Der Dialog nennt, was fehlt; nur die übrigen offenen Punkte (z. B. Batterie) bestätigst du mit einem Häkchen, dass sie nicht zutreffen. Eine Montage von heute öffnet auch über **Rapport weiterführen** zuerst den **Sicherheits-Check**, solange er fehlt.
 - 01.01.2027: Die Mail zum Rapport und der Rapport-Druck lauten im Mandat Halora auf **Halora Energie AG**.
 - 27.11.2026: Baustelle & Rapporte steht unter **Bauplanung** (oben umschalten). Monteure ohne Bauplanung sehen den Bereich weiter direkt.
