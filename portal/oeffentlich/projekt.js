@@ -8,8 +8,11 @@ import { fuelle } from './texte.js'
 
 const TON = { erledigt: 'gut', laeuft: 'laeuft', offen: 'offen' }
 
-/** Ein Schritt: was es ist und, in Worten, wie es darum steht (nie nur ein Zeichen). */
-function schritt(t, s) {
+/**
+ * Ein Schritt: was es ist und, in Worten, wie es darum steht (nie nur ein Zeichen).
+ * `nachzug`: der Meilenstein liegt schon hinter uns, der Schritt ist also «noch offen» und nicht «folgt».
+ */
+function schritt(t, s, nachzug) {
   const wort =
     s.stand === 'erledigt'
       ? s.am
@@ -19,7 +22,9 @@ function schritt(t, s) {
         ? s.eingereicht_am
           ? fuelle(t.eingereicht, { tag: tagKurz(s.eingereicht_am) })
           : t.laeuft
-        : t.offen
+        : nachzug
+          ? t.nochOffen
+          : t.offen
   return h(
     'li',
     { klasse: `schritt ${TON[s.stand] ?? 'offen'}` },
@@ -38,18 +43,24 @@ function meilenstein(t, m, nr) {
   const liste = h(
     'ul',
     { klasse: 'schritte' },
-    (m.schritte ?? []).map((s) => schritt(t, s)),
+    (m.schritte ?? []).map((s) => schritt(t, s, m.nachzug === true)),
   )
   const n = (m.schritte ?? []).length
   return h(
     'li',
-    { klasse: `meilenstein ist-${stand}${m.jetzt ? ' jetzt' : ''}`, 'aria-current': m.jetzt ? 'step' : null },
+    {
+      klasse: `meilenstein ist-${stand}${m.jetzt ? ' jetzt' : ''}${m.nachzug ? ' nachzug' : ''}`,
+      'aria-current': m.jetzt ? 'step' : null,
+    },
     h('i', { 'aria-hidden': 'true' }, stand === 'erledigt' ? zeichen('haken') : String(nr + 1)),
     h(
       'div',
       { klasse: 'meilenstein-kopf' },
       h('h3', null, m.titel),
-      marke(m.jetzt ? t.jetzt : t.stand[stand], m.jetzt ? 'laeuft' : TON[stand]),
+      marke(
+        m.jetzt ? t.jetzt : m.nachzug && stand === 'offen' ? t.nachzug : t.stand[stand],
+        m.jetzt ? 'laeuft' : TON[stand],
+      ),
     ),
     stand === 'erledigt' && n
       ? h('details', null, h('summary', null, n === 1 ? t.schritt : fuelle(t.schritte, { n })), liste)

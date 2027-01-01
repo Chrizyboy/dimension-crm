@@ -67,7 +67,9 @@ language sql stable security definer set search_path = '' as $$
     select f.phase, f.reihenfolge,
            case when p_sprache = 'fr' then coalesce(nullif(s.portal_fr, ''), s.portal_de) else s.portal_de end as text,
            case when f.stand = 'erledigt' then 'erledigt'
-                when f.stand = 'teilweise' or f.eingereicht_am is not null then 'laeuft'
+                -- «Teilweise» heisst bei den Zahlungen nur: eine frühere Rate ist bezahlt. Für den Kunden ist die
+                -- Schlusszahlung damit nicht «in Arbeit».
+                when (f.stand = 'teilweise' and coalesce(f.auto, '') <> 'schluss') or f.eingereicht_am is not null then 'laeuft'
                 else 'offen' end as stand,
            f.erledigt_am, f.eingereicht_am
       from public.projekt_fahrplan f
@@ -84,14 +86,29 @@ language sql stable security definer set search_path = '' as $$
              'am', case when x.stand = 'erledigt' then x.erledigt_am end,
              'eingereicht_am', case when x.stand = 'laeuft' then x.eingereicht_am end)) order by x.reihenfolge) as schritte
       from schritte x group by x.phase
+  ), weit as (
+    -- Der Meilenstein, bis zu dem die Arbeit gekommen ist. Im Alltag wird nicht jeder Schritt der Reihe nach
+    -- abgehakt: Läuft schon die Montage, stehen wir bei der Montage, auch wenn bei den Bewilligungen noch etwas offen ist.
+    select max(y.nr) as nr from meilensteine y where y.stand <> 'offen'
+  ), hier as (
+    select coalesce(
+      -- Dort wird gearbeitet.
+      (select y.nr from meilensteine y, weit w where y.nr = w.nr and y.stand = 'laeuft'),
+      -- Der weiteste ist fertig: wir stehen vor dem nächsten, der es noch nicht ist.
+      (select min(y.nr) from meilensteine y, weit w where y.nr > w.nr and y.stand <> 'erledigt'),
+      -- Sonst beim ersten, an dem noch etwas offen ist (leer, wenn alles abgeschlossen ist).
+      (select min(y.nr) from meilensteine y where y.stand <> 'erledigt')) as nr
   )
-  select coalesce(jsonb_agg(jsonb_build_object(
+  select coalesce(jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
            'phase', m.phase,
            'titel', coalesce(c.wert -> 'meilensteine' -> m.phase ->> p_sprache, c.wert -> 'meilensteine' -> m.phase ->> 'de', m.phase),
            'stand', m.stand,
-           'jetzt', m.nr = (select min(y.nr) from meilensteine y where y.stand <> 'erledigt'),
-           'schritte', m.schritte) order by m.nr), '[]'::jsonb)
+           'jetzt', m.nr = h.nr,
+           -- Liegt vor dem Jetzt und ist nicht fertig: dort ist etwas «noch offen», nicht «folgt».
+           'nachzug', case when m.nr < h.nr and m.stand <> 'erledigt' then true end,
+           'schritte', m.schritte)) order by m.nr), '[]'::jsonb)
     from meilensteine m
+    cross join hier h
     left join public.einstellungen c on c.schluessel = 'portal'
 $$;
 

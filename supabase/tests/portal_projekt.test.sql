@@ -2,7 +2,7 @@
 -- Der Kunde sieht den Fahrplan aus dem CRM, aber nur Schritte mit Wortlaut für Kunden, ohne Fristen, Notizen, Beträge.
 -- Ausführen: npm run db:test
 begin;
-select plan(14);
+select plan(16);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000092a1', 'projekt-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -72,14 +72,30 @@ select ok(pg_temp.schritt('Förderung bei Kanton oder Gemeinde beantragt') is nu
 select ok((select not p::text like '%Amtmann%' and not p::text like '%frist%' and not p::text like '%notiz%'
              and not p::text like '%rappen%' from pg_temp.p() p),
   'Keine Notizen, keine Fristen, keine Beträge');
-select ok((select m0 @> '{"phase": "auftrag", "stand": "laeuft", "jetzt": true}' and m1 @> '{"phase": "bew", "stand": "laeuft", "jetzt": false}'
-             and m2 @> '{"phase": "vorb", "stand": "offen", "jetzt": false}'
+-- Im Alltag wird nicht der Reihe nach abgehakt: «Jetzt» ist, wo am weitesten gearbeitet wird. Was davor noch offen
+-- ist (hier die Anzahlung), ist als Nachzug gekennzeichnet und heisst beim Kunden «noch offen», nicht «folgt».
+select ok((select m0 @> '{"phase": "auftrag", "stand": "laeuft", "jetzt": false, "nachzug": true}'
+             and m1 @> '{"phase": "bew", "stand": "laeuft", "jetzt": true}' and not m1 ? 'nachzug'
+             and m2 @> '{"phase": "vorb", "stand": "offen", "jetzt": false}' and not m2 ? 'nachzug'
              from (select pg_temp.p() -> 'meilensteine' -> 0 as m0, pg_temp.p() -> 'meilensteine' -> 1 as m1,
                           pg_temp.p() -> 'meilensteine' -> 2 as m2) x),
-  'Der erste nicht erledigte Meilenstein trägt «jetzt»; was daneben schon läuft, sagt sein Stand');
+  '«Jetzt» trägt der Meilenstein, bis zu dem die Arbeit gekommen ist; Offenes davor ist Nachzug');
 
 update public.projekte set bau_status = 'terminiert', baubeginn = current_date + 12 where id = '00000000-0000-0000-0000-0000000092e1';
 select is((pg_temp.p() ->> 'montage_ab')::date, current_date + 12, 'Ist der Bautermin fixiert, steht der Montagetermin');
+
+-- ---------- Zahlungen im Fahrplan ----------
+-- Raten eines Plans entstehen im selben Augenblick und haben oft kein Fälligkeitsdatum. Welche die erste ist,
+-- entscheidet dann die Reihenfolge des Plans, nicht der Zufall (Fund vom 01.01.2027).
+insert into public.zahlungsplan (id, projekt_id, bezeichnung, betrag_rappen, reihenfolge, mandant) values
+  ('00000000-0000-0000-0000-0000000092f1', '00000000-0000-0000-0000-0000000092e1', '40 % bei Vertragsunterzeichnung', 1200000, 1, 'halora'),
+  ('00000000-0000-0000-0000-0000000092f2', '00000000-0000-0000-0000-0000000092e1', '30 % bei Montagebeginn', 900000, 2, 'halora'),
+  ('00000000-0000-0000-0000-0000000092f3', '00000000-0000-0000-0000-0000000092e1', '30 % nach Inbetriebnahme', 900000, 3, 'halora');
+update public.zahlungsplan set bezahlt_am = current_date - 1 where id = '00000000-0000-0000-0000-0000000092f1';
+select is(pg_temp.schritt('Anzahlung eingegangen') ->> 'stand', 'erledigt',
+  'Ist die erste Rate des Plans bezahlt, ist die Anzahlung erledigt (auch ohne Fälligkeitsdatum)');
+select is(pg_temp.schritt('Schlussrechnung bezahlt') ->> 'stand', 'offen',
+  'Eine bezahlte Anzahlung macht die Schlusszahlung für den Kunden nicht «in Arbeit»');
 
 -- ---------- Französisch, und eine Rolle ohne Preise ----------
 update public.portal_zugaenge set sprache = 'fr' where id = '00000000-0000-0000-0000-000000009291';

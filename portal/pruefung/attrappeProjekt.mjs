@@ -104,8 +104,20 @@ function meilensteine(fr, fertig) {
         : 'offen'
     return { phase, titel: fr ? f : de, stand, jetzt: false, schritte: s }
   })
-  const jetzt = liste.find((m) => m.stand !== 'erledigt')
-  if (jetzt) jetzt.jetzt = true
+  // Wie die Datenbank (intern.portal_fahrplan): «Jetzt» ist, wo am weitesten gearbeitet wird. Was davor nicht
+  // fertig ist, ist Nachzug.
+  const weit = liste.findLastIndex((m) => m.stand !== 'offen')
+  const hier =
+    weit >= 0 && liste[weit].stand === 'laeuft'
+      ? weit
+      : [
+          liste.findIndex((m, i) => i > weit && m.stand !== 'erledigt'),
+          liste.findIndex((m) => m.stand !== 'erledigt'),
+        ].find((i) => i >= 0)
+  liste.forEach((m, i) => {
+    m.jetzt = i === hier
+    if (hier !== undefined && i < hier && m.stand !== 'erledigt') m.nachzug = true
+  })
   return liste
 }
 

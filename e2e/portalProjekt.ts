@@ -39,9 +39,14 @@ export function projektTests() {
         ])
         // Jeder Stand steht als Wort da, nicht nur als Farbe.
         await expect(weg.nth(0)).toContainText('Abgeschlossen')
-        await expect(weg.nth(1)).toContainText('Hier stehen wir')
-        await expect(weg.nth(1)).toHaveAttribute('aria-current', 'step')
-        await expect(weg.nth(2)).toContainText('In Arbeit')
+        // «Hier stehen wir» ist dort, wo am weitesten gearbeitet wird. Was davor noch läuft, bleibt «In Arbeit»,
+        // und was davor noch fehlt, heisst «noch offen» (nicht «folgt»).
+        await expect(weg.nth(1)).toContainText('In Arbeit')
+        await expect(weg.nth(1)).toContainText('Förderung bei Kanton oder Gemeinde beantragt' + 'noch offen')
+        await expect(weg.nth(2)).toContainText('Hier stehen wir')
+        await expect(weg.nth(2)).toHaveAttribute('aria-current', 'step')
+        await expect(page.locator('.meilensteine > li[aria-current]')).toHaveCount(1)
+        await expect(weg.nth(2)).toContainText('Gerüst und Absturzsicherung organisiert' + 'folgt')
         await expect(weg.nth(3)).toContainText('Folgt')
         await expect(weg.nth(1)).toContainText('Meldung oder Baugesuch bei der Gemeinde' + 'erledigt am 03.02.2027')
         await expect(weg.nth(1)).toContainText('Anschlussgesuch beim Netzbetreiber' + 'eingereicht am 28.01.2027')
@@ -76,8 +81,10 @@ export function projektTests() {
       await expect(page.getByRole('heading', { name: 'Votre projet', level: 1 })).toBeVisible()
       await expect(page.getByText('Étapes clés terminées : 1 sur 6')).toBeVisible()
       const weg = page.locator('.meilensteine > li')
-      await expect(weg.nth(1)).toContainText('Nous en sommes ici')
+      await expect(weg.nth(1)).toContainText('En cours')
       await expect(weg.nth(1)).toContainText('déposé le 28.01.2027')
+      await expect(weg.nth(1)).toContainText('reste à faire')
+      await expect(weg.nth(2)).toContainText('Nous en sommes ici')
       await expect(page.getByText('Début du montage: lundi 8 mars')).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
 

@@ -94,7 +94,7 @@
   line-height: 1.25;
   margin: 0;
 }
-.meilenstein.ist-offen:not(.jetzt) .meilenstein-kopf h3 {
+.meilenstein.ist-offen:not(.jetzt):not(.nachzug) .meilenstein-kopf h3 {
   color: var(--leise);
 }
 .meilenstein summary {
@@ -154,6 +154,13 @@
   font-size: 0.9rem;
 }
 .schritt.offen span {
+  color: var(--leise);
+}
+/* Noch offen, obwohl wir schon weiter sind: das steht an, also in voller Farbe und nicht wie «folgt». */
+.meilenstein.nachzug .schritt.offen span {
+  color: inherit;
+}
+.meilenstein.nachzug .schritt.offen small {
   color: var(--leise);
 }
 .quelle {

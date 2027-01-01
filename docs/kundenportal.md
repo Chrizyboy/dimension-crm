@@ -331,18 +331,23 @@ Migration `…_portal_projekt` (Entscheid 0080, Chris 29.12.2026 «Nur Meilenste
 (`intern.portal_projekte_aus`) und dem Fahrplan des Projekts (`intern.portal_fahrplan`, liest die Sicht
 `projekt_fahrplan`, also denselben Stand wie die Projekt-Akte im CRM).
 
-| Feld           | Inhalt                                                                                                          |
-| -------------- | --------------------------------------------------------------------------------------------------------------- |
-| `id`, `titel`  | wie das Vorhaben; dazu `station`, `phase`, `satz`, `rueckmeldung`, `zustaendig`                                 |
-| `montage_ab`   | `projekte.baubeginn`, nur wenn `bau_status = 'terminiert'`                                                      |
-| `meilensteine` | je Phase der Ablauf-Vorlage `{ phase, titel, stand, jetzt, schritte: [{ text, stand, am?, eingereicht_am? }] }` |
+| Feld           | Inhalt                                                                                                                    |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `titel`  | wie das Vorhaben; dazu `station`, `phase`, `satz`, `rueckmeldung`, `zustaendig`                                           |
+| `montage_ab`   | `projekte.baubeginn`, nur wenn `bau_status = 'terminiert'`                                                                |
+| `meilensteine` | je Phase der Ablauf-Vorlage `{ phase, titel, stand, jetzt, nachzug?, schritte: [{ text, stand, am?, eingereicht_am? }] }` |
 
 - **Was der Kunde sieht, ist Daten:** Ein Schritt erscheint nur, wenn `ablauf_schritte.portal_de` gefüllt ist
   (französisch `portal_fr`, sonst der deutsche Wortlaut). Interne Schritte (Installationsanzeige, IAT, Kontrollorgan,
   Beglaubigung) haben keinen Wortlaut. Titel der Meilensteine: `einstellungen.portal.meilensteine.<phase>.<sprache>`.
 - **Stand:** `erledigt` (mit `am`), `laeuft` (Stand «teilweise» oder eingereicht, mit `eingereicht_am`) oder `offen`.
-  «Nicht nötig» erscheint nicht. Ein Meilenstein ist erledigt, wenn alle seine sichtbaren Schritte es sind; der erste
-  nicht erledigte trägt `jetzt`.
+  «Nicht nötig» erscheint nicht. Ein Meilenstein ist erledigt, wenn alle seine sichtbaren Schritte es sind. Die
+  Schlusszahlung ist für den Kunden erst «erledigt» oder «offen», nie «läuft» (im CRM heisst «teilweise» dort nur:
+  eine frühere Rate ist bezahlt).
+- **«Hier stehen wir» (`jetzt`)** trägt der Meilenstein, bis zu dem die Arbeit gekommen ist, nicht stur der erste
+  unfertige: Im Alltag wird nicht der Reihe nach abgehakt. Läuft am weitesten Meilenstein noch etwas, ist er es; ist
+  er fertig, der nächste unfertige danach. Was davor nicht fertig ist, trägt `nachzug`: dort heisst ein offener
+  Schritt «noch offen» statt «folgt».
 - **Nie dabei:** Fristen, Notizen, Beträge. Wer am Gebäude keine Preise sieht (Rolle ohne `preise`), sieht auch die
   Schritte zu Zahlungen nicht (Anzahlung, Schlussrechnung).
 - Niemand pflegt fürs Portal etwas doppelt: Wer im CRM einen Schritt erledigt oder «eingereicht» setzt, ändert damit
