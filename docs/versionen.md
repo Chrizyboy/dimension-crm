@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.70
+
+- Leads, Offerten und Verträge: **eine gemeinsame Liste «Bis zum Vertrag»** ersetzt die fünf Checklisten (Vor Ort, Besichtigung, Unterlagen, Richtofferte, Vertragsversand). Sie steht in jeder Akte gleich und zeigt, was bis zum Vertrag noch fehlt.
+- Richtofferte: erstellen erst nach «PDF ansehen»; beim Senden zeigt die Liste, was noch offen ist.
+
 ## 1.3.69
 
 - Offerten: **Varianten** sind wieder da, bis drei je Offerte (A Solar, B mit Speicher, C mit Ladestation). Die Richtofferte rechnet sie selbst und zeigt sie auf Seite 2 unter den Optionen; **Eturnity-PDF als Variante** legt eine weitere Variante in dieselbe Offerte. Angenommen wird erst mit gewählter Variante.
