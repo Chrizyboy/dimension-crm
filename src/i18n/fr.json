@@ -436,7 +436,8 @@
       "gl": "Administration, voit tout",
       "keine": "seulement Ma journée, rien d’autorisé",
       "zuruecksetzen": "{{name}} : de nouveau comme le rôle",
-      "legende": "Les coches pâles viennent du rôle. La base de données protège en plus les données (droits)."
+      "legende": "Les coches pâles viennent du rôle. La base de données protège en plus les données (droits).",
+      "immer": "Visibles pour tous sans case à cocher : {{bereiche}}. Leur contenu dépend des droits (p. ex. chacun ne voit que soi-même dans la saisie du temps, sauf la direction du temps et le droit « Personnel »)."
     }
   },
   "rechte": {
@@ -1495,14 +1496,14 @@
       },
       "foto": "Prendre une photo",
       "abschliessen": "Terminer · Commander l’offre",
-      "abschliessenHinweis": "Enregistre la visite et transmet le lead à l’établissement des offres (Andy)."
+      "abschliessenHinweis": "Enregistre la visite et transmet le lead à l’établissement des offres."
     },
     "kontakt": {
       "wann": "Quand recontacter",
       "grundRueckruf": "Rappel convenu",
       "grundNichtErreicht": "Pas joint",
       "smsEntwurf": "Préparer un SMS dans la boîte d’envoi (envoyé seulement après validation)",
-      "willPreisHinweis": "Andy reçoit l’offre à établir sans visite. Note brièvement ce que veut le client (toit, consommation, souhaits).",
+      "willPreisHinweis": "L’établissement des offres reçoit l’offre sans visite. Note brièvement ce que veut le client (toit, consommation, souhaits).",
       "wiedervorlage_one": "Reprendre dans {{count}} mois",
       "wiedervorlage_other": "Reprendre dans {{count}} mois"
     },
@@ -1724,6 +1725,7 @@
       "keinHandy": "pas de mobile",
       "kopieren": "Copier le texte",
       "automatisch": "Envoyer automatiquement dès {{uhrzeit}}",
+      "alleSenden_zero": "Aucun SMS à envoyer",
       "alleSenden_one": "Envoyer {{count}} SMS",
       "alleSenden_other": "Envoyer les {{count}} SMS",
       "senden": "Envoyer"
@@ -1794,15 +1796,15 @@
       "rueckruf": "Rappel le {{datum}}.",
       "termin": "Fixer un rendez-vous pour la visite.",
       "besuch": "Visite le {{datum}} avec {{person}}. Ensuite, commander l’offre.",
-      "nachTermin": "Le rendez-vous est passé : noter le résultat et commander l’offre chez Andy.",
+      "nachTermin": "Le rendez-vous est passé : noter le résultat et commander l’offre.",
       "offerteBestellen": "Commander l’offre",
-      "offerteInArbeit": "Andy établit l’offre. Dès qu’elle est envoyée, la relance démarre.",
+      "offerteInArbeit": "L’offre est en cours d’établissement. Dès qu’elle est envoyée, la relance démarre.",
       "nachfassen": "Relance le {{datum}}. Les e-mails des jours {{tage}} attendent en brouillon dans la boîte d’envoi ; un appel est souvent plus efficace.",
       "vertagt": "Reporté : {{grund}}",
       "wiedervorlage": "Reprendre le {{datum}}.",
       "aus": "Clos : {{grund}}",
       "gewonnen": "Gagné. La suite se passe dans le projet.",
-      "imGrossprojekt": "Pas d’appel nécessaire d’ici : la prochaine étape figure dans le grand projet."
+      "imGrossprojekt": "Issu d’un grand projet : saisir ici le rendez-vous ou l’offre, l’historique et les documents sont dans le grand projet."
     },
     "dach": {
       "titel": "Toit et bâtiment",
@@ -1921,7 +1923,7 @@
       "nochEins": "Encore une",
       "stand": "{{erledigt}} sur {{total}} points faits",
       "abschliessen": "Terminer la visite",
-      "unvollstaendigText": "Il manque encore {{anzahl}} points. Sans eux, Andy devra redemander pour l’offre.",
+      "unvollstaendigText": "Il manque encore {{anzahl}} points. Sans eux, l’établissement des offres devra redemander.",
       "weiter": "Continuer la saisie",
       "zuDenLeads": "Vers les leads",
       "heute": "Rendez-vous du jour",
@@ -1934,7 +1936,7 @@
       "gehtNichtWeil": "Impossible : {{grund}}",
       "doch": "Possible finalement",
       "gehtNichtTitel": "Photo « {{foto}} » impossible",
-      "gehtNichtText": "Ne jamais ouvrir ni accéder à ce qui n’est pas sûr. Andy voit le motif comme point ouvert.",
+      "gehtNichtText": "Ne jamais ouvrir ni accéder à ce qui n’est pas sûr. Le motif apparaît comme point ouvert pour l’offre.",
       "gehtNichtSpeichern": "Enregistrer le motif",
       "andererGrund": "Autre motif",
       "grund_nichtZugaenglich": "Pas accessible",
@@ -1953,7 +1955,7 @@
       "ergebnis_zweite": "Deuxième visite nécessaire",
       "ergebnis_spaeter": "Le client décide plus tard",
       "ergebnis_kein_interesse": "Pas d’intérêt",
-      "ergebnisText_offertbereit": "Andy peut faire l’offre sans questions. Le lead passe à l’offre.",
+      "ergebnisText_offertbereit": "L’offre peut être établie sans questions. Le lead passe à l’offre.",
       "ergebnisText_unterlagen": "Tâche : demander les documents au client.",
       "ergebnisText_abklaerung": "Tâche : clarifier p. ex. gestionnaire de réseau, électricien, amiante.",
       "ergebnisText_entscheid": "Tâche : relancer quand tous ont décidé.",
@@ -1975,7 +1977,7 @@
       "nichtAbgeschlossen": "Pas encore terminée",
       "eturnity": "Copier pour Eturnity",
       "offenTitel": "Encore ouvert",
-      "nichtsOffen": "Rien d’ouvert, Andy peut faire l’offre.",
+      "nichtsOffen": "Rien d’ouvert, l’offre peut être établie.",
       "rueckfrage": "Question",
       "gefragt": "Demandé",
       "rueckfrageTitel": "Question sur la visite {{name}} : {{punkt}}",
@@ -2057,13 +2059,14 @@
       "notiz": "Note interne",
       "nichtMehr": "Cette entrée n’est plus dans «Nouvelles offres».",
       "versendetAm": "Envoyée le",
-      "versendetHinweis": "L’offre passe à Muri ou Bulle, la relance commence dans 14 jours.",
+      "versendetHinweis": "L’offre est alors chez le client. La première relance est due {{tage}} jours après l’envoi.",
       "titel_rueckfrage": "Question en suspens",
       "titel_pruefung": "À vérifier par le service externe",
       "titel_offeriert": "Offre envoyée",
       "ok_rueckfrage": "Question enregistrée",
       "ok_pruefung": "Transmise pour vérification",
-      "ok_offeriert": "Offre enregistrée comme envoyée"
+      "ok_offeriert": "Offre enregistrée comme envoyée",
+      "datumZukunft": "La date d’envoi ne peut pas être dans le futur."
     },
     "akte": {
       "titel": "Offre",
@@ -2092,12 +2095,13 @@
       "lead": "Ouvrir le lead",
       "kundenakte": "Dossier client",
       "version": "Nouvelle version",
-      "verlauf": "Historique"
+      "verlauf": "Historique",
+      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »)."
     },
     "versionen": {
       "titel": "Versions",
       "keine": "Pas encore de versions",
-      "neu": "Saisir une version révisée",
+      "neu": "Saisir une nouvelle version",
       "speichern": "Enregistrer la version",
       "gespeichert": "Version V{{v}} enregistrée",
       "pdf": "PDF de l’offre",
@@ -2105,11 +2109,15 @@
       "datum": "Date",
       "betrag": "Montant hors TVA",
       "text": "Qu’est-ce qui a changé ?",
-      "uebernehmen": "Reprendre comme offre actuelle (la relance recommence)",
+      "uebernehmen": "Reprendre comme offre actuelle",
       "entfernen": "Supprimer la dernière version",
       "entfernenFrage": "Vraiment supprimer ? Cliquer encore",
       "entfernt": "Version supprimée",
-      "dokumente": "Documents de l’offre"
+      "dokumente": "Documents de l’offre",
+      "uebernehmenVersendet": "Reprendre comme offre actuelle (la relance recommence)",
+      "nichtGesendet": "Une version ne modifie que les valeurs. L’offre ne compte comme envoyée qu’avec « Envoyée ».",
+      "betragFalsch": "Merci de saisir un montant supérieur à 0, p. ex. 12'500.00.",
+      "kwpFalsch": "Merci de saisir une puissance supérieure à 0, p. ex. 10.5."
     },
     "verlauf": {
       "leer": "Pas encore d’historique",
@@ -2583,7 +2591,7 @@
       },
       "block": {
         "solar": "Installation solaire {{kwp}} kWc",
-        "speicher": "Batterie {{kwh}} kWh",
+        "speicher": "Batterie {{kwh}} kWh utilisables",
         "ladestation": "Borne de recharge",
         "weitere": "Autres prestations"
       },
@@ -2659,11 +2667,10 @@
       "pdf": {
         "titel": "Offre indicative",
         "seite": "Page {{n}} / 2",
-        "uebernimmt": "Reprend les activités de Dimension Solaire en Suisse alémanique",
         "nummer": "Numéro {{nummer}}",
         "fuer": "Pour",
         "ansprechpartner": "Votre interlocuteur",
-        "headline": "Ce que coûte environ votre installation solaire à la {{strasse}}",
+        "headline": "Ce que coûte environ votre installation solaire · {{strasse}}",
         "headlineOhne": "Ce que coûte environ votre installation solaire",
         "headlineAndere": "Ce que coûte environ votre projet",
         "einleitung": "Bonjour {{name}}, merci pour votre demande. L'estimation se base sur sonnendach.ch, votre consommation et nos offres actuelles. L'offre définitive suit après la visite sur place.",
@@ -2673,7 +2680,7 @@
         "kzVerbrauch": "Consommation {{kwh}} kWh",
         "kzVerbrauchTitel": "Consommation",
         "kzSpeicher": "Batterie",
-        "kzErweiterbar": "extensible",
+        "kzErweiterbar": "utilisables, extensible",
         "kzUnabhaengigkeit": "Autonomie",
         "kzSchaetzung": "Estimation",
         "kostenschaetzung": "Estimation des coûts",
@@ -2686,7 +2693,7 @@
         "klimaTitel": "Climatisation",
         "klimaText": "En plus de l'investissement. Le nombre de pièces est fixé sur place.",
         "ab": "dès {{betrag}}",
-        "fussnote": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement.",
+        "fussnote": "* Subvention état actuel, non garantie. Sans engagement.",
         "detail": "Prestations en détail",
         "position": "Position",
         "chfExkl": "CHF hors TVA",
@@ -2709,8 +2716,14 @@
           "klima": "Climatisation",
           "dach": "Toiture"
         },
-        "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse en 1 jour ouvrable",
-        "ruf": "Appelez-nous"
+        "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse sous 2 jours ouvrables",
+        "ruf": "Appelez-nous",
+        "naechsterVereinbart": "Votre visite sur place : {{datum}}",
+        "fussnoteKlima": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement."
+      },
+      "fehler": {
+        "ohneFlaeche": "La surface du toit est de 0 m². Merci de saisir la surface ou de laisser le champ vide.",
+        "zuVieleModule": "Autant de modules ne tiennent pas sur la surface de toit indiquée. Merci de vérifier les modules ou la surface."
       }
     }
   },
@@ -3532,12 +3545,14 @@
     "grossprojekt_titel_fehlt": "Merci d’indiquer un titre.",
     "grossprojekt_quelle_fehlt": "Merci d’indiquer la source (lien ou provenance).",
     "grossprojekt_weg": "Ce grand projet n’existe plus.",
-    "grossprojekt_nicht_bewilligen": "Seul Andy ou son remplaçant peut approuver.",
-    "grossprojekt_bauherr_fehlt": "Le lead nécessite le maître d’ouvrage. Merci de le saisir sous « Modifier les données ».",
+    "grossprojekt_nicht_bewilligen": "Seuls Andy, son remplaçant ou la personne responsable peuvent le faire.",
+    "grossprojekt_nur_andy": "Seuls Andy ou son remplaçant peuvent reprendre.",
+    "grossprojekt_bauherr_fehlt": "Le client et le lead nécessitent l’entreprise (propriétaire). Merci de la saisir sous « Modifier les données ».",
     "grossprojekt_grund_fehlt": "Merci d’indiquer une raison.",
-    "grossprojekt_schon_lead": "Un lead en est déjà issu. Merci de continuer là-bas.",
+    "grossprojekt_schon_lead": "Ce grand projet est déjà à la vente. Merci de continuer dans le lead.",
     "grossprojekt_entscheid_unbekannt": "Cette décision n’existe pas.",
     "grossprojekt_nur_ablauf": "État et décision se modifient uniquement avec les boutons en bas du dossier.",
+    "grossprojekt_person_fehlt": "Merci de choisir une personne active.",
     "posteingang_kein_recht": "Tu n’as pas le droit (administration uniquement).",
     "posteingang_nicht_gefunden": "Cet e-mail n’existe plus ou tu n’as pas le droit de le voir.",
     "posteingang_person_fehlt": "Merci de choisir une personne active.",
@@ -3622,7 +3637,7 @@
     "kurs_datum_fehlt": "Il faut une date pour « inscrit ».",
     "team_gueltigkeit": "Validité de 1 à 600 mois.",
     "team_text_fehlt": "Merci d’indiquer la désignation en allemand et en français.",
-    "grossprojekt_nicht_bewilligt": "Les étapes n'existent qu'après l'approbation.",
+    "grossprojekt_nicht_bewilligt": "Possible seulement après « Reprendre ».",
     "grossprojekt_stufe_unbekannt": "Cette étape n'existe pas.",
     "grossprojekt_ungueltig": "Les données ne sont pas valables.",
     "grossprojekt_text_fehlt": "Merci de saisir un texte.",
@@ -3765,6 +3780,19 @@
     "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
     "unterschrift_fehlt": "Dépose d'abord ta signature.",
+    "offerte_wert_ungueltig": "Le montant et la puissance doivent être supérieurs à 0.",
+    "kontakt_leer": "Merci de choisir un résultat ou d’écrire une note.",
+    "offerte_entschieden": "Cette offre est déjà décidée. La version peut seulement être classée, pas reprise.",
+    "baustelle_zeit_pause_zu_lang": "La pause est aussi longue que le temps de travail ou plus.",
+    "baustelle_zeit_zu_lang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
+    "baustelle_zeit_vor_start": "Impossible de saisir du temps avant le début de la saisie du temps.",
+    "baustelle_zeit_ueberschneidung": "Ce temps chevauche un autre temps de la même personne. Veuillez d’abord adapter l’autre.",
+    "ausgang_nur_an_mich": "Le résumé ne part qu’à ta propre adresse.",
+    "ausgang_zeit_vorbei": "Cette heure est déjà passée. Veuillez choisir une heure future.",
+    "spesen_datum_zukunft": "La date de la dépense est dans le futur.",
+    "spesen_zu_hoch": "Le montant ou les kilomètres sont irréalistes. Veuillez vérifier.",
+    "service_person_ohne_zugriff": "Cette personne ne peut pas ouvrir l'après-vente. Activez d’abord le domaine sous Paramètres › Personnes.",
+    "service_person_unbekannt": "Cette personne n'est plus active.",
     "projekt_termin_vergangen": "La date est dans le passé. Pour un ancien projet déjà construit, cocher la case, sinon choisir une date à partir d’aujourd’hui.",
     "baustelle_pruefpunkte_fehlen": "Des points de contrôle obligatoires manquent dans le protocole MES.",
     "finanzen_zahlung_negativ": "Un paiement doit être supérieur à 0. Supprimer les paiements erronés dans la liste.",
@@ -3851,7 +3879,16 @@
       "baugesuch": "Demande de permis",
       "brief": "Lettre",
       "datei": "Fichiers",
-      "newsletter_test": "Newsletter : e-mail de test"
+      "newsletter_test": "Newsletter : e-mail de test",
+      "nicht_erreicht": "SMS « Pas joint »",
+      "termin_link": "Lien de rendez-vous",
+      "portal_einladung": "Invitation au portail client",
+      "portal_antwort": "Réponse dans le portail client",
+      "wartung_angebot": "Offre d’entretien",
+      "empfehlung_dank": "Remerciement pour la recommandation",
+      "bewertung": "Demande d'avis",
+      "ausschreibung": "Appel d'offres",
+      "wartung_ankuendigung": "Annonce d’entretien"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",
@@ -4113,7 +4150,7 @@
       "speicher": "Impossible d’enregistrer l’image.",
       "unklar": "Pas de réponse : vérifie sur le réseau si la publication est parue.",
       "social_nicht_geplant": "La publication n’est pas validée.",
-      "ki_nicht_eingerichtet": "L’IA n’est pas encore configurée (clé manquante).",
+      "ki_nicht_eingerichtet": "Cette aide n’est pas encore configurée. Veuillez contacter l’administration.",
       "ki_aus": "L’IA est désactivée.",
       "ki_limit": "La limite journalière de l’IA est atteinte.",
       "ki_modell": "Aucun modèle n’est configuré pour cette fonction.",
@@ -4228,6 +4265,8 @@
       "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de {{eigeneFirma}}",
       "textMitRechnung": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
+    "ohneOutlook": "Ton Outlook n’est pas connecté : « Envoyer » dépose seulement l’e-mail dans la boîte d’envoi.",
+    "zuKonto": "Se connecter à Microsoft",
     "anrede": {
       "mitName": "Bonjour {{name}},",
       "ohneName": "Bonjour,"
@@ -6866,7 +6905,10 @@
       "datum": "Merci de choisir une date.",
       "uhrzeit": "Merci de saisir une heure comme 07:30.",
       "pause": "Pause entre 0 et 600 minutes.",
-      "stoppVorStart": "La fin doit être après le début."
+      "stoppVorStart": "La fin doit être après le début.",
+      "pauseZuLang": "La pause est aussi longue que le temps de travail, ou plus.",
+      "zuLang": "Plus de 14 heures d’affilée : vérifier et partager.",
+      "zukunft": "Le temps est dans le futur."
     },
     "senden": {
       "knopf": "Envoyer au client",
@@ -7891,7 +7933,7 @@
       "text": "D’abord photographier le justificatif : la KI remplit les champs, tu vérifies et enregistres.",
       "speichern": "Enregistrer",
       "kategorieWaehlen": "Choisir la catégorie",
-      "zweckBeispiel": "p. ex. parking rendez-vous client Fribourg",
+      "zweckBeispiel": "p. ex. parking au rendez-vous client",
       "notiz": "Note",
       "foto": "Photo",
       "datei": "Choisir un fichier",
@@ -7913,7 +7955,7 @@
       "personen": "Personnes",
       "projektHinweis": "Les coûts apparaissent dans le post-calcul.",
       "strecke": "Trajet",
-      "streckeBeispiel": "p. ex. Bulle – Romont aller-retour"
+      "streckeBeispiel": "p. ex. bureau – chantier aller-retour"
     },
     "storno": {
       "titel": "Annuler les frais",
@@ -7922,7 +7964,6 @@
     "auszahlen": {
       "titel_one": "Verser {{count}} frais",
       "titel_other": "Verser {{count}} frais",
-      "text": "Total {{betrag}} pour {{personen}} personnes. Ensuite les frais sont figés et chaque personne reçoit une notification.",
       "datum": "Versé le",
       "knopf": "Créer le versement",
       "knopfAuswahl_one": "Verser {{count}}",
@@ -7949,7 +7990,9 @@
       "laeufe": "Versements précédents",
       "keineLaeufe": "Aucun versement créé.",
       "personen_one": "{{count}} personne",
-      "personen_other": "{{count}} personnes"
+      "personen_other": "{{count}} personnes",
+      "text_one": "Total {{betrag}} pour 1 personne. Ensuite les frais sont figés et la personne reçoit une notification.",
+      "text_other": "Total {{betrag}} pour {{count}} personnes. Ensuite les frais sont figés et chaque personne reçoit une notification."
     },
     "mail": {
       "knopf_one": "{{count}} à la comptabilité",
@@ -8123,6 +8166,13 @@
       "leer": "Aucun relevé importé",
       "leerFilter": "Rien dans cette sélection",
       "leerText": "Importer le relevé de la carte d’entreprise en CSV. Chaque transaction apparaît ensuite ici, avec ou sans justificatif."
+    },
+    "fehler": {
+      "zukunft": "La date est dans le futur.",
+      "betrag": "Veuillez saisir un montant supérieur à 0, p. ex. 12.50.",
+      "betragZuHoch": "Plus de CHF 100'000.00 : veuillez vérifier le montant.",
+      "km": "Veuillez saisir les kilomètres en chiffres.",
+      "kmZuViel": "Plus de 5'000 km : veuillez vérifier."
     }
   },
   "finanzen": {
@@ -9659,7 +9709,8 @@
       "selbst": "Moi-même",
       "person": "Attribuée",
       "ki": "Proposition IA",
-      "posteingang": "Boîte de réception"
+      "posteingang": "Boîte de réception",
+      "portal": "Portail client"
     },
     "wiederholung": {
       "nie": "Jamais",
@@ -9719,7 +9770,7 @@
     "aufgabeVorschlag_one": "Proposition : « {{titel}} » demain",
     "aufgabeVorschlag_other": "Proposition : « {{titel}} » dans {{count}} jours",
     "status": {
-      "nichtEingerichtet": "L’IA n’est pas encore configurée (clé manquante). Voir docs/ki.md.",
+      "nichtEingerichtet": "Cette aide n’est pas encore configurée. Veuillez contacter l’administration.",
       "aus": "L’IA est désactivée (Assistant IA › Paramètres).",
       "limit": "La limite journalière de l’IA est atteinte. Demain cela refonctionne, ou l’administration augmente la limite."
     },
@@ -9749,7 +9800,8 @@
       "lead_bewertung": "Évaluation du lead",
       "briefing": "Briefing du jour",
       "automation": "Automatisations",
-      "auftragsbestaetigung": "Lire une confirmation de commande"
+      "auftragsbestaetigung": "Lire une confirmation de commande",
+      "grossprojekt_recherche": "Grands projets : rechercher le propriétaire"
     },
     "assistent": {
       "titel": "Rédiger avec l’IA",
@@ -11109,7 +11161,7 @@
     "feld": {
       "kennzeichen": "Plaques",
       "bezeichnung": "Désignation",
-      "bezeichnungBeispiel": "p. ex. fourgon Bulle",
+      "bezeichnungBeispiel": "p. ex. fourgon 1",
       "marke_modell": "Marque et modèle",
       "jahrgang": "Année",
       "km_stand": "Kilométrage",
@@ -11332,7 +11384,11 @@
       "bis": "Au",
       "fuer": "Pour",
       "zweck": "Pour quoi",
-      "zweckBeispiel": "p. ex. chercher du matériel à Bulle"
+      "zweckBeispiel": "p. ex. chercher du matériel chez le fournisseur",
+      "titel": "Réserver un véhicule ou un appareil",
+      "titelEinsatz": "Modifier la réservation",
+      "bisVorVon": "« Au » est avant « Du ».",
+      "belegt": "Déjà réservé ou planifié pendant cette période."
     },
     "schaden": {
       "stand": {
@@ -11399,7 +11455,7 @@
   },
   "grossprojekte": {
     "titel": "Grands projets",
-    "beschreibung": "Grandes toitures pour lesquelles un contracting peut valoir la peine.",
+    "beschreibung": "Grandes toitures PV d’entreprises qui décident elles-mêmes et consomment beaucoup. Séparé des affaires courantes.",
     "erfassen": "Saisir un grand projet",
     "punkte": "{{n}} points",
     "fahrzeit": "{{min}} min",
@@ -11413,20 +11469,20 @@
       "beides": "PV et chaleur"
     },
     "reiter": {
-      "pruefen": "À décider",
-      "beobachten": "En observation",
-      "bewilligt": "Approuvés",
+      "pruefen": "Cette semaine",
+      "beobachten": "Plus tard",
+      "bewilligt": "Repris",
       "alle": "Tous",
       "annahmen": "Hypothèses",
-      "pipeline": "Pipeline"
+      "pipeline": "En cours"
     },
     "leer": {
       "pruefen": "Rien à examiner",
-      "beobachten": "Rien en observation",
-      "bewilligt": "Rien d’approuvé pour l’instant",
+      "beobachten": "Rien pour plus tard",
+      "bewilligt": "Rien de repris pour l’instant",
       "alle": "Pas encore de grands projets",
       "annahmen": "Aucune hypothèse",
-      "text": "Le moniteur examine chaque publication de simap et de la feuille officielle. Saisis en haut à droite les indices issus de discussions."
+      "text": "La recherche de toits et la feuille officielle livrent de grands toits PV d’entreprises. Saisis en haut à droite les indices issus de discussions."
     },
     "spalte": {
       "punkte": "Points",
@@ -11438,9 +11494,9 @@
     },
     "stand": {
       "pruefen": "À examiner",
-      "beobachten": "En observation",
-      "bewilligt": "Approuvé",
-      "verworfen": "Écarté"
+      "beobachten": "Plus tard",
+      "bewilligt": "Repris",
+      "verworfen": "Non"
     },
     "art": {
       "pv": "PV",
@@ -11453,15 +11509,21 @@
       "fahrzeit": "Trop loin",
       "zu_klein": "Trop petit",
       "pv_vorhanden": "Déjà PV",
-      "kein_weg": "Aucune voie"
+      "kein_weg": "Aucune voie",
+      "oeffentlich": "Public",
+      "nur_waerme": "Chaleur seule",
+      "wenig_verbrauch": "Peu de consommation"
     },
     "ausschlussText": {
       "geschuetzt": "Bâtiment protégé : installation solaire et remplacement du chauffage difficiles. D’où 0 point.",
       "efh": "Maison individuelle : trop petite pour un contracting. D’où 0 point.",
-      "fahrzeit": "À plus de 60 minutes de Muri et de Bulle. D’où 0 point.",
-      "zu_klein": "Toit de moins de 200 m² et pas de grand chauffage. D’où 0 point.",
+      "fahrzeit": "Trop loin de Muri et de Bulle pour cette taille (les très grandes installations peuvent être plus loin). D’où 0 point.",
+      "zu_klein": "Moins de 75 kWc (env. 450 m² de toit adapté) : pas un grand mandat. D’où 0 point.",
+      "wenig_verbrauch": "Trop peu de consommation dans le bâtiment : le courant du toit serait à peine utilisé sur place. D’où 0 point.",
       "pv_vorhanden": "Une grande installation PV existe déjà sur le toit (registre fédéral). D’où 0 point.",
-      "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point."
+      "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point.",
+      "oeffentlich": "Commune ou canton attribuent par appel d’offres : cela passe par le domaine « Appels d’offres ». D’où 0 point.",
+      "nur_waerme": "Seulement un chauffage, pas de grand toit connu. Les grands projets ne comptent que le PV. D’où 0 point."
     },
     "teil": {
       "dach": "Toit",
@@ -11471,7 +11533,12 @@
       "bauherr": "Maître d’ouvrage",
       "fahrzeit": "Temps de trajet",
       "wohnungen": "Logements (RCP)",
-      "youdera": "Évaluation Youdera"
+      "youdera": "Évaluation Youdera",
+      "groesse": "Taille",
+      "eigenverbrauch": "Autoconsommation",
+      "entscheid": "Qui décide",
+      "anlass": "Pourquoi maintenant",
+      "naehe": "Proximité"
     },
     "bauherrArt": {
       "gemeinde": "Commune",
@@ -11558,11 +11625,14 @@
       "entschieden": "Décidé",
       "bearbeiten": "Modifier les données",
       "zumLead": "Vers le lead",
-      "bewilligtAndy": "Andy approuve (remplaçant Chris).",
+      "bewilligtAndy": "Andy décide de reprendre, plus tard ou non (remplaçant Chris). Aucun lead n’est encore créé.",
       "keineSchaetzung": "Pas encore d’estimation : il manque la surface de toit ou le chauffage.",
       "wenigDaten": "Il manque encore des données. Avec l’adresse, Halora Work cherche toit et chauffage auprès de la Confédération.",
       "geholt": "Données du bâtiment récupérées : {{text}}",
-      "spaeter": "Le service fédéral est indisponible. Halora Work récupère les données dans l’heure."
+      "spaeter": "Le service fédéral est indisponible. Halora Work récupère les données dans l’heure.",
+      "anVerkauf": "Transmettre à la vente",
+      "anVerkaufTitel": "Transmettre « {{name}} » à la vente ?",
+      "anVerkaufHinweis": "Crée le client et le lead (si l’entreprise a déjà un lead ouvert pour ce bâtiment, il est lié). Ce n’est qu’alors que les affaires courantes voient ce grand projet."
     },
     "schaetzung": {
       "pv": "Photovoltaïque",
@@ -11575,14 +11645,14 @@
       "hinweis": "Estimation sommaire à partir de la surface de toit et des hypothèses (onglet « Hypothèses »), pas une offre."
     },
     "entscheid": {
-      "bewilligen": "Approuver",
-      "beobachten": "Observer",
-      "verwerfen": "Écarter",
+      "bewilligen": "Reprendre",
+      "beobachten": "Plus tard",
+      "verwerfen": "Non",
       "zurueck": "Réexaminer",
-      "verwerfenTitel": "Écarter le grand projet",
+      "verwerfenTitel": "Non à ce grand projet",
       "verwerfenText": "Pourquoi ne convient-il pas ? La raison aide à améliorer le moniteur.",
-      "beobachtenTitel": "Observer le grand projet",
-      "beobachtenText": "À cette date, il revient dans « À examiner », par exemple après le permis de construire.",
+      "beobachtenTitel": "Revoir le grand projet plus tard",
+      "beobachtenText": "À cette date, il revient dans « Cette semaine », par exemple après le permis de construire.",
       "bisDatum": "Réexaminer le",
       "grund": "Raison"
     },
@@ -11624,15 +11694,17 @@
       "laufzeit_waerme_jahre": "Durée chaleur (années)",
       "nurAdmin": "Seule l’administration peut modifier.",
       "punkteTitel": "Comment naissent les points (0 à 100)",
-      "punkteText": "Chaque résultat reçoit des points de sept éléments. Dès 70 points très bien, dès 50 bien.",
+      "punkteText": "Seul le PV compte. Chaque résultat reçoit des points de cinq éléments, plus l’évaluation Youdera. Dès 70 points très bien, dès 50 bien.",
       "teil": {
-        "dach": "Toit : dès 500 m² de surface adaptée, 30 points dès 1'500 m² (sonnendach.ch)",
-        "nutzung": "Autoconsommation : industrie, froid, hôpital 20, artisanat 18, EMS 16, école et lotissement 14",
-        "heizung": "Chauffage : mazout 20, gaz 16, électrique 14 ; moitié s’il a moins de 15 ans ou moins de 50 kW",
-        "bauherr": "Maître d’ouvrage : entreprise 15, agriculture et commune 13, canton 12, église et coopérative 10, inconnu 7, privé, caisse de pension et société immobilière 5 (louent souvent)",
-        "fahrzeit": "Trajet : jusqu’à 30 min 10, jusqu’à 45 min 7, jusqu’à 60 min 4",
-        "wohnungen": "Logements pour un regroupement dans le cadre de la consommation propre (RCP) : dès 6 logements 3, dès 20 logements 5",
-        "youdera": "Évaluation Youdera : feu vert +10, orange 0, rouge −15 ; toit occupé ou aucune voie : écarté"
+        "youdera": "Évaluation Youdera : feu vert +10, orange 0, rouge −15 ; toit occupé ou aucune voie : écarté",
+        "groesse": "Taille de tout le toit adapté en kWc : dès {{min}} kWc {{ab}} points, {{max}} points dès {{voll}} kWc ; en dessous, pas de grand projet",
+        "eigenverbrauch": "Autoconsommation : {{liste}}",
+        "entscheid": "Qui décide : {{liste}}",
+        "anlass": "Pourquoi maintenant : {{liste}}",
+        "naehe": "Proximité : {{liste}} ; au-delà de 60 min seulement dès {{weit}} kWc (jusqu’à {{max}} min)",
+        "aus": "Non repris : commune et canton (passent par les appels d’offres), protégé, maison individuelle, toit déjà avec PV, chauffage seul. Les saisies manuelles et les demandes du site ne sont exclues que comme maison individuelle ou bâtiment protégé, sinon elles reçoivent seulement moins de points.",
+        "naeheStufe": "jusqu’à {{bis}} min {{punkte}}",
+        "verbrauch": "Une forte consommation est obligatoire : en dessous de {{kwh}} kWh d’électricité par an, pas de grand projet. La consommation vient de la facture (calculateur du site) ou est estimée d’après la surface et l’usage ; c’est indiqué sur le résultat."
       },
       "staffel": "Prix par kWc",
       "staffelBis": "jusqu’à {{bis}} kWc : CHF {{chf}}",
@@ -11656,7 +11728,8 @@
       "alle_other": "{{count}} à examiner",
       "nichts": "Aucun grand projet n’attend de décision.",
       "faellig": "À faire aujourd’hui",
-      "entscheiden": "À décider"
+      "entscheiden": "À décider",
+      "zurListe": "Vers les grands projets"
     },
     "suche": {
       "titel": "Recherche de toits",
@@ -11703,7 +11776,7 @@
     },
     "gebiet": {
       "titel": "Zone de recherche et tailles",
-      "text": "Par défaut, toutes les régions de dimension-solaire.ch. Une zone est un NPA comme centre avec un rayon. Pas de seuil strict : ce qui atteint la taille minimale entre dans la réserve, et les points (toiture, consommation, chauffage, propriétaire) décident lesquels entrent chaque semaine dans la liste.",
+      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 450 m² de surface adaptée (env. 75 kWc) entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
       "pro_woche": "Nouveaux par semaine",
       "ab_punkte": "Dans la réserve dès (points)",
       "min_dach_m2": "Toiture au moins (m²)",
@@ -11756,21 +11829,33 @@
     "auswahl": {
       "eigentuemer": "Propriétaire",
       "unbekannt": "encore inconnu",
-      "ja": "Oui, y aller",
+      "ja": "Reprendre",
       "nein": "Non …",
-      "tasteJa": "Oui, y aller (dans le pipeline)",
-      "tasteB": "Observer",
+      "tasteJa": "Reprendre (en cours, sans lead)",
+      "tasteB": "Plus tard",
       "tasteN": "Non avec motif",
       "tasten": "Touches :",
-      "leer": "Les prochains résultats de la recherche de toits arrivent lundi, ceux des appels d'offres tout de suite.",
+      "leer": "Les prochains toits PV arrivent lundi par la recherche de toits, les grands projets de construction de la feuille officielle tout de suite.",
       "woche": "Cette semaine",
       "anzahl": {
-        "bewilligt": "Oui",
-        "beobachten": "Observer",
+        "bewilligt": "Repris",
+        "beobachten": "Plus tard",
         "verworfen": "Non",
         "offen": "Encore ouverts"
       },
-      "vorrat": "Réserve : {{n}} résultats en attente. Cette semaine {{woche}} sur {{max}} libérés."
+      "vorrat": "Réserve : {{n}} résultats en attente. Cette semaine {{woche}} sur {{max}} libérés.",
+      "spaeter": "Plus tard",
+      "auftrag": "Mandat env. CHF {{chf}}",
+      "warum": "Pourquoi ça vaut la peine",
+      "entscheidet": "Décide",
+      "anrufen": "Appeler",
+      "rechercheLaeuft": "Il manque encore le propriétaire ou l’interlocuteur : la recherche continue, tu peux aussi le saisir à la main.",
+      "inArbeit": "En cours",
+      "inArbeitSumme": "{{n}} projets · {{kwp}} kWc",
+      "kwpDach": "{{kwp}} kWc de toit",
+      "kwpAnlage": "Installation {{kwp}} kWc · toit {{dach}} kWc",
+      "verbrauchGeschaetzt": "Consommation env. {{kwh}} kWh/an (estimée)",
+      "verbrauchRechnung": "Consommation {{kwh}} kWh/an (selon facture)"
     },
     "projekt": {
       "verlorenTitel": "Grand projet perdu",
@@ -11971,7 +12056,7 @@
       "seite": {
         "kunde": "Client",
         "youdera": "Youdera",
-        "wir": "Dimension"
+        "wir": "Nous"
       },
       "kanal": {
         "telefon": "Téléphone",
@@ -12064,6 +12149,18 @@
       "rechner": "calculateur",
       "eignung": "dimensionné sur la consommation",
       "schaetzung": "estimation du toit"
+    },
+    "grund": {
+      "groesse": "Toit de {{wert}} kWc",
+      "eigenverbrauch": "Beaucoup de courant le jour : {{wert}}",
+      "entscheid": "Décide : {{wert}}",
+      "anlass": "{{wert}}",
+      "naehe": "À {{wert}} min"
+    },
+    "anlass": {
+      "neubau": "Construction ou transformation annoncée",
+      "heizungsersatz": "Remplacement du chauffage prévu",
+      "fossil": "Chauffage mazout ou gaz : la pompe à chaleur arrive"
     }
   },
   "team": {
@@ -12340,7 +12437,7 @@
       "vereinbarungBis": "Convention jusqu’au {{datum}}",
       "ohneDatum": "Date ouverte",
       "wartetAufDich": "attend ta décision",
-      "ohneBudget": "Aucun budget saisi pour cette année (paramètres › team).",
+      "ohneBudget": "Aucun budget saisi pour cette année (paramètres › équipe).",
       "neu": "Planifier un cours",
       "beantragen": "Demander un cours",
       "neuText": "Avec une date, le cours est inscrit et le jour bloqué dans la planification.",
@@ -13422,7 +13519,10 @@
       "finanz_konten": "Comptes bancaires",
       "zahllaeufe": "Lots de paiement",
       "rechnung_zahlungen": "Paiement"
-    }
+    },
+    "was": "Quoi",
+    "am": "Supprimé le",
+    "hinweis": "Les éléments restaurés réapparaissent dans leur domaine, avec tout ce qui en fait partie."
   },
   "zugehoerigkeit": {
     "hauptkontakt": "Contact principal",
@@ -13821,7 +13921,6 @@
     },
     "person": "Personne",
     "nachtragen": "Ajouter un temps",
-    "entfernen": "Mettre à la corbeille",
     "woche": {
       "titel": "Semaine",
       "vorher": "Semaine précédente",
@@ -13903,7 +14002,7 @@
     "liste": {
       "titel": "Pointé",
       "leer": "Rien de pointé cette semaine",
-      "leerText": "Saisir avec « Démarrer » ou « Ajouter un temps ».",
+      "leerText": "Saisir avec « Arrivée » ou « Ajouter un temps ».",
       "projekt": "Projet {{nummer}}",
       "service": "Service",
       "reise": "Trajet",
@@ -13914,7 +14013,7 @@
       "zurueckziehen": "Retirer",
       "abwesenheiten": "Absences {{jahr}}",
       "keineAbwesenheit": "Aucune absence",
-      "keineAbwesenheitText": "Saisir vacances et absences avec « Demander une absence ».",
+      "keineAbwesenheitText": "Saisir vacances et absences en haut avec le bouton « Absence ».",
       "pausen": "Pause {{zeiten}}",
       "inPause": "en pause",
       "nachgetragen": "Ajouté à la main le {{am}} (pas pointé)",
@@ -13938,7 +14037,13 @@
       "tage": "{{tage}} jours ouvrables",
       "restDanach": "ensuite {{tage}} jours de vacances restants",
       "bewilligen": "Valider",
-      "ablehnen": "Refuser"
+      "ablehnen": "Refuser",
+      "rueckfrage": {
+        "titel": "Vraiment valider ?",
+        "eigen": "C’est ta propre demande.",
+        "minus": "Le compte de vacances deviendrait négatif : ensuite {{tage}} jours de vacances.",
+        "trotzdem": "Valider quand même"
+      }
     },
     "ablehnen": {
       "titel": "Refuser la demande",
@@ -13988,7 +14093,12 @@
       "art": "Veuillez choisir un type.",
       "bisVorVon": "« Au » est avant « Du ».",
       "pause": "Pause entre 0 et 600 minutes.",
-      "posten": "Veuillez choisir pour quoi."
+      "posten": "Veuillez choisir pour quoi.",
+      "zukunft": "Le jour est dans le futur.",
+      "pauseZuLang": "La pause est aussi longue que le temps de travail ou plus.",
+      "zuLang": "Plus de 14 heures d’affilée : veuillez vérifier et répartir.",
+      "startZukunft": "Le début est dans le futur.",
+      "endeZukunft": "La fin est dans le futur."
     },
     "einstellungen": {
       "leitung": "Direction du temps",

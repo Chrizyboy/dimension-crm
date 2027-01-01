@@ -6,6 +6,26 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.64
+
+- Grossprojekte sind jetzt ein Magnet für grosse PV-Aufträge: In die Liste kommen nur Dächer ab 75 kWp von Firmen, die selbst entscheiden und viel Strom brauchen (ohne viel Verbrauch kein Treffer; ob der Verbrauch gemessen oder geschätzt ist, steht am Fund). Gemeinden, Kantone und reine Heizungen fallen heraus (die laufen über Ausschreibungen).
+- **Übernehmen** legt keinen Lead mehr an. Leads, Kunden und Kennzahlen bleiben sauber, bis du in der Akte **An Verkauf übergeben** drückst.
+- Reiter **Diese Woche**, **In Arbeit**, **Später**. Jede Karte zeigt den möglichen Auftrag in CHF, die Gründe in Worten, wer entscheidet und wen man anruft.
+- Weniger Glocken: eine für alle neuen Treffer und eine für fällige Schritte. Die Karte auf Mein Tag erscheint nur, wenn du dort etwas tun musst.
+- Ein Geschäft liegt immer bei einer Person: Grossprojekt und Lead haben dieselbe verantwortliche Person. Später und Nein entscheidet wer übernimmt.
+
+## 1.3.63
+
+- Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.
+- Offert-Mail nur mit PDF; ist sie gesendet, steht die Offerte von selbst auf «Versendet». «Neue Version» nimmt keine unsinnigen Werte an. Beträge in Listen mit «exkl. MWST».
+- Richtofferte-PDF: Ertrag aus der eingegebenen Dachfläche, Batterie als nutzbare Kapazität, vereinbarter Termin steht drin, ohne Hinweis auf Dimension Solaire.
+
+## 1.3.62
+
+- Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.
+- Recht «Personal» sieht alle Zeiten, ändert aber nichts für andere. Bewilligt die Zeit-Leitung den eigenen Antrag oder Ferien ins Minus, fragt die App zuerst nach.
+- Service-Fälle nur an Personen, die Aftersales öffnen können. Mail-Fenster sagt, ob die Mail wirklich rausging, und warnt ohne Outlook-Verbindung. Mein Tag zeigt nur, was die Person sehen darf.
+
 ## 1.3.61
 
 - Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.

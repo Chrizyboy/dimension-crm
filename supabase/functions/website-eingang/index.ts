@@ -28,9 +28,16 @@ Deno.serve(async (req) => {
     const p = haloraAnfrage(daten)
     if (p.art === 'kein_lead') return antwort(200, { ok: true, lead: false, grund: p.grund })
     if (p.art === 'fehler') return antwort(400, { ok: false, fehler: 'unvollstaendig', felder: p.felder })
-    const r = await dienst.rpc<{ ergebnis: string; verkaufschance_id: string }>('lead_aus_website', {
-      p: { ...p.lead, mandant: 'halora' },
-    })
+    const r = await dienst.rpc<{ ergebnis: string; verkaufschance_id: string | null; grossprojekt_id?: string }>(
+      'lead_aus_website',
+      {
+        p: { ...p.lead, mandant: 'halora' },
+      },
+    )
+    // Ohne Lead (z. B. dieselbe Anfrage nochmals): nichts nachschlagen.
+    if (!r.verkaufschance_id) {
+      return antwort(200, { ok: true, lead: false, grossprojekt: Boolean(r.grossprojekt_id), ergebnis: r.ergebnis })
+    }
     const [lead] = await dienst.lies<{ nummer: string }[]>(
       `verkaufschancen?id=eq.${encodeURIComponent(r.verkaufschance_id)}&select=nummer`,
     )

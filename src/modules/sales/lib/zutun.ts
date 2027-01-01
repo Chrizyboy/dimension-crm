@@ -30,10 +30,10 @@ const OFFERIERT = new Set(['offeriert', 'nachfassen', 'vertagt'])
  * Die Arbeitsliste des Verkaufs: «Jetzt» (neue Anfragen ohne Anruf, mit der 15-Minuten-Uhr), «Heute»
  * (Rückrufe, Termine, Nachfassen, Wiedervorlagen, liegengebliebene Leads) und «Diese Woche».
  * Übernommene Leads aus V233 zählen nicht für die Uhr, sie wären alle «zu spät».
- * Mit `einVorgang` (Entscheid 0073) bleiben neue Leads aus einem eigenen Grossprojekt-Fund draussen: ihr nächster
- * Schritt steht im Grossprojekt, niemand wartet auf einen Anruf innert 15 Minuten.
+ * Neue Leads aus einem Grossprojekt (Quelle «grossprojekt», Entscheid 0073/0082) haben in allen Mandaten keine Uhr:
+ * niemand wartet auf einen Anruf innert 15 Minuten. Liegen sie 5 Tage, erinnert «Heute» wie bei jedem Lead.
  */
-export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufEinstellung, einVorgang = false): ZuTun {
+export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufEinstellung): ZuTun {
   const heute = heuteIso(jetzt)
   const jetztListe: ZuTunEintrag[] = []
   const heuteListe: ZuTunEintrag[] = []
@@ -56,8 +56,8 @@ export function zuTun(geschaefte: readonly Geschaeft[], jetzt: Date, e: VerkaufE
     }
     switch (g.stand) {
       case 'lead_neu': {
-        if (einVorgang && g.quelle === 'grossprojekt') break
-        if (!g.erstkontaktAm && !g.uebernommen && g.eingangZeit) {
+        // Aus einem Grossprojekt: keine 15-Minuten-Uhr (niemand hat angefragt), aber liegt er, erinnert «Heute».
+        if (g.quelle !== 'grossprojekt' && !g.erstkontaktAm && !g.uebernommen && g.eingangZeit) {
           const minuten = arbeitsminuten(new Date(g.eingangZeit), jetzt, e)
           const ton =
             minuten >= e.eskalation_minuten ? 'kritisch' : minuten >= e.erstkontakt_minuten ? 'warnung' : 'normal'

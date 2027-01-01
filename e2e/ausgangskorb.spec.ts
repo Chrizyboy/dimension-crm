@@ -49,8 +49,19 @@ async function foto(page: Page, name: string) {
   if (ordner) await page.screenshot({ path: `${ordner}/${name}.png`, fullPage: false })
 }
 
+// Rote Prüfung sperrt die Freigabe (Prüfung 1.1.2027): für diesen Test hat Anna ein erfundenes verbundenes Outlook
+// (Rückgängig verhindert das Senden). Aufgeräumt wird immer über das Konto «e2e-erfunden», auch nach einem Abbruch.
+const OUTLOOK_WEG = `delete from intern.microsoft_verbindungen where konto = 'e2e-erfunden'`
+
+test.afterAll(() => {
+  sql(OUTLOOK_WEG)
+})
+
 test.beforeAll(() => {
   const admin = person('admin@test.local')
+  sql(OUTLOOK_WEG)
+  sql(`insert into intern.microsoft_verbindungen (person_id, konto, token) values (${admin}, 'e2e-erfunden', 'erfunden')
+       on conflict (person_id) do nothing`)
   const kunde = sql(
     `insert into public.kontakte (vorname, nachname, email, sprache) values ('Familie', 'Beispiel ${lauf}', 'familie.beispiel-${lauf}@beispiel.test', 'de') returning id`,
   )

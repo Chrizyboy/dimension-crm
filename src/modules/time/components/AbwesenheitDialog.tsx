@@ -35,7 +35,7 @@ export function AbwesenheitDialog({
   const arten = useAuswahl('abwesenheit')
   const { laeuft, aus } = useAktion()
   const [w, setW] = useState({
-    person_id: abwesenheit?.person_id ?? (daten.leitung ? vorgabePerson : daten.ich),
+    person_id: abwesenheit?.person_id ?? (daten.aendern ? vorgabePerson : daten.ich),
     art: abwesenheit?.art ?? 'ferien',
     von: abwesenheit?.von ?? vorgabeTag ?? '',
     bis: abwesenheit?.bis ?? vorgabeTag ?? '',
@@ -44,12 +44,14 @@ export function AbwesenheitDialog({
   })
   const [gezeigt, setGezeigt] = useState(false)
   const pruefung = abwesenheitSchema.safeParse(w)
+  // Sobald beide Daten stehen, gleich zeigen, wenn «Bis» vor «Von» liegt (nicht erst nach dem Klick).
+  const zeigen = gezeigt || Boolean(w.von && w.bis)
   const fehler =
-    pruefung.success || !gezeigt
+    pruefung.success || !zeigen
       ? {}
       : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
   const eigenschaften = arten.finde(w.art)?.eigenschaften ?? {}
-  const braucht = eigenschaften.bewilligung !== false && !daten.leitung
+  const braucht = eigenschaften.bewilligung !== false && !daten.aendern
   const tage = arbeitstage(
     w.von,
     w.bis,
@@ -57,6 +59,7 @@ export function AbwesenheitDialog({
     w.halbtag,
   )
   const person = daten.personen.find((p) => p.id === w.person_id)
+  const restDanach = eigenschaften.ferien === true && person ? person.konto.ferien.rest - tage : null
 
   async function speichern() {
     setGezeigt(true)
@@ -79,7 +82,7 @@ export function AbwesenheitDialog({
         titel={t(
           abwesenheit
             ? 'zeit.abwesenheit.bearbeiten'
-            : daten.leitung
+            : daten.aendern
               ? 'zeit.abwesenheit.erfassen'
               : 'zeit.abwesenheit.beantragen',
         )}
@@ -89,14 +92,14 @@ export function AbwesenheitDialog({
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>
-            <Button onClick={() => void speichern()} laedt={laeuft}>
+            <Button onClick={() => void speichern()} laedt={laeuft} disabled={zeigen && !pruefung.success}>
               {braucht ? t('zeit.abwesenheit.senden') : t('allgemein.speichern')}
             </Button>
           </>
         }
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {daten.leitung && (
+          {daten.aendern && (
             <Feld id="aw-person" label={t('zeit.person')} pflicht className="sm:col-span-2">
               <Auswahl
                 id="aw-person"
@@ -161,9 +164,14 @@ export function AbwesenheitDialog({
         </div>
         <p className="bg-muted mt-4 rounded-md px-3 py-2 text-sm">
           {t('zeit.abwesenheit.tage', { tage: tageText(tage) })}
-          {eigenschaften.ferien === true && person
-            ? ` · ${t('zeit.antraege.restDanach', { tage: tageText(person.konto.ferien.rest - tage) })}`
-            : ''}
+          {restDanach !== null && (
+            <>
+              {' · '}
+              <span className={restDanach < 0 ? 'text-warn font-semibold' : undefined}>
+                {t('zeit.antraege.restDanach', { tage: tageText(restDanach) })}
+              </span>
+            </>
+          )}
           {' · '}
           {braucht ? t('zeit.abwesenheit.brauchtBewilligung') : t('zeit.abwesenheit.sofort')}
         </p>

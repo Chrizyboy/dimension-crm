@@ -12,20 +12,30 @@ import { useUi } from '@/stores/ui'
 import { tagesMailText } from '../lib/tag'
 import { tagMailSchema } from '../schema'
 import { tagesMailSenden } from '../services/meinTag'
-import type { MeinTag } from '../types'
+import type { MeinTag, TagListeName } from '../types'
 
 /**
  * «Übersicht per Mail an mich» (V233 heuteMailText): zeigt den Text vor dem Senden. Der Klick auf «An mich
  * senden» ist die Freigabe; die Mail geht über den Ausgangskorb aus dem eigenen Postfach.
  */
-export function TagesMail({ tag, onSchliessen }: { tag: MeinTag; onSchliessen: () => void }) {
+export function TagesMail({
+  tag,
+  onSchliessen,
+  listeErlaubt = () => true,
+}: {
+  tag: MeinTag
+  onSchliessen: () => void
+  /** Wie auf «Mein Tag»: Listen gesperrter Bereiche kommen nicht in die Mail. */
+  listeErlaubt?: (liste: TagListeName) => boolean
+}) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
   const ich = useAnmeldung((z) => z.ich)
   const datum = formatDatum(tag.heute)
-  const [an, setAn] = useState(ich?.email ?? '')
+  // Nur an die eigene Adresse (Titel «an mich»); die Datenbank lehnt jede andere ab (Prüfung 1.1.2027, TEAM-04).
+  const an = ich?.email ?? ''
   const [text, setText] = useState(() =>
-    tagesMailText(tag, (l) => t(`tag.liste.${l}`), t('tag.mail.kopf', { datum, name: tag.person.name })),
+    tagesMailText(tag, (l) => t(`tag.liste.${l}`), t('tag.mail.kopf', { datum, name: tag.person.name }), listeErlaubt),
   )
   const [laeuft, setLaeuft] = useState(false)
   const gueltig = tagMailSchema.safeParse({ an }).success
@@ -67,14 +77,7 @@ export function TagesMail({ tag, onSchliessen }: { tag: MeinTag; onSchliessen: (
             label={t('tag.mail.an')}
             {...(ich?.email ? {} : { hinweis: t('tag.mail.ohneAdresse') })}
           >
-            <Input
-              id="tag-mail-an"
-              type="email"
-              value={an}
-              onChange={(e) => {
-                setAn(e.target.value)
-              }}
-            />
+            <Input id="tag-mail-an" type="email" value={an} readOnly />
           </Feld>
           <Textarea
             aria-label={t('tag.mail.titel')}

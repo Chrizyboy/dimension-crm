@@ -62,7 +62,7 @@ export function AuszahlenDialog({
         titel={t('spesen.auszahlen.titel', { count: eigen.length })}
         beschreibung={t('spesen.auszahlen.text', {
           betrag: formatChf(summe(eigen), { mitWaehrung: true }),
-          personen: jePerson(eigen).length,
+          count: jePerson(eigen).length,
         })}
         fuss={
           <>

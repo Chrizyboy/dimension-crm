@@ -7,7 +7,7 @@ import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
-import { useFahrzeuge, useWahl } from '../hooks/useRessourcen'
+import { useBelegung, useFahrzeuge, useWahl } from '../hooks/useRessourcen'
 import { heuteZuerich } from '../lib/fristen'
 import { reservieren } from '../services/belegung'
 import type { Belegung } from '../types'
@@ -44,6 +44,18 @@ export function ReservierenDialog({
   const [person, setPerson] = useState(einsatz?.person_id ?? ich?.id ?? NIEMAND)
   const [zweck, setZweck] = useState('')
   const gueltig = von && bis && bis >= von && (!einsatz || fahrzeug)
+  // Grund statt grauem Knopf, und Warnung bei schon belegtem Zeitraum (Prüfung 1.1.2027, TEAM-24). Speichern bleibt
+  // erlaubt wie bisher; «Zu erledigen» meldet doppelt Verplantes weiter.
+  const zielFahrzeug = einsatz ? fahrzeug : (bezug?.fahrzeug ?? null)
+  const zielGeraet = einsatz ? null : (bezug?.geraet ?? null)
+  const belegung = useBelegung(von || heute, bis >= von ? bis : von || heute).data ?? []
+  const belegt = belegung.some(
+    (b) =>
+      b.reservierung_id !== id &&
+      ((zielFahrzeug && b.fahrzeug_id === zielFahrzeug) || (zielGeraet && b.geraet_id === zielGeraet)),
+  )
+  const hinweis =
+    von && bis && bis < von ? t('fuhrpark.reservieren.bisVorVon') : belegt ? t('fuhrpark.reservieren.belegt') : null
 
   async function speichern() {
     const ok = await aus(
@@ -79,6 +91,11 @@ export function ReservierenDialog({
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>
+            {hinweis && (
+              <p role="alert" className="text-warn mr-auto text-sm">
+                {hinweis}
+              </p>
+            )}
             <Button onClick={() => void speichern()} laedt={laeuft} disabled={!gueltig}>
               {t('fuhrpark.reservieren.knopf')}
             </Button>

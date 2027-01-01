@@ -29,6 +29,7 @@ export function UnterlagenBox({ o }: { o: Offerte }) {
             <label className="flex items-start gap-2">
               <Checkbox
                 className="mt-0.5"
+                aria-label={sprache === 'fr' ? u.fr : u.de}
                 checked={!!o.unterlagen[u.id]}
                 onCheckedChange={(an) => {
                   setzen.mutate(

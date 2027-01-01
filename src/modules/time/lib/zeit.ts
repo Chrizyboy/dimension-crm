@@ -103,3 +103,37 @@ export function monatsTage(jahr: number, monat: number): string[] {
   for (let d = erster; d.slice(5, 7) === erster.slice(5, 7); d = plusTage(d, 1)) tage.push(d)
   return tage
 }
+
+/**
+ * ISO-Kalenderwoche (wie in der Schweiz üblich) eines Tages «JJJJ-MM-TT»: die Woche gehört zum Jahr ihres
+ * Donnerstags. 28.12.2026 = Woche 53, 04.01.2027 = Woche 1 (vorher falsch 52 und 2, Prüfung 1.1.2027).
+ */
+export function kalenderwoche(tag: string): number {
+  const d = new Date(`${tag}T12:00:00Z`)
+  const donnerstag = new Date(d.getTime() + (3 - ((d.getUTCDay() + 6) % 7)) * 86_400_000)
+  const jahresbeginn = Date.UTC(donnerstag.getUTCFullYear(), 0, 1)
+  return Math.floor((donnerstag.getTime() - jahresbeginn) / 86_400_000 / 7) + 1
+}
+
+/** Französische Namen der Feiertage (die Tagesliste der Datenbank liefert nur den deutschen, `intern.feiertage_alle`). */
+const FEIERTAG_FR: Record<string, string> = {
+  Neujahr: 'Nouvel An',
+  Berchtoldstag: 'Saint-Berchtold',
+  Karfreitag: 'Vendredi saint',
+  Ostermontag: 'Lundi de Pâques',
+  'Tag der Arbeit': 'Fête du travail',
+  Auffahrt: 'Ascension',
+  Pfingstmontag: 'Lundi de Pentecôte',
+  Fronleichnam: 'Fête-Dieu',
+  Bundesfeier: 'Fête nationale',
+  'Mariä Himmelfahrt': 'Assomption',
+  Allerheiligen: 'Toussaint',
+  'Mariä Empfängnis': 'Immaculée Conception',
+  Weihnachten: 'Noël',
+  Stephanstag: 'Saint-Étienne',
+}
+
+/** Name eines Feiertags in der Sprache der Person (unbekannte Namen bleiben, wie sie sind). */
+export function feiertagName(nameDe: string, sprache: 'de' | 'fr'): string {
+  return sprache === 'fr' ? (FEIERTAG_FR[nameDe] ?? nameDe) : nameDe
+}

@@ -10,7 +10,7 @@ import { formatChf, parseChf } from '@/lib/format'
 import type { KiBeleg } from '@/services/ki'
 import { useAktion } from '../hooks/useAktion'
 import { heuteZuerich, kmBetrag, mwstAusBetrag } from '../lib/spesen'
-import { speseSchema } from '../schema'
+import { speseGrund, speseSchema } from '../schema'
 import { speseAendern, speseErfassen } from '../services/spesen'
 import type { NeueSpese, Spese } from '../types'
 import { BelegFeld } from './BelegFeld'
@@ -101,7 +101,18 @@ export function SpeseErfassen({
   const rappen = w.art === 'kilometer' ? kmBetrag(km, satz) : (parseChf(w.betrag) ?? 0)
   const mwstSatz = w.mwst === '' ? null : Number(w.mwst)
   const kat = kategorien.find((k) => k.schluessel === w.kategorie)
+  // Grund sichtbar machen statt nur den Knopf grau (Prüfung 1.1.2027, TEAM-10): Zukunft, Minus, Buchstaben, Tippfehler.
+  const grund = speseGrund({
+    datum: w.datum,
+    heute: heuteZuerich(),
+    betragText: w.betrag,
+    betrag_rappen: w.art === 'kilometer' ? rappen : parseChf(w.betrag),
+    kilometer: w.art === 'kilometer',
+    kmText: w.km,
+    km,
+  })
   const gueltig =
+    !grund &&
     speseSchema.safeParse({ datum: w.datum, betrag_rappen: rappen, kategorie: w.kategorie, zweck: w.zweck }).success &&
     (w.art === 'beleg' || km > 0)
 
@@ -182,6 +193,11 @@ export function SpeseErfassen({
         }
         fuss={
           <>
+            {grund && (
+              <p role="alert" className="text-bad mr-auto self-center text-xs">
+                {t(grund)}
+              </p>
+            )}
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>

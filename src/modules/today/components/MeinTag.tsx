@@ -75,7 +75,7 @@ export default function MeinTag({
   verkaufKarten?: ReactNode
   /** Karten anderer Bereiche (Projekte, Finanzen, Spesen …) im selben Raster wie die eigenen, wie in V234. */
   bereichKarten?: ReactNode
-  /** Ob die Person den Bereich einer Liste hat; nur dann steht sie leer unter «Nichts offen». */
+  /** Ob die Person den Bereich einer Liste hat; nur dann erscheint die Karte (oder leer unter «Nichts offen»). */
   listeErlaubt?: (liste: TagListeName) => boolean
 }) {
   const { t } = useTranslation()
@@ -125,7 +125,9 @@ export default function MeinTag({
       })
     : ''
   const offen = d ? anzahlOffen(d) : 0
-  const weitere = d ? WEITERE.filter((w) => listeVon(d, w.liste).anzahl > 0) : []
+  // Nur Karten aus Bereichen, die die Person öffnen darf; sonst führte der Klick auf «nicht freigegeben» und sie sähe
+  // Beträge aus gesperrten Bereichen (Prüfung 1.1.2027, TEAM-08).
+  const weitere = d ? WEITERE.filter((w) => listeErlaubt(w.liste) && listeVon(d, w.liste).anzahl > 0) : []
 
   // V234: Termine und Aufgaben zuerst, dann die übrigen Karten; nur was Punkte hat.
   const aufgabenLeer = d ? d.aufgaben.anzahl + d.vergeben.anzahl === 0 : true
@@ -234,7 +236,7 @@ export default function MeinTag({
             ))}
             {d.ziele && <ZieleKarte ziele={d.ziele} darfSetzen={Boolean(d.darf_ziele as boolean | undefined)} />}
             <TeamHeute />
-            <WetterKarte />
+            <WetterKarte mitLink={listeErlaubt('fristen')} />
           </div>
 
           {bereichKarten && <div data-testid="tag-bereiche">{bereichKarten}</div>}
@@ -269,6 +271,7 @@ export default function MeinTag({
       {mail && d && (
         <TagesMail
           tag={d}
+          listeErlaubt={listeErlaubt}
           onSchliessen={() => {
             setMail(false)
           }}

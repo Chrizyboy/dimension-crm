@@ -31,8 +31,8 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 ### Die Offerte senden
 
-1. Nach dem Okay die Offerte öffnen und **Per Mail senden** wählen. Der Text ist in der Sprache des Kunden.
-2. Die Mail liegt im [Ausgangskorb](kapitel:outbox) und geht nach deiner Freigabe raus.
+1. Nach dem Okay die Offerte öffnen und **Per Mail senden** wählen. Der Text ist in der Sprache des Kunden, das PDF der Offerte ist angehängt. Ohne angekreuztes PDF geht die Mail nicht weg.
+2. Die Mail liegt im [Ausgangskorb](kapitel:outbox) und geht nach deiner Freigabe raus. Sobald sie gesendet ist, steht die Offerte von selbst auf «Versendet» und das Nachfassen läuft.
 3. Wurde sie anders verschickt (Post, persönlich): **Versendet** setzen.
 
 ### Nachfassen
@@ -58,7 +58,9 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 ### Eine überarbeitete Version erfassen
 
 1. Offerte öffnen, **Neue Version**, neues PDF hineinziehen und kurz notieren, was geändert wurde.
-2. Alle Versionen bleiben unter **Versionen** sichtbar.
+2. Betrag und kWp müssen grösser als 0 sein, sonst steht am Feld, was fehlt.
+3. **Als aktuelle Offerte übernehmen** übernimmt die Werte. Als gesendet gilt die Offerte damit nicht, das tut nur **Versendet**. Ist sie schon versendet, beginnt das Nachfassen am ersten Tag des Plans neu.
+4. Alle Versionen bleiben unter **Versionen** sichtbar.
 
 ### Die Offerte fürs Kundenportal freigeben (Halora)
 
@@ -139,6 +141,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 01.01.2027: **Neue Version** nimmt keine unsinnigen Werte mehr an und stellt eine noch nicht versendete Offerte nicht mehr auf «Gesendet». **Per Mail senden** geht nur mit angehängtem PDF. Die Richtofferte meldet, wenn die Module auf der Dachfläche keinen Platz haben. Im Richtofferte-PDF kommt der Jahresertrag aus der eingegebenen Dachfläche, die Batterie steht als nutzbare Kapazität, die Klima-Fussnote nur bei einer Klimaanlage, und ein schon vereinbarter Termin steht als «Ihr Termin vor Ort»; der Hinweis auf Dimension Solaire ist weg. Beträge in Listen tragen «exkl. MWST». Ist die Offert-Mail gesendet, steht die Offerte von selbst auf «Versendet»; **Versendet** nimmt kein Datum in der Zukunft mehr an.
 - 01.01.2027: Im Mandat Halora sind die Knöpfe **Bulle** ausgeblendet (Reiter und Filter), weil Halora nur in Muri arbeitet. Die Mails zu Offerte und Nachfassen lauten im Mandat Halora auf **Halora Energie AG**.
 - 31.12.2026: **Kunde kann den Werkvertrag gleich unterschreiben** im Abschnitt **Auswahl im Portal** (Halora, noch aus): Aus der Auswahl des Kunden entsteht sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst die Zahlungsbedingung und wer für uns unterschreibt.
 - 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt unter **Regeln ändern** an, was zusammengehört, und klickst **Auswahl freischalten**. Zwei Speicher (oder zwei Wechselrichter) kann der Kunde nie zusammen wählen, ausser du erlaubst es ausdrücklich. Sein Wunsch kommt als Aufgabe zu dir.

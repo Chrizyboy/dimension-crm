@@ -125,7 +125,7 @@ export function Kopfzeile() {
               aria-hidden="true"
               className="flex size-10 items-center justify-center rounded-full bg-[image:var(--akzent-verlauf)] text-[13px] font-bold text-[#120a00] shadow-[var(--glas-schatten)]"
             >
-              {kurzzeichenVon({ name })}
+              {kurzzeichenVon({ name, kurzzeichen: ich?.kurzzeichen ?? null })}
             </span>
           </MenueAusloeser>
           <MenueInhalt align="end" className="w-56">
