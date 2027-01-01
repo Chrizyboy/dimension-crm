@@ -3770,7 +3770,9 @@
     "finanzen_rechnung_negativ": "Une facture d’un montant négatif ne peut pas être émise.",
     "finanzen_vertrag_storniert": "Le contrat d’entreprise de ce projet est annulé. Plus rien n’en est facturé.",
     "service_termin_vor_eingang": "L’intervention est antérieure à l’entrée du cas.",
-    "werkvertrag_zahlangaben_fehlen": "Pour la facture d’acompte, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Envoyer sans facture ou facturer par AbaNinja."
+    "werkvertrag_zahlangaben_fehlen": "Pour la facture d’acompte, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Envoyer sans facture ou facturer par AbaNinja.",
+    "projekt_rueckgaengig_spaeter": "Le projet a évolué depuis cette étape de chantier (étapes, interventions ou installation). Annuler l’écraserait : merci de corriger à la main dans le planning ou la feuille de route.",
+    "papierkorb_zahlung_storniert": "La facture est annulée : le paiement n’y revient plus."
   },
   "ausgang": {
     "knopf": {
@@ -5004,9 +5006,9 @@
       "spaet_other": "{{count}} autorisations en retard",
       "rueckgaengigFrage": {
         "titel": "Annuler la dernière étape de chantier ?",
-        "wann": "Planifié le {{am}}.",
-        "was": "L’état, la date de chantier et les jours de montage reviennent à l’état d’avant la planification. Les interventions et étapes créées ou réglées lors de la planification sont annulées ou mises à la corbeille.",
-        "bleibt": "Ce qui a été fait ou planifié à la main depuis (p. ex. autorisations, autres interventions) reste. L’étape figure dans l’historique."
+        "wann": "État enregistré le {{am}}.",
+        "was": "L’état, la date de chantier et les jours de montage reviennent à l’état enregistré ; les interventions, étapes et installation créées par cette étape vont à la corbeille.",
+        "bleibt": "Si le projet a évolué depuis, Halora Work refuse plutôt que d’écraser ce travail. L’étape figure dans l’historique."
       }
     },
     "feld": {

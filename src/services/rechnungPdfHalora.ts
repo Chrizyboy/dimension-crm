@@ -50,7 +50,8 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
   titel(b, kopfTitel)
   // Keine Unterzeile, die nur den Kopftitel wiederholt («Teilrechnung / Teilrechnung 200005»).
   const unter = r.titel.trim()
-  if (unter && unter !== r.positionen[0]?.text.trim() && !unter.startsWith(kopfTitel)) unterzeile(b, r.titel)
+  const doppelt = unter === kopfTitel || unter === `${kopfTitel} ${r.projekt_nummer ?? ''}`.trim()
+  if (unter && unter !== r.positionen[0]?.text.trim() && !doppelt) unterzeile(b, r.titel)
   else b.y -= 10
 
   const angaben: [string, string][] = [

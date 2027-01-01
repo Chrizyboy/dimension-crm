@@ -65,9 +65,9 @@ begin
 end
 $$;
 
--- «Letzten Bau-Schritt rückgängig» nimmt nur zurück, was beim letzten Einplanen geschah. Was seither von Hand
--- erledigt oder geplant wurde (Bewilligungen, Einsätze, Anlage), bleibt; der Schritt steht im Verlauf (Prüfung 1.1.2027:
--- Bewilligungen 3 von 3 fielen auf 0 von 3, der Einsatz verschwand).
+-- «Letzten Bau-Schritt rückgängig» stellt den gemerkten Stand (bau_vorher) nur wieder her, solange seither nichts
+-- am Projekt weiterging. Sonst würde es spätere Arbeit überschreiben (Prüfung 1.1.2027: Termin verschoben, Bewilligungen
+-- erledigt, danach setzte «rückgängig» alles auf «Auftrag / ohne Bautermin» zurück). Der Schritt steht im Verlauf.
 create or replace function public.projekt_bau_rueckgaengig(p_id uuid)
 returns void
 language plpgsql security invoker set search_path = '' as $$
@@ -80,8 +80,15 @@ begin
   select * into pr from public.projekte where id = p_id and geloescht_am is null for update;
   v := pr.bau_vorher;
   if v is null then raise exception using errcode = 'P0001', message = 'projekt.nichts_rueckgaengig'; end if;
-  -- Einplanen, Schritte und Einsätze laufen in einer Transaktion: alles mit Zeitstempel danach kam später dazu.
-  v_am := coalesce((v ->> 'am')::timestamptz, '-infinity'::timestamptz);
+  -- Der Bau-Schritt ändert Projekt, Schritte und Einsätze in einer Transaktion (Zeitstempel = «am»); was einen
+  -- späteren Zeitstempel trägt, kam danach. Dann lieber von Hand korrigieren als Späteres stillschweigend verlieren.
+  v_am := (v ->> 'am')::timestamptz;
+  if v_am is null
+     or exists (select 1 from public.projekt_schritte x where x.projekt_id = p_id and x.geaendert_am > v_am)
+     or exists (select 1 from public.einsaetze x where x.projekt_id = p_id and x.geaendert_am > v_am)
+     or exists (select 1 from public.anlagen x where x.projekt_id = p_id and x.geaendert_am > v_am) then
+    raise exception using errcode = 'P0001', message = 'projekt.rueckgaengig_spaeter';
+  end if;
 
   update public.projekte set status = v ->> 'status', bau_status = v ->> 'bau_status',
          baubeginn = (v ->> 'baubeginn')::date, werktage = (v ->> 'werktage')::numeric,
@@ -89,24 +96,24 @@ begin
          unterzeichnet_am = (v ->> 'unterzeichnet_am')::date, bau_vorher = null
    where id = p_id;
 
-  -- Schritte: frühere Werte zurück, neu entstandene in den Papierkorb; später von Hand geänderte bleiben.
+  -- Schritte: frühere Werte zurück, neu entstandene in den Papierkorb.
   for s in select * from jsonb_array_elements(v -> 'schritte') loop
     update public.projekt_schritte set stand = s ->> 'stand', eingereicht_am = (s ->> 'eingereicht_am')::date,
            erledigt_am = (s ->> 'erledigt_am')::date, geloescht_am = (s ->> 'geloescht_am')::timestamptz
-     where id = (s ->> 'id')::uuid and geaendert_am <= v_am;
+     where id = (s ->> 'id')::uuid;
   end loop;
   update public.projekt_schritte set geloescht_am = now()
-   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+   where projekt_id = p_id and geloescht_am is null
      and id not in (select (x ->> 'id')::uuid from jsonb_array_elements(v -> 'schritte') x);
   update public.einsaetze set geloescht_am = now()
-   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+   where projekt_id = p_id and geloescht_am is null
      and id not in (select x::text::uuid from jsonb_array_elements_text(v -> 'einsaetze') x);
   update public.anlagen set geloescht_am = now()
-   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+   where projekt_id = p_id and geloescht_am is null
      and id not in (select x::text::uuid from jsonb_array_elements_text(v -> 'anlagen') x);
 
   perform intern.vermerke(pr.kontakt_id, null, pr.id,
-    'Einplanen vom ' || to_char(v_am at time zone 'Europe/Zurich', 'DD.MM.YYYY HH24:MI') || ' rückgängig gemacht',
+    'Bau-Schritt vom ' || to_char(v_am at time zone 'Europe/Zurich', 'DD.MM.YYYY HH24:MI') || ' rückgängig gemacht',
     jsonb_build_object('projekt_id', pr.id));
 end
 $$;
@@ -272,7 +279,7 @@ begin
     if p_tabelle = 'rechnung_zahlungen'
        and exists (select 1 from public.rechnung_zahlungen z join public.rechnungen r on r.id = z.rechnung_id
                     where z.id = p_id and r.status = 'storniert') then
-      return 'papierkorb.gebucht';
+      return 'papierkorb.zahlung_storniert';
     end if;
     return null;
   end if;
@@ -970,6 +977,21 @@ $function$
 
 ;
 
+-- Die Zahlungsbedingung steht in angaben.zahlung; ein technischer Schlüssel («40_30_30») gehört nicht in die Notiz,
+-- egal welcher Weg den Vertrag anlegt (Auftrag, Kundenportal).
+create or replace function intern.werkvertrag_notiz_pruefen() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if new.notiz in (select a.schluessel from public.auswahlwerte a where a.liste = 'zahlungskondition') then
+    new.notiz := null;
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists zz_notiz on public.werkvertraege;
+create trigger zz_notiz before insert or update of notiz on public.werkvertraege
+  for each row execute function intern.werkvertrag_notiz_pruefen();
+
 -- Bisherige Verträge: technischer Schlüssel der Zahlungsbedingung aus der Notiz (Akte und Zeitachse zeigten ihn).
 update public.werkvertraege set notiz = null
  where notiz in (select a.schluessel from public.auswahlwerte a where a.liste = 'zahlungskondition');
@@ -1032,7 +1054,9 @@ begin
   if w.status = 'storniert' then raise exception using errcode = 'P0001', message = 'werkvertrag.storniert'; end if;
   select * into z from public.zahlungsplan
    where projekt_id = w.projekt_id and geloescht_am is null
-   order by faellig_am nulls last, betrag_rappen desc limit 1;
+   -- Erste Rate wie in rechnung_entwurf (Reihenfolge im Zahlungsplan): sonst wäre die mitgeschickte «Anzahlung»
+   -- ohne Fälligkeit die grösste Rate und hiesse «Teilrechnung».
+   order by reihenfolge nulls last, faellig_am nulls last, erstellt_am, id limit 1;
   if not found then raise exception using errcode = 'P0001', message = 'werkvertrag.kein_zahlungsplan'; end if;
   select * into r from public.rechnungen
    where zahlungsplan_id = z.id and geloescht_am is null and status <> 'storniert' order by erstellt_am desc limit 1;

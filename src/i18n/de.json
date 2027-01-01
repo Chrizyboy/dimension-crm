@@ -3770,7 +3770,9 @@
     "finanzen_rechnung_negativ": "Eine Rechnung über einen negativen Betrag lässt sich nicht stellen.",
     "finanzen_vertrag_storniert": "Der Werkvertrag dieses Projekts ist storniert. Daraus wird nichts mehr verrechnet.",
     "service_termin_vor_eingang": "Der Einsatz liegt vor dem Eingang des Falls.",
-    "werkvertrag_zahlangaben_fehlen": "Für die Anzahlungsrechnung fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne Rechnung senden oder über AbaNinja verrechnen."
+    "werkvertrag_zahlangaben_fehlen": "Für die Anzahlungsrechnung fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne Rechnung senden oder über AbaNinja verrechnen.",
+    "projekt_rueckgaengig_spaeter": "Seit diesem Bau-Schritt wurde am Projekt weitergearbeitet (Schritte, Einsätze oder Anlage). Rückgängig würde das überschreiben: bitte im Zeitplan oder Fahrplan von Hand korrigieren.",
+    "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück."
   },
   "ausgang": {
     "knopf": {
@@ -5004,9 +5006,9 @@
       "spaet_other": "{{count}} Bewilligungen überfällig",
       "rueckgaengigFrage": {
         "titel": "Letzten Bau-Schritt rückgängig machen?",
-        "wann": "Eingeplant am {{am}}.",
-        "was": "Stand, Bautermin und Montagetage kommen zurück auf den Stand vor dem Einplanen. Einsätze und Schritte, die beim Einplanen entstanden oder gesetzt wurden, gehen zurück bzw. in den Papierkorb.",
-        "bleibt": "Was seither von Hand erledigt oder geplant wurde (z. B. Bewilligungen, weitere Einsätze), bleibt. Der Schritt steht im Verlauf."
+        "wann": "Gemerkter Stand vom {{am}}.",
+        "was": "Stand, Bautermin und Montagetage kommen zurück auf den gemerkten Stand; Einsätze, Schritte und Anlage, die dieser Schritt angelegt hat, gehen in den Papierkorb.",
+        "bleibt": "Wurde seither am Projekt weitergearbeitet, lehnt Halora Work das ab, statt spätere Arbeit zu überschreiben. Der Schritt steht im Verlauf."
       }
     },
     "feld": {

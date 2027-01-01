@@ -47,12 +47,17 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   // IBN-Protokoll: ohne jeden Prüfpunkt sperrt auch die Datenbank. Nicht jeder Punkt passt zu jeder Anlage
   // (Wärmepumpe, ohne Batterie): einzelne offene Punkte bestätigt die Person ausdrücklich.
   const punkte = usePruefpunkte()
+  const ausgefuellt = (v: string | boolean | null | undefined) =>
+    typeof v === 'boolean' || (v != null && v.trim() !== '')
   const punkteOffen =
-    r.art === 'ibn'
-      ? (punkte.data ?? []).filter((p) => r.pruefpunkte[p.schluessel] == null || r.pruefpunkte[p.schluessel] === '')
-      : []
-  // Wie die Datenbank: gar kein Punkt ausgefüllt sperrt, auch wenn die Liste (offline) nicht geladen ist.
-  const keinerBeantwortet = r.art === 'ibn' && !Object.values(r.pruefpunkte).some((v) => v != null && v !== '')
+    r.art === 'ibn' ? (punkte.data ?? []).filter((p) => !ausgefuellt(r.pruefpunkte[p.schluessel])) : []
+  // Wie die Datenbank: gar kein eingestellter Punkt ausgefüllt sperrt. Ist die Liste (offline) nicht geladen, zählt
+  // jeder ausgefüllte Punkt des Rapports.
+  const keinerBeantwortet =
+    r.art === 'ibn' &&
+    (punkte.data
+      ? punkte.data.length > 0 && !punkte.data.some((p) => ausgefuellt(r.pruefpunkte[p.schluessel]))
+      : !Object.values(r.pruefpunkte).some(ausgefuellt))
   const punkteListe = punkteOffen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', ')
   // Montage mit Einsatz: Pflichtfotos gelten für die ganze Baustelle und erst bei der Abnahme.
   const fotosFehlen =

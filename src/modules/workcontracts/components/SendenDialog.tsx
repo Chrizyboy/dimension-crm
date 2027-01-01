@@ -85,9 +85,6 @@ export function SendenDialog({
     setLaeuft(true)
     setFehler(null)
     try {
-      // Zuerst die Rechnung: fehlen IBAN oder MWST-Nummer, bricht es hier ab, bevor eine neue Fassung des Vertrags
-      // abgelegt ist (die Meldung sagt, dass man auch ohne Rechnung senden kann).
-      const rechnungId = mitRechnung ? await anzahlungsrechnung(w.id) : null
       const e = await ladeEinstellung()
       const inhalt = vertragInhalt(w, e, await ladePositionen(w.offerteId))
       // Wer mit eigener Unterschrift sendet, unterschreibt selbst: Bild in den Kasten, eigener Name darunter.
@@ -97,8 +94,10 @@ export function SendenDialog({
           : inhalt
       const vertrag = await vertragPdfAblegen(w, await werkvertragPdf(signiert))
       const neu: Datei[] = [{ ...vertrag, vorgewaehlt: true }]
-      if (rechnungId) {
-        const r = await ladeRechnung(rechnungId)
+      // Die Rechnung erst nach dem Vertrags-PDF: «anzahlungsrechnung» stellt sie (Nummer, fest). Fehlen IBAN oder
+      // MWST-Nummer, bricht es hier ab; die Meldung sagt, dass man auch ohne Rechnung senden kann.
+      if (mitRechnung) {
+        const r = await ladeRechnung(await anzahlungsrechnung(w.id))
         neu.push({ ...(await rechnungPdfAblegen(r, await rechnungPdf(r, ts))), vorgewaehlt: true })
         await qc.invalidateQueries({ queryKey: ['rechnungen'] })
       }
