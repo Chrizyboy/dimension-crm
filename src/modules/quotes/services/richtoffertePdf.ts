@@ -117,6 +117,8 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   // ---------- Seite 1 ----------
   const s1 = neueSeite()
   await kopf(s1, p('titel'))
+  // Steht so in Chris' Vorgabe «Richtofferten Halora» (Seite 1, unter dem Titel).
+  if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 764, { groesse: 7.5, farbe: pal.grau })
 
   const headline =
     r.kwp > 0
@@ -239,7 +241,9 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     absatz(s1, p(nurKlima ? 'klimaText' : 'richtwertText'), RAND + 12, y - 33, 210, { groesse: 7.5, farbe: pal.grau })
     klima.forEach((o, i) => {
       const yy = y - 20 - i * 16
-      schreibe(s1, tx(o.text), RAND + 270, yy, { groesse: 8.5 })
+      // Gemischt mit Wärmepumpe/Dach: «Klimaanlage» vor die Raum-Zeilen, sonst steht nur «1 Raum (Split)».
+      const name = !nurKlima && o.text.k.includes('klima') ? `${p('klimaTitel')} ${tx(o.text)}` : tx(o.text)
+      schreibe(s1, name, RAND + 270, yy, { groesse: 8.5 })
       const betrag = o.bisRappen
         ? `${chf(o.vonRappen, true)}–${chf(o.bisRappen, true).replace('CHF ', '')}`
         : chf(o.vonRappen, true)
@@ -319,44 +323,6 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     rahmen(s2, RAND, summenOben, BREITE, summenOben - y)
   }
 
-  // Varianten im Vergleich (Chris 1.1.2027): je eine Zeile, die letzte ist die oben gezeigte.
-  const varianten = d.varianten ?? []
-  if (varianten.length > 1) {
-    y -= 26
-    schreibe(s2, p('variantenTitel'), RAND, y, { fett: true, groesse: 10 })
-    y -= 10
-    const spalten = [RAND + 10, RAND + 200, RAND + 270, rechts - 110, rechts - 10]
-    const kopfzeile = [p('variante'), p('kzLeistung'), p('kzSpeicher'), p('totalInkl'), p('investition')]
-    flaeche(s2, RAND, y, BREITE, 18, pal.flaeche)
-    kopfzeile.forEach((k, i) => {
-      schreibe(s2, k, spalten[i] ?? RAND, y - 12, { groesse: 7.5, farbe: pal.grau, rechts: i >= 3 })
-    })
-    varianten.forEach((v, i) => {
-      const yo = y - 18 - i * 18
-      linie(s2, RAND, rechts, yo)
-      const fett = i === varianten.length - 1
-      schreibe(s2, `${v.k} · ${v.titel}`, spalten[0] ?? RAND, yo - 12, { groesse: 8.5, fett })
-      schreibe(s2, `${v.ergebnis.kwp.toFixed(1)} kWp`, spalten[1] ?? RAND, yo - 12, { groesse: 8.5 })
-      schreibe(
-        s2,
-        v.ergebnis.speicherKwh > 0 ? `${v.ergebnis.speicherKwh.toFixed(1)} kWh` : '–',
-        spalten[2] ?? RAND,
-        yo - 12,
-        {
-          groesse: 8.5,
-        },
-      )
-      schreibe(s2, chf(v.ergebnis.inklRappen, true), spalten[3] ?? RAND, yo - 12, { groesse: 8.5, rechts: true })
-      schreibe(s2, chf(v.ergebnis.investitionRappen, true), spalten[4] ?? RAND, yo - 12, {
-        groesse: 8.5,
-        fett,
-        rechts: true,
-      })
-    })
-    rahmen(s2, RAND, y, BREITE, 18 + varianten.length * 18)
-    y -= 18 + varianten.length * 18 + 4
-    y = absatz(s2, p('variantenHinweis'), RAND, y - 8, BREITE, { groesse: 7.5, farbe: pal.grau })
-  }
   // Optionen links, Annahmen rechts.
   y -= 26
   const spalte = BREITE / 2 - 12
@@ -377,6 +343,21 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     groesse: 7.5,
     farbe: pal.grau,
   })
+  // Varianten (Chris 1.1.2027) links unter den Optionen, damit die freigegebene Seite 2 bleibt.
+  const varianten = d.varianten ?? []
+  if (varianten.length > 1) {
+    yl -= 14
+    schreibe(s2, p('variantenTitel'), RAND, yl, { fett: true, groesse: 10 })
+    yl -= 18
+    varianten.forEach((v, i) => {
+      const fett = i === varianten.length - 1
+      schreibe(s2, `${v.k} · ${v.titel}`, RAND, yl, { groesse: 8.5, fett })
+      schreibe(s2, chf(v.ergebnis.investitionRappen, true), RAND + spalte, yl, { groesse: 8.5, fett, rechts: true })
+      linie(s2, RAND, RAND + spalte, yl - 6)
+      yl -= 17
+    })
+    yl = absatz(s2, p('variantenHinweis'), RAND, yl - 2, spalte, { groesse: 7.5, farbe: pal.grau })
+  }
   for (const a of d.annahmen.filter((x) => x.trim())) {
     yr = absatz(s2, a, RAND + spalte + 24, yr, spalte, { groesse: 8.5 })
     linie(s2, RAND + spalte + 24, rechts, yr + 6)
@@ -388,8 +369,9 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   let yb = Math.min(yl, yr) - 14
   const bilder = await Promise.all(LEISTUNGEN.map((k) => ladeJpg(doc, `./richtofferte/leistung-${k}.jpg`)))
   const bw = (BREITE - 3 * 10) / 4
-  const bh = bw * 0.5
-  if (bilder.every(Boolean) && yb - (bh + 34) > kastenY + 6) {
+  // Die Bilder gehören zur freigegebenen Seite: bei wenig Platz niedriger statt weg.
+  const bh = Math.min(bw * 0.5, yb - 34 - kastenY - 6)
+  if (bilder.every(Boolean) && bh >= bw * 0.25) {
     schreibe(s2, p('leistungenTitel'), RAND, yb - 2, { fett: true, groesse: 10 })
     yb -= 14
     LEISTUNGEN.forEach((k, i) => {

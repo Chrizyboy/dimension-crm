@@ -38,12 +38,9 @@ const faessler: RoEingabe = {
 }
 
 describe('rechneRichtofferte', () => {
-  it('nimmt den Jahresertrag aus der Eingabe, anteilig und nie mehr als das ganze Dach', () => {
-    const ganz = rechneRichtofferte({ ...faessler, module: 200 }, P, R)
-    expect(ganz.ertragKwh).toBe(25_000)
-    const halb = rechneRichtofferte({ ...faessler, module: Math.floor(137 / 2 / R.modul_m2_aufdach) }, P, R)
-    expect(halb.ertragKwh).toBeLessThanOrEqual(12_500)
-    expect(halb.ertragKwh).toBeGreaterThan(11_000)
+  it('rechnet den Jahresertrag nach der Vorgabe (kWh/kWp aus sonnendach.ch, 850–1250)', () => {
+    // Fässler: 25'115 kWh auf 137 m² bei 17 % = 1'078 kWh/kWp, × 25.48 kWp ≈ 27'000 kWh wie im freigegebenen PDF.
+    expect(rechneRichtofferte(faessler, P, R).ertragKwh).toBe(27_000)
   })
 
   it('rechnet Fässler wie die Referenz-Offerte', () => {

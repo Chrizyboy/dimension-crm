@@ -2698,10 +2698,11 @@
       "pdf": {
         "titel": "Richtofferte",
         "seite": "Seite {{n}} / 2",
+        "uebernimmt": "Übernimmt das Deutschschweizer Geschäft von Dimension Solaire",
         "nummer": "Nummer {{nummer}}",
         "fuer": "Für",
         "ansprechpartner": "Ihr Ansprechpartner",
-        "headline": "Was Ihre Solaranlage ungefähr kostet · {{strasse}}",
+        "headline": "Was Ihre Solaranlage an der {{strasse}} ungefähr kostet",
         "headlineOhne": "Was Ihre Solaranlage ungefähr kostet",
         "headlineAndere": "Was Ihr Projekt ungefähr kostet",
         "einleitung": "Guten Tag {{name}}, vielen Dank für Ihre Anfrage. Die Schätzung beruht auf sonnendach.ch, Ihrem Stromverbrauch und unseren aktuellen Offerten. Die definitive Offerte folgt nach dem Termin vor Ort.",
@@ -2747,16 +2748,16 @@
           "klima": "Klimaanlage",
           "dach": "Dach"
         },
-        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort innert 2 Arbeitstagen",
+        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort in 1 Arbeitstag",
         "ruf": "Rufen Sie uns an",
         "naechsterVereinbart": "Ihr Termin vor Ort: {{datum}}",
         "fussnoteKlima": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich.",
         "richtwertTitel": "Weitere Wünsche mit Richtpreis",
         "richtwertText": "Zusätzlich zur Investition. Den genauen Preis legen wir nach dem Termin vor Ort fest.",
         "fussnoteRichtwert": "* Förderung Stand heute, nicht garantiert. Richtpreise inkl. Montage und MWST. Unverbindlich.",
-        "variantenTitel": "Varianten im Vergleich",
+        "variantenTitel": "Varianten",
         "variante": "Variante",
-        "variantenHinweis": "Oben ausführlich gezeigt ist die letzte Variante. Sie entscheiden nach dem Termin vor Ort, welche wir definitiv offerieren."
+        "variantenHinweis": "Ihre Investition nach Förderung. Oben im Detail: die letzte Variante."
       },
       "fehler": {
         "ohneFlaeche": "Die Dachfläche ist 0 m². Bitte die Fläche eintragen oder das Feld leer lassen.",
