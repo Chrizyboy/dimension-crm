@@ -33,6 +33,15 @@ export interface RichtofferteGrundlage {
 
 const zahlOderNull = (x: unknown) => (typeof x === 'number' && x > 0 ? x : null)
 
+/** Zahl aus einem Feld der Besichtigung («45», «45 m²», «6'500 kWh»); sonst null. */
+export function zahlAusText(x: unknown): number | null {
+  if (typeof x === 'number') return zahlOderNull(x)
+  if (typeof x !== 'string') return null
+  const m = /\d[\d'’ ]*(?:[.,]\d+)?/.exec(x)
+  if (!m) return null
+  return zahlOderNull(Number(m[0].replace(/['’ ]/g, '').replace(',', '.')))
+}
+
 /** Lädt Lead und Gebäude aus der Verkaufs-Ansicht (Dach wie in der Lead-Akte). */
 export async function ladeRichtofferteGrundlage(leadId: string): Promise<RichtofferteGrundlage | null> {
   const { data, error } = await db()
@@ -43,6 +52,12 @@ export async function ladeRichtofferteGrundlage(leadId: string): Promise<Richtof
     .maybeSingle()
   if (error) throw error
   if (!data) return null
+  // Vor Ort Gemessenes geht vor (Prüfrunde 5, S3: «Richtofferte startet leer» nach der Besichtigung).
+  const vor = await db().from('verkaufschancen').select('besichtigung').eq('id', leadId).maybeSingle()
+  const b = (vor.data?.besichtigung && typeof vor.data.besichtigung === 'object' ? vor.data.besichtigung : {}) as {
+    flaeche?: unknown
+    verbrauch?: unknown
+  }
   const dach = (data.dach && typeof data.dach === 'object' ? data.dach : {}) as {
     sonnendach?: { dachflaeche_m2?: unknown; stromertrag_kwh?: unknown; heizung?: unknown }
     website?: { flaeche_m2?: unknown; ertrag_kwh?: unknown }
@@ -54,10 +69,11 @@ export async function ladeRichtofferteGrundlage(leadId: string): Promise<Richtof
     plz: data.plz,
     ort: data.ort,
     sprache: data.sprache === 'fr' ? 'fr' : 'de',
-    verbrauchKwh: data.verbrauch_kwh,
+    verbrauchKwh: zahlAusText(b.verbrauch) ?? data.verbrauch_kwh,
     gebaeudeart: data.gebaeudeart,
     interesse: data.interesse ?? [],
-    flaecheM2: zahlOderNull(dach.sonnendach?.dachflaeche_m2) ?? zahlOderNull(dach.website?.flaeche_m2),
+    flaecheM2:
+      zahlAusText(b.flaeche) ?? zahlOderNull(dach.sonnendach?.dachflaeche_m2) ?? zahlOderNull(dach.website?.flaeche_m2),
     ertragKwh: zahlOderNull(dach.sonnendach?.stromertrag_kwh) ?? zahlOderNull(dach.website?.ertrag_kwh),
     heizung: typeof dach.sonnendach?.heizung === 'string' ? dach.sonnendach.heizung : null,
   }

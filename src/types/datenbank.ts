@@ -24409,6 +24409,7 @@ export type Database = {
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       unterschrift_portal: { Args: Record<PropertyKey, never>; Returns: Json }
       unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
+      verkauf_feiertage: { Args: { p_bis: string; p_von: string }; Returns: string[] }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
         Returns: {
