@@ -35,7 +35,7 @@ const DE = {
     verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und versuchen Sie es noch einmal.',
     allgemein: 'Das hat nicht geklappt. Bitte versuchen Sie es in ein paar Minuten noch einmal oder rufen Sie uns an.',
     nicht_eingerichtet: 'Mein Halora ist im Moment nicht erreichbar. Bitte versuchen Sie es später noch einmal.',
-    sitzung: 'Sie waren längere Zeit nicht aktiv. Bitte melden Sie sich neu an.',
+    sitzung: 'Sie sind nicht mehr angemeldet. Bitte melden Sie sich neu an.',
   },
   anmelden: {
     zeile: 'Ihr Kundenportal',
@@ -70,6 +70,9 @@ const DE = {
     naechstes: 'Als Nächstes',
     stationen: ['Beratung', 'Offerte', 'Vertrag', 'Vorbereitung', 'Montage', 'Übergabe'],
     station: 'Schritt {n} von 6: {name}',
+    signierenTitel: 'Ein Werkvertrag wartet auf Ihre Unterschrift',
+    signierenText: 'Sie sind als weitere unterschreibende Person eingetragen. Bitte lesen und unterschreiben Sie ihn.',
+    signiertAlle: 'Der Werkvertrag ist von allen unterschrieben. Sie finden ihn unter «Unterlagen».',
     fertig: 'Alle Schritte sind abgeschlossen.',
     treffen: 'Wir sehen uns',
     melden: 'Wir melden uns',
@@ -129,6 +132,7 @@ const DE = {
     unterschriftFest: 'Mit dieser Unterschrift haben Sie den Code angefordert.',
     bildVon: 'Unterschrift von {name}',
     anfordern: 'Code anfordern',
+    anfordernNeu: 'Neuen Code anfordern',
     schritt3: '3. Mit dem Code verbindlich unterschreiben',
     gesendetSms: 'Wir haben Ihnen einen Code per SMS an {an} geschickt. Er gilt {min} Minuten.',
     gesendetMail: 'Wir haben Ihnen einen Code per E-Mail an {an} geschickt. Er gilt {min} Minuten.',
@@ -140,6 +144,7 @@ const DE = {
       'Vielen Dank. Ihre Unterschrift ist gespeichert. Der Werkvertrag gilt, sobald auch die weiteren Personen unterschrieben haben.',
     schon: 'Sie haben diesen Werkvertrag bereits unterschrieben.',
     personen: 'Wer unterschreibt',
+    personenFertig: 'Unterschrieben haben',
     funktion: {
       eigentuemer: 'Eigentümerin oder Eigentümer',
       miteigentuemer: 'Miteigentümerin oder Miteigentümer',
@@ -165,6 +170,12 @@ const DE = {
     wiederSms: 'Ihr Code ist unterwegs: per SMS an {an}. Er gilt noch {min} Minuten.',
     wiederMail: 'Ihr Code ist unterwegs: per E-Mail an {an}. Er gilt noch {min} Minuten.',
     ersteRate: 'Ihre erste Rate',
+    wartetAuf:
+      'Sie haben unterschrieben. Es fehlt noch die Unterschrift von {namen}. Der Vertrag gilt, sobald alle unterschrieben haben.',
+    fehltNoch: 'Es fehlt noch: {was}.',
+    fehltHaken: 'die beiden Bestätigungen',
+    fehltUnterschrift: 'Ihre Unterschrift im Feld',
+    fehltUnd: ' und ',
     ersteRateText: 'Die Rechnung dazu erhalten Sie von uns.',
     belegKnopf: 'Nachweis als PDF',
     keiner:
@@ -187,6 +198,8 @@ const DE = {
       dokument:
         'Diese Fassung gibt es nicht mehr. Bitte laden Sie die Seite neu: Vielleicht liegt eine neue Fassung bereit.',
       versand: 'Wir konnten den Code gerade nicht senden. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
+      code_weg:
+        'Dieser Code gilt nicht mehr: Er ist abgelaufen oder wurde nach mehreren falschen Eingaben gesperrt. Bitte fordern Sie einen neuen Code an.',
     },
     nurLesen:
       'Mit Ihrem Zugang können Sie diesen Vertrag lesen. Unterschreiben können ihn nur die eingetragenen Personen.',
@@ -240,7 +253,7 @@ const FR = {
     verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et réessayer.',
     allgemein: 'Cela n’a pas fonctionné. Veuillez réessayer dans quelques minutes ou nous appeler.',
     nicht_eingerichtet: 'Mein Halora n’est pas disponible pour le moment. Veuillez réessayer plus tard.',
-    sitzung: 'Vous êtes resté inactif un certain temps. Veuillez vous reconnecter.',
+    sitzung: 'Votre session a pris fin. Veuillez vous reconnecter.',
   },
   anmelden: {
     zeile: 'Votre portail client',
@@ -275,6 +288,9 @@ const FR = {
     naechstes: 'Prochaine étape',
     stationen: ['Conseil', 'Offre', 'Contrat', 'Préparation', 'Montage', 'Remise'],
     station: 'Étape {n} sur 6 : {name}',
+    signierenTitel: 'Un contrat d’entreprise attend votre signature',
+    signierenText: 'Vous êtes inscrit(e) comme personne cosignataire. Veuillez le lire et le signer.',
+    signiertAlle: 'Le contrat est signé par toutes les personnes. Vous le trouvez sous «Documents».',
     fertig: 'Toutes les étapes sont terminées.',
     treffen: 'Nous nous voyons',
     melden: 'Nous vous contactons',
@@ -282,7 +298,7 @@ const FR = {
     montage: 'Début du montage',
     verzug:
       'Nous avons du retard. Nous avions promis {tag}. Veuillez nous en excuser. Nous vous contactons au plus vite.',
-    zustaendig: 'Votre responsable',
+    zustaendig: 'Votre interlocuteur',
     offerte: 'Voir l’offre',
     vertrag: 'Voir et signer le contrat',
     vertragLesen: 'Voir le contrat',
@@ -335,17 +351,19 @@ const FR = {
     unterschriftFest: 'Vous avez demandé le code avec cette signature.',
     bildVon: 'Signature de {name}',
     anfordern: 'Demander le code',
-    schritt3: '3. Signer de manière ferme avec le code',
+    anfordernNeu: 'Demander un nouveau code',
+    schritt3: '3. Signer définitivement avec le code',
     gesendetSms: 'Nous vous avons envoyé un code par SMS au {an}. Il est valable {min} minutes.',
     gesendetMail: 'Nous vous avons envoyé un code par e-mail à {an}. Il est valable {min} minutes.',
     code: 'Code (six chiffres)',
-    bestaetigen: 'Signer le contrat de manière ferme',
+    bestaetigen: 'Signer définitivement le contrat',
     falsch: 'Le code est incorrect ou a expiré. Veuillez le vérifier ou en demander un nouveau.',
-    fertig: 'Merci. Vous avez signé le contrat de manière ferme.',
+    fertig: 'Merci. Vous avez signé définitivement le contrat.',
     fertigTeil:
       'Merci. Votre signature est enregistrée. Le contrat est valable dès que les autres personnes ont signé.',
     schon: 'Vous avez déjà signé ce contrat.',
     personen: 'Qui signe',
+    personenFertig: 'Ont signé',
     funktion: { eigentuemer: 'propriétaire', miteigentuemer: 'copropriétaire', partner: 'partenaire' },
     offen: 'en attente',
     am: 'signé le {tag}',
@@ -368,6 +386,12 @@ const FR = {
     wiederSms: 'Votre code est en route : par SMS au {an}. Il est encore valable {min} minutes.',
     wiederMail: 'Votre code est en route : par e-mail à {an}. Il est encore valable {min} minutes.',
     ersteRate: 'Votre premier acompte',
+    wartetAuf:
+      'Vous avez signé. Il manque encore la signature de : {namen}. Le contrat est valable dès que toutes les personnes ont signé.',
+    fehltNoch: 'Il manque encore : {was}.',
+    fehltHaken: 'les deux confirmations',
+    fehltUnterschrift: 'votre signature dans le champ',
+    fehltUnd: ' et ',
     ersteRateText: 'Vous recevrez la facture de notre part.',
     belegKnopf: 'Preuve en PDF',
     keiner:
@@ -388,6 +412,8 @@ const FR = {
       dokument:
         'Cette version n’existe plus. Veuillez recharger la page : une nouvelle version est peut-être disponible.',
       versand: 'Nous n’avons pas pu envoyer le code. Veuillez réessayer dans quelques minutes.',
+      code_weg:
+        'Ce code n’est plus valable : il a expiré ou a été bloqué après plusieurs saisies incorrectes. Veuillez en demander un nouveau.',
     },
     nurLesen: 'Votre accès vous permet de lire ce contrat. Seules les personnes inscrites peuvent le signer.',
   },
@@ -400,7 +426,7 @@ const FR = {
     telefon: 'Téléphone :',
     email: 'E-mail :',
     zugang: 'Votre accès',
-    angemeldet: 'Connecté en tant que {name}',
+    angemeldet: 'Session ouverte : {name}',
     abmelden: 'Se déconnecter',
     sicher:
       'Vous vous connectez toujours avec un code que nous vous envoyons par e-mail. Nous ne vous demandons jamais ce code par téléphone ou par e-mail.',

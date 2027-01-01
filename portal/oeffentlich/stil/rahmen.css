@@ -196,7 +196,7 @@
 }
 .laden {
   color: var(--leise);
-  padding: 30px 8px;
+  padding: 30px 0;
 }
 
 @media (min-width: 900px) {

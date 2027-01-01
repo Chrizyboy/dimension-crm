@@ -6,7 +6,8 @@
 import { ruf } from './api.js'
 import { chf, h, karte, marke, tagKurz, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
-import { ersteRate, rueckmeldung } from './start.js'
+import { kontaktLinks } from './kontakt.js'
+import { ersteRate, rueckmeldung, wartetAuf } from './start.js'
 import { oeffneDokument } from './unterlagen.js'
 import { istUnterschrift, unterschriftBild, unterschriftFeld } from './unterschriftFeld.js'
 
@@ -88,9 +89,22 @@ function personen(t, liste) {
  * «So geht es weiter» nach der Unterschrift. Der Satz und der Tag kommen aus der Datenbank (Stand des Vorhabens), die
  * Seite verspricht nichts Eigenes. Steht eine Zahlung offen, führt ein Knopf direkt dorthin.
  */
-function weiter(ctx) {
+function weiter(ctx, u) {
   const t = ctx.t.vertrag
   const v = (ctx.sicht.vorgaenge ?? []).find((x) => x.satz) ?? null
+  // Fehlt noch jemand, gilt der Vertrag noch nicht: Das steht da, mit Namen, statt «Ihr Werkvertrag ist bereit».
+  const fehlt = wartetAuf(ctx, u)
+  if (fehlt)
+    return karte(
+      t.weiterTitel,
+      { klasse: 'karte weiter' },
+      h('p', null, fehlt),
+      h(
+        'div',
+        { klasse: 'zeile-knoepfe' },
+        h('a', { klasse: 'knopf', href: '#start' }, zeichen('haus'), t.weiterStart),
+      ),
+    )
   const offen = [...(ctx.sicht.zahlungen ?? []).flatMap((z) => z.raten ?? []), ...(ctx.sicht.rechnungen ?? [])].some(
     (x) => x.stand === 'offen' || x.stand === 'teilbezahlt',
   )
@@ -231,18 +245,44 @@ export function zeigeVertrag(ctx, id) {
   }
 
   const erklaeren = () => {
+    // Fehlt die Handynummer für den Code, lässt die Seite niemanden erst alles ausfüllen: Sie sagt es gleich.
+    if (!lage.gesendet && u.code?.kanal === 'sms' && !u.code.an)
+      return karte(
+        u.zeichnung === true ? t.schritt2Hand : t.schritt2,
+        null,
+        h('p', { klasse: 'notiz gold' }, h('span', null, t.gruende.keine_nummer)),
+        h('div', { klasse: 'erreichen' }, kontaktLinks(ctx.sicht.kontakt ?? {}, ctx.t.hilfe)),
+        h('p', { klasse: 'leise oben' }, t.papierweg),
+      )
     // Von Hand unterschrieben wird nur, wenn die Datenbank es verlangt (Schalter der Firma).
     const vonHand = u.zeichnung === true
     const bereit = () => lage.zustimmung && lage.berechtigung && (!vonHand || istUnterschrift(lage.striche))
-    const knopf = h('button', { klasse: 'knopf haupt voll', disabled: !bereit() }, t.anfordern)
+    // Ist ein Code unterwegs, gibt es auf der Seite nur noch einen Hauptknopf: das Unterschreiben mit dem Code.
+    const knopf = h(
+      'button',
+      { klasse: lage.gesendet ? 'knopf voll' : 'knopf haupt voll', disabled: !bereit() },
+      lage.gesendet ? t.anfordernNeu : t.anfordern,
+    )
+    // Solange der Knopf gesperrt ist, steht darunter, was noch fehlt (auch für Tastatur und Vorlesen).
+    const fehlt = h('p', { klasse: 'leise oben', id: 'f-fehlt', 'aria-live': 'polite' })
+    const sagFehlt = () => {
+      const offen = [
+        lage.zustimmung && lage.berechtigung ? '' : t.fehltHaken,
+        !vonHand || istUnterschrift(lage.striche) ? '' : t.fehltUnterschrift,
+      ].filter(Boolean)
+      fehlt.textContent = offen.length ? fuelle(t.fehltNoch, { was: offen.join(t.fehltUnd) }) : ''
+      fehlt.hidden = !offen.length
+      knopf.disabled = !bereit()
+    }
     const haken = (name) => {
       const feld = h('input', { type: 'checkbox', id: `f-${name}`, checked: lage[name] })
       feld.addEventListener('change', () => {
         lage[name] = feld.checked
-        knopf.disabled = !bereit()
+        sagFehlt()
       })
       return h('label', { klasse: 'haken', for: `f-${name}` }, feld, h('span', null, u.erklaerungen?.[name] ?? ''))
     }
+    sagFehlt()
     // Ist der Code unterwegs, steht die Unterschrift fest: Der Code gilt genau für sie. Ändern heisst neu anfordern.
     const neu = h('button', { type: 'button', klasse: 'textlink' }, t.unterschriftAendern)
     neu.addEventListener('click', () => {
@@ -286,7 +326,7 @@ export function zeigeVertrag(ctx, id) {
               lage.striche,
               (striche) => {
                 lage.striche = striche
-                knopf.disabled = !bereit()
+                sagFehlt()
               },
             ),
           )
@@ -320,6 +360,7 @@ export function zeigeVertrag(ctx, id) {
         unterschrift,
         meldung('anfordern'),
         knopf,
+        fehlt,
       ),
       wohin,
       h('p', { klasse: 'leise oben' }, t.papierweg),
@@ -380,6 +421,12 @@ export function zeigeVertrag(ctx, id) {
                 // Den Stand neu aus der Datenbank holen: Start und Unterlagen zeigen danach dasselbe.
                 return ctx.neuLaden()
               }
+              if (r.daten.fehler === 'code_weg') {
+                // Abgelaufen oder nach zu vielen falschen Eingaben entwertet: Der Schritt mit dem Code ist vorbei.
+                Object.assign(lage, { gesendet: null, verworfen: true, meldung: t.gruende.code_weg, ort: 'anfordern' })
+                zeichneKiste()
+                return zeige(kiste.querySelector('#f-meldung-anfordern'))
+              }
               Object.assign(lage, {
                 meldung: r.status === 401 ? t.falsch : (t.gruende[r.daten.fehler] ?? ctx.fehlerText(r)),
                 ort: 'code',
@@ -439,7 +486,7 @@ export function zeigeVertrag(ctx, id) {
       )
     else teile.push(lesen())
     // Nach der eigenen Unterschrift: was jetzt kommt, in den Worten und mit dem Tag aus unserer Planung.
-    if (lage.fertig || ich) teile.splice(teile.length - 1, 0, weiter(ctx))
+    if (lage.fertig || ich) teile.splice(teile.length - 1, 0, weiter(ctx, u))
     // Sobald jemand unterschrieben hat, gibt es den Nachweis. Ob diese Person ihn bekommt, prüft der Server.
     if (lage.fertig || u?.unterzeichner?.some((x) => x.am))
       teile.push(
@@ -482,7 +529,7 @@ export function zeigeVertrag(ctx, id) {
         : null
       const liste = personen(t, u.unterzeichner)
       if (wir) liste.append(wir)
-      teile.push(karte(t.personen, null, liste))
+      teile.push(karte(u.stand === 'unterzeichnet' ? t.personenFertig : t.personen, null, liste))
     }
     titel.textContent = lage.fertig || u?.stand === 'unterzeichnet' ? t.titelFertig : t.titel
     kiste.replaceChildren(...teile.filter(Boolean))

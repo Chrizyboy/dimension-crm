@@ -14,6 +14,7 @@ export const ZUGANG = {
     alleFrage:
       'Sie werden auf allen Geräten abgemeldet, auch auf diesem. Danach melden Sie sich überall neu mit einem Code an.',
     alleSicher: 'Ja, überall abmelden',
+    alleNein: 'Abbrechen',
     eigene: 'Das ist Ihre eigene E-Mail-Adresse. Bitte geben Sie die Adresse der Person an, die Sie einladen möchten.',
     schonDa: 'Diese Person hat an diesem Gebäude bereits Zugang.',
     personen: 'Wer Zugang hat',
@@ -54,6 +55,7 @@ export const ZUGANG = {
     alleFrage:
       'Vous serez déconnecté de tous les appareils, y compris celui-ci. Vous vous reconnecterez ensuite partout avec un code.',
     alleSicher: 'Oui, me déconnecter partout',
+    alleNein: 'Annuler',
     eigene: 'C’est votre propre adresse e-mail. Veuillez indiquer l’adresse de la personne que vous souhaitez inviter.',
     schonDa: 'Cette personne a déjà accès à ce bâtiment.',
     personen: 'Qui a accès',

@@ -2,7 +2,7 @@
 -- Wählbar ist nur, was in der Eturnity-Offerte optional ist; was zusammengeht, prüft die Datenbank; die Auswahl ist
 -- ein Wunsch mit genau einer Aufgabe. Ausführen: npm run db:test
 begin;
-select plan(39);
+select plan(41);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -133,8 +133,11 @@ select is((select count(*)::int from public.aufgaben a
 select ok((select a.text like '%Batteriespeicher 10 kWh (+ CHF 7''458.90), Notstrom-Umschaltung (+ CHF 1''459.35)%Neuer Preis laut Portal: CHF 41''348.25, inkl. MWST. Bemerkung: Bitte vor dem Sommer.'
              from public.portal_anliegen a where a.id = '00000000-0000-0000-0000-000000009801'),
   'Im Text stehen die gewählten Komponenten in der Reihenfolge der Offerte, die Preise und die Bemerkung');
+-- Wer die Offerte betreut, ist für die Kundin zuständig und bekommt die Glocke schon mit der Nachricht: genau eine.
 select is((select count(*)::int from public.benachrichtigungen b where b.person_id = '00000000-0000-0000-0000-0000000098b2'
-            and b.titel_de like 'Wunsch zur Offerte T98-O1%'), 1, 'Die betreuende Person bekommt eine Glocke');
+            and b.text_de like '%Batteriespeicher 10 kWh%'
+            and b.ziel = '/tasks?aufgabe=' || (select a.aufgabe_id from public.portal_anliegen a where a.id = '00000000-0000-0000-0000-000000009801')),
+  1, 'Die betreuende Person bekommt genau eine Glocke, die zur Aufgabe führt');
 
 -- Dieselbe Sendung nochmals: nichts Neues.
 set local role service_role;
@@ -175,6 +178,17 @@ select ok((select not (w -> 'wunsch' ->> 'offen')::boolean and w -> 'wunsch' ->>
   'Die Antwort steht im Portal beim Wunsch');
 select is((select count(*)::int from public.aufgaben a where a.bezug_id = '00000000-0000-0000-0000-0000000098e1' and a.quelle = 'portal' and a.erledigt_am is null), 0,
   'Die Aufgabe ist damit erledigt');
+
+-- ---------- Im Büro erstellter Werkvertrag ist unterschrieben ----------
+insert into public.werkvertraege (id, nummer, kontakt_id, offerte_id, mandant, status) values
+  ('00000000-0000-0000-0000-0000000098f1', 'T98-W1', '00000000-0000-0000-0000-0000000098c1',
+   '00000000-0000-0000-0000-0000000098e1', 'halora', 'erstellt');
+select is(jsonb_array_length(intern.portal_wahl_fuer((select (wert ->> 'zugang_id')::uuid from t where name = 'zu')) -> 'wahl'), 1,
+  'Solange der Werkvertrag aus dem Büro nicht unterschrieben ist, bleibt die Offerte zum Zusammenstellen');
+update public.werkvertraege set status = 'unterschrieben' where id = '00000000-0000-0000-0000-0000000098f1';
+select is(jsonb_array_length(intern.portal_wahl_fuer((select (wert ->> 'zugang_id')::uuid from t where name = 'zu')) -> 'wahl'), 0,
+  'Ist er unterschrieben, gibt es nichts mehr zusammenzustellen (kein «nicht bestellt» neben dem Vertrag)');
+update public.werkvertraege set geloescht_am = now() where id = '00000000-0000-0000-0000-0000000098f1';
 
 -- ---------- Neue Fassung ----------
 set local role authenticated;

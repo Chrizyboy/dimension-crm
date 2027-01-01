@@ -156,6 +156,8 @@ export function anliegenFormular(ctx, fassung) {
       : null
   text.addEventListener('input', () => {
     zaehle()
+    // Der Hinweis «Bitte schreiben Sie uns kurz …» gilt nur, solange nichts dasteht.
+    if (meldung.textContent === t.gruende.leer && text.value.trim().length >= 2) meldung.textContent = ''
     entwurf.text = text.value
     merke(entwurf.text.trim() ? entwurf : null)
   })
@@ -200,6 +202,7 @@ export function anliegenFormular(ctx, fassung) {
     const inhalt = text.value.trim()
     if (inhalt.length < 2) return ((meldung.textContent = t.gruende.leer), text.focus())
     senden.disabled = true
+    senden.textContent = t.sendet
     meldung.textContent = ''
     merke({ ...entwurf, text: inhalt })
     const r = await ruf('anliegen', {

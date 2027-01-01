@@ -204,7 +204,12 @@ export function zeigeAnmelden(ctx, hinweis) {
           {
             type: 'button',
             klasse: 'textlink',
-            onclick: (e) => void waehrend(e.currentTarget, sendeCode).then(zeichneKiste),
+            // Nach dem neuen Code steht der Cursor wieder im Feld: Die Person tippt gleich weiter.
+            onclick: (e) =>
+              void waehrend(e.currentTarget, sendeCode).then(() => {
+                zeichneKiste()
+                kiste.querySelector('#f-code')?.focus()
+              }),
           },
           t.neu,
         ),

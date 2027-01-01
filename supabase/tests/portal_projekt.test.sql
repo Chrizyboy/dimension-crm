@@ -2,7 +2,7 @@
 -- Der Kunde sieht den Fahrplan aus dem CRM, aber nur Schritte mit Wortlaut für Kunden, ohne Fristen, Notizen, Beträge.
 -- Ausführen: npm run db:test
 begin;
-select plan(16);
+select plan(19);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000092a1', 'projekt-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -96,6 +96,29 @@ select is(pg_temp.schritt('Anzahlung eingegangen') ->> 'stand', 'erledigt',
   'Ist die erste Rate des Plans bezahlt, ist die Anzahlung erledigt (auch ohne Fälligkeitsdatum)');
 select is(pg_temp.schritt('Schlussrechnung bezahlt') ->> 'stand', 'offen',
   'Eine bezahlte Anzahlung macht die Schlusszahlung für den Kunden nicht «in Arbeit»');
+
+-- ---------- Was «hinter uns» heisst (vierte Prüfung, 01.01.2027) ----------
+-- Ein später Schritt lässt sich in Halora Work von Hand abhaken, bevor gebaut ist. Das beweist nichts: Vorbereitung
+-- und Montage bleiben, wie sie sind, und «Jetzt» springt nicht ans Ende.
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000092a1", "role": "authenticated"}', true);
+select public.projekt_schritt_setzen('00000000-0000-0000-0000-0000000092e1', 'uebergabe',
+  jsonb_build_object('stand', 'erledigt', 'datum', current_date));
+reset role;
+select set_config('request.jwt.claims', '', true);
+select ok((select m2 @> '{"phase": "vorb"}' and m2 ->> 'stand' <> 'erledigt'
+             and m3 @> '{"phase": "montage", "stand": "offen"}' and not coalesce((m5 ->> 'jetzt')::boolean, false)
+             from (select pg_temp.p() -> 'meilensteine' -> 2 as m2, pg_temp.p() -> 'meilensteine' -> 3 as m3,
+                          pg_temp.p() -> 'meilensteine' -> 5 as m5) x),
+  'Ein von Hand abgehakter später Schritt macht Vorbereitung und Montage nicht «abgeschlossen»');
+-- Ist wirklich montiert (den Schritt setzt Halora Work selbst), liegt die Vorbereitung hinter uns.
+update public.projekte set bau_status = 'ibn' where id = '00000000-0000-0000-0000-0000000092e1';
+select ok((select m2 @> '{"phase": "vorb", "stand": "erledigt"}' and m3 @> '{"phase": "montage"}' and m3 ->> 'stand' <> 'offen'
+             from (select pg_temp.p() -> 'meilensteine' -> 2 as m2, pg_temp.p() -> 'meilensteine' -> 3 as m3) x),
+  'Ist montiert, ist die Vorbereitung abgeschlossen');
+select ok((select not exists (select 1 from jsonb_array_elements(pg_temp.p() -> 'meilensteine' -> 2 -> 'schritte') x
+                               where x ->> 'stand' <> 'erledigt' or x ->> 'text' = 'Material bestellt')),
+  'Einzelne Schritte, die niemand bestätigt hat, nennt das Portal nicht als erledigt');
 
 -- ---------- Französisch, und eine Rolle ohne Preise ----------
 update public.portal_zugaenge set sprache = 'fr' where id = '00000000-0000-0000-0000-000000009291';

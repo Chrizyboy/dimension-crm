@@ -126,7 +126,7 @@ select ok((select wert -> 'person' ->> 'nachname' = 'Meier' and wert ->> 'absend
              and jsonb_array_length(wert -> 'gebaeude') = 2 and wert -> 'gebaeude' -> 0 ->> 'strasse' = 'Sonnenweg 8'
              and (wert -> 'gebaeude' -> 0 ->> 'unterschreiben')::boolean from t where name = 'sicht'),
   'die Sicht nennt Person, Ansprechperson und beide Gebäude mit dem Recht zu unterschreiben');
-select ok((select jsonb_array_length(wert -> 'erledigt') = 1 and wert -> 'erledigt' -> 0 ->> 'text' = 'Ihre Offerte steht für Sie bereit.'
+select ok((select jsonb_array_length(wert -> 'erledigt') = 1 and wert -> 'erledigt' -> 0 ->> 'text' = 'Wir haben Ihre Offerte erstellt.'
              from t where name = 'sicht'), 'und genau ein Ereignis mit dem freigegebenen Satz');
 select ok((select wert::text !~* '(marge|einkauf|notiz|betreuer_id|abmelde)' from t where name = 'sicht'),
   'nichts Internes in der Sicht');

@@ -14681,6 +14681,7 @@
     "unterzeichnerText": "Der Vertrag gilt erst als unterschrieben, wenn alle eingetragenen Personen unterzeichnet haben.",
     "unterzeichnerWer": "Wer unterschreibt mit?",
     "unterzeichnerKeine": "Niemand sonst hat Zugang zu diesem Gebäude. Lade die Person zuerst in der Kundenakte im Abschnitt «Kundenportal» unter «Personen» ein.",
+    "unterzeichnerOhneHandy": "Bei dieser Person ist keine Handynummer erfasst. Der Code zum Unterschreiben kommt per SMS und käme nicht an. Trage die Nummer zuerst beim Kontakt ein, oder die Person unterschreibt auf Papier.",
     "unterzeichnerEintragen": "Eintragen",
     "unterzeichnerGesetzt": "Die Person ist eingetragen. Sie sieht den Vertrag in ihrem Portal.",
     "unterzeichnerEntfernen": "{{name}} muss nicht unterschreiben",

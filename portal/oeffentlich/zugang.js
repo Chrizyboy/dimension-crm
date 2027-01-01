@@ -33,13 +33,22 @@ function anmeldung(ctx) {
   const eins = h('button', { type: 'button', klasse: 'knopf' }, ctx.t.hilfe.abmelden)
   eins.addEventListener('click', () => ab('abmelden', eins))
   const alle = h('button', { type: 'button', klasse: 'knopf' }, t.alle)
-  // Zwei Schritte: Der erste Klick fragt nach, erst der zweite meldet überall ab.
+  // Zwei Schritte: Der erste Klick fragt nach, erst der zweite meldet überall ab. Die Rückfrage ist kein Fehler
+  // (darum nicht in Rot), und daneben steht «Abbrechen», nicht das einfache Abmelden.
+  const frage = h('p', { role: 'status' })
+  const nein = h('button', { type: 'button', klasse: 'knopf', hidden: true }, t.alleNein)
   let sicher = false
-  alle.addEventListener('click', () => {
-    if (sicher) return ab('abmelden-alle', alle)
-    sicher = true
-    alle.textContent = t.alleSicher
-    meldung.textContent = t.alleFrage
+  const stelle = (an) => {
+    sicher = an
+    alle.textContent = an ? t.alleSicher : t.alle
+    frage.textContent = an ? t.alleFrage : ''
+    nein.hidden = !an
+    eins.hidden = an
+  }
+  alle.addEventListener('click', () => (sicher ? ab('abmelden-alle', alle) : stelle(true)))
+  nein.addEventListener('click', () => {
+    stelle(false)
+    alle.focus()
   })
   return karte(
     t.anmeldung,
@@ -66,8 +75,9 @@ function anmeldung(ctx) {
       ),
     ),
     Number(z.geraete) > 1 ? h('p', null, fuelle(t.geraete, { n: z.geraete })) : null,
+    frage,
     meldung,
-    h('div', { klasse: 'zeile-knoepfe' }, eins, Number(z.geraete) > 1 ? alle : null),
+    h('div', { klasse: 'zeile-knoepfe' }, eins, Number(z.geraete) > 1 ? alle : null, nein),
     h('p', { klasse: 'leise' }, zeichen('schild'), ' ', ctx.t.hilfe.sicher),
   )
 }

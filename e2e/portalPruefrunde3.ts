@@ -48,7 +48,8 @@ export function pruefrunde3Tests() {
       await expect(page.getByText('Vielen Dank. Sie haben den Werkvertrag verbindlich unterschrieben.')).toBeVisible()
       // Was als Erstes zu zahlen ist, steht gleich dabei.
       const weiter = page.locator('.karte.weiter')
-      await expect(weiter).toContainText("Ihre erste Rate: CHF 15'380.00 (40 % bei Vertragsunterzeichnung)")
+      await expect(weiter).toContainText("Ihre erste Rate: CHF 15'380.00")
+      await expect(weiter).toContainText('40 % bei Vertragsunterzeichnung')
       await expect(weiter).toContainText('Die Rechnung dazu erhalten Sie von uns.')
     })
 
@@ -58,7 +59,7 @@ export function pruefrunde3Tests() {
       await fetch(`${ATTRAPPE}/projekt`)
       await anmelden(page)
       await expect(page.locator('.station-vorher')).toHaveText(
-        'Beratung, Offerte und Vertrag sind abgeschlossen. So geht es weiter:',
+        'Beratung, Offerte und Vertrag sind abgeschlossen. Das sind die Meilensteine Ihres Projekts:',
       )
     })
 

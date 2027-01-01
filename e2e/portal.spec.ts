@@ -8,6 +8,7 @@ import { anlageTests } from './portalAnlage'
 import { projektTests } from './portalProjekt'
 import { pruefrundeTests } from './portalPruefrunde'
 import { pruefrunde3Tests } from './portalPruefrunde3'
+import { pruefrunde4Tests } from './portalPruefrunde4'
 import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
@@ -250,3 +251,4 @@ rechnungenTests()
 anlageTests()
 pruefrundeTests()
 pruefrunde3Tests()
+pruefrunde4Tests()

@@ -32,7 +32,7 @@ export const RECHNUNGEN = {
     leer: 'Hier erscheinen Ihr Zahlungsplan und Ihre Rechnungen, sobald Ihr Auftrag bestätigt ist.',
     karte: 'Zahlungen und Rechnungen',
     kurzAlles: 'Alles bezahlt',
-    kurzFolgt: 'Noch keine Rechnung offen',
+    kurzFolgt: 'Keine Rechnung offen',
     ansehen: 'Alle Zahlungen ansehen',
   },
   fr: {

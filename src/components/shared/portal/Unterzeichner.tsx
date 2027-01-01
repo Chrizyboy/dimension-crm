@@ -213,6 +213,12 @@ export function Unterzeichner({
                   ))}
                 </fieldset>
               )}
+              {/* Ohne Handynummer käme der Code nicht an: vor dem Eintragen sagen, nicht erst die Kundin scheitern lassen. */}
+              {frei.some((k) => k.zugang_id === wahl && k.sms_fehlt) && (
+                <p role="status" className="text-warn">
+                  {t('portalFassung.unterzeichnerOhneHandy')}
+                </p>
+              )}
             </div>
           </DialogInhalt>
         </Dialog>

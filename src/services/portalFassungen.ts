@@ -220,6 +220,8 @@ export async function fassungZurueckziehen(id: string, grund: string): Promise<v
 export interface UnterzeichnerKandidat {
   zugang_id: string
   name: string
+  /** Der Code zum Unterschreiben kommt per SMS, und bei dieser Person ist keine Handynummer erfasst. */
+  sms_fehlt: boolean
 }
 
 /**
@@ -229,11 +231,12 @@ export interface UnterzeichnerKandidat {
 export async function ladeUnterzeichnerKandidaten(kontaktId: string): Promise<UnterzeichnerKandidat[]> {
   const { data, error } = await db().rpc('portal_personen', { p_kontakt: kontaktId })
   if (error) throw error
-  const personen = (data as unknown as { zugang_id: string; name: string; status: string }[] | null) ?? []
+  const personen =
+    (data as unknown as { zugang_id: string; name: string; status: string; sms_fehlt?: boolean }[] | null) ?? []
   const gesehen = new Set<string>()
   return personen
     .filter((p) => p.status !== 'gesperrt' && !gesehen.has(p.zugang_id) && gesehen.add(p.zugang_id))
-    .map((p) => ({ zugang_id: p.zugang_id, name: p.name }))
+    .map((p) => ({ zugang_id: p.zugang_id, name: p.name, sms_fehlt: p.sms_fehlt === true }))
 }
 
 /** Trägt eine weitere Person ein, die diese Fassung unterzeichnen muss (z. B. Ehepartner mit eigenem Zugang). */

@@ -45,7 +45,9 @@
           />
           <figcaption id="hausbild-hinweis"></figcaption>
         </figure>
-        <div id="inhalt" tabindex="-1"><p class="laden" id="laden">Einen Moment bitte …</p></div>
+        <div id="inhalt" tabindex="-1" aria-busy="true">
+          <p class="laden" id="laden" role="status">Einen Moment bitte …</p>
+        </div>
       </main>
       <footer id="fuss" hidden></footer>
     </div>

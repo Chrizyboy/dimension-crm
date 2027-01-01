@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(43);
+select plan(44);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -90,7 +90,8 @@ select ok((select (u -> 'code' ->> 'offen_bis')::timestamptz > now() and u -> 'c
                jsonb_array_elements(v -> 'dokumente') d where d ->> 'id' = (select wert ->> 'id' from t where name = 'w1')) x(u)),
   'Ist ein Code unterwegs, sagt es die Sicht, mit der Unterschrift dazu: Neuladen verliert den Schritt nicht');
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
-    (select (wert ->> 'id')::uuid from t where name = 'w1'), '000000') ->> 'ok', 'false', 'Falscher Code schliesst nichts ab');
+    (select (wert ->> 'id')::uuid from t where name = 'w1'), '000000') ->> 'grund', 'code',
+  'Falscher Code schliesst nichts ab und heisst «stimmt nicht», solange der Code noch gilt');
 select is((select status from public.werkvertraege where id = '00000000-0000-0000-0000-0000000096f1'), 'versendet',
   'Nach einem falschen Code bleibt der Vertrag, wie er war');
 insert into t values ('u1', public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
@@ -199,6 +200,16 @@ set local role service_role;
 insert into t values ('c2a', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
   (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}',
   (select wert from t where name = 'zeichnung')));
+-- Abgelaufen (oder nach zu vielen falschen Eingaben gesperrt): Die Antwort sagt «gilt nicht mehr», nicht «stimmt nicht».
+reset role;
+update intern.portal_codes set gueltig_bis = now() - interval '1 minute' where zweck = 'unterschrift' and verbraucht_am is null;
+set local role service_role;
+select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
+    (select (wert ->> 'id')::uuid from t where name = 'w2'), (select wert ->> 'code' from t where name = 'c2a')) ->> 'grund',
+  'code_weg', 'Gilt der Code nicht mehr, sagt es die Antwort: die Seite bietet einen neuen an');
+reset role;
+update intern.portal_codes set gueltig_bis = now() + interval '10 minutes' where zweck = 'unterschrift' and verbraucht_am is null;
+set local role service_role;
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
     (select (wert ->> 'id')::uuid from t where name = 'w2'), (select wert ->> 'code' from t where name = 'c2a')) ->> 'stand',
   'unterzeichnet', 'Mit der zweiten Unterschrift (Code per Mail) ist der Vertrag geschlossen');

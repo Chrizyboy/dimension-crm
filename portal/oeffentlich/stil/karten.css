@@ -283,6 +283,8 @@
   .stationen li {
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
+    /* Kreise bleiben auf der Linie, auch wenn eine Beschriftung zwei Zeilen braucht. */
+    align-content: start;
     row-gap: 10px;
     padding: 0 6px;
     text-align: center;

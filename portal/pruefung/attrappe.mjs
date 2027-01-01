@@ -41,6 +41,9 @@ const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
   plan: false,
+  // Eine zweite Person muss mitunterschreiben; und: die angemeldete Person ist nur Mitunterzeichnerin.
+  zweite: false,
+  nurZeichner: false,
   zeichnung: null,
   gesperrt: false,
   anliegen: [],
@@ -94,6 +97,8 @@ function sicht() {
     ...projektSicht(welt),
     ...anlageSicht(welt),
     ...rechnungenSicht(welt),
+    // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
+    ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
   }
 }
 
@@ -154,7 +159,7 @@ function grundSicht() {
         annahme_bis: '2027-02-17T22:59:59Z',
         offen: true,
         unterschrift: {
-          stand: fertig ? 'unterzeichnet' : 'offen',
+          stand: fertig ? (welt.zweite ? 'teil' : 'unterzeichnet') : 'offen',
           ich: fertig ? 'unterzeichnet' : 'offen',
           kann: !fertig,
           zeichnung: true,
@@ -180,6 +185,9 @@ function grundSicht() {
               ich: true,
               zeichnung: fertig ? welt.zeichnung : null,
             },
+            ...(welt.zweite
+              ? [{ name: 'Petra Meier', funktion: 'Miteigentümerin', am: null, weg: null, ich: false }]
+              : []),
           ],
           erklaerungen: {
             zustimmung: 'Ich habe den Werkvertrag und die Bedingungen gelesen und bin damit einverstanden.',
@@ -199,7 +207,7 @@ function grundSicht() {
       },
     ],
     vorgaenge: [
-      fertig
+      fertig && !welt.zweite
         ? {
             id: 'v1',
             titel: 'Solaranlage mit Speicher',
@@ -296,10 +304,15 @@ export function antworte(schluessel, a) {
     if (!istVertrag(a.fassung)) return [404, { ok: false, fehler: 'dokument' }]
     // Dieselbe Anfrage zweimal gibt dieselbe Antwort, abgeschlossen wird genau einmal.
     if (welt.unterzeichnet) return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    // «999999» steht für einen Code, der nicht mehr gilt (abgelaufen oder gesperrt).
+    if (welt.codeAngefordert && a.code === '999999') {
+      welt.codeAngefordert = false
+      return [401, { ok: false, fehler: 'code_weg' }]
+    }
     if (!welt.codeAngefordert || a.code !== SMS_CODE) return [401, { ok: false, fehler: 'code' }]
     welt.unterzeichnet = new Date().toISOString()
     welt.zaehler.abschluss++
-    return [200, { ok: true, stand: 'unterzeichnet', unterzeichner: [] }]
+    return [200, { ok: true, stand: welt.zweite ? 'teil' : 'unterzeichnet', unterzeichner: [] }]
   }
   if (a.aktion === 'anliegen') {
     welt.zaehler.anliegen++
@@ -374,6 +387,8 @@ export function starte() {
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
       // Der Werkvertrag hat einen Zahlungsplan, verrechnet ist noch nichts.
       if (req.url === '/zahlungsplan') return ((welt.plan = true), sende(200, { ok: true }))
+      if (req.url === '/zweite-person') return ((welt.zweite = true), sende(200, { ok: true }))
+      if (req.url === '/nur-zeichner') return ((welt.nurZeichner = true), sende(200, { ok: true }))
       if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
       if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)

@@ -59,6 +59,12 @@ export function zugangTests() {
       await page.getByRole('button', { name: 'Auf allen Geräten abmelden' }).click()
       await expect(page.getByText('Sie werden auf allen Geräten abgemeldet, auch auf diesem.')).toBeVisible()
       expect((await zustand()).sitzungen).toBe(2)
+      // Neben der Rückfrage steht «Abbrechen», nicht das einfache «Abmelden»; abbrechen stellt alles zurück.
+      await expect(page.getByRole('button', { name: 'Abmelden', exact: true })).toBeHidden()
+      await page.getByRole('button', { name: 'Abbrechen' }).click()
+      await expect(page.getByText('Sie werden auf allen Geräten abgemeldet, auch auf diesem.')).toBeHidden()
+      await expect(page.getByRole('button', { name: 'Abmelden', exact: true })).toBeVisible()
+      await page.getByRole('button', { name: 'Auf allen Geräten abmelden' }).click()
       await page.getByRole('button', { name: 'Ja, überall abmelden' }).click()
       await expect(page.getByLabel('Ihre E-Mail-Adresse')).toBeVisible()
       expect((await zustand()).sitzungen).toBe(0)

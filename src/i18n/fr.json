@@ -14681,6 +14681,7 @@
     "unterzeichnerText": "Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.",
     "unterzeichnerWer": "Qui signe également ?",
     "unterzeichnerKeine": "Personne d’autre n’a accès à ce bâtiment. Invite d’abord la personne dans la fiche client, section « Portail client », sous « Personnes ».",
+    "unterzeichnerOhneHandy": "Aucun numéro de mobile n’est enregistré pour cette personne. Le code de signature arrive par SMS et ne lui parviendrait pas. Saisis d’abord le numéro dans le contact, ou la personne signe sur papier.",
     "unterzeichnerEintragen": "Inscrire",
     "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
     "unterzeichnerEntfernen": "{{name}} ne doit pas signer",

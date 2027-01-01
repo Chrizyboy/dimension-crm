@@ -253,8 +253,8 @@ describe('PortalFassungen', () => {
     })
     dienst.ladeFassungen.mockResolvedValue([{ ...GUELTIG, portal_unterschriften: [offen('a', 'Anna Probe')] }])
     dienst.ladeUnterzeichnerKandidaten.mockResolvedValue([
-      { zugang_id: 'z-a', name: 'Anna Probe' },
-      { zugang_id: 'z-b', name: 'Bruno Probe' },
+      { zugang_id: 'z-a', name: 'Anna Probe', sms_fehlt: false },
+      { zugang_id: 'z-b', name: 'Bruno Probe', sms_fehlt: true },
     ])
     dienst.unterzeichnerSetzen.mockResolvedValue(undefined)
     dienst.unterzeichnerEntfernen.mockResolvedValue(undefined)
@@ -273,6 +273,8 @@ describe('PortalFassungen', () => {
       { ...GUELTIG, portal_unterschriften: [offen('a', 'Anna Probe'), offen('b', 'Bruno Probe')] },
     ])
     await nutzer.click(screen.getByRole('radio', { name: 'Bruno Probe' }))
+    // Ohne Handynummer käme der Code nicht an: Das steht da, bevor jemand einträgt.
+    expect(screen.getByText(/Bei dieser Person ist keine Handynummer erfasst/)).toBeInTheDocument()
     await nutzer.click(screen.getByRole('button', { name: 'Eintragen' }))
     await waitFor(() => {
       expect(dienst.unterzeichnerSetzen).toHaveBeenCalledWith('f2', 'z-b')

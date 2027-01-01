@@ -302,6 +302,8 @@ function zeichne() {
   el('sprung').textContent = t.sprung
   el('hausbild-hinweis').textContent = t.beispielbild
   const inhalt = el('inhalt')
+  // Ab hier steht echter Inhalt da: «Einen Moment bitte …» ist vorbei (auch für Vorleseprogramme).
+  inhalt.removeAttribute('aria-busy')
   if (!zustand.sicht) {
     const seite = zustand.stoerung ? 'stoerung' : 'anmelden'
     el('rahmen').dataset.seite = 'anmelden'

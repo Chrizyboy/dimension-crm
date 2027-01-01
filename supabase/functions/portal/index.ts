@@ -129,12 +129,12 @@ Deno.serve(async (req) => {
     }
     if (a.art === 'unterschreiben') {
       // Schritt 3: Die Datenbank prüft den Code und schliesst ab, genau einmal.
-      const r = await dienst.rpc<{ ok: boolean; stand?: string; unterzeichner?: unknown }>('portal_unterschreiben', {
-        p_token: a.token,
-        p_fassung: a.fassung,
-        p_code: a.code,
-      })
-      if (!r.ok) return antwort(401, { ok: false, fehler: 'code' })
+      const r = await dienst.rpc<{ ok: boolean; stand?: string; unterzeichner?: unknown; grund?: string }>(
+        'portal_unterschreiben',
+        { p_token: a.token, p_fassung: a.fassung, p_code: a.code },
+      )
+      // «code_weg»: abgelaufen oder nach zu vielen falschen Eingaben gesperrt. Die Seite bietet dann einen neuen an.
+      if (!r.ok) return antwort(401, { ok: false, fehler: r.grund === 'code_weg' ? 'code_weg' : 'code' })
       // Empfangsbeleg per E-Mail. Die Unterschrift gilt auch, wenn die Mail nicht hinausgeht: Sie steht im Portal.
       try {
         const beleg = baueEmpfangMail(
