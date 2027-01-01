@@ -3842,7 +3842,7 @@
       "service_bestaetigung": "Service : accusé de réception",
       "rechnung": "Facture",
       "anzahlung": "Facture d'acompte",
-      "teilzahlung": "Facture partielle",
+      "teilzahlung": "Facture intermédiaire",
       "schluss": "Facture finale",
       "spesen": "Frais",
       "subunternehmer": "Sous-traitant",
@@ -5395,7 +5395,12 @@
       },
       "eingabe": "Qu’est-ce qui reste à faire ? Où exactement ?",
       "frist": "Délai",
-      "erfassen": "Saisir"
+      "erfassen": "Saisir",
+      "quelle": {
+        "abnahme": "Réserve réception {{nummer}}",
+        "portal": "signalé par le client au portail, cas {{nummer}}",
+        "service": "Cas de service {{nummer}}"
+      }
     },
     "beteiligte": {
       "titel": "Intervenants",
@@ -7191,7 +7196,7 @@
     "mahnstufeKurz": "{{stufe}}e rappel",
     "art": {
       "anzahlung": "Acompte",
-      "teilzahlung": "Facture partielle",
+      "teilzahlung": "Facture intermédiaire",
       "schluss": "Facture finale",
       "service": "Service",
       "wartung": "Entretien",
@@ -7447,7 +7452,7 @@
       "referenz": "Votre référence",
       "art": {
         "anzahlung": "Facture d’acompte",
-        "teilzahlung": "Facture partielle",
+        "teilzahlung": "Facture intermédiaire",
         "schluss": "Facture finale",
         "frei": "Facture"
       },
@@ -7809,7 +7814,8 @@
       "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
       "allesGut": "Montant et données sont complets.",
       "vorMeilenstein": "L’étape de cette tranche ({{meilenstein}}) n’est pas encore atteinte.",
-      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client."
+      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client.",
+      "offeneMaengel": "Il reste {{anzahl}} défauts ouverts dans le projet."
     },
     "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
     "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer ».",

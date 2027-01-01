@@ -158,6 +158,13 @@ export async function ladeHaloraStand(id: string): Promise<{
   }
 }
 
+/** Offene Mängel des Projekts (Hinweis beim Stellen der Schlussrechnung). */
+export async function ladeOffeneMaengel(projektId: string): Promise<number> {
+  const { data, error } = await db().rpc('projekt_maengel_offen', { p_projekt: projektId })
+  if (error) throw error
+  return data
+}
+
 /** Darf ich im aktiven Mandat Kundenrechnungen freigeben (Halora: nur Chris oder Andy)? */
 export async function darfFreigeben(): Promise<boolean> {
   const { data, error } = await db().rpc('rechnung_darf_freigeben')

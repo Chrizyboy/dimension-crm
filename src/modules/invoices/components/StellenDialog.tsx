@@ -9,7 +9,13 @@ import { formatChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
 import { fehlendeZahlangaben } from '../lib/zahlteil'
 import { haloraNachStellen } from '../services/haloraNachStellen'
-import { darfFreigeben, ladeTrancheBetrag, ladeTrancheMeilenstein, stellen } from '../services/rechnungen'
+import {
+  darfFreigeben,
+  ladeOffeneMaengel,
+  ladeTrancheBetrag,
+  ladeTrancheMeilenstein,
+  stellen,
+} from '../services/rechnungen'
 import type { RechnungVoll } from '../types'
 
 /**
@@ -37,6 +43,13 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
   const halora = r.firma_daten.mandant === 'halora'
   const freigabe = useQuery({ queryKey: ['rechnungen', 'darf-freigeben'], queryFn: darfFreigeben, enabled: halora })
   const keineFreigabe = halora && freigabe.data === false
+  // Schlussrechnung mit offenen Mängeln (auch Vorbehalt der Abnahme, Kundenmangel): nur Hinweis, nicht gesperrt.
+  const maengel = useQuery({
+    queryKey: ['rechnungen', 'offene-maengel', r.projekt_id],
+    queryFn: () => ladeOffeneMaengel(r.projekt_id ?? ''),
+    enabled: r.art === 'schluss' && Boolean(r.projekt_id),
+    retry: false,
+  })
   const [trotzdem, setTrotzdem] = useState(false)
   const offenerMeilenstein = meilenstein.data && !meilenstein.data.erreicht ? meilenstein.data.grund : null
   const vorMeilenstein = offenerMeilenstein != null
@@ -49,6 +62,7 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
         })
       : null,
     r.projekt_id && !r.visum.am ? t('rechnungen.stellen.ohneVisum') : null,
+    maengel.data ? t('rechnungen.stellen.offeneMaengel', { anzahl: maengel.data }) : null,
     ...fehlendeZahlangaben(r.firma_daten, r.mwst_rappen).map((f) => t(`rechnungen.stellen.fehlt.${f}`)),
   ].filter((x): x is string => x !== null)
 

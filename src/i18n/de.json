@@ -3842,7 +3842,7 @@
       "service_bestaetigung": "Service: Eingangsbestätigung",
       "rechnung": "Rechnung",
       "anzahlung": "Anzahlungsrechnung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "spesen": "Spesen",
       "subunternehmer": "Subunternehmer",
@@ -5395,7 +5395,12 @@
       },
       "eingabe": "Was ist noch offen? Wo genau?",
       "frist": "Frist",
-      "erfassen": "Erfassen"
+      "erfassen": "Erfassen",
+      "quelle": {
+        "abnahme": "Vorbehalt Abnahme {{nummer}}",
+        "portal": "vom Kunden im Portal, Fall {{nummer}}",
+        "service": "Service-Fall {{nummer}}"
+      }
     },
     "beteiligte": {
       "titel": "Beteiligte",
@@ -7191,7 +7196,7 @@
     "mahnstufeKurz": "{{stufe}}. Mahnung",
     "art": {
       "anzahlung": "Anzahlung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "service": "Service",
       "wartung": "Wartung",
@@ -7446,8 +7451,8 @@
       "mahntext3": "Letzte Mahnung: Die Rechnung {{nummer}} vom {{datum}} ist weiterhin offen. Ohne Zahlung bis zur Frist leiten wir weitere Schritte ein.",
       "referenz": "Ihre Referenz",
       "art": {
-        "anzahlung": "Akontorechnung",
-        "teilzahlung": "Teilrechnung",
+        "anzahlung": "Anzahlungsrechnung",
+        "teilzahlung": "Zwischenrechnung",
         "schluss": "Schlussrechnung",
         "frei": "Rechnung"
       },
@@ -7809,7 +7814,8 @@
       "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
       "allesGut": "Betrag und Angaben sind vollständig.",
       "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
-      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart.",
+      "offeneMaengel": "Im Projekt sind noch {{anzahl}} Mängel offen."
     },
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",

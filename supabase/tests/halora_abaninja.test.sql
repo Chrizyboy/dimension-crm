@@ -25,7 +25,7 @@ update public.einstellungen
  where schluessel = 'finanzen';
 
 -- 1. Freigebende je Mandat
-select is(intern.eingang_pruefer('halora'),
+select is((select array_agg(x order by x) from unnest(intern.eingang_pruefer('halora')) x),
   array['00000000-0000-0000-0000-0000000ab7b1', '00000000-0000-0000-0000-0000000ab7b2']::uuid[],
   'Halora: Chris und Andy geben Lieferantenrechnungen frei');
 select ok(not ('00000000-0000-0000-0000-0000000ab7b2'::uuid = any (intern.eingang_pruefer('dimension'))),

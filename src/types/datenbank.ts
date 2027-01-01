@@ -8665,6 +8665,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           name: string
           standort_id: string
         }
@@ -8679,6 +8680,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name: string
           standort_id: string
         }
@@ -8692,10 +8694,18 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name?: string
           standort_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'lagerorte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'lagerorte_standort_id_fkey'
             columns: ['standort_id']
@@ -13429,6 +13439,9 @@ export type Database = {
           id: string
           ort: string | null
           projekt_id: string
+          quelle: string
+          rapport_id: string | null
+          service_fall_id: string | null
           status: string
           subunternehmer_id: string | null
           text: string
@@ -13450,6 +13463,9 @@ export type Database = {
           id?: string
           ort?: string | null
           projekt_id: string
+          quelle?: string
+          rapport_id?: string | null
+          service_fall_id?: string | null
           status?: string
           subunternehmer_id?: string | null
           text: string
@@ -13470,6 +13486,9 @@ export type Database = {
           id?: string
           ort?: string | null
           projekt_id?: string
+          quelle?: string
+          rapport_id?: string | null
+          service_fall_id?: string | null
           status?: string
           subunternehmer_id?: string | null
           text?: string
@@ -13545,6 +13564,41 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'wartung_ohne_vertrag'
             referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'offene_service_rapporte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'rapporte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'rapporte_liste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_faelle'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_termine'
+            referencedColumns: ['id']
           },
           {
             foreignKeyName: 'projekt_maengel_subunternehmer_id_fkey'
@@ -23897,6 +23951,7 @@ export type Database = {
           zu_bestellen: number
         }[]
       }
+      projekt_maengel_offen: { Args: { p_projekt: string }; Returns: number }
       projekt_mangel_erledigen: { Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }; Returns: undefined }
       projekt_mangel_speichern: { Args: { p: Json; p_id: string; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
