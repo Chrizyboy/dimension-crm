@@ -146,7 +146,7 @@ async function rpc(page: Page, name: string, eingabe: object): Promise<unknown> 
   return res.json()
 }
 
-test('Werkvertrag 70/30 erstellen und mit Anzahlungsrechnung in den Ausgangskorb legen', async ({ page }) => {
+test('Werkvertrag 70/30 vorbereiten und ohne Anzahlungsrechnung in den Ausgangskorb legen', async ({ page }) => {
   test.slow()
   await anmelden(page, 'admin@test.local')
   // Eigene Unterschrift in Mein Konto zeichnen
@@ -210,11 +210,11 @@ test('Werkvertrag 70/30 erstellen und mit Anzahlungsrechnung in den Ausgangskorb
   // Standard: nur vorbereiten, Projekt und Raten kommen mit der Unterschrift (Chris 1.1.2027)
   await expect(d.getByRole('button', { name: 'Werkvertrag vorbereiten' })).toBeVisible()
   await expect(d.getByText(/entstehen, sobald der Kunde unterschrieben hat/)).toBeVisible()
-  // Hier auf Papier schon unterschrieben: dann mit Datum alles gleich, auch die Anzahlungsrechnung
   await d.getByRole('checkbox', { name: /schon unterschrieben/ }).check()
   await expect(d.getByLabel('Unterzeichnet am')).toBeVisible()
+  await d.getByRole('checkbox', { name: /schon unterschrieben/ }).uncheck()
   expect(await verstoesse(page)).toEqual([])
-  await d.getByRole('button', { name: 'Auftrag erstellen' }).click()
+  await d.getByRole('button', { name: 'Werkvertrag vorbereiten' }).click()
 
   const akte = page.getByRole('dialog', { name: /^Werkvertrag \d+/ })
   await expect(akte.getByText('Woche vom 9. November')).toBeVisible()
@@ -223,7 +223,9 @@ test('Werkvertrag 70/30 erstellen und mit Anzahlungsrechnung in den Ausgangskorb
   expect(await verstoesse(page)).toEqual([])
   await akte.getByRole('button', { name: 'An Kunden senden' }).click()
   const senden = page.getByRole('dialog', { name: 'Werkvertrag an Kunden senden' })
-  await expect(senden.getByRole('checkbox', { name: /Anzahlungsrechnung/ })).toBeChecked()
+  // Vor der Unterschrift gibt es noch keine Raten, die Anzahlungsrechnung folgt danach
+  await expect(senden.getByRole('checkbox', { name: /Anzahlungsrechnung/ })).not.toBeChecked()
+  await expect(senden.getByText(/folgt, sobald der Kunde unterschrieben hat/)).toBeVisible()
   await expect(senden.getByRole('checkbox', { name: /Mit meiner Unterschrift/ })).toBeChecked()
   // Ohne die Prüfung vor dem Versand geht es nicht weiter
   await expect(senden.getByRole('button', { name: 'Mail vorbereiten' })).toBeDisabled()
@@ -232,9 +234,9 @@ test('Werkvertrag 70/30 erstellen und mit Anzahlungsrechnung in den Ausgangskorb
   await senden.getByRole('button', { name: 'Mail vorbereiten' }).click()
   const mail = page.getByRole('dialog', { name: /Werkvertrag .* per Mail/ })
   await expect(mail.getByText(/^Werkvertrag-\d+\.pdf$/)).toBeVisible()
-  await expect(mail.getByText(/^R\d{4}-\d+\.pdf$/)).toBeVisible()
-  await expect(mail.getByLabel('Betreff')).toHaveValue(/Anzahlungsrechnung/)
+  await expect(mail.getByText(/^R\d{4}-\d+\.pdf$/)).toHaveCount(0)
+  await expect(mail.getByLabel('Betreff')).not.toHaveValue(/Anzahlungsrechnung/)
   await mail.getByRole('button', { name: 'In den Ausgangskorb' }).click()
   await expect(page.getByText('Im Ausgangskorb abgelegt').first()).toBeVisible()
-  await expect(akte.getByText(/^Nr\. R\d{4}-\d+$/)).toBeVisible()
+  await expect(akte.getByText(/^Nr\. R\d{4}-\d+$/)).toHaveCount(0)
 })
