@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(5);
+select plan(6);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -28,6 +28,14 @@ select ok((select (public.termin_link_senden('00000000-0000-0000-0000-00000000a7
 select ok((select a.text not like '%Dimension Solaire%' and a.text like '%Halora Energie AG%'
              from public.ausgangskorb a where a.verkaufschance_id = '00000000-0000-0000-0000-00000000a7f1'
             order by a.erstellt_am desc limit 1), 'Halora: SMS nennt Halora Energie AG');
+
+-- Person arbeitet gerade im Mandat Dimension: Halora-Text nennt trotzdem die volle Firma.
+insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000a7a1', 'tina@beispiel.test');
+update public.personen set auth_user_id = '00000000-0000-0000-0000-00000000a7a1', mandant_aktiv = 'dimension'
+ where id = '00000000-0000-0000-0000-00000000a7e1';
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-00000000a7a1", "role": "authenticated"}', true);
+select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
+  'auch im Mandat Dimension: Halora-Text mit voller Firma');
 
 select * from finish();
 rollback;

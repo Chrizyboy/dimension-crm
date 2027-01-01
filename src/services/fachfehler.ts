@@ -7,7 +7,7 @@ import i18n from '@/i18n'
  */
 export function fachFehlerSchluessel(fehler: unknown): string | null {
   const text = typeof fehler === 'object' && fehler && 'message' in fehler ? String(fehler.message) : ''
-  if (!/^[a-z]+\.[a-z_]+$/.test(text)) return null
+  if (!/^[a-z_]+\.[a-z_]+$/.test(text)) return null
   const schluessel = `fachfehler.${text.replace('.', '_')}`
   return i18n.exists(schluessel) ? schluessel : null
 }

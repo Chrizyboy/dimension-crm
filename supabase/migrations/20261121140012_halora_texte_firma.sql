@@ -94,4 +94,18 @@ $$;
 revoke execute on function public.termin_link_senden(uuid, text) from public, anon;
 grant execute on function public.termin_link_senden(uuid, text) to authenticated;
 
+-- marke_im_text liest nur Konfiguration (mandanten, firmen) und muss die Firma des Ziel-Mandats finden, auch wenn
+-- die Person gerade im anderen Mandat arbeitet. Darum wie firma_fuer_beleg ohne Mandats-Filter (Ausnahme).
+create or replace function intern.mandatslogik_ausnahme(p_oid oid)
+returns boolean
+language sql
+stable
+as $function$
+  select p.proname in ('mandant', 'mandant_setzen', 'meine_mandate', 'mandant_wechseln', 'kunde_mandant_setzen',
+                       'mandat_verschieben', 'firma_fuer_beleg', 'marke_im_text')
+      or pg_get_functiondef(p.oid) ~* '(vault\.|\mnet\.|\mcron\.|storage\.|auth\.users|auth\.identities|auth\.sessions|supabase_migrations|(alter|create|drop)\s+(table|policy|trigger|index|function|role))'
+    from pg_proc p where p.oid = p_oid
+$function$;
+alter function intern.marke_im_text(text, text) owner to postgres;
+
 select intern.mandatslogik_einrichten();
