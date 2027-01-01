@@ -143,7 +143,10 @@ export function nachStandort(
     projekte: sortiert.filter((p) => p.standort_id === o.id),
   }))
   const ohne = sortiert.filter((p) => p.standort_id == null || !bekannt.has(p.standort_id))
-  return ohne.length > 0 ? [...spalten, { id: 'ohne', titel: ohneTitel, projekte: ohne }] : spalten
+  // Nur Standorte mit Projekten: im Mandat Halora stand sonst eine leere Spalte «Bulle» (Prüfrunde 5, S9).
+  const belegt = spalten.filter((s) => s.projekte.length > 0)
+  const gezeigt = belegt.length > 0 || ohne.length > 0 ? belegt : spalten
+  return ohne.length > 0 ? [...gezeigt, { id: 'ohne', titel: ohneTitel, projekte: ohne }] : gezeigt
 }
 
 /** Montag und Sonntag der Woche eines Datums (ISO). */

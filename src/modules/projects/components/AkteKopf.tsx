@@ -110,8 +110,15 @@ export function SeiteKopf({
           {[anlageKurz(p, t), [p.strasse, ortZeile(p)].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
-          <Badge>{t(`projekte.status.${p.status}`)}</Badge>
-          {p.status === 'im_bau' && p.bau_status && (
+          {/* Nach der IBN «In Betrieb», bis Fahrplan, Mängel und Raten erledigt sind (Prüfrunde 5, S2). */}
+          <Badge>
+            {t(
+              p.status !== 'abgeschlossen' && p.bau_status === 'fertig'
+                ? 'projekte.status.in_betrieb'
+                : `projekte.status.${p.status}`,
+            )}
+          </Badge>
+          {p.status === 'im_bau' && p.bau_status && p.bau_status !== 'fertig' && (
             <Badge ton={BAU_TON[p.bau_status] ?? 'neutral'} punkt>
               {t(`projekte.bauStatus.${p.bau_status}`)}
             </Badge>

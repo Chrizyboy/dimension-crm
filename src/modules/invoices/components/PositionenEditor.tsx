@@ -21,7 +21,7 @@ interface Zeile {
 
 const zuZeile = (p: Position): Zeile => ({
   text: p.text,
-  menge: String(p.menge),
+  menge: String(zahl(p.menge, 1)),
   einheit: p.einheit ?? '',
   preis: formatChf(p.preis_rappen).replace('−', '-'),
   ...(p.bezug ? { bezug: p.bezug, bezug_id: p.bezug_id ?? null } : {}),
@@ -120,7 +120,7 @@ export function PositionenEditor({
                 <span className="min-w-0">
                   {p.text}
                   <span className="text-muted-foreground zahlen ml-2 text-xs">
-                    {p.menge.toLocaleString('de-CH')} {p.einheit ?? ''} × {formatChf(p.preis_rappen)}
+                    {zahl(p.menge, 1).toLocaleString('de-CH')} {p.einheit ?? ''} × {formatChf(p.preis_rappen)}
                   </span>
                 </span>
                 <span className="zahlen shrink-0">{formatChf(zeilenBetrag(p))}</span>
@@ -149,7 +149,7 @@ export function PositionenEditor({
         <dt className="text-muted-foreground">{t('rechnungen.pdf.netto')}</dt>
         <dd className="zahlen text-right">{formatChf(s.netto)}</dd>
         <dt className="text-muted-foreground">
-          {t('rechnungen.pdf.mwst', { satz: r.mwst_satz.toLocaleString('de-CH') })}
+          {t('rechnungen.pdf.mwst', { satz: zahl(r.mwst_satz, 0).toLocaleString('de-CH') })}
         </dt>
         <dd className="zahlen text-right">{formatChf(s.mwst)}</dd>
         <dt className="font-semibold">{t('rechnungen.pdf.total')}</dt>
@@ -173,4 +173,9 @@ export function PositionenEditor({
       )}
     </div>
   )
+}
+
+// Positionen kommen als JSON aus der Datenbank; ältere oder übernommene Zeilen haben teils keine Menge (Prüfrunde 5, K5-08).
+function zahl(wert: unknown, standard: number): number {
+  return typeof wert === 'number' && Number.isFinite(wert) ? wert : standard
 }

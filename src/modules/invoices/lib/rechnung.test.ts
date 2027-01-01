@@ -11,6 +11,10 @@ describe('Summen wie in der Datenbank', () => {
       total: 900000,
     })
   })
+  it('fehlende Menge zählt wie in der Datenbank als 1 (Prüfrunde 5, K5-08)', () => {
+    const ohneMenge = JSON.parse('[{"preis_rappen": 1050000}]') as Parameters<typeof summen>[0]
+    expect(summen(ohneMenge, true, 8.1).total).toBe(1050000)
+  })
   it('exkl. MWST: MWST draufgeschlagen, Zeilen auf Rappen gerundet', () => {
     expect(
       summen(

@@ -15,6 +15,7 @@ import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
 import { useDarfMahnen, useMahnlauf } from '../hooks/useRechnungen'
 import { heuteZuerich, pdfZeigen } from '../lib/rechnung'
+import { useFreigabeNamen } from '../hooks/useFreigabeNamen'
 import { mahnungAusfuehren, mahnungVorschau, pdfsZusammen } from '../services/mahnungSenden'
 import type { MahnlaufZeile } from '../types'
 
@@ -25,6 +26,7 @@ import type { MahnlaufZeile } from '../types'
  */
 export function Mahnlauf({ onRechnung }: { onRechnung: (id: string) => void }) {
   const { t, i18n } = useTranslation()
+  const { namen } = useFreigabeNamen()
   const liste = useMahnlauf()
   const darf = useDarfMahnen().data === true
   const { mahnfrist_tage } = useFinanzEinstellungen()
@@ -76,7 +78,9 @@ export function Mahnlauf({ onRechnung }: { onRechnung: (id: string) => void }) {
           {!darf && (
             <p className="text-warn flex items-center gap-1.5 text-sm">
               <Lock className="size-4" aria-hidden="true" />
-              {t('rechnungen.mahnlauf.nurFreigeber')}
+              {namen('mahnung')
+                ? t('rechnungen.mahnlauf.nurFreigeber', { namen: namen('mahnung') })
+                : t('rechnungen.mahnlauf.nurFreigeberAllgemein')}
             </p>
           )}
         </div>

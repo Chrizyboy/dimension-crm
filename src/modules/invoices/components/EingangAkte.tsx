@@ -16,6 +16,7 @@ import { meldeFehler } from '@/services/fehler'
 import { useAktion } from '../hooks/useAktion'
 import { useEingangEine, useVergleich } from '../hooks/useRechnungen'
 import { heuteZuerich } from '../lib/rechnung'
+import { useFreigabeNamen } from '../hooks/useFreigabeNamen'
 import { belegAdresse, eingangBezahlt, visieren } from '../services/eingang'
 import type { Eingangsrechnung } from '../types'
 import { EingangDialog } from './EingangDialog'
@@ -262,9 +263,10 @@ export function EingangAkte({
   )
 }
 
-/** Hochgeladene Rechnung: eine Freigabe durch Erich oder Chris (nie die Person, die hochgeladen hat). */
+/** Hochgeladene Rechnung: eine Freigabe durch die Freigebenden des Mandats (nie die Person, die hochgeladen hat). */
 function Freigabe({ e }: { e: Eingangsrechnung }) {
   const { t } = useTranslation()
+  const { namen } = useFreigabeNamen()
   const a = 'rechnungen.eingang.akte'
   return (
     <AkteAbschnitt titel={t(`${a}.freigabe`)}>
@@ -279,7 +281,11 @@ function Freigabe({ e }: { e: Eingangsrechnung }) {
               {e.visum_pl_bemerkung ? <span className="text-muted-foreground"> · {e.visum_pl_bemerkung}</span> : null}
             </span>
           ) : (
-            <span className="text-muted-foreground">{t(`${a}.wartetFreigabe`)}</span>
+            <span className="text-muted-foreground">
+              {namen('eingang')
+                ? t(`${a}.wartetFreigabe`, { namen: namen('eingang') })
+                : t(`${a}.wartetFreigabeAllgemein`)}
+            </span>
           )}
         </Angabe>
       </dl>
@@ -290,6 +296,7 @@ function Freigabe({ e }: { e: Eingangsrechnung }) {
 /** Erst- und Zweitvisum mit wer/wann; offenes Visum mit der zuständigen Person. */
 function Visa({ e }: { e: Eingangsrechnung }) {
   const { t } = useTranslation()
+  const { namen } = useFreigabeNamen()
   const a = 'rechnungen.eingang.akte'
   const zeile = (von: string | null, am: string | null, bemerkung: string | null, wartet: string | null) =>
     am ? (
@@ -310,7 +317,8 @@ function Visa({ e }: { e: Eingangsrechnung }) {
         </Angabe>
         <Angabe label={t(`${a}.zweitvisum`)}>
           {e.visum_gl_noetig ? (
-            zeile(e.visum_gl_von_name, e.visum_gl_am, e.visum_gl_bemerkung, null)
+            // Wer das Zweitvisum gibt, mit Namen: sonst stand nur «offen» und niemand wusste, wer dran ist (Prüfrunde 5, B3).
+            zeile(e.visum_gl_von_name, e.visum_gl_am, e.visum_gl_bemerkung, namen('visum_gl'))
           ) : (
             <span className="text-muted-foreground">{t(`${a}.nichtNoetig`)}</span>
           )}
