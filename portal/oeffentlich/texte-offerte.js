@@ -75,6 +75,34 @@ export const OFFERTE = {
           'Der Werkvertrag konnte gerade nicht erstellt werden. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
       },
     },
+    varianten: {
+      titel: 'Ihre Varianten',
+      einleitung:
+        'Wir haben Ihnen {n} Varianten offeriert. Wählen Sie die, die zu Ihnen passt. Sie können die Wahl ändern, solange nichts bestellt ist.',
+      einleitungGewaehlt: 'Sie können die Wahl ändern, solange nichts bestellt ist.',
+      einleitungRicht:
+        'Diese Varianten sind Richtpreise zum Vergleichen. Welche zu Ihrem Haus passt, klären wir beim Termin vor Ort.',
+      variante: 'Variante {k}',
+      gewaehlt: 'Gewählt',
+      waehlen: 'Diese Variante wählen',
+      waehlenK: 'Variante {k} wählen',
+      pdf: 'PDF öffnen',
+      pdfK: 'PDF der Variante {k} öffnen',
+      richtpreis: 'Richtpreis',
+      leistung: '{kwp} kWp',
+      batterie: 'Batterie {was}',
+      dank: 'Variante {k} ist gewählt. Wir haben es erhalten.',
+      geaendert: 'Der Stand hat sich inzwischen geändert. Sie sehen jetzt den aktuellen.',
+      nichtDa: 'Dieses PDF ist im Moment nicht verfügbar.',
+      kurz: 'Variante {k}',
+      fest: {
+        wunsch: 'Ihre Auswahl zu dieser Offerte ist bei uns. Solange wir sie bearbeiten, bleibt die Variante fest.',
+        vertrag: 'Zu dieser Offerte gibt es bereits einen Werkvertrag. Die Variante lässt sich hier nicht mehr ändern.',
+        zu: 'Diese Offerte ist abgeschlossen. Die Variante lässt sich nicht mehr ändern.',
+        abgelaufen:
+          'Die Frist dieser Offerte ist abgelaufen. Melden Sie sich bei uns, wenn Sie eine Variante wählen möchten.',
+      },
+    },
   },
   fr: {
     titel: 'Composer votre offre',
@@ -144,6 +172,33 @@ export const OFFERTE = {
       gruende: {
         besteht: 'Il existe déjà un contrat pour cette offre. Nous avons chargé l’état actuel.',
         technik: 'Le contrat n’a pas pu être établi pour le moment. Veuillez réessayer dans quelques minutes.',
+      },
+    },
+    varianten: {
+      titel: 'Vos variantes',
+      einleitung:
+        'Nous vous avons proposé {n} variantes. Choisissez celle qui vous convient. Vous pouvez modifier votre choix tant que rien n’est commandé.',
+      einleitungGewaehlt: 'Vous pouvez modifier votre choix tant que rien n’est commandé.',
+      einleitungRicht:
+        'Ces variantes sont des prix indicatifs pour comparer. Nous verrons sur place laquelle convient à votre maison.',
+      variante: 'Variante {k}',
+      gewaehlt: 'Choisie',
+      waehlen: 'Choisir cette variante',
+      waehlenK: 'Choisir la variante {k}',
+      pdf: 'Ouvrir le PDF',
+      pdfK: 'Ouvrir le PDF de la variante {k}',
+      richtpreis: 'Prix indicatif',
+      leistung: '{kwp} kWc',
+      batterie: 'Batterie {was}',
+      dank: 'La variante {k} est choisie. Nous l’avons bien reçue.',
+      geaendert: 'La situation a changé entre-temps. Vous voyez maintenant l’état actuel.',
+      nichtDa: 'Ce PDF n’est pas disponible pour le moment.',
+      kurz: 'Variante {k}',
+      fest: {
+        wunsch: 'Votre choix pour cette offre nous est parvenu. Tant que nous le traitons, la variante reste fixe.',
+        vertrag: 'Un contrat d’entreprise existe déjà pour cette offre. La variante ne peut plus être modifiée ici.',
+        zu: 'Cette offre est close. La variante ne peut plus être modifiée.',
+        abgelaufen: 'Le délai de cette offre est échu. Contactez-nous si vous souhaitez choisir une variante.',
       },
     },
   },

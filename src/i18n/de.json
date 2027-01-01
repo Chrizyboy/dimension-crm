@@ -15018,6 +15018,15 @@
       "rateEntfernen": "Rate {{nr}} entfernen",
       "ratenSumme": "Zusammen {{summe}} %. Es müssen genau 100 % sein.",
       "ratenHinweis": "Die Bezeichnungen stehen so im Vertrag. Die erste Rate ist die Anzahlung (fällig 10 Tage nach Unterzeichnung)."
+    },
+    "varianten": {
+      "titel": "{{anzahl}} Varianten im Portal",
+      "gewaehlt": "Gewählt: Variante {{k}}",
+      "offen": "Noch keine gewählt",
+      "text": "Nach dem Freigeben sieht der Kunde alle Varianten mit Preis und PDF (wo eines hinterlegt ist) und wählt eine. Seine Wahl setzt Betrag, Leistung und Stückliste der Offerte wie hier in Halora Work, du bekommst eine Meldung über die Glocke. «Zusammenstellen» erscheint im Portal erst nach der Wahl und zeigt nur die Komponenten dieser Variante.",
+      "textRichtpreis": "Nach dem Freigeben sieht der Kunde alle Varianten als Richtpreise zum Vergleichen. Wählen oder bestellen kann er nicht, er fragt den Termin vor Ort an.",
+      "vorkommen": "In Variante {{liste}}",
+      "nichtWaehlbar": "In Variante {{liste}} kann der Kunde das nicht wählen: Dort fehlt, was es braucht, oder etwas fest Eingebautes passt nicht dazu."
     }
   }
 }

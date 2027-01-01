@@ -249,3 +249,104 @@
     transition: none;
   }
 }
+
+/* Varianten einer Offerte: untereinander wie die Bausteine, der Preis rechts in einer Flucht zum Vergleichen
+   (am Handy unter dem Text). Gold nur für die gewählte. */
+.varianten {
+  display: grid;
+  gap: 10px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.varianten-karte > .knopf {
+  margin-top: 16px;
+}
+.variante {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  padding: 16px;
+  border: 1px solid var(--linie);
+  border-radius: 14px;
+  background: var(--flaeche);
+  overflow-wrap: anywhere;
+}
+.variante.gewaehlt {
+  border-color: var(--gold);
+  background: var(--gold-hell);
+}
+.variante-kopf {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 28px;
+}
+.variante-buchstabe {
+  color: var(--leise);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.variante.gewaehlt .variante-buchstabe {
+  color: var(--gold-text);
+}
+.variante-titel {
+  grid-column: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.variante-eck,
+.variante-text {
+  grid-column: 1;
+  margin: 0;
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+.variante.gewaehlt .variante-eck,
+.variante.gewaehlt .variante-text,
+.variante.gewaehlt .variante-preis small {
+  color: var(--gold-text);
+}
+.variante-preis {
+  grid-column: 2;
+  grid-row: 2 / span 3;
+  display: grid;
+  gap: 2px;
+  align-content: start;
+  margin: 0;
+  text-align: right;
+}
+.variante-preis strong {
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.variante-preis small {
+  color: var(--leise);
+  font-size: 0.85rem;
+}
+.variante-knoepfe {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 560px) {
+  .variante {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .variante-preis {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 8px;
+    text-align: left;
+  }
+}

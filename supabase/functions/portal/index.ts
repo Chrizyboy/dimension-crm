@@ -355,6 +355,20 @@ Deno.serve(async (req) => {
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
     }
+    if (a.art === 'variante_datei') {
+      // PDF einer Variante der Offerte: liegt in der Ablage der Offerte, als Link für eine Minute.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_variante_datei', {
+        p_token: a.token,
+        p_fassung: a.fassung,
+        p_k: a.variante,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
+    if (a.art === 'variante_waehlen') {
+      // Die Wahl tut dasselbe wie in Halora Work; Verlauf und Glocke setzt die Datenbank.
+      await dienst.rpc('portal_variante_waehlen', { p_token: a.token, p_fassung: a.fassung, p_k: a.variante })
+      return antwort(200, { ok: true })
+    }
     if (a.art === 'upload_zurueck') {
       // Zurückziehen heisst Papierkorb in Halora Work: Die Datei bleibt wiederherstellbar.
       await dienst.rpc('portal_upload_zurueckziehen', { p_token: a.token, p_id: a.id })
@@ -416,6 +430,9 @@ Deno.serve(async (req) => {
       code === 'auftrag.anzahlung_fehlt'
     )
       return antwort(409, { ok: false, fehler: 'geaendert' })
+    if (code === 'portal.variante_unbekannt') return antwort(404, { ok: false, fehler: 'variante' })
+    // Inzwischen bestellt, Wunsch offen, Vertrag da oder Frist vorbei: Die Seite lädt den Stand neu.
+    if (code === 'portal.variante_fest') return antwort(409, { ok: false, fehler: 'geaendert' })
     if (code === 'portal.vertrag_besteht') return antwort(409, { ok: false, fehler: 'vertrag_besteht' })
     if (code === 'portal.termin_unbekannt') return antwort(404, { ok: false, fehler: 'termin' })
     if (code === 'portal.termin_geaendert') return antwort(409, { ok: false, fehler: 'geaendert' })

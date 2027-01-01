@@ -14,6 +14,7 @@ import { pruefrunde4Tests } from './portalPruefrunde4'
 import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
+import { variantenTests } from './portalVarianten'
 import { vertragTests } from './portalVertrag'
 import { zugangTests } from './portalZugang'
 import { ATTRAPPE, EMAIL, anmelden, unterschreibeVonHand, zustand } from './portalHilfen'
@@ -256,3 +257,4 @@ pruefrunde3Tests()
 pruefrunde4Tests()
 anfrageTests()
 ergaenzungenTests()
+variantenTests()

@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { PortalFassungen } from '@/components/shared/portal/PortalFassungen'
+import { PortalVarianten } from '@/components/shared/portal/PortalVarianten'
 import { PortalWahl } from '@/components/shared/portal/PortalWahl'
 import { usePortalAktiv } from '@/hooks/usePortalAktiv'
 import { istRichtofferte } from '../services/offerten'
@@ -26,6 +27,8 @@ export function OffertPortalBox({ o }: { o: Offerte }) {
       <p className="text-muted-foreground">{t('portalFassung.text')}</p>
       {/* Eine Richtofferte ist im Portal ein Richtpreis: ohne Frist, nicht bestellbar, der Kunde fragt den Termin an. */}
       {richt.data && <p className="text-muted-foreground">{t('portalFassung.richtpreis')}</p>}
+      {/* Mehrere Varianten: Der Kunde sieht alle; bei der Offerte wählt er eine, bei der Richtofferte vergleicht er nur. */}
+      {richt.data !== undefined && <PortalVarianten offerteId={o.id} richtpreis={richt.data} />}
       <PortalFassungen art="offerte" bezugId={o.id} />
       {richt.data === false && <PortalWahl offerteId={o.id} />}
     </Box>

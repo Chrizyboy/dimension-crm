@@ -10,6 +10,7 @@ import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
 import { anhaengeVon, ergaenzungAktion, maengelSicht, protokollSicht } from './attrappeErgaenzung.mjs'
+import { variantenAktion, variantenAn, variantenSicht } from './attrappeVarianten.mjs'
 import {
   vertragAktion,
   vertragAn,
@@ -59,6 +60,8 @@ const anfang = () => ({
   protokollWeg: false,
   // Offene Punkte nach der Abnahme: «alle» oder «erledigt» (nur noch der erledigte).
   maengel: null,
+  // Die Offerte (und die Richtofferte) hat mehrere Varianten; `gewaehlt` ist der Buchstabe oder nichts.
+  varianten: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -86,6 +89,8 @@ const anfang = () => ({
     zurueckgezogen: 0,
     anhaenge: 0,
     rueckfrage: 0,
+    varianteGewaehlt: 0,
+    varianteGeoeffnet: 0,
   },
 })
 
@@ -103,7 +108,7 @@ function sicht() {
   // Vor dem ersten Termin (nur wenn ein Test das einschaltet) zeigt die Sicht Termin statt Offerte und Vertrag;
   // in der Zeit «Offerte bereit» (ebenso eingeschaltet) die Offerte zum Zusammenstellen.
   const { vertrag, dokument } = vertragSicht(welt)
-  return {
+  return variantenSicht(welt, {
     ...grundSicht(),
     ...wahlSicht(welt, vertrag, dokument),
     ...terminSicht(welt),
@@ -115,7 +120,7 @@ function sicht() {
     ...anfrageSicht(welt),
     // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
     ...(welt.nurZeichner ? { vorgaenge: [], projekte: [], zahlungen: [], rechnungen: [] } : {}),
-  }
+  })
 }
 
 function grundSicht() {
@@ -364,6 +369,8 @@ export function antworte(schluessel, a) {
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
   const ergaenzung = ergaenzungAktion(welt, a, PORT)
   if (ergaenzung) return ergaenzung
+  const variante = variantenAktion(welt, a, PORT)
+  if (variante) return variante
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
   if (a.aktion === 'anfrage') return anfrageAktion(welt, a)
@@ -413,6 +420,7 @@ export function starte() {
       if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       if (req.url === '/protokoll-weg') return ((welt.protokollWeg = true), sende(200, { ok: true }))
       if (req.url === '/maengel') return ((welt.maengel = 'alle'), sende(200, { ok: true }))
+      if (req.url === '/varianten') return (variantenAn(welt), sende(200, { ok: true }))
       if (req.url === '/maengel-erledigt') return ((welt.maengel = 'erledigt'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)

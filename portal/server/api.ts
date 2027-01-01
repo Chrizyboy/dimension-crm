@@ -47,6 +47,9 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/anliegen-anhang': { aktion: 'anliegen_anhang', sitzung: true, felder: ['anliegen', 'upload'] },
   '/api/rueckfrage': { aktion: 'rueckfrage', sitzung: true, felder: ['id', 'zu', 'text'] },
   '/api/protokoll': { aktion: 'protokoll_datei', sitzung: true, felder: ['id'] },
+  // Varianten einer Offerte: eine wählen oder ihr PDF öffnen. Was es gibt und was noch geht, prüft die Datenbank.
+  '/api/variante-waehlen': { aktion: 'variante_waehlen', sitzung: true, felder: ['fassung', 'variante'] },
+  '/api/variante-datei': { aktion: 'variante_datei', sitzung: true, felder: ['fassung', 'variante'] },
   // Wunsch zur Offerte: die gewählten optionalen Komponenten. Ob sie zusammengehen, prüft die Datenbank.
   '/api/offerte-wunsch': { aktion: 'offerte_wunsch', sitzung: true, felder: ['id', 'fassung', 'auswahl', 'bemerkung'] },
 }

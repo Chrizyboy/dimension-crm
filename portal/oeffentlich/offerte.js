@@ -9,6 +9,7 @@ import { chf, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './baus
 import { fehlt, gleich, schalte, summe } from './offerteWahl.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
+import { gewaehlteVariante } from './varianten.js'
 
 const MERK = 'mh_wahl'
 /** Ein Satz, der nach dem Senden oder Neuladen einmal über der Auswahl steht: [Text, Ton]. */
@@ -74,6 +75,7 @@ export function zeigeOfferte(ctx, teil) {
     ]
 
   const optionen = w.optionen ?? []
+  const variante = gewaehlteVariante(ctx, w.fassung_id)
   const name = (k) => optionen.find((o) => o.k === k)?.name ?? ''
   const offen = w.wunsch?.offen ? w.wunsch : null
   /** Namen einer Auswahl in der Reihenfolge der Offerte, oder «ohne Zusätze». */
@@ -434,7 +436,14 @@ export function zeigeOfferte(ctx, teil) {
             'span',
             { klasse: 'baustein-text' },
             h('strong', null, w.titel),
-            h('small', { klasse: 'baustein-hinweis' }, t.fest),
+            // Bei mehreren Varianten steht, für welche hier zusammengestellt wird.
+            h(
+              'small',
+              { klasse: 'baustein-hinweis' },
+              [variante ? fuelle(t.varianten.kurz, { k: variante.k }) : '', variante?.titel ?? '', t.fest]
+                .filter(Boolean)
+                .join(' · '),
+            ),
           ),
           h('span', { klasse: 'baustein-preis' }, chf(w.grund_inkl_rappen)),
         ),

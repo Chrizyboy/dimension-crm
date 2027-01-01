@@ -608,6 +608,33 @@ describe('portalAnfrage: eigene Uploads, Foto zur Meldung, Rückfrage', () => {
     })
   })
 
+  it('wählt eine Variante oder öffnet ihr PDF nur mit gültiger Fassung und gültigem Buchstaben', () => {
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token, fassung: id, variante: ' B ' })).toEqual({
+      art: 'variante_waehlen',
+      token,
+      fassung: id,
+      variante: 'B',
+    })
+    expect(portalAnfrage({ aktion: 'variante_datei', token, fassung: id, variante: 'C' })).toEqual({
+      art: 'variante_datei',
+      token,
+      fassung: id,
+      variante: 'C',
+    })
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token, fassung: 'x', variante: 'B' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+    expect(portalAnfrage({ aktion: 'variante_datei', token, fassung: id, variante: '../b.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'variante',
+    })
+    expect(portalAnfrage({ aktion: 'variante_waehlen', token: 'kurz', fassung: id, variante: 'B' })).toEqual({
+      art: 'fehler',
+      fehler: 'sitzung',
+    })
+  })
+
   it('hängt ein Foto nur an eine Meldung, wenn beide Kennungen stimmen', () => {
     expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: id })).toEqual({
       art: 'anliegen_anhang',

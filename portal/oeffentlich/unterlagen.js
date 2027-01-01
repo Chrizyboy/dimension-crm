@@ -8,6 +8,7 @@ import { hochladenKarte } from './hochladen.js'
 import { protokolleKarte, protokolleVon } from './protokolle.js'
 import { zahlungenKarte } from './rechnungen.js'
 import { fuelle } from './texte.js'
+import { variantenKarten } from './varianten.js'
 
 /**
  * Öffnet die freigegebene Fassung einer Offerte oder eines Werkvertrags.
@@ -143,7 +144,10 @@ export function zeigeUnterlagen(ctx) {
         // In der Hauptspalte, damit eine offene Rechnung am Handy nicht ganz unten steht.
         zahlungenKarte(ctx),
         gruppe(t.offerten, 'offerte'),
+        // Mehrere Varianten einer Offerte: direkt unter der Offerte, zum Vergleichen und Wählen.
+        ...variantenKarten(ctx, meldung, false),
         gruppe(ctx.t.anfrage.richtpreis.gruppe, 'offerte', true),
+        ...variantenKarten(ctx, meldung, true),
         protokolleKarte(ctx, meldung),
         hochladenKarte(ctx),
       ],

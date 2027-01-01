@@ -33,6 +33,8 @@ export interface Zustand {
     zurueckgezogen: number
     anhaenge: number
     rueckfrage: number
+    varianteGewaehlt: number
+    varianteGeoeffnet: number
   }
 }
 

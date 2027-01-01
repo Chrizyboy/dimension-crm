@@ -23918,6 +23918,8 @@ export type Database = {
       }
       portal_upload_datei: { Args: { p_id: string; p_token: string }; Returns: Json }
       portal_upload_zurueckziehen: { Args: { p_id: string; p_token: string }; Returns: Json }
+      portal_variante_datei: { Args: { p_fassung: string; p_k: string; p_token: string }; Returns: Json }
+      portal_variante_waehlen: { Args: { p_fassung: string; p_k: string; p_token: string }; Returns: Json }
       portal_vertrag_freigeben: {
         Args: { p_bytes: number; p_sha256: string; p_token: string; p_werkvertrag: string }
         Returns: Json

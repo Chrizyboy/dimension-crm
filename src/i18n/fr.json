@@ -15018,6 +15018,15 @@
       "rateEntfernen": "Supprimer la tranche {{nr}}",
       "ratenSumme": "Total {{summe}} %. Il faut exactement 100 %.",
       "ratenHinweis": "Les désignations figurent telles quelles dans le contrat. La première tranche est l’acompte (échéance 10 jours après la signature)."
+    },
+    "varianten": {
+      "titel": "{{anzahl}} variantes dans le portail",
+      "gewaehlt": "Choisie : variante {{k}}",
+      "offen": "Aucune choisie",
+      "text": "Après la validation, le client voit toutes les variantes avec le prix et le PDF (s’il y en a un) et en choisit une. Son choix fixe le montant, la puissance et la liste de pièces de l’offre comme ici dans Halora Work, tu reçois une notification. « Composer » n’apparaît dans le portail qu’après le choix et ne montre que les composants de cette variante.",
+      "textRichtpreis": "Après la validation, le client voit toutes les variantes comme prix indicatifs pour comparer. Il ne peut ni choisir ni commander, il demande le rendez-vous sur place.",
+      "vorkommen": "Dans la variante {{liste}}",
+      "nichtWaehlbar": "Dans la variante {{liste}}, le client ne peut pas choisir cet élément : il y manque ce qu’il requiert, ou un élément fixe ne s’y accorde pas."
     }
   }
 }

@@ -14,6 +14,14 @@ export interface WahlOption {
   gruppe: string
   preis_rappen: number
   preis_inkl_rappen: number
+  /** Nur bei mehreren Varianten: Buchstaben der Varianten, in denen die Komponente optional vorkommt. */
+  varianten?: string[]
+}
+
+/** Eine Variante der Offerte, kurz: Buchstabe und Titel. Gepflegt wird sie im Bereich Offerten. */
+export interface WahlVariante {
+  k: string
+  titel: string | null
 }
 
 /** Was der Berater zur Auswahl im Kundenportal sieht und einstellt (Entscheid 0077). */
@@ -36,6 +44,12 @@ export interface PortalWahl {
   vertrag?: WahlVertrag
   /** Der jüngste Wunsch des Kunden aus dem Portal zu dieser Offerte, wenn es einen gibt. */
   wunsch?: WahlWunsch | null
+  /** Die Varianten der Offerte (leer oder eine = keine Wahl zwischen Varianten). */
+  varianten?: WahlVariante[]
+  /** Die gewählte Variante (im CRM oder vom Kunden im Portal), sonst leer. */
+  variante?: string | null
+  /** Je Variante die Schlüssel der Komponenten, die der Kunde dort nach den gespeicherten Regeln wählen kann. */
+  je_variante?: Record<string, string[]>
 }
 
 /** Was der Kunde im Portal gewählt und dazu geschrieben hat. */
