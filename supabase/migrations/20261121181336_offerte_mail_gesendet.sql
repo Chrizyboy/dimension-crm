@@ -6,16 +6,33 @@
 /** Ist die Offert-Mail gesendet, steht die Offerte auf «Offeriert» (Trigger offerte_vor_senden setzt Nachfassen). */
 create or replace function intern.offerte_mail_gesendet() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare
+  o public.offerten;
+  v_tag date := coalesce((new.gesendet_am at time zone 'Europe/Zurich')::date, current_date);
+  v_hinweis text;
 begin
-  begin
-    update public.offerten
-       set status = 'offeriert', entscheid = null,
-           angebot_am = coalesce(new.gesendet_am::date, current_date)
-     where id = new.offerte_id and status = 'in_arbeit' and geloescht_am is null;
-  exception when others then
-    -- Die Mail ist schon draussen: ein Fehler hier darf den Versand nie zurückrollen (sonst ginge sie nochmals).
-    raise warning 'offerte_mail_gesendet: %', sqlerrm;
-  end;
+  select * into o from public.offerten where id = new.offerte_id and status = 'in_arbeit' and geloescht_am is null;
+  if not found then return null; end if;
+  -- Braucht die Offerte eine Freigabe, setzt der Versand sie nicht still auf «Offeriert» (auch nicht vom Zeitplan).
+  if o.freigabe is null and intern.offerte_freigabe_grund(o) is not null then
+    v_hinweis := 'Offert-Mail gesendet, die Offerte wartet aber noch auf die Freigabe: Stand bitte prüfen.';
+  else
+    begin
+      update public.offerten set status = 'offeriert', entscheid = null, angebot_am = v_tag where id = o.id;
+    exception when others then
+      -- Die Mail ist schon draussen: ein Fehler hier darf den Versand nie zurückrollen (sonst ginge sie nochmals).
+      raise warning 'offerte_mail_gesendet: %', sqlerrm;
+      v_hinweis := 'Offert-Mail gesendet, der Stand «Versendet» liess sich nicht setzen: bitte von Hand setzen.';
+    end;
+  end if;
+  if v_hinweis is not null then
+    begin
+      insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, offerte_id)
+      values ('notiz', v_hinweis, new.kontakt_id, coalesce(new.verkaufschance_id, o.verkaufschance_id), o.id);
+    exception when others then
+      raise warning 'offerte_mail_gesendet (Verlauf): %', sqlerrm;
+    end;
+  end if;
   return null;
 end
 $$;

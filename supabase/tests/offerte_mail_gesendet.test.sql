@@ -20,6 +20,7 @@ update tm set o = public.offerte_status_setzen((select vc from tm), 'bearbeitung
 
 -- Der Zeitplan sendet die Mail (ohne angemeldete Person); die Prüf-Trigger beim Anlegen sind hier nicht Thema.
 reset role;
+select set_config('request.jwt.claims', '', true);
 set local session_replication_role = replica;
 insert into public.ausgangskorb (kanal, art, an, betreff, text, status, offerte_id, verkaufschance_id, mandant)
 values ('mail', 'offerte', 'mia.testmail@example.ch', 'Ihre Offerte', 'Guten Tag', 'wird_gesendet',
