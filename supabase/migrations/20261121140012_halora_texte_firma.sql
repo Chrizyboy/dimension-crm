@@ -94,6 +94,62 @@ $$;
 revoke execute on function public.termin_link_senden(uuid, text) from public, anon;
 grant execute on function public.termin_link_senden(uuid, text) to authenticated;
 
+
+-- 3. Ein Lead = eine Person, und sie merkt es (Prüfung 01.01.2027, Chris 01.01.: «ein lead kann nicht bei mehreren
+--    leuten sein»). Übergabe: offene Aufgaben des Leads wandern zur neuen Person, sie bekommt eine Glocke, der
+--    Verlauf nennt beide Namen. Erneute Anfrage eines bekannten Kunden: Glocke und Aufgabe an die Person des Leads.
+
+/** Nach dem Wechsel von «Termin bei» (Person des Leads): Aufgaben mitgeben, Glocke, Verlauf. */
+create or replace function intern.lead_uebergeben() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  alt text := (select name from public.personen where id = old.tour_person_id);
+  neu_ text := (select name from public.personen where id = new.tour_person_id);
+  kunde text := (select intern.kontaktname(k) from public.kontakte k where k.id = new.kontakt_id);
+begin
+  update public.aufgaben set person_id = new.tour_person_id
+   where bezug_id = new.id and person_id = old.tour_person_id and erledigt_am is null and geloescht_am is null;
+  if new.tour_person_id is distinct from intern.meine_person_id() then
+    perform intern.glocke(array[new.tour_person_id], 'info',
+      'Lead übergeben: ' || coalesce(kunde, new.nummer), 'Lead transmis : ' || coalesce(kunde, new.nummer),
+      'Von ' || coalesce(alt, '?') || ' an dich.', 'De ' || coalesce(alt, '?') || ' à toi.', '/sales?lead=' || new.id);
+  end if;
+  perform intern.vermerke(new.kontakt_id, new.id, null,
+    'Lead übergeben von ' || coalesce(alt, '?') || ' an ' || coalesce(neu_, '?'), jsonb_build_object('uebergabe', true));
+  return null;
+end
+$$;
+drop trigger if exists zz_uebergabe on public.verkaufschancen;
+create trigger zz_uebergabe after update of tour_person_id on public.verkaufschancen
+  for each row when (old.tour_person_id is not null and new.tour_person_id is not null
+                     and old.tour_person_id is distinct from new.tour_person_id and new.geloescht_am is null)
+  execute function intern.lead_uebergeben();
+
+/** Erneute Anfrage (Website oder Postfach) zu einem bestehenden Lead: nicht nur eine Verlaufszeile. */
+create or replace function intern.anfrage_erneut_melden() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  v public.verkaufschancen;
+  kunde text;
+begin
+  select * into v from public.verkaufschancen where id = new.verkaufschance_id and geloescht_am is null;
+  if v.id is null or v.tour_person_id is null then return null; end if;
+  select intern.kontaktname(k) into kunde from public.kontakte k where k.id = v.kontakt_id;
+  insert into public.aufgaben (titel, faellig_am, person_id, bezug_tabelle, bezug_id, text)
+  values ('Erneute Anfrage: ' || coalesce(kunde, v.nummer), current_date, v.tour_person_id, 'verkaufschancen', v.id,
+          'Der Kunde hat nochmals angefragt (' || new.quelle || '). Wunsch und Nachricht stehen im Verlauf des Leads.');
+  perform intern.glocke(array[v.tour_person_id], 'warnung',
+    'Erneute Anfrage: ' || coalesce(kunde, v.nummer), 'Nouvelle demande : ' || coalesce(kunde, v.nummer),
+    'Der Kunde hat nochmals angefragt.', 'Le client a fait une nouvelle demande.', '/sales?lead=' || v.id);
+  return null;
+end
+$$;
+drop trigger if exists erneut_melden on intern.mail_eingang;
+create trigger erneut_melden after insert on intern.mail_eingang
+  for each row when (new.ergebnis = 'ergaenzt' and new.verkaufschance_id is not null)
+  execute function intern.anfrage_erneut_melden();
+revoke execute on function intern.lead_uebergeben(), intern.anfrage_erneut_melden() from public, anon, authenticated;
+
 -- marke_im_text liest nur Konfiguration (mandanten, firmen) und muss die Firma des Ziel-Mandats finden, auch wenn
 -- die Person gerade im anderen Mandat arbeitet. Darum wie firma_fuer_beleg ohne Mandats-Filter (Ausnahme).
 create or replace function intern.mandatslogik_ausnahme(p_oid oid)

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { CopyCheck, Save } from 'lucide-react'
-import { useDeferredValue, useEffect, useState } from 'react'
+import { useDeferredValue, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
@@ -55,6 +55,8 @@ export default function LeadDialog({
     enabled: plzText.length >= 2,
     staleTime: 60 * 60_000,
   })
+  const laeuft = useRef(false)
+  const [arbeitet, setArbeitet] = useState(false)
   const speichern = useVerkaufAenderung(({ e, kontakt }: { e: LeadEingabe; kontakt: string | null }) =>
     legeLeadAn(e, kontakt),
   )
@@ -91,6 +93,19 @@ export default function LeadDialog({
   }, [vorlagePlz, standorteDa])
 
   async function absenden(kontakt: string | null = null) {
+    // Doppelklick legte zwei Leads an (Prüfung 01.01.2027): solange einer läuft, zählt kein zweiter Klick.
+    if (laeuft.current) return
+    laeuft.current = true
+    setArbeitet(true)
+    try {
+      await absendenEinmal(kontakt)
+    } finally {
+      laeuft.current = false
+      setArbeitet(false)
+    }
+  }
+
+  async function absendenEinmal(kontakt: string | null) {
     const geprueft = leadSchema.safeParse(w)
     if (!geprueft.success) {
       setFehler(feldFehler(geprueft.error.issues, t))
@@ -148,7 +163,7 @@ export default function LeadDialog({
             >
               {t('allgemein.abbrechen')}
             </Button>
-            <Button laedt={speichern.isPending} onClick={() => void absenden()}>
+            <Button laedt={arbeitet || speichern.isPending} onClick={() => void absenden()}>
               <Save />
               {dubletten?.length ? t('verkauf.lead.trotzdem') : t('allgemein.speichern')}
             </Button>

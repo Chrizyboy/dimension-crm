@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(6);
+select plan(10);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -36,6 +36,30 @@ update public.personen set auth_user_id = '00000000-0000-0000-0000-00000000a7a1'
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-00000000a7a1", "role": "authenticated"}', true);
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'auch im Mandat Dimension: Halora-Text mit voller Firma');
+
+reset all;
+
+-- Übergabe eines Leads: Aufgaben wandern mit, Glocke an die neue Person, Verlauf mit Namen.
+insert into public.personen (id, kuerzel, name, mandate, mandant_aktiv) values
+  ('00000000-0000-0000-0000-00000000a7e2', 'tltest2', 'Nina Neu', '{dimension,halora}', 'halora');
+insert into public.aufgaben (id, titel, person_id, bezug_tabelle, bezug_id) values
+  ('00000000-0000-0000-0000-00000000a7b1', 'Erstkontakt', '00000000-0000-0000-0000-00000000a7e1', 'verkaufschancen',
+   '00000000-0000-0000-0000-00000000a7f2');
+update public.verkaufschancen set tour_person_id = '00000000-0000-0000-0000-00000000a7e2'
+ where id = '00000000-0000-0000-0000-00000000a7f2';
+select is((select person_id from public.aufgaben where id = '00000000-0000-0000-0000-00000000a7b1'),
+  '00000000-0000-0000-0000-00000000a7e2'::uuid, 'Übergabe: offene Aufgabe geht mit');
+select ok(exists (select 1 from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-00000000a7e2'
+                   and titel_de like 'Lead übergeben:%'), 'Übergabe: Glocke an die neue Person');
+select ok(exists (select 1 from public.aktivitaeten where verkaufschance_id = '00000000-0000-0000-0000-00000000a7f2'
+                   and text = 'Lead übergeben von Tina Termin an Nina Neu'), 'Übergabe: Verlauf nennt beide');
+
+-- Erneute Anfrage: Aufgabe und Glocke an die Person des Leads.
+insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
+values ('test-erneut-1', 'website', 'ergaenzt', '00000000-0000-0000-0000-00000000a7f2');
+select ok(exists (select 1 from public.aufgaben where bezug_id = '00000000-0000-0000-0000-00000000a7f2'
+                   and person_id = '00000000-0000-0000-0000-00000000a7e2' and titel like 'Erneute Anfrage:%'),
+  'Erneute Anfrage: Aufgabe an die Person des Leads');
 
 select * from finish();
 rollback;

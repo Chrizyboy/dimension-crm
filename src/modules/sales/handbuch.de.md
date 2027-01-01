@@ -125,6 +125,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: Wer einen Lead über **Termin bei** an jemanden gibt, gibt die offenen Aufgaben mit; die neue Person bekommt eine Glocke, der Verlauf nennt beide. Fragt ein bekannter Kunde nochmals an, bekommt die Person des Leads Glocke und Aufgabe **Erneute Anfrage**. Ein Doppelklick auf **Speichern** legt nur noch einen Lead an.
 - 01.01.2027: Im Mandat Halora sind **Bulle** in Route und Startwahl ausgeblendet; der Monatsbericht trägt die Firma des aktiven Mandats. SMS «nicht erreicht» und **Termin-Link** nennen in Halora **Halora Energie AG**; den Termin-Link gibt es dort erst, wenn die Website eine Termin-Seite hat.
 - 31.12.2026: Vor-Ort-Termin ausgebaut: Checkliste denkt mit, Asbest- und Sicherheitshinweise, Fotofreigabe, **Geht nicht**, Arbeiten ohne Netz, Abschluss mit Ergebnis und Übergabe an den Innendienst.
 - 31.12.2026: Vor-Ort-Modus fürs Tablet: Kachel **Vor Ort** unter Apps und **Vor Ort starten** in der Lead-Akte, Checklisten für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos, speichert von selbst.
