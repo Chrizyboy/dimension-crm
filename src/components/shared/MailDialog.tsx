@@ -26,6 +26,7 @@ export function MailDialog({
   onGesendet,
   onFertig,
   anhangPflicht,
+  anhangNurPdf = false,
 }: {
   vorlage: Omit<MailEntwurf, 'anhaenge'>
   /** Dateien zur Auswahl; die ersten `vorgewaehlt` sind angekreuzt. */
@@ -42,12 +43,15 @@ export function MailDialog({
    * ohne angekreuzten Anhang zeigt der Dialog ihn und lässt weder senden noch ablegen.
    */
   anhangPflicht?: string
+  /** Mit `anhangPflicht`: nur ein angekreuztes PDF zählt (z. B. die Offerte, nicht ein Foto). */
+  anhangNurPdf?: boolean
 }) {
   const { t } = useTranslation()
   const [w, setW] = useState(vorlage)
   const [gewaehlt, setGewaehlt] = useState(() => new Set(dateien.filter((d) => d.vorgewaehlt).map((d) => d.id)))
   const [laeuft, setLaeuft] = useState<'senden' | 'ablegen' | null>(null)
-  const ohneAnhang = anhangPflicht !== undefined && gewaehlt.size === 0
+  const ohneAnhang =
+    anhangPflicht !== undefined && !dateien.some((d) => gewaehlt.has(d.id) && (!anhangNurPdf || /\.pdf$/i.test(d.name)))
 
   async function weiter(sofort: boolean) {
     setLaeuft(sofort ? 'senden' : 'ablegen')

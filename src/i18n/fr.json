@@ -2093,7 +2093,7 @@
       "kundenakte": "Dossier client",
       "version": "Nouvelle version",
       "verlauf": "Historique",
-      "mailOhnePdf": "Aucune offre jointe. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord via « Nouvelle version »."
+      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »)."
     },
     "versionen": {
       "titel": "Versions",
@@ -3773,7 +3773,8 @@
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
     "unterschrift_fehlt": "Dépose d'abord ta signature.",
     "offerte_wert_ungueltig": "Le montant et la puissance doivent être supérieurs à 0.",
-    "kontakt_leer": "Merci de choisir un résultat ou d’écrire une note."
+    "kontakt_leer": "Merci de choisir un résultat ou d’écrire une note.",
+    "offerte_entschieden": "Cette offre est déjà décidée. La version peut seulement être classée, pas reprise."
   },
   "ausgang": {
     "knopf": {

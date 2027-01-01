@@ -7,7 +7,8 @@
 -- Neu:
 -- - «Rückruf vereinbart»/«Meldet sich» mit Datum setzt das Datum auch, wenn der Lead schon wartet.
 -- - «Nicht erreicht»/«Combox» verschiebt eine spätere, vereinbarte Wiedervorlage nicht nach vorne.
--- - Ein Anruf ohne Ergebnis und ohne Notiz wird nicht gespeichert (`kontakt.leer`, VERKAUF-18): er würde
+-- - Eine interne Notiz stellt einen neuen Lead nicht mehr auf «offen».
+-- - Ein Eintrag ohne Ergebnis und ohne Text wird nicht gespeichert (`kontakt.leer`, VERKAUF-18): er würde
 --   sonst als «erster Kontakt» zählen und den Lead auf «offen» stellen.
 
 CREATE OR REPLACE FUNCTION public.lead_kontakt_erfassen(p_verkaufschance uuid, p_art text, p_richtung text DEFAULT NULL::text, p_ergebnis text DEFAULT NULL::text, p_text text DEFAULT NULL::text, p_angaben jsonb DEFAULT '{}'::jsonb)
@@ -25,7 +26,7 @@ declare
   ich public.personen;
   sms text;
 begin
-  if p_art <> 'notiz' and nullif(p_ergebnis, '') is null and nullif(trim(coalesce(p_text, '')), '') is null then
+  if nullif(p_ergebnis, '') is null and nullif(trim(coalesce(p_text, '')), '') is null then
     raise exception using message = 'kontakt.leer';
   end if;
   select * into v from public.verkaufschancen where id = p_verkaufschance and geloescht_am is null;
@@ -47,6 +48,8 @@ begin
       update public.verkaufschancen
          set wiedervorlage_am = d, wiedervorlage_grund = coalesce(nullif(trim(p_angaben ->> 'grund'), ''), wiedervorlage_grund)
        where id = v.id;
+      perform intern.vermerke(v.kontakt_id, v.id, null, 'Rückruf verschoben auf ' || to_char(d, 'DD.MM.YYYY'),
+        jsonb_build_object('wiedervorlage_am', d));
     elsif p_ergebnis in ('rueckruf', 'meldet_sich') and d is not null then
       perform public.setze_stand(v.id, 'lead_spaeter', p_angaben);
     elsif p_ergebnis in ('kein_interesse', 'ungueltig') then
@@ -67,7 +70,8 @@ begin
              wiedervorlage_am = greatest(coalesce(wiedervorlage_am, d), d),
              wiedervorlage_grund = case when wiedervorlage_am > d then wiedervorlage_grund else 'Nicht erreicht' end
        where id = v.id;
-    elsif v.stufe = 'neu' then
+    elsif v.stufe = 'neu' and p_art <> 'notiz' then
+      -- Eine interne Notiz ist kein Kontakt mit dem Kunden: der Lead bleibt «neu».
       update public.verkaufschancen set stufe = 'offen' where id = v.id;
     end if;
   end if;
@@ -94,7 +98,5 @@ begin
   return neu;
 end
 $function$;
-
-select intern.mandatslogik_einrichten();
 
 select intern.mandatslogik_einrichten();

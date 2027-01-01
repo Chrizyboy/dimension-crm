@@ -31,7 +31,9 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   const [batterie, setBatterie] = useState(o.batterie ?? '')
   const [text, setText] = useState('')
   const [datei, setDatei] = useState<File | null>(null)
-  const [uebernehmen, setUebernehmen] = useState(true)
+  // Angenommene oder abgelehnte Offerten bleiben, wie sie sind: die Version wird nur abgelegt.
+  const entschieden = o.status === 'angenommen' || o.status === 'verloren' || o.status === 'archiviert'
+  const [uebernehmen, setUebernehmen] = useState(!entschieden)
   const [fehler, setFehler] = useState<string | null>(null)
   const [wertFehler, setWertFehler] = useState<{ betrag?: string; kwp?: string }>({})
   const versendet = o.status === 'offeriert'
@@ -182,16 +184,20 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
               }}
             />
           </Feld>
-          <label className="flex items-center gap-2 text-sm">
-            <Checkbox
-              checked={uebernehmen}
-              onCheckedChange={(an) => {
-                setUebernehmen(an === true)
-              }}
-            />
-            {t(versendet ? 'offerten.versionen.uebernehmenVersendet' : 'offerten.versionen.uebernehmen')}
-          </label>
-          {!versendet && <p className="text-muted-foreground text-xs">{t('offerten.versionen.nichtGesendet')}</p>}
+          {!entschieden && (
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={uebernehmen}
+                onCheckedChange={(an) => {
+                  setUebernehmen(an === true)
+                }}
+              />
+              {t(versendet ? 'offerten.versionen.uebernehmenVersendet' : 'offerten.versionen.uebernehmen')}
+            </label>
+          )}
+          {o.status === 'in_arbeit' && (
+            <p className="text-muted-foreground text-xs">{t('offerten.versionen.nichtGesendet')}</p>
+          )}
         </form>
       </DialogInhalt>
     </Dialog>

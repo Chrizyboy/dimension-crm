@@ -2093,7 +2093,7 @@
       "kundenakte": "Kundenakte",
       "version": "Neue Version",
       "verlauf": "Verlauf",
-      "mailOhnePdf": "Keine Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst über «Neue Version» ablegen."
+      "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»)."
     },
     "versionen": {
       "titel": "Versionen",
@@ -3773,7 +3773,8 @@
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
     "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
     "offerte_wert_ungueltig": "Betrag und Leistung müssen grösser als 0 sein.",
-    "kontakt_leer": "Bitte ein Ergebnis wählen oder eine Notiz schreiben."
+    "kontakt_leer": "Bitte ein Ergebnis wählen oder eine Notiz schreiben.",
+    "offerte_entschieden": "Diese Offerte ist schon entschieden. Die Version lässt sich nur ablegen, nicht übernehmen."
   },
   "ausgang": {
     "knopf": {

@@ -9,6 +9,8 @@
 -- - Betrag und kWp müssen, wenn angegeben, grösser als 0 sein (Fehler `offerte.wert_ungueltig`).
 -- - «Als aktuelle Offerte übernehmen» übernimmt immer die Werte. Stand, Datum und Nachfassen beginnen nur
 --   neu, wenn die Offerte schon versendet ist. Gesendet wird eine Offerte weiter nur über «Versendet».
+-- - Bei einer angenommenen oder abgelehnten Offerte geht «übernehmen» nicht (`offerte.entschieden`).
+-- - «V1 Erste Offerte» entsteht nur, wenn die bisherige Offerte schon Werte hatte.
 -- - Beginnt das Nachfassen neu, rechnet die Funktion das erste Nachfass-Datum selbst aus dem Plan
 --   (auch wenn das Datum gleich bleibt, wo der Trigger `offerte_vor_senden` nicht greift).
 
@@ -29,13 +31,18 @@ begin
   end if;
   select * into o from public.offerten where id = p_offerte and geloescht_am is null for update;
   if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if coalesce((p ->> 'uebernehmen')::boolean, false) and o.status in ('angenommen', 'verloren', 'archiviert') then
+    -- Eine entschiedene Offerte bleibt, wie sie war; die Version lässt sich trotzdem ohne Übernehmen ablegen.
+    raise exception using message = 'offerte.entschieden';
+  end if;
   liste := o.versionen;
-  if jsonb_array_length(liste) = 0 then
+  -- V1 nur, wenn es von der bisherigen Offerte etwas festzuhalten gibt (Betrag, Leistung oder Sendedatum).
+  if jsonb_array_length(liste) = 0 and (o.betrag_rappen is not null or o.leistung_kwp is not null or o.angebot_am is not null) then
     liste := jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
       'v', 1, 'am', coalesce(o.angebot_am, o.erstellt_am::date), 'by', ich, 'at', now(),
       'betrag_rappen', o.betrag_rappen, 'kwp', o.leistung_kwp, 'batterie', o.batterie, 'text', 'Erste Offerte')));
   end if;
-  n := (select max((x ->> 'v')::int) from jsonb_array_elements(liste) x) + 1;
+  n := coalesce((select max((x ->> 'v')::int) from jsonb_array_elements(liste) x), 0) + 1;
   liste := liste || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
     'v', n, 'am', d, 'by', ich, 'at', now(), 'text', txt,
     'betrag_rappen', betrag, 'kwp', kwp,

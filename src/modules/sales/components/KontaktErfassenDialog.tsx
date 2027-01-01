@@ -78,15 +78,16 @@ export default function KontaktErfassenDialog({
     setFehler(null)
     // Prüfung 1.1.2027: ein leerer Eintrag zählte als erster Kontakt, ein vergangenes Datum ging still verloren,
     // ein leeres Termin-Datum warf «Invalid time value».
-    if (mitErgebnis && !ergebnis && !text.trim()) {
+    if ((!mitErgebnis || !ergebnis) && !text.trim()) {
       setFehler(t('fachfehler.kontakt_leer'))
       return
     }
-    if ((ergebnis === 'termin' || MIT_DATUM.has(ergebnis)) && (!datum || (ergebnis === 'termin' && !zeit))) {
+    const mitDatum = mitErgebnis && (ergebnis === 'termin' || MIT_DATUM.has(ergebnis))
+    if (mitDatum && (!datum || (ergebnis === 'termin' && !zeit))) {
       setFehler(t(ergebnis === 'termin' ? 'fachfehler.stand_termin_fehlt' : 'fachfehler.stand_datum_fehlt'))
       return
     }
-    if ((ergebnis === 'termin' || MIT_DATUM.has(ergebnis)) && datum < heuteIso()) {
+    if (mitDatum && datum < heuteIso()) {
       setFehler(t('fachfehler.stand_datum_vergangen'))
       return
     }

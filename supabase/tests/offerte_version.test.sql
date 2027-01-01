@@ -3,7 +3,7 @@
 -- das Nachfassen am ersten Tag des Plans neu.
 -- Ausführen: npm run db:test
 begin;
-select plan(9);
+select plan(11);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000008a1', 'ov-innen@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -27,7 +27,8 @@ select throws_ok(format($$ select public.offerte_version_erfassen(%L, '{"text": 
 
 -- Noch nicht versendet: Werte werden übernommen, Stand und Datum bleiben
 select is(public.offerte_version_erfassen((select o from tv), jsonb_build_object(
-  'text', 'Batterie ergänzt', 'betrag_rappen', 2500000, 'kwp', 10.5, 'uebernehmen', true)), 2, 'Version V2 erfasst');
+  'text', 'Batterie ergänzt', 'betrag_rappen', 2500000, 'kwp', 10.5, 'uebernehmen', true)), 1,
+  'ohne bisherige Werte ist die erste Version V1');
 select is((select status from public.offerten where id = (select o from tv)), 'in_arbeit',
   'nicht versendete Offerte bleibt in Arbeit');
 select ok((select angebot_am is null from public.offerten where id = (select o from tv)), 'kein Sendedatum gesetzt');
@@ -43,6 +44,13 @@ select public.offerte_version_erfassen((select o from tv), jsonb_build_object('t
 select is((select nachfassen_am from public.offerten where id = (select o from tv)),
   current_date + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()), 'Nachfassen beginnt am ersten Plan-Tag neu');
 select is((select status from public.offerten where id = (select o from tv)), 'offeriert', 'versendete Offerte bleibt offeriert');
+
+-- Entschieden: übernehmen geht nicht mehr, ablegen schon
+update public.offerten set status = 'verloren' where id = (select o from tv);
+select throws_ok(format($$ select public.offerte_version_erfassen(%L, '{"text": "x", "uebernehmen": true}') $$, (select o from tv)),
+  'offerte.entschieden', 'abgelehnte Offerte übernimmt keine Werte');
+select lives_ok(format($$ select public.offerte_version_erfassen(%L, '{"text": "nur ablegen"}') $$, (select o from tv)),
+  'Version ohne Übernehmen lässt sich ablegen');
 
 select * from finish();
 rollback;
