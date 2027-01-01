@@ -26,8 +26,10 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
 - **Aus der unabhängigen Prüfung vom 01.01.2027:** Der Werklohn steht am Werkvertrag selbst in der Sicht
   (`werklohn_rappen`), damit er vor der Unterschrift da ist, auch ohne Projekt. `intern.portal_zustaendig` nimmt bei
   der Anfrage zuerst die zugeteilte Person (`tour_person_id`). Läge die zugesagte Antwort auf einen
-  Verschiebewunsch am Tag des Termins oder danach, nennt die Seite kein Datum und bittet um einen Anruf. Der Termin
-  bleibt an die Stufe «Termin vereinbart» gebunden, wie in Work.
+  Verschiebewunsch am Tag des Termins oder danach, nennt die Seite kein Datum und bittet um einen Anruf. Ein Termin
+  zählt im Portal, wenn er in der Zukunft liegt und die Anfrage bei «Termin vereinbart» oder «Zur Offerte» steht
+  (`intern.portal_termin_lead`): So bleibt ein Termin sichtbar, der abgemacht wird, während die Offerte schon in
+  Arbeit ist. Andere Stände zeigen keinen Termin, damit ein alter Zeitpunkt nie als Termin erscheint.
 - **Freigabe des Werkvertrags gilt für eine Fassung:** Ändert jemand den freigegebenen Vertrag (`version` steigt),
   leert der Trigger `vertrag_freigabe_fassung` den Stand und meldet es den Zeichnenden. Eine Rückgabe mit Grund
   sehen auch die Zeichnenden selbst. Offen für Chris: Anfrage als Aufgabe statt nur Glocke, «Stornieren» nur für
