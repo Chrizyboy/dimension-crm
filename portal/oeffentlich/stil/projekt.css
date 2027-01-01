@@ -94,6 +94,10 @@
   line-height: 1.25;
   margin: 0;
 }
+/* Die ruhige Marke hat auf Weiss keinen Grund: ohne Einzug, sonst steht sie am Handy eingerückt unter dem Titel. */
+.meilenstein-kopf .marke.offen {
+  padding-inline: 0;
+}
 .meilenstein.ist-offen:not(.jetzt):not(.nachzug) .meilenstein-kopf h3 {
   color: var(--leise);
 }

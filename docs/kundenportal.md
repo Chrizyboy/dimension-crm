@@ -40,10 +40,46 @@ Fehler: 400 (`email`, `code`, `sitzung`, `dokument`, `erklaerung`, `anliegen`, `
 
 ## Einrichten (wenn es so weit ist)
 
-1. Secrets in Supabase: `PORTAL_SCHLUESSEL` (`openssl rand -hex 24`) und `PORTAL_ABSENDER` (Postfach von Halora in
-   Microsoft 365, die App braucht dafür Mail.Send wie für die Anmeldemail, `docs/anmeldung.md` 3a).
-2. Denselben `PORTAL_SCHLUESSEL` als Geheimnis beim Portal-Server hinterlegen, nie im Browser-Code.
-3. In `einstellungen.portal` die Adresse prüfen (`url.halora`) und `aktiv` auf `true` stellen (nur Administration).
+Eingeschaltet wird erst mit dem ausdrücklichen Ja von Chris. Die Reihenfolge ist so gewählt, dass bis zum letzten
+Schritt kein Kunde etwas merkt und jeder Schritt einzeln zurückgenommen werden kann.
+
+Was es dazu von der Geschäftsleitung braucht: bei Cloudflare den Plan «Workers Paid» (kostet, entscheidet Chris),
+ein freigegebenes Postfach von Halora in Microsoft 365, den SMS-Absender «Halora» bei ASPSMS, die eigene Unterschrift
+samt Häkchen in «Mein Konto» (jede Person für sich), für Messwerte die Installateur-Zugänge der Hersteller. Vor dem
+ersten echten Vertrag: Halora Energie AG eingetragen, Online-Unterschrift und AGB vom Anwalt geprüft.
+
+1. **Cloud-Update** (Doppelklick «Dimension Work aktualisieren»): bringt die Migrationen `portal_*` und die Edge
+   Function `portal`. Danach ist das Portal da, aber aus (`einstellungen.portal.aktiv = false`).
+2. **Secrets in Supabase:** `PORTAL_SCHLUESSEL` (`openssl rand -hex 24`) und `PORTAL_ABSENDER` (Postfach von Halora in
+   Microsoft 365, die App braucht dafür Mail.Send wie für die Anmeldemail, `docs/anmeldung.md` 3a). Für den Code bei
+   der Unterschrift das SMS-Konto wie im CRM (`docs/integrationen.md`), Absender in
+   `einstellungen.portal.unterschrift.sms_absender`.
+3. **Portal-Server:** `npx wrangler deploy --config portal/wrangler.jsonc`, dann
+   `npx wrangler secret put PORTAL_SCHLUESSEL --config portal/wrangler.jsonc` (derselbe Wert wie in Supabase, nie im
+   Browser-Code, nie in Git, nie im Chat), dann die Adresse `mein.halora.ch` zuweisen. Das PDF des Werkvertrags
+   braucht den Plan «Workers Paid».
+   Prüfen: `https://mein.halora.ch` zeigt die Anmeldung; eine Adresse ohne Zugang bekommt dieselbe ruhige Antwort
+   wie eine mit Zugang und keine Mail.
+4. **Einstellungen prüfen** (nur Administration): `einstellungen.portal.url.halora`, `mandate` (`["halora"]`),
+   `absender`, Wortlaut der Meilensteine (`meilensteine`) und der Schritte (`ablauf_schritte.portal_de/fr`).
+5. **Testlauf mit einem erfundenen Kunden,** bevor ein echter Kunde eingeladen wird: `aktiv` auf `true`, im Mandat
+   Halora einen Testkunden mit eigener Mail-Adresse anlegen, «Ins Portal einladen», die Mail im Ausgangskorb
+   freigeben. Dann der Reihe nach: Anmeldung mit Code, Termin bestätigen, Stromrechnung hochladen, Frage stellen und
+   im CRM beantworten, Offerte öffnen und zusammenstellen, Werkvertrag unterschreiben (braucht
+   `unterschrift.aktiv = true` und eine hinterlegte, freigegebene Unterschrift in «Mein Konto»), Projekt, Zahlungen
+   mit einer Rechnung als PDF, Anlage, Störung melden. Einmal am iPhone, einmal am PC. Danach den Testkunden in den
+   Papierkorb.
+6. **Erst jetzt echte Kunden einladen.** Einladen ist immer ein Klick in der Kundenakte und eine Freigabe im
+   Ausgangskorb; von selbst bekommt niemand einen Zugang.
+
+**Zurück:** `einstellungen.portal.aktiv = false` schaltet das Portal für alle sofort aus: Niemand bekommt mehr einen
+Code, offene Sitzungen enden beim nächsten Aufruf, die Daten bleiben. Nur die Unterschrift aus: `unterschrift.aktiv = false`. Ein einzelner Zugang:
+«Zugang sperren» in der Kundenakte.
+
+**Lokal gegen die echte Datenbank prüfen** (ohne Cloud, nur erfundene Daten): Edge Functions mit
+`PORTAL_SCHLUESSEL`, `PORTAL_ABSENDER`, `MS_LOGIN_URL`/`MS_GRAPH_URL` auf einen Ersatz-Server und
+`SPEICHER_URL=http://127.0.0.1:54321` starten, dann `portal/dev.mjs` ohne `--attrappe` (`portal/README.md`). So
+lief der Testlauf vom 01.01.2027 (Anmeldung mit Code aus der Mail, Projekt, Rechnung als PDF, Anlage).
 
 ## In Halora Work
 
