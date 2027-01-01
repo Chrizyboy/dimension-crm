@@ -12,6 +12,7 @@ import {
   Undo2,
   Users,
   X,
+  FileCheck2,
 } from 'lucide-react'
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -60,6 +61,8 @@ export function OffertKopf({
   const wvStatus = useAuswahl('werkvertragstatus')
   const [entscheid, setEntscheid] = useState<Entscheid | null>(null)
   const [version, setVersion] = useState(false)
+  // «Verbindliche Offerte erstellen» öffnet «Neue Version» mit gesetztem Häkchen (Prüfrunde 5, S4/K5-02).
+  const [verbindlich, setVerbindlich] = useState(false)
   const [zurueck, setZurueck] = useState(false)
   const [mail, setMail] = useState(false)
   const ich = useAnmeldung((z) => z.ich)
@@ -117,6 +120,18 @@ export function OffertKopf({
         </div>
       </div>
       <Knopfleiste haupt="erste">
+        {o.richtofferte && !angenommen && o.status !== 'verloren' && (
+          <Button
+            size="sm"
+            onClick={() => {
+              setVerbindlich(true)
+              setVersion(true)
+            }}
+          >
+            <FileCheck2 />
+            {t('offerten.akte.verbindlichErstellen')}
+          </Button>
+        )}
         {versendet && (
           <>
             {/* Eine Richtofferte ist unverbindlich: annehmen geht erst mit der verbindlichen Offerte. */}
@@ -291,8 +306,10 @@ export function OffertKopf({
         {version && (
           <VersionDialog
             o={o}
+            verbindlichVorgabe={verbindlich}
             onSchliessen={() => {
               setVersion(false)
+              setVerbindlich(false)
             }}
           />
         )}

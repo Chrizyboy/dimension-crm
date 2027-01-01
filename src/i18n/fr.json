@@ -2100,7 +2100,8 @@
       "version": "Nouvelle version",
       "verlauf": "Historique",
       "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »).",
-      "richtofferte": "Offre indicative (sans engagement)"
+      "richtofferte": "Offre indicative (sans engagement)",
+      "verbindlichErstellen": "Établir l’offre ferme"
     },
     "versionen": {
       "titel": "Versions",
@@ -2122,7 +2123,9 @@
       "nichtGesendet": "Une version ne modifie que les valeurs. L’offre ne compte comme envoyée qu’avec « Envoyée ».",
       "betragFalsch": "Merci de saisir un montant supérieur à 0, p. ex. 12'500.00.",
       "kwpFalsch": "Merci de saisir une puissance supérieure à 0, p. ex. 10.5.",
-      "pdfNichtErkannt": "PDF non reconnu : ce n’est pas une offre Eturnity ou il n’a pas de total. Le PDF est classé ; merci de vérifier et saisir montant, kWc et batterie ci-dessous."
+      "pdfNichtErkannt": "PDF non reconnu : ce n’est pas une offre Eturnity ou il n’a pas de total. Le PDF est classé ; merci de vérifier et saisir montant, kWc et batterie ci-dessous.",
+      "verbindlich": "Devient l’offre ferme",
+      "verbindlichHinweis": "Avec ce PDF Eturnity, l’offre indicative devient la même offre, ferme : montant et données sont repris, ensuite le client peut l’accepter."
     },
     "verlauf": {
       "leer": "Pas encore d’historique",
@@ -3873,7 +3876,9 @@
     "offerte_richtofferte": "Une offre indicative ne peut pas être acceptée. Établis d’abord une offre ferme.",
     "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié.",
     "offerte_variante_waehlen": "Cette offre a plusieurs variantes. Choisissez d’abord celle que le client souhaite.",
-    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora."
+    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora.",
+    "offerte_verbindlich_pdf": "L’offre ferme nécessite le PDF Eturnity.",
+    "offerte_verbindlich_betrag": "L’offre ferme nécessite le montant HT."
   },
   "ausgang": {
     "knopf": {

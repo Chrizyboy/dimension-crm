@@ -2100,7 +2100,8 @@
       "version": "Neue Version",
       "verlauf": "Verlauf",
       "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»).",
-      "richtofferte": "Richtofferte (unverbindlich)"
+      "richtofferte": "Richtofferte (unverbindlich)",
+      "verbindlichErstellen": "Verbindliche Offerte erstellen"
     },
     "versionen": {
       "titel": "Versionen",
@@ -2122,7 +2123,9 @@
       "nichtGesendet": "Eine Version ändert nur die Werte. Als gesendet gilt die Offerte erst mit «Versendet».",
       "betragFalsch": "Bitte einen Betrag grösser als 0 eingeben, z. B. 12'500.00.",
       "kwpFalsch": "Bitte eine Leistung grösser als 0 eingeben, z. B. 10.5.",
-      "pdfNichtErkannt": "PDF nicht erkannt: Es ist keine Eturnity-Offerte oder hat kein Total. Das PDF wird abgelegt; Betrag, kWp und Batterie bitte unten prüfen und von Hand eintragen."
+      "pdfNichtErkannt": "PDF nicht erkannt: Es ist keine Eturnity-Offerte oder hat kein Total. Das PDF wird abgelegt; Betrag, kWp und Batterie bitte unten prüfen und von Hand eintragen.",
+      "verbindlich": "Wird die verbindliche Offerte",
+      "verbindlichHinweis": "Aus der Richtofferte wird mit diesem Eturnity-PDF dieselbe Offerte verbindlich: Betrag und Angaben werden übernommen, danach kann der Kunde sie annehmen."
     },
     "verlauf": {
       "leer": "Noch kein Verlauf",
@@ -3873,7 +3876,9 @@
     "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
     "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern.",
     "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will.",
-    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+    "offerte_verbindlich_pdf": "Für die verbindliche Offerte braucht es das Eturnity-PDF.",
+    "offerte_verbindlich_betrag": "Für die verbindliche Offerte braucht es den Betrag exkl. MWST."
   },
   "ausgang": {
     "knopf": {

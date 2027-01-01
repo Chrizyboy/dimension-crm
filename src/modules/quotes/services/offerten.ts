@@ -73,6 +73,8 @@ export async function erfasseVersion(
     batterie?: string
     dokument?: { pfad: string; name: string }
     uebernehmen: boolean
+    /** Richtofferte wird mit dieser Version verbindlich (braucht PDF und Betrag). */
+    verbindlich?: boolean
   },
 ): Promise<number> {
   const { data, error } = await db().rpc('offerte_version_erfassen', { p_offerte: offerteId, p: v as Json })

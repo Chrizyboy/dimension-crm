@@ -42,6 +42,7 @@ export default function EingangAkte({
   const bearbeiten = useOffertAenderung((uebernehmen: boolean) =>
     setzeEingangStatus(e?.id ?? '', 'bearbeitung', { uebernehmen }),
   )
+  const richtWeg = Boolean(e?.richtofferte && !e.offerteId)
   const meinVorname = ich?.name.split(' ')[0] ?? ''
   const andere = e?.von && e.von !== meinVorname && (e.status === 'bearbeitung' || e.status === 'rueckfrage')
 
@@ -89,8 +90,16 @@ export default function EingangAkte({
                 {t('offerten.eingang.andere', { name: e.von, seit: e.seit ? formatRelativ(e.seit, sprache) : '' })}
               </p>
             )}
+            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben; «Bearbeiten» merkt nur,
+                wer daran ist, und legt keine gewöhnliche Offerte an (Prüfrunde 5, K5-03). */}
+            {richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <Knopfleiste haupt="erste" className="border-b pb-3">
-              <Button size="sm" laedt={bearbeiten.isPending} onClick={() => void nimm()}>
+              <Button
+                size="sm"
+                variant={richtWeg ? 'secondary' : 'primary'}
+                laedt={bearbeiten.isPending}
+                onClick={() => void nimm()}
+              >
                 <Hand />
                 {t(andere ? 'offerten.eingang.uebernehmen' : 'offerten.eingang.bearbeiten')}
               </Button>
@@ -147,7 +156,7 @@ export default function EingangAkte({
                 {t('offerten.akte.lead')}
               </Button>
             </Knopfleiste>
-            {!e.offerteId && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
+            {!e.offerteId && !richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <AkteAbschnitt titel={t('offerten.eingang.angaben')}>
               <dl>
                 <Angabe label={t('offerten.spalte.termin')}>

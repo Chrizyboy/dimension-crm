@@ -23,7 +23,16 @@ import type { Offerte } from '../types'
  * die Werte; ist die Offerte schon versendet, auch das Datum, und das Nachfassen beginnt neu.
  * Eine Version stellt eine Offerte nie auf «Gesendet» (Prüfung 1.1.2027), das tut nur «Versendet».
  */
-export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchliessen: () => void }) {
+export default function VersionDialog({
+  o,
+  onSchliessen,
+  verbindlichVorgabe = false,
+}: {
+  o: Offerte
+  onSchliessen: () => void
+  /** «Verbindliche Offerte erstellen» an einer Richtofferte: das Häkchen ist schon gesetzt. */
+  verbindlichVorgabe?: boolean
+}) {
   const { t } = useTranslation()
   const [datum, setDatum] = useState(heuteIso())
   const [betrag, setBetrag] = useState(o.betragRappen ? formatChf(o.betragRappen) : '')
@@ -39,6 +48,8 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   const [wertFehler, setWertFehler] = useState<{ betrag?: string; kwp?: string }>({})
   // PDF nicht erkannt (kein Eturnity-Total): sagen, dass Betrag und Angaben von Hand stimmen müssen (Prüfrunde 5, S5).
   const [pdfNichtErkannt, setPdfNichtErkannt] = useState(false)
+  // Prüfrunde 5 (S4, K5-02): Aus der Richtofferte wird mit dem Eturnity-PDF dieselbe Offerte verbindlich.
+  const [verbindlich, setVerbindlich] = useState(o.richtofferte && verbindlichVorgabe)
   const versendet = o.status === 'offeriert'
   const speichern = useOffertAenderung(async () => {
     const dokument = datei ? await legePdfAb(o, datei) : undefined
@@ -48,7 +59,8 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
       betrag_rappen: betrag.trim() ? parseChf(betrag) : null,
       kwp: leseKwp(kwp),
       batterie,
-      uebernehmen,
+      uebernehmen: uebernehmen || verbindlich,
+      ...(verbindlich ? { verbindlich: true } : {}),
       ...(dokument ? { dokument } : {}),
     })
   })
@@ -60,6 +72,7 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
     try {
       const w = leseEturnityOfferte(await pdfZeilen(f))
       if (!w.betragRappen) setPdfNichtErkannt(true)
+      else if (o.richtofferte && !entschieden) setVerbindlich(true)
       if (w.betragRappen) setBetrag(formatChf(w.betragRappen))
       if (w.kwp) setKwp(String(w.kwp))
       if (w.batterie) setBatterie(w.batterie)
@@ -84,6 +97,10 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
     if (falsch.betrag || falsch.kwp) return
     if (!text.trim()) {
       setFehler(t('fachfehler.offerte_text_fehlt'))
+      return
+    }
+    if (verbindlich && (!datei || rappen === null)) {
+      setFehler(t(datei ? 'fachfehler.offerte_verbindlich_betrag' : 'fachfehler.offerte_verbindlich_pdf'))
       return
     }
     try {
@@ -195,7 +212,23 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
               }}
             />
           </Feld>
-          {!entschieden && (
+          {o.richtofferte && !entschieden && (
+            <label className="flex items-start gap-2 text-sm">
+              <Checkbox
+                checked={verbindlich}
+                onCheckedChange={(an) => {
+                  setVerbindlich(an === true)
+                }}
+              />
+              <span>
+                <span className="block font-medium">{t('offerten.versionen.verbindlich')}</span>
+                <span className="text-muted-foreground block text-xs">
+                  {t('offerten.versionen.verbindlichHinweis')}
+                </span>
+              </span>
+            </label>
+          )}
+          {!entschieden && !verbindlich && (
             <label className="flex items-center gap-2 text-sm">
               <Checkbox
                 checked={uebernehmen}
