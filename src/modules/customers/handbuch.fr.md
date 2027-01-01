@@ -68,6 +68,9 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 1. Quand le client écrit une question ou un message dans le portail, la personne responsable reçoit une tâche et une notification. Dans la fiche client, elle figure à droite sous **Questions et demandes du portail**, avec la date jusqu’à laquelle nous avons promis une réponse.
 2. **Répondre**, écrire le texte, **Envoyer la réponse**. La réponse apparaît ensuite dans le portail, la tâche est terminée et le client reçoit un court e-mail l’informant qu’une réponse l’attend (sans le contenu).
 3. Une panne ou un défaut signalé dans le portail est un cas de service : le titre mène au dossier du cas. Le client voit dans le portail l’état du cas et le rendez-vous.
+4. Si le client revient sur ta réponse, cela arrive comme **Question complémentaire** : une nouvelle tâche « Rückfrage aus dem Kundenportal » pour la personne qui a répondu. La tâche et le cas de service affichent tout le sujet, le premier message en haut. Le client ne peut reposer une question qu’une fois la question complémentaire traitée.
+5. Si le client joint des photos à une panne ou à un défaut, le message indique **Photos de la cliente** avec les noms des fichiers. Les photos se trouvent dans les fichiers du cas de service.
+6. Si le client retire un fichier téléversé dans le portail, il se trouve dans la corbeille et l’historique le mentionne. Nous ne l’utilisons plus.
 
 ### Imprimer la fiche client
 
@@ -110,6 +113,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Portail client (Halora, encore désactivé) : le client peut **voir** et **retirer** les fichiers qu’il a téléversés (ils vont alors dans la corbeille), joindre jusqu’à trois **photos** à une panne ou à un défaut et poser une **question complémentaire** après une réponse. La question complémentaire arrive comme tâche chez la personne qui a répondu ; la tâche et le cas de service affichent tout le sujet.
 - 01.01.2027: Portail client (Halora, encore désactivé) : les clients existants peuvent **demander d’autres prestations** dans le portail (batterie, borne de recharge, pompe à chaleur, entretien, etc.). La demande arrive comme tâche « Anfrage weitere Leistung (Kundenportal) » chez la personne responsable ; le client voit la réponse dans le portail. Les prestations proposées figurent dans les réglages du portail (administration uniquement).
 - 01.01.2027: Portail client (Halora, encore désactivé), après le contrôle indépendant : la page d’accueil du client affiche les mêmes jalons que **Projet** et, tout en haut, **Ce qui vous attend** (paiement ouvert avec montant et date, prochaine intervention de service). En bas figurent l’entreprise, l’adresse, les **mentions légales** et la **protection des données**. Comme personne de contact, le client voit qui suit son lead ou son offre en cours ; cette même personne reçoit ses questions comme tâche. Tu réponds désormais aussi directement dans la tâche ou dans le cas de service.
 - 01.01.2027 : Dans le portail client (Halora), **le téléphone et l’e-mail de Halora** figurent sur la page de connexion et sous **Aide**. C’est le même numéro que dans le contrat d’entreprise ; pour un autre numéro dans le portail, adressez-vous à l’administration.

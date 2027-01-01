@@ -28,6 +28,10 @@ export interface Zustand {
     vertragPdf: number
     rechnungGeoeffnet: number
     anfrage: number
+    uploadGeoeffnet: number
+    zurueckgezogen: number
+    anhaenge: number
+    rueckfrage: number
   }
 }
 

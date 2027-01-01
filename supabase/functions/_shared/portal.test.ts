@@ -583,3 +583,55 @@ describe('portalAnfrage: Anfrage mit Zweck (Termin zur Richtofferte, weitere Lei
     })
   })
 })
+
+describe('portalAnfrage: eigene Uploads, Foto zur Meldung, Rückfrage', () => {
+  const token = 'e'.repeat(43)
+  const id = '11111111-2222-4333-8444-555555555555'
+  const zu = '66666666-7777-4888-8999-aaaaaaaaaaaa'
+
+  it('öffnet und zieht zurück nur mit gültiger Kennung und Sitzung', () => {
+    expect(portalAnfrage({ aktion: 'upload_datei', token, id: id.toUpperCase() })).toEqual({
+      art: 'upload_datei',
+      token,
+      id,
+    })
+    expect(portalAnfrage({ aktion: 'upload_zurueck', token, id })).toEqual({ art: 'upload_zurueck', token, id })
+    expect(portalAnfrage({ aktion: 'upload_zurueck', token, id: '../x' })).toEqual({ art: 'fehler', fehler: 'upload' })
+    expect(portalAnfrage({ aktion: 'upload_datei', token: 'kurz', id })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+  })
+
+  it('hängt ein Foto nur an eine Meldung, wenn beide Kennungen stimmen', () => {
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: id })).toEqual({
+      art: 'anliegen_anhang',
+      token,
+      anliegen: zu,
+      upload: id,
+    })
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: '', upload: id })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: 'x' })).toEqual({
+      art: 'fehler',
+      fehler: 'upload',
+    })
+  })
+
+  it('nimmt eine Rückfrage mit Text, eigener Kennung und der Meldung, auf die sie sich bezieht', () => {
+    expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu, text: '  Auch der Notstrom?  ' })).toEqual({
+      art: 'rueckfrage',
+      token,
+      id,
+      zu,
+      text: 'Auch der Notstrom?',
+    })
+    // Dieselbe Kennung für beides wäre eine Rückfrage auf sich selbst.
+    expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu: id, text: 'Hallo' })).toEqual({
+      art: 'fehler',
+      fehler: 'anliegen',
+    })
+    for (const text of ['', ' a ', 'x'.repeat(2001)]) {
+      expect(portalAnfrage({ aktion: 'rueckfrage', token, id, zu, text })).toEqual({ art: 'fehler', fehler: 'text' })
+    }
+  })
+})

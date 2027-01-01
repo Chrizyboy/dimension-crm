@@ -339,6 +339,43 @@ Deno.serve(async (req) => {
         url: da ? null : await dienst.uploadLink('dokumente', r.pfad),
       })
     }
+    if (a.art === 'upload_datei') {
+      // Eigenen Upload wieder ansehen: wie beim Dokument nur ein Link, der nach einer Minute erlischt.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_upload_datei', {
+        p_token: a.token,
+        p_id: a.id,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
+    if (a.art === 'upload_zurueck') {
+      // Zurückziehen heisst Papierkorb in Halora Work: Die Datei bleibt wiederherstellbar.
+      await dienst.rpc('portal_upload_zurueckziehen', { p_token: a.token, p_id: a.id })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'anliegen_anhang') {
+      // Foto zur Störungs- oder Mangelmeldung: Das Dokument wandert an den Service-Fall.
+      await dienst.rpc('portal_anliegen_anhang', { p_token: a.token, p_anliegen: a.anliegen, p_upload: a.upload })
+      return antwort(200, { ok: true })
+    }
+    if (a.art === 'rueckfrage') {
+      const r = await dienst.rpc<{ ok: boolean; grund?: string; rueckmeldung_bis?: string; doppelt?: boolean }>(
+        'portal_anliegen_rueckfrage',
+        { p_token: a.token, p_id: a.id, p_zu: a.zu, p_text: a.text },
+      )
+      if (!r.ok) return antwort(429, { ok: false, fehler: r.grund ?? 'gebremst' })
+      // Empfangsbeleg wie bei jeder Meldung, einmal je Rückfrage.
+      if (!r.doppelt) {
+        try {
+          const beleg = baueMeldungMail(
+            await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
+          )
+          if (beleg) await sendeAlsApp(absender, beleg)
+        } catch {
+          console.error('portal: Empfangsbeleg zur Rückfrage nicht gesendet')
+        }
+      }
+      return antwort(200, { ok: true, rueckmeldung_bis: r.rueckmeldung_bis ?? null })
+    }
     if (a.art === 'upload_abschliessen') {
       // Erst jetzt, wenn die Datei wirklich im Speicher liegt, entsteht das Dokument in der Kundenakte.
       await dienst.rpc('portal_upload_abschliessen', { p_token: a.token, p_id: a.id })
@@ -379,6 +416,8 @@ Deno.serve(async (req) => {
     if (code === 'portal.upload_art') return antwort(400, { ok: false, fehler: 'art' })
     if (code === 'portal.upload_unbekannt') return antwort(404, { ok: false, fehler: 'upload' })
     if (code === 'portal.upload_fehlt') return antwort(409, { ok: false, fehler: 'datei_fehlt' })
+    if (code === 'portal.anhang_viele') return antwort(409, { ok: false, fehler: 'anhang_viele' })
+    if (code === 'portal.rueckfrage_offen') return antwort(409, { ok: false, fehler: 'rueckfrage_offen' })
     return fehlerAntwort(f)
   }
 })

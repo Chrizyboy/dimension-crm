@@ -68,6 +68,9 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 1. Schreibt der Kunde im Portal eine Frage oder Nachricht, bekommt die zuständige Person eine Aufgabe und eine Glocke. In der Kundenakte steht sie rechts unter **Fragen und Meldungen aus dem Portal**, mit dem Tag, bis zu dem wir eine Antwort zugesagt haben.
 2. **Antworten**, Text schreiben, **Antwort senden**. Die Antwort steht danach im Portal, die Aufgabe ist erledigt, und der Kunde bekommt eine kurze Mail, dass eine Antwort bereitliegt (ohne den Inhalt).
 3. Eine Störung oder ein Mangel aus dem Portal ist ein Service-Fall: der Titel führt in die Fall-Akte. Der Kunde sieht im Portal den Stand des Falls und den Termin.
+4. Fragt der Kunde auf deine Antwort zurück, kommt das als **Rückfrage**: eine neue Aufgabe «Rückfrage aus dem Kundenportal» an die Person, die geantwortet hat. In der Aufgabe und im Service-Fall steht das ganze Thema, die erste Meldung zuoberst. Der Kunde kann erst wieder zurückfragen, wenn die Rückfrage beantwortet ist.
+5. Hängt der Kunde an eine Störung oder einen Mangel Fotos, steht bei der Meldung **Fotos der Kundin** mit den Dateinamen. Die Fotos liegen bei den Dateien des Service-Falls.
+6. Zieht der Kunde eine hochgeladene Datei im Portal zurück, liegt sie im Papierkorb und steht so im Verlauf. Wir verwenden sie nicht mehr.
 
 ### Kundenblatt drucken
 
@@ -110,6 +113,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde kann seine hochgeladenen Dateien **ansehen** und **zurückziehen** (sie liegen dann im Papierkorb), zu einer Störung oder einem Mangel bis zu drei **Fotos** mitschicken und auf eine Antwort eine **Rückfrage** stellen. Die Rückfrage kommt als Aufgabe an die Person, die geantwortet hat; Aufgabe und Service-Fall zeigen das ganze Thema.
 - 01.01.2027: Kundenportal (Halora, noch aus): Bestehende Kunden können im Portal **Weitere Leistungen anfragen** (Batteriespeicher, Ladestation, Wärmepumpe, Wartung und weitere). Das kommt als Aufgabe «Anfrage weitere Leistung (Kundenportal)» zur zuständigen Person; die Antwort sieht der Kunde im Portal. Welche Leistungen zur Wahl stehen, steht in den Einstellungen des Portals (nur Administration).
 - 01.01.2027: Kundenportal (Halora, noch aus), nach der unabhängigen Prüfung: Die Startseite des Kunden zeigt dieselben Meilensteine wie **Projekt** und zuoberst **Das steht für Sie an** (offene Zahlung mit Betrag und Tag, nächster Service-Einsatz). Unten stehen Firma, Adresse, **Impressum** und **Datenschutz**. Als Ansprechperson sieht der Kunde, wer seinen laufenden Lead oder seine Offerte betreut; dieselbe Person bekommt seine Fragen als Aufgabe. Fragen beantwortest du jetzt auch direkt in der Aufgabe oder im Service-Fall.
 - 01.01.2027: Im Kundenportal (Halora) stehen **Telefon und E-Mail von Halora** auf der Anmeldeseite und unter **Hilfe**. Es ist dieselbe Nummer wie im Werkvertrag; wer eine andere fürs Portal will, meldet es der Administration.

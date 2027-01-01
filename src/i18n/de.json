@@ -1005,7 +1005,10 @@
         "gesendet": "Antwort steht im Portal",
         "antwortVon": "Antwort von {{name}} am {{am}}",
         "eine": "Nachricht aus dem Kundenportal",
-        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt."
+        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt.",
+        "rueckfrage": "Rückfrage",
+        "fotos": "Fotos der Kundin: {{namen}}",
+        "fotosWo": "Die Fotos liegen bei den Dateien des Service-Falls."
       },
       "was": {
         "anliegen": "Frage oder Meldung geschrieben",

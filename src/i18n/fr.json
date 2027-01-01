@@ -1005,7 +1005,10 @@
         "gesendet": "La réponse est dans le portail",
         "antwortVon": "Réponse de {{name}} le {{am}}",
         "eine": "Message du portail client",
-        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée."
+        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée.",
+        "rueckfrage": "Question complémentaire",
+        "fotos": "Photos de la cliente : {{namen}}",
+        "fotosWo": "Les photos se trouvent dans les fichiers du cas de service."
       },
       "was": {
         "anliegen": "Question ou demande écrite",

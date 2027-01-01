@@ -42,7 +42,7 @@ update public.einstellungen
 -- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
 update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 -- Dieselbe Auswahl wie beim Auftrag im CRM (Chris, 1.1.2027): 50/30/20, 70/30 oder eigene Raten, höchstens 4.
-update public.einstellungen set wert = wert || '{"konditionen": ["normal", "70_30", "eigene"], "max_raten": 4}' where schluessel = 'werkvertrag';
+update public.einstellungen set wert = wert || '{"kondition_pv": "normal", "konditionen": ["normal", "70_30", "eigene"], "max_raten": 4}' where schluessel = 'werkvertrag';
 
 -- ---------- Die eigene Unterschrift fürs Portal erlaubt nur die Person selbst ----------
 set local role authenticated;
@@ -60,7 +60,7 @@ insert into t values ('w0', public.offerte_portal_wahl_setzen('00000000-0000-000
 insert into t values ('k7', (select wert -> 'optionen' -> 0 -> 'k' from t where name = 'w0')),
   ('k10', (select wert -> 'optionen' -> 1 -> 'k' from t where name = 'w0')),
   ('kn', (select wert -> 'optionen' -> 2 -> 'k' from t where name = 'w0'));
-select ok((select wert -> 'vertrag' @> '{"aktiv": false, "darf": true, "unterschrift_an": true, "vorschlag": "40_30_30"}'
+select ok((select wert -> 'vertrag' @> '{"aktiv": false, "darf": true, "unterschrift_an": true, "vorschlag": "normal"}'
              and wert -> 'vertrag' -> 'unterzeichner' @> '[{"name": "Zeno Zeichner", "hinterlegt": true, "bereit": false}]'
              and jsonb_array_length(wert -> 'vertrag' -> 'unterzeichner') = 1 from t where name = 'w0'),
   'Die Beraterin sieht, wer für Halora unterschreiben kann und wem noch das Einverständnis fehlt');

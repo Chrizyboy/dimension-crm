@@ -9,6 +9,7 @@ import { projektAn, projektSicht } from './attrappeProjekt.mjs'
 import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
+import { anhaengeVon, ergaenzungAktion } from './attrappeErgaenzung.mjs'
 import {
   vertragAktion,
   vertragAn,
@@ -75,6 +76,10 @@ const anfang = () => ({
     vertragPdf: 0,
     rechnungGeoeffnet: 0,
     anfrage: 0,
+    uploadGeoeffnet: 0,
+    zurueckgezogen: 0,
+    anhaenge: 0,
+    rueckfrage: 0,
   },
 })
 
@@ -133,7 +138,7 @@ function grundSicht() {
     absender: 'Halora Energie',
     kontakt: KONTAKT,
     ansprechperson: { name: 'Loris Pisciotta', email: 'beratung@test.local' },
-    anliegen: [...welt.anliegen].reverse(),
+    anliegen: [...welt.anliegen].reverse().map((a) => ({ zu_id: null, ...a, anhaenge: anhaengeVon(welt, a.id) })),
     ...uploadSicht(welt),
     melden: [{ objekt_id: GEBAEUDE, stoerung: true, mangel: true }],
     gebaeude: [
@@ -349,6 +354,8 @@ export function antworte(schluessel, a) {
     return [200, { ok: true, rueckmeldung_bis: eintrag.rueckmeldung_bis, nummer: eintrag.nummer }]
   }
   if (a.aktion === 'upload_beginnen' || a.aktion === 'upload_abschliessen') return uploadAktion(welt, a, PORT)
+  const ergaenzung = ergaenzungAktion(welt, a, PORT)
+  if (ergaenzung) return ergaenzung
   if (a.aktion === 'termin_bestaetigen' || a.aktion === 'termin_verschieben') return terminAktion(welt, a)
   if (a.aktion === 'offerte_wunsch') return wahlAktion(welt, a)
   if (a.aktion === 'anfrage') return anfrageAktion(welt, a)
