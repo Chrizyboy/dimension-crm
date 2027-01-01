@@ -53,8 +53,8 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const [kondition, setKondition] = useState(
     alt?.angaben.zahlung?.kondition ??
       vorschlagKondition(o, {
-        pv: einstellung?.kondition_pv ?? '40_30_30',
-        batterie: einstellung?.kondition_batterie ?? '70_30',
+        pv: einstellung?.kondition_pv ?? 'normal',
+        batterie: einstellung?.kondition_batterie ?? 'normal',
       }),
   )
   const [anzahlung, setAnzahlung] = useState(
@@ -263,6 +263,8 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
         )}
         <AkteAbschnitt titel={t('werkvertraege.auftrag.zahlung')}>
           <ZahlungWahl
+            zurWahl={einstellung?.konditionen ?? ['normal', '70_30', 'eigene']}
+            maxRaten={einstellung?.max_raten ?? 4}
             kondition={kondition}
             anzahlung={anzahlung}
             raten={raten}

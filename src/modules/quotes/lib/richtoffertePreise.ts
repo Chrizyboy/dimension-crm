@@ -39,6 +39,18 @@ export interface RichtoffertePreise {
   klima_split_ab: number
   klima_multi_von: number
   klima_multi_bis: number
+  /**
+   * Wärmepumpe und Dach als Spanne inkl. MWST, nie im Total (Chris 1.1.2027: Richtpreise aus Eturnity, sonst online
+   * recherchiert). Wärmepumpe je Einfamilienhaus inkl. Installation, vor Förderung; Dach je m² Dachfläche.
+   */
+  wp_luft_von: number
+  wp_luft_bis: number
+  wp_sonde_von: number
+  wp_sonde_bis: number
+  dach_eindeckung_m2_von: number
+  dach_eindeckung_m2_bis: number
+  dach_daemmung_m2_von: number
+  dach_daemmung_m2_bis: number
 }
 
 export const RICHTOFFERTE_PREISE: RichtoffertePreise = {
@@ -81,6 +93,17 @@ export const RICHTOFFERTE_PREISE: RichtoffertePreise = {
   klima_split_ab: 400_000,
   klima_multi_von: 1_000_000,
   klima_multi_bis: 1_600_000,
+  // Vorschlag aus Schweizer Quellen (Stand 1.1.2027: EnergieSchweiz 45–60k, Anbieter 30–45k Luft-Wasser; Erdsonde mit
+  // Bohrung deutlich teurer; Dach Neueindeckung 100–280, mit Dämmung 200–400 CHF/m²). Bis Andy/Chris eigene Werte in
+  // `einstellungen.richtofferte.preise` ablegen.
+  wp_luft_von: 3_500_000,
+  wp_luft_bis: 5_000_000,
+  wp_sonde_von: 5_500_000,
+  wp_sonde_bis: 7_500_000,
+  dach_eindeckung_m2_von: 15_000,
+  dach_eindeckung_m2_bis: 28_000,
+  dach_daemmung_m2_von: 25_000,
+  dach_daemmung_m2_bis: 40_000,
 }
 
 /** Regeln der Richtofferte (Kap. 3 und 5.4), ebenfalls als Daten überschreibbar. */

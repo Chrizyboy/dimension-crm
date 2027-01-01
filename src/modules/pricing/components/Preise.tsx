@@ -1,5 +1,6 @@
-import { CloudDownload, FileSpreadsheet, FileUp, Tag } from 'lucide-react'
+import { ArrowLeft, CloudDownload, FileSpreadsheet, FileUp, Tag } from 'lucide-react'
 import { Suspense, lazy, useDeferredValue, useMemo, useState } from 'react'
+import { useNavigate } from '@tanstack/react-router'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Suchfeld } from '@/components/shared/Werkzeugleiste'
@@ -47,6 +48,7 @@ export interface PreiseProps {
  */
 export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, onAdresse }: PreiseProps) {
   const { t } = useTranslation()
+  const navigate = useNavigate()
   const darf = useDarfPreise()
   const liste = usePreisliste()
   const kategorien = useAuswahl('artikelkategorie')
@@ -90,6 +92,19 @@ export default function Preise({ ansicht, artikelId, offerteId, kalkulationId, o
 
   return (
     <div className="mx-auto flex w-full max-w-[110rem] flex-col gap-5 px-4 py-6 sm:px-6">
+      {/* Aus der Offert-Akte: immer ein Weg zurück zur Offerte (Prüfung 1.1.2027, «Sackgasse»). */}
+      {offerteId && ziel === 'kalkulation' && (
+        <Button
+          variant="ghost"
+          className="self-start"
+          onClick={() => {
+            void navigate({ to: '/quotes', search: { offerte: offerteId } })
+          }}
+        >
+          <ArrowLeft />
+          {t('preise.zurueckOfferte')}
+        </Button>
+      )}
       <Seitenkopf
         titel={t('preise.titel')}
         beschreibung={t(darf && ziel !== 'kunden' ? 'preise.beschreibung' : 'preise.beschreibungKunden')}

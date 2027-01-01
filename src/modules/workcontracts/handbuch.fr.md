@@ -18,7 +18,7 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
 ### Créer un contrat d’entreprise
 
 1. **Nouveau contrat**, choisir l’offre acceptée (ou **Créer la commande** dans l’offre).
-2. Choisir les conditions de paiement d’un clic : standard 40/30/30, batteries 70/30, 100 %, acompte propre en CHF ou tranches propres avec libellé et pourcentage.
+2. Choisir les conditions de paiement d’un clic : 50 / 30 / 20 est présélectionné, 70 / 30 au choix, ou **Échéances libres** avec libellé et pourcentage (jusqu’à quatre ; de préférence « acompte », « paiement intermédiaire », « solde » avec pourcentage).
 3. Sous **Dans le document**, vérifier :
    - **Document** : normalement **Contrat d’entreprise** (le client signe). **Confirmation de commande** seulement si le client a déjà signé l’offre et ne doit plus rien signer.
    - **Positions de l’offre** : reprises 1:1 de l’offre. Pour les options, cocher ce que le client a commandé ; les autres figurent dans le document comme « non commandées ».
@@ -83,7 +83,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 ## Règles {#regeln}
 
 - Contrat et valeur du contrat sont **TTC**, l’offre hors TVA.
-- Les tranches propres doivent faire 100 % ensemble.
+- Les échéances libres doivent faire 100 % ensemble, quatre au plus.
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
 - Seule l’administration ou une personne désignée peut valider des contrats pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
@@ -108,6 +108,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 - 01.01.2027 : si une commande n’a ni modules ni batterie (p. ex. pompe à chaleur), le dossier avertit : le modèle promettrait une installation photovoltaïque. Merci de vérifier le texte avant **Envoyer au client**. S’il manque l’IBAN ou le numéro TVA de l’entreprise, **Préparer l’e-mail** le signale : envoyer alors sans facture d’acompte ou facturer via AbaNinja ; les anciennes versions du même fichier n’apparaissent plus plusieurs fois dans le mail. La « Note » n’affiche plus la clé technique de la condition de paiement (p. ex. « 40_30_30 »).
 - 01.01.2027 : Dans le mandat Halora, les e-mails du contrat d'entreprise et de la confirmation de commande sont au nom de **Halora Energie AG**.
+- 01.01.2027 : conditions de paiement selon Chris : 50 / 30 / 20 automatiquement, 70 / 30 au choix, sinon **Échéances libres** jusqu’à quatre. Les autres modèles n’apparaissent plus que pour les anciens contrats qui les ont déjà.
 - 01.01.2027 : **Créer la commande** ne fait d’abord que préparer le contrat. Le projet, la date « Signé » et les acomptes sont créés avec la dernière signature (portail ou **Signé**) ; la facture d’acompte suit alors. Une offre indicative ne donne plus de contrat.
 - 31.12.2026 : Portail client (Halora, encore désactivé) : le contrat d’entreprise peut naître dans le portail à partir du choix du client et y est signé directement. Dans le dossier de contrat, **Contrat signé (PDF)** ouvre le contrat avec les signatures. La personne qui signe pour nous autorise sa signature pour cela sous **Mon compte**.
 - 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la preuve en PDF.

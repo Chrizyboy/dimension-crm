@@ -7,6 +7,7 @@ import {
   moduleAusFlaeche,
   rechneRichtofferte,
   richtofferteFehler,
+  richtofferteVarianten,
   waehleWechselrichter,
   type RoEingabe,
 } from './richtofferte'
@@ -28,6 +29,10 @@ const faessler: RoEingabe = {
   ladestation: true,
   ladestationMeter: 15,
   klima: true,
+  wp: 'keine',
+  dach: 'keine',
+  dachM2: null,
+  varianten: true,
   weitere: [],
   mwstProzent: 8.1,
 }
@@ -148,5 +153,67 @@ describe('richtofferteFehler', () => {
     expect(richtofferteFehler({ ...faessler, module: 99_999, flaecheM2: 84 }, R)).toBe(
       'offerten.ro.fehler.zuVieleModule',
     )
+  })
+})
+
+describe('Varianten und Richtpreise (Chris 1.1.2027)', () => {
+  it('rechnet A Solar, B mit Speicher, C mit Speicher und Ladestation; C ist die angekreuzte Offerte', () => {
+    const v = richtofferteVarianten(faessler, P, R)
+    expect(v.map((x) => x.k)).toEqual(['A', 'B', 'C'])
+    expect(v.map((x) => x.titel.k)).toEqual([
+      'offerten.ro.variante.solar',
+      'offerten.ro.variante.speicher',
+      'offerten.ro.variante.beides',
+    ])
+    expect(v[0]?.ergebnis.speicherKwh).toBe(0)
+    expect(v[1]?.ergebnis.speicherKwh).toBeGreaterThan(0)
+    expect(v[2]?.ergebnis.exklRappen).toBe(rechneRichtofferte(faessler, P, R).exklRappen)
+    // Jede Variante ist teurer als die vorherige, die Solaranlage bleibt gleich gross.
+    const exkl = v.map((x) => x.ergebnis.exklRappen)
+    expect([...exkl].sort((a, b) => a - b)).toEqual(exkl)
+    expect(new Set(exkl).size).toBe(3)
+    expect(new Set(v.map((x) => x.ergebnis.kwp)).size).toBe(1)
+  })
+
+  it('keine Varianten ohne Solaranlage, mit nur einem Produkt oder ausgeschaltet', () => {
+    expect(richtofferteVarianten({ ...faessler, solar: false }, P, R)).toEqual([])
+    expect(richtofferteVarianten({ ...faessler, speicher: false, ladestation: false }, P, R)).toEqual([])
+    expect(richtofferteVarianten({ ...faessler, varianten: false }, P, R)).toEqual([])
+    expect(richtofferteVarianten({ ...faessler, speicher: false }, P, R).map((x) => x.titel.k)).toEqual([
+      'offerten.ro.variante.solar',
+      'offerten.ro.variante.ladestation',
+    ])
+  })
+
+  it('Wärmepumpe und Dach sind Richtpreise mit Spanne, nie im Total', () => {
+    const ohne = rechneRichtofferte(faessler, P, R)
+    const mit = rechneRichtofferte({ ...faessler, wp: 'sonde', dach: 'daemmung', dachM2: 150 }, P, R)
+    expect(mit.exklRappen).toBe(ohne.exklRappen)
+    const wp = mit.optionen.find((o) => o.text.k === 'offerten.ro.option.wp_sonde')
+    expect(wp).toMatchObject({ vonRappen: P.wp_sonde_von, bisRappen: P.wp_sonde_bis, richtwert: true })
+    const dach = mit.optionen.find((o) => o.text.k === 'offerten.ro.option.dach_daemmung')
+    expect(dach).toMatchObject({ vonRappen: 3_800_000, bisRappen: 6_000_000, richtwert: true })
+    expect(mit.annahmen.map((a) => a.k)).toEqual(
+      expect.arrayContaining(['offerten.ro.annahme.wp', 'offerten.ro.annahme.dach']),
+    )
+  })
+
+  it('nur Wärmepumpe gewünscht: keine Solaranlage, aber ein Richtpreis', () => {
+    const e = eingabeAusLead(
+      {
+        flaecheM2: null,
+        ertragKwh: null,
+        verbrauchKwh: 9000,
+        gebaeudeart: null,
+        interesse: ['waermepumpe'],
+        heizung: 'Öl',
+      },
+      8.1,
+    )
+    expect(e.solar).toBe(false)
+    expect(e.wp).toBe('luft')
+    const r = rechneRichtofferte(e, P, R)
+    expect(r.exklRappen).toBe(0)
+    expect(r.optionen.some((o) => o.richtwert)).toBe(true)
   })
 })

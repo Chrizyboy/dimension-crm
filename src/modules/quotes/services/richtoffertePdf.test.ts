@@ -48,6 +48,10 @@ const EINGABE: RoEingabe = {
   ladestation: true,
   ladestationMeter: 15,
   klima: true,
+  wp: 'keine',
+  dach: 'keine',
+  dachM2: null,
+  varianten: true,
   weitere: [],
   mwstProzent: 8.1,
 }

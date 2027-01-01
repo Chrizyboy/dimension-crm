@@ -38,6 +38,8 @@ export interface RichtoffertePdfDaten {
   terminAb: string | null
   /** Schon vereinbarter Termin vor Ort (Datum): dann kein «Termin vereinbaren» mehr im PDF. */
   terminVereinbart?: string | null
+  /** Varianten A/B/C (Chris 1.1.2027); die letzte ist die ausführlich gezeigte. */
+  varianten?: { k: string; titel: string; ergebnis: RoErgebnis }[]
 }
 
 /** Betrag mit «CHF»; ganz = auf Franken gerundet und ohne Rappen («CHF 42'412»). */
@@ -199,34 +201,38 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     rahmen(s1, RAND, y, BREITE, h)
     y -= h + 8
   }
-  abschnitt(p('kosten'), [
-    ...r.bloecke.map((b) => ({ l: tx(b.titel), w: chf(blockSumme(b)) })),
-    { l: p('totalExkl'), w: chf(r.exklRappen) },
-    { l: p('mwst', { satz: d.mwstProzent }), w: chf(r.mwstRappen) },
-    { l: p('totalInkl'), w: chf(r.inklRappen), fett: true, hell: true },
-  ])
-  if (r.eivRappen > 0) abschnitt(p('foerderung'), [{ l: p('eiv'), w: `– ${chf(r.eivRappen)}`, gruen: true }])
-  // Investition gross, Bandbreite darunter.
-  flaeche(s1, RAND, y, BREITE, 30, pal.flaeche)
-  rahmen(s1, RAND, y, BREITE, 30)
-  schreibe(s1, p('investition'), RAND + 10, y - 19, { groesse: 10.5, fett: true })
-  schreibe(s1, chf(r.investitionRappen, true), rechts - 10, y - 21, { groesse: 16, fett: true, rechts: true })
-  y -= 42
-  schreibe(
-    s1,
-    p('bandbreite', { von: chf(r.bandbreite[0], true), bis: chf(r.bandbreite[1], true).replace('CHF ', '') }),
-    RAND,
-    y,
-    { groesse: 7.5, farbe: pal.grau },
-  )
-  y -= 14
+  if (r.exklRappen > 0) {
+    abschnitt(p('kosten'), [
+      ...r.bloecke.map((b) => ({ l: tx(b.titel), w: chf(blockSumme(b)) })),
+      { l: p('totalExkl'), w: chf(r.exklRappen) },
+      { l: p('mwst', { satz: d.mwstProzent }), w: chf(r.mwstRappen) },
+      { l: p('totalInkl'), w: chf(r.inklRappen), fett: true, hell: true },
+    ])
+    if (r.eivRappen > 0) abschnitt(p('foerderung'), [{ l: p('eiv'), w: `– ${chf(r.eivRappen)}`, gruen: true }])
+    // Investition gross, Bandbreite darunter.
+    flaeche(s1, RAND, y, BREITE, 30, pal.flaeche)
+    rahmen(s1, RAND, y, BREITE, 30)
+    schreibe(s1, p('investition'), RAND + 10, y - 19, { groesse: 10.5, fett: true })
+    schreibe(s1, chf(r.investitionRappen, true), rechts - 10, y - 21, { groesse: 16, fett: true, rechts: true })
+    y -= 42
+    schreibe(
+      s1,
+      p('bandbreite', { von: chf(r.bandbreite[0], true), bis: chf(r.bandbreite[1], true).replace('CHF ', '') }),
+      RAND,
+      y,
+      { groesse: 7.5, farbe: pal.grau },
+    )
+    y -= 14
+  }
 
-  // Gewünschte Extras (Klima) mit eigenem Preis, nie im Total.
-  const klima = r.optionen.filter((o) => o.text.k.includes('klima'))
+  // Gewünschte Leistungen mit Richtpreis (Klima, Wärmepumpe, Dach), nie im Total.
+  const klima = r.optionen.filter((o) => o.richtwert)
   if (klima.length > 0) {
-    flaeche(s1, RAND, y, BREITE, 56, pal.akzentFlaeche)
-    schreibe(s1, p('klimaTitel'), RAND + 12, y - 19, { fett: true, groesse: 10 })
-    absatz(s1, p('klimaText'), RAND + 12, y - 33, 210, { groesse: 7.5, farbe: pal.grau })
+    const nurKlima = klima.every((o) => o.text.k.includes('klima'))
+    const hoehe = Math.max(56, 24 + klima.length * 16)
+    flaeche(s1, RAND, y, BREITE, hoehe, pal.akzentFlaeche)
+    schreibe(s1, p(nurKlima ? 'klimaTitel' : 'richtwertTitel'), RAND + 12, y - 19, { fett: true, groesse: 10 })
+    absatz(s1, p(nurKlima ? 'klimaText' : 'richtwertText'), RAND + 12, y - 33, 210, { groesse: 7.5, farbe: pal.grau })
     klima.forEach((o, i) => {
       const yy = y - 20 - i * 16
       schreibe(s1, tx(o.text), RAND + 270, yy, { groesse: 8.5 })
@@ -235,7 +241,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
         : chf(o.vonRappen, true)
       schreibe(s1, o.ab ? p('ab', { betrag }) : betrag, rechts - 12, yy, { fett: true, groesse: 9, rechts: true })
     })
-    y -= 64
+    y -= hoehe + 8
   }
   // Aufruf: der Kunde soll den Termin vor Ort abmachen wollen.
   const tel = d.absender.personTelefon ?? d.absender.telefon
@@ -250,49 +256,103 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     { groesse: 8.5, farbe: pal.dunkel },
   )
   // Der Satz zur Klimaanlage nur, wenn eine offeriert ist (Prüfung 1.1.2027).
-  absatz(s1, p(klima.length > 0 ? 'fussnoteKlima' : 'fussnote'), RAND, aufrufY - 52, BREITE, {
-    groesse: 7,
-    farbe: pal.grau,
-  })
+  absatz(
+    s1,
+    p(
+      klima.length === 0
+        ? 'fussnote'
+        : klima.every((o) => o.text.k.includes('klima'))
+          ? 'fussnoteKlima'
+          : 'fussnoteRichtwert',
+    ),
+    RAND,
+    aufrufY - 52,
+    BREITE,
+    {
+      groesse: 7,
+      farbe: pal.grau,
+    },
+  )
   fuss(s1, 1)
 
   // ---------- Seite 2 ----------
   const s2 = neueSeite()
   await kopf(s2, p('detail'))
   y = 750
-  // Schwarzer Tabellenkopf wie «Detaillierte Kosten».
   const weiss = [1, 1, 1] as const
-  flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
-  schreibe(s2, p('position'), RAND + 10, y - 13.5, { groesse: 8.5, farbe: weiss })
-  schreibe(s2, p('chfExkl'), rechts - 10, y - 13.5, { groesse: 8.5, farbe: weiss, rechts: true })
-  y -= 20
-  const TH = 17
-  const tabelleOben = y
-  const tzeile = (l: string, w: string, a: { gruppe?: boolean; fett?: boolean; summe?: boolean } = {}) => {
-    if (a.gruppe) flaeche(s2, RAND, y, BREITE, TH, pal.flaeche)
-    else linie(s2, RAND, rechts, y)
-    const x = a.gruppe || a.fett || a.summe ? RAND + 10 : RAND + 20
-    schreibe(s2, l.length > 92 ? `${l.slice(0, 91)}…` : l, x, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett })
-    schreibe(s2, w, rechts - 10, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett, rechts: true })
-    y -= TH
+  // Ohne Beträge (nur Wärmepumpe, Dach oder Klima als Richtpreis) keine leere Tabelle.
+  if (r.exklRappen > 0) {
+    // Schwarzer Tabellenkopf wie «Detaillierte Kosten».
+    flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
+    schreibe(s2, p('position'), RAND + 10, y - 13.5, { groesse: 8.5, farbe: weiss })
+    schreibe(s2, p('chfExkl'), rechts - 10, y - 13.5, { groesse: 8.5, farbe: weiss, rechts: true })
+    y -= 20
+    const TH = 17
+    const tabelleOben = y
+    const tzeile = (l: string, w: string, a: { gruppe?: boolean; fett?: boolean; summe?: boolean } = {}) => {
+      if (a.gruppe) flaeche(s2, RAND, y, BREITE, TH, pal.flaeche)
+      else linie(s2, RAND, rechts, y)
+      const x = a.gruppe || a.fett || a.summe ? RAND + 10 : RAND + 20
+      schreibe(s2, l.length > 92 ? `${l.slice(0, 91)}…` : l, x, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett })
+      schreibe(s2, w, rechts - 10, y - 12, { groesse: 8.5, fett: !!a.gruppe || !!a.fett, rechts: true })
+      y -= TH
+    }
+    const betrag = (rappen: number) => formatChf(rappen)
+    for (const b of r.bloecke) {
+      tzeile(tx(b.titel), betrag(blockSumme(b)), { gruppe: true })
+      for (const x of b.positionen) tzeile(tx(x.text), betrag(x.rappen))
+    }
+    rahmen(s2, RAND, tabelleOben, BREITE, tabelleOben - y)
+    // Summen wie die letzte Seite der Detailkosten: Total inkl. in Schwarz.
+    y -= 10
+    const summenOben = y
+    tzeile(p('totalExkl'), chf(r.exklRappen), { fett: true })
+    tzeile(p('mwst', { satz: d.mwstProzent }), chf(r.mwstRappen), { summe: true })
+    flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
+    schreibe(s2, p('totalInkl'), RAND + 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss })
+    schreibe(s2, chf(r.inklRappen), rechts - 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss, rechts: true })
+    y -= 20
+    rahmen(s2, RAND, summenOben, BREITE, summenOben - y)
   }
-  const betrag = (rappen: number) => formatChf(rappen)
-  for (const b of r.bloecke) {
-    tzeile(tx(b.titel), betrag(blockSumme(b)), { gruppe: true })
-    for (const x of b.positionen) tzeile(tx(x.text), betrag(x.rappen))
-  }
-  rahmen(s2, RAND, tabelleOben, BREITE, tabelleOben - y)
-  // Summen wie die letzte Seite der Detailkosten: Total inkl. in Schwarz.
-  y -= 10
-  const summenOben = y
-  tzeile(p('totalExkl'), chf(r.exklRappen), { fett: true })
-  tzeile(p('mwst', { satz: d.mwstProzent }), chf(r.mwstRappen), { summe: true })
-  flaeche(s2, RAND, y, BREITE, 20, pal.dunkel)
-  schreibe(s2, p('totalInkl'), RAND + 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss })
-  schreibe(s2, chf(r.inklRappen), rechts - 10, y - 13.5, { groesse: 9, fett: true, farbe: weiss, rechts: true })
-  y -= 20
-  rahmen(s2, RAND, summenOben, BREITE, summenOben - y)
 
+  // Varianten im Vergleich (Chris 1.1.2027): je eine Zeile, die letzte ist die oben gezeigte.
+  const varianten = d.varianten ?? []
+  if (varianten.length > 1) {
+    y -= 26
+    schreibe(s2, p('variantenTitel'), RAND, y, { fett: true, groesse: 10 })
+    y -= 10
+    const spalten = [RAND + 10, RAND + 250, RAND + 330, rechts - 110, rechts - 10]
+    const kopfzeile = [p('variante'), p('kzLeistung'), p('kzSpeicher'), p('totalInkl'), p('investition')]
+    flaeche(s2, RAND, y, BREITE, 18, pal.flaeche)
+    kopfzeile.forEach((k, i) => {
+      schreibe(s2, k, spalten[i] ?? RAND, y - 12, { groesse: 7.5, farbe: pal.grau, rechts: i >= 3 })
+    })
+    varianten.forEach((v, i) => {
+      const yo = y - 18 - i * 18
+      linie(s2, RAND, rechts, yo)
+      const fett = i === varianten.length - 1
+      schreibe(s2, `${v.k} · ${v.titel}`, spalten[0] ?? RAND, yo - 12, { groesse: 8.5, fett })
+      schreibe(s2, `${v.ergebnis.kwp.toFixed(1)} kWp`, spalten[1] ?? RAND, yo - 12, { groesse: 8.5 })
+      schreibe(
+        s2,
+        v.ergebnis.speicherKwh > 0 ? `${v.ergebnis.speicherKwh.toFixed(1)} kWh` : '–',
+        spalten[2] ?? RAND,
+        yo - 12,
+        {
+          groesse: 8.5,
+        },
+      )
+      schreibe(s2, chf(v.ergebnis.inklRappen, true), spalten[3] ?? RAND, yo - 12, { groesse: 8.5, rechts: true })
+      schreibe(s2, chf(v.ergebnis.investitionRappen, true), spalten[4] ?? RAND, yo - 12, {
+        groesse: 8.5,
+        fett,
+        rechts: true,
+      })
+    })
+    rahmen(s2, RAND, y, BREITE, 18 + varianten.length * 18)
+    y -= 18 + varianten.length * 18 + 4
+    y = absatz(s2, p('variantenHinweis'), RAND, y - 8, BREITE, { groesse: 7.5, farbe: pal.grau })
+  }
   // Optionen links, Annahmen rechts.
   y -= 26
   const spalte = BREITE / 2 - 12
@@ -302,7 +362,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   schreibe(s2, p('annahmen'), RAND + spalte + 24, yr, { fett: true, groesse: 10 })
   yl -= 18
   yr -= 18
-  const andere = r.optionen.filter((o) => !o.text.k.includes('klima'))
+  const andere = r.optionen.filter((o) => !o.richtwert)
   for (const o of andere) {
     schreibe(s2, tx(o.text), RAND, yl, { groesse: 8.5 })
     schreibe(s2, `+ ${chf(o.vonRappen, true)}`, RAND + spalte, yl, { groesse: 8.5, fett: true, rechts: true })

@@ -16,7 +16,15 @@ const prozentAus = (text: string) => {
 }
 
 /** Eigene Raten: je Zeile Bezeichnung und Prozent, darunter die Summe (muss 100 % sein). */
-function RatenFelder({ raten, onChange }: { raten: EigeneRate[]; onChange: (r: EigeneRate[]) => void }) {
+function RatenFelder({
+  raten,
+  max,
+  onChange,
+}: {
+  raten: EigeneRate[]
+  max: number
+  onChange: (r: EigeneRate[]) => void
+}) {
   const { t } = useTranslation()
   const summe = ratenSumme(raten)
   const aendern = (i: number, teil: Partial<EigeneRate>) => {
@@ -68,7 +76,7 @@ function RatenFelder({ raten, onChange }: { raten: EigeneRate[]; onChange: (r: E
         <Button
           variant="secondary"
           size="sm"
-          disabled={raten.length >= 6}
+          disabled={raten.length >= max}
           onClick={() => {
             onChange([...raten, { text: '', prozent: Math.max(0, Math.round((100 - summe) * 100) / 100) }])
           }}
@@ -85,11 +93,14 @@ function RatenFelder({ raten, onChange }: { raten: EigeneRate[]; onChange: (r: E
 }
 
 /**
- * Zahlungsbedingung mit einem Klick: Vorlagen als Knöpfe (40 / 30 / 30, 70 / 30, 100 % …), bei «Eigene
- * Anzahlung» ein Betrag in CHF, bei «Eigene Raten» freie Raten mit Bezeichnung und Prozent. Darunter sofort
- * der Zahlungsplan, wie er im Vertrag steht.
+ * Zahlungsbedingung mit einem Klick (Chris 1.1.2027): 50 / 30 / 20 ist vorgewählt, 70 / 30 zur Auswahl, bei
+ * «Eigene Raten» bis zu vier Raten mit Bezeichnung und Prozent. Welche Vorlagen zur Wahl stehen, steht in
+ * `einstellungen.werkvertrag.konditionen`; eine ältere Vorlage eines bestehenden Vertrags bleibt sichtbar.
+ * Darunter sofort der Zahlungsplan, wie er im Vertrag steht.
  */
 export function ZahlungWahl({
+  zurWahl,
+  maxRaten,
   kondition,
   anzahlung,
   raten,
@@ -98,6 +109,8 @@ export function ZahlungWahl({
   onAnzahlung,
   onRaten,
 }: {
+  zurWahl: string[]
+  maxRaten: number
   kondition: string
   anzahlung: string
   raten: EigeneRate[]
@@ -113,7 +126,9 @@ export function ZahlungWahl({
       <Filterchips
         einzeln
         beschriftung={t('werkvertraege.auftrag.kondition')}
-        optionen={konditionen.werte.map((k) => ({ wert: k.schluessel, text: konditionen.text(k.schluessel) }))}
+        optionen={konditionen.werte
+          .filter((k) => zurWahl.length === 0 || zurWahl.includes(k.schluessel) || k.schluessel === kondition)
+          .map((k) => ({ wert: k.schluessel, text: konditionen.text(k.schluessel) }))}
         gewaehlt={[kondition]}
         onChange={(w) => {
           if (w[0]) onKondition(w[0])
@@ -136,7 +151,7 @@ export function ZahlungWahl({
           />
         </Feld>
       )}
-      {kondition === 'eigene' && <RatenFelder raten={raten} onChange={onRaten} />}
+      {kondition === 'eigene' && <RatenFelder raten={raten} max={maxRaten} onChange={onRaten} />}
       <Zahlungsplan tranchen={vorschau} />
     </div>
   )

@@ -2427,7 +2427,7 @@
     },
     "varianten": {
       "titel": "Varianten",
-      "keine": "Noch keine Varianten. Eine Offerte kann mehrere Varianten haben (z. B. mit und ohne Batterie).",
+      "keine": "Noch keine Varianten. Eine Offerte kann bis zu drei Varianten haben (z. B. mit und ohne Batterie): weiteres Eturnity-PDF hochladen oder von Hand erfassen.",
       "gewaehlt": "Gewählte Variante",
       "waehlen": "Wählen",
       "nettoTitel": "Was der Kunde zahlt (Variante {{k}})",
@@ -2443,7 +2443,14 @@
       "neu": "Variante hinzufügen",
       "vorschlagA": "Wie offeriert",
       "bearbeiten": "Varianten bearbeiten",
-      "erfassen": "Varianten erfassen"
+      "erfassen": "Varianten erfassen",
+      "ausPdf": "Eturnity-PDF als Variante",
+      "ausPdfOk": "Variante {{k}} aus dem PDF angelegt. Der Kunde wählt mit «Wählen».",
+      "pdfUnlesbar": "Im PDF steht kein Total. Ist es eine Eturnity-Offerte?",
+      "voll": "Es gibt schon drei Varianten.",
+      "quelle_richtofferte": "aus der Richtofferte gerechnet",
+      "quelle_eturnity": "aus Eturnity",
+      "pdf": "PDF"
     },
     "auswertung": {
       "zeitraum": "Zeitraum der Auswertung",
@@ -2513,7 +2520,9 @@
         "photovoltaik": "Photovoltaik",
         "speicher": "Batteriespeicher",
         "ladestation": "Ladestation",
-        "klima": "Klimaanlage"
+        "klima": "Klimaanlage",
+        "waermepumpe": "Wärmepumpe",
+        "dach": "Dach"
       },
       "feld": {
         "titel": "Angaben",
@@ -2544,7 +2553,17 @@
         "weitereText": "Text",
         "weitereChf": "CHF exkl. MWST",
         "weitereWeg": "Entfernen",
-        "weitereNeu": "Position hinzufügen"
+        "weitereNeu": "Position hinzufügen",
+        "varianten": "Varianten A/B/C zeigen",
+        "wp": "Wärmepumpe (Richtpreis)",
+        "wp_keine": "Keine",
+        "wp_luft": "Luft-Wasser",
+        "wp_sonde": "Erdsonde",
+        "dach": "Dach (Richtpreis)",
+        "dach_keine": "Keine Sanierung",
+        "dach_eindeckung": "Neu eindecken",
+        "dach_daemmung": "Neu eindecken und dämmen",
+        "dachM2": "Dachfläche m²"
       },
       "ergebnis": {
         "titel": "Ergebnis",
@@ -2559,7 +2578,11 @@
         "preise": "Preise: {{eturnity}} von {{alle}} aus Eturnity ({{offerten}} Offerten, {{artikel}} Artikel der Preisliste)",
         "quellePreisliste": "Preisliste: {{name}}",
         "quelleOfferte": "Offerte {{nummer}} vom {{datum}}",
-        "quelleRichtwert": "Richtwert"
+        "quelleRichtwert": "Richtwert",
+        "varianten": "Varianten für den Kunden (grün = ausführlich im PDF)",
+        "varianteInkl": "Investition nach Förderung · {{betrag}} inkl. MWST",
+        "richtwerte": "Richtpreise (inkl. MWST, nicht im Total)",
+        "ab": "ab "
       },
       "preis": {
         "modul_aufdach": "Modul Aufdach",
@@ -2642,7 +2665,11 @@
       "option": {
         "speicher": "Speicher +1 Modul, total {{kwh}} kWh",
         "klimaSplit": "1 Raum (Split)",
-        "klimaMulti": "3 Räume (Multi-Split)"
+        "klimaMulti": "3 Räume (Multi-Split)",
+        "wp_luft": "Wärmepumpe Luft-Wasser",
+        "wp_sonde": "Wärmepumpe mit Erdsonde",
+        "dach_eindeckung": "Dach neu eindecken, ca. {{m2}} m²",
+        "dach_daemmung": "Dach neu eindecken und dämmen, ca. {{m2}} m²"
       },
       "annahme": {
         "ziegeldach": "Ziegeldach (Typ wird vor Ort geklärt), ca. {{m2}} m²",
@@ -2651,7 +2678,9 @@
         "verteiler": "Anschluss am bestehenden Verteiler",
         "geruest": "Gerüst als Richtwert, Miete bis 4 Wochen",
         "zev": "Unabhängigkeit mit ZEV über alle Wohnungen geschätzt",
-        "ladestation": "Ladestation bis {{m}} m vom Verteiler"
+        "ladestation": "Ladestation bis {{m}} m vom Verteiler",
+        "wp": "Wärmepumpe: Richtpreis für ein Einfamilienhaus inkl. Installation, vor Förderung; Grösse und Aufstellort klären wir vor Ort.",
+        "dach": "Dach: Richtpreis je m² Dachfläche inkl. Spenglerarbeiten; Zustand von Lattung und Dachstuhl prüfen wir vor Ort."
       },
       "check": {
         "dach": "Dachfläche auf sonnendach.ch angesehen (Ausrichtung, Hindernisse)",
@@ -2720,11 +2749,23 @@
         "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort innert 2 Arbeitstagen",
         "ruf": "Rufen Sie uns an",
         "naechsterVereinbart": "Ihr Termin vor Ort: {{datum}}",
-        "fussnoteKlima": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich."
+        "fussnoteKlima": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich.",
+        "richtwertTitel": "Weitere Wünsche mit Richtpreis",
+        "richtwertText": "Zusätzlich zur Investition. Den genauen Preis legen wir nach dem Termin vor Ort fest.",
+        "fussnoteRichtwert": "* Förderung Stand heute, nicht garantiert. Richtpreise inkl. Montage und MWST. Unverbindlich.",
+        "variantenTitel": "Varianten im Vergleich",
+        "variante": "Variante",
+        "variantenHinweis": "Oben ausführlich gezeigt ist die letzte Variante. Sie entscheiden nach dem Termin vor Ort, welche wir definitiv offerieren."
       },
       "fehler": {
         "ohneFlaeche": "Die Dachfläche ist 0 m². Bitte die Fläche eintragen oder das Feld leer lassen.",
         "zuVieleModule": "So viele Module haben auf der angegebenen Dachfläche keinen Platz. Bitte Module oder Fläche prüfen."
+      },
+      "variante": {
+        "solar": "Solaranlage",
+        "speicher": "mit Batteriespeicher",
+        "ladestation": "mit Ladestation",
+        "beides": "mit Speicher und Ladestation"
       }
     }
   },
@@ -3366,7 +3407,8 @@
         "moeglich": "Auch möglich",
         "andere": "Weitere in der Bibliothek"
       }
-    }
+    },
+    "zurueckOfferte": "Zurück zur Offerte"
   },
   "fachfehler": {
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",
@@ -3814,7 +3856,8 @@
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
     "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
     "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
-    "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern."
+    "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern.",
+    "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will."
   },
   "ausgang": {
     "knopf": {

@@ -2,11 +2,22 @@ import { useTranslation } from 'react-i18next'
 import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
 import { Badge } from '@/components/ui/badge'
 import { formatChf, formatDatum } from '@/lib/format'
-import { blockSumme, type RoErgebnis, type Text } from '../lib/richtofferte'
+import { blockSumme, type RoErgebnis, type RoVariante, type Text } from '../lib/richtofferte'
 import type { EturnityPreise, Preisquelle } from '../lib/richtoffertePreisquelle'
 
-/** Ergebnis für Andy: Investition, Kontrolle CHF/kWp, alle Positionen mit «Warum», Hinweise und Preisquellen. */
-export function RichtofferteErgebnis({ r, quellen }: { r: RoErgebnis; quellen: EturnityPreise }) {
+/**
+ * Ergebnis für Andy: Investition, Kontrolle CHF/kWp, Varianten A/B/C, Richtpreise (Klima, Wärmepumpe, Dach), alle
+ * Positionen mit «Warum», Hinweise und Preisquellen.
+ */
+export function RichtofferteErgebnis({
+  r,
+  quellen,
+  varianten = [],
+}: {
+  r: RoErgebnis
+  quellen: EturnityPreise
+  varianten?: RoVariante[]
+}) {
   const { t } = useTranslation()
   const tx = (x: Text) => t(x.k, x.w ?? {})
   const k = (x: string, w?: Record<string, unknown>) => t(`offerten.ro.ergebnis.${x}`, w ?? {})
@@ -41,6 +52,50 @@ export function RichtofferteErgebnis({ r, quellen }: { r: RoErgebnis; quellen: E
           )}
         </div>
       </div>
+
+      {varianten.length > 1 && (
+        <div className="mt-3">
+          <h3 className="pb-1 text-sm font-medium">{k('varianten')}</h3>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {varianten.map((v, i) => (
+              <li
+                key={v.k}
+                className={`rounded-md border p-2 text-sm ${i === varianten.length - 1 ? 'border-ok border-2' : ''}`}
+              >
+                <span className="font-medium">
+                  {v.k} · {tx(v.titel)}
+                </span>
+                <span className="zahlen block text-base font-semibold">
+                  {formatChf(v.ergebnis.investitionRappen, { mitWaehrung: true })}
+                </span>
+                <span className="text-muted-foreground block text-xs">
+                  {k('varianteInkl', { betrag: formatChf(v.ergebnis.inklRappen, { mitWaehrung: true }) })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {r.optionen.some((o) => o.richtwert) && (
+        <div className="mt-3">
+          <h3 className="pb-1 text-sm font-medium">{k('richtwerte')}</h3>
+          <ul className="flex flex-col gap-1 text-sm">
+            {r.optionen
+              .filter((o) => o.richtwert)
+              .map((o) => (
+                <li key={o.text.k} className="flex justify-between gap-3 border-b py-1">
+                  <span>{tx(o.text)}</span>
+                  <span className="zahlen whitespace-nowrap">
+                    {o.ab ? k('ab') : ''}
+                    {formatChf(o.vonRappen, { mitWaehrung: true })}
+                    {o.bisRappen ? ` – ${formatChf(o.bisRappen, { mitWaehrung: true })}` : ''}
+                  </span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
 
       {r.hinweise.length > 0 && (
         <ul className="bg-warn-soft text-warn mt-3 flex flex-col gap-1 rounded-md p-3 text-sm">

@@ -18,7 +18,7 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
 ### Einen Werkvertrag erstellen
 
 1. **Neuer Werkvertrag**, die angenommene Offerte wählen (oder in der Offerte **Auftrag erstellen**).
-2. Zahlungsbedingung per Klick wählen: Standard 40/30/30, Batterien 70/30, 100 %, eigene Anzahlung in CHF oder eigene Raten mit Bezeichnung und Prozent.
+2. Zahlungsbedingung per Klick wählen: 50 / 30 / 20 ist vorgewählt, 70 / 30 zur Auswahl, oder **Eigene Raten** mit Bezeichnung und Prozent (bis zu vier; am besten «Anzahlung», «Zwischenzahlung», «Schlusszahlung» mit Prozent).
 3. Unter **Im Dokument** prüfen:
    - **Dokument**: normal **Werkvertrag** (Kunde unterschreibt). **Auftragsbestätigung** nur, wenn der Kunde die Offerte schon unterschrieben hat und nichts mehr unterschreiben soll.
    - **Positionen der Offerte**: kommen 1:1 aus der Offerte. Bei Optionen ankreuzen, was der Kunde bestellt hat; die anderen stehen im Dokument als «nicht bestellt».
@@ -83,7 +83,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 ## Regeln {#regeln}
 
 - Werkvertrag und Vertragswert sind **inkl. MWST**, die Offerte exkl.
-- Eigene Raten müssen zusammen 100 % ergeben.
+- Eigene Raten müssen zusammen 100 % ergeben, höchstens vier.
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
 - Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
@@ -108,6 +108,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 - 01.01.2027: Hat ein Auftrag weder Module noch Batterie (z. B. Wärmepumpe), warnt die Akte: die Vorlage würde eine Photovoltaikanlage versprechen. Vor **An Kunden senden** bitte den Text prüfen. Fehlen der Firma IBAN oder MWST-Nummer, meldet **Mail vorbereiten** das: dann ohne Anzahlungsrechnung senden oder über AbaNinja verrechnen; ältere Fassungen derselben Datei erscheinen nicht mehr mehrfach in der Mail. Unter «Notiz» steht nicht mehr der technische Schlüssel der Zahlungsbedingung (z. B. «40_30_30»).
 - 01.01.2027: Die Mails zu Werkvertrag und Auftragsbestätigung lauten im Mandat Halora auf **Halora Energie AG**.
+- 01.01.2027: Zahlungsbedingungen wie Chris sie will: 50 / 30 / 20 automatisch, 70 / 30 zur Auswahl, sonst **Eigene Raten** bis zu vier. Die übrigen Vorlagen erscheinen nur noch bei alten Verträgen, die sie schon haben.
 - 01.01.2027: **Auftrag erstellen** bereitet einen Werkvertrag zuerst nur vor. Projekt, Datum «Unterschrieben» und Raten entstehen mit der letzten Unterschrift (Portal oder **Unterschrieben**); die Anzahlungsrechnung folgt dann. Aus einer Richtofferte gibt es keinen Werkvertrag mehr.
 - 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
 - 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.

@@ -52,9 +52,15 @@ describe('Zahlungsplan', () => {
     expect(plan[1]).toMatchObject({ bezeichnung: '30 % avant', faelligAm: '2027-03-01' })
   })
 
-  it('schlägt für Batterie ohne Solaranlage die Batterie-Bedingung vor', () => {
-    expect(vorschlagKondition({ kwp: null, anzahlModule: null, batterie: 'LUNA 10 kWh' })).toBe('70_30')
-    expect(vorschlagKondition({ kwp: 12, anzahlModule: 28, batterie: 'LUNA 10 kWh' })).toBe('40_30_30')
+  it('schlägt 50/30/20 vor (Chris 1.1.2027), die Batterie-Bedingung nur, wenn eingestellt', () => {
+    expect(vorschlagKondition({ kwp: null, anzahlModule: null, batterie: 'LUNA 10 kWh' })).toBe('normal')
+    expect(vorschlagKondition({ kwp: 12, anzahlModule: 28, batterie: 'LUNA 10 kWh' })).toBe('normal')
+    expect(
+      vorschlagKondition(
+        { kwp: null, anzahlModule: null, batterie: 'LUNA 10 kWh' },
+        { pv: 'normal', batterie: '70_30' },
+      ),
+    ).toBe('70_30')
     expect(vorschlagKondition({ kwp: 12, anzahlModule: 28, batterie: null }, { pv: '55_45', batterie: '100' })).toBe(
       '55_45',
     )

@@ -23,9 +23,11 @@ import {
   moduleAusFlaeche,
   richtofferteFehler,
   rechneRichtofferte,
+  richtofferteVarianten,
   speicherAusVerbrauch,
   type RoEingabe,
 } from '../lib/richtofferte'
+import { setzeAngaben } from '../services/ablauf'
 import { legeOfferteAn, legePdfAb, markiereRichtofferte } from '../services/offerten'
 import {
   ladeOffertNummer,
@@ -84,13 +86,17 @@ export default function RichtofferteDialog({
 
   const ergebnis =
     eingabe && daten.data ? rechneRichtofferte(eingabe, daten.data.preise.preise, daten.data.preise.regeln) : null
+  const varianten =
+    eingabe && daten.data ? richtofferteVarianten(eingabe, daten.data.preise.preise, daten.data.preise.regeln) : []
   const sprache = daten.data?.grundlage?.sprache ?? e.sprache
   const tk = i18n.getFixedT(sprache)
   const vorschlagAnnahmen = ergebnis ? ergebnis.annahmen.map((a) => tk(a.k, a.w ?? {})).join('\n') : ''
   const punkte = eingabe && ergebnis ? checkliste(eingabe, ergebnis) : []
   const alleErledigt = punkte.every((p) => erledigt.has(p))
   const eingabeFehler = eingabe && daten.data ? richtofferteFehler(eingabe, daten.data.preise.regeln) : null
-  const leer = !ergebnis || ergebnis.exklRappen <= 0 || eingabeFehler !== null
+  // Auch nur Wärmepumpe, Dach oder Klima als Richtpreis ist eine Richtofferte (Prüfung 1.1.2027: «kann nur Solar»).
+  const leer =
+    !ergebnis || (ergebnis.exklRappen <= 0 && !ergebnis.optionen.some((o) => o.richtwert)) || eingabeFehler !== null
 
   async function pdf(nummer: string): Promise<Uint8Array> {
     if (!eingabe || !ergebnis || !daten.data?.grundlage || !ich) throw new Error('Richtofferte unvollständig')
@@ -100,6 +106,8 @@ export default function RichtofferteDialog({
       ergebnis.speicherKwh > 0 ? 'speicher' : null,
       eingabe.ladestation ? 'ladestation' : null,
       eingabe.klima ? 'klima' : null,
+      eingabe.wp !== 'keine' ? 'waermepumpe' : null,
+      eingabe.dach !== 'keine' ? 'dach' : null,
     ].flatMap((x) => (x ? [tk(`offerten.ro.kicker.${x}`)] : []))
     return richtoffertePdf(
       {
@@ -114,6 +122,7 @@ export default function RichtofferteDialog({
         kicker,
         terminAb: terminAb ? formatDatum(terminAb) : null,
         terminVereinbart: e.terminAm ? formatDatum(e.terminAm) : null,
+        varianten: varianten.map((v) => ({ k: v.k, titel: tk(v.titel.k), ergebnis: v.ergebnis })),
       },
       tk,
     )
@@ -124,11 +133,25 @@ export default function RichtofferteDialog({
     const id = await legeOfferteAn({
       verkaufschance_id: e.id,
       titel: tk('offerten.ro.pdf.titel'),
-      betrag_rappen: ergebnis.exklRappen,
+      ...(ergebnis.exklRappen > 0 ? { betrag_rappen: ergebnis.exklRappen } : {}),
       ...(ergebnis.kwp > 0 ? { leistung_kwp: ergebnis.kwp, anzahl_module: ergebnis.module } : {}),
       ...(ergebnis.speicherKwh > 0 ? { batterie: `${ergebnis.speicherKwh} kWh` } : {}),
     })
     await markiereRichtofferte(id)
+    // Varianten in die Offerte (Chris 1.1.2027); gewählt ist die angekreuzte, vollständige.
+    if (varianten.length > 1)
+      await setzeAngaben(id, {
+        varianten: varianten.map((v) => ({
+          k: v.k,
+          titel: tk(v.titel.k),
+          betragRappen: v.ergebnis.exklRappen,
+          kwp: v.ergebnis.kwp || null,
+          batterie: v.ergebnis.speicherKwh > 0 ? `${v.ergebnis.speicherKwh} kWh` : null,
+          text: null,
+          quelle: 'richtofferte',
+        })),
+        variante: varianten.at(-1)?.k ?? null,
+      })
     const nummer = await ladeOffertNummer(id)
     const bytes = await pdf(nummer)
     const name = `${tk('offerten.ro.pdf.titel')}_${nummer}_${daten.data.grundlage.name}.pdf`.replace(/[^\w.\- ]+/g, '_')
@@ -217,7 +240,7 @@ export default function RichtofferteDialog({
                 {t(eingabeFehler)}
               </p>
             )}
-            <RichtofferteErgebnis r={ergebnis} quellen={daten.data.preise} />
+            <RichtofferteErgebnis r={ergebnis} quellen={daten.data.preise} varianten={varianten} />
             <AkteAbschnitt titel={t('offerten.ro.annahmen')}>
               <Textarea
                 aria-label={t('offerten.ro.annahmen')}

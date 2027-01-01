@@ -2427,7 +2427,7 @@
     },
     "varianten": {
       "titel": "Variantes",
-      "keine": "Pas encore de variantes. Une offre peut en avoir plusieurs (p. ex. avec et sans batterie).",
+      "keine": "Pas encore de variantes. Une offre peut avoir jusqu’à trois variantes (p. ex. avec et sans batterie) : télécharger un autre PDF Eturnity ou saisir à la main.",
       "gewaehlt": "Variante choisie",
       "waehlen": "Choisir",
       "nettoTitel": "Ce que paie le client (variante {{k}})",
@@ -2443,7 +2443,14 @@
       "neu": "Ajouter une variante",
       "vorschlagA": "Comme offert",
       "bearbeiten": "Modifier les variantes",
-      "erfassen": "Saisir des variantes"
+      "erfassen": "Saisir des variantes",
+      "ausPdf": "PDF Eturnity comme variante",
+      "ausPdfOk": "Variante {{k}} créée à partir du PDF. Le client choisit avec «Choisir».",
+      "pdfUnlesbar": "Le PDF ne contient pas de total. Est-ce une offre Eturnity ?",
+      "voll": "Il y a déjà trois variantes.",
+      "quelle_richtofferte": "calculée par l’offre indicative",
+      "quelle_eturnity": "depuis Eturnity",
+      "pdf": "PDF"
     },
     "auswertung": {
       "zeitraum": "Période de l'analyse",
@@ -2513,7 +2520,9 @@
         "photovoltaik": "Photovoltaïque",
         "speicher": "Batterie",
         "ladestation": "Borne de recharge",
-        "klima": "Climatisation"
+        "klima": "Climatisation",
+        "waermepumpe": "Pompe à chaleur",
+        "dach": "Toit"
       },
       "feld": {
         "titel": "Données",
@@ -2544,7 +2553,17 @@
         "weitereText": "Texte",
         "weitereChf": "CHF hors TVA",
         "weitereWeg": "Retirer",
-        "weitereNeu": "Ajouter une position"
+        "weitereNeu": "Ajouter une position",
+        "varianten": "Afficher les variantes A/B/C",
+        "wp": "Pompe à chaleur (prix indicatif)",
+        "wp_keine": "Aucune",
+        "wp_luft": "Air-eau",
+        "wp_sonde": "Sonde géothermique",
+        "dach": "Toit (prix indicatif)",
+        "dach_keine": "Pas d’assainissement",
+        "dach_eindeckung": "Nouvelle couverture",
+        "dach_daemmung": "Nouvelle couverture et isolation",
+        "dachM2": "Surface du toit m²"
       },
       "ergebnis": {
         "titel": "Résultat",
@@ -2559,7 +2578,11 @@
         "preise": "Prix : {{eturnity}} sur {{alle}} d'Eturnity ({{offerten}} offres, {{artikel}} articles de la liste de prix)",
         "quellePreisliste": "Liste de prix : {{name}}",
         "quelleOfferte": "Offre {{nummer}} du {{datum}}",
-        "quelleRichtwert": "Valeur indicative"
+        "quelleRichtwert": "Valeur indicative",
+        "varianten": "Variantes pour le client (vert = détaillée dans le PDF)",
+        "varianteInkl": "Investissement après subvention · {{betrag}} TVA incl.",
+        "richtwerte": "Prix indicatifs (TVA incl., hors total)",
+        "ab": "dès "
       },
       "preis": {
         "modul_aufdach": "Module surimposé",
@@ -2642,7 +2665,11 @@
       "option": {
         "speicher": "Batterie +1 module, total {{kwh}} kWh",
         "klimaSplit": "1 pièce (split)",
-        "klimaMulti": "3 pièces (multi-split)"
+        "klimaMulti": "3 pièces (multi-split)",
+        "wp_luft": "Pompe à chaleur air-eau",
+        "wp_sonde": "Pompe à chaleur avec sonde géothermique",
+        "dach_eindeckung": "Nouvelle couverture du toit, env. {{m2}} m²",
+        "dach_daemmung": "Nouvelle couverture et isolation du toit, env. {{m2}} m²"
       },
       "annahme": {
         "ziegeldach": "Toit en tuiles (type à clarifier sur place), env. {{m2}} m²",
@@ -2651,7 +2678,9 @@
         "verteiler": "Raccordement au tableau existant",
         "geruest": "Échafaudage indicatif, location jusqu'à 4 semaines",
         "zev": "Autonomie estimée avec RCP sur tous les logements",
-        "ladestation": "Borne jusqu'à {{m}} m du tableau"
+        "ladestation": "Borne jusqu'à {{m}} m du tableau",
+        "wp": "Pompe à chaleur : prix indicatif pour une maison individuelle, installation comprise, avant subvention ; taille et emplacement définis sur place.",
+        "dach": "Toit : prix indicatif par m² de toiture, ferblanterie comprise ; état du lattage et de la charpente vérifié sur place."
       },
       "check": {
         "dach": "Toit regardé sur sonnendach.ch (orientation, obstacles)",
@@ -2720,11 +2749,23 @@
         "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse sous 2 jours ouvrables",
         "ruf": "Appelez-nous",
         "naechsterVereinbart": "Votre visite sur place : {{datum}}",
-        "fussnoteKlima": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement."
+        "fussnoteKlima": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement.",
+        "richtwertTitel": "Autres souhaits avec prix indicatif",
+        "richtwertText": "En plus de l’investissement. Le prix exact est fixé après la visite sur place.",
+        "fussnoteRichtwert": "* Subvention état actuel, non garantie. Prix indicatifs montage et TVA inclus. Sans engagement.",
+        "variantenTitel": "Comparaison des variantes",
+        "variante": "Variante",
+        "variantenHinweis": "La dernière variante est présentée en détail ci-dessus. Après la visite sur place, vous choisissez celle que nous offrons de manière définitive."
       },
       "fehler": {
         "ohneFlaeche": "La surface du toit est de 0 m². Merci de saisir la surface ou de laisser le champ vide.",
         "zuVieleModule": "Autant de modules ne tiennent pas sur la surface de toit indiquée. Merci de vérifier les modules ou la surface."
+      },
+      "variante": {
+        "solar": "Installation solaire",
+        "speicher": "avec batterie",
+        "ladestation": "avec borne de recharge",
+        "beides": "avec batterie et borne de recharge"
       }
     }
   },
@@ -3366,7 +3407,8 @@
         "moeglich": "Aussi possible",
         "andere": "Autres dans la bibliothèque"
       }
-    }
+    },
+    "zurueckOfferte": "Retour à l’offre"
   },
   "fachfehler": {
     "allgemein": "Cela n’a pas fonctionné. Merci de réessayer.",
@@ -3814,7 +3856,8 @@
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
     "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
     "offerte_richtofferte": "Une offre indicative ne peut pas être acceptée. Établis d’abord une offre ferme.",
-    "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié."
+    "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié.",
+    "offerte_variante_waehlen": "Cette offre a plusieurs variantes. Choisissez d’abord celle que le client souhaite."
   },
   "ausgang": {
     "knopf": {

@@ -31,6 +31,7 @@ import { useAuswahl } from '@/hooks/useAuswahl'
 import i18n from '@/i18n'
 import { formatDatum } from '@/lib/format'
 import { formatKundennummer } from '@/lib/kontakt'
+import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
 import type { Offerte } from '../types'
 import type { Entscheid } from './EntscheidDialog'
@@ -197,16 +198,19 @@ export function OffertKopf({
             {t('offerten.akte.zurueck')}
           </Button>
         )}
-        <Button
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            void navigate({ to: '/pricing', search: { ansicht: 'kalkulation', offerte: o.id } })
-          }}
-        >
-          <Calculator />
-          {t('offerten.akte.kalkulation')}
-        </Button>
+        {/* Kalkulation nur mit Recht «Preise»: sonst endete der Knopf in einer leeren Preisliste (Prüfung 1.1.2027). */}
+        {hatRecht(ich, 'preise') && (
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={() => {
+              void navigate({ to: '/pricing', search: { ansicht: 'kalkulation', offerte: o.id } })
+            }}
+          >
+            <Calculator />
+            {t('offerten.akte.kalkulation')}
+          </Button>
+        )}
         {o.email && (
           <Button
             size="sm"

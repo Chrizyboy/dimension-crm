@@ -13,17 +13,21 @@ import type { Offerte, OffertVariante } from '../types'
 
 interface Zeile {
   k: string
+  /** Kennung beim Öffnen; PDF und Stückliste hängen daran, auch wenn Buchstaben nachrücken. */
+  von?: string
   titel: string
   betrag: string
   kwp: string
   batterie: string
 }
 
-const KENNUNGEN = ['A', 'B', 'C', 'D']
+// Chris 1.1.2027: «Eine Offerte, bis drei Varianten».
+const KENNUNGEN = ['A', 'B', 'C']
 
 function zuZeile(v: OffertVariante): Zeile {
   return {
     k: v.k,
+    von: v.k,
     titel: v.titel ?? '',
     betrag: v.betragRappen === null ? '' : formatChf(v.betragRappen),
     kwp: v.kwp === null ? '' : String(v.kwp),
@@ -31,7 +35,7 @@ function zuZeile(v: OffertVariante): Zeile {
   }
 }
 
-/** Varianten erfassen oder ändern (höchstens vier, A bis D), Betrag exkl. MWST wie im Eturnity-PDF. */
+/** Varianten erfassen oder ändern (höchstens drei, A bis C), Betrag exkl. MWST wie im Eturnity-PDF. */
 export default function VariantenDialog({ o, onSchliessen }: { o: Offerte; onSchliessen: () => void }) {
   const { t } = useTranslation()
   const [zeilen, setZeilen] = useState<Zeile[]>(
@@ -53,6 +57,9 @@ export default function VariantenDialog({ o, onSchliessen }: { o: Offerte; onSch
       varianten: zeilen
         .filter((z) => z.titel.trim() || z.betrag.trim())
         .map((z) => ({
+          // PDF, Stückliste und Herkunft einer Eturnity- oder Richtofferte-Variante bleiben erhalten.
+          ...o.varianten.find((v) => v.k === z.von),
+          quelle: o.varianten.find((v) => v.k === z.von)?.quelle ?? 'hand',
           k: z.k,
           titel: z.titel.trim() || null,
           betragRappen: parseChf(z.betrag),
@@ -154,14 +161,14 @@ export default function VariantenDialog({ o, onSchliessen }: { o: Offerte; onSch
               </Button>
             </fieldset>
           ))}
-          {zeilen.length < 4 && (
+          {zeilen.length < KENNUNGEN.length && (
             <Button
               variant="secondary"
               className="self-start"
               onClick={() => {
                 setZeilen([
                   ...zeilen,
-                  { k: KENNUNGEN[zeilen.length] ?? 'D', titel: '', betrag: '', kwp: '', batterie: '' },
+                  { k: KENNUNGEN[zeilen.length] ?? 'C', titel: '', betrag: '', kwp: '', batterie: '' },
                 ])
               }}
             >
