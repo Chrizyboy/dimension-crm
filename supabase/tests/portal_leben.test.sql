@@ -3,7 +3,7 @@
 -- ohne Einladungs-Mail für die Offert-Mails.
 -- Ausführen: npm run db:test
 begin;
-select plan(29);
+select plan(30);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000097a1', 'pl-berater@test.local'),
@@ -136,6 +136,16 @@ select ok((select z.eingeladen_am is not null and z.id = '00000000-0000-0000-000
              from t join public.portal_zugaenge z on z.id = (t.wert ->> 'zugang_id')::uuid where t.name = 'direkt'),
   'Die Einladung an eine Person mit Zugang nimmt deren Zugang');
 reset role;
+
+-- ---------- Netzbetreiber: neutrale Sätze, egal wer anmeldet ----------
+select is(
+  (select jsonb_build_array(wert #>> '{ereignisse,netz_angemeldet,de}', wert #>> '{ereignisse,nachgefragt,de}',
+                            wert #>> '{ereignisse,netz_angemeldet,fr}', wert #>> '{ereignisse,nachgefragt,fr}')
+     from public.einstellungen where schluessel = 'portal'),
+  jsonb_build_array('Ihre Anlage ist beim Netzbetreiber angemeldet.', 'Beim Netzbetreiber ist nachgefragt.',
+                    'Votre installation est annoncée auprès du gestionnaire de réseau.',
+                    'Une relance a été faite auprès du gestionnaire de réseau.'),
+  'Netzbetreiber: das Portal sagt nicht mehr «Wir haben angemeldet»');
 
 select * from finish();
 rollback;

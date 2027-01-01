@@ -14,6 +14,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Kundenportal (Halora, noch aus): Der Kunde kann seine hochgeladenen Dateien **ansehen und zurückziehen**, einer Störungsmeldung **Fotos** anhängen und auf unsere Antwort eine **Rückfrage** stellen. Er findet das **Inbetriebnahme-Protokoll** (nach **Fürs Kundenportal freigeben** in der Rapport-Akte) und unter «Projekt» die **offenen Punkte** nach der Abnahme.
 - Werkverträge (Halora): **Freigeben und unterschreiben** können nur Chris und Andreas. Alle anderen klicken **Freigabe anfragen**.
 - Kundenportal (Halora, noch aus): Beim Vertrag aus der Auswahl stehen dieselben **Zahlungsbedingungen** wie beim Auftrag zur Wahl, auch eigene Raten. Im Portal heisst jede Zahlung überall gleich: Anzahlung, Zwischenrechnung, Schlussrechnung.
+- Kundenportal (Halora, noch aus): Unter «Das haben wir bereits für Sie erledigt» steht neu **Ihre Anlage ist beim Netzbetreiber angemeldet.** statt «Wir haben … angemeldet».
 - Automationen: Eine Aufgabe «an eine Rolle» geht nur noch an Personen, die das Mandat des Datensatzes haben.
 - Anfragen von halora.ch bringen Gebäudeart und Batterie aus dem Rechner in den Lead. Eine Gemeinde wird nie ein Grossprojekt.
 

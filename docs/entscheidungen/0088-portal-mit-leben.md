@@ -29,12 +29,15 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
   Für Mails, die den Link zum Portal selbst tragen (Offert-Mail). `portal_einladen` ruft es auf, damit beide
   dieselben Prüfungen haben.
 - **Am Handy** bleibt, was den Fokus hat, über der festen Leiste (`scroll-padding-bottom`).
+- **Netzbetreiber neutral** (Chris 01.01.2027): «Ihre Anlage ist beim Netzbetreiber angemeldet.» und «Beim
+  Netzbetreiber ist nachgefragt.» statt «Wir haben …». Der Satz stimmt, egal wer anmeldet. Die Migration ändert nur
+  den ursprünglichen Wortlaut in `einstellungen.portal.ereignisse`.
 
 ## Bewusst offen
 
 - **Anbindung der Hersteller** (Huawei, Sigenergy, Fronius): Die Werte holt später ein Server-Ablauf je Hersteller,
   Zugangsdaten nur als Supabase-Secrets. Stand 1.1.2027: Huawei-Zugang im Konto der Halora Energie AG angelegt, noch
-  ohne Anlagen; Sigenergy erst mit der Elektriker-Qualifikation der Halora; Fronius-Registrierung wegen Wartung bis
+  ohne Anlagen; Sigenergy noch offen (Installateur-Konto); Fronius-Registrierung wegen Wartung bis
   etwa 3.1.2027 gesperrt. Welche Anlage zu welcher Anlage beim Hersteller gehört, steht in `anlagen.monitoring`
   (`hersteller`, `kennung`).
 - **Tagesverlauf** (Kurve) und Stand je Gerät zeigt das Portal noch nicht.
