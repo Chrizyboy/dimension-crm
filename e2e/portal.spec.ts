@@ -7,6 +7,7 @@ import { offerteTests } from './portalOfferte'
 import { anlageTests } from './portalAnlage'
 import { projektTests } from './portalProjekt'
 import { pruefrundeTests } from './portalPruefrunde'
+import { pruefrunde3Tests } from './portalPruefrunde3'
 import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
@@ -123,7 +124,9 @@ test.describe('Kundenportal am Handy', () => {
     await bisZumCode(page)
     const zweites = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage()
     await anmelden(zweites)
-    await bisZumCode(zweites)
+    // Auf dem zweiten Gerät ist der Code schon unterwegs: Es geht dort direkt beim Code weiter.
+    await zweites.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
+    await expect(zweites.getByText(/Ihr Code ist unterwegs/)).toBeVisible()
 
     await page.getByLabel('Code (sechs Ziffern)').fill('654321')
     await page.getByRole('button', { name: 'Werkvertrag verbindlich unterschreiben' }).click()
@@ -246,3 +249,4 @@ projektTests()
 rechnungenTests()
 anlageTests()
 pruefrundeTests()
+pruefrunde3Tests()

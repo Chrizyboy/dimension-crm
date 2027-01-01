@@ -6,7 +6,7 @@ import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
 import { neueAntworten } from './anliegenListe.js'
-import { holeKontakt } from './kontakt.js'
+import { holeKontakt, kontaktLinks } from './kontakt.js'
 import { zeigeHilfe } from './hilfe.js'
 import { zeigeOfferte } from './offerte.js'
 import { zeigeProjekt } from './projekt.js'
@@ -154,6 +154,11 @@ function zeigeStoerung() {
     await lade()
     zeichne()
   })
+  // «Rufen Sie uns an» braucht die Nummer: aus dem letzten Stand, sonst frisch geholt (gelingt das nicht, bleibt es leer).
+  const erreichen = h('div', { klasse: 'erreichen' })
+  const fuelleKontakt = (k) => void (k && erreichen.replaceChildren(...kontaktLinks(k, t.hilfe)))
+  if (zustand.sicht?.kontakt) fuelleKontakt(zustand.sicht.kontakt)
+  else void holeKontakt(zustand.sprache).then(fuelleKontakt, () => {})
   return [
     h('h1', { klasse: 'seitentitel' }, t.stoerung.titel),
     h(
@@ -162,6 +167,7 @@ function zeigeStoerung() {
       h('p', { klasse: 'notiz ernst', role: 'alert' }, zeichen('warnung'), h('span', null, zustand.stoerung)),
       h('p', null, t.stoerung.text),
       knopf,
+      erreichen,
     ),
   ]
 }

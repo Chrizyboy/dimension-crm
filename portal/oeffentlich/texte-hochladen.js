@@ -29,8 +29,7 @@ export const HOCHLADEN = {
     am: '{art} · {tag} · {groesse}',
     gruende: {
       typ: 'Dieses Format können wir nicht annehmen. Bitte wählen Sie ein PDF oder ein Foto (JPG, PNG oder WebP).',
-      doppelt:
-        'Eine Datei mit dieser Grösse haben Sie uns schon geschickt. Ist es eine andere, laden Sie sie trotzdem hoch.',
+      doppelt: 'Diese Datei haben Sie uns wohl schon geschickt. Ist es eine andere, laden Sie sie trotzdem hoch.',
       zuGross:
         'Diese Datei ist grösser als {mb} MB. Bitte wählen Sie eine kleinere Datei oder schicken Sie mehrere einzelne Seiten.',
       leer: 'Diese Datei ist leer.',
@@ -67,7 +66,7 @@ export const HOCHLADEN = {
     gruende: {
       typ: 'Nous ne pouvons pas accepter ce format. Veuillez choisir un PDF ou une photo (JPG, PNG ou WebP).',
       doppelt:
-        'Vous nous avez déjà envoyé un fichier de cette taille. S’il s’agit d’un autre fichier, envoyez-le quand même.',
+        'Vous nous avez sans doute déjà envoyé ce fichier. S’il s’agit d’un autre fichier, envoyez-le quand même.',
       zuGross: 'Ce fichier dépasse {mb} Mo. Veuillez choisir un fichier plus petit ou envoyer les pages séparément.',
       leer: 'Ce fichier est vide.',
       verbindung: 'Pas encore envoyé : il n’y a pas de connexion. Veuillez réessayer.',

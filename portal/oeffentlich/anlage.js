@@ -147,6 +147,8 @@ export function zeigeAnlage(ctx) {
   const anlagen = ctx.sicht.anlagen ?? []
   return [
     h('h1', { klasse: 'seitentitel' }, ctx.t.anlage.titel),
-    ...anlagen.map((a) => anlage(ctx, a, anlagen.length > 1)),
+    ...(anlagen.length
+      ? anlagen.map((a) => anlage(ctx, a, anlagen.length > 1))
+      : [h('section', { klasse: 'karte' }, h('p', { klasse: 'satz' }, ctx.t.anlage.leer))]),
   ]
 }

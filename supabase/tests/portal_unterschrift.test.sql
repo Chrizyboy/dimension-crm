@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(40);
+select plan(43);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -74,6 +74,10 @@ select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'tok
     (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
     '{"striche": [[0, 0, 10, 10]], "bild": "data:image/png;base64,AAAA"}') $$,
   'P0001', 'portal.zeichnung_fehlt', 'Ein Punkt ist keine Unterschrift, und etwas anderes als Striche kommt nicht hinein');
+select ok((select u -> 'code' @> '{"kanal": "sms", "an": "… 23"}' and not (u -> 'code') ? 'offen_bis' and not (u -> 'code') ? 'zeichnung'
+             from (select d -> 'unterschrift' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v,
+               jsonb_array_elements(v -> 'dokumente') d where d ->> 'id' = (select wert ->> 'id' from t where name = 'w1')) x(u)),
+  'Vor dem Anfordern steht da, wohin der Code geht; unterwegs ist noch keiner');
 insert into t values ('c1', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
   (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
   (select wert from t where name = 'zeichnung')));
@@ -81,6 +85,10 @@ select ok((select wert @> '{"senden": true, "kanal": "sms", "an": "+41795550123"
              and wert ->> 'text' like '%' || (wert ->> 'code') || '%' and wert ->> 'text' like 'Halora Energie AG:%T96-W1%'
              and wert ->> 'an_kurz' = '… 23' from t where name = 'c1'),
   'Der Code geht als SMS an die Handynummer, mit Vertragsnummer im Text');
+select ok((select (u -> 'code' ->> 'offen_bis')::timestamptz > now() and u -> 'code' -> 'zeichnung' ? 'striche'
+             from (select d -> 'unterschrift' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v,
+               jsonb_array_elements(v -> 'dokumente') d where d ->> 'id' = (select wert ->> 'id' from t where name = 'w1')) x(u)),
+  'Ist ein Code unterwegs, sagt es die Sicht, mit der Unterschrift dazu: Neuladen verliert den Schritt nicht');
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w1'), '000000') ->> 'ok', 'false', 'Falscher Code schliesst nichts ab');
 select is((select status from public.werkvertraege where id = '00000000-0000-0000-0000-0000000096f1'), 'versendet',
@@ -90,6 +98,9 @@ insert into t values ('u1', public.portal_unterschreiben((select wert ->> 'token
 select ok((select wert @> '{"ok": true, "stand": "unterzeichnet"}' and wert -> 'unterzeichner' -> 0 ->> 'name' = 'Peter Probe'
              and (wert -> 'unterzeichner' -> 0 ->> 'ich')::boolean from t where name = 'u1'),
   'Mit dem richtigen Code ist die Fassung unterzeichnet');
+select ok((select not u ? 'code' from (select d -> 'unterschrift' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v,
+               jsonb_array_elements(v -> 'dokumente') d where d ->> 'id' = (select wert ->> 'id' from t where name = 'w1')) x(u)),
+  'Nach der Unterschrift gibt es zum Code nichts mehr zu sagen');
 -- Empfangsbeleg per E-Mail: genau einmal, ohne Preis, und ohne einen Abschluss zu behaupten, den es nicht gibt.
 insert into t values ('e1', public.portal_unterschrift_empfang((select wert ->> 'token' from t where name = 'an'),
   (select (wert ->> 'id')::uuid from t where name = 'w1')));

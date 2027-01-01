@@ -90,6 +90,41 @@
 .fuss:empty {
   display: none;
 }
+/* Was unterschrieben wird, in drei Zeilen: Name links (am Handy darüber), Wert rechts. */
+.ueberblick {
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--linie);
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+}
+.ueberblick > div {
+  display: grid;
+  gap: 2px;
+}
+.ueberblick dt {
+  font-size: 0.8125rem;
+  color: var(--leise);
+}
+.ueberblick dd {
+  margin: 0;
+  font-weight: 500;
+}
+.ueberblick ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-weight: 400;
+}
+@media (min-width: 720px) {
+  .ueberblick > div {
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+  }
+}
 .rueck {
   display: flex;
   gap: 10px;
@@ -268,4 +303,9 @@
 .ansteht-liste .zeichen {
   margin-top: 2px;
   color: var(--gold-text);
+}
+
+/* Eine Meldung im Formular steht zwischen Feld und Knopf, mit Luft zu beiden. */
+form > .notiz {
+  margin: 12px 0 14px;
 }

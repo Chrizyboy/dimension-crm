@@ -84,6 +84,33 @@ export function rueckmeldung(t, r, sprache) {
   )
 }
 
+/**
+ * Die erste Rate eines Vorhabens, solange noch nichts verrechnet ist: Betrag und Bezeichnung aus dem Zahlungsplan.
+ * So weiss die Kundin nach der Unterschrift, was als Erstes auf sie zukommt. Sonst null.
+ * @param {any} ctx
+ * @param {string} [projektId] ohne Angabe: das einzige Vorhaben mit Zahlungsplan
+ */
+export function ersteRate(ctx, projektId) {
+  const plaene = (ctx.sicht.zahlungen ?? []).filter((z) => !projektId || z.projekt_id === projektId)
+  if (plaene.length !== 1) return null
+  const raten = plaene[0].raten ?? []
+  if (!raten.length || raten.some((r) => r.stand !== 'folgt')) return null
+  const t = ctx.t.vertrag
+  return h(
+    'p',
+    { klasse: 'rueck' },
+    zeichen('datei'),
+    h(
+      'span',
+      null,
+      h('strong', null, `${t.ersteRate}${dp(ctx.sprache)}${chf(raten[0].betrag_rappen)}`),
+      raten[0].text ? ` (${raten[0].text})` : '',
+      h('br'),
+      t.ersteRateText,
+    ),
+  )
+}
+
 /** Der eine Knopf, der zum Stand passt: Offerte ansehen (oder zusammenstellen) oder Werkvertrag unterschreiben. Sonst keiner. */
 function schritt(ctx, v, dokumente) {
   const t = ctx.t.start
@@ -108,6 +135,9 @@ function schritt(ctx, v, dokumente) {
     : h('a', { klasse: 'knopf haupt voll', href: '#unterlagen' }, zeichen('datei'), t.vertragLesen)
 }
 
+/** Stände, in denen der Werkvertrag noch nicht unterschrieben ist: Da ist von Raten noch nicht die Rede. */
+const VOR_VERTRAG = ['offerte_bereit', 'vertrag_in_arbeit', 'vertrag_bereit']
+
 /** Karte eines Vorhabens. */
 function vorhaben(ctx, v, nr) {
   const t = ctx.t.start
@@ -123,6 +153,8 @@ function vorhaben(ctx, v, nr) {
     h(
       'div',
       { klasse: 'fuss' },
+      // Nach der Unterschrift: was als Erstes zu zahlen ist, solange noch keine Rechnung da ist.
+      projekt && !VOR_VERTRAG.includes(v.phase) ? ersteRate(ctx, v.id) : null,
       rueckmeldung(t, v.rueckmeldung, ctx.sprache),
       // Dieselbe Person steht gleich darunter als Ansprechperson: dann nicht zweimal nennen.
       v.zustaendig?.name && v.zustaendig.name !== ctx.sicht.ansprechperson?.name

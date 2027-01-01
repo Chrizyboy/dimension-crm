@@ -40,6 +40,7 @@ const KONTAKT = {
 const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
+  plan: false,
   zeichnung: null,
   gesperrt: false,
   anliegen: [],
@@ -157,6 +158,19 @@ function grundSicht() {
           ich: fertig ? 'unterzeichnet' : 'offen',
           kann: !fertig,
           zeichnung: true,
+          // Wohin der Code geht, und ob schon einer unterwegs ist (mit der Unterschrift dazu): wie in der Datenbank.
+          ...(fertig
+            ? {}
+            : {
+                code: {
+                  kanal: 'sms',
+                  an: '… 67',
+                  gueltig_min: 10,
+                  ...(welt.codeAngefordert
+                    ? { offen_bis: new Date(Date.now() + 8 * 60000).toISOString(), zeichnung: welt.zeichnung }
+                    : {}),
+                },
+              }),
           unterzeichner: [
             {
               name: 'Hans Meier',
@@ -194,6 +208,7 @@ function grundSicht() {
             satz: 'Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.',
             rueckmeldung: null,
             zustaendig: { name: 'Loris Pisciotta' },
+            werkvertrag_id: 'wv1',
           }
         : {
             id: 'v1',
@@ -203,6 +218,7 @@ function grundSicht() {
             satz: 'Ihr Werkvertrag ist bereit.',
             rueckmeldung: { art: 'melden', am: '2027-01-21', spaetestens: true },
             zustaendig: { name: 'Loris Pisciotta' },
+            werkvertrag_id: 'wv1',
           },
     ],
   }
@@ -273,7 +289,7 @@ export function antworte(schluessel, a) {
     if (!ok) return [400, { ok: false, fehler: 'zeichnung' }]
     welt.zeichnung = { striche }
     welt.codeAngefordert = true
-    return [200, { ok: true, kanal: 'sms', an: '••• •• 45 67', gueltig_min: 10 }]
+    return [200, { ok: true, kanal: 'sms', an: '… 67', gueltig_min: 10 }]
   }
   if (a.aktion === 'unterschreiben') {
     welt.zaehler.unterschreiben++
@@ -356,6 +372,8 @@ export function starte() {
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
+      // Der Werkvertrag hat einen Zahlungsplan, verrechnet ist noch nichts.
+      if (req.url === '/zahlungsplan') return ((welt.plan = true), sende(200, { ok: true }))
       if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
       if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)

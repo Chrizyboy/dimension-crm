@@ -163,7 +163,7 @@ export function pruefrundeTests() {
       const vorher = (await zustand()).zaehler.uploads
       await page.getByLabel('Anderes Dokument').check()
       await page.getByLabel('Datei wählen').setInputFiles(datei)
-      await expect(page.getByText('Eine Datei mit dieser Grösse haben Sie uns schon geschickt.')).toBeVisible()
+      await expect(page.getByText('Diese Datei haben Sie uns wohl schon geschickt.')).toBeVisible()
       // Der Dank von vorhin steht nicht mehr neben der neuen Meldung.
       await expect(page.locator('#u-dank')).toHaveCount(0)
       expect((await zustand()).zaehler.uploads).toBe(vorher)

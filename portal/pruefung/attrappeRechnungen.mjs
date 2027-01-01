@@ -8,7 +8,25 @@ const RECHNUNG_3 = '88888888-8888-4888-8888-888888888883'
 
 /** Was die Kundensicht zeigt, sobald das Projekt läuft: drei Raten (bezahlt, offen, folgt) und eine Service-Rechnung. */
 export function rechnungenSicht(welt) {
-  if (!welt.projekt) return { zahlungen: [], rechnungen: [] }
+  if (!welt.projekt && !welt.plan) return { zahlungen: [], rechnungen: [] }
+  // Vor dem Projekt: der Zahlungsplan des Vertrags, noch nichts verrechnet.
+  if (!welt.projekt)
+    return {
+      zahlungen: [
+        {
+          projekt_id: 'v1',
+          titel: 'Solaranlage mit Speicher',
+          summe_rappen: 3845000,
+          bezahlt_rappen: 0,
+          raten: [
+            { text: '40 % bei Vertragsunterzeichnung', betrag_rappen: 1538000, stand: 'folgt' },
+            { text: '30 % vor Beginn der Arbeiten', betrag_rappen: 1153500, stand: 'folgt' },
+            { text: '30 % nach Inbetriebnahme', betrag_rappen: 1153500, stand: 'folgt' },
+          ],
+        },
+      ],
+      rechnungen: [],
+    }
   const fr = welt.sprache === 'fr'
   const fertig = welt.projekt === 'fertig'
   const r1 = {

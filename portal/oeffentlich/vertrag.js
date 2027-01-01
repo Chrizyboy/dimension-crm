@@ -4,9 +4,9 @@
 // nur, was die Datenbank sagt, und sperrt jeden Knopf, solange seine Anfrage läuft.
 
 import { ruf } from './api.js'
-import { h, karte, marke, tagKurz, zeichen } from './bausteine.js'
+import { chf, h, karte, marke, tagKurz, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
-import { rueckmeldung } from './start.js'
+import { ersteRate, rueckmeldung } from './start.js'
 import { oeffneDokument } from './unterlagen.js'
 import { istUnterschrift, unterschriftBild, unterschriftFeld } from './unterschriftFeld.js'
 
@@ -18,7 +18,46 @@ const lage = {
   striche: [],
   gesendet: null,
   meldung: '',
+  // Wo die Meldung hingehört: beim Anfordern ('anfordern'), beim Code ('code') oder zuoberst ('').
+  ort: '',
+  // Hat die Person «Neu unterschreiben» gewählt, holt die Seite den alten Code nicht wieder hervor.
+  verworfen: false,
+  // Wurde nach dem Neuladen schon einmal zum Code gerollt?
+  gezeigt: false,
   fertig: '',
+}
+
+/**
+ * Was die Person unterschreibt, in drei Zeilen: Werklohn, ihre Auswahl und die Raten. Die Zahlen kommen aus dem
+ * Zahlungsplan des Vertrags (oder aus der Auswahl in der Offerte); massgebend bleibt der Werkvertrag selbst.
+ */
+function ueberblick(ctx, d, ausWahl) {
+  const t = ctx.t.vertrag
+  // Der Vertrag gehört zu genau einem Vorhaben an diesem Gebäude; sonst zeigt die Seite lieber nichts als das Falsche.
+  const vorhaben = (ctx.sicht.vorgaenge ?? []).filter((v) => v.werkvertrag_id && v.objekt_id === d.objekt_id)
+  const plan = vorhaben.length === 1 ? (ctx.sicht.zahlungen ?? []).find((z) => z.projekt_id === vorhaben[0].id) : null
+  const summe = ausWahl?.vertrag?.summe_inkl_rappen ?? plan?.summe_rappen
+  if (!summe) return null
+  const gewaehlt = ausWahl
+    ? (ausWahl.optionen ?? []).filter((o) => (ausWahl.vertrag.auswahl ?? []).includes(o.k)).map((o) => o.name)
+    : []
+  const zeile = (name, wert) => h('div', null, h('dt', null, name), h('dd', null, wert))
+  return h(
+    'dl',
+    { klasse: 'ueberblick' },
+    zeile(t.werklohn, chf(summe)),
+    gewaehlt.length ? zeile(t.gewaehlt, gewaehlt.join(', ')) : null,
+    plan?.raten?.length
+      ? zeile(
+          t.raten,
+          h(
+            'ul',
+            null,
+            plan.raten.map((r) => h('li', null, h('strong', null, chf(r.betrag_rappen)), ` · ${r.text ?? ''}`)),
+          ),
+        )
+      : null,
+  )
 }
 
 /** Liste der Personen, die unterschreiben müssen, mit ihrem Stand. */
@@ -59,6 +98,7 @@ function weiter(ctx) {
     t.weiterTitel,
     { klasse: 'karte weiter' },
     h('p', null, v?.satz ?? t.weiterText),
+    v ? ersteRate(ctx, v.id) : null,
     v ? rueckmeldung(ctx.t.start, v.rueckmeldung, ctx.sprache) : null,
     h(
       'div',
@@ -105,21 +145,50 @@ export function zeigeVertrag(ctx, id) {
       striche: [],
       gesendet: null,
       meldung: '',
+      ort: '',
+      verworfen: false,
+      gezeigt: false,
       fertig: '',
     })
 
   const u = d.unterschrift
+  // Ist noch ein gültiger Code unterwegs (Seite neu geladen, zur SMS gewechselt, anderes Gerät), geht es beim Code
+  // weiter: mit den Erklärungen und der Unterschrift, für die er angefordert wurde.
+  const unterwegs = u?.kann ? u.code : null
+  if (unterwegs?.offen_bis && !lage.gesendet && !lage.fertig && !lage.verworfen) {
+    const rest = Math.ceil((new Date(unterwegs.offen_bis).getTime() - Date.now()) / 60000)
+    if (rest > 0)
+      Object.assign(lage, {
+        zustimmung: true,
+        berechtigung: true,
+        striche: unterwegs.zeichnung?.striche ?? lage.striche,
+        gesendet: { kanal: unterwegs.kanal, an: unterwegs.an, gueltig_min: rest, wieder: true },
+      })
+  }
   // Der Vertrag aus der Auswahl in der Offerte: Dazu weiss die Sicht, wer für uns unterschreibt.
   const ausWahl = (ctx.sicht.wahl ?? []).find((x) => x.vertrag?.fassung_id === d.id)
   const wahl = ausWahl?.vertrag.moeglich ? ausWahl : null
   const kiste = h('div', { klasse: 'stapel' })
   const titel = h('h1', { klasse: 'seitentitel' }, t.titel)
-  const meldung = () =>
-    lage.meldung
-      ? h('p', { klasse: 'notiz ernst', role: 'alert' }, zeichen('warnung'), h('span', null, lage.meldung))
+  /** Die Meldung steht dort, wo die Person gerade hinschaut: beim Knopf, den sie gedrückt hat. */
+  const meldung = (ort) =>
+    lage.meldung && lage.ort === ort
+      ? h(
+          'p',
+          { klasse: 'notiz ernst', role: 'alert', id: `f-meldung-${ort || 'oben'}`, tabindex: '-1' },
+          zeichen('warnung'),
+          h('span', null, lage.meldung),
+        )
       : null
 
   /** Sperrt den Knopf, solange die Anfrage läuft: ein Doppelklick löst genau eine Anfrage aus. */
+  /** Bringt das Feld (mit der Meldung darunter) ins Bild und setzt den Fokus hinein. */
+  const zeige = (ziel) => {
+    if (!ziel) return
+    ziel.focus?.({ preventScroll: true })
+    ziel.closest('form, section')?.scrollIntoView?.({ block: 'center', behavior: 'auto' })
+  }
+
   const waehrend = async (knopf, arbeit) => {
     if (knopf.disabled) return
     knopf.disabled = true
@@ -145,6 +214,7 @@ export function zeigeVertrag(ctx, id) {
       null,
       h('p', null, t.lesen),
       h('p', { klasse: 'leise' }, d.titel ?? ''),
+      ueberblick(ctx, d, ausWahl),
       knopf,
       fehler,
       // Entstand der Vertrag aus der Auswahl in der Offerte, lässt sie sich bis zur Unterschrift ändern.
@@ -176,9 +246,23 @@ export function zeigeVertrag(ctx, id) {
     // Ist der Code unterwegs, steht die Unterschrift fest: Der Code gilt genau für sie. Ändern heisst neu anfordern.
     const neu = h('button', { type: 'button', klasse: 'textlink' }, t.unterschriftAendern)
     neu.addEventListener('click', () => {
-      Object.assign(lage, { striche: [], gesendet: null, meldung: '' })
+      Object.assign(lage, { striche: [], gesendet: null, meldung: '', ort: '', verworfen: true })
       zeichneKiste()
     })
+    // Vor dem Anfordern steht da, wohin der Code geht. Fehlt die Handynummer, sagt es die Seite, bevor jemand unterschreibt.
+    const wohin = lage.gesendet
+      ? null
+      : unterwegs?.an
+        ? h(
+            'p',
+            { klasse: 'leise oben' },
+            fuelle(unterwegs.kanal === 'sms' ? t.wohinSms : t.wohinMail, { an: unterwegs.an }),
+            ' ',
+            h('a', { klasse: 'textlink', href: '#hilfe' }, t.wohinFalsch),
+          )
+        : unterwegs?.kanal === 'sms'
+          ? h('p', { klasse: 'notiz gold' }, h('span', null, t.gruende.keine_nummer))
+          : null
     const unterschrift = !vonHand
       ? null
       : lage.gesendet
@@ -224,18 +308,20 @@ export function zeigeVertrag(ctx, id) {
                 ...(vonHand ? { zeichnung: { striche: lage.striche } } : {}),
               })
               if (r.status === 401) return ctx.abgelaufen()
-              if (r.status === 200) Object.assign(lage, { gesendet: r.daten, meldung: '' })
-              else lage.meldung = t.gruende[r.daten.fehler] ?? ctx.fehlerText(r)
+              if (r.status === 200) Object.assign(lage, { gesendet: r.daten, meldung: '', ort: '' })
+              else Object.assign(lage, { meldung: t.gruende[r.daten.fehler] ?? ctx.fehlerText(r), ort: 'anfordern' })
               zeichneKiste()
-              kiste.querySelector('#f-vcode, [role=alert]')?.focus?.()
+              zeige(kiste.querySelector('#f-vcode, #f-meldung-anfordern'))
             })
           },
         },
         haken('zustimmung'),
         haken('berechtigung'),
         unterschrift,
+        meldung('anfordern'),
         knopf,
       ),
+      wohin,
       h('p', { klasse: 'leise oben' }, t.papierweg),
     )
   }
@@ -247,8 +333,10 @@ export function zeigeVertrag(ctx, id) {
       id: 'f-vcode',
       autocomplete: 'one-time-code',
       inputmode: 'numeric',
-      maxlength: '6',
+      // Länger als sechs, damit ein eingefügter Code mit Leerzeichen («228 623») ganz ankommt; gekürzt wird unten.
+      maxlength: '12',
       required: true,
+      ...(lage.meldung && lage.ort === 'code' ? { 'aria-invalid': 'true', 'aria-describedby': 'f-meldung-code' } : {}),
     })
     const knopf = h('button', { klasse: 'knopf haupt voll', disabled: true }, zeichen('stift'), t.bestaetigen)
     feld.addEventListener('input', () => {
@@ -261,7 +349,16 @@ export function zeigeVertrag(ctx, id) {
       h(
         'p',
         { klasse: 'notiz gut', role: 'status' },
-        fuelle(g.kanal === 'sms' ? t.gesendetSms : t.gesendetMail, { an: g.an ?? '', min: g.gueltig_min ?? 10 }),
+        fuelle(
+          g.wieder
+            ? g.kanal === 'sms'
+              ? t.wiederSms
+              : t.wiederMail
+            : g.kanal === 'sms'
+              ? t.gesendetSms
+              : t.gesendetMail,
+          { an: g.an ?? '', min: g.gueltig_min ?? 10 },
+        ),
       ),
       h(
         'form',
@@ -278,17 +375,22 @@ export function zeigeVertrag(ctx, id) {
                   fertig: r.daten.stand === 'unterzeichnet' ? t.fertig : t.fertigTeil,
                   gesendet: null,
                   meldung: '',
+                  ort: '',
                 })
                 // Den Stand neu aus der Datenbank holen: Start und Unterlagen zeigen danach dasselbe.
                 return ctx.neuLaden()
               }
-              lage.meldung = r.status === 401 ? t.falsch : (t.gruende[r.daten.fehler] ?? ctx.fehlerText(r))
+              Object.assign(lage, {
+                meldung: r.status === 401 ? t.falsch : (t.gruende[r.daten.fehler] ?? ctx.fehlerText(r)),
+                ort: 'code',
+              })
               zeichneKiste()
-              kiste.querySelector('#f-vcode')?.focus()
+              zeige(kiste.querySelector('#f-vcode'))
             })
           },
         },
         h('div', { klasse: 'feld' }, h('label', { for: 'f-vcode' }, t.code), feld),
+        meldung('code'),
         knopf,
       ),
     )
@@ -296,7 +398,7 @@ export function zeigeVertrag(ctx, id) {
 
   const zeichneKiste = () => {
     const ich = u?.ich === 'unterzeichnet'
-    const teile = [meldung()]
+    const teile = [meldung('')]
     if (ersetzt) teile.push(h('p', { klasse: 'notiz gold', role: 'status' }, h('span', null, t.ersetzt)))
     if (lage.fertig || ich || u?.stand === 'unterzeichnet') {
       teile.push(
@@ -387,5 +489,10 @@ export function zeigeVertrag(ctx, id) {
   }
 
   zeichneKiste()
+  // Nach dem Neuladen geht es beim Code weiter: einmal dorthin rollen, sobald die Seite steht.
+  if (lage.gesendet?.wieder && !lage.gezeigt) {
+    lage.gezeigt = true
+    setTimeout(() => zeige(kiste.querySelector('#f-vcode')), 0)
+  }
   return [titel, zurueck, kiste]
 }

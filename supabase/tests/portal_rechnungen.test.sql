@@ -2,7 +2,7 @@
 -- denselben Zahlen wie die Buchhaltung, aber nie Entwürfe, Stornos, Mahnstufen oder fremde Rechnungen.
 -- Ausführen: npm run db:test
 begin;
-select plan(15);
+select plan(17);
 
 insert into public.kontakte (id, vorname, nachname, email, mandant) values
   ('00000000-0000-0000-0000-0000000094c1', 'Rita', 'Rate', 'rita@portal-rechnung.test', 'halora'),
@@ -51,6 +51,8 @@ insert into public.rechnungen (id, nummer, art, status, kontakt_id, firma_id, pr
    (select id from public.firmen where mandant = 'halora' limit 1), '00000000-0000-0000-0000-0000000094e1',
    '00000000-0000-0000-0000-0000000094f2', 'Teilzahlung', '[{"text": "Montagebeginn", "preis_rappen": 900000}]', true,
    null, null, null, null, 'halora');
+-- Im Portal steht eine Rechnung erst, wenn sie versendet ist: hier an die Buchhaltung übergeben (von dort geht sie hinaus).
+update public.rechnungen set abaninja_uuid = 'T94-9411' where id = '00000000-0000-0000-0000-000000009411';
 
 select ok((select r @> '{"stand": "offen"}' and r -> 'rechnung' @> '{"art": "anzahlung", "stand": "offen", "betrag_rappen": 1200000, "offen_rappen": 1200000, "pdf": true}'
              and (r -> 'rechnung' ->> 'faellig_am')::date = current_date + 25 and r -> 'rechnung' ->> 'nummer' = 'T94-R1'
@@ -81,6 +83,8 @@ insert into public.rechnungen (id, art, status, kontakt_id, firma_id, titel, pos
   ('00000000-0000-0000-0000-000000009415', 'frei', 'gestellt', '00000000-0000-0000-0000-0000000094c2',
    (select id from public.firmen where mandant = 'halora' limit 1), 'Fremde Rechnung', '[{"text": "Fremd", "preis_rappen": 7700}]', true,
    current_date - 1, current_date + 29, 'halora');
+update public.rechnungen set abaninja_uuid = 'T94-' || right(id::text, 4)
+ where id in ('00000000-0000-0000-0000-000000009413', '00000000-0000-0000-0000-000000009415');
 select ok((select jsonb_array_length(z -> 'rechnungen') = 1 and z -> 'rechnungen' -> 0 @> '{"art": "service", "titel": "Service Wechselrichter", "betrag_rappen": 28000, "pdf": false}'
              from pg_temp.z() z),
   'Übrige Rechnungen: nur die gestellte Service-Rechnung, ohne PDF, wenn keines abgelegt ist');
@@ -115,6 +119,16 @@ select is((select count(*)::int from intern.portal_protokoll
 update public.portal_rollen set rolle = 'technik' where zugang_id = '00000000-0000-0000-0000-000000009491';
 select ok((select z -> 'zahlungen' = '[]'::jsonb and jsonb_array_length(z -> 'rechnungen') = 1 from pg_temp.z() z),
   'Ohne Rolle mit Preisen am Gebäude: kein Zahlungsplan und keine Projekt-Rechnung, nur die eigene Service-Rechnung');
+
+-- ---------- Gestellt, aber noch nicht versendet ----------
+update public.portal_rollen set rolle = 'eigentuemer' where zugang_id = '00000000-0000-0000-0000-000000009491';
+update public.rechnungen set abaninja_uuid = null where id = '00000000-0000-0000-0000-000000009413';
+update public.rechnungen set status = 'gestellt', nummer = 'T94-R2', datum = current_date, faellig_am = current_date + 30
+ where id = '00000000-0000-0000-0000-000000009412';
+select ok((select z -> 'rechnungen' = '[]'::jsonb from pg_temp.z() z),
+  'Eine gestellte, aber nicht versendete Rechnung steht nicht im Portal');
+select ok(pg_temp.rate(1) @> '{"stand": "folgt"}' and not pg_temp.rate(1) ? 'rechnung',
+  'Ihre Rate heisst bis zum Versand «folgt», ohne Rechnung und ohne Zahlbar-bis');
 
 select * from finish();
 rollback;
