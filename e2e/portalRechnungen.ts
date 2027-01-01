@@ -45,11 +45,14 @@ export function rechnungenTests() {
 
         // Das PDF kommt über einen Link vom Server.
         // Die Rechnung öffnet in einem neuen Fenster: Das Portal bleibt offen, «Zurück» führt nie auf einen toten Link.
-        const [fenster] = await Promise.all([
+        // Geprüft wird die Anfrage nach dem PDF, nicht was das Fenster zeigt: je nach Browser zeigt es das PDF an oder
+        // lädt es herunter (so in der automatischen Prüfung), und dann lädt die Adresse im Fenster nie fertig.
+        const [fenster, datei] = await Promise.all([
           page.waitForEvent('popup'),
+          page.context().waitForEvent('request', (r) => /\/datei\/.*\.pdf/.test(r.url())),
           raten.nth(1).getByRole('button', { name: 'Rechnung öffnen' }).click(),
         ])
-        await fenster.waitForURL(/\/datei\/.*\.pdf/)
+        expect(datei.url()).toMatch(/\/datei\/.*\.pdf/)
         await fenster.close()
         await expect(page.getByRole('heading', { name: 'Zahlungen und Rechnungen' })).toBeVisible()
         expect((await zustand()).zaehler.rechnungGeoeffnet).toBe(1)

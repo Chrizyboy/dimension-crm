@@ -112,7 +112,7 @@ test.describe('Kundenportal am Handy', () => {
     await page.getByRole('link', { name: 'Start', exact: true }).click()
     await expect(page.getByText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')).toBeVisible()
     await expect(page.getByRole('link', { name: /unterschreiben/ })).toHaveCount(0)
-    await page.getByRole('link', { name: 'Unterlagen' }).click()
+    await page.getByRole('link', { name: 'Unterlagen', exact: true }).click()
     await expect(page.getByText('unterschrieben', { exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Ansehen und unterschreiben' })).toHaveCount(0)
   })
@@ -146,7 +146,7 @@ test.describe('Kundenportal am Handy', () => {
   }) => {
     await anmelden(page)
     await fetch(`${ATTRAPPE}/sperren`)
-    await page.getByRole('link', { name: 'Unterlagen' }).click()
+    await page.getByRole('link', { name: 'Unterlagen', exact: true }).click()
     await page.getByRole('button', { name: 'Öffnen' }).first().click()
     await expect(page.getByText('Bitte melden Sie sich neu an.', { exact: false })).toBeVisible()
     await expect(page.getByLabel('Ihre E-Mail-Adresse')).toBeVisible()
