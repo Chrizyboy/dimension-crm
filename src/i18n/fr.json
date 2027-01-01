@@ -3770,7 +3770,9 @@
     "ausgang_nur_an_mich": "Le résumé ne part qu’à ta propre adresse.",
     "ausgang_zeit_vorbei": "Cette heure est déjà passée. Veuillez choisir une heure future.",
     "spesen_datum_zukunft": "La date de la dépense est dans le futur.",
-    "spesen_zu_hoch": "Le montant ou les kilomètres sont irréalistes. Veuillez vérifier."
+    "spesen_zu_hoch": "Le montant ou les kilomètres sont irréalistes. Veuillez vérifier.",
+    "service_person_ohne_zugriff": "Cette personne ne peut pas ouvrir l'après-vente. Activez d’abord le domaine sous Paramètres › Personnes.",
+    "service_person_unbekannt": "Cette personne n'est plus active."
   },
   "ausgang": {
     "knopf": {
@@ -13879,7 +13881,13 @@
       "tage": "{{tage}} jours ouvrables",
       "restDanach": "ensuite {{tage}} jours de vacances restants",
       "bewilligen": "Valider",
-      "ablehnen": "Refuser"
+      "ablehnen": "Refuser",
+      "rueckfrage": {
+        "titel": "Vraiment valider ?",
+        "eigen": "C’est ta propre demande.",
+        "minus": "Le compte de vacances deviendrait négatif : ensuite {{tage}} jours de vacances.",
+        "trotzdem": "Valider quand même"
+      }
     },
     "ablehnen": {
       "titel": "Refuser la demande",

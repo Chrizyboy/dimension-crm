@@ -24,7 +24,8 @@ export function ZeitenListe({
   personId: string
   montag: string
   posten: readonly Posten[]
-  onBearbeiten: (z: Zeit) => void
+  /** Fehlt, wenn die Person fremde Zeiten nur sehen darf. */
+  onBearbeiten?: (z: Zeit) => void
 }) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
@@ -73,7 +74,7 @@ export function ZeitenListe({
               ) : fest ? (
                 <Badge ton="ok">{t('zeit.liste.geprueft')}</Badge>
               ) : null}
-              {z.stopp && !fest && z.intern && (
+              {onBearbeiten && z.stopp && !fest && z.intern && (
                 <Button
                   size="icon"
                   variant="ghost"

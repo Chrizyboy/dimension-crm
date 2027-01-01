@@ -3770,7 +3770,9 @@
     "ausgang_nur_an_mich": "Die Übersicht geht nur an deine eigene Adresse.",
     "ausgang_zeit_vorbei": "Diese Zeit ist schon vorbei. Bitte eine Zeit in der Zukunft wählen.",
     "spesen_datum_zukunft": "Das Datum der Spese liegt in der Zukunft.",
-    "spesen_zu_hoch": "Betrag oder Kilometer sind unrealistisch hoch. Bitte prüfen."
+    "spesen_zu_hoch": "Betrag oder Kilometer sind unrealistisch hoch. Bitte prüfen.",
+    "service_person_ohne_zugriff": "Diese Person kann Aftersales nicht öffnen. Zuerst den Bereich unter Einstellungen › Personen freigeben.",
+    "service_person_unbekannt": "Diese Person ist nicht mehr aktiv."
   },
   "ausgang": {
     "knopf": {
@@ -13879,7 +13881,13 @@
       "tage": "{{tage}} Arbeitstage",
       "restDanach": "danach {{tage}} Ferientage übrig",
       "bewilligen": "Bewilligen",
-      "ablehnen": "Ablehnen"
+      "ablehnen": "Ablehnen",
+      "rueckfrage": {
+        "titel": "Wirklich bewilligen?",
+        "eigen": "Das ist dein eigener Antrag.",
+        "minus": "Das Ferienkonto ginge ins Minus: danach {{tage}} Ferientage.",
+        "trotzdem": "Trotzdem bewilligen"
+      }
     },
     "ablehnen": {
       "titel": "Antrag ablehnen",

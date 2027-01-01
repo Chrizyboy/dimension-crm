@@ -35,7 +35,7 @@ export function AbwesenheitDialog({
   const arten = useAuswahl('abwesenheit')
   const { laeuft, aus } = useAktion()
   const [w, setW] = useState({
-    person_id: abwesenheit?.person_id ?? (daten.leitung ? vorgabePerson : daten.ich),
+    person_id: abwesenheit?.person_id ?? (daten.aendern ? vorgabePerson : daten.ich),
     art: abwesenheit?.art ?? 'ferien',
     von: abwesenheit?.von ?? vorgabeTag ?? '',
     bis: abwesenheit?.bis ?? vorgabeTag ?? '',
@@ -51,7 +51,7 @@ export function AbwesenheitDialog({
       ? {}
       : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
   const eigenschaften = arten.finde(w.art)?.eigenschaften ?? {}
-  const braucht = eigenschaften.bewilligung !== false && !daten.leitung
+  const braucht = eigenschaften.bewilligung !== false && !daten.aendern
   const tage = arbeitstage(
     w.von,
     w.bis,
@@ -82,7 +82,7 @@ export function AbwesenheitDialog({
         titel={t(
           abwesenheit
             ? 'zeit.abwesenheit.bearbeiten'
-            : daten.leitung
+            : daten.aendern
               ? 'zeit.abwesenheit.erfassen'
               : 'zeit.abwesenheit.beantragen',
         )}
@@ -99,7 +99,7 @@ export function AbwesenheitDialog({
         }
       >
         <div className="grid gap-4 sm:grid-cols-2">
-          {daten.leitung && (
+          {daten.aendern && (
             <Feld id="aw-person" label={t('zeit.person')} pflicht className="sm:col-span-2">
               <Auswahl
                 id="aw-person"
