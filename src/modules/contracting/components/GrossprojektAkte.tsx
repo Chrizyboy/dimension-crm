@@ -31,7 +31,7 @@ const istLink = (s: string) => /^https?:\/\//i.test(s)
 /**
  * Akte eines Grossprojekts als Seitenpanel: warum es passt (Punkte), grobe Schätzung, Gebäude, Bauherrschaft und
  * Verlauf, dazu die Recherche (Eigentümer, Ansprechperson, nächste Schritte) und wer bei uns verantwortlich ist.
- * Unten der Entscheid: Verwerfen, Beobachten oder Bewilligen (legt den Lead an; nur Andy und Vertretung).
+ * Unten der Entscheid: Nein, Später oder Übernehmen (nimmt es in Arbeit, ohne Lead; nur Andy und Vertretung).
  */
 export function GrossprojektAkte({
   id,

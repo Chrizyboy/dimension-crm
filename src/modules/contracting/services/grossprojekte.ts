@@ -131,7 +131,7 @@ export async function entscheiden(
 }
 
 /**
- * Übernommenes Grossprojekt bewusst an den Verkauf übergeben: Kunde und Lead entstehen erst jetzt (Entscheid 0080).
+ * Übernommenes Grossprojekt bewusst an den Verkauf übergeben: Kunde und Lead entstehen erst jetzt (Entscheid 0082).
  * Gibt die id des Leads zurück (ein bestehender bleibt).
  */
 export async function anVerkauf(id: string): Promise<string> {

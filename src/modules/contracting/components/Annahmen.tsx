@@ -14,6 +14,7 @@ import { EignungKarte } from './EignungKarte'
 import { SuchgebietKarte } from './SuchgebietKarte'
 import { useRegeln } from '../hooks/useGrossprojekte'
 import { speichereAnnahmen } from '../services/grossprojekte'
+import { magnetTexte } from '../lib/magnetTexte'
 import type { GrossprojektRegeln } from '../types'
 
 const FELDER = [
@@ -128,8 +129,8 @@ function AnnahmenFormular({ regeln }: { regeln: GrossprojektRegeln }) {
         <div className="flex flex-col gap-2 px-4 pb-4 text-sm">
           <p>{t('grossprojekte.annahmen.punkteText')}</p>
           <ul className="text-muted-foreground list-disc pl-5">
-            {(['groesse', 'eigenverbrauch', 'entscheid', 'anlass', 'naehe', 'aus', 'youdera'] as const).map((x) => (
-              <li key={x}>{t(`grossprojekte.annahmen.teil.${x}`)}</li>
+            {magnetTexte(regeln, t).map((x) => (
+              <li key={x}>{x}</li>
             ))}
           </ul>
           <h3 className="pt-2 font-semibold">{t('grossprojekte.annahmen.staffel')}</h3>

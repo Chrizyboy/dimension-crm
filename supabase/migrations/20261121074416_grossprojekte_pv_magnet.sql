@@ -1,4 +1,4 @@
--- Grossprojekte als Magnet für grosse PV-Aufträge (Entscheid 0080, Chris 1.1.2027: «es soll wirklich ein Magnet sein
+-- Grossprojekte als Magnet für grosse PV-Aufträge (Entscheid 0082, Chris 1.1.2027: «es soll wirklich ein Magnet sein
 -- für Grossaufträge und nicht unnütze Sachen, vor allem PV»; «stört den normalen Geschäftsablauf»).
 --
 -- Was bisher falsch lief:
@@ -27,8 +27,9 @@ alter function intern.gp_bewerten(public.grossprojekte) rename to gp_bewerten_al
 
 /**
  * Bewertung eines Grossprojekts. Mit `magnet.aktiv` nur PV: Grösse (bis 35), Eigenverbrauch (bis 25), wer entscheidet
- * (bis 20), Anlass (bis 10), Nähe (bis 10). Schätzung (kWp, Ertrag, Investition) wie bisher aus `gp_bewerten_alt`.
- * Ohne `magnet.aktiv` die bisherige Bewertung unverändert.
+ * (bis 20), Anlass (bis 10), Nähe (bis 10). Die Grösse zählt die Anlage, die sich verkaufen lässt (auf den Verbrauch
+ * ausgelegt oder, ab Dachmiete-Grösse, das ganze Dach), nicht jede Dachfläche.
+ * Schätzung (kWp, Ertrag, Investition) wie bisher aus `gp_bewerten_alt`. Ohne `magnet.aktiv` die bisherige Bewertung.
  */
 create or replace function intern.gp_bewerten(g public.grossprojekte,
   out punkte int, out details jsonb, out art text, out ausschluss text, out schaetzung jsonb)
@@ -40,9 +41,13 @@ declare
   d jsonb := '[]';
   n numeric;
   kwp numeric;
+  e jsonb;
   min_kwp numeric := coalesce((m ->> 'min_kwp')::numeric, 150);
   voll_kwp numeric := coalesce((m ->> 'voll_kwp')::numeric, 750);
   max_groesse numeric := coalesce((m ->> 'groesse_max')::numeric, 35);
+  fahrzeit_max int;
+  -- Von Hand erfasst oder von der Website: jemand hat bewusst hingeschaut, darum nie still ausschliessen.
+  bewusst boolean := g.quelle in ('hand', 'website');
   anlass text;
 begin
   select * into alt from intern.gp_bewerten_alt(g);
@@ -53,6 +58,17 @@ begin
   end if;
   schaetzung := coalesce(alt.schaetzung, '{}');
   kwp := nullif(schaetzung ->> 'kwp', '')::numeric;
+  -- Verkaufbar ist die Anlage auf den Verbrauch (Kauf oder PPA) oder, ab `dachmiete_ab_kwp`, das ganze Dach
+  -- (Dachmiete). Die grössere zählt; Karte und Annahmen zeigen dieselbe Zahl (`schaetzung.kwp_verkauf`).
+  if kwp is not null then
+    g.schaetzung := schaetzung;
+    e := intern.gp_eignung(g);
+    kwp := greatest(coalesce(nullif(e ->> 'kwp_empfohlen', '')::numeric, 0),
+                    case when kwp >= coalesce((c #>> '{eignung,dachmiete_ab_kwp}')::numeric, 300) then kwp else 0 end);
+    kwp := round(kwp);
+    schaetzung := schaetzung || jsonb_build_object('kwp_verkauf', kwp,
+      'investition_verkauf_rappen', round(kwp * coalesce(intern.gp_staffel(c #> '{annahmen,chf_pro_kwp}', kwp, 'chf'), 1200) * 100));
+  end if;
   punkte := 0;
 
   -- Grösse: ab min_kwp 40 % der Punkte, ab voll_kwp alle; darunter wenig (und Ausschluss, siehe unten).
@@ -73,9 +89,10 @@ begin
   n := coalesce((m -> 'entscheid' ->> coalesce(g.bauherr_art, 'unbekannt'))::numeric, 0);
   d := d || jsonb_build_object('was', 'entscheid', 'punkte', n, 'wert', coalesce(g.bauherr_art, 'unbekannt'));
   punkte := punkte + n;
-  -- Anlass: warum gerade jetzt (Neubau oder Umbau gemeldet, Heizungsersatz = bald mehr Strom, fossile Heizung).
+  -- Anlass: warum gerade jetzt (Bau gemeldet, Heizungsersatz = bald mehr Strom, fossile Heizung). Das Baujahr aus
+  -- dem Gebäuderegister ist kein Anlass: es ist bei fast jedem Dach alt.
   anlass := case
-    when g.quelle in ('simap', 'amtsblatt') or g.baujahr >= extract(year from current_date)::int - 1 then 'neubau'
+    when g.quelle in ('simap', 'amtsblatt') then 'neubau'
     when g.heizungsersatz then 'heizungsersatz'
     when g.heizung in ('oel', 'gas') then 'fossil' end;
   if anlass is not null then
@@ -89,14 +106,20 @@ begin
     punkte := punkte + n;
   end if;
   punkte := least(100, greatest(0, punkte))::int;
+  -- Ohne Dach kennt niemand die Grösse: nie melden, bis sie bekannt ist (die Dachsuche ergänzt sie).
+  if kwp is null then punkte := least(punkte, coalesce((c ->> 'melden_ab')::int, 55) - 1); end if;
 
+  -- Sehr grosse Anlagen lohnen auch eine längere Fahrt.
+  fahrzeit_max := case when kwp >= coalesce((m ->> 'weit_ab_kwp')::numeric, 500)
+                       then coalesce((m ->> 'fahrzeit_max_weit')::int, 90)
+                       else coalesce((c ->> 'fahrzeit_max')::int, 60) end;
   ausschluss := case
     when g.geschuetzt then 'geschuetzt'
     when g.nutzung = 'efh' then 'efh'
-    when g.fahrzeit_min > coalesce((c ->> 'fahrzeit_max')::int, 60) then 'fahrzeit'
-    when coalesce(m -> 'oeffentlich', '[]') ? coalesce(g.bauherr_art, '') then 'oeffentlich'
+    when g.fahrzeit_min > fahrzeit_max then 'fahrzeit'
+    when not bewusst and coalesce(m -> 'oeffentlich', '[]') ? coalesce(g.bauherr_art, '') then 'oeffentlich'
     when kwp is not null and kwp < min_kwp then 'zu_klein'
-    when kwp is null and g.dachflaeche_m2 is null and alt.art = 'waerme' then 'nur_waerme' end;
+    when not bewusst and kwp is null and g.dachflaeche_m2 is null and alt.art = 'waerme' then 'nur_waerme' end;
   if ausschluss is not null then punkte := 0; end if;
   art := case when kwp is not null then 'pv' end;
   details := d;
@@ -161,13 +184,17 @@ $$;
 
 -- ---------- 3. Mandat: Treffer des Zeitplans ins Mandat ihres Standorts ----------
 
-/** Ohne angemeldete Person (Zeitplan, Dachsuche) gehört ein neues Grossprojekt dem Mandat seines Standorts. */
+/**
+ * Ohne angemeldete Person (Zeitplan, Dachsuche) gehört ein neues Grossprojekt dem Mandat seines Standorts; ein Treffer
+ * aus einer Ausschreibung bleibt im Mandat der Ausschreibung.
+ */
 create or replace function intern.gp_mandat_vorgeben() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if coalesce(new.mandant, '') = '' and intern.mandant() is null then
-    new.mandant := nullif(intern.gp_cfg() -> 'mandat_je_standort' ->> coalesce(public.standort_fuer_plz(
-      nullif(substring(coalesce(new.plz, '') from '\d{4}'), '')), ''), '');
+    new.mandant := (select a.mandant from public.ausschreibungen a where a.id = new.ausschreibung_id);
+    new.mandant := coalesce(new.mandant, nullif(intern.gp_cfg() -> 'mandat_je_standort' ->> coalesce(public.standort_fuer_plz(
+      nullif(substring(coalesce(new.plz, '') from '\d{4}'), '')), ''), ''));
     if new.mandant is not null and not exists (select 1 from public.mandanten x where x.schluessel = new.mandant) then
       new.mandant := null;
     end if;
@@ -200,9 +227,6 @@ begin
       raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
     end if;
     if g.stand = 'bewilligt' then return g.verkaufschance_id; end if;
-    if nullif(trim(g.bauherr), '') is null then
-      raise exception using errcode = 'P0001', message = 'grossprojekt.bauherr_fehlt';
-    end if;
     -- Kein Lead: das Grossprojekt ist der Vorgang. Nur ein schon bestehender (Website-Anfrage derselben Firma,
     -- Lead der Ausschreibung) wird verknüpft.
     select v.id into v_lead from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is null;
@@ -221,12 +245,16 @@ begin
     perform intern.gp_vermerk(g.id, 'Später bis ' || to_char(v_datum, 'DD.MM.YYYY') || coalesce(': ' || v_grund, ''));
   elsif p_entscheid = 'verwerfen' then
     if v_grund is null then raise exception using errcode = 'P0001', message = 'grossprojekt.grund_fehlt'; end if;
-    if g.stand = 'bewilligt' then raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead'; end if;
+    if g.verkaufschance_id is not null and g.stand = 'bewilligt' then
+      raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
+    end if;
     update public.grossprojekte set stand = 'verworfen', grund = v_grund, wiedervorlage_am = null,
            entschieden_von = intern.meine_person_id(), entschieden_am = now() where id = g.id;
     perform intern.gp_vermerk(g.id, 'Nein: ' || v_grund);
   elsif p_entscheid = 'zurueck' then
-    if g.stand = 'bewilligt' then raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead'; end if;
+    if g.verkaufschance_id is not null and g.stand = 'bewilligt' then
+      raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
+    end if;
     update public.grossprojekte set stand = 'pruefen', grund = null, wiedervorlage_am = null,
            entschieden_von = null, entschieden_am = null where id = g.id;
     perform intern.gp_vermerk(g.id, 'Wieder zum Prüfen');
@@ -258,6 +286,10 @@ begin
   end if;
   select v.id into v_lead from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is null;
   if v_lead is not null then return v_lead; end if;
+  -- Ohne Firma gibt es keinen Kunden: erst den Eigentümer eintragen.
+  if nullif(trim(g.bauherr), '') is null then
+    raise exception using errcode = 'P0001', message = 'grossprojekt.bauherr_fehlt';
+  end if;
   s := g.schaetzung;
   p := coalesce(g.ansprechperson, '{}');
   perform set_config('app.mandant', g.mandant, true);
@@ -268,8 +300,9 @@ begin
                                   'email', nullif(p ->> 'email', ''), 'telefon', nullif(p ->> 'telefon', ''),
                                   'sprache', g.sprache),
     'objekt', jsonb_build_object('strasse', g.strasse, 'plz', g.plz, 'ort', g.gemeinde),
+    -- Der Lead geht an die verantwortliche Person, nicht an den Verkauf der PLZ (`intern.lead_zuteilen`).
     'lead', jsonb_build_object('quelle', 'grossprojekt', 'standort_id', g.standort_id,
-      'interesse', '["pv"]'::jsonb,
+      'tour_person_id', coalesce(g.verantwortlich_id, intern.meine_person_id()), 'interesse', '["pv"]'::jsonb,
       'notiz_intern', concat_ws(E'\n', g.nummer || ': ' || g.titel || ' (Grossprojekt, ' || g.punkte || ' Punkte)',
         case when s ? 'kwp' then 'PV ca. ' || (s ->> 'kwp') || ' kWp, ' || (s ->> 'ertrag_kwh') || ' kWh/Jahr' end,
         case when nullif(p ->> 'name', '') is not null then 'Ansprechperson: ' || concat_ws(', ', p ->> 'name', p ->> 'funktion') end,
@@ -288,8 +321,9 @@ grant execute on function public.grossprojekt_an_verkauf(uuid) to authenticated;
 -- ---------- 5. Glocke gebündelt ----------
 
 /**
- * Stündlich: Wiedervorlagen zurück, neue starke Treffer und fällige Schritte melden. Neu je Person und Lauf nur eine
- * Glocke pro Art («3 neue Grossprojekte», «2 Grossprojekte brauchen dich»), statt einer pro Grossprojekt.
+ * Stündlich: Wiedervorlagen zurück, neue starke Treffer und fällige Schritte melden. Neu je Person, Mandat und Lauf
+ * nur eine Glocke pro Art («3 neue Grossprojekte», «2 Grossprojekte brauchen dich», «Grossprojekt wieder da»), statt
+ * einer pro Grossprojekt.
  */
 create or replace function public.grossprojekte_melden() returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -311,16 +345,23 @@ begin
      where p.aktiv and p.geloescht_am is null and ('admin' = any (p.rechte) or 'admin' = any (coalesce(ro.rechte, '{}')));
   end if;
 
+  -- Wiedervorlage: zurück zum Prüfen und der Person melden, die «Später» gewählt hat (mit ihrem Grund).
   for g in select * from public.grossprojekte where stand = 'beobachten' and wiedervorlage_am <= current_date
              and geloescht_am is null loop
-    update public.grossprojekte set stand = 'pruefen', wiedervorlage_am = null, gemeldet_am = null where id = g.id;
+    update public.grossprojekte set stand = 'pruefen', wiedervorlage_am = null, gemeldet_am = now() where id = g.id;
     perform intern.gp_vermerk(g.id, 'Wiedervorlage: wieder zum Prüfen');
+    select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'wieder', 'mandant', g.mandant, 'id', g.id,
+             'de', coalesce(g.bauherr, g.titel) || coalesce(' (' || g.grund || ')', ''),
+             'fr', coalesce(g.bauherr, g.titel) || coalesce(' (' || g.grund || ')', ''))), '[]')
+      into gl from (select distinct y from unnest(case when coalesce(g.entschieden_von, g.verantwortlich_id) is not null
+                      then array[g.entschieden_von, g.verantwortlich_id] else empfaenger end) y where y is not null) d(x);
     n_wieder := n_wieder + 1;
   end loop;
 
   for g in select * from public.grossprojekte where stand = 'pruefen' and gemeldet_am is null and ausschluss is null
              and punkte >= coalesce((c ->> 'melden_ab')::int, 50) and geloescht_am is null order by punkte desc loop
-    select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'neu', 'id', g.id, 'text', coalesce(g.bauherr, g.titel))), '[]')
+    select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'neu', 'mandant', g.mandant, 'id', g.id,
+             'de', coalesce(g.bauherr, g.titel), 'fr', coalesce(g.bauherr, g.titel))), '[]')
       into gl from (select distinct y from unnest(empfaenger || g.verantwortlich_id) y where y is not null) d(x);
     update public.grossprojekte set gemeldet_am = now() where id = g.id;
     n_gemeldet := n_gemeldet + 1;
@@ -331,8 +372,9 @@ begin
              and x.stufe not in ('vertrag', 'verloren') and x.geloescht_am is null and intern.gp_automatik(x.mandant)
              and ((x.naechster_schritt_am < current_date and x.schritt_gemeldet_am is distinct from x.naechster_schritt_am)
                or (x.naechster_schritt is null and x.schritt_gemeldet_am is null and x.stufe_seit < now() - interval '1 day')) loop
-    select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'faellig', 'id', g.id,
-             'text', coalesce(g.bauherr, g.titel) || ': ' || coalesce(g.naechster_schritt, 'ohne nächsten Schritt'))), '[]')
+    select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'faellig', 'mandant', g.mandant, 'id', g.id,
+             'de', coalesce(g.bauherr, g.titel) || ': ' || coalesce(g.naechster_schritt, 'ohne nächsten Schritt'),
+             'fr', coalesce(g.bauherr, g.titel) || ' : ' || coalesce(g.naechster_schritt, 'sans prochaine étape'))), '[]')
       into gl from (select distinct y from unnest(case when cardinality(intern.gp_empfaenger(g)) > 0 then intern.gp_empfaenger(g) else empfaenger end) y
              where y is not null) d(x);
     update public.grossprojekte set schritt_gemeldet_am = coalesce(g.naechster_schritt_am, current_date) where id = g.id;
@@ -340,17 +382,22 @@ begin
   end loop;
 
   for r in select x.person, x.art, count(*)::int as n, min(x.id::text)::uuid as id,
-                  string_agg(x.text, ' · ' order by x.text) as texte
-             from jsonb_to_recordset(gl) x(person uuid, art text, id uuid, text text) group by x.person, x.art loop
+                  string_agg(x.de, ' · ' order by x.de) as de, string_agg(x.fr, ' · ' order by x.fr) as fr
+             from jsonb_to_recordset(gl) x(person uuid, art text, mandant text, id uuid, de text, fr text)
+            group by x.person, x.art, x.mandant loop
     insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel)
-    values (r.person, case r.art when 'neu' then 'info' else 'warnung' end,
-      case r.art when 'neu' then case when r.n = 1 then 'Neues Grossprojekt' else r.n || ' neue Grossprojekte' end
+    values (r.person, case r.art when 'faellig' then 'warnung' else 'info' end,
+      case r.art
+        when 'neu' then case when r.n = 1 then 'Neues Grossprojekt' else r.n || ' neue Grossprojekte' end
+        when 'wieder' then case when r.n = 1 then 'Grossprojekt wieder da' else r.n || ' Grossprojekte wieder da' end
         else case when r.n = 1 then 'Grossprojekt braucht dich' else r.n || ' Grossprojekte brauchen dich' end end,
-      case r.art when 'neu' then case when r.n = 1 then 'Nouveau grand projet' else r.n || ' nouveaux grands projets' end
+      case r.art
+        when 'neu' then case when r.n = 1 then 'Nouveau grand projet' else r.n || ' nouveaux grands projets' end
+        when 'wieder' then case when r.n = 1 then 'Grand projet de retour' else r.n || ' grands projets de retour' end
         else case when r.n = 1 then 'Un grand projet t’attend' else r.n || ' grands projets t’attendent' end end,
-      left(r.texte, 300), left(r.texte, 300),
+      left(r.de, 300), left(r.fr, 300),
       case when r.n = 1 then '/contracting?projekt=' || r.id
-           when r.art = 'neu' then '/contracting' else '/contracting?ansicht=pipeline' end);
+           when r.art = 'faellig' then '/contracting?ansicht=pipeline' else '/contracting' end);
   end loop;
   return jsonb_build_object('wieder', n_wieder, 'gemeldet', n_gemeldet, 'faellig', n_faellig);
 end
@@ -360,7 +407,7 @@ $$;
 
 /**
  * Wie bisher (Schritt 1), dazu: Ist das Grossprojekt derselben Firma schon in Arbeit und hat keinen Lead, entsteht
- * auch jetzt keiner. Die Anfrage kommt in den Verlauf, die Person zu den Kontakten, der nächste Schritt heißt
+ * auch jetzt keiner. Die Anfrage kommt in den Verlauf, die Person zu den Kontakten, der nächste Schritt heisst
  * «Anfrage beantworten» (heute) und die verantwortliche Person bekommt die Glocke.
  */
 create or replace function intern.lead_aus_website_vorgang(p jsonb) returns jsonb
@@ -373,9 +420,9 @@ declare
   v_gp public.grossprojekte;
   v_kennung text := nullif(p ->> 'kennung', '');
 begin
-  if intern.gp_automatik(intern.mandant()) then
-    select * into v_gp from public.grossprojekte where id = intern.gp_fuer_anfrage(p);
-  end if;
+  -- Für alle Mandate: ein übernommenes Grossprojekt hat keinen Lead mehr, eine Anfrage derselben Firma darf keinen
+  -- zweiten Vorgang öffnen.
+  select * into v_gp from public.grossprojekte where id = intern.gp_fuer_anfrage(p);
   if v_gp.id is not null and v_kennung is not null then
     select v.id, v.kontakt_id into v_lead, v_kontakt from public.verkaufschancen v
      where v.id = v_gp.verkaufschance_id and v.geloescht_am is null;
@@ -428,7 +475,82 @@ end
 $$;
 revoke execute on function intern.lead_aus_website_vorgang(jsonb) from public, anon, authenticated;
 
+-- ---------- 5c. Lead aus einem Grossprojekt: keine 24-h-Uhr, in allen Mandaten ----------
+-- Den Lead legt «An Verkauf übergeben» bewusst an, die verantwortliche Person arbeitet ihn mit dem nächsten Schritt im
+-- Grossprojekt. Bisher galt das nur für Halora; jetzt hat kein Mandat mehr einen Lead ohne Übergabe.
+create or replace function intern.signal_verkaufschance() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.geloescht_am is not null or intern.automation_import(new.alt_id) then return new; end if;
+  if tg_op = 'INSERT' and new.quelle is distinct from 'grossprojekt' then
+    perform intern.automation_signal('lead.neu', 'verkaufschancen', new.id, new.id::text);
+  end if;
+  if new.stufe = 'termin_vereinbart' and new.termin_am > now()
+     and (tg_op = 'INSERT' or old.termin_am is distinct from new.termin_am or old.stufe is distinct from new.stufe) then
+    perform intern.automation_signal('lead.termin_vereinbart', 'verkaufschancen', new.id,
+                                     new.id || ':' || to_char(new.termin_am at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI'),
+                                     jsonb_build_object('termin_am', new.termin_am));
+  end if;
+  return new;
+end
+$$;
+
+-- Auch die Glocken «Jetzt anrufen» (15 Min.) und «Lead ohne Anruf» (2 Std.) gelten für eigene Funde nicht.
+create or replace function public.leads_erstkontakt_melden() returns integer
+language plpgsql security definer set search_path = '' as $$
+declare
+  cfg jsonb := coalesce((select wert from public.einstellungen where schluessel = 'verkauf'), '{}');
+  ab timestamptz := coalesce((cfg ->> 'aktiv_seit')::timestamptz, now());
+  m_erinnern int := coalesce((cfg ->> 'erstkontakt_minuten')::int, 15);
+  m_eskalieren int := coalesce((cfg ->> 'eskalation_minuten')::int, 120);
+  r record;
+  min int;
+  n int := 0;
+  chefs uuid[];
+begin
+  select coalesce(array_agg(distinct x), '{}') into chefs
+    from (select intern.pe_person(k) as x from jsonb_array_elements_text(coalesce(cfg -> 'eskalation_an', '[]')) k) e
+   where x is not null;
+
+  for r in
+    select v.id, v.nummer, v.tour_person_id, v.erstellt_am, v.erinnert_am, v.eskaliert_am, intern.kontaktname(k) as name,
+           coalesce(o.ort, '') as ort
+      from public.verkaufschancen v
+      join public.kontakte k on k.id = v.kontakt_id
+      left join public.objekte o on o.id = v.objekt_id
+     where v.geloescht_am is null and v.stufe = 'neu' and v.erstkontakt_am is null
+       and v.erstellt_am >= ab and (v.alt_id is null or v.alt_id like 'messe:%')
+       and (v.erinnert_am is null or v.eskaliert_am is null)
+       and v.quelle is distinct from 'grossprojekt'
+  loop
+    min := intern.pe_arbeitsminuten(r.erstellt_am, now(), cfg);
+    if min >= m_erinnern and r.erinnert_am is null then
+      insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel, popup)
+      select p, 'warnung', 'Jetzt anrufen: ' || r.name, 'Appeler maintenant : ' || r.name,
+             concat_ws(' · ', nullif(r.ort, ''), 'seit ' || min || ' Min. ohne Kontakt'),
+             concat_ws(' · ', nullif(r.ort, ''), 'sans contact depuis ' || min || ' min'),
+             '/sales?lead=' || r.id, true
+        from unnest(case when r.tour_person_id is not null then array[r.tour_person_id] else chefs end) p;
+      update public.verkaufschancen set erinnert_am = now() where id = r.id;
+      n := n + 1;
+    end if;
+    if min >= m_eskalieren and r.eskaliert_am is null then
+      insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel, popup)
+      select p, 'kritisch', 'Lead ohne Anruf: ' || r.name, 'Lead sans appel : ' || r.name,
+             concat_ws(' · ', r.nummer, nullif(r.ort, ''), 'seit ' || min || ' Min. in der Arbeitszeit'),
+             concat_ws(' · ', r.nummer, nullif(r.ort, ''), 'depuis ' || min || ' min (heures ouvrables)'),
+             '/sales?lead=' || r.id, true
+        from unnest(chefs) p;
+      update public.verkaufschancen set eskaliert_am = now() where id = r.id;
+      n := n + 1;
+    end if;
+  end loop;
+  return n;
+end
+$$;
+
 -- ---------- 6. Einstellungen (zuletzt: das Speichern bewertet alle offenen neu) ----------
+-- Überschreibt bewusst `suche.min_dach_m2`, `ab_punkte`, `min_grundflaeche_m2`, `klassen` und `melden_ab` (Entscheid 0082).
 
 update public.einstellungen
    set wert = jsonb_set(jsonb_set(jsonb_set(wert || $json${
@@ -443,21 +565,25 @@ update public.einstellungen
                      "pensionskasse": 8, "unbekannt": 8, "kirche": 3, "gemeinde": 0, "kanton": 0},
        "oeffentlich": ["gemeinde", "kanton"],
        "anlass": {"neubau": 10, "heizungsersatz": 6, "fossil": 4},
-       "naehe": [{"bis": 30, "punkte": 10}, {"bis": 45, "punkte": 7}, {"bis": 60, "punkte": 3}]
+       "naehe": [{"bis": 30, "punkte": 10}, {"bis": 45, "punkte": 7}, {"bis": 60, "punkte": 3}],
+       "weit_ab_kwp": 500,
+       "fahrzeit_max_weit": 90
      },
      "mandat_je_standort": {"muri": "halora", "bulle": "dimension"},
      "melden_ab": 55
    }$json$::jsonb,
-   '{suche,min_dach_m2}', '800'), '{suche,ab_punkte}', '45'), '{suche,min_grundflaeche_m2}', '800')
+   '{suche,min_dach_m2}', '850'), '{suche,ab_punkte}', '45'), '{suche,min_grundflaeche_m2}', '800')
  where schluessel = 'grossprojekte';
 
 -- Dachsuche nach Gebäuden, die Firmen gehören und viel Strom brauchen: Industrie, Lager, Handel, Landwirtschaft, Büro,
--- Spital, Heim. Schulhäuser und Sporthallen (fast immer öffentlich) nicht mehr.
-update public.einstellungen set wert = jsonb_set(wert, '{suche,klassen}', '[1251, 1252, 1230, 1271, 1220, 1264, 1130]')
+-- Spital, Heim, Hotel, Parkhaus. Schulhäuser und Sporthallen (fast immer öffentlich) nicht mehr.
+update public.einstellungen set wert = jsonb_set(wert, '{suche,klassen}', '[1251, 1252, 1230, 1271, 1220, 1264, 1130, 1211, 1242]')
  where schluessel = 'grossprojekte';
 
 -- Der Vorrat der Dachsuche war nach den alten Punkten geordnet: neu bewerten, damit montags die besten PV-Dächer kommen.
-update intern.gp_suchvorrat v set punkte = case when b.ausschluss is null then b.punkte else 0 end
+-- Ausgeschlossene (zu klein, öffentlich …) kommen nie mehr in die Liste: als erledigt markieren.
+update intern.gp_suchvorrat v set punkte = case when b.ausschluss is null then b.punkte else 0 end,
+       freigegeben_am = case when b.ausschluss is not null then now() end
   from intern.gp_suchvorrat x
   cross join lateral intern.gp_vorbereitet(jsonb_populate_record(null::public.grossprojekte,
     x.daten - 'id' - 'nummer' - 'stand' - 'punkte' - 'eignung'), true) b

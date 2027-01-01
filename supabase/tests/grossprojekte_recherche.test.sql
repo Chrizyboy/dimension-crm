@@ -14,18 +14,18 @@ update public.einstellungen set wert = jsonb_set(wert, '{suche,pro_woche}', '2')
 update public.grossprojekte set erstellt_am = now() - interval '30 days' where erstellt_am > now() - interval '8 days';
 
 -- Vorrat
-select ok(public.grossprojekt_in_vorrat('{"egid": "8r0001", "strasse": "Weg 1", "plz": "5630", "gemeinde": "Muri (AG)",
+select ok(public.grossprojekt_in_vorrat('{"egid": "8r0001", "strasse": "Weg 1", "plz": "1630", "gemeinde": "Bulle",
   "lage_e": 2669000, "lage_n": 1236000, "nutzung": "industrie", "dachflaeche_m2": 1600, "heizung": "oel"}', 'Test 1'),
   'guter Treffer kommt in den Vorrat');
-select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0001", "plz": "5630", "nutzung": "industrie", "dachflaeche_m2": 1600}'),
+select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0001", "plz": "1630", "nutzung": "industrie", "dachflaeche_m2": 1600}'),
   'gleiches Gebäude nicht zweimal');
-select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0009", "plz": "5630", "lage_e": 2669010, "lage_n": 1236010,
+select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0009", "plz": "1630", "lage_e": 2669010, "lage_n": 1236010,
   "nutzung": "industrie", "dachflaeche_m2": 1600}'), 'gleicher Ort nicht zweimal');
-select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0002", "plz": "5630", "nutzung": "verwaltung", "dachflaeche_m2": 520,
+select ok(not public.grossprojekt_in_vorrat('{"egid": "8r0002", "plz": "1630", "nutzung": "verwaltung", "dachflaeche_m2": 520,
   "heizung": "waermepumpe"}'), 'zu wenig Punkte: nicht in den Vorrat');
-select public.grossprojekt_in_vorrat('{"egid": "8r0003", "strasse": "Weg 3", "plz": "5630", "lage_e": 2671000, "lage_n": 1238000,
-  "nutzung": "gewerbe", "dachflaeche_m2": 900, "heizung": "gas"}');
-select public.grossprojekt_in_vorrat('{"egid": "8r0004", "strasse": "Weg 4", "plz": "5630", "lage_e": 2672000, "lage_n": 1239000,
+select public.grossprojekt_in_vorrat('{"egid": "8r0003", "strasse": "Weg 3", "plz": "1630", "lage_e": 2671000, "lage_n": 1238000,
+  "nutzung": "verwaltung", "dachflaeche_m2": 2000, "heizung": "gas"}');
+select public.grossprojekt_in_vorrat('{"egid": "8r0004", "strasse": "Weg 4", "plz": "1630", "lage_e": 2672000, "lage_n": 1239000,
   "nutzung": "spital", "dachflaeche_m2": 2500, "heizung": "oel"}');
 select is((select count(*)::int from public.grossprojekte where egid like '8r%'), 0, 'im Vorrat, aber noch nicht in der Liste');
 

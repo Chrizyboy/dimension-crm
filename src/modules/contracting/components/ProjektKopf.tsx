@@ -9,7 +9,9 @@ import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
+import { useDarfUebernehmen } from '../hooks/useGrossprojekte'
 import { adresse, leistungMitHerkunft } from '../lib/anzeige'
 import { heuteIso, kwpVon } from '../lib/pipeline'
 import { anVerkauf, stufeSetzen } from '../services/grossprojekte'
@@ -104,13 +106,56 @@ function StufeDialog({
 }
 
 /**
+ * Fragt vor «An Verkauf übergeben» nach: Kunde und Lead entstehen, das Grossprojekt erscheint im Tagesgeschäft.
+ */
+function AnVerkaufDialog({ g, onSchliessen }: { g: Grossprojekt; onSchliessen: () => void }) {
+  const { t } = useTranslation()
+  const { laeuft, aus } = useAktion()
+  async function ok() {
+    const fertig = await aus(() => anVerkauf(g.id), {
+      de: 'An den Verkauf übergeben: Lead angelegt',
+      fr: 'Transmis à la vente : lead créé',
+    })
+    if (fertig) onSchliessen()
+  }
+  return (
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (!o) onSchliessen()
+      }}
+    >
+      <DialogInhalt
+        titel={t('grossprojekte.akte.anVerkaufTitel', { name: g.bauherr ?? g.titel })}
+        beschreibung={t('grossprojekte.akte.anVerkaufHinweis')}
+        fuss={
+          <>
+            <Button variant="ghost" onClick={onSchliessen}>
+              {t('allgemein.abbrechen')}
+            </Button>
+            <Button laedt={laeuft} onClick={() => void ok()}>
+              <Send />
+              {t('grossprojekte.akte.anVerkauf')}
+            </Button>
+          </>
+        }
+      />
+    </Dialog>
+  )
+}
+
+/**
  * Kopf der Projekt-Akte: zurück, Name, Adresse, Marken, Knöpfe (nächste Stufe, verloren, Lead) und darunter die
  * Leiste der Stufen. Ein Klick auf eine Stufe setzt sie (zurück geht auch, z. B. nach einem Fehlklick).
  */
 export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () => void }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
-  const [frage, setFrage] = useState<'verloren' | 'vertrag' | null>(null)
+  const [frage, setFrage] = useState<'verloren' | 'vertrag' | 'verkauf' | null>(null)
+  const ich = useAnmeldung((z) => z.ich)
+  const darf = useDarfUebernehmen()
+  // Übergeben darf, wer übernehmen darf, und die verantwortliche Person (wie `grossprojekt_an_verkauf`).
+  const darfUebergeben = g.stand === 'bewilligt' && (darf || (!!ich?.id && g.verantwortlich_id === ich.id))
   const index = g.stufe ? STUFEN.indexOf(g.stufe as (typeof STUFEN)[number]) : -1
   const naechste = index >= 0 && index < STUFEN.length - 1 ? STUFEN[index + 1] : undefined
   const setze = (s: (typeof STUFEN)[number]) => {
@@ -161,17 +206,13 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
               {t('grossprojekte.akte.zumLead')}
             </a>
           ) : (
-            g.stufe !== 'verloren' && (
-              // Erst hier kommt das Grossprojekt ins Tagesgeschäft: Kunde und Lead entstehen bewusst (Entscheid 0080).
+            g.stufe !== 'verloren' &&
+            darfUebergeben && (
+              // Erst hier kommt das Grossprojekt ins Tagesgeschäft: Kunde und Lead entstehen bewusst (Entscheid 0082).
               <Button
                 variant="secondary"
-                laedt={laeuft}
-                title={t('grossprojekte.akte.anVerkaufHinweis')}
                 onClick={() => {
-                  void aus(() => anVerkauf(g.id), {
-                    de: 'An den Verkauf übergeben: Lead angelegt',
-                    fr: 'Transmis à la vente : lead créé',
-                  })
+                  setFrage('verkauf')
                 }}
               >
                 <Send />
@@ -246,7 +287,15 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
           </li>
         ))}
       </ol>
-      {frage && (
+      {frage === 'verkauf' && (
+        <AnVerkaufDialog
+          g={g}
+          onSchliessen={() => {
+            setFrage(null)
+          }}
+        />
+      )}
+      {(frage === 'verloren' || frage === 'vertrag') && (
         <StufeDialog
           g={g}
           art={frage}

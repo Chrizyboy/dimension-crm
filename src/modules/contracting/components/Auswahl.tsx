@@ -8,13 +8,11 @@ import { Button } from '@/components/ui/button'
 import { Karte } from '@/components/ui/karte'
 import { Kbd } from '@/components/ui/diverses'
 import { useTaste } from '@/hooks/useTaste'
-import { hatRecht } from '@/lib/rechte'
 import { cn } from '@/lib/utils'
-import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
-import { useGrossprojekte, useRegeln, useSucheStand } from '../hooks/useGrossprojekte'
-import { investition, name, zahl } from '../lib/anzeige'
-import { fehlt, magnetGruende, summe } from '../lib/magnet'
+import { useDarfUebernehmen, useGrossprojekte, useRegeln, useSucheStand } from '../hooks/useGrossprojekte'
+import { name, zahl } from '../lib/anzeige'
+import { auftragPv, fehlt, kwpVerkauf, magnetGruende, magnetMax, summe } from '../lib/magnet'
 import { inArbeit, kwpVon } from '../lib/pipeline'
 import { entscheiden, rechercheUebernehmen } from '../services/grossprojekte'
 import type { Grossprojekt } from '../types'
@@ -30,7 +28,7 @@ function montag(): string {
 }
 
 /**
- * Eine Karte der Wochenliste (PV-Magnet, Entscheid 0080): oben der mögliche Auftrag (CHF und kWp), dann in Worten,
+ * Eine Karte der Wochenliste (PV-Magnet, Entscheid 0082): oben der mögliche Auftrag (CHF und kWp), dann in Worten,
  * warum er sich lohnt, wer entscheidet und wen man anruft. Fehlt Eigentümer oder Person, steht es rot da.
  */
 function AuswahlKarte({
@@ -50,8 +48,10 @@ function AuswahlKarte({
   const r = g.recherche
   const eigentuemer = g.bauherr ?? r?.eigentuemer?.name
   const person = g.ansprechperson ?? r?.ansprechpersonen?.[0]
-  const inv = investition(g)
-  const gruende = magnetGruende(g)
+  const regeln = useRegeln().data
+  const inv = auftragPv(g)
+  const kwp = kwpVerkauf(g)
+  const gruende = magnetGruende(g, 3, magnetMax(regeln))
   const luecken = fehlt(g)
   // Warum dieses Gebäude: aus dem Verkaufsblatt der Recherche, sonst die Zusammenfassung.
   const warum = r?.verkauf?.warum ?? r?.zusammenfassung
@@ -67,9 +67,7 @@ function AuswahlKarte({
               {t('grossprojekte.auswahl.auftrag', { chf: zahl(inv / 100) })}
             </span>
           )}
-          {g.schaetzung.kwp ? (
-            <span className="zahlen text-muted-foreground text-sm">{zahl(g.schaetzung.kwp)} kWp</span>
-          ) : null}
+          {kwp > 0 && <span className="zahlen text-muted-foreground text-sm">{zahl(kwp)} kWp</span>}
           <PunkteMarke g={g} t={t} />
           <EignungMarken g={g} />
         </div>
@@ -105,7 +103,7 @@ function AuswahlKarte({
         )}
         <p className="text-sm">
           <b>{t('grossprojekte.auswahl.entscheidet')}:</b>{' '}
-          {eigentuemer ?? <span className="text-kritisch">{t('grossprojekte.auswahl.unbekannt')}</span>}
+          {eigentuemer ?? <span className="text-bad">{t('grossprojekte.auswahl.unbekannt')}</span>}
           {r?.eigentuemer?.sicherheit && !g.bauherr
             ? ` (${t(`grossprojekte.recherche.sicherheit.${r.eigentuemer.sicherheit}`)})`
             : ''}
@@ -114,7 +112,7 @@ function AuswahlKarte({
           {person ? (
             [person.name, person.funktion, person.telefon].filter(Boolean).join(', ')
           ) : (
-            <span className="text-kritisch">{t('grossprojekte.auswahl.unbekannt')}</span>
+            <span className="text-bad">{t('grossprojekte.auswahl.unbekannt')}</span>
           )}
         </p>
         {luecken.length > 0 && (
@@ -175,20 +173,16 @@ function grundWert(was: string, wert: string | number | null, t: TFunction): str
 /**
  * «Diese Woche»: die besten offenen Treffer als Karten mit allem, was für den Entscheid nötig ist. Mit den Tasten
  * J (übernehmen), B (später), N (nein mit Grund) und Pfeil ab/auf geht es in Sekunden. Übernehmen nimmt das Projekt
- * in Arbeit, ohne Lead: das Tagesgeschäft sieht es erst nach «An Verkauf übergeben» (Entscheid 0080).
+ * in Arbeit, ohne Lead: das Tagesgeschäft sieht es erst nach «An Verkauf übergeben» (Entscheid 0082).
  */
 export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
   const { t } = useTranslation()
-  const ich = useAnmeldung((z) => z.ich)
-  const regeln = useRegeln().data
   const daten = useGrossprojekte()
   const stand = useSucheStand().data
   const { aus } = useAktion()
   const [index, setIndex] = useState(0)
   const [frage, setFrage] = useState<{ id: string; art: 'verwerfen' | 'beobachten' } | null>(null)
-  const darf =
-    hatRecht(ich, 'admin') ||
-    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
+  const darf = useDarfUebernehmen()
   const offen = (daten.data ?? []).filter((g) => g.stand === 'pruefen' && !g.ausschluss)
   const seit = montag()
   const woche = (daten.data ?? []).filter((g) => g.entschieden_am && g.entschieden_am.slice(0, 10) >= seit)

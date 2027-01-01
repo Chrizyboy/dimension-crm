@@ -2,7 +2,9 @@ import type { TFunction } from 'i18next'
 import { useTranslation } from 'react-i18next'
 import { Angabe } from '@/components/shared/AkteAbschnitt'
 import { formatChf } from '@/lib/format'
+import { useRegeln } from '../hooks/useGrossprojekte'
 import { zahl } from '../lib/anzeige'
+import { magnetMax } from '../lib/magnet'
 import type { Grossprojekt, PunkteTeil } from '../types'
 
 /** Der Wert hinter einem Punkte-Baustein in Worten: «1'200 m²», «Gewerbe», «Öl seit 1998», «18 Min.». */
@@ -47,12 +49,13 @@ function wert(teil: PunkteTeil, t: TFunction): string {
  */
 export function PunkteAufschluesselung({ g }: { g: Grossprojekt }) {
   const { t } = useTranslation()
+  const m = magnetMax(useRegeln().data)
   const max: Record<PunkteTeil['was'], number> = {
-    groesse: 35,
-    eigenverbrauch: 25,
-    entscheid: 20,
-    anlass: 10,
-    naehe: 10,
+    groesse: m.groesse,
+    eigenverbrauch: m.eigenverbrauch,
+    entscheid: m.entscheid,
+    anlass: m.anlass,
+    naehe: m.naehe,
     dach: 30,
     nutzung: 20,
     heizung: 20,

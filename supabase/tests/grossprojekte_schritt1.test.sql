@@ -1,7 +1,7 @@
 -- Grossprojekte Schritt 1 (Entscheid 0073): nächster Schritt mit Datum bei jedem Stufenwechsel, eigener Fund ohne
 -- 24-Stunden-Uhr, Website-Anfrage gehört zum Grossprojekt derselben Firma, Frist beim Partner, überfälliger Schritt
 -- meldet sich, Dossier nur mit Einverständnis. Alles nur im Mandat der Einstellung (Halora). Seit dem PV-Magnet
--- (Entscheid 0080) legt Übernehmen in keinem Mandat einen Lead an.
+-- (Entscheid 0082) legt Übernehmen in keinem Mandat einen Lead an.
 -- Ausführen: npm run db:test
 begin;
 select plan(27);

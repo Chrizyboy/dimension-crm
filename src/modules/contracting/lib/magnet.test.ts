@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fehlt, magnetGruende, summe } from './magnet'
+import { fehlt, magnetGruende, magnetMax, summe } from './magnet'
 import type { Grossprojekt } from '../types'
 
 const details: Grossprojekt['punkte_details'] = [
@@ -42,7 +42,18 @@ describe('fehlt', () => {
 
 describe('summe', () => {
   it('zählt kWp und Investition', () => {
-    const l = [{ schaetzung: { kwp: 300, investition_rappen: 30_000_000 } }, { schaetzung: { kwp: 200 } }]
-    expect(summe(l, (g) => g.schaetzung.kwp ?? 0)).toEqual({ kwp: 500, rappen: 30_000_000 })
+    const l: { schaetzung: { kwp?: number; investition_rappen?: number; investition_verkauf_rappen?: number } }[] = [
+      { schaetzung: { kwp: 300, investition_rappen: 30_000_000 } },
+      { schaetzung: { kwp: 200, investition_rappen: 99, investition_verkauf_rappen: 20_000_000 } },
+    ]
+    expect(summe(l, (g) => g.schaetzung.kwp ?? 0)).toEqual({ kwp: 500, rappen: 50_000_000 })
+  })
+
+  it('nimmt die Höchstpunkte aus den Einstellungen', () => {
+    expect(magnetMax({ magnet: { groesse_max: 40, anlass: { neubau: 12, fossil: 3 } } })).toMatchObject({
+      groesse: 40,
+      anlass: 12,
+      naehe: 10,
+    })
   })
 })

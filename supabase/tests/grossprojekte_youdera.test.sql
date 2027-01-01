@@ -37,7 +37,7 @@ select is(public.grossprojekt_aus_suche('{"egid": "8y0002", "plz": "5630", "lage
   "nutzung": "industrie", "dachflaeche_m2": 1800, "stromertrag_kwh": 300000, "grundflaeche_m2": 3000, "pv_bestand_kw": 250}'),
   null, 'Dach mit grosser PV-Anlage: nicht in die Liste');
 select is((intern.gp_vorbereitet(jsonb_populate_record(null::public.grossprojekte, '{"plz": "5630", "bauherr_art": "immobilien",
-  "nutzung": "verwaltung", "dachflaeche_m2": 900, "stromertrag_kwh": 150000, "grundflaeche_m2": 800}'), true)).ausschluss,
+  "nutzung": "verwaltung", "dachflaeche_m2": 900, "stromertrag_kwh": 150000, "grundflaeche_m2": 800}'), true)).eignung ->> 'ausschluss',
   'kein_weg', 'vermietetes Bürohaus mit kleinem Dach: weder PPA noch Dachmiete');
 select is((intern.gp_vorbereitet(jsonb_populate_record(null::public.grossprojekte, '{"plz": "5630", "bauherr_art": "immobilien",
   "nutzung": "gewerbe", "dachflaeche_m2": 4000, "stromertrag_kwh": 700000, "grundflaeche_m2": 5000}'), true)).eignung ->> 'weg',

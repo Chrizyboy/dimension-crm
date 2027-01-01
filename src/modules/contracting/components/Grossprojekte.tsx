@@ -27,8 +27,8 @@ export interface GrossprojekteZiel {
 type Fenster = AkteAktion | 'neu' | null
 
 /**
- * Grossprojekte (Phase 8c, Neuentwurf 2.11.2026): vom Fund bis zum Vertrag. Pipeline der bewilligten Projekte nach
- * Stufe, «Neu diese Woche» zum schnellen Entscheiden, Beobachten, Alle, Annahmen. Bewilligte öffnen als ganze Seite,
+ * Grossprojekte (Phase 8c, PV-Magnet Entscheid 0082): vom Fund bis zum Vertrag. «Diese Woche» zum schnellen
+ * Entscheiden, «In Arbeit» nach Stufe, «Später», Alle, Annahmen. Übernommene öffnen als ganze Seite,
  * die übrigen als Seitenpanel (#/contracting?projekt=…). Alles bleibt im CRM: Karte auf «Mein Tag», Glocke.
  */
 export default function Grossprojekte({

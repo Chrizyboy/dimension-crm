@@ -5,16 +5,15 @@ import { Badge } from '@/components/ui/badge'
 import { Karte, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { formatDatum } from '@/lib/format'
 import { useAnmeldung } from '@/stores/anmeldung'
-import { hatRecht } from '@/lib/rechte'
-import { useAutomatik, useGrossprojekte, useRegeln } from '../hooks/useGrossprojekte'
+import { useAutomatik, useDarfUebernehmen, useGrossprojekte, useRegeln } from '../hooks/useGrossprojekte'
 import { groesse, name } from '../lib/anzeige'
 import { heuteIso, heuteZuTun } from '../lib/pipeline'
 import { PunkteMarke } from './PunkteMarke'
 
 /**
- * Grossprojekte für «Mein Tag». Stört das Tagesgeschäft nicht (Entscheid 0080): Die Karte erscheint nur, wenn diese
+ * Grossprojekte für «Mein Tag». Stört das Tagesgeschäft nicht (Entscheid 0082): Die Karte erscheint nur, wenn diese
  * Person etwas tun muss, also ein Projekt in Arbeit mit fälligem, überfälligem oder fehlendem nächstem Schritt, für das
- * sie verantwortlich ist, oder (nur wer übernehmen darf) Treffer der Wochenliste. Sonst bleibt sie ganz weg.
+ * sie verantwortlich ist, oder (nur wer übernehmen darf) starke Treffer der Wochenliste. Sonst bleibt sie ganz weg.
  */
 export default function HeuteKarte() {
   const { t } = useTranslation()
@@ -23,10 +22,10 @@ export default function HeuteKarte() {
   const automatik = useAutomatik()
   const heute = heuteIso()
   const regeln = useRegeln().data
-  const darf =
-    hatRecht(ich, 'admin') ||
-    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
-  const offen = darf ? alle.filter((g) => g.stand === 'pruefen' && !g.ausschluss) : []
+  const darf = useDarfUebernehmen()
+  // Nur starke Treffer (ab der Glocken-Schwelle): Schwache bleiben in der Wochenliste und stören hier nicht.
+  const ab = regeln?.melden_ab ?? 55
+  const offen = darf ? alle.filter((g) => g.stand === 'pruefen' && !g.ausschluss && g.punkte >= ab) : []
   const faellig = automatik
     ? heuteZuTun(
         alle.filter((g) => g.verantwortlich_id === ich?.id),

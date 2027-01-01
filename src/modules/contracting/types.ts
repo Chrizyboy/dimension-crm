@@ -115,7 +115,7 @@ export type Heizung = (typeof HEIZUNGEN)[number]
 
 /** Ein Baustein der Punkte («Warum passt es?»). */
 export interface PunkteTeil {
-  /** PV-Magnet (Entscheid 0080): groesse, eigenverbrauch, entscheid, anlass, naehe; die übrigen aus der Zeit davor. */
+  /** PV-Magnet (Entscheid 0082): groesse, eigenverbrauch, entscheid, anlass, naehe; die übrigen aus der Zeit davor. */
   was:
     | 'groesse'
     | 'eigenverbrauch'
@@ -141,6 +141,9 @@ export interface Schaetzung {
   kwp?: number
   ertrag_kwh?: number
   investition_rappen?: number
+  /** PV-Magnet: verkaufbare Anlage (auf den Verbrauch oder, ab Dachmiete-Grösse, das ganze Dach) und ihr Preis. */
+  kwp_verkauf?: number
+  investition_verkauf_rappen?: number
   preis_rp_kwh?: number
   waerme_kw?: number
   waerme_investition_rappen?: number
@@ -342,6 +345,19 @@ export interface GrossprojektRegeln {
   bewilligen_vertretung?: string[]
   melden_ab?: number
   fahrzeit_max?: number
+  /** PV-Magnet (Entscheid 0082): Höchstpunkte je Baustein und Schwellen. */
+  magnet?: {
+    aktiv?: boolean
+    min_kwp?: number
+    voll_kwp?: number
+    groesse_max?: number
+    eigenverbrauch?: Record<string, number>
+    entscheid?: Record<string, number>
+    anlass?: Record<string, number>
+    naehe?: { bis: number | null; punkte: number }[]
+    weit_ab_kwp?: number
+    fahrzeit_max_weit?: number
+  }
   punkte?: { dach?: { ab_m2?: number; voll_m2?: number }; heizung_ab_kw?: number; zu_klein_m2?: number }
   annahmen?: {
     kwp_pro_m2?: number

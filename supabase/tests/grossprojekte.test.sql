@@ -1,11 +1,11 @@
--- Prüft Phase 8c mit dem PV-Magnet (Entscheid 0080): Punkte nur für PV (Grösse, Eigenverbrauch, wer entscheidet,
+-- Prüft Phase 8c mit dem PV-Magnet (Entscheid 0082): Punkte nur für PV (Grösse, Eigenverbrauch, wer entscheidet,
 -- Anlass, Nähe) und Ausschlüsse (zu klein, öffentlich), Schätzung, Treffer aus Meldungen des Ausschreibungs-Monitors
 -- (nur grosse, nicht öffentliche Gebäude), von Hand erfassen, Gebäudedaten (von Hand Eingetragenes bleibt), Stand nur
 -- über die Abläufe, Übernehmen nur Andy/Vertretung und ohne Lead, Lead erst mit «An Verkauf übergeben», Verwerfen mit
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(40);
+select plan(46);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -66,8 +66,8 @@ with n as (insert into public.grossprojekte (titel, quell_url, plz, bauherr_art,
   ('Kleine Halle', 'x', '5630', 'gewerbe', 'gewerbe', 600) returning id) insert into t select 'klein', id from n;
 select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'klein')), '0/zu_klein',
   '600 m² (108 kWp) ist kein Grossauftrag');
-with n as (insert into public.grossprojekte (titel, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
-  ('Schulhaus', 'x', '5630', 'gemeinde', 'schule', 3000) returning id) insert into t select 'schule', id from n;
+with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
+  ('Schulhaus', 'dachsuche', 'x', '1630', 'gemeinde', 'schule', 3000) returning id) insert into t select 'schule', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'schule')), 'oeffentlich',
   'Gemeinde-Bau: läuft über Ausschreibungen, nicht hier');
 
@@ -135,6 +135,17 @@ select is((select quelle || '/' || stufe from public.verkaufschancen where id = 
   'grossprojekt/neu', 'An Verkauf übergeben: Lead mit Quelle «Grossprojekt»');
 select is((select (verkaufschance_id = (select id from t where name = 'lead'))::text from public.grossprojekte
   where id = (select id from t where name = 'hand')), 'true', 'und mit dem Grossprojekt verknüpft, zweiter Klick gibt denselben');
+select is((select (v.tour_person_id = g.verantwortlich_id)::text from public.grossprojekte g
+  join public.verkaufschancen v on v.id = g.verkaufschance_id where g.id = (select id from t where name = 'hand')), 'true',
+  'Lead geht an die verantwortliche Person, nicht an den Verkauf der PLZ');
+select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'verwerfen',
+  '{"grund": "x"}') $$, 'P0001', 'grossprojekt.schon_lead', 'mit Lead: nicht mehr verwerfen');
+select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'bewilligen');
+select throws_ok($$ select public.grossprojekt_an_verkauf((select id from t where name = 'schule')) $$,
+  'P0001', 'grossprojekt.bauherr_fehlt', 'An Verkauf braucht die Firma');
+select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'verwerfen', '{"grund": "Gemeinde"}');
+select is((select stand from public.grossprojekte where id = (select id from t where name = 'schule')), 'verworfen',
+  'übernommen ohne Lead: Nein geht noch');
 
 -- Zeitplan (ohne Login): Wiedervorlage und Glocke einmal pro Treffer
 reset role;
@@ -145,6 +156,13 @@ select is((select count(*)::int from public.benachrichtigungen
   where person_id = '00000000-0000-0000-0000-0000000008d1' and titel_de like '%rossprojekt%'), 1,
   'Andy bekommt eine Glocke für alle neuen Treffer zusammen');
 select is((public.grossprojekte_melden() ->> 'gemeldet')::int, 0, 'zweiter Lauf meldet nichts doppelt');
+select cmp_ok((select count(*)::int from public.benachrichtigungen where titel_de = 'Grossprojekt wieder da'), '>=', 1,
+  'Wiedervorlage meldet sich');
+with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung) values
+  ('Ohne Dach', 'dachsuche', 'x', '1630', 'gewerbe', 'kuehlung') returning id) insert into t select 'ohnedach', id from n;
+select cmp_ok((select punkte from public.grossprojekte where id = (select id from t where name = 'ohnedach')), '<',
+  (select (wert ->> 'melden_ab')::int from public.einstellungen where schluessel = 'grossprojekte'),
+  'ohne Dach (Grösse offen) nie über der Glocken-Schwelle');
 
 select * from finish();
 rollback;
