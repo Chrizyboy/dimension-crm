@@ -3729,6 +3729,7 @@
     "termin_link_stand": "Den Termin-Link gibt es nur für Leads ohne Termin und ohne Offerte.",
     "termin_link_keine_seite": "Für dieses Mandat gibt es noch keine Termin-Seite auf der Website.",
     "portal_aus": "Das Kundenportal ist noch nicht eingeschaltet.",
+    "protokoll_nicht_bereit": "Fürs Kundenportal geht nur das Protokoll eines abgeschlossenen IBN-Rapports, dessen Projekt ein Gebäude hat.",
     "portal_gesperrt": "Dieser Zugang ist gesperrt. Bitte zuerst wieder freigeben.",
     "portal_grund_fehlt": "Bitte einen Grund angeben.",
     "portal_kontakt_unbekannt": "Diesen Kunden gibt es nicht (mehr).",
@@ -6876,6 +6877,15 @@
       "summen": "Summe je Person",
       "leer": "Keine Zeiten in dieser Woche",
       "leerText": "Zeiten entstehen mit Start und Stopp im Rapport oder mit «Zeit erfassen»."
+    },
+    "portal": {
+      "titel": "Kundenportal",
+      "hinweis": "Der Kunde sieht das Inbetriebnahme-Protokoll im Kundenportal unter «Unterlagen», sobald du es freigibst. Es ist dasselbe PDF, das du ihm per Mail senden kannst.",
+      "freigeben": "Fürs Kundenportal freigeben",
+      "ok": "Protokoll steht im Kundenportal",
+      "freigegeben": "Im Kundenportal seit {{am}}, freigegeben von {{name}}.",
+      "zurueckziehen": "Aus dem Portal zurückziehen",
+      "zurueckgezogen": "Protokoll ist nicht mehr im Kundenportal"
     },
     "dossier": {
       "knopf": "Anlagedossier",

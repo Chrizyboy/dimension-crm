@@ -3,6 +3,11 @@
 export const ANLAGE = {
   de: {
     titel: 'Ihre Anlage',
+    protokolle: 'Inbetriebnahme',
+    protokoll: 'Inbetriebnahme-Protokoll',
+    protokollVom: 'Inbetriebnahme vom {tag}',
+    protokollHinweis: 'Das Protokoll hält fest, was wir bei der Inbetriebnahme geprüft und gemessen haben.',
+    protokollOeffnen: 'Protokoll öffnen',
     leistung: 'Anlage mit {kwp} kWp',
     inBetrieb: 'In Betrieb seit {tag}',
     garantie: 'Garantie',
@@ -38,6 +43,11 @@ export const ANLAGE = {
   },
   fr: {
     titel: 'Votre installation',
+    protokolle: 'Mise en service',
+    protokoll: 'Procès-verbal de mise en service',
+    protokollVom: 'Mise en service du {tag}',
+    protokollHinweis: 'Le procès-verbal consigne ce que nous avons contrôlé et mesuré lors de la mise en service.',
+    protokollOeffnen: 'Ouvrir le procès-verbal',
     leistung: 'Installation de {kwp} kWc',
     inBetrieb: 'En service depuis le {tag}',
     garantie: 'Garantie',

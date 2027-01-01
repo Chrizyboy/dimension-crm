@@ -1,9 +1,28 @@
 // Teil der Attrappe: die Ergänzungen vom 1.1.2027. Eigenen Upload ansehen oder zurückziehen, Foto an eine
-// Störungsmeldung hängen, Rückfrage auf eine Antwort. Gleicher Vertrag wie die Edge Function.
+// Störungsmeldung hängen, Rückfrage auf eine Antwort, Inbetriebnahme-Protokoll. Gleicher Vertrag wie die Edge Function.
 
 const PRO_ANLIEGEN = 3
+const PROTOKOLL = '99999999-9999-4999-8999-9999999999a1'
+const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 
-/** Beantwortet die vier Aktionen; `null`, wenn die Aktion nicht hierher gehört. */
+/** Das freigegebene Inbetriebnahme-Protokoll, sobald die Anlage läuft (Welt «Projekt fertig») und solange es freigegeben ist. */
+export function protokollSicht(welt) {
+  if (welt.projekt !== 'fertig' || welt.protokollWeg) return { protokolle: [] }
+  return {
+    protokolle: [
+      {
+        id: PROTOKOLL,
+        objekt_id: GEBAEUDE,
+        datum: '2027-03-24',
+        nummer: 'R0042',
+        projekt: 'H-2027-0050',
+        freigegeben_am: '2027-03-25T08:10:00Z',
+      },
+    ],
+  }
+}
+
+/** Beantwortet die Aktionen dieser Datei; `null`, wenn die Aktion nicht hierher gehört. */
 export function ergaenzungAktion(welt, a, port) {
   const upload = (id) => welt.uploads.find((x) => x.id === id && x.am && !x.weg)
   if (a.aktion === 'upload_datei') {
@@ -11,6 +30,14 @@ export function ergaenzungAktion(welt, a, port) {
     if (!u) return [404, { ok: false, fehler: 'upload' }]
     welt.zaehler.uploadGeoeffnet++
     return [200, { ok: true, titel: u.name, url: `http://127.0.0.1:${port}/datei/${u.id}.pdf` }]
+  }
+  if (a.aktion === 'protokoll_datei') {
+    if (a.id !== PROTOKOLL || !protokollSicht(welt).protokolle.length) return [404, { ok: false, fehler: 'dokument' }]
+    welt.zaehler.protokollGeoeffnet++
+    return [
+      200,
+      { ok: true, titel: 'Inbetriebnahme-Protokoll R0042', url: `http://127.0.0.1:${port}/datei/protokoll.pdf` },
+    ]
   }
   if (a.aktion === 'upload_zurueck') {
     const u = welt.uploads.find((x) => x.id === a.id && x.am)

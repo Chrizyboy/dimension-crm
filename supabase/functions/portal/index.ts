@@ -347,6 +347,14 @@ Deno.serve(async (req) => {
       })
       return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
     }
+    if (a.art === 'protokoll_datei') {
+      // Inbetriebnahme-Protokoll: das freigegebene PDF des IBN-Rapports, als Link für eine Minute.
+      const d = await dienst.rpc<{ pfad: string; titel: string | null }>('portal_protokoll_datei', {
+        p_token: a.token,
+        p_id: a.id,
+      })
+      return antwort(200, { ok: true, titel: d.titel, url: await dienst.signiert('dokumente', d.pfad, 60) })
+    }
     if (a.art === 'upload_zurueck') {
       // Zurückziehen heisst Papierkorb in Halora Work: Die Datei bleibt wiederherstellbar.
       await dienst.rpc('portal_upload_zurueckziehen', { p_token: a.token, p_id: a.id })

@@ -5,6 +5,7 @@ import { oeffneDatei } from './api.js'
 import { terminKnopf } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
 import { hochladenKarte } from './hochladen.js'
+import { protokolleKarte, protokolleVon } from './protokolle.js'
 import { zahlungenKarte } from './rechnungen.js'
 import { fuelle } from './texte.js'
 
@@ -137,12 +138,13 @@ export function zeigeUnterlagen(ctx) {
     meldung,
     spalten(
       [
-        alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
+        alle.length || protokolleVon(ctx).length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
         gruppe(t.vertraege, 'werkvertrag'),
         // In der Hauptspalte, damit eine offene Rechnung am Handy nicht ganz unten steht.
         zahlungenKarte(ctx),
         gruppe(t.offerten, 'offerte'),
         gruppe(ctx.t.anfrage.richtpreis.gruppe, 'offerte', true),
+        protokolleKarte(ctx, meldung),
         hochladenKarte(ctx),
       ],
       [

@@ -3729,6 +3729,7 @@
     "termin_link_stand": "Le lien de rendez-vous n’existe que pour les leads sans rendez-vous ni offre.",
     "termin_link_keine_seite": "Pour ce mandat, il n'y a pas encore de page de rendez-vous sur le site web.",
     "portal_aus": "Le portail client n’est pas encore activé.",
+    "protokoll_nicht_bereit": "Pour le portail client, seul le procès-verbal d’un rapport de mise en service clôturé, dont le projet a un bâtiment, est possible.",
     "portal_gesperrt": "Cet accès est bloqué. Merci de le rétablir d’abord.",
     "portal_grund_fehlt": "Merci d’indiquer un motif.",
     "portal_kontakt_unbekannt": "Ce client n’existe pas (plus).",
@@ -6876,6 +6877,15 @@
       "summen": "Total par personne",
       "leer": "Aucun temps cette semaine",
       "leerText": "Les temps se créent avec début et fin dans le rapport ou avec « Saisir un temps »."
+    },
+    "portal": {
+      "titel": "Portail client",
+      "hinweis": "Le client voit le procès-verbal de mise en service dans le portail client sous « Documents » dès que tu le valides. C’est le même PDF que celui que tu peux lui envoyer par e-mail.",
+      "freigeben": "Valider pour le portail client",
+      "ok": "Le procès-verbal est dans le portail client",
+      "freigegeben": "Dans le portail client depuis le {{am}}, validé par {{name}}.",
+      "zurueckziehen": "Retirer du portail",
+      "zurueckgezogen": "Le procès-verbal n’est plus dans le portail client"
     },
     "dossier": {
       "knopf": "Dossier d’installation",

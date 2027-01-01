@@ -9,7 +9,7 @@ import { projektAn, projektSicht } from './attrappeProjekt.mjs'
 import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
-import { anhaengeVon, ergaenzungAktion } from './attrappeErgaenzung.mjs'
+import { anhaengeVon, ergaenzungAktion, protokollSicht } from './attrappeErgaenzung.mjs'
 import {
   vertragAktion,
   vertragAn,
@@ -54,6 +54,7 @@ const anfang = () => ({
   wahl: null,
   vertrag: null,
   projekt: null,
+  protokollWeg: false,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -77,6 +78,7 @@ const anfang = () => ({
     rechnungGeoeffnet: 0,
     anfrage: 0,
     uploadGeoeffnet: 0,
+    protokollGeoeffnet: 0,
     zurueckgezogen: 0,
     anhaenge: 0,
     rueckfrage: 0,
@@ -103,6 +105,7 @@ function sicht() {
     ...terminSicht(welt),
     ...projektSicht(welt),
     ...anlageSicht(welt),
+    ...protokollSicht(welt),
     ...rechnungenSicht(welt),
     ...anfrageSicht(welt),
     // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
@@ -403,6 +406,7 @@ export function starte() {
       if (req.url === '/nur-zeichner') return ((welt.nurZeichner = true), sende(200, { ok: true }))
       if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
       if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
+      if (req.url === '/protokoll-weg') return ((welt.protokollWeg = true), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)
         return vertrag.datei

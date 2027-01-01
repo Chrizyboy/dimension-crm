@@ -4,6 +4,7 @@
 
 import { leistungKarte } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { protokollKnopf, protokolleVon } from './protokolle.js'
 import { fuelle } from './texte.js'
 
 const TON = { erledigt: 'gut', termin: 'laeuft', in_arbeit: 'laeuft', gemeldet: 'offen' }
@@ -63,6 +64,8 @@ function anlage(ctx, a, mehrere) {
   const t = ctx.t.anlage
   const haus = (ctx.sicht.gebaeude ?? []).find((g) => g.id === a.objekt_id)
   const faelle = (ctx.sicht.service ?? []).filter((f) => f.anlage_id === a.id || (!f.anlage_id && !mehrere))
+  const protokoll = protokolleVon(ctx, mehrere ? a.objekt_id : null)[0]
+  const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const kopf = h(
     'section',
     { klasse: 'karte gold' },
@@ -70,6 +73,8 @@ function anlage(ctx, a, mehrere) {
     h('h2', null, a.leistung_kwp ? fuelle(t.leistung, { kwp: String(a.leistung_kwp).replace(/\.?0+$/, '') }) : t.titel),
     a.ibn_am ? h('p', null, fuelle(t.inBetrieb, { tag: tagKurz(a.ibn_am) })) : null,
     a.garantie_bis ? h('p', null, garantieMarke(t, a.garantie_bis, a.garantie_laeuft, true)) : null,
+    // Das Inbetriebnahme-Protokoll gehört zur Anlage: hier öffnen, ohne unter «Unterlagen» zu suchen.
+    ...(protokoll ? [h('p', null, protokollKnopf(ctx, protokoll, meldung, t.protokollOeffnen)), meldung] : []),
   )
   const teile = (a.komponenten ?? []).length
     ? karte(

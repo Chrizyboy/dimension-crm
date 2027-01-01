@@ -29,6 +29,7 @@ export interface Zustand {
     rechnungGeoeffnet: number
     anfrage: number
     uploadGeoeffnet: number
+    protokollGeoeffnet: number
     zurueckgezogen: number
     anhaenge: number
     rueckfrage: number

@@ -2,7 +2,8 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 import { ATTRAPPE, anmelden, zustand } from './portalHilfen'
 
-// Kundenportal: eigene Uploads ansehen und zurückziehen, Foto zur Störungsmeldung, Rückfrage auf eine Antwort
+// Kundenportal: eigene Uploads ansehen und zurückziehen, Foto zur Störungsmeldung, Rückfrage auf eine Antwort,
+// Inbetriebnahme-Protokoll
 // (Chris, 1.1.2027, Entscheid 0086). Wird von portal.spec.ts aufgerufen (gleiche Attrappe, nacheinander).
 
 const PDF = { name: 'Strom 2026.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7 erfunden') }
@@ -137,6 +138,44 @@ export function ergaenzungenTests() {
       await expect(thema.getByRole('button', { name: 'Rückfrage stellen' })).toBeVisible()
     })
 
+    test('Inbetriebnahme-Protokoll: steht nach der Freigabe unter «Unterlagen» und bei der Anlage, vorher und danach nicht', async ({
+      page,
+    }) => {
+      await anmelden(page)
+      await page.goto('/#unterlagen')
+      // Vor der Inbetriebnahme gibt es kein Protokoll.
+      await expect(page.getByRole('heading', { name: 'Inbetriebnahme', exact: true })).toHaveCount(0)
+      await fetch(`${ATTRAPPE}/projekt-fertig`)
+      await page.reload()
+      const karte = page.locator('section.karte', {
+        has: page.getByRole('heading', { name: 'Inbetriebnahme', exact: true }),
+      })
+      await expect(karte.getByText('Inbetriebnahme-Protokoll R0042')).toBeVisible()
+      await expect(karte.getByText('Inbetriebnahme vom 24.03.2027')).toBeVisible()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)
+      const fenster = page.waitForEvent('popup')
+      await karte.getByRole('button', { name: 'Öffnen' }).click()
+      await (await fenster).close()
+      expect((await zustand()).zaehler.protokollGeoeffnet).toBe(1)
+      // Auch bei der Anlage, dort mit eigenem Namen.
+      await page.goto('/#anlage')
+      const zweites = page.waitForEvent('popup')
+      await page.getByRole('button', { name: 'Protokoll öffnen' }).click()
+      await (await zweites).close()
+      expect((await zustand()).zaehler.protokollGeoeffnet).toBe(2)
+      // Zieht Halora das Protokoll zurück, während die Seite offen ist, sagt der Knopf das, statt nichts zu tun.
+      await fetch(`${ATTRAPPE}/protokoll-weg`)
+      await page.getByRole('button', { name: 'Protokoll öffnen' }).click()
+      await expect(
+        page.getByText('Dieses Dokument ist nicht mehr verfügbar. Bitte laden Sie die Seite neu.'),
+      ).toBeVisible()
+      await page.reload()
+      await expect(page.getByRole('button', { name: 'Protokoll öffnen' })).toHaveCount(0)
+      await page.goto('/#unterlagen')
+      await expect(page.getByRole('heading', { name: 'Inbetriebnahme', exact: true })).toHaveCount(0)
+    })
+
     test('Französisch: Ansehen, Retirer und die question complémentaire in der Sprache der Kundin', async ({
       page,
     }) => {
@@ -160,6 +199,11 @@ export function ergaenzungenTests() {
       await page.getByRole('button', { name: 'Annuler' }).click()
       await page.goto('/#hilfe')
       await expect(page.getByRole('button', { name: 'Poser une question complémentaire' })).toBeVisible()
+      await fetch(`${ATTRAPPE}/projekt-fertig`)
+      await page.goto('/#unterlagen')
+      await page.reload()
+      await expect(page.getByText('Procès-verbal de mise en service R0042')).toBeVisible()
+      await expect(page.getByText('Mise en service du 24.03.2027')).toBeVisible()
     })
   })
 }

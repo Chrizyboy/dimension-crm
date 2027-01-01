@@ -600,6 +600,14 @@ describe('portalAnfrage: eigene Uploads, Foto zur Meldung, Rückfrage', () => {
     expect(portalAnfrage({ aktion: 'upload_datei', token: 'kurz', id })).toEqual({ art: 'fehler', fehler: 'sitzung' })
   })
 
+  it('öffnet das Inbetriebnahme-Protokoll nur mit gültiger Kennung', () => {
+    expect(portalAnfrage({ aktion: 'protokoll_datei', token, id })).toEqual({ art: 'protokoll_datei', token, id })
+    expect(portalAnfrage({ aktion: 'protokoll_datei', token, id: 'rapporte/x.pdf' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
   it('hängt ein Foto nur an eine Meldung, wenn beide Kennungen stimmen', () => {
     expect(portalAnfrage({ aktion: 'anliegen_anhang', token, anliegen: zu, upload: id })).toEqual({
       art: 'anliegen_anhang',
