@@ -104,6 +104,7 @@ Le rattraper dans l’onglet **Heures** ou le signaler au bureau ; la comptabili
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Dans la vue simple, la page d’accueil affiche la carte **Chantier & rapports** avec le bouton **Vers le chantier** : rapport, photos, signaler un problème et mise en service.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le **rapport de mise en service** clôturé comporte une nouvelle rubrique **Portail client**. Avec **Valider pour le portail client**, le client voit le procès-verbal de mise en service sous « Documents » et dans son installation. C’est le même PDF que pour l’envoi par e-mail, dans la langue du client. **Retirer du portail** l’enlève. Si le rapport est rouvert, il disparaît de lui-même et doit ensuite être validé à nouveau.
 - 01.01.2027: Pour les photos, le rapport n’accepte que des images et affiche « Photo enregistrée ». **Saisir un temps** vérifie comme la saisie du temps : pause plus courte que le temps, 14 heures au plus, pas dans le futur.
 - 01.01.2027 : le protocole de MES ne se clôture qu’une fois le montage annoncé avec **Montage terminé, prêt pour la MES**. Selon l’installation, les points de sécurité et de mesure sont obligatoires (pour le PV p. ex. mise à terre, isolement, tension à vide), les valeurs mesurées sous forme de nombre supérieur à zéro. La fenêtre indique ce qui manque ; seuls les autres points ouverts (p. ex. batterie) se confirment avec une case. Un montage du jour ouvre aussi par **Continuer le rapport** d’abord le **Contrôle de sécurité**, tant qu’il manque.

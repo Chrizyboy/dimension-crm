@@ -3915,9 +3915,12 @@
     "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
     "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern.",
     "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will.",
-    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei.",
     "offerte_verbindlich_pdf": "Für die verbindliche Offerte braucht es das Eturnity-PDF.",
     "offerte_verbindlich_betrag": "Für die verbindliche Offerte braucht es den Betrag exkl. MWST.",
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur die Freigebenden frei.",
+    "finanzen_storno_freigabe": "Eine gestellte Halora-Rechnung stornieren nur die Freigebenden.",
+    "finanzen_keine_freigebenden": "Es ist niemand eingetragen, der Halora-Rechnungen freigibt.",
+    "ausgang_platzhalter": "Im Betreff oder Text steht noch ein Platzhalter in doppelten geschweiften Klammern. Erst ausfüllen, dann freigeben.",
     "protokoll_nicht_bereit": "Fürs Kundenportal geht nur das Protokoll eines abgeschlossenen IBN-Rapports, dessen Projekt ein Gebäude hat.",
     "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar.",
     "werkvertrag_nur_zeichner": "Werkverträge senden und freigeben können nur die Personen, die für die Firma unterschreiben. Bitte frage die Freigabe an.",
@@ -5113,7 +5116,8 @@
     "status": {
       "auftrag": "Auftrag",
       "im_bau": "Im Bau",
-      "abgeschlossen": "Abgeschlossen"
+      "abgeschlossen": "Abgeschlossen",
+      "in_betrieb": "In Betrieb"
     },
     "bauStatus": {
       "ausstehend": "Termin ausstehend",
@@ -5429,7 +5433,7 @@
       "liste": "Liste",
       "filter": "Schnellfilter",
       "leer": "Nichts in dieser Phase.",
-      "standort": "Muri · Bulle",
+      "standort": "Nach Standort",
       "ohneStandort": "Ohne Standort"
     },
     "zahl": {
@@ -6902,7 +6906,7 @@
       "titel": "Rapport abschliessen",
       "text": {
         "montage": "Der Kunde bestätigt die Arbeiten und offene Nachträge mit seiner Unterschrift.",
-        "ibn": "Mit dem Abschluss gilt die Anlage als in Betrieb: Projekt abgeschlossen, Anlage im Service.",
+        "ibn": "Mit dem Abschluss gilt die Anlage als in Betrieb und kommt in den Service. Das Projekt ist abgeschlossen, sobald Fahrplan, Mängel und Raten erledigt sind.",
         "service": "Der Kunde bestätigt den Einsatz. Der Eintrag erscheint im Verlauf des Service-Falls.",
         "wartung": "Der Kunde bestätigt die Wartung. Die nächste Wartung wird danach geplant."
       },
@@ -7575,11 +7579,11 @@
     },
     "mailtext": {
       "betreff": "Rechnung {{nummer}} · {{titel}}",
-      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
+      "text": "{{anrede}}\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}. Mahnung · Rechnung {{nummer}}",
-      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den QR-Zahlteil finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
+      "mahnungText": "{{anrede}}\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den QR-Zahlteil finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Zahlungserinnerung · Rechnung {{nummer}}",
-      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit QR-Zahlteil finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
+      "erinnerungText": "{{anrede}}\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit QR-Zahlteil finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Firma",
@@ -7772,7 +7776,7 @@
     "mahnlauf": {
       "titel": "Mahnlauf vom {{datum}}",
       "text": "Jeden Montag bereitet Halora Work den Mahnlauf vor. Nichts geht hinaus, bevor die Freigabe-Person freigibt.",
-      "nurFreigeber": "Freigeben kann nur die Freigabe-Person (Chris). Du siehst den Vorschlag.",
+      "nurFreigeber": "Freigeben kann nur {{namen}}. Du siehst den Vorschlag.",
       "freigeben": "{{n}} freigeben",
       "leer": "Nichts zu mahnen",
       "leerText": "Keine überfällige Rechnung braucht heute eine Erinnerung oder Mahnung.",
@@ -7804,7 +7808,8 @@
       "postPdf": "Für die Post: das PDF öffnet sich zum Drucken.",
       "vorschau": "Vorschau",
       "alleWaehlen": "Alle wählen",
-      "ueberspringen": "Übersprungen"
+      "ueberspringen": "Übersprungen",
+      "nurFreigeberAllgemein": "Freigeben kann nur die Freigabe-Person. Du siehst den Vorschlag."
     },
     "projekte": {
       "titel": "Zahlungsstand meiner Projekte",
@@ -7829,7 +7834,7 @@
     },
     "eingang": {
       "titel": "Eingangsrechnungen",
-      "text": "Lieferantenrechnungen hineinziehen, aus AbaNinja oder von Hand. Hochgeladene gibt Erich oder Chris frei; mit Projekt Erstvisum durch die Projektleitung, ab {{betrag}} oder ohne Bestellung zusätzlich durch die Geschäftsleitung. Bezahlt wird in AbaNinja.",
+      "text": "Lieferantenrechnungen hineinziehen, aus AbaNinja oder von Hand. Hochgeladene geben die Freigebenden frei; mit Projekt Erstvisum durch die Projektleitung, ab {{betrag}} oder ohne Bestellung zusätzlich durch die Geschäftsleitung. Bezahlt wird in AbaNinja.",
       "neu": "Rechnung erfassen",
       "filter": "Eingangsrechnungen filtern",
       "filterwert": {
@@ -7892,7 +7897,8 @@
         "freigabe": "Freigabe",
         "freigeben": "Freigeben",
         "freigegeben": "Freigegeben von {{wer}} am {{datum}}",
-        "wartetFreigabe": "wartet auf Erich oder Chris"
+        "wartetFreigabe": "wartet auf {{namen}}",
+        "wartetFreigabeAllgemein": "wartet auf die Freigabe"
       },
       "dialog": {
         "titel": "Eingangsrechnung erfassen",
@@ -8006,12 +8012,14 @@
     "hinweisMahnlauf": "Mahnlauf: {{anzahl}}",
     "halora": {
       "freigebenStellen": "Freigeben und stellen",
-      "nurFreigebende": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+      "nurFreigebende": "Freigeben und stellen können nur {{namen}}. Gib die Rechnung zur Freigabe, dann bekommen sie eine Glocke.",
       "nachFreigabe": "Danach wird das PDF im Halora-Stil abgelegt und die Rechnung geht an das AbaNinja von Halora.",
       "freigegeben": "Freigegeben von {{name}} am {{datum}}.",
       "ohneKonto": "AbaNinja für Halora ist noch nicht eingerichtet. Die Rechnung geht hinüber, sobald der Zugang eingetragen ist.",
       "fehler": "Noch nicht in AbaNinja ({{code}}). Halora Work versucht es von selbst wieder.",
-      "wartet": "Geht in der nächsten Stunde an AbaNinja."
+      "wartet": "Geht in der nächsten Stunde an AbaNinja.",
+      "nurFreigebendeAllgemein": "Halora-Rechnungen geben nur die Freigebenden frei.",
+      "zurFreigabe": "Zur Freigabe geben"
     }
   },
   "spesen": {
@@ -13001,6 +13009,11 @@
     }
   },
   "einfach": {
+    "baustelle": {
+      "titel": "Baustelle & Rapporte",
+      "text": "Rapport beginnen, Fotos, Problem melden und Inbetriebnahme.",
+      "knopf": "Zur Baustelle"
+    },
     "titel": "Hallo {{name}}",
     "text": "Arbeitszeit per Knopfdruck, Spesen mit Belegfoto und dein Plan.",
     "zeit": {

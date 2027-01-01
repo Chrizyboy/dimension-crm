@@ -1,8 +1,10 @@
 import type { TFunction } from 'i18next'
 import { formatChf, formatDatum } from '@/lib/format'
+import { mailAnrede } from '@/lib/mailAnrede'
 import { mailVorbereiten } from '@/services/ausgang'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import { ladeRechnung, rechnungPdfAblegen } from '@/services/rechnungsdaten'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { heuteZuerich, plusTage } from '../lib/rechnung'
 import type { MahnlaufZeile, RechnungVoll } from '../types'
 import { mahnen } from './rechnungen'
@@ -57,6 +59,11 @@ async function perMail(r: RechnungVoll, stufe: number, an: string, ts: TFunction
     faellig: r.faellig_am ? formatDatum(r.faellig_am) : '',
     frist: vorschau.mahnfrist ? formatDatum(vorschau.mahnfrist) : '',
     stufe,
+    // Grussformel und Anrede wie bei «Per Mail»: ohne sie ging die Erinnerung mit «{{absender}} {{firma}}»
+    // hinaus (Prüfrunde 5, B1). Absender ist, wer den Mahnlauf freigibt.
+    absender: useAnmeldung.getState().ich?.name ?? '',
+    firma: r.firma_daten.name,
+    anrede: mailAnrede(ts, r.empfaenger.name),
   }
   await mailVorbereiten(
     {
