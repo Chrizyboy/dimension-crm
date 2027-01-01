@@ -8665,6 +8665,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           name: string
           standort_id: string
         }
@@ -8679,6 +8680,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name: string
           standort_id: string
         }
@@ -8692,10 +8694,18 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name?: string
           standort_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'lagerorte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'lagerorte_standort_id_fkey'
             columns: ['standort_id']
@@ -24050,13 +24060,19 @@ export type Database = {
       service_kunde_aus_meldung: { Args: { p_id: string }; Returns: string }
       service_leitstand: { Args: Record<PropertyKey, never>; Returns: Json }
       service_notiz: { Args: { p_id: string; p_text: string }; Returns: undefined }
+      service_personen: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       service_seriennummer: { Args: { p_id: string; p_nr: number; p_seriennummer: string }; Returns: undefined }
       service_termin_verschieben: { Args: { p_datum: string; p_id: string; p_person?: string }; Returns: undefined }
       service_zuordnen: {
         Args: { p_anlage?: string; p_id: string; p_kontakt: string; p_objekt?: string }
         Returns: undefined
       }
-      service_personen: { Args: never; Returns: { id: string; name: string }[] }
       service_zuteilen: { Args: { p_fall: string; p_person: string }; Returns: undefined }
       setze_naechste_kundennummer: { Args: { p_naechste: number }; Returns: undefined }
       setze_stand: { Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }; Returns: string }

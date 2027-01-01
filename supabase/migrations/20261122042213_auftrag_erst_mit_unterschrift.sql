@@ -148,8 +148,8 @@ begin
   end if;
 
   perform intern.vermerke(o.kontakt_id, o.verkaufschance_id, null,
-    format('Werkvertrag vorbereitet: %s · CHF %s inkl. MWST (Projekt entsteht mit der Unterschrift)',
-           o.nummer, to_char(wert / 100.0, 'FM999G999G990D00')),
+    format('Werkvertrag vorbereitet: %s · %s inkl. MWST (Projekt entsteht mit der Unterschrift)',
+           o.nummer, intern.chf_text(wert::bigint)),
     jsonb_build_object('offerte_id', o.id, 'werkvertrag_id', wv.id, 'kondition', kond));
   return wv.id;
 end
