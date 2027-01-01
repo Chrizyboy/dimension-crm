@@ -43,6 +43,8 @@ export function pruefrundeTests() {
       const leiter = page.locator('.stationen > li')
       await expect(leiter).toHaveCount(6)
       await expect(page.getByText('1 von 6 Meilensteinen abgeschlossen. Hier stehen wir: Vorbereitung.')).toBeVisible()
+      // Ist für das Vorhaben jemand anderes zuständig als die Ansprechperson, steht diese Person dabei.
+      await expect(page.getByText('Für Sie zuständig: Andreas Meyer')).toBeVisible()
       // Offene Zahlung mit Betrag und Tag, mit dem Weg zu allen Zahlungen.
       const ansteht = page.locator('section', { has: page.getByRole('heading', { name: 'Das steht für Sie an' }) })
       await expect(ansteht).toContainText('Offene Zahlung')

@@ -123,7 +123,8 @@ function vorhaben(ctx, v, nr) {
       'div',
       { klasse: 'fuss' },
       rueckmeldung(t, v.rueckmeldung, ctx.sprache),
-      v.zustaendig?.name
+      // Dieselbe Person steht gleich darunter als Ansprechperson: dann nicht zweimal nennen.
+      v.zustaendig?.name && v.zustaendig.name !== ctx.sicht.ansprechperson?.name
         ? h(
             'p',
             { klasse: 'rueck' },

@@ -64,7 +64,10 @@ test.describe('Kundenportal am Handy', () => {
     await expect(page.getByText('Ihr Werkvertrag ist bereit.')).toBeVisible()
     await expect(page.getByText('Schritt 3 von 6: Vertrag')).toBeVisible()
     await expect(page.getByText(/spätestens Donnerstag, 21\. Januar/)).toBeVisible()
-    await expect(page.getByText('Für Sie zuständig:')).toBeVisible()
+    // Die zuständige Person ist dieselbe wie die Ansprechperson darunter: Sie steht nur einmal da.
+    await expect(page.getByText('Für Sie zuständig:')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Ihre Ansprechperson' })).toBeVisible()
+    await expect(page.getByText('Loris Pisciotta').first()).toBeVisible()
     await expect(page.getByText('Das haben wir bereits für Sie erledigt')).toBeVisible()
     const ergebnis = await new AxeBuilder({ page }).analyze()
     expect(ergebnis.violations).toEqual([])
