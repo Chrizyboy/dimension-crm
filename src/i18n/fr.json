@@ -3918,14 +3918,14 @@
       "newsletter_test": "Newsletter : e-mail de test",
       "nicht_erreicht": "SMS « Pas joint »",
       "termin_link": "Lien de rendez-vous",
-      "portal_einladung": "Portail client : invitation",
-      "portal_antwort": "Portail client : réponse",
+      "portal_einladung": "Invitation au portail client",
+      "portal_antwort": "Réponse dans le portail client",
       "wartung_angebot": "Offre d’entretien",
       "empfehlung_dank": "Remerciement pour la recommandation",
       "bewertung": "Demande d'avis",
       "ausschreibung": "Appel d'offres",
       "wartung_ankuendigung": "Annonce d’entretien",
-      "portal_hinweis": "Portail client : avis « à disposition »"
+      "portal_hinweis": "Avis « à disposition dans le portail client »"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",

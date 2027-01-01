@@ -3918,14 +3918,14 @@
       "newsletter_test": "Newsletter-Testmail",
       "nicht_erreicht": "SMS «Nicht erreicht»",
       "termin_link": "Termin-Link",
-      "portal_einladung": "Kundenportal: Einladung",
-      "portal_antwort": "Kundenportal: Antwort",
+      "portal_einladung": "Einladung ins Kundenportal",
+      "portal_antwort": "Antwort im Kundenportal",
       "wartung_angebot": "Wartungsangebot",
       "empfehlung_dank": "Dank für die Empfehlung",
       "bewertung": "Bitte um Bewertung",
       "ausschreibung": "Ausschreibung",
       "wartung_ankuendigung": "Ankündigung Wartung",
-      "portal_hinweis": "Kundenportal: Hinweis «liegt bereit»"
+      "portal_hinweis": "Hinweis «liegt im Kundenportal bereit»"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
