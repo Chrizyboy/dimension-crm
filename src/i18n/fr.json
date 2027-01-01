@@ -2843,7 +2843,7 @@
         "keinPlan": "Pas encore d’échéancier."
       },
       "mitUnterschrift": "Signer avec ma signature",
-      "unterschriftHinweis": "Ta signature figure dans la case « Signature Dimension Solaire », ton nom en dessous.",
+      "unterschriftHinweis": "Ta signature figure dans la case « Signature {{eigeneFirma}} », ton nom en dessous.",
       "keineUnterschrift": "Aucune signature enregistrée : sous Mon compte › Ma signature. Sans elle, la case reste vide.",
       "titelAb": "Envoyer la confirmation de commande au client",
       "ab": "Confirmation de commande avec CG en PDF ({{sprache}})",
@@ -4194,9 +4194,9 @@
     },
     "werkvertrag": {
       "betreff": "Votre contrat d'entreprise {{nummer}} de {{eigeneFirma}}",
-      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez le contrat d'entreprise en pièce jointe. Merci de nous retourner un exemplaire signé.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}",
+      "text": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez le contrat d'entreprise en pièce jointe. Merci de nous retourner un exemplaire signé.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}",
       "betreffMitRechnung": "Votre contrat d'entreprise {{nummer}} et la facture d'acompte de {{eigeneFirma}}",
-      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe le contrat d'entreprise et la facture d'acompte de {{betrag}}. Merci de nous retourner le contrat signé et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
+      "textMitRechnung": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez en pièce jointe le contrat d'entreprise et la facture d'acompte de {{betrag}}. Merci de nous retourner le contrat signé et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
     "nachfassTitel": "E-mail de relance pour l'offre {{nummer}}",
     "nachfassen": {
@@ -4205,9 +4205,9 @@
     },
     "auftragsbestaetigung": {
       "betreff": "Votre confirmation de commande {{nummer}} de {{eigeneFirma}}",
-      "text": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée. Merci de vérifier les indications et de nous contacter si quelque chose ne correspond pas.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}",
+      "text": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée. Merci de vérifier les indications et de nous contacter si quelque chose ne correspond pas.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}",
       "betreffMitRechnung": "Votre confirmation de commande {{nummer}} et la facture d'acompte de {{eigeneFirma}}",
-      "textMitRechnung": "Bonjour\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
+      "textMitRechnung": "{{anrede}}\n\nMerci pour votre commande. Vous trouverez en pièce jointe la confirmation de commande relative à votre offre signée et la facture d'acompte de {{betrag}}. Merci de vérifier les indications et de régler l'acompte avec la QR-facture. Dès réception de l'acompte, nous commandons le matériel et convenons avec vous de la date de montage.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
     "anrede": {
       "mitName": "Bonjour {{name}},",
@@ -6825,7 +6825,7 @@
       "pdf": "Création du PDF …",
       "beschreibung": "Le PDF avec signature et photos est joint. L’envoi passe par la boîte d’envoi depuis ta messagerie.",
       "betreff": "Votre rapport {{nummer}} ({{art}} du {{datum}})",
-      "text": "Bonjour\n\nVous trouverez en annexe le rapport {{nummer}} de notre intervention du {{datum}}. Nous restons volontiers à votre disposition.\n\nMeilleures salutations\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nVous trouverez en annexe le rapport {{nummer}} de notre intervention du {{datum}}. Nous restons volontiers à votre disposition.\n\nMeilleures salutations\n{{eigeneFirma}}"
     },
     "woche": {
       "titel": "Planning hebdomadaire par personne",

@@ -229,4 +229,161 @@ $function$;
 alter function intern.marke_im_text(text, text) owner to postgres;
 alter function intern.ausgang_telefon_im_mandat() owner to postgres;
 
+-- 5. Anfragen richtig zuordnen (Prüfung 01.01.2027, Runde 4): Die Telefonnummer allein hängte eine Anfrage an eine
+--    fremde Person (anderer Name, andere Mail), Name und Mail gingen verloren. Und ein Kunde mit erledigtem Auftrag,
+--    der neu z. B. eine Wärmepumpe will, bekam nur einen Verlaufseintrag im gewonnenen Lead.
+--    Jetzt: gleiche Person = gleiche Mail, oder gleiche Nummer ohne widersprechenden Namen/Mail, oder Name + PLZ.
+--    Ergänzt wird nur ein Lead, der noch nicht gewonnen ist; sonst entsteht ein neuer Lead beim selben Kunden.
+/** Passt die Person der Anfrage zum Kontakt? Nummer zählt nur, wenn Name und Mail nicht dagegen sprechen. */
+create or replace function intern.anfrage_passt(k public.kontakte, p_telefon text, p_email text, p_name text)
+returns boolean language sql stable set search_path = '' as $$
+  select (nullif(trim(p_email), '') is not null and lower(k.email) = lower(trim(p_email)))
+      or (length(intern.telefon_ziffern(p_telefon)) >= 9
+          and intern.telefon_ziffern(k.telefon) = intern.telefon_ziffern(p_telefon)
+          and (nullif(trim(p_name), '') is null or lower(intern.kontaktname(k)) = lower(trim(p_name)))
+          and (nullif(trim(p_email), '') is null or nullif(trim(k.email), '') is null))
+$$;
+
+/** Offener (noch nicht gewonnener) Lead derselben Person, der jüngste zuerst. */
+create or replace function intern.anfrage_finden(p_telefon text, p_email text, p_name text, p_plz text) returns uuid
+language sql stable set search_path = '' as $$
+  select v.id
+    from public.verkaufschancen v
+    join public.kontakte k on k.id = v.kontakt_id
+    left join public.objekte o on o.id = v.objekt_id
+   where v.geloescht_am is null and k.geloescht_am is null
+     and not exists (select 1 from public.auswahlwerte w where w.liste = 'verkaufsstufe' and w.schluessel = v.stufe
+                      and w.eigenschaften ->> 'abschluss' = 'gewonnen')
+     and (intern.anfrage_passt(k, p_telefon, p_email, p_name)
+       or (nullif(trim(p_name), '') is not null and lower(intern.kontaktname(k)) = lower(trim(p_name))
+           and nullif(p_plz, '') is not null and o.plz = p_plz))
+   order by v.eingang_am desc nulls last, v.erstellt_am desc
+   limit 1
+$$;
+
+/** Bekannter Kunde für eine Anfrage ohne offenen Lead (gleiche Mail, oder Nummer ohne Widerspruch). */
+create or replace function intern.anfrage_kontakt_finden(p_telefon text, p_email text, p_name text) returns uuid
+language sql stable set search_path = '' as $$
+  select k.id from public.kontakte k
+   where k.geloescht_am is null and intern.anfrage_passt(k, p_telefon, p_email, p_name)
+   order by (lower(k.email) = lower(trim(coalesce(p_email, '')))) desc, k.erstellt_am desc
+   limit 1
+$$;
+revoke execute on function intern.anfrage_passt(public.kontakte, text, text, text),
+  intern.anfrage_kontakt_finden(text, text, text) from public, anon, authenticated;
+
+create or replace function public.anfrage_uebernehmen(p jsonb) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  kd jsonb := coalesce(p -> 'kontakt', '{}');
+  od jsonb := coalesce(p -> 'objekt', '{}');
+  ld jsonb := coalesce(p -> 'lead', '{}');
+  v_kennung text := nullif(p ->> 'kennung', '');
+  v_name text := nullif(trim(concat_ws(' ', kd ->> 'vorname', kd ->> 'nachname')), '');
+  v_alt text := case when nullif(p ->> 'messe_sid', '') is not null then 'messe:' || (p ->> 'messe_sid') end;
+  v_quelle text := coalesce(nullif(p ->> 'quelle_text', ''), p ->> 'quelle', 'Mail');
+  v_lead uuid;
+  v_kontakt uuid;
+  v_offen text[] := '{}';
+  v_feld record;
+  v_wert text;
+  v_schluessel text;
+  v_ziel jsonb := '{}';
+  v_ergebnis text;
+  v_bekannt uuid;
+  v_objekt uuid;
+begin
+  if v_kennung is null then raise exception using message = 'anfrage.kennung_fehlt'; end if;
+  select m.verkaufschance_id into v_lead from intern.mail_eingang m where m.kennung = v_kennung;
+  if found then return jsonb_build_object('ergebnis', 'schon', 'verkaufschance_id', v_lead); end if;
+
+  if v_alt is not null then
+    select v.id into v_lead from public.verkaufschancen v where v.alt_id = v_alt;
+  end if;
+  if v_lead is null then
+    v_lead := intern.anfrage_finden(kd ->> 'telefon', kd ->> 'email', v_name, od ->> 'plz');
+  end if;
+
+  if v_lead is not null then
+    -- Bekannt: fehlende Mail/Telefon ergänzen, Angaben als Vermerk (V233 «Ergänzung …»).
+    select v.kontakt_id into v_kontakt from public.verkaufschancen v where v.id = v_lead;
+    update public.kontakte k
+       set email = coalesce(k.email, nullif(trim(kd ->> 'email'), '')),
+           telefon = coalesce(k.telefon, nullif(trim(kd ->> 'telefon'), ''))
+     where k.id = v_kontakt and (k.email is null or k.telefon is null);
+    insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, mail_kennung, details)
+    values ('aenderung',
+            concat_ws(E'\n',
+              case when p ->> 'art' = 'ergaenzung' then 'Ergänzung über ' || v_quelle else 'Erneute Anfrage über ' || v_quelle end
+                || ' (' || to_char(coalesce(nullif(p ->> 'eingang_am', '')::date, current_date), 'DD.MM.YYYY') || ')',
+              nullif(trim(ld ->> 'kommentar_kunde'), ''), nullif(trim(ld ->> 'notiz_intern'), '')),
+            v_kontakt, v_lead, v_kennung, jsonb_build_object('quelle', p ->> 'quelle', 'automatisch', true));
+    v_ergebnis := 'ergaenzt';
+  else
+    -- Neu: Auswahltexte zuordnen, Unbekanntes in die interne Notiz (V233 «Nicht automatisch zugeordnet»).
+    for v_feld in select * from (values
+        ('objekt', 'gebaeudeart', 'Gebäude'), ('objekt', 'dachform', 'Dachform'), ('objekt', 'eigentum', 'Eigentum'),
+        ('lead', 'finanzierung', 'Finanzierung'), ('lead', 'foerderung', 'Förderung'),
+        ('lead', 'zeithorizont', 'Zeithorizont'), ('lead', 'erreichbarkeit', 'Erreichbarkeit')) f(teil, feld, titel)
+    loop
+      v_wert := nullif(trim(case when v_feld.teil = 'objekt' then od else ld end ->> v_feld.feld), '');
+      continue when v_wert is null;
+      v_schluessel := intern.auswahl_finden(v_feld.feld, v_wert);
+      if v_schluessel is null then
+        v_offen := v_offen || (v_feld.titel || ': ' || v_wert);
+      else
+        v_ziel := v_ziel || jsonb_build_object(v_feld.teil || '.' || v_feld.feld, v_schluessel);
+      end if;
+    end loop;
+
+    -- Bekannter Kunde ohne offenen Lead (z. B. Auftrag erledigt, jetzt Wärmepumpe): neuer Lead beim selben Kunden,
+    -- am selben Gebäude, wenn die PLZ passt (Prüfung 01.01.2027). Sonst neuer Kunde.
+    v_bekannt := intern.anfrage_kontakt_finden(kd ->> 'telefon', kd ->> 'email', v_name);
+    if v_bekannt is not null then
+      select o.id into v_objekt from public.objekte o
+       where o.kontakt_id = v_bekannt and o.geloescht_am is null
+         and (nullif(od ->> 'plz', '') is null or o.plz = od ->> 'plz')
+         and (nullif(trim(od ->> 'strasse'), '') is null or o.strasse is null
+              or lower(replace(o.strasse, ' ', '')) = lower(replace(od ->> 'strasse', ' ', '')))
+       order by o.erstellt_am limit 1;
+    end if;
+    v_lead := public.lead_anlegen(jsonb_build_object(
+      'kontakt_id', v_bekannt, 'objekt_id', v_objekt,
+      -- ohne Namen (z. B. nur Telefon von der Landingpage): Mail oder Nummer als Name, damit der Lead entsteht
+      'kontakt', jsonb_build_object('vorname', kd ->> 'vorname',
+                   'nachname', coalesce(nullif(trim(kd ->> 'nachname'), ''),
+                                        case when nullif(trim(kd ->> 'vorname'), '') is null
+                                             then coalesce(nullif(trim(kd ->> 'email'), ''), nullif(trim(kd ->> 'telefon'), ''), 'Unbekannt') end),
+                   'email', kd ->> 'email', 'telefon', kd ->> 'telefon', 'sprache', nullif(p ->> 'sprache', '')),
+      'objekt', jsonb_build_object('strasse', od ->> 'strasse', 'plz', od ->> 'plz', 'ort', od ->> 'ort',
+                   'gebaeudeart', v_ziel ->> 'objekt.gebaeudeart', 'dachform', v_ziel ->> 'objekt.dachform',
+                   'eigentum', v_ziel ->> 'objekt.eigentum'),
+      'lead', jsonb_build_object('quelle', p ->> 'quelle', 'eingang_am', p ->> 'eingang_am', 'alt_id', v_alt,
+                   'finanzierung', v_ziel ->> 'lead.finanzierung', 'foerderung', v_ziel ->> 'lead.foerderung',
+                   'zeithorizont', v_ziel ->> 'lead.zeithorizont', 'erreichbarkeit', v_ziel ->> 'lead.erreichbarkeit',
+                   'interesse', coalesce(ld -> 'interesse', '[]'),
+                   'kommentar_kunde', ld ->> 'kommentar_kunde',
+                   'notiz_intern', nullif(concat_ws(E'\n\n', nullif(trim(ld ->> 'notiz_intern'), ''),
+                     case when cardinality(v_offen) > 0
+                          then 'Nicht automatisch zugeordnet:' || E'\n' || array_to_string(v_offen, E'\n') end), ''))));
+    -- Messe: Terminwunsch als Wiedervorlage (V233 mxiBody)
+    update public.verkaufschancen
+       set wiedervorlage_am = nullif(ld ->> 'wiedervorlage_am', '')::date,
+           wiedervorlage_grund = nullif(ld ->> 'wiedervorlage_grund', '')
+     where id = v_lead and nullif(ld ->> 'wiedervorlage_am', '') is not null;
+    select v.kontakt_id into v_kontakt from public.verkaufschancen v where v.id = v_lead;
+    insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, mail_kennung, details)
+    values ('aenderung', case when v_bekannt is not null
+                              then 'Neue Anfrage eines bestehenden Kunden über ' || v_quelle || ' – eigener Lead'
+                              else 'Anfrage über ' || v_quelle || ' eingegangen – automatisch aus dem Postfach übernommen' end,
+            v_kontakt, v_lead, v_kennung, jsonb_build_object('quelle', p ->> 'quelle', 'automatisch', true));
+    v_ergebnis := 'neu';
+  end if;
+
+  insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
+  values (v_kennung, coalesce(p ->> 'quelle', '?'), v_ergebnis, v_lead);
+  return jsonb_build_object('ergebnis', v_ergebnis, 'verkaufschance_id', v_lead);
+end
+$$;
+
 select intern.mandatslogik_einrichten();

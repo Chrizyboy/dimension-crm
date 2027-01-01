@@ -1,4 +1,4 @@
-import { mailAnrede } from '../lib/mailAnrede'
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useTranslation } from 'react-i18next'
 import { MailDialog } from '@/components/shared/MailDialog'
 import i18n from '@/i18n'

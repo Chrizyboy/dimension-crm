@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(15);
+select plan(19);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -99,6 +99,23 @@ select is((select text from public.ausgangskorb where id = '00000000-0000-0000-0
 select is((select text from public.ausgangskorb where id = '00000000-0000-0000-0000-00000000a7d2'),
   'Rufen Sie mich an: ' || (select wert ->> 'telefon_de' from public.einstellungen where schluessel = 'verkauf'),
   'Dimension: Nummer bleibt');
+
+-- Zuordnung von Anfragen (Runde 4): gleiche Nummer, anderer Name → eigener Kunde, fremder Lead unverändert.
+select set_config('app.mandant', 'halora', true);
+select is(public.anfrage_uebernehmen('{"kennung": "test-zuord-1", "quelle": "website",
+  "kontakt": {"vorname": "Fremda", "nachname": "Neu", "email": "fremda@beispiel.test", "telefon": "+41 76 123 45 67"},
+  "objekt": {"plz": "5630"}}'::jsonb) ->> 'ergebnis', 'neu', 'Nummer allein hängt nicht an fremde Person');
+select is((select intern.kontaktname(k) from public.verkaufschancen v join public.kontakte k on k.id = v.kontakt_id
+            where v.id = (select verkaufschance_id from intern.mail_eingang where kennung = 'test-zuord-1')),
+  'Fremda Neu', 'Neue Anfrage behält ihren Namen');
+-- Gewonnener Lead, gleiche Person fragt für Wärmepumpe: neuer Lead beim selben Kunden.
+update public.verkaufschancen set stufe = 'abgeschlossen' where id = '00000000-0000-0000-0000-00000000a7f1';
+select is(public.anfrage_uebernehmen('{"kennung": "test-zuord-2", "quelle": "website",
+  "kontakt": {"vorname": "Hugo", "nachname": "Halora", "telefon": "+41761234567"},
+  "lead": {"interesse": ["waermepumpe"]}}'::jsonb) ->> 'ergebnis', 'neu', 'Gewonnener Lead: neue Anfrage wird neuer Lead');
+select is((select v.kontakt_id from public.verkaufschancen v
+            where v.id = (select verkaufschance_id from intern.mail_eingang where kennung = 'test-zuord-2')),
+  '00000000-0000-0000-0000-00000000a7c1'::uuid, 'Neuer Lead beim bestehenden Kunden');
 
 select * from finish();
 rollback;

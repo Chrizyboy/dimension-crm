@@ -1,4 +1,4 @@
-import { mailAnrede } from '../lib/mailAnrede'
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeft,

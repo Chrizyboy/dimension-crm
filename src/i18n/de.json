@@ -2843,7 +2843,7 @@
         "keinPlan": "Noch kein Zahlungsplan."
       },
       "mitUnterschrift": "Mit meiner Unterschrift unterschreiben",
-      "unterschriftHinweis": "Deine Unterschrift steht im Kasten «Unterschrift Dimension Solaire», dein Name darunter.",
+      "unterschriftHinweis": "Deine Unterschrift steht im Kasten «Unterschrift {{eigeneFirma}}», dein Name darunter.",
       "keineUnterschrift": "Noch keine Unterschrift hinterlegt: unter Mein Konto › Meine Unterschrift. Ohne sie bleibt der Kasten leer.",
       "titelAb": "Auftragsbestätigung an Kunden senden",
       "ab": "Auftragsbestätigung mit AGB als PDF ({{sprache}})",
@@ -4194,9 +4194,9 @@
     },
     "werkvertrag": {
       "betreff": "Ihr Werkvertrag {{nummer}} von {{eigeneFirma}}",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
+      "text": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
       "betreffMitRechnung": "Ihr Werkvertrag {{nummer}} und die Anzahlungsrechnung von {{eigeneFirma}}",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+      "textMitRechnung": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "nachfassTitel": "Nachfass-Mail zur Offerte {{nummer}}",
     "nachfassen": {
@@ -4205,9 +4205,9 @@
     },
     "auftragsbestaetigung": {
       "betreff": "Ihre Auftragsbestätigung {{nummer}} von {{eigeneFirma}}",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
+      "text": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
       "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von {{eigeneFirma}}",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+      "textMitRechnung": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "anrede": {
       "mitName": "Guten Tag {{name}}",
@@ -6825,7 +6825,7 @@
       "pdf": "PDF wird erstellt …",
       "beschreibung": "Das PDF mit Unterschrift und Fotos ist angehängt. Gesendet wird über den Ausgangskorb aus deinem Postfach.",
       "betreff": "Ihr Rapport {{nummer}} ({{art}} vom {{datum}})",
-      "text": "Guten Tag\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{eigeneFirma}}"
     },
     "woche": {
       "titel": "Wochenplan je Person",

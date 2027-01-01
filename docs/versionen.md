@@ -10,6 +10,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
 - Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG, und die Kunden-Mails zu Offerte, Nachfassen, Werkvertrag, Auftragsbestätigung und Rapport lauten auf Halora Energie AG, ebenso die automatischen Mails und SMS (Absender «Halora», Halora-Nummer). Den Termin-Link gibt es in Halora erst, wenn halora.ch eine Termin-Seite hat.
 - Offert- und Nachfass-Mail grüssen mit Namen. Ein Lead ist immer bei einer Person; fragt ein Kunde nach «Kein Interesse» wieder an, ist der Lead wieder offen (mit Aufgabe und Glocke).
+- Website- und Mail-Anfragen: Die Telefonnummer allein hängt eine Anfrage nicht mehr an eine fremde Person. Fragt ein Kunde mit erledigtem Auftrag neu an (z. B. Wärmepumpe), entsteht ein neuer Lead bei ihm. Werkvertrag-, Auftragsbestätigungs- und Rapport-Mail grüssen mit Namen.
 - Leads: Übergabe nimmt die offenen Aufgaben mit und meldet sich per Glocke; eine erneute Anfrage eines bekannten Kunden gibt Glocke und Aufgabe; Doppelklick auf **Speichern** legt keinen zweiten Lead mehr an.
 - Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen-Übersicht). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
 

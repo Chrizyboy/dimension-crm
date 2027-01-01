@@ -1,3 +1,4 @@
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useQueryClient } from '@tanstack/react-query'
 import { FileText, ListChecks, Mail, PenLine, Receipt } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -121,6 +122,7 @@ export function SendenDialog({
           an: w.email ?? '',
           betreff: ts(mitR ? `${m}.betreffMitRechnung` : `${m}.betreff`, { nummer: w.nummer }),
           text: ts(mitR ? `${m}.textMitRechnung` : `${m}.text`, {
+            anrede: mailAnrede(ts, w.name),
             absender: ich?.name ?? '',
             betrag,
           }),
