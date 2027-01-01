@@ -12,7 +12,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Offerten: neue Mail-Texte; die **Richtofferte-Mail** nennt Investition, Bandbreite und Termin vor Ort ab wie im PDF.
 - Offerten: an einer Richtofferte **«Verbindliche Offerte erstellen»** (mit dem Eturnity-PDF wird dieselbe Offerte verbindlich). Bei einer Richtpreis-Anfrage legt «Bearbeiten» keine gewöhnliche Offerte mehr an. Die Richtofferte nimmt Dachfläche und Verbrauch aus der Besichtigung; Varianten und neue Version melden falsche Beträge und nicht erkannte PDFs.
 - Werkvertrag: nennt alle Anlagen (z. B. Solaranlage und Wärmepumpe), hakt die Optionen der gewählten Variante an und zeigt die Fälligkeit der gestellten Rechnung.
-- Leads: die Uhr «ohne Anruf» ruht an Feiertagen und am Wochenende; ein Termin bleibt auch bei einem Lead, der schon bei der Offerte ist; Anfragen auf Französisch werden französisch geführt; ans Grossprojekt nur noch bei gleicher Firma oder Adresse.
+- Leads: die Uhr «ohne Anruf» ruht an Feiertagen und am Wochenende; ein Termin bleibt auch bei einem Lead, der schon bei der Offerte ist; ans Grossprojekt nur noch bei gleicher Firma oder Adresse.
 
 ## 1.3.70
 
