@@ -1,14 +1,18 @@
 import i18n from 'i18next'
-import { beforeAll, describe, expect, it } from 'vitest'
+import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { ladeSprache } from '@/i18n'
 import { useMandat } from '@/stores/mandat'
 import { druckFirma, starteFirmaInTexten } from './druckFirma'
 
 describe('Firma in Texten je Mandat', () => {
+  let abmelden = () => {}
   beforeAll(async () => {
     await ladeSprache('de')
     await ladeSprache('fr')
-    starteFirmaInTexten()
+    abmelden = starteFirmaInTexten()
+  })
+  afterAll(() => {
+    abmelden()
   })
 
   it('Dimension behält den bisherigen Wortlaut', () => {

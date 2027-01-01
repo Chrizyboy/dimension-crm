@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: geschaeftsleitung, verkauf
 ---
 
@@ -105,6 +105,7 @@ Youdera finanziert und besitzt die Anlage, wir bauen und warten sie. Der Rechner
 
 ## Neu {#neu}
 
+- 01.01.2027: Dossier-Mail, Potenzialanalyse und Dossier tragen im Mandat Halora Name und Logo der **Halora Energie AG**.
 - 29.12.2026: Anfragen von halora.ch über «Kauf prüfen» und «Contracting prüfen» erscheinen im Mandat Halora von selbst als Grossprojekt «zu prüfen».
 - 29.12.2026: Im Mandat Halora ist ein Grossprojekt ein Vorgang von der Bewilligung bis zum Vertrag: nächster Schritt mit Datum als Pflicht, **Heute fällig** auf Mein Tag, Website-Anfragen derselben Firma am bestehenden Projekt, Erinnerung an Youdera, Dossier nur mit Einverständnis des Kunden. Die Leistung nennt, woher die Zahl kommt («auf den Verbrauch ausgelegt»). Im Mandat Dimension bleibt alles wie bisher.
 - 27.11.2026: Grossprojekte haben keinen eigenen Eintrag mehr: **Ausschreibungen** öffnen, oben **Grossprojekte** wählen.

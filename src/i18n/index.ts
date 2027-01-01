@@ -20,8 +20,8 @@ void i18n.use(initReactI18next).init({
   partialBundledLanguages: true,
   lng: 'de',
   fallbackLng: 'de',
-  // «firma» setzt starteFirmaInTexten() je Mandat; bis dahin (und in Tests) der bisherige Name.
-  interpolation: { escapeValue: false, defaultVariables: { firma: 'Dimension Solaire' } },
+  // «eigeneFirma» (unsere Firma in Kunden-Mails) setzt starteFirmaInTexten() je Mandat; bis dahin der bisherige Name.
+  interpolation: { escapeValue: false, defaultVariables: { eigeneFirma: 'Dimension Solaire' } },
 })
 
 const laufend = new Map<Sprache, Promise<void>>()

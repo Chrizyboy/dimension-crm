@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: geschaeftsleitung, verkauf
 ---
 
@@ -105,6 +105,7 @@ Youdera finance et possède l’installation, nous la construisons et l’entret
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Dans le mandat Halora, l'e-mail du dossier, l'analyse de potentiel et le dossier portent le nom et le logo de **Halora Energie AG**.
 - 29.12.2026: Les demandes de halora.ch par « Kauf prüfen » et « Contracting prüfen » apparaissent d’elles-mêmes comme grand projet « à examiner » dans le mandat Halora.
 - 29.12.2026: Dans le mandat Halora, un grand projet est un seul dossier de l’approbation au contrat : prochaine étape avec date obligatoire, **À faire aujourd’hui** sur Ma journée, demandes du site web de la même entreprise rattachées au projet existant, rappel pour Youdera, dossier seulement avec l’accord du client. La puissance indique d’où vient le chiffre (« dimensionné sur la consommation »). Dans le mandat Dimension, rien ne change.
 - 27.11.2026: Les grands projets n’ont plus d’entrée propre : ouvrir **Appels d’offres**, puis **Grands projets** en haut.

@@ -40,18 +40,19 @@ export function druckFirma(mandant: Mandant = useMandat.getState().aktiv): Druck
 }
 
 /**
- * Setzt `{{firma}}` in allen Texten (z. B. Kunden-Mails zu Offerte, Werkvertrag, Rapport) auf die Firma des
+ * Setzt `{{eigeneFirma}}` in allen Texten (z. B. Kunden-Mails zu Offerte, Werkvertrag, Rapport) auf die Firma des
  * aktiven Mandats und folgt dem Umschalter. Warum global: so kann kein Aufruf die Firma vergessen, und im Mandat
- * Dimension bleibt der Text wörtlich wie bisher («Dimension Solaire»). Ein eigenes `firma` im Aufruf gewinnt.
+ * Dimension bleibt der Text wörtlich wie bisher («Dimension Solaire»). Eigener Name statt `firma`, weil `{{firma}}` in anderen Texten fremde Firmen meint (Lieferant, Gesellschaft).
+ * Gibt die Abmeldung zurück (für Tests).
  */
-export function starteFirmaInTexten(): void {
+export function starteFirmaInTexten(): () => void {
   const setze = (m: Mandant) => {
     const opt = i18n.options.interpolation ?? {}
-    opt.defaultVariables = { ...opt.defaultVariables, firma: FIRMEN[m].name }
+    opt.defaultVariables = { ...opt.defaultVariables, eigeneFirma: FIRMEN[m].name }
     i18n.options.interpolation = opt
   }
   setze(useMandat.getState().aktiv)
-  useMandat.subscribe((z) => {
+  return useMandat.subscribe((z) => {
     setze(z.aktiv)
   })
 }
