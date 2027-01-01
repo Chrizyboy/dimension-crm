@@ -30,7 +30,7 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
 ### Envoyer contrat et facture d’acompte
 
 1. Ouvrir le contrat. Halora Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
-2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
+2. **Envoyer au client** et regarder sous **À vérifier avant l’envoi** ce qui manque encore (objectifs du client, date de montage) ; plus rien à cocher. Puis **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
 
 ### Validation dans le mandat Halora
@@ -115,6 +115,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 ## Nouveautés {#neu}
 
 - 01.01.2027: Dans le mandat Halora, chaque contrat d’entreprise est validé par Andreas Meyer ou Chris Rosenberg, par e-mail comme pour le portail client, et eux seuls signent pour l’entreprise. Les autres choisissent **Demander la validation** dans le dossier du contrat ; les deux reçoivent une notification et envoient, valident ou renvoient le contrat avec **Renvoyer à …** et le motif.
+- 01.01.2027 : Le dossier de contrat montre **Jusqu’au contrat** jusqu’à la signature. **À vérifier avant l’envoi** montre ce qui manque, sans cases à cocher.
 - 01.01.2027: Portail client (Halora, encore désactivé), après le quatrième contrôle : si deux personnes signent, la deuxième voit aussi sur sa page d’accueil **Un contrat d’entreprise attend votre signature**, et celle qui a déjà signé lit quelle signature manque encore. Sous **Une autre personne signe**, Halora Work avertit si aucun numéro de mobile n’est enregistré pour la personne : le code arrive par SMS et ne lui parviendrait pas. Un code expiré ou bloqué ramène le client à **Demander le code**.
 - 01.01.2027: Portail client (Halora, encore désactivé) : avant de signer, le client voit **le prix de l’ouvrage, son choix et les acomptes** du plan de paiement et lit à quel numéro de portable le code est envoyé. S’il recharge la page ou passe au SMS, il reprend à l’étape du code. Après la signature, **Votre premier acompte** s’affiche avec le montant, tant qu’aucune facture n’est envoyée.
 - 01.01.2027: Portail client (Halora, encore désactivé) : **… ne doit pas signer** demande désormais d’abord confirmation (**Oui, retirer**). Seules les personnes qui peuvent libérer des contrats pour le portail peuvent retirer quelqu’un. Si le client a déjà signé et que la deuxième personne est retirée, le contrat est aussitôt considéré comme signé. **Libérer pour le portail** indique dès l’ouverture si tu n’as pas ce droit et nomme les personnes qui l’ont.

@@ -19,7 +19,7 @@ Hier wird aus einem Lead eine Offerte: der Innendienst arbeitet sie aus, der Aus
 
 1. **Arbeitsvorrat** zeigt jede Offerte als Karte in ihrer Phase, von «Zu offerieren» bis «Gewonnen». **Offerten** öffnet beim ersten Mal mit **Neue Offerten** (wie im alten CRM), danach mit der Ansicht, in der du zuletzt warst.
 2. Rote und orange Hinweise zuerst: überfällig (Termin länger als 5 Arbeitstage her), Nachfassen fällig, Rückfrage.
-3. Karte anklicken: die Offerte öffnet als ganze Seite mit Schritten, Unterlagen und dem nächsten Schritt.
+3. Karte anklicken: die Offerte öffnet als ganze Seite mit Schritten, der Liste **Bis zum Vertrag** und dem nächsten Schritt.
 
 ### Eine neue Offerte ausarbeiten
 
@@ -124,7 +124,7 @@ Soll der Kunde nicht nur wünschen, sondern gleich bestellen, schaltest du im se
 
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
-- Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
+- Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Anlegen geht erst, wenn du das PDF mit **PDF ansehen** angeschaut hast; die Punkte unter **Vor dem Anlegen prüfen** sind Hinweise. Sie geht über **Per Mail senden** an den Kunden.
 - Eine Offerte hat **bis zu drei Varianten**. Die Richtofferte rechnet sie selbst (A Solaranlage, B mit Batteriespeicher, C mit Ladestation, so wie angekreuzt; **Varianten A/B/C zeigen** schaltet das aus). Eine weitere Eturnity-Variante kommt mit **Eturnity-PDF als Variante** in dieselbe Offerte. **Wählen** übernimmt Betrag, Leistung, Batterie und Stückliste der Variante in die Offerte, daraus entsteht der Werkvertrag. Mit mehreren Varianten lässt sich eine Offerte erst annehmen, wenn eine gewählt ist.
 - **Wärmepumpe** und **Dach** stehen in der Richtofferte als Richtpreis mit Spanne, nie im Total (wie die Klimaanlage). Die Spannen legt die Administration unter `einstellungen.richtofferte.preise` fest.
 - Im Portal wählen kann der Kunde nur optionale Komponenten aus der Eturnity-Offerte, und erst nach **Auswahl freischalten**. Mit einer neuen Fassung mit anderen Komponenten oder Preisen ist die Auswahl wieder aus, bis du sie neu freischaltest.
@@ -148,6 +148,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 - 01.01.2027: Kundenportal (Halora, noch aus): **Varianten** im Portal. Im Abschnitt **Kundenportal** der Offert-Akte steht **3 Varianten im Portal** mit dem Stand **Noch keine gewählt** oder **Gewählt: Variante B**. Der Kunde vergleicht die Varianten mit Preis und PDF und wählt eine; du bekommst die Glocke «Variante im Kundenportal gewählt», und es steht im Verlauf des Kunden. Danach stellt er genau diese Variante zusammen. Unter jeder Komponente steht **In Variante …**; wo der Kunde sie nicht wählen kann, steht ein Hinweis.
 - 01.01.2027: Kundenportal (Halora, noch aus): Eine **Richtofferte** erscheint im Portal als **Richtpreis**: ohne Frist, nicht bestellbar, ohne «Auswahl im Portal». Der Kunde kann dort **Termin anfragen**; das kommt als Aufgabe «Terminanfrage zur Richtofferte …» zu der Person, die die Anfrage führt. Je Richtofferte läuft nur eine Anfrage.
 - 01.01.2027: Kundenportal (Halora, noch aus): Im Fenster **Fürs Portal freigeben** steht das Häkchen **Kunde per E-Mail informieren** (vorgewählt). Damit geht eine kurze E-Mail ohne Preis mit dem Link zur Anmeldung raus, je Person und Fassung nur einmal. Hat der Kunde noch keinen Zugang, sagt die Meldung das; **Kunde informieren** holt es später nach.
+- 01.01.2027: **Bis zum Vertrag** ersetzt die «Unterlagen» zum Ankreuzen. Die Richtofferte hat keine Häkchen mehr, anlegen geht nach **PDF ansehen**.
 - 01.01.2027: Kundenportal (Halora, noch aus): Wer die Offerte betreut, ist für den Kunden schon vor dem Vertrag die **Ansprechperson** im Portal und bekommt seine Nachrichten als Aufgabe. Ist die Offerte angenommen oder ein im Büro erstellter Werkvertrag dazu unterschrieben, kann der Kunde sie im Portal nicht mehr zusammenstellen.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der **Wunsch des Kunden aus dem Portal** steht jetzt direkt in der Offert-Akte unter «Auswahl im Portal»: was er gewählt und geschrieben hat, ob schon geantwortet ist, und der Weg **Zur Aufgabe mit der Antwort**. Die Glocke geht zusätzlich an die Person, die den Lead betreut. Sobald eine Offerte im Portal liegt, liest der Kunde «Ihre Offerte ist bereit». Geht eine Offerte verloren, verschwindet sie im Portal von selbst. Preise im Portal sind wie im Vertrag auf 5 Rappen gerundet.
 - 01.01.2027: «Termin vor Ort ab» in der Richtofferte füllt sich selbst mit dem ersten freien Besichtigungstermin aus dem Kalender von Chris und Loris (Outlook, Abwesenheiten, gebuchte Besichtigungen). Darunter steht, wer wann frei ist; das Datum lässt sich ändern. Das Titelbild passt zur Auswahl: dieselben 7 Bilder wie der Rechner auf halora.ch (Solar, Wärmepumpe, Ladestation und jede Kombination).

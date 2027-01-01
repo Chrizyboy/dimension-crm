@@ -1469,7 +1469,8 @@
       "grossprojekt": {
         "text": "Gehört zum Grossprojekt {{nummer}} {{name}}. Der nächste Schritt wird dort geführt.",
         "oeffnen": "Grossprojekt öffnen"
-      }
+      },
+      "nochNichtVorOrt": "Noch nichts vor Ort erfasst. Angaben und Fotos kommen aus dem Vor-Ort-Modus."
     },
     "besichtigung": {
       "datum": "Besichtigt am",
@@ -2528,7 +2529,7 @@
       "annahmen": "Annahmen (stehen im PDF)",
       "annahmenHinweis": "Eine Zeile pro Annahme. Was du hier änderst, bleibt so.",
       "checkliste": "Vor dem Anlegen prüfen",
-      "erstCheckliste": "Erst alle Punkte der Checkliste abhaken.",
+      "erstCheckliste": "Zuerst «PDF ansehen»: erst dann lässt sich die Richtofferte anlegen.",
       "pdfAnsehen": "PDF ansehen",
       "anlegen": "Offerte anlegen",
       "angelegt": "Richtofferte angelegt, PDF liegt bei der Offerte.",
@@ -2708,7 +2709,6 @@
         "preise": "Preise und Bandbreite geprüft",
         "foerderung": "Förderung (Pronovo) stimmt",
         "fragen": "Offene Fragen stehen in den Annahmen",
-        "seiten": "PDF angesehen, beide Seiten stimmen",
         "leitung": "Länge der Leitung zur Ladestation geprüft",
         "zev": "ZEV für Mehrfamilienhaus besprochen"
       },
@@ -15098,6 +15098,38 @@
       "textRichtpreis": "Nach dem Freigeben sieht der Kunde alle Varianten als Richtpreise zum Vergleichen. Wählen oder bestellen kann er nicht, er fragt den Termin vor Ort an.",
       "vorkommen": "In Variante {{liste}}",
       "nichtWaehlbar": "In Variante {{liste}} kann der Kunde das nicht wählen: Dort fehlt, was es braucht, oder etwas fest Eingebautes passt nicht dazu."
+    }
+  },
+  "weg": {
+    "titel": "Bis zum Vertrag",
+    "hier": "hier",
+    "erledigt": "erledigt",
+    "stand": "{{n}} von {{von}}",
+    "offen_one": "{{count}} Punkt offen",
+    "offen_other": "{{count}} Punkte offen",
+    "hierFertig": "hier alles erledigt",
+    "schritt": {
+      "termin": "Termin vor Ort",
+      "offerte": "Offerte",
+      "vertrag": "Vertrag"
+    },
+    "punkt": {
+      "termin": "Termin vereinbaren",
+      "vorOrt": "Vor Ort erfassen (Vor-Ort-Modus) und abschliessen",
+      "offertbereit": "Termin mit «Offertbereit» abschliessen, sonst fehlt für die Offerte noch etwas",
+      "angelegt": "Offerte erstellen (Eturnity-PDF oder Richtofferte)",
+      "verbindlich": "Richtofferte: verbindliche Offerte aus Eturnity hochladen",
+      "preis": "Betrag eintragen",
+      "pdf": "Offert-PDF ablegen",
+      "variante": "Variante wählen, die der Kunde will",
+      "versendet": "Offerte senden",
+      "angenommen": "Annahme des Kunden eintragen",
+      "vorbereitet": "Werkvertrag vorbereiten (Auftrag erstellen)",
+      "ziele": "Kundenziele eintragen (sonst ohne Ziele senden)",
+      "beginn": "Montagetermin eintragen (sonst «nach Absprache»)",
+      "email": "Mail-Adresse des Kunden eintragen",
+      "vertragVersendet": "Vertrag an den Kunden senden",
+      "unterschrieben": "Unterschrift des Kunden (Portal oder «Unterschrieben»)"
     }
   }
 }

@@ -24510,6 +24510,7 @@ export type Database = {
         Args: { p_bis: string; p_mandant: string; p_tage: Json; p_von: string }
         Returns: number
       }
+      weg_zum_vertrag: { Args: { p_offerte_id?: string; p_verkaufschance_id?: string }; Returns: Json }
       werbe_kampagne_papierkorb: { Args: { p_id: string }; Returns: undefined }
       werbe_kampagne_speichern: { Args: { p: Json }; Returns: string }
       werbe_kosten_einlesen: { Args: { p_mandant: string; p_zeilen: Json }; Returns: Json }

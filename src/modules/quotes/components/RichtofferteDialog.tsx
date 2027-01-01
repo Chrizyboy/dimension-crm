@@ -7,7 +7,6 @@ import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Textarea } from '@/components/ui/input'
-import { Checkbox } from '@/components/ui/schalter'
 import { useMwst } from '@/hooks/useMwst'
 import i18n from '@/i18n'
 import { formatDatum } from '@/lib/format'
@@ -84,7 +83,8 @@ export default function RichtofferteDialog({
     : ''
   const terminAb = eigenerTermin ?? vorschlagTermin
   const [annahmen, setAnnahmen] = useState<string | null>(null)
-  const [erledigt, setErledigt] = useState<Set<string>>(new Set())
+  // Andy muss das PDF einmal gesehen haben; das merkt der Dialog selbst (früher ein Häkchen ohne Prüfung, M7).
+  const [pdfGesehen, setPdfGesehen] = useState(false)
   const [laeuft, setLaeuft] = useState<'pdf' | 'anlegen' | null>(null)
 
   const leerLead = {
@@ -105,7 +105,6 @@ export default function RichtofferteDialog({
   const tk = i18n.getFixedT(sprache)
   const vorschlagAnnahmen = ergebnis ? ergebnis.annahmen.map((a) => tk(a.k, a.w ?? {})).join('\n') : ''
   const punkte = eingabe && ergebnis ? checkliste(eingabe, ergebnis) : []
-  const alleErledigt = punkte.every((p) => erledigt.has(p))
   const eingabeFehler = eingabe && daten.data ? richtofferteFehler(eingabe, daten.data.preise.regeln) : null
   // Auch nur Wärmepumpe, Dach oder Klima als Richtpreis ist eine Richtofferte (Prüfung 1.1.2027: «kann nur Solar»).
   const leer =
@@ -183,6 +182,7 @@ export default function RichtofferteDialog({
     try {
       const bytes = await pdf(t('offerten.ro.entwurf'))
       window.open(URL.createObjectURL(new Blob([bytes as BlobPart], { type: 'application/pdf' })), '_blank', 'noopener')
+      setPdfGesehen(true)
     } catch (f) {
       meldeFehler(f, 'offerten.richtofferte')
     } finally {
@@ -219,14 +219,14 @@ export default function RichtofferteDialog({
         beschreibung={t('offerten.ro.beschreibung')}
         fuss={
           <div className="flex flex-wrap items-center justify-end gap-2">
-            {!alleErledigt && !leer && (
+            {!pdfGesehen && !leer && (
               <span className="text-muted-foreground text-xs">{t('offerten.ro.erstCheckliste')}</span>
             )}
             <Button variant="secondary" disabled={leer} laedt={laeuft === 'pdf'} onClick={() => void zeigePdf()}>
               <FileText />
               {t('offerten.ro.pdfAnsehen')}
             </Button>
-            <Button disabled={leer || !alleErledigt} laedt={laeuft === 'anlegen'} onClick={() => void erstelle()}>
+            <Button disabled={leer || !pdfGesehen} laedt={laeuft === 'anlegen'} onClick={() => void erstelle()}>
               <FileCheck2 />
               {t('offerten.ro.anlegen')}
             </Button>
@@ -273,23 +273,9 @@ export default function RichtofferteDialog({
               <p className="text-muted-foreground pt-1 text-xs">{t('offerten.ro.annahmenHinweis')}</p>
             </AkteAbschnitt>
             <AkteAbschnitt titel={t('offerten.ro.checkliste')}>
-              <ul className="flex flex-col gap-1.5">
+              <ul className="text-muted-foreground flex list-disc flex-col gap-1 pl-5 text-sm">
                 {punkte.map((p) => (
-                  <li key={p}>
-                    <label className="flex items-start gap-2 text-sm">
-                      <Checkbox
-                        className="mt-0.5"
-                        checked={erledigt.has(p)}
-                        onCheckedChange={(an) => {
-                          const neu = new Set(erledigt)
-                          if (an === true) neu.add(p)
-                          else neu.delete(p)
-                          setErledigt(neu)
-                        }}
-                      />
-                      {t(p)}
-                    </label>
-                  </li>
+                  <li key={p}>{t(p)}</li>
                 ))}
               </ul>
             </AkteAbschnitt>

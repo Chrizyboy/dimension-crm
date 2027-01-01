@@ -363,9 +363,12 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
 /** Summe eines Blocks in Rappen. */
 export const blockSumme = (b: RoBlock) => b.positionen.reduce((s, x) => s + x.rappen, 0)
 
-/** Interne Checkliste für Andy (Kap. 9), je nach Offerte. */
+/**
+ * Was Andy vor dem Anlegen prüft (Kap. 9), je nach Offerte. Nur Hinweise, kein Abhaken mehr (Chris 1.1.2027: eine
+ * gemeinsame Liste); dass das PDF angesehen ist, merkt der Dialog selbst.
+ */
 export function checkliste(e: RoEingabe, r: RoErgebnis): string[] {
-  const k = ['dach', 'ausrichtung', 'preise', 'foerderung', 'fragen', 'seiten']
+  const k = ['dach', 'ausrichtung', 'preise', 'foerderung', 'fragen']
   if (r.module > 0) k.splice(2, 0, 'geruest')
   if (e.system === 'indach') k.splice(1, 0, 'unterdach')
   if (e.ladestation) k.push('leitung')

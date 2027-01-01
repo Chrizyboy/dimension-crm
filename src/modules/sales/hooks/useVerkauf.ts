@@ -134,6 +134,7 @@ export function useVerkaufAenderung<T, R>(ausfuehren: (eingabe: T) => Promise<R>
     onSuccess: () => {
       void client.invalidateQueries({ queryKey: VERKAUF_SCHLUESSEL })
       void client.invalidateQueries({ queryKey: KONTAKT_SCHLUESSEL })
+      void client.invalidateQueries({ queryKey: ['weg-zum-vertrag'] })
     },
   })
 }

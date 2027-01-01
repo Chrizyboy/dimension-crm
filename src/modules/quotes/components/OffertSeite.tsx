@@ -1,6 +1,8 @@
 import { FileText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
+import { WegZumVertrag } from '@/components/shared/WegZumVertrag'
+import { Karte } from '@/components/ui/karte'
 import { KiAkteAbschnitt } from '@/components/shared/ki/KiAkteAbschnitt'
 import { AutomatischGeplant } from '@/components/shared/automatik/AutomatischGeplant'
 import { Leerzustand } from '@/components/shared/Zustaende'
@@ -17,14 +19,13 @@ import { OffertVerlauf } from './OffertVerlauf'
 import { OffertVersionen } from './OffertVersionen'
 import { PdfWerteAbschnitt } from './PdfWerteAbschnitt'
 import { StuecklisteBox } from './StuecklisteBox'
-import { UnterlagenBox } from './UnterlagenBox'
 import { VariantenBox } from './VariantenBox'
 import { VARIANTEN } from '../lib/zusaetze'
 import { WirtschaftlichkeitKarte } from './WirtschaftlichkeitKarte'
 
 /**
  * Offert-Akte als ganze Seite (wie die Fall-Akte im Service): Kopf mit Aktionen, Schritte vom Termin bis zum
- * Entscheid, links Kunde/Unterlagen/Versionen, Mitte Varianten/Werte/KI/Verlauf, rechts nächster Schritt und Chance.
+ * Entscheid, links Kunde/«Bis zum Vertrag»/Versionen, Mitte Varianten/Werte/KI/Verlauf, rechts nächster Schritt und Chance.
  */
 export default function OffertSeite({ o, onZurueck }: { o: Offerte | null; onZurueck: () => void }) {
   const { t } = useTranslation()
@@ -40,7 +41,10 @@ export default function OffertSeite({ o, onZurueck }: { o: Offerte | null; onZur
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
           <KundeBox o={o} />
-          <UnterlagenBox o={o} />
+          {/* Früher «Unterlagen» zum Ankreuzen; jetzt die gemeinsame Liste vom Termin bis zum Vertrag (Chris 1.1.2027). */}
+          <Karte className="min-w-0 px-3">
+            <WegZumVertrag hier="offerte" anker={{ offerteId: o.id }} />
+          </Karte>
           <OffertVersionen o={o} dokumente={dokumente} />
         </div>
         <div className="flex min-w-0 flex-col gap-4">

@@ -1,4 +1,4 @@
-# 0087 – Kundenportal mit Leben: Bilder, Live-Ansicht, Foto der Ansprechperson
+# 0088 – Kundenportal mit Leben: Bilder, Live-Ansicht, Foto der Ansprechperson
 
 Stand: 01.01.2027
 
