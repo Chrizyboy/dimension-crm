@@ -165,7 +165,16 @@ export default function Rechnungen({
         )}
         {/* Wie V234: «Aus dem CRM» (hier entstanden) und «AbaNinja» (direkt dort gestellt, vom Abgleich übernommen). */}
         <ReiterInhalt value="crm" className="pt-4">
-          <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} quelle="crm" />
+          <RechnungListe
+            aktiveId={rechnungId}
+            onOeffnen={oeffnen}
+            filter={filter}
+            onFilter={setFilter}
+            quelle="crm"
+            onZuVerrechnen={() => {
+              onNavigation({ reiter: 'verrechnen', rechnung: null })
+            }}
+          />
         </ReiterInhalt>
         <ReiterInhalt value="aba" className="pt-4">
           <RechnungListe
@@ -177,7 +186,15 @@ export default function Rechnungen({
           />
         </ReiterInhalt>
         <ReiterInhalt value="rechnungen" className="pt-4">
-          <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} />
+          <RechnungListe
+            aktiveId={rechnungId}
+            onOeffnen={oeffnen}
+            filter={filter}
+            onFilter={setFilter}
+            onZuVerrechnen={() => {
+              onNavigation({ reiter: 'verrechnen', rechnung: null })
+            }}
+          />
         </ReiterInhalt>
         <ReiterInhalt value="mahnlauf" className="pt-4">
           <Mahnlauf onRechnung={oeffnen} />

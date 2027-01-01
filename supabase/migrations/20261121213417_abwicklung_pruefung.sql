@@ -65,6 +65,52 @@ begin
 end
 $$;
 
+-- «Letzten Bau-Schritt rückgängig» nimmt nur zurück, was beim letzten Einplanen geschah. Was seither von Hand
+-- erledigt oder geplant wurde (Bewilligungen, Einsätze, Anlage), bleibt; der Schritt steht im Verlauf (Prüfung 1.1.2027:
+-- Bewilligungen 3 von 3 fielen auf 0 von 3, der Einsatz verschwand).
+create or replace function public.projekt_bau_rueckgaengig(p_id uuid)
+returns void
+language plpgsql security invoker set search_path = '' as $$
+declare
+  v jsonb;
+  s jsonb;
+  v_am timestamptz;
+  pr public.projekte;
+begin
+  select * into pr from public.projekte where id = p_id and geloescht_am is null for update;
+  v := pr.bau_vorher;
+  if v is null then raise exception using errcode = 'P0001', message = 'projekt.nichts_rueckgaengig'; end if;
+  -- Einplanen, Schritte und Einsätze laufen in einer Transaktion: alles mit Zeitstempel danach kam später dazu.
+  v_am := coalesce((v ->> 'am')::timestamptz, '-infinity'::timestamptz);
+
+  update public.projekte set status = v ->> 'status', bau_status = v ->> 'bau_status',
+         baubeginn = (v ->> 'baubeginn')::date, werktage = (v ->> 'werktage')::numeric,
+         standort_id = (v ->> 'standort_id')::uuid, material_status = v ->> 'material_status',
+         unterzeichnet_am = (v ->> 'unterzeichnet_am')::date, bau_vorher = null
+   where id = p_id;
+
+  -- Schritte: frühere Werte zurück, neu entstandene in den Papierkorb; später von Hand geänderte bleiben.
+  for s in select * from jsonb_array_elements(v -> 'schritte') loop
+    update public.projekt_schritte set stand = s ->> 'stand', eingereicht_am = (s ->> 'eingereicht_am')::date,
+           erledigt_am = (s ->> 'erledigt_am')::date, geloescht_am = (s ->> 'geloescht_am')::timestamptz
+     where id = (s ->> 'id')::uuid and geaendert_am <= v_am;
+  end loop;
+  update public.projekt_schritte set geloescht_am = now()
+   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+     and id not in (select (x ->> 'id')::uuid from jsonb_array_elements(v -> 'schritte') x);
+  update public.einsaetze set geloescht_am = now()
+   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+     and id not in (select x::text::uuid from jsonb_array_elements_text(v -> 'einsaetze') x);
+  update public.anlagen set geloescht_am = now()
+   where projekt_id = p_id and geloescht_am is null and erstellt_am <= v_am
+     and id not in (select x::text::uuid from jsonb_array_elements_text(v -> 'anlagen') x);
+
+  perform intern.vermerke(pr.kontakt_id, null, pr.id,
+    'Einplanen vom ' || to_char(v_am at time zone 'Europe/Zurich', 'DD.MM.YYYY HH24:MI') || ' rückgängig gemacht',
+    jsonb_build_object('projekt_id', pr.id));
+end
+$$;
+
 -- 2. IBN-Protokoll ----------------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.rapport_abschliessen(p_id uuid, p jsonb DEFAULT '{}'::jsonb)
  RETURNS void
@@ -594,12 +640,15 @@ begin
       values (case when exists (select 1 from public.werkvertraege where nummer = o.nummer)
                    then o.nummer || '-' || (select count(*) + 1 from public.werkvertraege where nummer like o.nummer || '%')
                    else o.nummer end,
-              o.id, pr.id, o.kontakt_id, firma, spr, wert, 'erstellt', current_date, kond,
+              -- Die Zahlungsbedingung steht in angaben.zahlung; die Notiz bleibt für Menschen (war «40_30_30»).
+              o.id, pr.id, o.kontakt_id, firma, spr, wert, 'erstellt', current_date, null,
               coalesce(ang, '{}') || jsonb_build_object('zahlung', zahlung));
     elsif wv.status in ('entwurf', 'erstellt', 'versendet') then
       ang := coalesce(ang, intern.werkvertrag_angaben(wv.angaben)) || jsonb_build_object('zahlung', zahlung);
       update public.werkvertraege
-         set projekt_id = pr.id, firma_id = firma, sprache = spr, betrag_rappen = wert, notiz = kond,
+         set projekt_id = pr.id, firma_id = firma, sprache = spr, betrag_rappen = wert,
+             notiz = case when notiz in (select a.schluessel from public.auswahlwerte a where a.liste = 'zahlungskondition')
+                          then null else notiz end,
              angaben = ang,
              version = case when wv.status = 'versendet' or betrag_rappen is distinct from wert
                               or sprache is distinct from spr or angaben is distinct from ang
@@ -920,6 +969,10 @@ end
 $function$
 
 ;
+
+-- Bisherige Verträge: technischer Schlüssel der Zahlungsbedingung aus der Notiz (Akte und Zeitachse zeigten ihn).
+update public.werkvertraege set notiz = null
+ where notiz in (select a.schluessel from public.auswahlwerte a where a.liste = 'zahlungskondition');
 
 -- 8. Service-Einsatz ---------------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.service_einsatz(p_id uuid, p_termin timestamp with time zone, p_dauer integer, p_person uuid, p_team uuid[])

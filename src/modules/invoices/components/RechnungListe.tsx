@@ -24,6 +24,7 @@ export function RechnungListe({
   filter,
   onFilter: setFilter,
   quelle,
+  onZuVerrechnen,
 }: {
   aktiveId: string | null
   onOeffnen: (id: string) => void
@@ -31,6 +32,8 @@ export function RechnungListe({
   onFilter: (f: RechnungFilter) => void
   /** Nur Rechnungen aus dem CRM oder nur die direkt in AbaNinja gestellten (Reiter wie V234); leer = alle. */
   quelle?: 'crm' | 'abaninja'
+  /** Öffnet «Zu verrechnen»: der Reiter steht wie in V234 nicht in der Leiste, der leere Zustand verweist darauf. */
+  onZuVerrechnen?: () => void
 }) {
   const { t, i18n } = useTranslation()
   const [suche, setSuche] = useState('')
@@ -134,7 +137,20 @@ export function RechnungListe({
             onOeffnen(r.id)
           }}
           beschriftung={t('rechnungen.reiter.rechnungen')}
-          leer={<Leerzustand icon={ReceiptText} titel={t('rechnungen.leer')} text={t('rechnungen.leerText')} />}
+          leer={
+            <Leerzustand
+              icon={ReceiptText}
+              titel={t('rechnungen.leer')}
+              text={t('rechnungen.leerText')}
+              aktion={
+                onZuVerrechnen && (
+                  <Button variant="secondary" onClick={onZuVerrechnen}>
+                    {t('rechnungen.reiter.verrechnen')}
+                  </Button>
+                )
+              }
+            />
+          }
         />
       )}
     </div>

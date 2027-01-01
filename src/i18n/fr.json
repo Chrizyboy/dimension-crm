@@ -5001,7 +5001,13 @@
       "zuruecknehmen": "Retour aux commandes",
       "rueckgaengig": "Annuler la dernière étape de chantier",
       "spaet_one": "{{count}} autorisation en retard",
-      "spaet_other": "{{count}} autorisations en retard"
+      "spaet_other": "{{count}} autorisations en retard",
+      "rueckgaengigFrage": {
+        "titel": "Annuler la dernière étape de chantier ?",
+        "wann": "Planifié le {{am}}.",
+        "was": "L’état, la date de chantier et les jours de montage reviennent à l’état d’avant la planification. Les interventions et étapes créées ou réglées lors de la planification sont annulées ou mises à la corbeille.",
+        "bleibt": "Ce qui a été fait ou planifié à la main depuis (p. ex. autorisations, autres interventions) reste. L’étape figure dans l’historique."
+      }
     },
     "feld": {
       "standort": "Site",
@@ -5697,7 +5703,8 @@
         "abwesend": "{{name}} est absent·e ce jour-là",
         "baustelle": "{{name}} est prévu·e sur le chantier {{was}}",
         "service": "{{name}} a déjà l’intervention {{was}}"
-      }
+      },
+      "vergangen": "Ce rendez-vous est dans le passé. Merci de vérifier la date : le client voit le rendez-vous dans le portail."
     },
     "zuteilen": {
       "an": "Attribuer à",
@@ -7775,7 +7782,9 @@
       },
       "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
       "allesGut": "Montant et données sont complets."
-    }
+    },
+    "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
+    "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer »."
   },
   "spesen": {
     "titel": "Frais",

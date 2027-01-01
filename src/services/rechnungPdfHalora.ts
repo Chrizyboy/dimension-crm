@@ -1,3 +1,4 @@
+import { formatKundennummer } from '@/lib/kontakt'
 import type { TFunction } from 'i18next'
 import { formatChf, formatDatum } from '@/lib/format'
 import { HALORA_WEB } from '@/lib/haloraMarke'
@@ -47,7 +48,9 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
   ])
   b.y += 8
   titel(b, kopfTitel)
-  if (r.titel.trim() && r.titel.trim() !== r.positionen[0]?.text.trim()) unterzeile(b, r.titel)
+  // Keine Unterzeile, die nur den Kopftitel wiederholt («Teilrechnung / Teilrechnung 200005»).
+  const unter = r.titel.trim()
+  if (unter && unter !== r.positionen[0]?.text.trim() && !unter.startsWith(kopfTitel)) unterzeile(b, r.titel)
   else b.y -= 10
 
   const angaben: [string, string][] = [
@@ -61,7 +64,9 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
           ],
         ]
       : []),
-    ...(r.kundennummer ? [[t('rechnungen.pdf.kundennummer'), String(r.kundennummer)] as [string, string]] : []),
+    ...(r.kundennummer
+      ? [[t('rechnungen.pdf.kundennummer'), formatKundennummer(r.kundennummer)] as [string, string]]
+      : []),
     ...(r.kunden_referenz ? [[t('rechnungen.pdf.referenz'), r.kunden_referenz] as [string, string]] : []),
     [
       t('rechnungen.pdf.faellig'),
@@ -110,11 +115,7 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
     })),
     { zellen: [t('rechnungen.pdf.netto'), ...leer, chf(r.netto_rappen)] },
     {
-      zellen: [
-        t(r.inkl_mwst ? 'rechnungen.pdf.mwstInkl' : 'rechnungen.pdf.mwst', { satz }),
-        ...leer,
-        chf(r.mwst_rappen),
-      ],
+      zellen: [t('rechnungen.pdf.mwst', { satz }), ...leer, chf(r.mwst_rappen)],
     },
     { zellen: [t('rechnungen.pdf.totalInkl'), ...leer, chf(r.total_rappen)], art: 'summe' },
     ...(r.bezahlt_rappen > 0

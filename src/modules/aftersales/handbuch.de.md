@@ -93,7 +93,7 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
-- 01.01.2027: **Erledigt** fragt nach, was gemacht wurde, und zeigt offene Checklisten-Punkte und einen späteren Einsatz. Ein Einsatz vor dem Eingang des Falls wird abgewiesen, im Verlauf stehen die Namen des Teams.
+- 01.01.2027: **Erledigt** fragt nach, was gemacht wurde, und zeigt offene Checklisten-Punkte und einen späteren Einsatz. Ein Einsatz vor dem Eingang des Falls wird abgewiesen, im Verlauf stehen die Namen des Teams. **Einsatz planen** warnt, wenn der Termin in der Vergangenheit liegt; vor dem Eingang des Falls nimmt die Datenbank ihn nicht an.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

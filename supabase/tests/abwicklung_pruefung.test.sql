@@ -6,7 +6,7 @@
 -- Beträge mit Apostroph im Verlauf.
 -- Ausführen: npm run db:test
 begin;
-select plan(26);
+select plan(28);
 set local timezone = 'Europe/Zurich';
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000ab0a1', 'ab-gl@test.local');
@@ -43,6 +43,16 @@ select is(public.projekt_bau_planen('00000000-0000-0000-0000-0000000ab0e3',
   jsonb_build_object('von', current_date - 20, 'bis', current_date - 18, 'gebaut', true)), 'gebaut',
   'mit ausdrücklicher Bestätigung: Altprojekt als gebaut');
 select lives_ok($$ select public.projekt_bau_rueckgaengig('00000000-0000-0000-0000-0000000ab0e3') $$, 'Rückgängig geht weiter');
+-- Rückgängig nimmt nur das letzte Einplanen zurück: was danach kam, bleibt (hier: Einplanen «vor einer Stunde»).
+select public.projekt_bau_planen('00000000-0000-0000-0000-0000000ab0e3',
+  jsonb_build_object('von', current_date + 30, 'bis', current_date + 32));
+update public.projekte set bau_vorher = jsonb_set(bau_vorher, '{am}', to_jsonb(now() - interval '1 hour'))
+ where id = '00000000-0000-0000-0000-0000000ab0e3';
+select public.projekt_bau_rueckgaengig('00000000-0000-0000-0000-0000000ab0e3');
+select is((select count(*)::int from public.einsaetze where projekt_id = '00000000-0000-0000-0000-0000000ab0e3' and geloescht_am is null), 1,
+  'später entstandener Einsatz bleibt');
+select ok(exists (select 1 from public.aktivitaeten where projekt_id = '00000000-0000-0000-0000-0000000ab0e3'
+                   and text like 'Einplanen vom % rückgängig gemacht'), 'Rückgängig steht im Verlauf');
 
 -- 2. IBN-Protokoll ------------------------------------------------------------------------------------------
 insert into public.rapporte (id, art, projekt_id, datum, arbeiten) values

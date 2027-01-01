@@ -174,3 +174,13 @@ export async function ladeKundenWartung(
   if (error) throw error
   return data
 }
+
+/**
+ * Offene Raten eines Projekts (Zahlungsplan ohne Rechnung): Anzahl und Summe in Rappen. Für den Hinweis im Dialog
+ * «Neue Rechnung», damit neben einer offenen Rate keine zweite Forderung über denselben Betrag entsteht.
+ */
+export async function ladeOffeneRaten(projektId: string): Promise<{ anzahl: number; summe: number }> {
+  const { data, error } = await db().from('offene_tranchen').select('betrag_rappen').eq('projekt_id', projektId)
+  if (error) throw error
+  return { anzahl: data.length, summe: data.reduce((a, x) => a + (x.betrag_rappen ?? 0), 0) }
+}

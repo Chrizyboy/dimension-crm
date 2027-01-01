@@ -5001,7 +5001,13 @@
       "zuruecknehmen": "Zurück zu den Aufträgen",
       "rueckgaengig": "Letzten Bau-Schritt rückgängig",
       "spaet_one": "{{count}} Bewilligung überfällig",
-      "spaet_other": "{{count}} Bewilligungen überfällig"
+      "spaet_other": "{{count}} Bewilligungen überfällig",
+      "rueckgaengigFrage": {
+        "titel": "Letzten Bau-Schritt rückgängig machen?",
+        "wann": "Eingeplant am {{am}}.",
+        "was": "Stand, Bautermin und Montagetage kommen zurück auf den Stand vor dem Einplanen. Einsätze und Schritte, die beim Einplanen entstanden oder gesetzt wurden, gehen zurück bzw. in den Papierkorb.",
+        "bleibt": "Was seither von Hand erledigt oder geplant wurde (z. B. Bewilligungen, weitere Einsätze), bleibt. Der Schritt steht im Verlauf."
+      }
     },
     "feld": {
       "standort": "Standort",
@@ -5697,7 +5703,8 @@
         "abwesend": "{{name}} ist an dem Tag abwesend",
         "baustelle": "{{name}} ist auf der Baustelle {{was}} eingeteilt",
         "service": "{{name}} hat schon den Service-Termin {{was}}"
-      }
+      },
+      "vergangen": "Dieser Termin liegt in der Vergangenheit. Bitte das Datum prüfen: der Kunde sieht den Termin im Portal."
     },
     "zuteilen": {
       "an": "Zuteilen an",
@@ -7775,7 +7782,9 @@
       },
       "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
       "allesGut": "Betrag und Angaben sind vollständig."
-    }
+    },
+    "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen»."
   },
   "spesen": {
     "titel": "Spesen",
