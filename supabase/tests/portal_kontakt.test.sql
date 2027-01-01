@@ -4,6 +4,11 @@
 begin;
 select plan(11);
 
+-- Die französische Fassung bleibt im Portal. Halora blendet sie nur aus (einstellungen.sprachen, Chris 01.01.2027):
+-- Für diesen Test ist sie eingeschaltet, damit sie geprüft bleibt.
+update public.einstellungen set wert = jsonb_set(wert, '{mandate,halora}', '["de", "fr"]')
+ where schluessel = 'sprachen';
+
 update public.einstellungen
    set wert = jsonb_set(wert, '{mandate,halora}',
          '{"firma": "Halora Energie AG", "telefon_de": "+41 56 555 01 23", "telefon_fr": null, "email": "Info@Halora.test"}')

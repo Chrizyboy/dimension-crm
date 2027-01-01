@@ -1,4 +1,5 @@
 import { alsMandant, type Mandant } from '@/lib/mandat'
+import { alsSprachen, type SprachAngebot } from '@/lib/sprachen'
 import { supabase } from '@/services/supabase'
 
 /** Ein Mandat, in das die angemeldete Person wechseln darf. */
@@ -38,6 +39,16 @@ export async function ladeMeineMandate(): Promise<MeineMandate | null> {
     aktiv: alsMandant(roh.aktiv),
     mandate: (roh.mandate ?? []).map((m) => ({ schluessel: alsMandant(m.schluessel), name: m.name })),
   }
+}
+
+/**
+ * Sprachen der App und der Kundinnen und Kunden im aktiven Mandat (Funktion meine_sprachen). Halora bietet nur
+ * Deutsch an; die Monteure behalten in der App ihre Sprache.
+ */
+export async function ladeMeineSprachen(): Promise<SprachAngebot | null> {
+  const roh = (await rufe('meine_sprachen')) as { oberflaeche?: unknown; kunden?: unknown } | null
+  if (!roh) return null
+  return { oberflaeche: alsSprachen(roh.oberflaeche), kunden: alsSprachen(roh.kunden) }
 }
 
 /** Wechselt das aktive Mandat; die Datenbank prüft, ob die Person dorthin darf. */

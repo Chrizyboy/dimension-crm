@@ -126,6 +126,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Halora uniquement en allemand : dans le mandat Halora, le champ **Langue** du lead disparaît. Dimension Solaire ne change pas.
 - 01.01.2027 : Les demandes de halora.ch indiquent le **type de bâtiment** (maison individuelle, immeuble locatif, commercial, agriculture, nouveau : « Commune, bâtiment public »). Si le calculateur a compté avec une batterie, **Batterie** figure dans l’intérêt ; 0 kWh ne compte pas. Une commune ne devient jamais un grand projet, son souhait figure dans la note.
 - 01.01.2027 : Une liste commune **Jusqu’au contrat** remplace la check-list de visite dans le dossier : rendez-vous, offre et contrat montrent les mêmes points, les données viennent du mode sur place. **Prêt pour l’offre** transmet tout de suite le lead à l’offre.
 - 01.01.2027 : **Saisir un contact** n’enregistre plus d’entrée vide, une nouvelle date de rappel convenue vaut aussi pour « Recontacter plus tard », et « Pas joint » n’avance plus un rappel convenu. Sans date de rendez-vous, la fenêtre indique ce qui manque. Un double-clic sur « Enregistrer » ne crée plus qu’une entrée.

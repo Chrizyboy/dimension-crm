@@ -12,6 +12,7 @@ import { useAktion } from '../hooks/useAktion'
 import { useKatalog, useKundenAnlagen } from '../hooks/useVertraege'
 import { brauchtBestandsaufnahme, findePaket, stufeText, tarif } from '../lib/tarif'
 import { vertragSchema, zahlAusFeld } from '../schema'
+import { useSprachen } from '@/stores/sprachen'
 import { vertragSpeichern } from '../services/vertraege'
 import { STATUS, type Bestandsaufnahme, type Vertrag } from '../types'
 import { AnlageFelder, type AnlageAngaben } from './AnlageFelder'
@@ -36,6 +37,8 @@ export function VertragDialog({
   onGespeichert: (id: string) => void
 }) {
   const { t, i18n } = useTranslation()
+  // Sprachen für Kundinnen und Kunden des aktiven Mandats (Halora: nur Deutsch, dann fällt die Auswahl weg).
+  const kundenSprachen = useSprachen((z) => z.kunden)
   const { laeuft, aus } = useAktion()
   const status = useAuswahl('wartungsstatus')
   const katalog = useKatalog().data ?? undefined
@@ -237,19 +240,18 @@ export function VertragDialog({
                 }}
               />
             </Feld>
-            <Feld id="wv-sprache" label={t('wartung.feld.sprache')}>
-              <Auswahl
-                id="wv-sprache"
-                value={w.sprache}
-                onValueChange={(s) => {
-                  setW({ ...w, sprache: s === 'fr' ? 'fr' : 'de' })
-                }}
-                optionen={[
-                  { wert: 'de', text: t('wartung.sprache.de') },
-                  { wert: 'fr', text: t('wartung.sprache.fr') },
-                ]}
-              />
-            </Feld>
+            {kundenSprachen.length > 1 && (
+              <Feld id="wv-sprache" label={t('wartung.feld.sprache')}>
+                <Auswahl
+                  id="wv-sprache"
+                  value={w.sprache}
+                  onValueChange={(s) => {
+                    setW({ ...w, sprache: s === 'fr' ? 'fr' : 'de' })
+                  }}
+                  optionen={kundenSprachen.map((s) => ({ wert: s, text: t(`wartung.sprache.${s}`) }))}
+                />
+              </Feld>
+            )}
           </div>
           {bedingungen && (
             <p className="text-muted-foreground -mt-2 text-xs">

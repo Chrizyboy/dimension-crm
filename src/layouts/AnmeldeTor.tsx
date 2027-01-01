@@ -6,7 +6,9 @@ import { Logo } from '@/components/shared/Logo'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
 import { abmelden, speichereMeineDarstellung, speichereMeineSprache } from '@/services/anmeldung'
+import { wirksameSprache } from '@/lib/sprachen'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useSprachen } from '@/stores/sprachen'
 import type { Sprache } from '@/types/modul'
 import { useUi, type Darstellung } from '@/stores/ui'
 import { Anmeldeseite } from './Anmeldeseite'
@@ -22,6 +24,7 @@ export function AnmeldeTor({ children }: { children: ReactNode }) {
 
   const sprache = useUi((z) => z.sprache)
   const darstellung = useUi((z) => z.darstellung)
+  const angebot = useSprachen((z) => z.oberflaeche)
   const gerade = useRef(false)
   const imProfil = useRef<Sprache | null>(null)
   const darstellungImProfil = useRef<Darstellung | null>(null)
@@ -53,6 +56,16 @@ export function AnmeldeTor({ children }: { children: ReactNode }) {
     imProfil.current = sprache
     void speichereMeineSprache(sprache).catch(() => null)
   }, [sprache, ich])
+
+  // Bietet das Mandat die Sprache der Person nicht an (Halora: nur Deutsch), wechselt nur die Anzeige. Im Profil
+  // bleibt ihre Sprache stehen: Im anderen Mandat, oder wenn Französisch wieder eingeschaltet wird, gilt sie wieder.
+  useEffect(() => {
+    if (!ich) return
+    const soll = wirksameSprache(sprache, angebot)
+    if (soll === sprache) return
+    imProfil.current = soll
+    setSprache(soll)
+  }, [angebot, sprache, ich, setSprache])
 
   // Gleich für Hell/Dunkel: jede Umschaltung (Kopfzeile, Mein Konto, Befehl) kommt sofort ins Profil,
   // damit PC und Handy derselben Person gleich aussehen. Der Vergleich mit dem Profil verhindert,

@@ -55,25 +55,28 @@ function anmeldung(ctx) {
     { id: 'anmeldung' },
     h('p', null, fuelle(ctx.t.hilfe.angemeldet, { name: anrede(ctx.sicht.person, ctx.t.anreden) })),
     z.email ? h('p', { klasse: 'leise' }, fuelle(t.mail, { email: z.email })) : null,
-    h(
-      'fieldset',
-      { klasse: 'wahl' },
-      h('legend', null, t.sprache),
-      ['de', 'fr'].map((s) =>
-        h(
-          'label',
-          null,
-          h('input', {
-            type: 'radio',
-            name: 'z-sprache',
-            value: s,
-            checked: s === ctx.sprache,
-            onchange: () => waehle(s),
-          }),
-          h('span', { lang: s }, t.sprachen[s]),
-        ),
-      ),
-    ),
+    // Die Sprachwahl erscheint nur, wenn Halora mehr als eine Sprache anbietet.
+    ctx.sprachen.length > 1
+      ? h(
+          'fieldset',
+          { klasse: 'wahl' },
+          h('legend', null, t.sprache),
+          ctx.sprachen.map((s) =>
+            h(
+              'label',
+              null,
+              h('input', {
+                type: 'radio',
+                name: 'z-sprache',
+                value: s,
+                checked: s === ctx.sprache,
+                onchange: () => waehle(s),
+              }),
+              h('span', { lang: s }, t.sprachen[s]),
+            ),
+          ),
+        )
+      : null,
     Number(z.geraete) > 1 ? h('p', null, fuelle(t.geraete, { n: z.geraete })) : null,
     frage,
     meldung,

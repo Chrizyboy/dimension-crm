@@ -126,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora nur noch Deutsch: Im Mandat Halora fällt am Lead das Feld **Sprache** weg. Dimension Solaire bleibt unverändert.
 - 01.01.2027: Anfragen von halora.ch bringen die **Gebäudeart** mit (Einfamilienhaus, Mehrfamilienhaus, Gewerbe, Landwirtschaft, neu auch «Gemeinde, öffentliches Gebäude»). Hat der Rechner mit einem Speicher gerechnet, steht **Batterie** beim Interesse; 0 kWh zählt nicht. Eine Gemeinde wird nie ein Grossprojekt, ihr Wunsch steht in der Notiz.
 - 01.01.2027: Eine gemeinsame Liste **Bis zum Vertrag** ersetzt die Checkliste der Besichtigung in der Akte: Termin, Offerte und Vertrag zeigen dieselben Punkte, die Angaben kommen aus dem Vor-Ort-Modus. **Offertbereit** gibt den Lead gleich an die Offerte.
 - 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt. Ein Doppelklick auf «Speichern» gibt nur noch einen Eintrag.

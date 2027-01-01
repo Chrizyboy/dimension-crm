@@ -36,7 +36,9 @@ import { meta as assistentMeta } from '@/modules/ai'
 import { AusgangKnopf, meta as ausgangMeta } from '@/modules/outbox'
 import { ZeitKnopf } from '@/modules/time'
 import { abmelden } from '@/services/anmeldung'
+import { SPRACHNAME } from '@/lib/sprachen'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useSprachen } from '@/stores/sprachen'
 import { useUi, type Darstellung } from '@/stores/ui'
 import { UpdateKnopf } from './Aktualisierung'
 import { Glocke } from './Benachrichtigungen'
@@ -53,6 +55,7 @@ export function Kopfzeile() {
   const { t } = useTranslation()
   const { sprache, darstellung, setSprache, setDarstellung, setBefehlspalette, setAssistent } = useUi()
   const ich = useAnmeldung((z) => z.ich)
+  const sprachen = useSprachen((z) => z.oberflaeche)
   const navigate = useNavigate()
   const name = ich?.name ?? t('konto.vorschau')
   // Einfache Ansicht (Monteure): keine Seitenleiste und keine Suche, das Logo steht immer hier.
@@ -199,20 +202,25 @@ export function Kopfzeile() {
                 <Monitor /> {t('einstellungen.system')}
               </MenueRadio>
             </MenueRadioGruppe>
-            <MenueTrenner />
-            <MenueTitel>{t('einstellungen.sprache')}</MenueTitel>
-            {(['de', 'fr'] as const).map((s) => (
-              <MenueEintrag
-                key={s}
-                onSelect={() => {
-                  setSprache(s)
-                }}
-              >
-                <Languages />
-                <span className="flex-1">{s === 'de' ? 'Deutsch' : 'Français'}</span>
-                {sprache === s && <Check className="!text-accent" />}
-              </MenueEintrag>
-            ))}
+            {/* Sprachwahl nur, wenn das Mandat mehr als eine Sprache anbietet (Halora: nur Deutsch). */}
+            {sprachen.length > 1 && (
+              <>
+                <MenueTrenner />
+                <MenueTitel>{t('einstellungen.sprache')}</MenueTitel>
+                {sprachen.map((s) => (
+                  <MenueEintrag
+                    key={s}
+                    onSelect={() => {
+                      setSprache(s)
+                    }}
+                  >
+                    <Languages />
+                    <span className="flex-1">{SPRACHNAME[s]}</span>
+                    {sprache === s && <Check className="!text-accent" />}
+                  </MenueEintrag>
+                ))}
+              </>
+            )}
             {ich && (
               <>
                 <MenueTrenner />

@@ -89,6 +89,7 @@ Nur Verträge mit Paket bekommen sie automatisch. Bei älteren Verträgen **Jahr
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora nur noch Deutsch: Wartungsverträge von Halora sind deutsch, das Feld **Sprache des Vertrags** fällt im Mandat Halora weg. Dimension Solaire bleibt unverändert.
 - 01.01.2027: Ein Vertragsbeginn vor 2000, mehr als zwei Jahre voraus oder (bei neuen Verträgen) mehr als ein Jahr zurück wird abgewiesen. Die MWST steht auf den Rappen genau, der Preis inkl. MWST auf 5 Rappen gerundet; die Differenz zeigt die Zeile **Rundung**.
 - 09.12.2026: Oben im Vertrag steht die Kette **Kunde › … › Projekt › Wartung**, jeder Teil öffnet seine Akte. Die Zahlen oben zeigen nur, was nicht 0 ist.
 - 03.12.2026: Wie im alten CRM ohne Reiter: die Liste der Wartungsverträge. **Inspektionen** öffnet der Knopf oben.

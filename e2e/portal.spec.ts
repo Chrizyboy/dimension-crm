@@ -13,6 +13,7 @@ import { anfrageTests } from './portalAnfrage'
 import { ergaenzungenTests } from './portalErgaenzungen'
 import { pruefrunde4Tests } from './portalPruefrunde4'
 import { rechnungenTests } from './portalRechnungen'
+import { sprachenTests } from './portalSprachen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
 import { variantenTests } from './portalVarianten'
@@ -244,6 +245,7 @@ test.describe('Kundenportal am PC', () => {
 meldungenTests()
 kontaktTests()
 zugangTests()
+sprachenTests()
 unterlagenTests()
 
 terminTests()

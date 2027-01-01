@@ -71,6 +71,8 @@ const anfang = () => ({
   // Die Offerte als Wärmepumpe, Klimaanlage oder Dachsanierung statt Solar (nur die Namen).
   gewerk: null,
   sprache: 'de',
+  // Sprachen, die das Mandat anbietet (`einstellungen.sprachen`). Schalter /nur-deutsch blendet Französisch aus.
+  sprachen: ['de', 'fr'],
   zaehler: {
     unterschreiben: 0,
     beleg: 0,
@@ -273,7 +275,7 @@ const istVertrag = (id) => id === FASSUNG || (!!id && id === vertragFassung(welt
 /** Beantwortet eine Anfrage wie die Edge Function. */
 export function antworte(schluessel, a) {
   if (schluessel !== SCHLUESSEL) return [401, { ok: false, fehler: 'schluessel' }]
-  if (a.aktion === 'kontakt') return [200, { ok: true, kontakt: KONTAKT }]
+  if (a.aktion === 'kontakt') return [200, { ok: true, kontakt: KONTAKT, sprachen: welt.sprachen }]
   if (a.aktion === 'code') return (welt.zaehler.code++, [200, { ok: true }])
   if (a.aktion === 'anmelden') {
     if (a.email !== EMAIL || a.code !== CODE || welt.gesperrt) return [401, { ok: false, fehler: 'code' }]
@@ -285,7 +287,7 @@ export function antworte(schluessel, a) {
   if (a.aktion === 'abmelden') return (welt.sitzungen.delete(a.token), [200, { ok: true }])
   if (a.aktion === 'abmelden_alle') return (welt.sitzungen.clear(), [200, { ok: true }])
   if (a.aktion === 'sprache') {
-    if (a.sprache !== 'de' && a.sprache !== 'fr') return [400, { ok: false, fehler: 'sprache' }]
+    if (!welt.sprachen.includes(a.sprache)) return [400, { ok: false, fehler: 'sprache' }]
     welt.sprache = a.sprache
     return [200, { ok: true, sprache: a.sprache }]
   }
@@ -441,6 +443,7 @@ export function starte() {
           gewerkAn(welt, { wp: 'waermepumpe', klima: 'klima', dach: 'dach' }[req.url.slice(8)]),
           sende(200, { ok: true })
         )
+      if (req.url === '/nur-deutsch') return ((welt.sprachen = ['de']), (welt.sprache = 'de'), sende(200, { ok: true }))
       if (req.url === '/live') return ((welt.live = 'an'), sende(200, { ok: true }))
       if (req.url === '/live-alt') return ((welt.live = 'alt'), sende(200, { ok: true }))
       if (req.url === '/portrait') return ((welt.portrait = true), sende(200, { ok: true }))

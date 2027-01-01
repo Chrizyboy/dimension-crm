@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next'
 import { useSichtbareModule } from '@/hooks/useSichtbareModule'
 import { SPRUENGE } from '@/lib/spruenge'
 import { useKuerzel } from '@/stores/kuerzel'
+import { useSprachen } from '@/stores/sprachen'
 import { useUi } from '@/stores/ui'
 
 export interface Befehl {
@@ -51,6 +52,7 @@ export function useBefehle(onGewaehlt?: () => void): Befehl[] {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { sprache, setSprache, setDarstellung, toggleSeitenleiste } = useUi()
+  const sprachen = useSprachen((z) => z.oberflaeche)
   const sichtbar = useSichtbareModule()
 
   const fertig = (aktion: () => void) => () => {
@@ -112,16 +114,21 @@ export function useBefehle(onGewaehlt?: () => void): Befehl[] {
           } satisfies Befehl,
         ]
       : []),
-    {
-      id: 'sprache',
-      titel: sprache === 'de' ? 'Passer en français' : 'Auf Deutsch wechseln',
-      gruppe: 'aktionen',
-      icon: Languages,
-      stichworte: ['sprache', 'langue', 'deutsch', 'français'],
-      ausfuehren: fertig(() => {
-        setSprache(sprache === 'de' ? 'fr' : 'de')
-      }),
-    },
+    // Sprache wechseln nur, wenn das Mandat mehr als eine anbietet (Halora: nur Deutsch).
+    ...(sprachen.length > 1
+      ? [
+          {
+            id: 'sprache',
+            titel: sprache === 'de' ? 'Passer en français' : 'Auf Deutsch wechseln',
+            gruppe: 'aktionen',
+            icon: Languages,
+            stichworte: ['sprache', 'langue', 'deutsch', 'français'],
+            ausfuehren: fertig(() => {
+              setSprache(sprache === 'de' ? 'fr' : 'de')
+            }),
+          } satisfies Befehl,
+        ]
+      : []),
     {
       id: 'hell',
       titel: t('befehle.hell'),

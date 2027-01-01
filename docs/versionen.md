@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.73
+
+- **Halora nur noch Deutsch:** Das Kundenportal von Halora gibt es nur auf Deutsch (Anmeldeseite ohne Umschalter, Codes, Belege, Einladung). Neue Offerten, Werkverträge, Rechnungen und Wartungsverträge von Halora sind deutsch.
+- Im Mandat Halora ist Halora Work deutsch, die Wahl **Sprache** fällt dort weg (oben im Menü, in Mein Konto, am Lead, am Kunden, am Auftrag). Die Monteure behalten ihre Sprache. Dimension Solaire bleibt bei Deutsch und Französisch.
+- Französisch ist nur ausgeblendet und lässt sich über eine Einstellung wieder einschalten.
+
 ## 1.3.71
 
 - Kundenportal (Halora, noch aus): Das Portal hat **Bilder** (Offerte, Varianten, Anlage, Weitere Leistungen), bei der Anlage die Live-Ansicht **Jetzt gerade** (sobald die Anlage beim Hersteller angebunden ist) und neben der Ansprechperson ihr **Foto**. Das Foto lädt jede Person selbst hoch: Mein Konto › **Mein Foto**.

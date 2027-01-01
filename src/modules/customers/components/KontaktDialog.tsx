@@ -10,8 +10,10 @@ import { Switch } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { feldFehler } from '@/lib/formular'
 import { formatKundennummer } from '@/lib/kontakt'
+import { sprachOptionen } from '@/lib/sprachen'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
+import { useSprachen } from '@/stores/sprachen'
 import { useKontaktAenderung } from '../hooks/useKunden'
 import { kontaktSchema, LEERER_KONTAKT, type KontaktEingabe } from '../schema'
 import { aendereKontakt, legeKontaktAn, pruefeDubletten } from '../services/kundenakte'
@@ -49,6 +51,8 @@ function ausKontakt(k: Kontakt): KontaktEingabe {
  */
 export default function KontaktDialog({ kontaktart, kontakt, onSchliessen }: KontaktDialogProps) {
   const { t } = useTranslation()
+  // Sprachen für Kundinnen und Kunden des aktiven Mandats (Halora: nur Deutsch, dann fällt die Auswahl weg).
+  const kundenSprachen = useSprachen((z) => z.kunden)
   const arten = useAuswahl('kontaktart')
   const [werte, setWerte] = useState<KontaktEingabe>(() =>
     kontakt ? ausKontakt(kontakt) : { ...LEERER_KONTAKT, kontaktart },
@@ -254,19 +258,18 @@ export default function KontaktDialog({ kontaktart, kontakt, onSchliessen }: Kon
           )}
 
           <div className="grid items-end gap-4 sm:grid-cols-2">
-            <Feld id="kontakt-sprache" label={t('kontakt.feld.sprache')}>
-              <Auswahl
-                id="kontakt-sprache"
-                value={werte.sprache}
-                onValueChange={(w) => {
-                  setze('sprache', w === 'fr' ? 'fr' : 'de')
-                }}
-                optionen={[
-                  { wert: 'de', text: 'Deutsch' },
-                  { wert: 'fr', text: 'Français' },
-                ]}
-              />
-            </Feld>
+            {kundenSprachen.length > 1 && (
+              <Feld id="kontakt-sprache" label={t('kontakt.feld.sprache')}>
+                <Auswahl
+                  id="kontakt-sprache"
+                  value={werte.sprache}
+                  onValueChange={(w) => {
+                    setze('sprache', w === 'fr' ? 'fr' : 'de')
+                  }}
+                  optionen={sprachOptionen(kundenSprachen)}
+                />
+              </Feld>
+            )}
             <label className="flex h-8 items-center gap-2 text-sm">
               <Switch
                 checked={werte.werbesperre}

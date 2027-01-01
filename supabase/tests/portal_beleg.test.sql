@@ -3,6 +3,11 @@
 begin;
 select plan(19);
 
+-- Die französische Fassung bleibt im Portal. Halora blendet sie nur aus (einstellungen.sprachen, Chris 01.01.2027):
+-- Für diesen Test ist sie eingeschaltet, damit sie geprüft bleibt.
+update public.einstellungen set wert = jsonb_set(wert, '{mandate,halora}', '["de", "fr"]')
+ where schluessel = 'sprachen';
+
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
 insert into t values ('zeichnung', '{"striche": [[40, 200, 120, 80, 200, 220, 300, 60, 380, 210, 470, 120], [500, 150, 620, 150, 700, 90, 760, 200]]}');
