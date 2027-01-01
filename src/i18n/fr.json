@@ -11304,7 +11304,7 @@
   },
   "grossprojekte": {
     "titel": "Grands projets",
-    "beschreibung": "Grandes toitures pour lesquelles un contracting peut valoir la peine.",
+    "beschreibung": "Grandes toitures PV d’entreprises qui décident elles-mêmes et consomment beaucoup. Séparé des affaires courantes.",
     "erfassen": "Saisir un grand projet",
     "punkte": "{{n}} points",
     "fahrzeit": "{{min}} min",
@@ -11318,16 +11318,16 @@
       "beides": "PV et chaleur"
     },
     "reiter": {
-      "pruefen": "À décider",
-      "beobachten": "En observation",
+      "pruefen": "Cette semaine",
+      "beobachten": "Plus tard",
       "bewilligt": "Approuvés",
       "alle": "Tous",
       "annahmen": "Hypothèses",
-      "pipeline": "Pipeline"
+      "pipeline": "En cours"
     },
     "leer": {
       "pruefen": "Rien à examiner",
-      "beobachten": "Rien en observation",
+      "beobachten": "Rien pour plus tard",
       "bewilligt": "Rien d’approuvé pour l’instant",
       "alle": "Pas encore de grands projets",
       "annahmen": "Aucune hypothèse",
@@ -11358,15 +11358,19 @@
       "fahrzeit": "Trop loin",
       "zu_klein": "Trop petit",
       "pv_vorhanden": "Déjà PV",
-      "kein_weg": "Aucune voie"
+      "kein_weg": "Aucune voie",
+      "oeffentlich": "Public",
+      "nur_waerme": "Chaleur seule"
     },
     "ausschlussText": {
       "geschuetzt": "Bâtiment protégé : installation solaire et remplacement du chauffage difficiles. D’où 0 point.",
       "efh": "Maison individuelle : trop petite pour un contracting. D’où 0 point.",
       "fahrzeit": "À plus de 60 minutes de Muri et de Bulle. D’où 0 point.",
-      "zu_klein": "Toit de moins de 200 m² et pas de grand chauffage. D’où 0 point.",
+      "zu_klein": "Moins de 150 kWc (env. 850 m² de toit adapté) : pas un grand mandat. D’où 0 point.",
       "pv_vorhanden": "Une grande installation PV existe déjà sur le toit (registre fédéral). D’où 0 point.",
-      "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point."
+      "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point.",
+      "oeffentlich": "Commune ou canton attribuent par appel d’offres : cela passe par le domaine « Appels d’offres ». D’où 0 point.",
+      "nur_waerme": "Seulement un chauffage, pas de grand toit connu. Les grands projets ne comptent que le PV. D’où 0 point."
     },
     "teil": {
       "dach": "Toit",
@@ -11376,7 +11380,12 @@
       "bauherr": "Maître d’ouvrage",
       "fahrzeit": "Temps de trajet",
       "wohnungen": "Logements (RCP)",
-      "youdera": "Évaluation Youdera"
+      "youdera": "Évaluation Youdera",
+      "groesse": "Taille",
+      "eigenverbrauch": "Autoconsommation",
+      "entscheid": "Qui décide",
+      "anlass": "Pourquoi maintenant",
+      "naehe": "Proximité"
     },
     "bauherrArt": {
       "gemeinde": "Commune",
@@ -11463,11 +11472,13 @@
       "entschieden": "Décidé",
       "bearbeiten": "Modifier les données",
       "zumLead": "Vers le lead",
-      "bewilligtAndy": "Andy approuve (remplaçant Chris).",
+      "bewilligtAndy": "Andy reprend (remplaçant Chris). Aucun lead n’est encore créé.",
       "keineSchaetzung": "Pas encore d’estimation : il manque la surface de toit ou le chauffage.",
       "wenigDaten": "Il manque encore des données. Avec l’adresse, Dimension Work cherche toit et chauffage auprès de la Confédération.",
       "geholt": "Données du bâtiment récupérées : {{text}}",
-      "spaeter": "Le service fédéral est indisponible. Dimension Work récupère les données dans l’heure."
+      "spaeter": "Le service fédéral est indisponible. Dimension Work récupère les données dans l’heure.",
+      "anVerkauf": "Transmettre à la vente",
+      "anVerkaufHinweis": "Crée le client et le lead. Ce n’est qu’alors que les affaires courantes voient ce grand projet."
     },
     "schaetzung": {
       "pv": "Photovoltaïque",
@@ -11480,14 +11491,14 @@
       "hinweis": "Estimation sommaire à partir de la surface de toit et des hypothèses (onglet « Hypothèses »), pas une offre."
     },
     "entscheid": {
-      "bewilligen": "Approuver",
-      "beobachten": "Observer",
+      "bewilligen": "Reprendre",
+      "beobachten": "Plus tard",
       "verwerfen": "Écarter",
       "zurueck": "Réexaminer",
       "verwerfenTitel": "Écarter le grand projet",
       "verwerfenText": "Pourquoi ne convient-il pas ? La raison aide à améliorer le moniteur.",
-      "beobachtenTitel": "Observer le grand projet",
-      "beobachtenText": "À cette date, il revient dans « À examiner », par exemple après le permis de construire.",
+      "beobachtenTitel": "Revoir le grand projet plus tard",
+      "beobachtenText": "À cette date, il revient dans « Cette semaine », par exemple après le permis de construire.",
       "bisDatum": "Réexaminer le",
       "grund": "Raison"
     },
@@ -11529,15 +11540,15 @@
       "laufzeit_waerme_jahre": "Durée chaleur (années)",
       "nurAdmin": "Seule l’administration peut modifier.",
       "punkteTitel": "Comment naissent les points (0 à 100)",
-      "punkteText": "Chaque résultat reçoit des points de sept éléments. Dès 70 points très bien, dès 50 bien.",
+      "punkteText": "Seul le PV compte. Chaque résultat reçoit des points de cinq éléments, plus l’évaluation Youdera. Dès 70 points très bien, dès 50 bien.",
       "teil": {
-        "dach": "Toit : dès 500 m² de surface adaptée, 30 points dès 1'500 m² (sonnendach.ch)",
-        "nutzung": "Autoconsommation : industrie, froid, hôpital 20, artisanat 18, EMS 16, école et lotissement 14",
-        "heizung": "Chauffage : mazout 20, gaz 16, électrique 14 ; moitié s’il a moins de 15 ans ou moins de 50 kW",
-        "bauherr": "Maître d’ouvrage : entreprise 15, agriculture et commune 13, canton 12, église et coopérative 10, inconnu 7, privé, caisse de pension et société immobilière 5 (louent souvent)",
-        "fahrzeit": "Trajet : jusqu’à 30 min 10, jusqu’à 45 min 7, jusqu’à 60 min 4",
-        "wohnungen": "Logements pour un regroupement dans le cadre de la consommation propre (RCP) : dès 6 logements 3, dès 20 logements 5",
-        "youdera": "Évaluation Youdera : feu vert +10, orange 0, rouge −15 ; toit occupé ou aucune voie : écarté"
+        "youdera": "Évaluation Youdera : feu vert +10, orange 0, rouge −15 ; toit occupé ou aucune voie : écarté",
+        "groesse": "Taille : dès 150 kWc (env. 850 m² de toit adapté) 14 points, 35 dès 750 kWc ; en dessous, pas de grand projet",
+        "eigenverbrauch": "Autoconsommation : entrepôt frigorifique et industrie 25, artisanat et commerce 20, hôpital 18, agriculture 15, EMS 12, bureaux 10",
+        "entscheid": "Qui décide : entreprise 20, agriculture 18, privé et coopérative 12, société immobilière 10, caisse de pension et inconnu 8",
+        "anlass": "Pourquoi maintenant : construction ou transformation annoncée 10, remplacement du chauffage 6, chauffage mazout ou gaz 4",
+        "naehe": "Proximité : jusqu’à 30 min 10, jusqu’à 45 min 7, jusqu’à 60 min 3",
+        "aus": "Non repris : commune et canton (via appels d’offres), bâtiment protégé, maison individuelle, toit déjà équipé de PV, chauffage seul"
       },
       "staffel": "Prix par kWc",
       "staffelBis": "jusqu’à {{bis}} kWc : CHF {{chf}}",
@@ -11608,7 +11619,7 @@
     },
     "gebiet": {
       "titel": "Zone de recherche et tailles",
-      "text": "Par défaut, toutes les régions de dimension-solaire.ch. Une zone est un NPA comme centre avec un rayon. Pas de seuil strict : ce qui atteint la taille minimale entre dans la réserve, et les points (toiture, consommation, chauffage, propriétaire) décident lesquels entrent chaque semaine dans la liste.",
+      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 800 m² entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
       "pro_woche": "Nouveaux par semaine",
       "ab_punkte": "Dans la réserve dès (points)",
       "min_dach_m2": "Toiture au moins (m²)",
@@ -11661,21 +11672,29 @@
     "auswahl": {
       "eigentuemer": "Propriétaire",
       "unbekannt": "encore inconnu",
-      "ja": "Oui, y aller",
+      "ja": "Reprendre",
       "nein": "Non …",
-      "tasteJa": "Oui, y aller (dans le pipeline)",
-      "tasteB": "Observer",
+      "tasteJa": "Reprendre (en cours, sans lead)",
+      "tasteB": "Plus tard",
       "tasteN": "Non avec motif",
       "tasten": "Touches :",
-      "leer": "Les prochains résultats de la recherche de toits arrivent lundi, ceux des appels d'offres tout de suite.",
+      "leer": "Les prochains toits PV arrivent lundi par la recherche de toits, les grands projets de construction de la feuille officielle tout de suite.",
       "woche": "Cette semaine",
       "anzahl": {
-        "bewilligt": "Oui",
-        "beobachten": "Observer",
+        "bewilligt": "Repris",
+        "beobachten": "Plus tard",
         "verworfen": "Non",
         "offen": "Encore ouverts"
       },
-      "vorrat": "Réserve : {{n}} résultats en attente. Cette semaine {{woche}} sur {{max}} libérés."
+      "vorrat": "Réserve : {{n}} résultats en attente. Cette semaine {{woche}} sur {{max}} libérés.",
+      "spaeter": "Plus tard",
+      "auftrag": "Mandat env. CHF {{chf}}",
+      "warum": "Pourquoi ça vaut la peine",
+      "entscheidet": "Décide",
+      "anrufen": "Appeler",
+      "rechercheLaeuft": "Il manque encore le propriétaire ou l’interlocuteur : la recherche continue, tu peux aussi le saisir à la main.",
+      "inArbeit": "En cours",
+      "inArbeitSumme": "{{n}} projets · {{kwp}} kWc · CHF {{chf}}"
     },
     "projekt": {
       "verlorenTitel": "Grand projet perdu",
@@ -11969,6 +11988,18 @@
       "rechner": "calculateur",
       "eignung": "dimensionné sur la consommation",
       "schaetzung": "estimation du toit"
+    },
+    "grund": {
+      "groesse": "Toit de {{wert}} kWc",
+      "eigenverbrauch": "Beaucoup de courant le jour : {{wert}}",
+      "entscheid": "Décide seul : {{wert}}",
+      "anlass": "{{wert}}",
+      "naehe": "À {{wert}} min"
+    },
+    "anlass": {
+      "neubau": "Construction ou transformation annoncée",
+      "heizungsersatz": "Remplacement du chauffage prévu",
+      "fossil": "Chauffage mazout ou gaz : la pompe à chaleur arrive"
     }
   },
   "team": {

@@ -8,6 +8,16 @@ import type { Grossprojekt, PunkteTeil } from '../types'
 /** Der Wert hinter einem Punkte-Baustein in Worten: «1'200 m²», «Gewerbe», «Öl seit 1998», «18 Min.». */
 function wert(teil: PunkteTeil, t: TFunction): string {
   switch (teil.was) {
+    case 'groesse':
+      return `${zahl(Number(teil.wert ?? 0))} kWp`
+    case 'eigenverbrauch':
+      return t(`grossprojekte.nutzung.${String(teil.wert)}`)
+    case 'entscheid':
+      return t(`grossprojekte.bauherrArt.${String(teil.wert ?? 'unbekannt')}`)
+    case 'anlass':
+      return t(`grossprojekte.anlass.${String(teil.wert)}`)
+    case 'naehe':
+      return t('grossprojekte.fahrzeit', { min: teil.wert })
     case 'dach':
       return `${zahl(Number(teil.wert ?? 0))} m²`
     case 'nutzung':
@@ -32,12 +42,17 @@ function wert(teil: PunkteTeil, t: TFunction): string {
 }
 
 /**
- * «Warum es passt»: jeder Baustein der Punkte mit Wert und Balken, damit Andy auf einen Blick sieht, was trägt.
+ * «Warum es passt»: jeder Baustein (PV-Magnet: Grösse, Eigenverbrauch, wer entscheidet, Anlass, Nähe) der Punkte mit Wert und Balken, damit Andy auf einen Blick sieht, was trägt.
  * Bei einem Ausschluss steht der Grund oben.
  */
 export function PunkteAufschluesselung({ g }: { g: Grossprojekt }) {
   const { t } = useTranslation()
   const max: Record<PunkteTeil['was'], number> = {
+    groesse: 35,
+    eigenverbrauch: 25,
+    entscheid: 20,
+    anlass: 10,
+    naehe: 10,
     dach: 30,
     nutzung: 20,
     heizung: 20,

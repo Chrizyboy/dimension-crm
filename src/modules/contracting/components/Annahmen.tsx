@@ -128,7 +128,7 @@ function AnnahmenFormular({ regeln }: { regeln: GrossprojektRegeln }) {
         <div className="flex flex-col gap-2 px-4 pb-4 text-sm">
           <p>{t('grossprojekte.annahmen.punkteText')}</p>
           <ul className="text-muted-foreground list-disc pl-5">
-            {(['dach', 'nutzung', 'heizung', 'bauherr', 'fahrzeit', 'wohnungen', 'youdera'] as const).map((x) => (
+            {(['groesse', 'eigenverbrauch', 'entscheid', 'anlass', 'naehe', 'aus', 'youdera'] as const).map((x) => (
               <li key={x}>{t(`grossprojekte.annahmen.teil.${x}`)}</li>
             ))}
           </ul>

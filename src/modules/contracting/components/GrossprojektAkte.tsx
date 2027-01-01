@@ -67,9 +67,9 @@ export function GrossprojektAkte({
     }
   }
 
-  // Nach dem Bewilligen bleibt das Grossprojekt hier: Die Seite wechselt zur Projekt-Akte (Pipeline bis zum Vertrag).
+  // Nach dem Übernehmen bleibt das Grossprojekt hier (ohne Lead): Die Seite wechselt zur Projekt-Akte.
   async function bewilligen(x: Grossprojekt) {
-    await aus(() => entscheiden(x.id, 'bewilligen'), { de: 'In der Pipeline', fr: 'Dans le pipeline' })
+    await aus(() => entscheiden(x.id, 'bewilligen'), { de: 'Übernommen: in Arbeit', fr: 'Repris : en cours' })
   }
 
   const fuss = (x: Grossprojekt) => {

@@ -59,7 +59,6 @@ export function Startseite() {
   if (ich?.ansicht === 'einfach') return <EinfachStart />
 
   const karten = [
-    [grossprojekteMeta, GrossprojekteHeute],
     [projekteMeta, ProjekteHeute],
     [serviceMeta, ServiceHeute],
     [wartungMeta, WartungHeute],
@@ -69,6 +68,8 @@ export function Startseite() {
     [finanzenMeta, FinanzenHeute],
     [spesenMeta, SpesenHeute],
     [teamMeta, TeamHeute],
+    // Grossprojekte zuletzt und nur, wenn die Person dort etwas tun muss (Entscheid 0080).
+    [grossprojekteMeta, GrossprojekteHeute],
   ] as const
 
   return (

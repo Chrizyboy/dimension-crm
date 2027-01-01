@@ -1,6 +1,7 @@
 -- Grossprojekte Schritt 1 (Entscheid 0073): nächster Schritt mit Datum bei jedem Stufenwechsel, eigener Fund ohne
 -- 24-Stunden-Uhr, Website-Anfrage gehört zum Grossprojekt derselben Firma, Frist beim Partner, überfälliger Schritt
--- meldet sich, Dossier nur mit Einverständnis. Alles nur im Mandat der Einstellung (Halora); Dimension bleibt.
+-- meldet sich, Dossier nur mit Einverständnis. Alles nur im Mandat der Einstellung (Halora). Seit dem PV-Magnet
+-- (Entscheid 0080) legt Übernehmen in keinem Mandat einen Lead an.
 -- Ausführen: npm run db:test
 begin;
 select plan(27);
@@ -30,8 +31,7 @@ insert into t values ('dim_lead', public.grossprojekt_entscheiden((select id fro
 select is((select naechster_schritt from public.grossprojekte where id = (select id from t where name = 'dim')), null,
   'Dimension: Bewilligen setzt keinen Schritt (wie bisher)');
 reset role;
-select is((select count(*)::int from intern.automation_signale where ereignis = 'lead.neu' and bezug_id = (select id from t where name = 'dim_lead')), 1,
-  'Dimension: der Lead löst «Neuer Lead» aus (wie bisher)');
+select is((select id from t where name = 'dim_lead'), null, 'Dimension: Übernehmen legt auch hier keinen Lead an');
 
 -- ---------- Halora: bewilligt, Stufen ----------
 set local role authenticated;
@@ -85,7 +85,8 @@ select public.grossprojekte_melden();
 update public.grossprojekte set naechster_schritt_am = current_date - 2 where id = (select id from t where name = 'gp');
 select is((public.grossprojekte_melden() ->> 'faellig')::int, 1, 'Überfälliger Schritt: Glocke');
 select is((select count(*)::int from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-0000000097b1'
-            and titel_de = 'Überfällig: Halle Schritt AG'), 1, 'an die verantwortliche Person, mit dem Firmennamen');
+            and titel_de = 'Grossprojekt braucht dich' and text_de like 'Halle Schritt AG: %'), 1,
+  'an die verantwortliche Person, mit dem Firmennamen');
 select is((public.grossprojekte_melden() ->> 'faellig')::int, 0, 'nur einmal pro Datum');
 
 -- ---------- Website-Anfrage derselben Firma ----------
@@ -93,8 +94,8 @@ select is(public.lead_aus_website('{"mandant": "halora", "kennung": "web:H-SCHRI
     "kontakt": {"vorname": "Bea", "nachname": "Beispiel", "email": "bea@halle-schritt.test", "telefon": "+41 56 000 00 01"},
     "objekt": {"strasse": "Industriestr. 12", "plz": "5630", "ort": "Muri"},
     "lead": {"interesse": ["pv"], "kommentar_kunde": "Bitte um Rückruf"}}'::jsonb) - 'grossprojekt_id',
-  jsonb_build_object('ergebnis', 'ergaenzt', 'verkaufschance_id', (select id from t where name = 'lead')),
-  'Anfrage von der Adresse des Grossprojekts: kein zweiter Lead');
+  jsonb_build_object('ergebnis', 'ergaenzt', 'verkaufschance_id', null),
+  'Anfrage von der Adresse des Grossprojekts in Arbeit: kein Lead, sie gehört in den Vorgang');
 select is((select count(*)::int from public.kontakte where email = 'bea@halle-schritt.test'), 0, 'auch kein zweiter Kontakt');
 select ok((select naechster_schritt like 'Anfrage über die Website beantworten: Bea Beispiel' and naechster_schritt_am = intern.gp_frist(0)
              and kontakte @> '[{"email": "bea@halle-schritt.test"}]'

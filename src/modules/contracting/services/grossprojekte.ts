@@ -130,6 +130,16 @@ export async function entscheiden(
   return data
 }
 
+/**
+ * Übernommenes Grossprojekt bewusst an den Verkauf übergeben: Kunde und Lead entstehen erst jetzt (Entscheid 0080).
+ * Gibt die id des Leads zurück (ein bestehender bleibt).
+ */
+export async function anVerkauf(id: string): Promise<string> {
+  const { data, error } = await db().rpc('grossprojekt_an_verkauf', { p_id: id })
+  if (error) throw error
+  return data
+}
+
 /** Gebäudedaten jetzt holen (sonnendach.ch und Gebäuderegister). Gibt zurück, was gefunden wurde. */
 export async function anreichern(id: string): Promise<string> {
   const r = await rufeFunktion<{ meldung: string }>('grossprojekte', 'anreichern', { id })

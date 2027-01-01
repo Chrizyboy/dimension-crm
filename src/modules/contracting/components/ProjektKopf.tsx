@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ChevronRight, ExternalLink, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, ExternalLink, RotateCcw, Send, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { useAktion } from '../hooks/useAktion'
 import { adresse, leistungMitHerkunft } from '../lib/anzeige'
 import { heuteIso, kwpVon } from '../lib/pipeline'
-import { stufeSetzen } from '../services/grossprojekte'
+import { anVerkauf, stufeSetzen } from '../services/grossprojekte'
 import { STUFEN, type Grossprojekt } from '../types'
 import { PunkteMarke } from './PunkteMarke'
 
@@ -155,11 +155,29 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
             name={[g.nummer, g.bauherr ?? g.titel].filter(Boolean).join(' ')}
             onFertig={onZurueck}
           />
-          {g.verkaufschance_id && (
+          {g.verkaufschance_id ? (
             <a href={`#/sales?lead=${g.verkaufschance_id}`} className={buttonVariants({ variant: 'secondary' })}>
               <ExternalLink />
               {t('grossprojekte.akte.zumLead')}
             </a>
+          ) : (
+            g.stufe !== 'verloren' && (
+              // Erst hier kommt das Grossprojekt ins Tagesgeschäft: Kunde und Lead entstehen bewusst (Entscheid 0080).
+              <Button
+                variant="secondary"
+                laedt={laeuft}
+                title={t('grossprojekte.akte.anVerkaufHinweis')}
+                onClick={() => {
+                  void aus(() => anVerkauf(g.id), {
+                    de: 'An den Verkauf übergeben: Lead angelegt',
+                    fr: 'Transmis à la vente : lead créé',
+                  })
+                }}
+              >
+                <Send />
+                {t('grossprojekte.akte.anVerkauf')}
+              </Button>
+            )
           )}
           {g.stufe === 'verloren' ? (
             <Button

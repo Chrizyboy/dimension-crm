@@ -23000,6 +23000,7 @@ export type Database = {
       fuhrpark_kosten: { Args: { p_jahr: number }; Returns: Json }
       gesundheit: { Args: Record<PropertyKey, never>; Returns: Json }
       grossprojekt_akte_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
+      grossprojekt_an_verkauf: { Args: { p_id: string }; Returns: string }
       grossprojekt_anreichern: { Args: { p: Json; p_id: string; p_meldung: string }; Returns: undefined }
       grossprojekt_aus_suche: { Args: { p: Json; p_meldung?: string }; Returns: string }
       grossprojekt_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
@@ -23581,8 +23582,6 @@ export type Database = {
       offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
       offerte_portal_wahl: { Args: { p_offerte: string }; Returns: Json }
       offerte_portal_wahl_setzen: { Args: { p_offerte: string; p_regeln: Json }; Returns: Json }
-      unterschrift_portal: { Args: never; Returns: Json }
-      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
@@ -23750,6 +23749,15 @@ export type Database = {
           p_token: string
           p_typ: string
         }
+        Returns: Json
+      }
+      portal_vertrag_freigeben: {
+        Args: { p_bytes: number; p_sha256: string; p_token: string; p_werkvertrag: string }
+        Returns: Json
+      }
+      portal_vertrag_unterschrieben: { Args: { p_fassung: string; p_token: string }; Returns: Json }
+      portal_vertrag_vorbereiten: {
+        Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
         Returns: Json
       }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
@@ -24264,6 +24272,8 @@ export type Database = {
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
       termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
+      unterschrift_portal: { Args: Record<PropertyKey, never>; Returns: Json }
+      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
         Returns: {

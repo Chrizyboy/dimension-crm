@@ -11304,7 +11304,7 @@
   },
   "grossprojekte": {
     "titel": "Grossprojekte",
-    "beschreibung": "Grosse Dächer, bei denen sich Contracting lohnen kann.",
+    "beschreibung": "Grosse PV-Dächer von Firmen, die selbst entscheiden und viel Strom brauchen. Getrennt vom Tagesgeschäft.",
     "erfassen": "Grossprojekt erfassen",
     "punkte": "{{n}} Punkte",
     "fahrzeit": "{{min}} Min.",
@@ -11318,16 +11318,16 @@
       "beides": "PV und Wärme"
     },
     "reiter": {
-      "pruefen": "Zu entscheiden",
-      "beobachten": "Beobachten",
+      "pruefen": "Diese Woche",
+      "beobachten": "Später",
       "bewilligt": "Bewilligt",
       "alle": "Alle",
       "annahmen": "Annahmen",
-      "pipeline": "Pipeline"
+      "pipeline": "In Arbeit"
     },
     "leer": {
       "pruefen": "Nichts zu prüfen",
-      "beobachten": "Nichts in Beobachtung",
+      "beobachten": "Nichts für später",
       "bewilligt": "Noch nichts bewilligt",
       "alle": "Noch keine Grossprojekte",
       "annahmen": "Keine Annahmen",
@@ -11358,15 +11358,19 @@
       "fahrzeit": "Zu weit",
       "zu_klein": "Zu klein",
       "pv_vorhanden": "Schon PV",
-      "kein_weg": "Kein Weg"
+      "kein_weg": "Kein Weg",
+      "oeffentlich": "Öffentlich",
+      "nur_waerme": "Nur Wärme"
     },
     "ausschlussText": {
       "geschuetzt": "Geschütztes Gebäude: Solaranlage und Heizungsersatz sind schwierig. Darum 0 Punkte.",
       "efh": "Einfamilienhaus: für Contracting zu klein. Darum 0 Punkte.",
       "fahrzeit": "Mehr als 60 Minuten von Muri und Bulle entfernt. Darum 0 Punkte.",
-      "zu_klein": "Dach unter 200 m² und keine grosse Heizung. Darum 0 Punkte.",
+      "zu_klein": "Unter 150 kWp (rund 850 m² geeignetes Dach): kein Grossauftrag. Darum 0 Punkte.",
       "pv_vorhanden": "Auf dem Dach steht schon eine grosse PV-Anlage (Bundesregister). Darum 0 Punkte.",
-      "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte."
+      "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte.",
+      "oeffentlich": "Gemeinde oder Kanton vergeben über eine Ausschreibung: Das läuft im Bereich «Ausschreibungen». Darum 0 Punkte.",
+      "nur_waerme": "Nur eine Heizung, kein grosses Dach bekannt. Grossprojekte zählen nur PV. Darum 0 Punkte."
     },
     "teil": {
       "dach": "Dach",
@@ -11376,7 +11380,12 @@
       "bauherr": "Bauherrschaft",
       "fahrzeit": "Fahrzeit",
       "wohnungen": "Wohnungen (ZEV)",
-      "youdera": "Youdera-Prüfung"
+      "youdera": "Youdera-Prüfung",
+      "groesse": "Grösse",
+      "eigenverbrauch": "Eigenverbrauch",
+      "entscheid": "Wer entscheidet",
+      "anlass": "Warum jetzt",
+      "naehe": "Nähe"
     },
     "bauherrArt": {
       "gemeinde": "Gemeinde",
@@ -11463,11 +11472,13 @@
       "entschieden": "Entschieden",
       "bearbeiten": "Angaben ändern",
       "zumLead": "Zum Lead",
-      "bewilligtAndy": "Bewilligen darf Andy (Vertretung Chris).",
+      "bewilligtAndy": "Übernehmen darf Andy (Vertretung Chris). Es entsteht noch kein Lead.",
       "keineSchaetzung": "Noch keine Schätzung: Es fehlen Dachfläche oder Heizung.",
       "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Dimension Work Dach und Heizung beim Bund.",
       "geholt": "Gebäudedaten geholt: {{text}}",
-      "spaeter": "Der Bund ist gerade nicht erreichbar. Dimension Work holt die Gebäudedaten innert einer Stunde."
+      "spaeter": "Der Bund ist gerade nicht erreichbar. Dimension Work holt die Gebäudedaten innert einer Stunde.",
+      "anVerkauf": "An Verkauf übergeben",
+      "anVerkaufHinweis": "Legt Kunde und Lead an. Erst dann sieht das Tagesgeschäft dieses Grossprojekt."
     },
     "schaetzung": {
       "pv": "Photovoltaik",
@@ -11480,14 +11491,14 @@
       "hinweis": "Grobe Schätzung aus Dachfläche und Annahmen (Reiter «Annahmen»), keine Offerte."
     },
     "entscheid": {
-      "bewilligen": "Bewilligen",
-      "beobachten": "Beobachten",
+      "bewilligen": "Übernehmen",
+      "beobachten": "Später",
       "verwerfen": "Verwerfen",
       "zurueck": "Wieder prüfen",
       "verwerfenTitel": "Grossprojekt verwerfen",
       "verwerfenText": "Warum passt es nicht? Der Grund hilft, den Monitor zu verbessern.",
-      "beobachtenTitel": "Grossprojekt beobachten",
-      "beobachtenText": "Am Datum kommt es wieder in «Prüfen», zum Beispiel nach der Baubewilligung.",
+      "beobachtenTitel": "Grossprojekt später anschauen",
+      "beobachtenText": "Am Datum kommt es wieder in «Diese Woche», zum Beispiel nach der Baubewilligung.",
       "bisDatum": "Wieder prüfen am",
       "grund": "Grund"
     },
@@ -11529,15 +11540,15 @@
       "laufzeit_waerme_jahre": "Laufzeit Wärme (Jahre)",
       "nurAdmin": "Ändern darf nur die Administration.",
       "punkteTitel": "So entstehen die Punkte (0 bis 100)",
-      "punkteText": "Jeder Treffer bekommt Punkte aus sieben Bausteinen. Ab 70 Punkten sehr gut, ab 50 gut.",
+      "punkteText": "Nur PV zählt. Jeder Treffer bekommt Punkte aus fünf Bausteinen, dazu die Youdera-Prüfung. Ab 70 Punkten sehr gut, ab 50 gut.",
       "teil": {
-        "dach": "Dach: ab 500 m² geeigneter Fläche, volle 30 Punkte ab 1'500 m² (sonnendach.ch)",
-        "nutzung": "Eigenverbrauch: Industrie, Kühlung, Spital 20, Gewerbe 18, Heim 16, Schule und Überbauung 14",
-        "heizung": "Heizung: Öl 20, Gas 16, Elektro 14; halb so viel, wenn sie jünger als 15 Jahre oder kleiner als 50 kW ist",
-        "bauherr": "Bauherrschaft: Firma 15, Landwirtschaft und Gemeinde 13, Kanton 12, Kirche und Genossenschaft 10, unbekannt 7, Privat, Pensionskasse und Immobilienfirma 5 (vermieten meist)",
-        "fahrzeit": "Fahrzeit: bis 30 Min. 10, bis 45 Min. 7, bis 60 Min. 4",
-        "wohnungen": "Wohnungen für einen Zusammenschluss zum Eigenverbrauch (ZEV): ab 6 Wohnungen 3, ab 20 Wohnungen 5",
-        "youdera": "Youdera-Prüfung: Ampel grün +10, gelb 0, rot −15; belegtes Dach oder kein Weg: ausgeschlossen"
+        "youdera": "Youdera-Prüfung: Ampel grün +10, gelb 0, rot −15; belegtes Dach oder kein Weg: ausgeschlossen",
+        "groesse": "Grösse: ab 150 kWp (rund 850 m² geeignetes Dach) 14 Punkte, volle 35 ab 750 kWp; darunter kein Grossprojekt",
+        "eigenverbrauch": "Eigenverbrauch: Kühlhaus und Industrie 25, Gewerbe und Handel 20, Spital 18, Landwirtschaft 15, Heim 12, Büro 10",
+        "entscheid": "Wer entscheidet: Firma 20, Landwirtschaft 18, Privat und Genossenschaft 12, Immobilienfirma 10, Pensionskasse und unbekannt 8",
+        "anlass": "Warum jetzt: Neubau oder Umbau gemeldet 10, Heizungsersatz 6, Öl- oder Gasheizung 4",
+        "naehe": "Nähe: bis 30 Min. 10, bis 45 Min. 7, bis 60 Min. 3",
+        "aus": "Nicht aufgenommen: Gemeinde und Kanton (laufen über Ausschreibungen), geschützt, Einfamilienhaus, Dach schon mit PV, nur Heizung"
       },
       "staffel": "Preis pro kWp",
       "staffelBis": "bis {{bis}} kWp: CHF {{chf}}",
@@ -11608,7 +11619,7 @@
     },
     "gebiet": {
       "titel": "Suchgebiet und Grössen",
-      "text": "Standard sind alle Regionen von dimension-solaire.ch. Ein Gebiet ist eine PLZ als Mitte mit Radius. Es gibt keine harte Schwelle: Was die Mindestgrösse erreicht, kommt in den Vorrat, und die Punkte (Dach, Verbrauch, Heizung, Eigentümer) bestimmen, welche pro Woche in die Liste kommen.",
+      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 800 m², und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
       "pro_woche": "Neue pro Woche",
       "ab_punkte": "In den Vorrat ab Punkten",
       "min_dach_m2": "Dach mindestens (m²)",
@@ -11661,21 +11672,29 @@
     "auswahl": {
       "eigentuemer": "Eigentümer",
       "unbekannt": "noch unbekannt",
-      "ja": "Ja, angehen",
+      "ja": "Übernehmen",
       "nein": "Nein …",
-      "tasteJa": "Ja, angehen (in die Pipeline)",
-      "tasteB": "Beobachten",
+      "tasteJa": "Übernehmen (in Arbeit, ohne Lead)",
+      "tasteB": "Später",
       "tasteN": "Nein mit Grund",
       "tasten": "Tasten:",
-      "leer": "Die nächsten Treffer kommen am Montag aus der Dachsuche, Treffer aus Ausschreibungen sofort.",
+      "leer": "Die nächsten PV-Dächer kommen am Montag aus der Dachsuche, grosse Bauvorhaben aus dem Amtsblatt sofort.",
       "woche": "Diese Woche",
       "anzahl": {
-        "bewilligt": "Ja",
-        "beobachten": "Beobachten",
+        "bewilligt": "Übernommen",
+        "beobachten": "Später",
         "verworfen": "Nein",
         "offen": "Noch offen"
       },
-      "vorrat": "Vorrat: {{n}} Treffer warten. Diese Woche {{woche}} von {{max}} freigegeben."
+      "vorrat": "Vorrat: {{n}} Treffer warten. Diese Woche {{woche}} von {{max}} freigegeben.",
+      "spaeter": "Später",
+      "auftrag": "Auftrag ca. CHF {{chf}}",
+      "warum": "Warum es sich lohnt",
+      "entscheidet": "Entscheidet",
+      "anrufen": "Anrufen",
+      "rechercheLaeuft": "Eigentümer oder Ansprechperson fehlt noch: Die Recherche sucht weiter, du kannst es auch von Hand eintragen.",
+      "inArbeit": "In Arbeit",
+      "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp · CHF {{chf}}"
     },
     "projekt": {
       "verlorenTitel": "Grossprojekt verloren",
@@ -11969,6 +11988,18 @@
       "rechner": "Rechner",
       "eignung": "auf den Verbrauch ausgelegt",
       "schaetzung": "Schätzung vom Dach"
+    },
+    "grund": {
+      "groesse": "{{wert}} kWp Dach",
+      "eigenverbrauch": "Viel Strom am Tag: {{wert}}",
+      "entscheid": "Entscheidet selbst: {{wert}}",
+      "anlass": "{{wert}}",
+      "naehe": "{{wert}} Min. entfernt"
+    },
+    "anlass": {
+      "neubau": "Neubau oder Umbau gemeldet",
+      "heizungsersatz": "Heizungsersatz geplant",
+      "fossil": "Öl- oder Gasheizung: Wärmepumpe kommt"
     }
   },
   "team": {

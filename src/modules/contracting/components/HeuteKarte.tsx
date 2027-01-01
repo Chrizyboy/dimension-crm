@@ -5,15 +5,16 @@ import { Badge } from '@/components/ui/badge'
 import { Karte, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { formatDatum } from '@/lib/format'
 import { useAnmeldung } from '@/stores/anmeldung'
-import { useAutomatik, useGrossprojekte } from '../hooks/useGrossprojekte'
+import { hatRecht } from '@/lib/rechte'
+import { useAutomatik, useGrossprojekte, useRegeln } from '../hooks/useGrossprojekte'
 import { groesse, name } from '../lib/anzeige'
 import { heuteIso, heuteZuTun } from '../lib/pipeline'
 import { PunkteMarke } from './PunkteMarke'
 
 /**
- * Grossprojekte für «Mein Tag». Zuerst, was heute jemanden braucht: bewilligte Projekte, deren nächster Schritt
- * heute fällig oder überfällig ist oder ganz fehlt (für die verantwortliche Person; ohne Verantwortliche für alle,
- * die die Karte sehen). Darunter die besten, die noch einen Entscheid brauchen. Je höchstens fünf Zeilen.
+ * Grossprojekte für «Mein Tag». Stört das Tagesgeschäft nicht (Entscheid 0080): Die Karte erscheint nur, wenn diese
+ * Person etwas tun muss, also ein Projekt in Arbeit mit fälligem, überfälligem oder fehlendem nächstem Schritt, für das
+ * sie verantwortlich ist, oder (nur wer übernehmen darf) Treffer der Wochenliste. Sonst bleibt sie ganz weg.
  */
 export default function HeuteKarte() {
   const { t } = useTranslation()
@@ -21,13 +22,18 @@ export default function HeuteKarte() {
   const alle = useGrossprojekte(Boolean(ich)).data ?? []
   const automatik = useAutomatik()
   const heute = heuteIso()
-  const offen = alle.filter((g) => g.stand === 'pruefen' && !g.ausschluss)
+  const regeln = useRegeln().data
+  const darf =
+    hatRecht(ich, 'admin') ||
+    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
+  const offen = darf ? alle.filter((g) => g.stand === 'pruefen' && !g.ausschluss) : []
   const faellig = automatik
     ? heuteZuTun(
-        alle.filter((g) => !g.verantwortlich_id || g.verantwortlich_id === ich?.id),
+        alle.filter((g) => g.verantwortlich_id === ich?.id),
         heute,
       )
     : []
+  if (faellig.length === 0 && offen.length === 0) return null
 
   return (
     <Karte className="overflow-hidden">
@@ -78,15 +84,9 @@ export default function HeuteKarte() {
           )}
         </>
       )}
-      {offen.length === 0 ? (
-        faellig.length === 0 && (
-          <p data-leer className="text-muted-foreground px-4 py-3 text-sm">
-            {t('grossprojekte.heute.nichts')}
-          </p>
-        )
-      ) : (
+      {offen.length > 0 && (
         <ul className="divide-y">
-          {offen.slice(0, 5).map((g) => (
+          {offen.slice(0, 3).map((g) => (
             <li key={g.id}>
               {/* Titel auf eigener Zeile, Punkte und Grösse darunter: in der schmalen Karte bliebe sonst vom Namen nichts. */}
               <a

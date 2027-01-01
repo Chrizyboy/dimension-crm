@@ -1,7 +1,7 @@
 /** Fachliche Typen des Moduls «Grossprojekte» (Phase 8c, Contracting-Monitor). */
 
 /** Reiter der Seite. */
-export const ANSICHTEN = ['pipeline', 'pruefen', 'beobachten', 'alle', 'annahmen'] as const
+export const ANSICHTEN = ['pruefen', 'pipeline', 'beobachten', 'alle', 'annahmen'] as const
 export type Ansicht = (typeof ANSICHTEN)[number]
 
 export type Stand = 'pruefen' | 'beobachten' | 'bewilligt' | 'verworfen'
@@ -115,7 +115,21 @@ export type Heizung = (typeof HEIZUNGEN)[number]
 
 /** Ein Baustein der Punkte («Warum passt es?»). */
 export interface PunkteTeil {
-  was: 'dach' | 'nutzung' | 'heizung' | 'heizungsersatz' | 'bauherr' | 'fahrzeit' | 'wohnungen' | 'youdera'
+  /** PV-Magnet (Entscheid 0080): groesse, eigenverbrauch, entscheid, anlass, naehe; die übrigen aus der Zeit davor. */
+  was:
+    | 'groesse'
+    | 'eigenverbrauch'
+    | 'entscheid'
+    | 'anlass'
+    | 'naehe'
+    | 'dach'
+    | 'nutzung'
+    | 'heizung'
+    | 'heizungsersatz'
+    | 'bauherr'
+    | 'fahrzeit'
+    | 'wohnungen'
+    | 'youdera'
   punkte: number
   wert: string | number | null
   jahr?: number | null
@@ -210,7 +224,8 @@ export interface Grossprojekt {
   punkte: number
   punkte_details: PunkteTeil[]
   art: ContractingArt | null
-  ausschluss: 'geschuetzt' | 'efh' | 'fahrzeit' | 'zu_klein' | 'pv_vorhanden' | 'kein_weg' | null
+  ausschluss:
+    'geschuetzt' | 'efh' | 'fahrzeit' | 'zu_klein' | 'pv_vorhanden' | 'kein_weg' | 'oeffentlich' | 'nur_waerme' | null
   schaetzung: Schaetzung
   stand: Stand
   wiedervorlage_am: string | null

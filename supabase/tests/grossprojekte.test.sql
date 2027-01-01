@@ -1,9 +1,11 @@
--- Prüft Phase 8c: Grossprojekt-Monitor für Contracting. Punkte und Ausschlüsse, Schätzung, Treffer aus Meldungen des
--- Ausschreibungs-Monitors, von Hand erfassen, Gebäudedaten (von Hand Eingetragenes bleibt), Stand nur über die Abläufe,
--- Bewilligen nur Andy/Vertretung mit Lead, Verwerfen mit Grund, Wiedervorlage und Glocke einmal pro Treffer.
+-- Prüft Phase 8c mit dem PV-Magnet (Entscheid 0080): Punkte nur für PV (Grösse, Eigenverbrauch, wer entscheidet,
+-- Anlass, Nähe) und Ausschlüsse (zu klein, öffentlich), Schätzung, Treffer aus Meldungen des Ausschreibungs-Monitors
+-- (nur grosse, nicht öffentliche Gebäude), von Hand erfassen, Gebäudedaten (von Hand Eingetragenes bleibt), Stand nur
+-- über die Abläufe, Übernehmen nur Andy/Vertretung und ohne Lead, Lead erst mit «An Verkauf übergeben», Verwerfen mit
+-- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(31);
+select plan(40);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -20,12 +22,15 @@ grant all on t to authenticated;
 -- Punkte und Ausschlüsse (Server ohne Login)
 with n as (insert into public.grossprojekte (titel, quell_url, plz, gemeinde, bauherr, bauherr_art, nutzung, dachflaeche_m2, stromertrag_kwh,
   heizung, heizung_jahr)
-values ('Gewerbehalle Test', 'https://test/1', '5630', 'Muri AG', 'Muster Immobilien AG', 'immobilien', 'gewerbe', 1800, 330000,
+values ('Gewerbehalle Test', 'https://test/1', '5630', 'Muri AG', 'Muster Metallbau AG', 'gewerbe', 'industrie', 1800, 330000,
   'oel', 1998)
 returning id) insert into t select 'gross', id from n;
-select cmp_ok((select punkte from public.grossprojekte where id = (select id from t where name = 'gross')), '>=', 80,
-  'grosses Gewerbedach mit alter Ölheizung ab Muri: mindestens 80 Punkte');
-select is((select art from public.grossprojekte where id = (select id from t where name = 'gross')), 'beides', 'PV und Wärme');
+select cmp_ok((select punkte from public.grossprojekte where id = (select id from t where name = 'gross')), '>=', 70,
+  'Industriedach einer Firma (324 kWp) ab Muri: mindestens 70 Punkte');
+select is((select art from public.grossprojekte where id = (select id from t where name = 'gross')), 'pv', 'nur PV zählt');
+select is((select string_agg(d ->> 'was', ',' order by d ->> 'was') from public.grossprojekte g, jsonb_array_elements(g.punkte_details) d
+  where g.id = (select id from t where name = 'gross') and d ->> 'was' <> 'youdera'), 'anlass,eigenverbrauch,entscheid,groesse,naehe',
+  'Aufschlüsselung: Grösse, Eigenverbrauch, wer entscheidet, Anlass, Nähe (keine Heizungs-Punkte mehr)');
 select matches((select nummer from public.grossprojekte where id = (select id from t where name = 'gross')), '^GP-\d{4}-\d{4}$',
   'bekommt eine GP-Nummer');
 select is((select schaetzung ->> 'kwp' from public.grossprojekte where id = (select id from t where name = 'gross')), '324',
@@ -45,14 +50,26 @@ with n as (insert into public.grossprojekte (titel, quell_url, plz, nutzung, dac
   ('Schloss', 'x', '1630', 'verwaltung', 2000, true) returning id) insert into t select 'schloss', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'schloss')), 'geschuetzt',
   'geschütztes Gebäude ausgeschlossen');
+select is((select string_agg(mandant, '/' order by titel) from public.grossprojekte
+  where id in ((select id from t where name = 'gross'), (select id from t where name = 'efh'))), 'dimension/halora',
+  'ohne Login: Fund um Muri ins Mandat Halora, um Bulle zu Dimension');
 with n as (insert into public.grossprojekte (titel, quell_url, plz, nutzung, dachflaeche_m2) values
   ('St. Moritz', 'x', '7500', 'gewerbe', 2000) returning id) insert into t select 'genf', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'genf')), 'fahrzeit',
   'mehr als 2 Stunden Fahrt: ausgeschlossen');
 update public.grossprojekte set heizung = 'gas', heizung_jahr = extract(year from current_date)::int - 3
  where id = (select id from t where name = 'gross');
-select cmp_ok((select (d ->> 'punkte')::int from public.grossprojekte g, jsonb_array_elements(g.punkte_details) d
-  where g.id = (select id from t where name = 'gross') and d ->> 'was' = 'heizung'), '<', 16, 'junge Heizung gibt weniger Punkte');
+select is((select d ->> 'wert' from public.grossprojekte g, jsonb_array_elements(g.punkte_details) d
+  where g.id = (select id from t where name = 'gross') and d ->> 'was' = 'anlass'), 'fossil',
+  'fossile Heizung ist ein Anlass (bald Wärmepumpe, mehr Strom)');
+with n as (insert into public.grossprojekte (titel, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
+  ('Kleine Halle', 'x', '5630', 'gewerbe', 'gewerbe', 600) returning id) insert into t select 'klein', id from n;
+select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'klein')), '0/zu_klein',
+  '600 m² (108 kWp) ist kein Grossauftrag');
+with n as (insert into public.grossprojekte (titel, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
+  ('Schulhaus', 'x', '5630', 'gemeinde', 'schule', 3000) returning id) insert into t select 'schule', id from n;
+select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'schule')), 'oeffentlich',
+  'Gemeinde-Bau: läuft über Ausschreibungen, nicht hier');
 
 -- Treffer aus dem Ausschreibungs-Monitor
 select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b1", "art": "baugesuch",
@@ -67,6 +84,12 @@ select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": 
   "bauherr": "Muster SA", "quell_url": "https://test/gp-b2"}') ->> 'grossprojekt'), null,
   'Heizungsersatz ohne PV-Wort wird trotzdem Grossprojekt');
 select is((select heizungsersatz from public.grossprojekte where quell_id = 'gp-b2'), true, 'Heizungsersatz erkannt');
+select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b4", "art": "baugesuch",
+  "titel": "Heizungsersatz Wohnhaus", "gemeinde": "Bulle", "plz": "1630", "quell_url": "https://test/gp-b4"}') ->> 'grossprojekt',
+  null, 'reiner Heizungsersatz ohne grosses Gebäude wird kein Grossprojekt mehr');
+select is(public.ausschreibung_einlesen('{"quelle": "simap", "quell_id": "gp-b5", "art": "ausschreibung",
+  "titel": "Neubau Werkhof", "gemeinde": "Muri AG", "plz": "5630", "vergabestelle": "Gemeinde Muri",
+  "quell_url": "https://test/gp-b5"}') ->> 'grossprojekt', null, 'Ausschreibung einer Gemeinde bleibt bei den Ausschreibungen');
 select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b3", "art": "baugesuch",
   "titel": "Neubau Einfamilienhaus mit Garage", "gemeinde": "Bulle", "plz": "1630", "quell_url": "https://test/gp-b3"}') ->> 'grossprojekt',
   null, 'Einfamilienhaus wird kein Grossprojekt');
@@ -98,22 +121,29 @@ select public.grossprojekt_entscheiden((select id from t where name = 'hand'), '
   jsonb_build_object('wiedervorlage_am', current_date - 1, 'grund', 'Baubewilligung abwarten'));
 select is((select stand from public.grossprojekte where id = (select id from t where name = 'hand')), 'beobachten', 'beobachten');
 
--- Als Andy: bewilligen legt den Lead an
+select throws_ok($$ select public.grossprojekt_an_verkauf((select id from t where name = 'hand')) $$,
+  'P0001', 'grossprojekt.nicht_bewilligt', 'An Verkauf erst, wenn übernommen');
+
+-- Als Andy: übernehmen ohne Lead, an Verkauf übergeben legt ihn an
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000008c1", "role": "authenticated"}', true);
-insert into t select 'lead', public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'bewilligen');
+select is(public.grossprojekt_entscheiden((select id from t where name = 'hand'), 'bewilligen'), null,
+  'Übernehmen legt keinen Lead an (Tagesgeschäft bleibt frei)');
+select is((select stand || '/' || coalesce(verkaufschance_id::text, '-') from public.grossprojekte
+  where id = (select id from t where name = 'hand')), 'bewilligt/-', 'in Arbeit, ohne Lead');
+insert into t select 'lead', public.grossprojekt_an_verkauf((select id from t where name = 'hand'));
 select is((select quelle || '/' || stufe from public.verkaufschancen where id = (select id from t where name = 'lead')),
-  'grossprojekt/neu', 'Lead mit Quelle «Grossprojekt»');
-select is((select stand || '/' || (verkaufschance_id = (select id from t where name = 'lead'))::text from public.grossprojekte
-  where id = (select id from t where name = 'hand')), 'bewilligt/true', 'Grossprojekt bewilligt und mit dem Lead verknüpft');
+  'grossprojekt/neu', 'An Verkauf übergeben: Lead mit Quelle «Grossprojekt»');
+select is((select (verkaufschance_id = (select id from t where name = 'lead'))::text from public.grossprojekte
+  where id = (select id from t where name = 'hand')), 'true', 'und mit dem Grossprojekt verknüpft, zweiter Klick gibt denselben');
 
 -- Zeitplan (ohne Login): Wiedervorlage und Glocke einmal pro Treffer
 reset role;
 select set_config('request.jwt.claims', '', true);
 update public.grossprojekte set stand = 'beobachten', wiedervorlage_am = current_date - 1 where id = (select id from t where name = 'gross');
 select cmp_ok((public.grossprojekte_melden() ->> 'wieder')::int, '>=', 1, 'fällige Wiedervorlage wieder zum Prüfen');
-select cmp_ok((select count(*)::int from public.benachrichtigungen
-  where person_id = '00000000-0000-0000-0000-0000000008d1' and ziel = '/contracting?projekt=' || (select id from t where name = 'gross')),
-  '=', 1, 'Andy bekommt starken Treffer in die Glocke');
+select is((select count(*)::int from public.benachrichtigungen
+  where person_id = '00000000-0000-0000-0000-0000000008d1' and titel_de like '%rossprojekt%'), 1,
+  'Andy bekommt eine Glocke für alle neuen Treffer zusammen');
 select is((public.grossprojekte_melden() ->> 'gemeldet')::int, 0, 'zweiter Lauf meldet nichts doppelt');
 
 select * from finish();
