@@ -2,7 +2,7 @@
 -- schon wartet, «Nicht erreicht» zieht ihn nicht vor, und ein leerer Anruf wird nicht gespeichert.
 -- Ausführen: npm run db:test
 begin;
-select plan(6);
+select plan(7);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000009a1', 'lr-verkauf@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -38,6 +38,14 @@ select is((select wiedervorlage_am from public.verkaufschancen where id = (selec
   'Combox zieht den vereinbarten Rückruf nicht vor');
 select is((select wiedervorlage_grund from public.verkaufschancen where id = (select vc from tl)), 'Rückruf vereinbart',
   'Grund des vereinbarten Rückrufs bleibt');
+
+-- Zweimal nicht erreicht: das neue, frühere Datum gilt (nur ein vereinbarter Rückruf bleibt stehen)
+update public.verkaufschancen set wiedervorlage_am = current_date + 5, wiedervorlage_grund = 'Nicht erreicht'
+ where id = (select vc from tl);
+select public.lead_kontakt_erfassen((select vc from tl), 'anruf', 'aus', 'nicht_erreicht', null,
+  jsonb_build_object('datum', current_date + 2));
+select is((select wiedervorlage_am from public.verkaufschancen where id = (select vc from tl)), current_date + 2,
+  'früheres «nicht erreicht»-Datum ersetzt ein späteres');
 
 select * from finish();
 rollback;

@@ -67,8 +67,10 @@ begin
       update public.verkaufschancen
          set stufe = case when stufe = 'neu' then 'offen' else stufe end,
              -- Ein später vereinbarter Rückruf bleibt stehen; nur ein früheres oder fehlendes Datum rückt nach.
-             wiedervorlage_am = greatest(coalesce(wiedervorlage_am, d), d),
-             wiedervorlage_grund = case when wiedervorlage_am > d then wiedervorlage_grund else 'Nicht erreicht' end
+             wiedervorlage_am = case when wiedervorlage_am > d and wiedervorlage_grund is distinct from 'Nicht erreicht'
+                                     then wiedervorlage_am else d end,
+             wiedervorlage_grund = case when wiedervorlage_am > d and wiedervorlage_grund is distinct from 'Nicht erreicht'
+                                        then wiedervorlage_grund else 'Nicht erreicht' end
        where id = v.id;
     elsif v.stufe = 'neu' and p_art <> 'notiz' then
       -- Eine interne Notiz ist kein Kontakt mit dem Kunden: der Lead bleibt «neu».

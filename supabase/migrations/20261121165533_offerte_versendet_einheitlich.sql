@@ -7,7 +7,8 @@
 -- «Neue Offerten».
 --
 -- Neu im Trigger (vor jeder Änderung einer Offerte, nicht beim Import):
--- - Offeriert ohne Nachfass-Datum: das Nachfassen beginnt am ersten Tag des Plans nach dem Sendedatum.
+-- - Leert eine Änderung das Nachfass-Datum einer offerierten Offerte, steht es wieder nach Plan (frühestens
+--   heute). Offerten, die schon ohne Datum sind (Import aus V233), bleiben so.
 -- - Wird eine Offerte offeriert und liegt ihr Lead noch in «Neue Offerten», ist der Lead wie bei «Versendet»
 --   abgeschlossen («offeriert»).
 
@@ -40,15 +41,19 @@ begin
       new.gueltig_bis := new.angebot_am + coalesce((cfg ->> 'gueltig_tage')::int, 30);
     end if;
   end if;
-  if new.status = 'offeriert' and new.angebot_am is not null and new.nachfassen_am is null then
-    -- Gleich wie beim ersten Senden: ohne Datum beginnt das Nachfassen nach Plan neu.
-    new.nachfass_schritt := 0;
-    new.nachfass_ergebnis := 'gesendet';
-    new.nachfassen_am := new.angebot_am + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage());
+  if new.status = 'offeriert' and new.angebot_am is not null and new.nachfassen_am is null
+     and old.nachfassen_am is not null then
+    -- Nur wenn diese Änderung das Datum leert («Versendet» nochmals, Stand «Offeriert» aus «Vertagt»): das
+    -- Nachfassen steht wieder nach dem Plan-Schritt, frühestens heute. Alte Offerten ohne Datum (Import) und
+    -- Änderungen an anderen Feldern bleiben unberührt; Schritt und letztes Ergebnis bleiben stehen.
+    new.nachfassen_am := greatest(
+      new.angebot_am + coalesce(intern.nachfass_tag(coalesce(new.nachfass_schritt, 0)), intern.nachfassen_tage()),
+      current_date);
   end if;
   if new.status = 'offeriert' and old.status is distinct from 'offeriert' and new.verkaufschance_id is not null then
     update public.verkaufschancen
-       set stufe = 'abgeschlossen', offerte_status = 'offeriert', offerte_seit = now()
+       set stufe = 'abgeschlossen', offerte_status = 'offeriert', offerte_seit = now(),
+           offerte_von = coalesce(offerte_von, intern.mein_vorname())
      where id = new.verkaufschance_id and stufe = 'zur_offerte' and geloescht_am is null;
   end if;
   return new;

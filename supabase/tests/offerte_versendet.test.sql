@@ -2,7 +2,7 @@
 -- ein Nachfass-Datum nach Plan, und ihr Lead liegt nicht mehr in «Neue Offerten».
 -- Ausführen: npm run db:test
 begin;
-select plan(4);
+select plan(6);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-00000000a0a1', 'os-innen@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -32,6 +32,17 @@ select is((select nachfassen_am from public.offerten where id = (select o from t
   current_date + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()), 'leeres Nachfass-Datum wird neu gerechnet');
 select is((select faellig_am from public.offerten_liste where id = (select o from ts)),
   current_date + coalesce(intern.nachfass_tag(0), intern.nachfassen_tage()), 'Liste zeigt dasselbe Datum');
+
+-- Alte Offerte ohne Nachfass-Datum (wie aus V233 übernommen): eine andere Änderung lässt alles stehen
+reset role;
+set local session_replication_role = replica;
+update public.offerten set nachfassen_am = null, nachfass_ergebnis = 'interessiert', nachfass_schritt = 2
+ where id = (select o from ts);
+set local session_replication_role = origin;
+update public.offerten set titel = 'Neuer Titel' where id = (select o from ts);
+select ok((select nachfassen_am is null from public.offerten where id = (select o from ts)), 'Datum bleibt leer');
+select is((select nachfass_ergebnis || ':' || nachfass_schritt from public.offerten where id = (select o from ts)),
+  'interessiert:2', 'Ergebnis und Schritt bleiben');
 
 select * from finish();
 rollback;

@@ -2057,7 +2057,7 @@
       "notiz": "Notiz intern",
       "nichtMehr": "Dieser Eintrag ist nicht mehr in «Neue Offerten».",
       "versendetAm": "Versendet am",
-      "versendetHinweis": "Die Offerte wandert ins Nachfassen. Der erste Nachfass-Anruf ist {{tage}} Tage nach dem Versand fällig.",
+      "versendetHinweis": "Die Offerte gilt dann als beim Kunden. Das erste Nachfassen ist {{tage}} Tage nach dem Versand fällig.",
       "titel_rueckfrage": "Rückfrage",
       "titel_pruefung": "Zur Prüfung an den Aussendienst",
       "titel_offeriert": "Offerte versendet",

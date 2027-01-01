@@ -87,7 +87,9 @@ export default function KontaktErfassenDialog({
       setFehler(t(ergebnis === 'termin' ? 'fachfehler.stand_termin_fehlt' : 'fachfehler.stand_datum_fehlt'))
       return
     }
-    if (mitDatum && datum < heuteIso()) {
+    // Rückruf und «meldet sich» brauchen einen Tag nach heute (wie setze_stand), sonst gilt heute.
+    const zuFrueh = ergebnis === 'rueckruf' || ergebnis === 'meldet_sich' ? datum <= heuteIso() : datum < heuteIso()
+    if (mitDatum && zuFrueh) {
       setFehler(t('fachfehler.stand_datum_vergangen'))
       return
     }

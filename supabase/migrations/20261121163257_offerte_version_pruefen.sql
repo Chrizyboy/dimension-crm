@@ -31,7 +31,7 @@ begin
   end if;
   select * into o from public.offerten where id = p_offerte and geloescht_am is null for update;
   if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
-  if coalesce((p ->> 'uebernehmen')::boolean, false) and o.status in ('angenommen', 'verloren', 'archiviert') then
+  if coalesce((p ->> 'uebernehmen')::boolean, false) and (o.status in ('angenommen', 'verloren', 'archiviert') or o.entscheid = 'angenommen') then
     -- Eine entschiedene Offerte bleibt, wie sie war; die Version lässt sich trotzdem ohne Übernehmen ablegen.
     raise exception using message = 'offerte.entschieden';
   end if;

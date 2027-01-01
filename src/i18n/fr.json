@@ -2057,7 +2057,7 @@
       "notiz": "Note interne",
       "nichtMehr": "Cette entrée n’est plus dans «Nouvelles offres».",
       "versendetAm": "Envoyée le",
-      "versendetHinweis": "L’offre passe à la relance. Le premier appel de relance est dû {{tage}} jours après l’envoi.",
+      "versendetHinweis": "L’offre est alors chez le client. La première relance est due {{tage}} jours après l’envoi.",
       "titel_rueckfrage": "Question en suspens",
       "titel_pruefung": "À vérifier par le service externe",
       "titel_offeriert": "Offre envoyée",
