@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.69
+
+- Offerten: **Varianten** sind wieder da, bis drei je Offerte (A Solar, B mit Speicher, C mit Ladestation). Die Richtofferte rechnet sie selbst und zeigt sie auf Seite 2 unter den Optionen; **Eturnity-PDF als Variante** legt eine weitere Variante in dieselbe Offerte. Angenommen wird erst mit gewählter Variante.
+- Richtofferte: auch **Wärmepumpe** und **Dach** mit Richtpreis im goldenen Kasten, das PDF folgt wieder genau der Vorlage «Richtofferten Halora». Eine Richtofferte ist unverbindlich und lässt sich nicht annehmen.
+- Werkvertrag: **Auftrag erstellen** bereitet den Vertrag nur vor; Projekt, Datum und Raten entstehen mit der Unterschrift. Zahlung 50 / 30 / 20 automatisch, 70 / 30 zur Auswahl, sonst eigene Raten bis vier.
+
 ## 1.3.68
 
 - Ausschreibungen laufen jetzt im Mandat Halora: Treffer, Anschreiben mit Halora-Signatur, Nachweise der Halora Energie AG. Gebiet nur noch um Muri.

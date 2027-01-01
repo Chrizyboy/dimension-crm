@@ -68,6 +68,7 @@ export function RichtofferteAngaben({
         {haken('klima', k('klima'))}
         {haken('ziegeldach', k('ziegeldach'))}
         {haken('waermepumpe', k('waermepumpe'))}
+        {haken('varianten', k('varianten'))}
       </div>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Feld id="ro-system" label={k('system')}>
@@ -158,6 +159,38 @@ export function RichtofferteAngaben({
             }}
           />
         </Feld>
+        <Feld id="ro-wp" label={k('wp')}>
+          <Auswahl
+            id="ro-wp"
+            value={e.wp}
+            onValueChange={(v) => {
+              setze({ wp: v === 'luft' || v === 'sonde' ? v : 'keine' })
+            }}
+            optionen={(['keine', 'luft', 'sonde'] as const).map((w) => ({ wert: w, text: k(`wp_${w}`) }))}
+          />
+        </Feld>
+        <Feld id="ro-dach" label={k('dach')}>
+          <Auswahl
+            id="ro-dach"
+            value={e.dach}
+            onValueChange={(v) => {
+              setze({ dach: v === 'eindeckung' || v === 'daemmung' ? v : 'keine' })
+            }}
+            optionen={(['keine', 'eindeckung', 'daemmung'] as const).map((w) => ({ wert: w, text: k(`dach_${w}`) }))}
+          />
+        </Feld>
+        <Feld id="ro-dachm2" label={k('dachM2')}>
+          <Input
+            id="ro-dachm2"
+            inputMode="decimal"
+            placeholder={e.flaecheM2 ? String(Math.round(e.flaecheM2)) : ''}
+            value={e.dachM2 ?? ''}
+            disabled={e.dach === 'keine'}
+            onChange={(ev) => {
+              setze({ dachM2: zahl(ev.target.value) })
+            }}
+          />
+        </Feld>
         <Feld id="ro-unabh" label={k('unabhaengigkeit')} hinweis={k('unabhaengigkeitHinweis')}>
           <Input
             id="ro-unabh"
@@ -197,7 +230,7 @@ export function RichtofferteAngaben({
               className="w-36 text-right"
               inputMode="decimal"
               defaultValue={w.rappen ? formatChf(w.rappen) : ''}
-              onBlur={(ev) => {
+              onChange={(ev) => {
                 setze({
                   weitere: e.weitere.map((x, j) => (j === i ? { ...x, rappen: parseChf(ev.target.value) ?? 0 } : x)),
                 })

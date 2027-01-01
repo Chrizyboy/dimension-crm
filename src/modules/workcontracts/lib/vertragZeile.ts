@@ -160,6 +160,9 @@ export const EINSTELLUNG_STANDARD: WerkvertragEinstellung = {
   telefon_fr: null,
   email: null,
   adresse: '',
-  kondition_pv: '40_30_30',
-  kondition_batterie: '70_30',
+  // Chris 1.1.2027: automatisch 50/30/20, 70/30 zur Auswahl, sonst eigene Raten (bis 4).
+  kondition_pv: 'normal',
+  kondition_batterie: 'normal',
+  konditionen: ['normal', '70_30', 'eigene'],
+  max_raten: 4,
 }

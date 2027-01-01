@@ -112,6 +112,10 @@ export interface WerkvertragEinstellung {
   adresse: string
   kondition_pv: string
   kondition_batterie: string
+  /** Zur Auswahl stehende Zahlungsbedingungen (Chris 1.1.2027: 50/30/20, 70/30, eigene); leer = alle. */
+  konditionen?: string[]
+  /** Höchstens so viele eigene Raten (Chris 1.1.2027: 4). */
+  max_raten?: number
 }
 
 /** Ein Werkvertrag mit Kunde, Objekt, Firma und Zahlungsplan (Ansicht `werkvertraege_liste`). */
@@ -184,5 +188,10 @@ export interface AuftragsOfferte {
   /** Positionen der Offerte (Stückliste); leer, wenn die Offerte keine hat. */
   positionen?: OffertPosition[]
   /** Bestehender Vertrag zur Offerte (für «Bearbeiten»): Angaben und Wert inkl. MWST. */
-  vertrag?: { angaben: VertragAngaben; betragRappen: number | null; unterzeichnet: string | null } | null
+  vertrag?: {
+    angaben: VertragAngaben
+    betragRappen: number | null
+    unterzeichnet: string | null
+    unterschrieben?: boolean
+  } | null
 }

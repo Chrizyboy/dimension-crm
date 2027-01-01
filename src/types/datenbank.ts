@@ -10319,6 +10319,7 @@ export type Database = {
           objekt_id: string | null
           portal_wahl: NonNullable<Json>
           rabatt_prozent: number | null
+          richtofferte: boolean
           sprache: string
           standort_id: string | null
           status: string
@@ -10373,6 +10374,7 @@ export type Database = {
           objekt_id?: string | null
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
+          richtofferte?: boolean
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -10426,6 +10428,7 @@ export type Database = {
           objekt_id?: string | null
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
+          richtofferte?: boolean
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -20993,6 +20996,7 @@ export type Database = {
           projekt_id: string | null
           projekt_nummer: string | null
           rabatt_prozent: number | null
+          richtofferte: boolean | null
           rueckfrage: string | null
           sprache: string | null
           stand: string | null
@@ -22783,6 +22787,7 @@ export type Database = {
       }
       auftraege_uebernehmen: { Args: { p_fertig?: boolean; p_offerten: string[] }; Returns: number }
       auftrag_erstellen: { Args: { p: Json; p_offerte: string }; Returns: string }
+      auftrag_vorbereiten: { Args: { p: Json; p_offerte: string }; Returns: string }
       ausgang_absender_ich: { Args: { p_id: string }; Returns: undefined }
       ausgang_aendern: { Args: { p: Json; p_id: string }; Returns: undefined }
       ausgang_als_gesendet: { Args: { p_id: string }; Returns: undefined }
@@ -24110,8 +24115,8 @@ export type Database = {
         }
         Returns: undefined
       }
-      richtpreis: { Args: { p_kwp: number; p_speicher: boolean }; Returns: Json }
       richtofferte_termin_ab: { Args: Record<PropertyKey, never>; Returns: Json }
+      richtpreis: { Args: { p_kwp: number; p_speicher: boolean }; Returns: Json }
       rueckmeldung_beantworten: { Args: { p_antwort: string; p_id: string; p_status: string }; Returns: undefined }
       rueckmeldung_entscheiden: { Args: { p_entscheid: string; p_id: string; p_notiz: string }; Returns: undefined }
       rueckmeldung_melden: {

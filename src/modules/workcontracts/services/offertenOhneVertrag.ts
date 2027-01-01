@@ -33,6 +33,8 @@ export async function ladeOffertenOhneVertrag(): Promise<OfferteOhneVertrag[]> {
       )
       .in('status', Object.keys(REIHE))
       .is('werkvertrag_id', null)
+      // Aus einer Richtofferte entsteht kein Werkvertrag (Chris 1.1.2027).
+      .eq('richtofferte', false)
       .order('nummer', { ascending: false })
       .order('id')
       .range(von, bis),

@@ -50,7 +50,7 @@ insert into t values ('w0', public.offerte_portal_wahl_setzen('00000000-0000-000
 insert into t values ('k7', (select wert -> 'optionen' -> 0 -> 'k' from t where name = 'w0')),
   ('k10', (select wert -> 'optionen' -> 1 -> 'k' from t where name = 'w0')),
   ('kn', (select wert -> 'optionen' -> 2 -> 'k' from t where name = 'w0'));
-select ok((select wert -> 'vertrag' @> '{"aktiv": false, "darf": true, "unterschrift_an": true, "vorschlag": "40_30_30"}'
+select ok((select wert -> 'vertrag' @> '{"aktiv": false, "darf": true, "unterschrift_an": true, "vorschlag": "normal"}'
              and wert -> 'vertrag' -> 'unterzeichner' @> '[{"name": "Zeno Zeichner", "hinterlegt": true, "bereit": false}]'
              and jsonb_array_length(wert -> 'vertrag' -> 'unterzeichner') = 1 from t where name = 'w0'),
   'Die Beraterin sieht, wer für Halora unterschreiben kann und wem noch das Einverständnis fehlt');

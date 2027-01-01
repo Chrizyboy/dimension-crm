@@ -2098,7 +2098,8 @@
       "kundenakte": "Dossier client",
       "version": "Nouvelle version",
       "verlauf": "Historique",
-      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »)."
+      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »).",
+      "richtofferte": "Offre indicative (sans engagement)"
     },
     "versionen": {
       "titel": "Versions",
@@ -2428,7 +2429,7 @@
     },
     "varianten": {
       "titel": "Variantes",
-      "keine": "Pas encore de variantes. Une offre peut en avoir plusieurs (p. ex. avec et sans batterie).",
+      "keine": "Pas encore de variantes. Une offre peut avoir jusqu’à trois variantes (p. ex. avec et sans batterie) : télécharger un autre PDF Eturnity ou saisir à la main.",
       "gewaehlt": "Variante choisie",
       "waehlen": "Choisir",
       "nettoTitel": "Ce que paie le client (variante {{k}})",
@@ -2444,7 +2445,14 @@
       "neu": "Ajouter une variante",
       "vorschlagA": "Comme offert",
       "bearbeiten": "Modifier les variantes",
-      "erfassen": "Saisir des variantes"
+      "erfassen": "Saisir des variantes",
+      "ausPdf": "PDF Eturnity comme variante",
+      "ausPdfOk": "Variante {{k}} créée à partir du PDF. Le client choisit avec «Choisir».",
+      "pdfUnlesbar": "Le PDF ne contient pas de total. Est-ce une offre Eturnity ?",
+      "voll": "Il y a déjà trois variantes.",
+      "quelle_richtofferte": "calculée par l’offre indicative",
+      "quelle_eturnity": "depuis Eturnity",
+      "pdf": "PDF"
     },
     "auswertung": {
       "zeitraum": "Période de l'analyse",
@@ -2514,7 +2522,9 @@
         "photovoltaik": "Photovoltaïque",
         "speicher": "Batterie",
         "ladestation": "Borne de recharge",
-        "klima": "Climatisation"
+        "klima": "Climatisation",
+        "waermepumpe": "Pompe à chaleur",
+        "dach": "Toit"
       },
       "feld": {
         "titel": "Données",
@@ -2546,7 +2556,17 @@
         "weitereText": "Texte",
         "weitereChf": "CHF hors TVA",
         "weitereWeg": "Retirer",
-        "weitereNeu": "Ajouter une position"
+        "weitereNeu": "Ajouter une position",
+        "varianten": "Afficher les variantes A/B/C",
+        "wp": "Pompe à chaleur (prix indicatif)",
+        "wp_keine": "Aucune",
+        "wp_luft": "Air-eau",
+        "wp_sonde": "Sonde géothermique",
+        "dach": "Toit (prix indicatif)",
+        "dach_keine": "Pas d’assainissement",
+        "dach_eindeckung": "Nouvelle couverture",
+        "dach_daemmung": "Nouvelle couverture et isolation",
+        "dachM2": "Surface du toit m²"
       },
       "ergebnis": {
         "titel": "Résultat",
@@ -2561,7 +2581,11 @@
         "preise": "Prix : {{eturnity}} sur {{alle}} d'Eturnity ({{offerten}} offres, {{artikel}} articles de la liste de prix)",
         "quellePreisliste": "Liste de prix : {{name}}",
         "quelleOfferte": "Offre {{nummer}} du {{datum}}",
-        "quelleRichtwert": "Valeur indicative"
+        "quelleRichtwert": "Valeur indicative",
+        "varianten": "Variantes pour le client (vert = détaillée dans le PDF)",
+        "varianteInkl": "Investissement après subvention · {{betrag}} TVA incl.",
+        "richtwerte": "Prix indicatifs (TVA incl., hors total)",
+        "ab": "dès "
       },
       "preis": {
         "modul_aufdach": "Module surimposé",
@@ -2644,7 +2668,11 @@
       "option": {
         "speicher": "Batterie +1 module, total {{kwh}} kWh",
         "klimaSplit": "1 pièce (split)",
-        "klimaMulti": "3 pièces (multi-split)"
+        "klimaMulti": "3 pièces (multi-split)",
+        "wp_luft": "Pompe à chaleur air-eau",
+        "wp_sonde": "Pompe à chaleur avec sonde géothermique",
+        "dach_eindeckung": "Nouvelle couverture du toit, env. {{m2}} m²",
+        "dach_daemmung": "Nouvelle couverture et isolation du toit, env. {{m2}} m²"
       },
       "annahme": {
         "ziegeldach": "Toit en tuiles (type à clarifier sur place), env. {{m2}} m²",
@@ -2653,7 +2681,9 @@
         "verteiler": "Raccordement au tableau existant",
         "geruest": "Échafaudage indicatif, location jusqu'à 4 semaines",
         "zev": "Autonomie estimée avec RCP sur tous les logements",
-        "ladestation": "Borne jusqu'à {{m}} m du tableau"
+        "ladestation": "Borne jusqu'à {{m}} m du tableau",
+        "wp": "Pompe à chaleur : prix indicatif maison individuelle, installation comprise, avant subvention.",
+        "dach": "Toit : prix indicatif par m², ferblanterie comprise, état vérifié sur place."
       },
       "check": {
         "dach": "Toit regardé sur sonnendach.ch (orientation, obstacles)",
@@ -2670,10 +2700,11 @@
       "pdf": {
         "titel": "Offre indicative",
         "seite": "Page {{n}} / 2",
+        "uebernimmt": "Reprend les activités de Dimension Solaire en Suisse alémanique",
         "nummer": "Numéro {{nummer}}",
         "fuer": "Pour",
         "ansprechpartner": "Votre interlocuteur",
-        "headline": "Ce que coûte environ votre installation solaire · {{strasse}}",
+        "headline": "Ce que coûte environ votre installation solaire à la {{strasse}}",
         "headlineOhne": "Ce que coûte environ votre installation solaire",
         "headlineAndere": "Ce que coûte environ votre projet",
         "einleitung": "Bonjour {{name}}, merci pour votre demande. L'estimation se base sur sonnendach.ch, votre consommation et nos offres actuelles. L'offre définitive suit après la visite sur place.",
@@ -2719,14 +2750,26 @@
           "klima": "Climatisation",
           "dach": "Toiture"
         },
-        "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse sous 2 jours ouvrables",
+        "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse en 1 jour ouvrable",
         "ruf": "Appelez-nous",
         "naechsterVereinbart": "Votre visite sur place : {{datum}}",
-        "fussnoteKlima": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement."
+        "fussnoteKlima": "* Subvention état actuel, non garantie. Climatisation : valeur indicative montage et TVA inclus. Sans engagement.",
+        "richtwertTitel": "Autres souhaits avec prix indicatif",
+        "richtwertText": "En plus de l’investissement. Le prix exact est fixé après la visite sur place.",
+        "fussnoteRichtwert": "* Subvention état actuel, non garantie. Prix indicatifs montage et TVA inclus. Sans engagement.",
+        "variantenTitel": "Variantes",
+        "variante": "Variante",
+        "variantenHinweis": "Votre investissement après subvention. Détaillée ci-dessus : la dernière."
       },
       "fehler": {
         "ohneFlaeche": "La surface du toit est de 0 m². Merci de saisir la surface ou de laisser le champ vide.",
         "zuVieleModule": "Autant de modules ne tiennent pas sur la surface de toit indiquée. Merci de vérifier les modules ou la surface."
+      },
+      "variante": {
+        "solar": "Installation solaire",
+        "speicher": "avec batterie",
+        "ladestation": "avec borne de recharge",
+        "beides": "avec batterie et borne de recharge"
       }
     }
   },
@@ -2818,7 +2861,11 @@
       "rateHinzu": "Ajouter une échéance",
       "rateEntfernen": "Supprimer l’échéance {{nr}}",
       "ratenSumme": "Total {{summe}} % – il faut exactement 100 %.",
-      "ratenHinweis": "La première échéance est l’acompte (payable 10 jours après la signature)."
+      "ratenHinweis": "La première échéance est l’acompte (payable 10 jours après la signature).",
+      "vorbereitet": "Contrat pour l’offre {{nummer}} préparé",
+      "vorbereiten": "Préparer le contrat",
+      "schonUnterschrieben": "Le client a déjà signé (sur papier)",
+      "erstMitUnterschrift": "Le projet, la date « Signé » et les acomptes sont créés dès que le client a signé : dans le portail client ou saisi ici avec « Signé »."
     },
     "felder": {
       "gegenstand": "Objet (ligne sous les parties)",
@@ -2833,7 +2880,7 @@
       "divers": "Divers",
       "art": "Document",
       "artHinweis": {
-        "werkvertrag": "Le client signe le contrat d’entreprise et le renvoie.",
+        "werkvertrag": "Le client signe le contrat dans le portail client ou sur papier.",
         "auftragsbestaetigung": "Sans signature du client : confirme l’offre signée."
       },
       "positionen": "Positions de l’offre ({{anzahl}})",
@@ -2856,7 +2903,8 @@
         "vorhanden": "La facture existe déjà dans Halora Work, elle est jointe.",
         "keinRecht": "Émettre des factures nécessite le droit «Finances».",
         "schonVerrechnet": "Déjà facturé (p. ex. dans AbaNinja) {{nummer}} : veuillez joindre cette facture à la main.",
-        "keinPlan": "Pas encore d’échéancier."
+        "keinPlan": "Pas encore d’échéancier.",
+        "nachUnterschrift": "La facture d’acompte suit dès que le client a signé (échéance dès la signature)."
       },
       "mitUnterschrift": "Signer avec ma signature",
       "unterschriftHinweis": "Ta signature figure dans la case « Signature {{eigeneFirma}} », ton nom en dessous.",
@@ -3363,7 +3411,8 @@
         "moeglich": "Aussi possible",
         "andere": "Autres dans la bibliothèque"
       }
-    }
+    },
+    "zurueckOfferte": "Retour à l’offre"
   },
   "fachfehler": {
     "allgemein": "Cela n’a pas fonctionné. Merci de réessayer.",
@@ -3813,6 +3862,9 @@
     "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
     "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
+    "offerte_richtofferte": "Une offre indicative ne peut pas être acceptée. Établis d’abord une offre ferme.",
+    "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié.",
+    "offerte_variante_waehlen": "Cette offre a plusieurs variantes. Choisissez d’abord celle que le client souhaite.",
     "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora."
   },
   "ausgang": {

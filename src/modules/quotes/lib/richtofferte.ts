@@ -47,6 +47,14 @@ export interface RoEingabe {
   ladestation: boolean
   ladestationMeter: number
   klima: boolean
+  /** Wärmepumpe als Richtpreis (Spanne, nie im Total). */
+  wp: 'keine' | 'luft' | 'sonde'
+  /** Dachsanierung als Richtpreis je m² (Spanne, nie im Total). */
+  dach: 'keine' | 'eindeckung' | 'daemmung'
+  /** Dachfläche für die Dachsanierung; ohne Angabe die Fläche aus sonnendach.ch. */
+  dachM2: number | null
+  /** Varianten A/B/C zeigen (Solar, mit Speicher, mit Ladestation), sobald es mehr als eine gibt. */
+  varianten: boolean
   /** Eigene Positionen (z. B. Speicher-Nachrüstung eines bestimmten Produkts). */
   weitere: { text: string; rappen: number }[]
   mwstProzent: number
@@ -68,8 +76,8 @@ export interface RoErgebnis {
   /** Solaranlage pro kWp in CHF, und ob sie in der Kontrolle liegt. */
   chfProKwp: number | null
   kontrolleOk: boolean
-  /** Optionen: nie im Total, Beträge inkl. MWST. */
-  optionen: { text: Text; vonRappen: number; bisRappen?: number; ab?: boolean }[]
+  /** Optionen: nie im Total, Beträge inkl. MWST. `richtwert`: gewünschte Leistung mit Spanne (Klima, WP, Dach). */
+  optionen: { text: Text; vonRappen: number; bisRappen?: number; ab?: boolean; richtwert?: boolean }[]
   annahmen: Text[]
   hinweise: Text[]
 }
@@ -264,17 +272,11 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
 
   let ertragKwh: number | null = null
   if (kwp > 0) {
-    const abschlag = e.system === 'indach' ? r.indach_abschlag : 1
-    const modulM2 = e.system === 'indach' ? r.modul_m2_indach : r.modul_m2_aufdach
-    if (e.flaecheM2 && e.ertragKwh) {
-      // Prüfung 1.1.2027: «~13'000 kWh» bei eingegebenen 11'000 für das ganze Dach. Der Ertrag kommt jetzt aus
-      // der Eingabe, anteilig nach belegter Fläche, nie mehr als das ganze Dach.
-      const anteil = Math.min((module * modulM2) / e.flaecheM2, 1)
-      ertragKwh = Math.round((e.ertragKwh * anteil * abschlag) / 500) * 500
-    } else {
-      const spez = Math.min(Math.max(r.ertrag_ohne_dach, 850), 1250) * abschlag
-      ertragKwh = Math.round((kwp * spez) / 1000) * 1000
-    }
+    // Vorgabe «Richtofferten Halora» 3.3: kWh/kWp aus sonnendach.ch (möglicher Ertrag bei 17 % Wirkungsgrad),
+    // begrenzt auf 850–1'250. Ein Modul mit 24.5 % darf darum mehr bringen als «das ganze Dach» laut sonnendach.
+    const bezug = e.flaecheM2 && e.ertragKwh ? e.ertragKwh / (e.flaecheM2 * 0.17) : r.ertrag_ohne_dach
+    const spez = Math.min(Math.max(bezug, 850), 1250) * (e.system === 'indach' ? r.indach_abschlag : 1)
+    ertragKwh = Math.round((kwp * spez) / 1000) * 1000
   }
   if (e.verbrauchKwh && kwp > (r.kwp_pro_1000_kwh * e.verbrauchKwh) / 1000 + 0.5)
     hinweise.push(
@@ -289,11 +291,37 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
       vonRappen: Math.round((p.batterie_modul * (100 + e.mwstProzent)) / 100),
     })
   if (e.klima) {
-    optionen.push({ text: text('offerten.ro.option.klimaSplit'), vonRappen: p.klima_split_ab, ab: true })
+    optionen.push({
+      text: text('offerten.ro.option.klimaSplit'),
+      vonRappen: p.klima_split_ab,
+      ab: true,
+      richtwert: true,
+    })
     optionen.push({
       text: text('offerten.ro.option.klimaMulti'),
       vonRappen: p.klima_multi_von,
       bisRappen: p.klima_multi_bis,
+      richtwert: true,
+    })
+  }
+  if (e.wp !== 'keine')
+    optionen.push({
+      text: text(`offerten.ro.option.wp_${e.wp}`),
+      vonRappen: e.wp === 'luft' ? p.wp_luft_von : p.wp_sonde_von,
+      bisRappen: e.wp === 'luft' ? p.wp_luft_bis : p.wp_sonde_bis,
+      richtwert: true,
+    })
+  const dachM2 = Math.round(e.dachM2 ?? e.flaecheM2 ?? 0)
+  if (e.dach !== 'keine' && dachM2 > 0) {
+    const [von, bis] =
+      e.dach === 'eindeckung'
+        ? [p.dach_eindeckung_m2_von, p.dach_eindeckung_m2_bis]
+        : [p.dach_daemmung_m2_von, p.dach_daemmung_m2_bis]
+    optionen.push({
+      text: text(`offerten.ro.option.dach_${e.dach}`, { m2: dachM2 }),
+      vonRappen: aufTausend(von * dachM2),
+      bisRappen: aufTausend(bis * dachM2),
+      richtwert: true,
     })
   }
 
@@ -308,6 +336,8 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
   if (module > 0) annahmen.push(text('offerten.ro.annahme.geruest'))
   if (e.gebaeude === 'mfh' && module > 0) annahmen.push(text('offerten.ro.annahme.zev'))
   if (e.ladestation) annahmen.push(text('offerten.ro.annahme.ladestation', { m: e.ladestationMeter }))
+  if (e.wp !== 'keine') annahmen.push(text('offerten.ro.annahme.wp'))
+  if (e.dach !== 'keine' && dachM2 > 0) annahmen.push(text('offerten.ro.annahme.dach'))
 
   return {
     module,
@@ -355,6 +385,7 @@ export function eingabeAusLead(
   },
   mwstProzent: number,
 ): RoEingabe {
+  // Nur Wärmepumpe, Klima oder Dach gewünscht: keine Solaranlage vorschlagen (Prüfung 1.1.2027).
   const keine = g.interesse.length === 0
   return {
     system: 'aufdach',
@@ -370,8 +401,41 @@ export function eingabeAusLead(
     speicherModule: null,
     ladestation: g.interesse.includes('wallbox'),
     ladestationMeter: 15,
-    klima: false,
+    klima: g.interesse.includes('klima'),
+    wp: g.interesse.includes('waermepumpe') ? 'luft' : 'keine',
+    dach: g.interesse.includes('dach') ? 'eindeckung' : 'keine',
+    dachM2: null,
+    varianten: true,
     weitere: [],
     mwstProzent,
   }
+}
+
+/** Eine Variante der Richtofferte (A Solar, B mit Speicher, C mit Ladestation). */
+export interface RoVariante {
+  k: string
+  titel: Text
+  eingabe: RoEingabe
+  ergebnis: RoErgebnis
+}
+
+/**
+ * Varianten aus derselben Eingabe (Chris 1.1.2027): A nur die Solaranlage, dann schrittweise Speicher und
+ * Ladestation dazu, so wie Andy sie angekreuzt hat. Die letzte ist die angekreuzte, vollständige Offerte.
+ * Weniger als zwei Varianten oder ohne Solaranlage: keine.
+ */
+export function richtofferteVarianten(e: RoEingabe, p: RichtoffertePreise, r: RichtofferteRegeln): RoVariante[] {
+  if (!e.varianten || !e.solar || (!e.speicher && !e.ladestation)) return []
+  const stufen: { titel: string; eingabe: RoEingabe }[] = [
+    { titel: 'solar', eingabe: { ...e, speicher: false, ladestation: false } },
+  ]
+  if (e.speicher) stufen.push({ titel: 'speicher', eingabe: { ...e, ladestation: false } })
+  if (e.ladestation) stufen.push({ titel: e.speicher ? 'beides' : 'ladestation', eingabe: e })
+  const varianten = stufen.map((s, i) => ({
+    k: String.fromCharCode(65 + i),
+    titel: text(`offerten.ro.variante.${s.titel}`),
+    eingabe: s.eingabe,
+    ergebnis: rechneRichtofferte(s.eingabe, p, r),
+  }))
+  return varianten.every((v) => v.ergebnis.module > 0) ? varianten : []
 }
