@@ -87,10 +87,18 @@ export const DACHZUSTAND: VorOrtFeld = {
 /** Verteilung: gemeinsam bei Solar und Wärmepumpe, nur so weit, wie sie ohne Werkzeug offen ist. */
 export const FOTO_VERTEILUNG = {
   schluessel: 'verteilung',
-  text: t('Verteilung', 'Tableau électrique'),
+  text: t('Elektroverteilung (Sicherungskasten)', 'Tableau électrique (coffret à fusibles)'),
   innen: true,
   hinweis: t(
     'Nur die Tür öffnen, nie eine Abdeckung. Verschlossen? «Geht nicht» antippen.',
     'Ouvrir seulement la porte, jamais un capot. Fermé à clé ? Toucher « Impossible ».',
   ),
+}
+
+/** Zähler: mit Rundsteuerempfänger, weil der Netzbetreiber darüber Wärmepumpe und Batterie sperren kann. */
+export const FOTO_ZAEHLER = {
+  schluessel: 'zaehler',
+  text: t('Zähler mit Rundsteuerempfänger', 'Compteur avec récepteur de télécommande'),
+  innen: true,
+  hinweis: t('Nur von aussen, nichts öffnen.', 'Seulement de l’extérieur, ne rien ouvrir.'),
 }
