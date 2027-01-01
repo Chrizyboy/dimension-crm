@@ -84,10 +84,10 @@ Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grössere
 
 ### Den Kunden im Portal gleich den Werkvertrag unterschreiben lassen (Halora)
 
-Soll der Kunde nicht nur wünschen, sondern gleich bestellen, schaltest du im selben Abschnitt **Kunde kann den Werkvertrag gleich unterschreiben** ein. Das geht erst, wenn die Unterschrift im Portal für Halora eingeschaltet ist, und nur für Personen, die Werkverträge fürs Portal freigeben dürfen.
+Soll der Kunde nicht nur wünschen, sondern gleich bestellen, schaltest du im selben Abschnitt **Kunde kann den Werkvertrag gleich unterschreiben** ein. Das geht erst, wenn die Unterschrift im Portal für Halora eingeschaltet ist, und nur für Personen, die Werkverträge fürs Portal freigeben dürfen (im Mandat Halora Andreas Meyer und Chris Rosenberg; alle anderen sehen, wer es einstellt).
 
 1. Im Abschnitt **Auswahl im Portal** das Häkchen **Kunde kann den Werkvertrag gleich unterschreiben** setzen.
-2. **Zahlungsbedingung im Vertrag** wählen. Vorgeschlagen ist die übliche für diese Offerte. Bei **Eigene Anzahlung (CHF)** den Betrag eintragen. Eigene Raten gibt es hier nicht; solche Verträge erstellst du wie bisher im Bereich Verträge.
+2. **Zahlungsbedingung im Vertrag** wählen. Vorgeschlagen ist die übliche für diese Offerte. Zur Auswahl steht dasselbe wie beim Auftrag im Bereich Verträge. Bei **Eigene Raten** trägst du je Rate die Bezeichnung und die Prozent ein (zusammen 100 %, die Höchstzahl der Raten steht im Titel); die Bezeichnungen stehen so im Vertrag. Bei **Eigene Anzahlung (CHF)** den Betrag eintragen.
 3. Unter **Für uns unterschreibt** eine Person wählen. Es unterschreibt immer genau eine Person. Ihre Unterschrift muss in **Mein Konto** hinterlegt und dort fürs Kundenportal freigegeben sein, sonst steht der Grund da und **Auswahl freischalten** bleibt gesperrt.
 4. **Auswahl freischalten**. Der Kunde wählt im Portal, klickt **Werkvertrag erstellen und unterschreiben** und unterschreibt von Hand mit Code per SMS.
 5. Danach ist die Offerte angenommen, der Auftrag angelegt, und du bekommst eine Aufgabe mit Glocke. Den unterschriebenen Vertrag findest du in der Vertrags-Akte im Abschnitt **Kundenportal** unter **Unterschriebener Vertrag (PDF)**.
@@ -141,6 +141,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 01.01.2027: **Kunde kann den Werkvertrag gleich unterschreiben** (Halora, noch aus): Die Zahlungsbedingungen sind dieselben wie beim Auftrag, neu auch **Eigene Raten** mit Bezeichnung und Prozent. Einschalten können es im Mandat Halora nur Andreas Meyer und Chris Rosenberg, weil nur sie Werkverträge freigeben und für die Firma unterschreiben.
 - 01.01.2027: Kundenportal (Halora, noch aus): Eine **Richtofferte** erscheint im Portal als **Richtpreis**: ohne Frist, nicht bestellbar, ohne «Auswahl im Portal». Der Kunde kann dort **Termin anfragen**; das kommt als Aufgabe «Terminanfrage zur Richtofferte …» zu der Person, die die Anfrage führt. Je Richtofferte läuft nur eine Anfrage.
 - 01.01.2027: Kundenportal (Halora, noch aus): Im Fenster **Fürs Portal freigeben** steht das Häkchen **Kunde per E-Mail informieren** (vorgewählt). Damit geht eine kurze E-Mail ohne Preis mit dem Link zur Anmeldung raus, je Person und Fassung nur einmal. Hat der Kunde noch keinen Zugang, sagt die Meldung das; **Kunde informieren** holt es später nach.
 - 01.01.2027: Kundenportal (Halora, noch aus): Wer die Offerte betreut, ist für den Kunden schon vor dem Vertrag die **Ansprechperson** im Portal und bekommt seine Nachrichten als Aufgabe. Ist die Offerte angenommen oder ein im Büro erstellter Werkvertrag dazu unterschrieben, kann der Kunde sie im Portal nicht mehr zusammenstellen.

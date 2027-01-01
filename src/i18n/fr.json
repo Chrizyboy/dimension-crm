@@ -14994,9 +14994,17 @@
         "fehltIch": "Tu n'as pas encore déposé de signature. Tu le fais sous « Mon compte ». Avant cela, l'activation n'est pas possible.",
         "nichtErlaubt": "{{name}} a déposé une signature, mais ne l'a pas encore autorisée pour le portail client. {{name}} coche lui-même la case sous « Mon compte ».",
         "nichtErlaubtIch": "Tu n'as pas encore autorisé ta signature pour le portail client. Tu coches la case sous « Mon compte ».",
-        "anzahlung": "Saisis le montant de l'acompte."
+        "anzahlung": "Saisis le montant de l'acompte.",
+        "raten": "Chaque tranche a besoin d’une désignation et de plus de 0 %, au total exactement 100 %."
       },
-      "nurBerechtigteWer": "Seules ces personnes règlent si le client peut signer le contrat d’entreprise dans le portail : {{namen}}. D’ici là, son choix t’arrive comme souhait."
+      "nurBerechtigteWer": "Seules ces personnes règlent si le client peut signer le contrat d’entreprise dans le portail : {{namen}}. D’ici là, son choix t’arrive comme souhait.",
+      "raten": "Propres tranches ({{max}} au maximum)",
+      "rateText": "Désignation tranche {{nr}}",
+      "rateProzent": "Pour cent tranche {{nr}}",
+      "rateHinzu": "Ajouter une tranche",
+      "rateEntfernen": "Supprimer la tranche {{nr}}",
+      "ratenSumme": "Total {{summe}} %. Il faut exactement 100 %.",
+      "ratenHinweis": "Les désignations figurent telles quelles dans le contrat. La première tranche est l’acompte (échéance 10 jours après la signature)."
     }
   }
 }

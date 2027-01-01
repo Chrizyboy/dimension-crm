@@ -179,6 +179,10 @@ begin
                               then coalesce(e.wert ->> 'kondition_batterie', '70_30')
                               else coalesce(e.wert ->> 'kondition_pv', '40_30_30') end
                     from (select 1) eins left join public.einstellungen e on e.schluessel = 'werkvertrag'),
+    -- Dieselbe Auswahl wie beim Auftrag im CRM (Chris, 1.1.2027: 50/30/20, 70/30 oder eigene Raten, höchstens 4).
+    -- Fehlen die Schlüssel, zeigt die App die ganze Liste.
+    'konditionen', (select e.wert -> 'konditionen' from public.einstellungen e where e.schluessel = 'werkvertrag'),
+    'max_raten', (select e.wert -> 'max_raten' from public.einstellungen e where e.schluessel = 'werkvertrag'),
     'unterzeichner_id', v -> 'unterzeichner_id',
     'darf', ich.id is not null and intern.darf_vertrag_freigeben(o.mandant),
     'freigeber', intern.vertrag_freigeber(o.mandant),

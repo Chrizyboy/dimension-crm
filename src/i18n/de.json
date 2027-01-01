@@ -14994,9 +14994,17 @@
         "fehltIch": "Du hast noch keine Unterschrift hinterlegt. Das machst du unter «Mein Konto». Vorher lässt sich das nicht freischalten.",
         "nichtErlaubt": "{{name}} hat eine Unterschrift hinterlegt, sie aber fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt {{name}} selbst unter «Mein Konto».",
         "nichtErlaubtIch": "Du hast deine Unterschrift fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt du unter «Mein Konto».",
-        "anzahlung": "Trag den Betrag der Anzahlung ein."
+        "anzahlung": "Trag den Betrag der Anzahlung ein.",
+        "raten": "Jede Rate braucht eine Bezeichnung und mehr als 0 %, zusammen genau 100 %."
       },
-      "nurBerechtigteWer": "Ob der Kunde den Werkvertrag gleich im Portal unterschreiben kann, stellen nur diese Personen ein: {{namen}}. Bis dahin kommt seine Auswahl als Wunsch zu dir."
+      "nurBerechtigteWer": "Ob der Kunde den Werkvertrag gleich im Portal unterschreiben kann, stellen nur diese Personen ein: {{namen}}. Bis dahin kommt seine Auswahl als Wunsch zu dir.",
+      "raten": "Eigene Raten (höchstens {{max}})",
+      "rateText": "Bezeichnung Rate {{nr}}",
+      "rateProzent": "Prozent Rate {{nr}}",
+      "rateHinzu": "Rate hinzufügen",
+      "rateEntfernen": "Rate {{nr}} entfernen",
+      "ratenSumme": "Zusammen {{summe}} %. Es müssen genau 100 % sein.",
+      "ratenHinweis": "Die Bezeichnungen stehen so im Vertrag. Die erste Rate ist die Anzahlung (fällig 10 Tage nach Unterzeichnung)."
     }
   }
 }

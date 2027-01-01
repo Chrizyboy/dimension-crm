@@ -2,7 +2,7 @@
 -- Zahlungsbedingung und wer für Halora unterschreibt, legt die Beraterin beim Freischalten fest; die hinterlegte
 -- Unterschrift gibt nur die Person selbst frei. Ausführen: npm run db:test
 begin;
-select plan(42);
+select plan(45);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -35,6 +35,8 @@ update public.einstellungen
  where schluessel = 'portal';
 -- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
 update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
+-- Dieselbe Auswahl wie beim Auftrag im CRM (Chris, 1.1.2027): 50/30/20, 70/30 oder eigene Raten, höchstens 4.
+update public.einstellungen set wert = wert || '{"konditionen": ["normal", "70_30", "eigene"], "max_raten": 4}' where schluessel = 'werkvertrag';
 
 -- ---------- Die eigene Unterschrift fürs Portal erlaubt nur die Person selbst ----------
 set local role authenticated;
@@ -85,6 +87,20 @@ select throws_ok($$ select public.offerte_portal_wahl_setzen('00000000-0000-0000
 select throws_ok($$ select public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000093e1',
     '{"vertrag": {"aktiv": true, "kondition": "70_30", "unterzeichner_id": "00000000-0000-0000-0000-0000000093b1"}}') $$,
   'P0001', 'wahl.unterzeichner_fehlt', 'Unterschreiben kann nur, wer dafür in den Einstellungen steht');
+-- Eigene Raten: geprüft wie beim Auftrag, gespeichert mit Bezeichnung und Prozent.
+select throws_ok($$ select public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000093e1',
+    '{"vertrag": {"aktiv": true, "kondition": "eigene", "unterzeichner_id": "00000000-0000-0000-0000-0000000093b2",
+      "raten": [{"text": "60 % bei Vertragsunterzeichnung", "prozent": 60}, {"text": "30 % nach Inbetriebnahme", "prozent": 30}]}}') $$,
+  'P0001', 'auftrag.raten_summe', 'Eigene Raten müssen zusammen 100 % ergeben');
+insert into t values ('we', public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000093e1',
+    '{"vertrag": {"aktiv": true, "kondition": "eigene", "unterzeichner_id": "00000000-0000-0000-0000-0000000093b2",
+      "raten": [{"text": "60 % bei Vertragsunterzeichnung", "prozent": 60}, {"text": "40 % nach Inbetriebnahme", "prozent": 40}]}}'));
+select ok((select wert -> 'vertrag' ->> 'kondition' = 'eigene' and jsonb_array_length(wert -> 'vertrag' -> 'raten') = 2
+             and wert -> 'vertrag' -> 'raten' -> 1 ->> 'text' = '40 % nach Inbetriebnahme' from t where name = 'we'),
+  'Eigene Raten sind gespeichert, wie sie im Vertrag stehen sollen');
+select ok((select wert -> 'vertrag' -> 'konditionen' = '["normal", "70_30", "eigene"]'::jsonb
+             and (wert -> 'vertrag' ->> 'max_raten')::int = 4 from t where name = 'we'),
+  'Die App erfährt, welche Zahlungsbedingungen zur Auswahl stehen und wie viele Raten höchstens gehen');
 insert into t values ('w1', public.offerte_portal_wahl_setzen('00000000-0000-0000-0000-0000000093e1', (select jsonb_build_object(
   'braucht', jsonb_build_object((select wert #>> '{}' from t where name = 'kn'),
                jsonb_build_array((select wert from t where name = 'k7'), (select wert from t where name = 'k10'))),
@@ -101,7 +117,8 @@ select ok((select (w -> 'vertrag' ->> 'aktiv')::boolean
 set local role service_role;
 select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 select is((select count(*)::int from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-0000000093b2'
-            and titel_de = 'Werkvertrag im Portal mit Ihrer Unterschrift'), 1, 'Wer unterschreiben soll, erfährt es über die Glocke');
+            and titel_de = 'Werkvertrag im Portal mit Ihrer Unterschrift'), 2,
+  'Wer unterschreiben soll, erfährt es über die Glocke, auch wenn sich die Bedingungen ändern (eigene Raten, dann 70/30)');
 select ok((select v -> 'wahl' -> 0 -> 'vertrag' @> '{"moeglich": true, "fuer_halora": "Zeno Zeichner"}'
              and v -> 'wahl' -> 0 -> 'vertrag' -> 'fassung_id' = 'null'::jsonb
              from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
