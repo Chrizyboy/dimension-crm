@@ -35,8 +35,9 @@ function tagText(datum: string, sprache: string): string {
 /**
  * «Wetter auf den Baustellen» (M5 A, Montage und Projektleitung): meine Einsätze der nächsten Tage mit der
  * Tagesprognose von MeteoSwiss (Zeitplan, stündlich). «Achtung» nach den Schwellen in `einstellungen.wetter`.
+ * `mitLink`: Projektname als Link, nur wenn die Person die Projekte öffnen darf.
  */
-export function WetterKarte() {
+export function WetterKarte({ mitLink = true }: { mitLink?: boolean }) {
   const { t, i18n } = useTranslation()
   const wetter = useQuery({
     queryKey: ['tag-wetter'],
@@ -61,9 +62,14 @@ export function WetterKarte() {
           return (
             <section key={p.projekt_id} className="flex flex-col gap-1.5">
               <h3 className="text-sm font-medium">
-                <Link to="/projects" search={{ projekt: p.projekt_id }} className="hover:underline">
-                  {[p.nummer, p.titel].filter(Boolean).join(' · ')}
-                </Link>
+                {/* Ohne Zugang zu den Projekten nur der Name, sonst führte der Klick auf «nicht freigegeben». */}
+                {mitLink ? (
+                  <Link to="/projects" search={{ projekt: p.projekt_id }} className="hover:underline">
+                    {[p.nummer, p.titel].filter(Boolean).join(' · ')}
+                  </Link>
+                ) : (
+                  [p.nummer, p.titel].filter(Boolean).join(' · ')
+                )}
                 {p.ort && <span className="text-muted-foreground font-normal"> · {p.ort}</span>}
               </h3>
               <ul className="flex flex-wrap gap-2">

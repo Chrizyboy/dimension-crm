@@ -6,7 +6,7 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.59
+## 1.3.66
 
 - Kundenportal (Halora, noch aus): **vierte unabhängige Prüfung**. Meilensteine gelten erst als abgeschlossen, wenn wirklich gebaut wurde. Unterschreiben zwei Personen, sieht jede ihren Vertrag und liest, wessen Unterschrift noch fehlt; Halora Work warnt, wenn der zweiten Person die Handynummer für den Code fehlt. Ein abgelaufener Code führt zurück zu «Code anfordern». Wer die Offerte betreut, steht schon vor dem Vertrag als Ansprechperson da.
 - Kundenportal (Halora, noch aus): **dritte unabhängige Prüfung**. Vor der Unterschrift stehen Werklohn, Auswahl und Raten da und wohin der Code geht; die Meldung zum falschen Code steht beim Feld; Neuladen verliert den Schritt nicht. Nach der Unterschrift nennt das Portal die erste Rate mit Betrag. Eine Rechnung erscheint beim Kunden erst, wenn sie **versendet** ist, nicht schon beim Stellen. Die SMS nennt den Code vor der Vertragsnummer. Eine Störung aus dem Portal hängt gleich an der Anlage, und ihre Frist endet nie später als die Zusage an den Kunden.
@@ -22,6 +22,33 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Kundenportal (Halora, noch aus): Nach der Unterschrift bekommt der Kunde von selbst eine kurze E-Mail als **Empfangsbeleg** (Vertrag, Tag, Uhrzeit, wo Vertrag und Nachweis liegen). Ohne Link und ohne Preis.
 - Aufgaben und Aftersales (Halora, Kundenportal noch aus): Eine Frage aus dem Kundenportal beantwortest du direkt in der Aufgabe oder im Service-Fall (**Nachricht aus dem Kundenportal**, **Antworten**). Die Aufgabe ist mit der Antwort erledigt; ohne Antwort lässt sie sich nicht abhaken. Sie geht an die Person, die den Lead oder die Offerte des Kunden betreut.
 - Projekte: Der Schritt **Anzahlung** im Fahrplan wird jetzt sicher erledigt, sobald die erste Rate bezahlt ist. Vorher konnte er offen bleiben, wenn die Raten kein Fälligkeitsdatum hatten.
+
+## 1.3.63
+
+- Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.
+- Offert-Mail nur mit PDF; ist sie gesendet, steht die Offerte von selbst auf «Versendet». «Neue Version» nimmt keine unsinnigen Werte an. Beträge in Listen mit «exkl. MWST».
+- Richtofferte-PDF: Ertrag aus der eingegebenen Dachfläche, Batterie als nutzbare Kapazität, vereinbarter Termin steht drin, ohne Hinweis auf Dimension Solaire.
+
+## 1.3.62
+
+- Zeiterfassung geprüft (01.01.): Unmögliche oder überlappende Zeiten werden abgelehnt, es läuft immer nur eine Uhr. Kalenderwochen und die Woche über Neujahr stimmen, «Rückgängig» bei Zeiten, Aufgaben und Fahrzeugen.
+- Recht «Personal» sieht alle Zeiten, ändert aber nichts für andere. Bewilligt die Zeit-Leitung den eigenen Antrag oder Ferien ins Minus, fragt die App zuerst nach.
+- Service-Fälle nur an Personen, die Aftersales öffnen können. Mail-Fenster sagt, ob die Mail wirklich rausging, und warnt ohne Outlook-Verbindung. Mein Tag zeigt nur, was die Person sehen darf.
+
+## 1.3.61
+
+- Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.
+- Inbetriebnahme erst nach der Montage und mit gültigen Pflicht-Messwerten; der Sicherheits-Check lässt sich nicht mehr umgehen. Bautermin und Zeitplan überspringen die Feiertage des Standorts.
+- Rechnungs-Mail mit Name und Firma, «QR-Zahlteil»; oben in Rechnungen Sprünge zu «Zu verrechnen» und «Mahnlauf». Falsche Daten im Fahrplan und beim Wartungsvertrag werden abgewiesen, MWST im Wartungsvertrag auf den Rappen genau.
+
+## 1.3.60
+
+- Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG, und die Kunden-Mails zu Offerte, Nachfassen, Werkvertrag, Auftragsbestätigung und Rapport lauten auf Halora Energie AG, ebenso die automatischen Mails und SMS (Absender «Halora», Halora-Nummer). Den Termin-Link gibt es in Halora erst, wenn halora.ch eine Termin-Seite hat.
+- Offert- und Nachfass-Mail grüssen mit Namen. Ein Lead ist immer bei einer Person; fragt ein Kunde nach «Kein Interesse» wieder an, ist der Lead wieder offen (mit Aufgabe und Glocke).
+- Website- und Mail-Anfragen: Die Telefonnummer allein hängt eine Anfrage nicht mehr an eine fremde Person. Fragt ein Kunde mit erledigtem Auftrag neu an (z. B. Wärmepumpe), entsteht ein neuer Lead bei ihm. Werkvertrag-, Auftragsbestätigungs- und Rapport-Mail grüssen mit Namen.
+- Lager je Mandat: Halora hat nur das **Zwischenlager Sprinter Logistik** in Muri, Dimension behält Lager Bulle.
+- Leads: Übergabe nimmt die offenen Aufgaben mit und meldet sich per Glocke; eine erneute Anfrage eines bekannten Kunden gibt Glocke und Aufgabe; Doppelklick auf **Speichern** legt keinen zweiten Lead mehr an.
+- Im Mandat Halora sind die Knöpfe und Filter **Bulle** ausgeblendet (Offerten, Rechnungen, Leads, Marketing, Kennzahlen-Übersicht). Das Lager heisst in beiden Mandaten nur noch **Lager**, weil es das Lager Bulle nicht mehr gibt.
 
 ## 1.3.58
 

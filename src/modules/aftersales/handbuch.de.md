@@ -19,9 +19,9 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 ### Einen neuen Fall erfassen
 
 1. **Neuer Fall**, bei **Woher?** die Quelle wählen (Anruf, Mail …).
-2. Kunde und Anlage wählen. Dimension Work zeigt sofort, ob noch **Garantie** läuft.
+2. Kunde und Anlage wählen. Halora Work zeigt sofort, ob noch **Garantie** läuft.
 3. **Wie schlimm?** setzen (zum Beispiel «Anlage steht»), dazu **Komponente**, **Fehlercode**, **Vor Ort**, **Zugang** und Fotos.
-4. **Speichern**. Nummer (S001 …), Priorität, Reaktionszeit und Checkliste setzt Dimension Work. Der Fall geht zuerst an Andy zum Zuteilen.
+4. **Speichern**. Nummer (S001 …), Priorität, Reaktionszeit und Checkliste setzt Halora Work. Der Fall geht zuerst an Andy zum Zuteilen.
 
 ### Einen Fall zuteilen
 
@@ -46,11 +46,11 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 
 1. Ist der Einsatz vorbei, steht der Rapport unter **Rapporte und Verrechnung**.
 2. Kostenpflichtig? **Rechnung erstellen** legt einen Entwurf in [Rechnungen](kapitel:invoices) an.
-3. Fall auf **Erledigt** setzen. Kommt der Kunde wieder: **Wieder öffnen**.
+3. **Erledigt** und eintragen, was gemacht wurde (kommt in den Verlauf). Offene Punkte der Checkliste und ein Einsatz, der erst noch kommt, stehen als Hinweis da. Kommt der Kunde wieder: **Wieder öffnen**.
 
 ### Eine Meldung von der Website bearbeiten
 
-1. Schnellfilter **Website**. Dimension Work hat Kunde und Anlage über Projektnummer, Adresse, Mail oder Telefon gesucht.
+1. Schnellfilter **Website**. Halora Work hat Kunde und Anlage über Projektnummer, Adresse, Mail oder Telefon gesucht.
 2. Nicht gefunden: Filter **Ohne Kunde**, Fall öffnen und Kunde wählen oder **Als neuen Kunden anlegen**.
 
 ### Anlagen pflegen
@@ -70,7 +70,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 ## Läuft automatisch {#automatisch}
 
 - Jeder neue Fall, auch von der Website oder aus einer Mail, geht zuerst an Andy (bei Abwesenheit an die Stellvertretung). Er bekommt eine Glocke.
-- Projekt, Ort, Priorität, Reaktionszeit, Checkliste und Garantie ergänzt Dimension Work beim Speichern.
+- Projekt, Ort, Priorität, Reaktionszeit, Checkliste und Garantie ergänzt Halora Work beim Speichern.
 - Meldungen aus dem Störungsformular der Website werden zum Fall; der Kunde bekommt eine Bestätigung über den [Ausgangskorb](kapitel:outbox), Zuständige eine Glocke.
 - Ein Fall kann direkt aus einer Mail im [Posteingang](kapitel:inbox) entstehen.
 - Anlagen entstehen mit der Inbetriebnahme im [Projekt](kapitel:projects).
@@ -97,6 +97,8 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 - 01.01.2027: Meldet ein Kunde im Kundenportal (Halora, noch aus) eine **Störung** oder einen **Mangel**, hängt der Fall gleich an seiner Anlage, wenn auf dem Gebäude genau eine steht. So stehen Projekt und Garantie schon da. Der Titel beginnt mit dem Text des Kunden. Die Frist für die Reaktion endet nie später als der Tag, der dem Kunden im Portal zugesagt ist.
 - 01.01.2027: Kommt ein Fall aus dem Kundenportal (Halora), steht in der Fall-Akte über dem Verlauf die **Nachricht aus dem Kundenportal**. Mit **Antworten** schreibst du dem Kunden direkt ins Portal, ohne die Kundenakte zu öffnen. Die Antwort steht auch im Verlauf des Falls.
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde hat einen Bereich **Anlage**. Dort stehen Leistung, Inbetriebnahme, die Komponenten mit Hersteller, Modell und Seriennummer, die Garantie-Daten aus der Anlage-Akte, der Link zum Monitoring des Herstellers, der Wartungsvertrag mit der nächsten Wartung und alle Service-Fälle mit Stand (gemeldet, in Arbeit, Termin vereinbart, erledigt). Eine Garantie-Frist erscheint nur, wenn hier ein Datum eingetragen ist. Auch Fälle, die ihr am Telefon erfasst, sieht der Kunde dort.
+- 01.01.2027: Bei **Mitarbeiter wählen**, **Zuteilen an** und **Zuständig** stehen nur noch Personen, die Aftersales öffnen können. Fehlt jemand, zuerst unter Einstellungen › Personen den Bereich Aftersales freigeben.
+- 01.01.2027: **Erledigt** fragt nach, was gemacht wurde, und zeigt offene Checklisten-Punkte und einen späteren Einsatz. Ein Einsatz vor dem Eingang des Falls wird abgewiesen, im Verlauf stehen die Namen des Teams. **Einsatz planen** warnt, wenn der Termin in der Vergangenheit liegt; vor dem Eingang des Falls nimmt die Datenbank ihn nicht an.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

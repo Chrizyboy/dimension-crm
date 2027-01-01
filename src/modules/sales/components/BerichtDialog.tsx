@@ -14,6 +14,7 @@ import { rufeKi } from '@/services/ki'
 import { melde } from '@/services/meldungen'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
+import { druckFirma } from '@/services/druckFirma'
 import { berichtBetreff, berichtFakten, berichtText, monatName } from '../lib/bericht'
 import type { BerichtQuelle, Meldung } from '../services/bericht'
 import { BerichtDruck } from './BerichtDruck'
@@ -40,7 +41,7 @@ export default function BerichtDialog({ q, monat, laedt, onSpeichern, onSchliess
   const ohne = q.leads.filter((l) => l.stand === 'kein')
   const [rek, setRek] = useState<Set<string>>(new Set())
   const [an, setAn] = useState(q.gemeldet?.an || q.empfaenger)
-  const [betreff, setBetreff] = useState(berichtBetreff(monat, 'de'))
+  const [betreff, setBetreff] = useState(berichtBetreff(monat, 'de', druckFirma().name))
   const name = quellen.text(q.quelle) || q.quelle
   const vorschlag = (r: ReadonlySet<string>) =>
     berichtText({

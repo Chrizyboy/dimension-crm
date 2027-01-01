@@ -9,7 +9,7 @@ import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
 import { formatChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
-import { entwurfAnlegen, ladeKundenProjekte, ladeKundenWartung } from '../services/rechnungen'
+import { entwurfAnlegen, ladeKundenProjekte, ladeKundenWartung, ladeOffeneRaten } from '../services/rechnungen'
 import type { EntwurfVorgabe } from '../types'
 
 /** Vorlagen von V233 «Neuer Rechnungsentwurf»: Anzahlung 30 %, Montage 60 %, Schluss (Rest), Gesamt, dazu Wartung und frei. */
@@ -54,6 +54,13 @@ export function NeueRechnungDialog({
     queryKey: ['rechnungen', 'kunde-projekte', kunde?.id],
     enabled: !!kunde,
     queryFn: () => (kunde ? ladeKundenProjekte(kunde.id) : Promise.resolve([])),
+  })
+  // Hat das Projekt offene Raten, käme die Rechnung hier dazu statt sie zu ersetzen (Prüfung 1.1.2027: Rate 11'994.00
+  // und Rechnung 11'993.55 standen als zwei Forderungen da).
+  const raten = useQuery({
+    queryKey: ['rechnungen', 'offene-raten', projekt],
+    enabled: !!projekt,
+    queryFn: () => ladeOffeneRaten(projekt),
   })
   const vertraege = useQuery({
     queryKey: ['rechnungen', 'kunde-wartung', kunde?.id],
@@ -145,6 +152,14 @@ export function NeueRechnungDialog({
                 }))}
               />
             </Feld>
+          )}
+          {mitProjekt && projekt && (raten.data?.anzahl ?? 0) > 0 && (
+            <p role="alert" className="bg-warn-soft text-warn rounded-md p-3 text-sm">
+              {t('rechnungen.neuOffeneRaten', {
+                count: raten.data?.anzahl ?? 0,
+                summe: formatChf(raten.data?.summe ?? 0, { mitWaehrung: true }),
+              })}
+            </p>
           )}
           {vorlage in PROZENT && (
             <Feld id="neu-prozent" label={t('rechnungen.prozent')} hinweis={t('rechnungen.prozentHinweis')}>

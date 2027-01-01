@@ -58,6 +58,13 @@ describe('Zeitplan', () => {
     expect(alsIso(naechsterWerktag(alsDatum('2026-10-24')))).toBe('2026-10-26')
   })
 
+  it('überspringt Feiertage (Neujahr und Berchtoldstag 2027)', () => {
+    const frei = new Set(['2027-01-01', '2027-01-02'])
+    expect(alsIso(naechsterWerktag(alsDatum('2027-01-01'), frei))).toBe('2027-01-04')
+    expect(endeNachWerktagen('2026-12-31', 2, frei)).toBe('2027-01-04')
+    expect(werktage('2026-12-31', '2027-01-04', frei)).toBe(2)
+  })
+
   it('gruppiert Wochen nach Monat', () => {
     const w = wochen(alsDatum('2026-10-22'), 3)
     expect(w.map((x) => x.kw)).toEqual([43, 44, 45])

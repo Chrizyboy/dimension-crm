@@ -192,6 +192,17 @@ function solarBlock(e: RoEingabe, module: number, kwp: number, p: RichtoffertePr
   return { art: 'solar', titel: text('offerten.ro.block.solar', { kwp: zwei(kwp) }), positionen }
 }
 
+/**
+ * Passt die Eingabe zusammen? Von Hand gesetzte Module brauchen Platz auf der angegebenen Dachfläche
+ * (Prüfung 1.1.2027: «99999 Module auf 0 m²» ergab CHF 22 Mio.). Ergibt den Fehler-Schlüssel oder null.
+ */
+export function richtofferteFehler(e: RoEingabe, r: RichtofferteRegeln): string | null {
+  if (!e.solar || !e.module || e.module <= 0 || e.flaecheM2 === null) return null
+  if (e.flaecheM2 <= 0) return 'offerten.ro.fehler.ohneFlaeche'
+  const m2 = e.system === 'indach' ? r.modul_m2_indach : r.modul_m2_aufdach
+  return e.module * m2 > e.flaecheM2 ? 'offerten.ro.fehler.zuVieleModule' : null
+}
+
 /** Rechnet die ganze Richtofferte. Ohne Solaranlage (z. B. nur Speicher-Nachrüstung) bleibt nur der Rest. */
 export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: RichtofferteRegeln): RoErgebnis {
   const module = e.solar ? (e.module ?? moduleAusFlaeche(e, r)) : 0
@@ -253,9 +264,17 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
 
   let ertragKwh: number | null = null
   if (kwp > 0) {
-    const bezug = e.flaecheM2 && e.ertragKwh ? e.ertragKwh / (e.flaecheM2 * 0.17) : r.ertrag_ohne_dach
-    const spez = Math.min(Math.max(bezug, 850), 1250) * (e.system === 'indach' ? r.indach_abschlag : 1)
-    ertragKwh = Math.round((kwp * spez) / 1000) * 1000
+    const abschlag = e.system === 'indach' ? r.indach_abschlag : 1
+    const modulM2 = e.system === 'indach' ? r.modul_m2_indach : r.modul_m2_aufdach
+    if (e.flaecheM2 && e.ertragKwh) {
+      // Prüfung 1.1.2027: «~13'000 kWh» bei eingegebenen 11'000 für das ganze Dach. Der Ertrag kommt jetzt aus
+      // der Eingabe, anteilig nach belegter Fläche, nie mehr als das ganze Dach.
+      const anteil = Math.min((module * modulM2) / e.flaecheM2, 1)
+      ertragKwh = Math.round((e.ertragKwh * anteil * abschlag) / 500) * 500
+    } else {
+      const spez = Math.min(Math.max(r.ertrag_ohne_dach, 850), 1250) * abschlag
+      ertragKwh = Math.round((kwp * spez) / 1000) * 1000
+    }
   }
   if (e.verbrauchKwh && kwp > (r.kwp_pro_1000_kwh * e.verbrauchKwh) / 1000 + 0.5)
     hinweise.push(

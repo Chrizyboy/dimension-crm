@@ -38,7 +38,7 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
     db().from('personen').select('id, name').is('geloescht_am', null),
   ])
   for (const x of [ko, fi, pf, mw, zl, pe]) if (x.error) throw x.error
-  const [z, m, f, e, r, t, s] = await Promise.all([
+  const [z, m, f, e, r, t, s, entwuerfe] = await Promise.all([
     db().from('kreditor_zahlungen').select('*').is('geloescht_am', null),
     db().from('material_zahlungen').select('*').is('geloescht_am', null),
     db().from('fixkosten').select('*').is('geloescht_am', null).order('gruppe').order('bezeichnung'),
@@ -51,8 +51,34 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
       .from('offene_tranchen')
       .select('id, kunde, projekt_nummer, bezeichnung, betrag_rappen, faellig_am, projekt_id'),
     db().from('finanz_einstellungen').select('wert').eq('schluessel', EINSTELLUNG).maybeSingle(),
+    db()
+      .from('rechnungen_liste')
+      .select('zahlungsplan_id, kunde, projekt_nummer, projekt_id')
+      .eq('status', 'entwurf')
+      .not('zahlungsplan_id', 'is', null),
   ])
-  for (const x of [z, m, f, e, r, t, s]) if (x.error) throw x.error
+  for (const x of [z, m, f, e, r, t, s, entwuerfe]) if (x.error) throw x.error
+  // Tranchen mit Rechnungs-ENTWURF fehlen in «offene_tranchen» und sind noch keine offene Rechnung: als «noch nicht
+  // verrechnet» mitzählen, damit jeder Franken in genau einer Liste steht (Prüfung 1.1.2027).
+  const zpIds = (entwuerfe.data ?? []).map((x) => x.zahlungsplan_id).filter((x): x is string => Boolean(x))
+  const zp = zpIds.length
+    ? await db()
+        .from('zahlungsplan')
+        .select('id, bezeichnung, betrag_rappen, faellig_am')
+        .in('id', zpIds)
+        .is('geloescht_am', null)
+        .is('bezahlt_am', null)
+    : { data: [], error: null }
+  if (zp.error) throw zp.error
+  const mitEntwurf = zp.data.map((x) => {
+    const w = (entwuerfe.data ?? []).find((y) => y.zahlungsplan_id === x.id)
+    return {
+      ...x,
+      kunde: w?.kunde ?? null,
+      projekt_nummer: w?.projekt_nummer ?? null,
+      projekt_id: w?.projekt_id ?? null,
+    }
+  })
   const einstellungen = (s.data?.wert ?? {}) as LiquiditaetEinstellungen
   const seit = einstellungen.saldo?.datum
   let kundenzahlungen: Finanzdaten['kundenzahlungen'] = []
@@ -90,7 +116,7 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
     fixkosten: f.data as Fixkosten[],
     eingaenge: e.data as Eingang[],
     rechnungen: r.data as unknown as OffeneRechnung[],
-    tranchen: t.data as unknown as OffeneTranche[],
+    tranchen: [...(t.data ?? []), ...mitEntwurf] as unknown as OffeneTranche[],
     kundenzahlungen,
     einstellungen,
   }

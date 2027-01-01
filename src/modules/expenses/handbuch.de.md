@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung
 ---
 
@@ -97,6 +97,7 @@ Als CSV herunterladen, nicht als PDF. Die Kopfzeile braucht ein Datum und einen 
 
 ## Neu {#neu}
 
+- 01.01.2027: Frais mit Datum in der Zukunft, über CHF 100'000.00 oder über 5'000 km nimmt **Spese erfassen** nicht mehr an; der Grund steht unten im Fenster.
 - 03.12.2026: Spesen stehen wie im alten CRM als Reiter unter **Mein Tag** (oben **Spesen** wählen). Die Buchhaltung sieht wie dort **Meine Spesen** und **Alle Spesen**; in **Alle Spesen** wählst du Spesen aus und zahlst sie aus.
 - 27.11.2026: Spesen haben keinen eigenen Eintrag mehr: **Rechnungen** öffnen, oben **Spesen** wählen, wie im alten CRM.
 - 19.11.2026: Auf **Mein Tag** hat die Spesen-Karte den Knopf **Spese erfassen**; er öffnet gleich das Erfassen.

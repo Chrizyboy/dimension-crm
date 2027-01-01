@@ -36,6 +36,8 @@ export interface RichtoffertePdfDaten {
   annahmen: string[]
   kicker: string[]
   terminAb: string | null
+  /** Schon vereinbarter Termin vor Ort (Datum): dann kein «Termin vereinbaren» mehr im PDF. */
+  terminVereinbart?: string | null
 }
 
 /** Betrag mit «CHF»; ganz = auf Franken gerundet und ohne Rappen («CHF 42'412»). */
@@ -110,7 +112,6 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   // ---------- Seite 1 ----------
   const s1 = neueSeite()
   await kopf(s1, p('titel'))
-  if (d.absender.mandant === 'halora') schreibe(s1, p('uebernimmt'), RAND, 764, { groesse: 7.5, farbe: pal.grau })
 
   const headline =
     r.kwp > 0
@@ -248,7 +249,11 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     aufrufY - 30,
     { groesse: 8.5, farbe: pal.dunkel },
   )
-  absatz(s1, p('fussnote'), RAND, aufrufY - 52, BREITE, { groesse: 7, farbe: pal.grau })
+  // Der Satz zur Klimaanlage nur, wenn eine offeriert ist (Prüfung 1.1.2027).
+  absatz(s1, p(klima.length > 0 ? 'fussnoteKlima' : 'fussnote'), RAND, aufrufY - 52, BREITE, {
+    groesse: 7,
+    farbe: pal.grau,
+  })
   fuss(s1, 1)
 
   // ---------- Seite 2 ----------
@@ -333,7 +338,13 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
 
   // Aufruf im dunklen Kasten über dem Fuss: Termin vor Ort abmachen.
   kasten(s2, RAND, kastenY, BREITE, 86, pal.dunkel, 8)
-  schreibe(s2, d.terminAb ? p('naechster', { datum: d.terminAb }) : p('naechsterOhne'), RAND + 20, kastenY - 26, {
+  // Prüfung 1.1.2027: stand ein Termin schon fest, bat das PDF trotzdem «Termin vor Ort vereinbaren».
+  const naechster = d.terminVereinbart
+    ? p('naechsterVereinbart', { datum: d.terminVereinbart })
+    : d.terminAb
+      ? p('naechster', { datum: d.terminAb })
+      : p('naechsterOhne')
+  schreibe(s2, naechster, RAND + 20, kastenY - 26, {
     fett: true,
     groesse: 13,
     farbe: weiss,

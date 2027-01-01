@@ -76,6 +76,19 @@ export const useLieferfrist = () =>
 export const useStandorte = () =>
   useQuery({ queryKey: ['projekte', 'standorte'], enabled: an, queryFn: s.ladeStandorte, staleTime: 30 * 60_000 })
 
+/** Feiertage am Standort des Projekts (leer, solange sie laden): Bautermin und Einsätze nie an Neujahr. */
+export function useFeiertage(projektId: string) {
+  const heute = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
+  return useQuery({
+    queryKey: ['projekte', 'feiertage', projektId, heute.slice(0, 4)],
+    enabled: an && Boolean(projektId),
+    queryFn: () => s.ladeFeiertage(projektId, `${heute.slice(0, 4)}-01-01`),
+    staleTime: 60 * 60_000,
+    // Fehlt die Funktion (Cloud noch ohne Update), ohne Warten weiter wie bisher: dann nur Wochenenden.
+    retry: false,
+  })
+}
+
 /** Ablauf-Vorlagen. */
 export const useAblaeufe = () =>
   useQuery({ queryKey: ['projekte', 'ablaeufe'], enabled: an, queryFn: s.ladeAblaeufe, staleTime: 30 * 60_000 })

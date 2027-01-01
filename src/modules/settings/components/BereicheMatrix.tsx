@@ -9,7 +9,7 @@ import { meldeFehler } from '@/services/fehler'
 import { useUi } from '@/stores/ui'
 import type { ModulMeta } from '@/types/modul'
 import { useBenutzerAenderung } from '../hooks/useBenutzer'
-import { umschalten, waehlbareBereiche, wirksameBereiche } from '../lib/sichtbareBereiche'
+import { immerSichtbar, umschalten, waehlbareBereiche, wirksameBereiche } from '../lib/sichtbareBereiche'
 import { speicherePerson } from '../services/benutzer'
 import type { Person, Rolle } from '../types'
 
@@ -148,6 +148,13 @@ export function BereicheMatrix({
       <p className="text-muted-foreground flex flex-wrap items-center gap-2 px-4 pb-3 text-xs">
         <Badge ton="neutral">{t('benutzer.matrix.wieRolle')}</Badge>
         {t('benutzer.matrix.legende')}
+      </p>
+      <p className="text-muted-foreground px-4 pb-3 text-xs">
+        {t('benutzer.matrix.immer', {
+          bereiche: immerSichtbar(module)
+            .map((m) => m.titel[sprache])
+            .join(', '),
+        })}
       </p>
     </div>
   )

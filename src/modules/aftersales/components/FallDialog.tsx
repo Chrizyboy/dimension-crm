@@ -12,7 +12,7 @@ import { Checkbox } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatDatum } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
-import { useKundenAnlagen, usePersonen } from '../hooks/useService'
+import { useKundenAnlagen, useZuteilbare } from '../hooks/useService'
 import { laufendeGarantien } from '../lib/garantie'
 import { fallSchema } from '../schema'
 import { anhangHochladen, fallSpeichern } from '../services/service'
@@ -50,7 +50,8 @@ export function FallDialog({
   const wirkung = useAuswahl('serviceauswirkung')
   const quelle = useAuswahl('servicequelle')
   const komp = useAuswahl('komponente')
-  const personen = usePersonen()
+  // Zuständig nur, wer Aftersales öffnen kann (Chris 1.1.2027).
+  const zuteilbare = useZuteilbare()
   const datei = useRef<HTMLInputElement>(null)
   const [fotos, setFotos] = useState<File[]>([])
   const [kunde, setKunde] = useState<GewaehlterKunde | null>(vorlage?.kunde ?? null)
@@ -301,7 +302,7 @@ export function FallDialog({
           {wahl(
             'person_id',
             t('service.feld.zustaendig'),
-            (personen.data ?? []).map((p) => ({ wert: p.id, text: p.name })),
+            (zuteilbare.data ?? []).map((p) => ({ wert: p.id, text: p.name })),
           )}
           {feld('termin_am', t('service.feld.termin'), 'datetime-local')}
           <div className="sm:col-span-2">

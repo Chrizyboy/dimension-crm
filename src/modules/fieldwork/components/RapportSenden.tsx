@@ -1,3 +1,4 @@
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -53,6 +54,7 @@ export function RapportSenden({ rapport: r, onSchliessen }: { rapport: Rapport; 
     nummer: r.nummer,
     art: ts(`baustelle.art.${r.art}`),
     datum: formatDatum(r.datum),
+    anrede: mailAnrede(ts, [v.kunde?.vorname, v.kunde?.nachname].filter(Boolean).join(' ')),
   }
   return (
     <MailDialog

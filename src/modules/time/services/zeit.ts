@@ -88,12 +88,6 @@ export async function zeitSpeichern(p: {
   if (error) throw error
 }
 
-/** Zeit in den Papierkorb (nur nicht geprüfte; die Datenbank sperrt geprüfte und exportierte). */
-export async function zeitEntfernen(id: string): Promise<void> {
-  const { error } = await db().from('zeiten').update({ geloescht_am: new Date().toISOString() }).eq('id', id)
-  if (error) throw error
-}
-
 /** Abwesenheit erfassen oder ändern; mit Bewilligung bleibt sie «beantragt». */
 export async function abwesenheitSpeichern(a: AbwesenheitEingabe): Promise<string> {
   const { data, error } = await db().rpc('abwesenheit_speichern', { p: a as unknown as Json })

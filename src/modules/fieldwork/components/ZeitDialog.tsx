@@ -15,7 +15,7 @@ import { zielText } from '../lib/anzeige'
 import { heute, plusTage, zuerich } from '../lib/zeit'
 import { zielAusWert, zielOptionen, zielVonZeit, zielWert } from '../lib/ziel'
 import { zeitSpeichern } from '../services/baustelle'
-import { zeitSchema } from '../schema'
+import { zeitSchemaFuer } from '../schema'
 import type { Zeit, ZeitArt } from '../types'
 
 /** Datum und Uhrzeit vom Gerät (in der Schweiz eingestellt) als Zeitpunkt. */
@@ -32,6 +32,8 @@ export function ZeitDialog({ zeit, onSchliessen }: { zeit: Zeit | null; onSchlie
   const [pause, setPause] = useState(String(zeit?.pause_min ?? 60))
   const [art, setArt] = useState<ZeitArt>(zeit?.art ?? 'arbeit')
   const [notiz, setNotiz] = useState(zeit?.notiz ?? '')
+  // Zeitpunkt beim Öffnen: reicht für «nicht in der Zukunft» (die Datenbank prüft beim Speichern genau).
+  const [jetzt] = useState(() => zuerich(new Date()))
   const sprache = useUi((z) => z.sprache)
   // Ziel: Einsätze der Person rund um das Datum und die internen Posten; das bisherige Ziel bleibt wählbar.
   const plan = useTag(plusTage(datum, -7), plusTage(datum, 7), zeit?.person_id ?? null)
@@ -44,7 +46,15 @@ export function ZeitDialog({ zeit, onSchliessen }: { zeit: Zeit | null; onSchlie
   const [wahl, setWahl] = useState(bisher ? zielWert(bisher) : '')
   const ziel = zielAusWert(wahl)
 
-  const pruefung = zeitSchema.safeParse({ datum, start, stopp, pause_min: Number(pause) || 0 })
+  // Zukunft nur prüfen, wenn die Zeit neu ist oder Beginn/Ende geändert wurden (wie zeit_speichern).
+  const startGeaendert =
+    !s || s.datum !== datum || s.zeit !== start || (zeit?.stopp ? zuerich(zeit.stopp).zeit : '') !== stopp
+  const pruefung = zeitSchemaFuer(startGeaendert ? jetzt : null).safeParse({
+    datum,
+    start,
+    stopp,
+    pause_min: Number(pause) || 0,
+  })
   const fehler = pruefung.success ? null : (pruefung.error.issues[0]?.message ?? null)
 
   async function speichern() {

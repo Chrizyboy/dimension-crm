@@ -11,6 +11,7 @@ import { melde } from '@/services/meldungen'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { usePersonen, useTag } from '../hooks/useBaustelle'
 import { heute, plusTage } from '../lib/zeit'
+import { ladeRapport } from '../services/baustelle'
 import { rapportAnlegen, zeitStarten } from '../services/monteur'
 import type { RapportArt, TagEintrag, TeamPerson } from '../types'
 import { MappeDialog } from './MappeDialog'
@@ -44,10 +45,26 @@ export function MeinTag({ onRapport }: { onRapport: (id: string) => void }) {
   const [mappe, setMappe] = useState<string | null>(null)
   const [melden, setMelden] = useState<string | null>(null)
 
+  /**
+   * Offenen Rapport öffnen. Montage von heute ohne Sicherheits-Check: zuerst der Check (Prüfung 1.1.2027: Dialog
+   * schliessen und «Rapport weiterführen» umging ihn). Ohne Netz ist der Rapport nicht lesbar, dann direkt hinein.
+   */
+  async function oeffnen(e: TagEintrag, id: string) {
+    const kurz = e.rapporte.find((r) => r.id === id)
+    if (e.typ === 'einsatz' && e.info && kurz?.art === 'montage' && kurz.datum === von && !kurz.abgeschlossen_am) {
+      const r = await ladeRapport(id).catch(() => null)
+      if (r && !r.sicherheit) {
+        setCheck({ rapportId: id, projektId: e.projekt?.id ?? null, team: e.info.team })
+        return
+      }
+    }
+    onRapport(id)
+  }
+
   async function beginnen(e: TagEintrag, art: RapportArt) {
     const offen = e.rapporte.find((r) => r.datum === von && !r.abgeschlossen_am && r.art === art)
     if (offen) {
-      onRapport(offen.id)
+      await oeffnen(e, offen.id)
       return
     }
     const id = crypto.randomUUID()
@@ -123,7 +140,7 @@ export function MeinTag({ onRapport }: { onRapport: (id: string) => void }) {
                 tag={g.tag}
                 aktiv={g.tag === von && eigener}
                 onBeginnen={(art) => void beginnen(e, art)}
-                onRapport={onRapport}
+                onRapport={(id) => void oeffnen(e, id)}
                 onMappe={setMappe}
                 onMelden={setMelden}
               />

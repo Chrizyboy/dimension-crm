@@ -35,7 +35,7 @@ Chaque commande signée passe ici par les autorisations, la préparation et le m
 ### Planifier une nouvelle commande
 
 1. Vue **Chantiers**, en haut **Commandes sans date de chantier** (les plus récentes d’abord).
-2. **Date de chantier** : avec date (date fixée, intervention de l’équipe interne), sans date (**Reprendre sans date**) ou dans le passé (considérée comme construite).
+2. **Date de chantier** : avec date (date fixée, intervention de l’équipe interne), sans date (**Reprendre sans date**) ou dans le passé (considérée comme construite, seulement avec la case **Oui, l’installation est déjà construite**).
 3. Chaque reprise s’annule avec **Annuler la dernière étape de chantier**.
 
 ### Suivre la feuille de route d’un projet
@@ -105,7 +105,7 @@ Elle est posée automatiquement ; l’indication montre d’où elle vient (p. e
 
 ### La date est dans le passé.
 
-L’installation est alors considérée comme construite : les étapes jusqu’au montage sont faites et l’installation créée. Tout peut être annulé.
+L’installation est alors considérée comme construite : projet terminé, toutes les étapes jusqu’à la mise en service faites, installation créée avec la date de mise en service. Réservé aux anciens projets ; **Planifier** ne fonctionne qu’avec la case **Oui, l’installation est déjà construite et en service**. Tout peut être annulé.
 
 ### Pourquoi l’historique affiche « Info client en attente de validation » ?
 
@@ -116,7 +116,8 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 - 01.01.2027 : Portail client (Halora, encore désactivé) : une étape clé n’est terminée pour le client que lorsque les travaux ont réellement eu lieu. Une étape ultérieure cochée à la main (par exemple « Pronovo annoncé ») ne termine plus **Préparation** ni **Montage** ; seul l’état du chantier le fait (montage commencé ou mise en service). Les étapes considérées comme faites uniquement pour cette raison ne figurent pas chez le client comme confirmées une à une.
 - 01.01.2027 : L’étape **Acompte** de la feuille de route passe maintenant à coup sûr à « fait » dès que la première tranche du plan de paiement est payée, même si les tranches n’ont pas de date d’échéance. Avant, elle pouvait rester ouverte. Dans le portail client (Halora, pas encore activé), **Nous en sommes ici** se trouve à l’étape clé jusqu’où le travail est arrivé ; ce qui manque encore avant s’appelle « reste à faire » chez le client.
 - 01.01.2027 : Halora, dès que le portail client est activé : le client voit la feuille de route de son projet sous forme d’**étapes clés** (commande, autorisations et subventions, préparation, montage, mise en service et réception, clôture). Ce que tu coches ou marques comme déposé dans la feuille de route apparaît aussitôt chez lui, avec la date. Il ne voit jamais les notes, les délais ni les étapes internes.
-- 16.12.2026 : Dans la fiche du projet, **Déplacer vers Halora Energie** (menu **⋯**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 01.01.2027 : une **Date de chantier** dans le passé ne clôt le projet que si la case **Oui, l’installation est déjà construite et en service** est cochée. Une date mal saisie ne marque plus rien comme construit. **Annuler la dernière étape de chantier** demande confirmation et ne fonctionne que si le projet n’a pas évolué depuis (sinon corriger à la main) ; l’étape figure dans l’historique. La date de chantier et le planning ne proposent plus de jour férié du site comme jour ouvrable (p. ex. Nouvel An) et calculent la durée sans eux. Le calcul affiche « aucun coût saisi » au lieu d’une marge de 100 %. Une étape du planning n’accepte pas de date dans le futur, avant 2000 ou (pour un nouveau projet) plus d’un an avant sa création.
+- 16.12.2026 : Dans la fiche du projet, **Déplacer vers Halora Energie** (menu **⋯**) : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 08.12.2026 : Si des offres acceptées n’ont pas encore de commande, la **planification des chantiers** montre en haut un avis avec **Reprendre comme commandes** : cocher, puis **Reprendre comme commande** (en cours, va dans la planification et réserve au stock) ou **Déjà construit** (repris comme terminé). Sans plan de paiement ni contrat d’entreprise. Dans le dossier du projet, nouveau en haut : **Bon de prélèvement**.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Planification**, **Planning**, **Autorisations**. Ma semaine et Tous les projets sont masqués.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

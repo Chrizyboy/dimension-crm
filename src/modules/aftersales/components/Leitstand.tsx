@@ -17,6 +17,7 @@ import { SERVICE_BOARD } from '../lib/zusaetze'
 import { fallSpeichern } from '../services/service'
 import { SCHNELLFILTER, type Ansicht, type Schnellfilter, type ServiceFall } from '../types'
 import { Board } from './Board'
+import { ErledigenDialog } from './ErledigenDialog'
 import { fallSpalten } from './fallSpalten'
 import { LeitstandZahlen } from './LeitstandZahlen'
 
@@ -93,7 +94,13 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
   const nur = (x: Schnellfilter) => () => {
     setFilter([x])
   }
+  const [erledigen, setErledigen] = useState<ServiceFall | null>(null)
   const stand = (f: ServiceFall, s: string) => {
+    // Erledigen nur mit Rückfrage und Lösung (wie in der Akte).
+    if (s === 'erledigt') {
+      setErledigen(f)
+      return
+    }
     void aus(() => fallSpeichern({ status: s }, f.id), {
       de: `${f.nummer}: ${status.text(s)}`,
       fr: `${f.nummer} : ${status.text(s)}`,
@@ -216,6 +223,14 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
           }}
           beschriftung={t('service.reiter.faelle')}
           leer={<Leerzustand icon={Wrench} titel={t('service.leer')} text={t('service.leerText')} />}
+        />
+      )}
+      {erledigen && (
+        <ErledigenDialog
+          f={erledigen}
+          onSchliessen={() => {
+            setErledigen(null)
+          }}
         />
       )}
     </div>

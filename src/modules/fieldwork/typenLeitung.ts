@@ -187,6 +187,8 @@ export interface WochenPerson {
   pensum: number
   tage: WochenTag[]
   saldo_jahr: number
+  /** Soll der Woche aus der Zeiterfassung (Feiertage, Abwesenheiten, Pensum); fehlt bei älterer Datenbank. */
+  soll_h?: number
   bestaetigt_am: string | null
 }
 

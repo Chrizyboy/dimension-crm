@@ -47,11 +47,11 @@ function datum(iso: string): string {
   return iso.slice(0, 10).split('-').reverse().join('.')
 }
 
-/** Betreff der Mail an den Anbieter (V233). */
-export function berichtBetreff(monat: string, sprache: 'de' | 'fr'): string {
+/** Betreff der Mail an den Anbieter (V233); `firma` ist die Firma des aktiven Mandats. */
+export function berichtBetreff(monat: string, sprache: 'de' | 'fr', firma = 'Dimension Solaire'): string {
   return sprache === 'fr'
-    ? `Évaluation des leads ${monatName(monat, 'fr')} – Dimension Solaire`
-    : `Lead-Auswertung ${monatName(monat, 'de')} – Dimension Solaire`
+    ? `Évaluation des leads ${monatName(monat, 'fr')} – ${firma}`
+    : `Lead-Auswertung ${monatName(monat, 'de')} – ${firma}`
 }
 
 /** Stand der Leads einer Quelle, wie er im Bericht steht. */

@@ -11,6 +11,7 @@ import { medienHochladen } from '../services/medien'
 import { canvaHolen, canvaNeu } from '../services/social'
 import { FORMATE, type Format, type SocialPost } from '../types'
 import { MediumAnsicht } from './MediumAnsicht'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Bild oder Video zum Post (V233 «Bild über Canva»): Format wählen, eigenes Foto oder Video hochladen oder in Canva
@@ -45,7 +46,7 @@ export function PostBild({
     if (dok) onAenderung({ bilder: [...post.bilder, dok] })
   }
   async function inCanva() {
-    const r = await aus(() => canvaNeu(format, post.thema ?? 'Dimension Solaire'))
+    const r = await aus(() => canvaNeu(format, post.thema ?? druckFirma().name))
     if (r) onAenderung({ details: { ...post.details, canva: r } })
   }
   async function ausCanva() {

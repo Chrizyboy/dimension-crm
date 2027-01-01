@@ -82,7 +82,11 @@ export function OffertVersionen({ o, dokumente }: { o: Offerte; dokumente: Dokum
                   {[v.am ? formatDatum(v.am) : null, v.by].filter(Boolean).join(' · ')}
                 </span>
                 <span className="zahlen ml-auto font-mono text-xs">
-                  {[v.betragRappen ? formatChf(v.betragRappen) : null, v.kwp ? `${v.kwp} kWp` : null, v.batterie]
+                  {[
+                    v.betragRappen ? `${formatChf(v.betragRappen)} ${t('offerten.akte.exkl')}` : null,
+                    v.kwp ? `${v.kwp} kWp` : null,
+                    v.batterie,
+                  ]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>

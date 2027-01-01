@@ -1,4 +1,5 @@
 import type { BerichtZeile } from '../lib/bericht'
+import { druckFirma } from '@/services/druckFirma'
 
 /** Die Standardschrift kennt nur WinAnsi; andere Zeichen (z. B. «≤», schmale Leerzeichen) würden abbrechen. */
 function sicher(text: string): string {
@@ -26,7 +27,7 @@ export async function monatsberichtPdf(zeilen: readonly BerichtZeile[], texte: B
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(texte.titel))
-  doc.setAuthor('Dimension Solaire')
+  doc.setAuthor(druckFirma().name)
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const navy = rgb(0.008, 0.133, 0.31)

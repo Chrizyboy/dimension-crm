@@ -164,7 +164,9 @@ export default function EingangAkte({
                 {e.offerteNummer && (
                   <Angabe label={t('offerten.spalte.nr')}>
                     {e.offerteNummer}
-                    {e.betragRappen ? ` · ${formatChf(e.betragRappen, { mitWaehrung: true })}` : ''}
+                    {e.betragRappen
+                      ? ` · ${formatChf(e.betragRappen, { mitWaehrung: true })} ${t('offerten.akte.exkl')}`
+                      : ''}
                   </Angabe>
                 )}
                 {e.hinweis && (

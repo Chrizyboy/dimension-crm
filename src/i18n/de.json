@@ -4,7 +4,7 @@
     "zuruecksetzen": "Zurücksetzen"
   },
   "app": {
-    "name": "Dimension Work",
+    "name": "Halora Work",
     "firma": "Dimension Solaire"
   },
   "nav": {
@@ -28,7 +28,7 @@
     "gruppeZu": "{{gruppe}} zuklappen"
   },
   "start": {
-    "titel": "Willkommen bei Dimension Work",
+    "titel": "Willkommen bei Halora Work",
     "lead": "Phase 4: Anmeldung, Benutzer und Rollen. Die Fachbereiche werden ab Phase 5 nacheinander gebaut.",
     "status": "Systemstatus",
     "datenbank": "Datenbank",
@@ -61,7 +61,7 @@
     "dunkel": "Dunkel",
     "system": "System",
     "titel": "Einstellungen",
-    "beschreibung": "Alles, was man in Dimension Work einstellt, an einem Ort.",
+    "beschreibung": "Alles, was man in Halora Work einstellt, an einem Ort.",
     "suche": "Einstellungen durchsuchen",
     "suchePlatzhalter": "Suchen, z. B. IBAN oder Mahnfrist",
     "sucheKuerzel": "Einstellungen durchsuchen",
@@ -179,7 +179,7 @@
       "titel": "Microsoft 365",
       "verbunden": "Verbunden",
       "neuVerbinden": "Neu verbinden",
-      "erklaerung": "Verbinde dein Microsoft-Konto, damit Dimension Work Mails aus deinem Postfach sendet, Termine in deinen Kalender einträgt und deinen Kalender und Mail-Verlauf mit Kunden zeigt. Dein Passwort gibst du nur bei Microsoft ein.",
+      "erklaerung": "Verbinde dein Microsoft-Konto, damit Halora Work Mails aus deinem Postfach sendet, Termine in deinen Kalender einträgt und deinen Kalender und Mail-Verlauf mit Kunden zeigt. Dein Passwort gibst du nur bei Microsoft ein.",
       "seit": "Verbunden seit {{datum}}",
       "genutzt": "zuletzt genutzt {{datum}}",
       "verbinden": "Mit Microsoft verbinden",
@@ -188,7 +188,7 @@
     },
     "unterschrift": {
       "titel": "Meine Unterschrift",
-      "text": "Für Dokumente, die du aus Dimension Work unterschreibst (z. B. Werkverträge). Nur du siehst und verwendest sie.",
+      "text": "Für Dokumente, die du aus Halora Work unterschreibst (z. B. Werkverträge). Nur du siehst und verwendest sie.",
       "bild": "Deine Unterschrift",
       "keine": "Noch keine Unterschrift hinterlegt.",
       "zeichnen": "Zeichnen",
@@ -221,7 +221,7 @@
   "design": {
     "ueber": "Phase 2",
     "titel": "Design-System",
-    "beschreibung": "Alle Bausteine von Dimension Work an einem Ort. Wechsle oben Sprache und Darstellung, um jede Variante zu sehen. Alle Namen und Beträge sind Beispiele.",
+    "beschreibung": "Alle Bausteine von Halora Work an einem Ort. Wechsle oben Sprache und Darstellung, um jede Variante zu sehen. Alle Namen und Beträge sind Beispiele.",
     "inhalt": "Inhalt",
     "farben": "Farben",
     "farbenText": "Orange und Marineblau aus dem Logo. Grün, Gelb, Rot und Blau zeigen nur Zustände, nie Dekoration.",
@@ -328,7 +328,7 @@
     "bereicheText": "Jeder Bereich hat einen eindeutigen Namen und einen Satz, was man dort erledigt. Der Satz erscheint auch beim Darüberfahren in der Seitenleiste und in der Suche."
   },
   "anmeldung": {
-    "titel": "Bei Dimension Work anmelden",
+    "titel": "Bei Halora Work anmelden",
     "text": "Mit dem Firmenkonto oder mit einem Code, den wir dir per E-Mail schicken.",
     "microsoft": "Mit Microsoft anmelden",
     "oder": "oder",
@@ -342,18 +342,19 @@
     "abmelden": "Abmelden",
     "laden": "Anmeldung wird geprüft …",
     "fuss": "Dimension Solaire · Muri AG und Bulle FR",
-    "keinZugangTitel": "Kein Zugang zu Dimension Work",
-    "keinZugangText": "Das Login {{email}} gehört zu keiner aktiven Person in Dimension Work. Bitte melde dich bei der Administration.",
+    "fussHalora": "Halora Energie AG · Muri AG",
+    "keinZugangTitel": "Kein Zugang zu Halora Work",
+    "keinZugangText": "Das Login {{email}} gehört zu keiner aktiven Person in Halora Work. Bitte melde dich bei der Administration.",
     "keinZugriffTitel": "Dieser Bereich ist für dich nicht freigegeben",
     "keinZugriffText": "Die Administration kann ihn in den Einstellungen für deine Rolle freischalten.",
     "fehler": {
-      "nicht_freigeschaltet": "Diese Adresse ist in Dimension Work nicht freigeschaltet. Bitte bei der Administration melden.",
+      "nicht_freigeschaltet": "Diese Adresse ist in Halora Work nicht freigeschaltet. Bitte bei der Administration melden.",
       "code_falsch": "Der Code stimmt nicht oder ist abgelaufen. Lass dir einen neuen schicken.",
       "zu_oft": "Zu viele Versuche. Bitte in einer Minute nochmals.",
       "netzwerk": "Keine Verbindung zum Server. Bitte Internet prüfen.",
       "unbekannt": "Anmeldung hat nicht geklappt. Bitte nochmals versuchen.",
       "link_ungueltig": "Dieser Link gilt nicht mehr. Bitte um einen neuen.",
-      "email_vergeben": "Diese Adresse gehört schon einer anderen Person in Dimension Work.",
+      "email_vergeben": "Diese Adresse gehört schon einer anderen Person in Halora Work.",
       "email_ungueltig": "Bitte eine gültige Mailadresse eingeben."
     },
     "registrieren": {
@@ -366,7 +367,7 @@
   },
   "benutzer": {
     "titel": "Benutzer und Rollen",
-    "beschreibung": "Wer Zugang zu Dimension Work hat, mit welcher Rolle und welchen Rechten. Nur hier erfasste Personen können sich anmelden.",
+    "beschreibung": "Wer Zugang zu Halora Work hat, mit welcher Rolle und welchen Rechten. Nur hier erfasste Personen können sich anmelden.",
     "einladen": "Person einladen",
     "einladenTitel": "Person einladen",
     "einladenText": "Die Person bekommt eine Mail und meldet sich danach mit Microsoft oder einem Code an.",
@@ -385,7 +386,7 @@
     "aktivText": "Ausgeschaltet kann sich die Person nicht mehr anmelden. Ihre Daten bleiben erhalten.",
     "kuendigung": {
       "titel": "Kündigung",
-      "text": "Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Danach erlischt ihr Zugang automatisch, ihre Daten bleiben in Dimension Work.",
+      "text": "Bis und mit dem letzten Arbeitstag arbeitet die Person normal. Danach erlischt ihr Zugang automatisch, ihre Daten bleiben in Halora Work.",
       "erfassen": "Kündigung erfassen",
       "zuruecknehmen": "Kündigung zurücknehmen",
       "austritt": "Letzter Arbeitstag",
@@ -423,7 +424,7 @@
       "erstellen": "Registrier-Link erstellen",
       "ohneMail": "Ohne Mail: Link fürs Handy",
       "ohneMailText": "Für Personen mit privater Mail (z. B. Montage): Sie registrieren sich selbst über einen persönlichen Link.",
-      "nachricht": "Hallo {{name}}, hier ist dein Zugang zu Dimension Work. Öffne den Link am Handy und gib deine Mailadresse ein: {{adresse}}"
+      "nachricht": "Hallo {{name}}, hier ist dein Zugang zu Halora Work. Öffne den Link am Handy und gib deine Mailadresse ein: {{adresse}}"
     },
     "ansichtListe": "Liste",
     "ansichtBereiche": "Bereiche je Person",
@@ -435,7 +436,8 @@
       "gl": "Administration, sieht alles",
       "keine": "nur Mein Tag, nichts freigegeben",
       "zuruecksetzen": "{{name}}: wieder wie die Rolle",
-      "legende": "Blasse Häkchen kommen von der Rolle. Daten schützt zusätzlich die Datenbank (Rechte)."
+      "legende": "Blasse Häkchen kommen von der Rolle. Daten schützt zusätzlich die Datenbank (Rechte).",
+      "immer": "Ohne Häkchen für alle sichtbar: {{bereiche}}. Was darin steht, regeln die Rechte (z. B. sieht in der Zeiterfassung jede Person nur sich selbst, ausser Zeit-Leitung und Recht «Personal»)."
     }
   },
   "rechte": {
@@ -667,7 +669,7 @@
       "arbeitetBei": "Arbeitet bei"
     },
     "neuDialog": {
-      "text": "Zuerst den Namen eingeben: Dimension Work schlägt die Firma aus dem UID-Register vor und warnt vor Doppelten.",
+      "text": "Zuerst den Namen eingeben: Halora Work schlägt die Firma aus dem UID-Register vor und warnt vor Doppelten.",
       "art": "Firma oder Person",
       "firma": "Firma",
       "person": "Person",
@@ -1219,8 +1221,8 @@
       "kundenportal": "Vom Kunden (Kundenportal)",
       "andere": "Andere"
     },
-    "nichtInSharepoint_one": "{{count}} Datei liegt nur in Dimension Work.",
-    "nichtInSharepoint_other": "{{count}} Dateien liegen nur in Dimension Work.",
+    "nichtInSharepoint_one": "{{count}} Datei liegt nur in Halora Work.",
+    "nichtInSharepoint_other": "{{count}} Dateien liegen nur in Halora Work.",
     "inSharepoint": "In SharePoint sichern",
     "zipName": "Dokumente"
   },
@@ -1496,14 +1498,14 @@
       },
       "foto": "Foto aufnehmen",
       "abschliessen": "Abschliessen · Offerte bestellen",
-      "abschliessenHinweis": "Speichert die Besichtigung und gibt den Lead an die Offerten-Erstellung (Andy)."
+      "abschliessenHinweis": "Speichert die Besichtigung und gibt den Lead an die Offerten-Erstellung."
     },
     "kontakt": {
       "wann": "Wann wieder melden",
       "grundRueckruf": "Rückruf vereinbart",
       "grundNichtErreicht": "Nicht erreicht",
       "smsEntwurf": "SMS-Entwurf in den Ausgangskorb legen (geht erst nach Freigabe)",
-      "willPreisHinweis": "Andy bekommt die Offerte ohne Besuch zum Erstellen. Schreib kurz auf, was der Kunde will (Dach, Verbrauch, Wünsche).",
+      "willPreisHinweis": "Die Offerten-Erstellung bekommt die Offerte ohne Besuch. Schreib kurz auf, was der Kunde will (Dach, Verbrauch, Wünsche).",
       "wiedervorlage_one": "Wieder vorlegen in {{count}} Monat",
       "wiedervorlage_other": "Wieder vorlegen in {{count}} Monaten"
     },
@@ -1561,7 +1563,7 @@
       "titelTag": "Ablauf am {{datum}}",
       "startFehlt": "Start ohne Lage: bitte eine Adresse mit PLZ angeben.",
       "keineTermine": "Keine Termine an diesem Tag",
-      "keineTermineText": "Termine aus Dimension Work und aus dem Kalender erscheinen hier. Unten lassen sich Leads in der Nähe ergänzen.",
+      "keineTermineText": "Termine aus Halora Work und aus dem Kalender erscheinen hier. Unten lassen sich Leads in der Nähe ergänzen.",
       "passtNicht": "Passt nicht mehr hinein: {{namen}}",
       "ergaenzen": "Leads in der Nähe ergänzen",
       "ergaenzenText": "Offene Leads ohne Termin, die nächsten zuerst. Ein Häkchen plant sie zwischen die festen Termine.",
@@ -1614,7 +1616,7 @@
       "heute": "Heute",
       "woche": "{{von}} – {{bis}}",
       "laden": "Kalender laden",
-      "hinweis": "Dunkel: Termine in Dimension Work (ziehen zum Verschieben) · Blau: aus dem Kalender · Grün: frei, Klick plant einen Lead ein.",
+      "hinweis": "Dunkel: Termine in Halora Work (ziehen zum Verschieben) · Blau: aus dem Kalender · Grün: frei, Klick plant einen Lead ein.",
       "frei": "frei {{von}}–{{bis}}",
       "ladenText": ".ics aus Outlook oder Google, .csv oder eine aus Outlook kopierte Liste. Ersetzt die geladenen Termine im selben Zeitraum.",
       "datei": "Datei wählen (.ics oder .csv)",
@@ -1670,7 +1672,7 @@
       "mehrKurz_one": "{{count}} mehr",
       "mehrKurz_other": "{{count}} mehr",
       "erhaltenKlein": "erhalten",
-      "vonGekauft": "{{erhalten}} von {{gekauft}} gekauften Leads in Dimension Work",
+      "vonGekauft": "{{erhalten}} von {{gekauft}} gekauften Leads in Halora Work",
       "leadsAuf_one": "Lead ({{count}})",
       "leadsAuf_other": "Leads ({{count}})",
       "leadsZu": "Leads ausblenden",
@@ -1679,7 +1681,7 @@
       "reklamieren": "Welche Leads sollen reklamiert werden (Gutschrift)? Die übrigen stehen «zur Information» im Bericht.",
       "an": "An (E-Mail des Anbieters)",
       "betreff": "Betreff",
-      "kLeads": "Leads in Dimension Work",
+      "kLeads": "Leads in Halora Work",
       "kLeadsTeil": "{{gekauft}} gekauft · {{eigene}} eigene",
       "kQuellen_one": "{{count}} Quelle",
       "kQuellen_other": "{{count}} Quellen",
@@ -1704,11 +1706,11 @@
     "excel": {
       "knopf": "Excel laden",
       "titel": "Planungstool-Excel laden",
-      "text": "Übernimmt nur Leads, die noch nicht in Dimension Work sind. Bestehende bleiben unverändert.",
+      "text": "Übernimmt nur Leads, die noch nicht in Halora Work sind. Bestehende bleiben unverändert.",
       "waehlen": "Planungstool…xlsx wählen",
       "falsch": "Kein Blatt mit den Spalten «Name» und «Lead-ID» gefunden. Ist es das Planungstool-Excel?",
       "unlesbar": "Die Datei liess sich nicht lesen.",
-      "ergebnis": "{{gesamt}} Leads in der Datei: {{neu}} neu, {{bestehend}} schon in Dimension Work.",
+      "ergebnis": "{{gesamt}} Leads in der Datei: {{neu}} neu, {{bestehend}} schon in Halora Work.",
       "schonDa": "schon da ({{nummer}})",
       "neu": "neu",
       "uebernehmen_one": "{{count}} Lead übernehmen",
@@ -1725,6 +1727,7 @@
       "keinHandy": "keine Handynummer",
       "kopieren": "Text kopieren",
       "automatisch": "Automatisch ab {{uhrzeit}} Uhr senden",
+      "alleSenden_zero": "Keine SMS zu senden",
       "alleSenden_one": "{{count}} SMS senden",
       "alleSenden_other": "Alle {{count}} SMS senden",
       "senden": "Senden"
@@ -1795,9 +1798,9 @@
       "rueckruf": "Rückruf am {{datum}}.",
       "termin": "Termin für die Besichtigung vereinbaren.",
       "besuch": "Besichtigung am {{datum}} mit {{person}}. Danach Offerte bestellen.",
-      "nachTermin": "Der Termin ist vorbei: Ergebnis festhalten und die Offerte bei Andy bestellen.",
+      "nachTermin": "Der Termin ist vorbei: Ergebnis festhalten und die Offerte bestellen.",
       "offerteBestellen": "Offerte bestellen",
-      "offerteInArbeit": "Andy erstellt die Offerte. Sobald sie gesendet ist, läuft das Nachfassen.",
+      "offerteInArbeit": "Die Offerte wird erstellt. Sobald sie gesendet ist, läuft das Nachfassen.",
       "nachfassen": "Nachfassen am {{datum}}. Die Mails an Tag {{tage}} liegen als Entwurf im Ausgangskorb; anrufen wirkt oft besser.",
       "vertagt": "Vertagt: {{grund}}",
       "wiedervorlage": "Wieder vorlegen am {{datum}}.",
@@ -1922,7 +1925,7 @@
       "nochEins": "Noch eines",
       "stand": "{{erledigt}} von {{total}} Punkten erledigt",
       "abschliessen": "Besichtigung abschliessen",
-      "unvollstaendigText": "Es fehlen noch {{anzahl}} Punkte. Ohne sie muss Andy für die Offerte nachfragen.",
+      "unvollstaendigText": "Es fehlen noch {{anzahl}} Punkte. Ohne sie muss die Offerten-Erstellung nachfragen.",
       "weiter": "Weiter erfassen",
       "zuDenLeads": "Zu den Leads",
       "heute": "Termine heute",
@@ -1935,7 +1938,7 @@
       "gehtNichtWeil": "Geht nicht: {{grund}}",
       "doch": "Doch möglich",
       "gehtNichtTitel": "Foto «{{foto}}» geht nicht",
-      "gehtNichtText": "Nie etwas öffnen oder betreten, das nicht sicher ist. Andy sieht den Grund als offenen Punkt.",
+      "gehtNichtText": "Nie etwas öffnen oder betreten, das nicht sicher ist. Der Grund erscheint für die Offerte als offener Punkt.",
       "gehtNichtSpeichern": "Grund speichern",
       "andererGrund": "Anderer Grund",
       "grund_nichtZugaenglich": "Nicht zugänglich",
@@ -1954,7 +1957,7 @@
       "ergebnis_zweite": "Zweite Besichtigung nötig",
       "ergebnis_spaeter": "Kunde entscheidet später",
       "ergebnis_kein_interesse": "Kein Interesse",
-      "ergebnisText_offertbereit": "Andy kann ohne Rückfrage offerieren. Der Lead geht an die Offerte.",
+      "ergebnisText_offertbereit": "Die Offerte kann ohne Rückfrage erstellt werden. Der Lead geht an die Offerte.",
       "ergebnisText_unterlagen": "Aufgabe: Unterlagen beim Kunden nachfordern.",
       "ergebnisText_abklaerung": "Aufgabe: z. B. Netzbetreiber, Elektriker, Asbest abklären.",
       "ergebnisText_entscheid": "Aufgabe: nachfassen, wenn alle entschieden haben.",
@@ -1976,7 +1979,7 @@
       "nichtAbgeschlossen": "Noch nicht abgeschlossen",
       "eturnity": "Für Eturnity kopieren",
       "offenTitel": "Noch offen",
-      "nichtsOffen": "Nichts offen, Andy kann offerieren.",
+      "nichtsOffen": "Nichts offen, die Offerte kann erstellt werden.",
       "rueckfrage": "Rückfrage",
       "gefragt": "Gefragt",
       "rueckfrageTitel": "Rückfrage zur Besichtigung {{name}}: {{punkt}}",
@@ -2058,13 +2061,14 @@
       "notiz": "Notiz intern",
       "nichtMehr": "Dieser Eintrag ist nicht mehr in «Neue Offerten».",
       "versendetAm": "Versendet am",
-      "versendetHinweis": "Die Offerte wandert nach Muri bzw. Bulle, das Nachfassen beginnt in 14 Tagen.",
+      "versendetHinweis": "Die Offerte gilt dann als beim Kunden. Das erste Nachfassen ist {{tage}} Tage nach dem Versand fällig.",
       "titel_rueckfrage": "Rückfrage",
       "titel_pruefung": "Zur Prüfung an den Aussendienst",
       "titel_offeriert": "Offerte versendet",
       "ok_rueckfrage": "Rückfrage gespeichert",
       "ok_pruefung": "Zur Prüfung weitergegeben",
-      "ok_offeriert": "Offerte als versendet erfasst"
+      "ok_offeriert": "Offerte als versendet erfasst",
+      "datumZukunft": "Das Versanddatum darf nicht in der Zukunft liegen."
     },
     "akte": {
       "titel": "Offerte",
@@ -2093,12 +2097,13 @@
       "lead": "Lead öffnen",
       "kundenakte": "Kundenakte",
       "version": "Neue Version",
-      "verlauf": "Verlauf"
+      "verlauf": "Verlauf",
+      "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»)."
     },
     "versionen": {
       "titel": "Versionen",
       "keine": "Noch keine Versionen",
-      "neu": "Überarbeitete Version erfassen",
+      "neu": "Neue Version erfassen",
       "speichern": "Version speichern",
       "gespeichert": "Version V{{v}} gespeichert",
       "pdf": "PDF der Offerte",
@@ -2106,11 +2111,15 @@
       "datum": "Datum",
       "betrag": "Betrag exkl. MWST",
       "text": "Was wurde geändert?",
-      "uebernehmen": "Als aktuelle Offerte übernehmen (Nachfassen beginnt neu)",
+      "uebernehmen": "Als aktuelle Offerte übernehmen",
       "entfernen": "Letzte Version entfernen",
       "entfernenFrage": "Wirklich entfernen? Nochmals klicken",
       "entfernt": "Version entfernt",
-      "dokumente": "Dokumente der Offerte"
+      "dokumente": "Dokumente der Offerte",
+      "uebernehmenVersendet": "Als aktuelle Offerte übernehmen (Nachfassen beginnt neu)",
+      "nichtGesendet": "Eine Version ändert nur die Werte. Als gesendet gilt die Offerte erst mit «Versendet».",
+      "betragFalsch": "Bitte einen Betrag grösser als 0 eingeben, z. B. 12'500.00.",
+      "kwpFalsch": "Bitte eine Leistung grösser als 0 eingeben, z. B. 10.5."
     },
     "verlauf": {
       "leer": "Noch kein Verlauf",
@@ -2584,7 +2593,7 @@
       },
       "block": {
         "solar": "Solarstromanlage {{kwp}} kWp",
-        "speicher": "Batteriespeicher {{kwh}} kWh",
+        "speicher": "Batteriespeicher {{kwh}} kWh nutzbar",
         "ladestation": "Ladestation",
         "weitere": "Weitere Leistungen"
       },
@@ -2660,11 +2669,10 @@
       "pdf": {
         "titel": "Richtofferte",
         "seite": "Seite {{n}} / 2",
-        "uebernimmt": "Übernimmt das Deutschschweizer Geschäft von Dimension Solaire",
         "nummer": "Nummer {{nummer}}",
         "fuer": "Für",
         "ansprechpartner": "Ihr Ansprechpartner",
-        "headline": "Was Ihre Solaranlage an der {{strasse}} ungefähr kostet",
+        "headline": "Was Ihre Solaranlage ungefähr kostet · {{strasse}}",
         "headlineOhne": "Was Ihre Solaranlage ungefähr kostet",
         "headlineAndere": "Was Ihr Projekt ungefähr kostet",
         "einleitung": "Guten Tag {{name}}, vielen Dank für Ihre Anfrage. Die Schätzung beruht auf sonnendach.ch, Ihrem Stromverbrauch und unseren aktuellen Offerten. Die definitive Offerte folgt nach dem Termin vor Ort.",
@@ -2674,7 +2682,7 @@
         "kzVerbrauch": "Verbrauch {{kwh}} kWh",
         "kzVerbrauchTitel": "Verbrauch",
         "kzSpeicher": "Batteriespeicher",
-        "kzErweiterbar": "erweiterbar",
+        "kzErweiterbar": "nutzbar, erweiterbar",
         "kzUnabhaengigkeit": "Unabhängigkeit",
         "kzSchaetzung": "Schätzung",
         "kostenschaetzung": "Kostenschätzung",
@@ -2687,7 +2695,7 @@
         "klimaTitel": "Klimaanlage",
         "klimaText": "Zusätzlich zur Investition. Die Anzahl Räume legen wir vor Ort fest.",
         "ab": "ab {{betrag}}",
-        "fussnote": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich.",
+        "fussnote": "* Förderung Stand heute, nicht garantiert. Unverbindlich.",
         "detail": "Leistungsumfang im Detail",
         "position": "Position",
         "chfExkl": "CHF exkl. MWST",
@@ -2710,8 +2718,14 @@
           "klima": "Klimaanlage",
           "dach": "Dach"
         },
-        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort in 1 Arbeitstag",
-        "ruf": "Rufen Sie uns an"
+        "versprechen": "Ein Kontakt  ·  Fixpreis  ·  Förderung erledigen wir  ·  Antwort innert 2 Arbeitstagen",
+        "ruf": "Rufen Sie uns an",
+        "naechsterVereinbart": "Ihr Termin vor Ort: {{datum}}",
+        "fussnoteKlima": "* Förderung Stand heute, nicht garantiert. Klima: Richtwert inkl. Montage und MWST. Unverbindlich."
+      },
+      "fehler": {
+        "ohneFlaeche": "Die Dachfläche ist 0 m². Bitte die Fläche eintragen oder das Feld leer lassen.",
+        "zuVieleModule": "So viele Module haben auf der angegebenen Dachfläche keinen Platz. Bitte Module oder Fläche prüfen."
       }
     }
   },
@@ -2838,13 +2852,13 @@
       "rechnung": "Anzahlungsrechnung {{betrag}} mit QR-Zahlteil",
       "grund": {
         "neu": "Wird beim Vorbereiten gestellt (Nummer, Fälligkeit). Gesendet wird erst im nächsten Schritt.",
-        "vorhanden": "Die Rechnung gibt es schon in Dimension Work, sie wird beigelegt.",
+        "vorhanden": "Die Rechnung gibt es schon in Halora Work, sie wird beigelegt.",
         "keinRecht": "Rechnungen stellen braucht das Recht «Finanzen».",
         "schonVerrechnet": "Schon verrechnet (z. B. in AbaNinja) {{nummer}}: bitte jene Rechnung von Hand anhängen.",
         "keinPlan": "Noch kein Zahlungsplan."
       },
       "mitUnterschrift": "Mit meiner Unterschrift unterschreiben",
-      "unterschriftHinweis": "Deine Unterschrift steht im Kasten «Unterschrift Dimension Solaire», dein Name darunter.",
+      "unterschriftHinweis": "Deine Unterschrift steht im Kasten «Unterschrift {{eigeneFirma}}», dein Name darunter.",
       "keineUnterschrift": "Noch keine Unterschrift hinterlegt: unter Mein Konto › Meine Unterschrift. Ohne sie bleibt der Kasten leer.",
       "titelAb": "Auftragsbestätigung an Kunden senden",
       "ab": "Auftragsbestätigung mit AGB als PDF ({{sprache}})",
@@ -2904,7 +2918,8 @@
       "montage": "Montage",
       "ibn": "Inbetriebnahme",
       "schluss": "Schlussrechnung"
-    }
+    },
+    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen."
   },
   "preise": {
     "titel": "Preise",
@@ -2985,7 +3000,7 @@
       "abmessungen": "Abmessungen",
       "gewicht": "Gewicht (kg)",
       "lagerVerwendung": "Lager und Verwendung",
-      "lager": "Lager Bulle",
+      "lager": "Lager",
       "lagerText": "{{frei}} frei · {{reserviert}} reserviert · {{bestellt}} bestellt",
       "verwendung": "Verwendung",
       "verwendungText": "{{offen}} offene Kalkulationen · {{projekte}} Projekte und {{menge}} Stück in 12 Monaten",
@@ -3026,8 +3041,8 @@
     },
     "druck": {
       "titel": "Preisliste",
-      "fussInkl": "Preise in CHF inkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. Dimension Solaire",
-      "fussExkl": "Preise in CHF exkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. Dimension Solaire"
+      "fussInkl": "Preise in CHF inkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. {{firma}}",
+      "fussExkl": "Preise in CHF exkl. {{satz}} % MWST, ohne Montage. Änderungen vorbehalten. {{firma}}"
     },
     "kalk": {
       "katalog": "Katalog",
@@ -3133,7 +3148,7 @@
       "ekAlt": "EK älter als {{tage}} Tage",
       "ohneEk": "Ohne Einkauf",
       "datenblatt": "Datenblatt DE/FR fehlt",
-      "lager": "Am Lager in Bulle"
+      "lager": "Am Lager"
     },
     "mehrfach": {
       "wahl": "Auswahl",
@@ -3353,7 +3368,7 @@
     "allgemein": "Das hat nicht geklappt. Bitte nochmals versuchen.",
     "recht_fehlt": "Dafür fehlt dir das Recht.",
     "stand_unbekannt": "Diesen Eintrag gibt es nicht mehr.",
-    "stand_automatisch": "«Nach Termin» setzt Dimension Work von selbst, sobald der Termin vorbei ist.",
+    "stand_automatisch": "«Nach Termin» setzt Halora Work von selbst, sobald der Termin vorbei ist.",
     "stand_projekt": "Projekte steuert die Bauplanung.",
     "stand_hat_offerte": "Dieser Lead hat schon eine Offerte; bitte den Stand der Offerte ändern.",
     "stand_datum_fehlt": "Bitte ein Datum angeben.",
@@ -3485,7 +3500,7 @@
     "finanzen_schon_bezahlt": "Auf diese Rechnung ist schon bezahlt worden; stornieren geht nicht mehr.",
     "finanzen_grund_fehlt": "Bitte einen Grund angeben.",
     "finanzen_nicht_ueberfaellig": "Diese Rechnung ist nicht überfällig.",
-    "finanzen_mahnstufe_max": "Die 3. Mahnung ist die letzte. Weiter geht es mit der Betreibung (ausserhalb von Dimension Work).",
+    "finanzen_mahnstufe_max": "Die 3. Mahnung ist die letzte. Weiter geht es mit der Betreibung (ausserhalb von Halora Work).",
     "marketing_kontakt_fehlt": "Kontakt nicht gefunden.",
     "marketing_einwilligung_unvollstaendig": "Für die Einwilligung braucht es Datum und Nachweis.",
     "marketing_art": "Unbekannte Art.",
@@ -3582,7 +3597,7 @@
     "ausschreibung_pruefung_selbst": "Wer verantwortlich ist, kann nicht selbst prüfen.",
     "ausschreibung_protokoll_fehlt": "Zuerst das Öffnungsprotokoll erfassen oder angeben, warum es keines gibt.",
     "ausschreibung_protokoll_wir": "Im Protokoll muss genau ein Angebot unseres sein.",
-    "ausschreibung_punkt_auto": "Diesen Punkt setzt Dimension Work selbst.",
+    "ausschreibung_punkt_auto": "Diesen Punkt setzt Halora Work selbst.",
     "ausschreibung_kriterien": "Die Kriterien sind ungültig.",
     "ausschreibung_kriterien_summe": "Die Gewichte der Kriterien müssen zusammen 100 % ergeben.",
     "ausschreibung_art_fehlt": "Bitte eine Art aus der Liste wählen.",
@@ -3683,6 +3698,7 @@
     "wartung_keine_mail": "Der Kunde hat keine Mail-Adresse.",
     "wartung_kein_angebot": "Für diese Anlage gibt es noch kein Angebot.",
     "termin_link_stand": "Den Termin-Link gibt es nur für Leads ohne Termin und ohne Offerte.",
+    "termin_link_keine_seite": "Für dieses Mandat gibt es noch keine Termin-Seite auf der Website.",
     "portal_aus": "Das Kundenportal ist noch nicht eingeschaltet.",
     "portal_gesperrt": "Dieser Zugang ist gesperrt. Bitte zuerst wieder freigeben.",
     "portal_grund_fehlt": "Bitte einen Grund angeben.",
@@ -3764,7 +3780,36 @@
     "wahl_unterschrift_aus": "Unterschreiben im Kundenportal ist für dieses Mandat ausgeschaltet.",
     "wahl_unterzeichner_fehlt": "Wähle, wer für uns unterschreibt. Es muss eine Person sein, die dafür eingetragen ist.",
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
-    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift."
+    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
+    "offerte_wert_ungueltig": "Betrag und Leistung müssen grösser als 0 sein.",
+    "kontakt_leer": "Bitte ein Ergebnis wählen oder eine Notiz schreiben.",
+    "offerte_entschieden": "Diese Offerte ist schon entschieden. Die Version lässt sich nur ablegen, nicht übernehmen.",
+    "baustelle_zeit_pause_zu_lang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+    "baustelle_zeit_zu_lang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+    "baustelle_zeit_vor_start": "Vor dem Start der Zeiterfassung kann man keine Zeit erfassen.",
+    "baustelle_zeit_ueberschneidung": "Diese Zeit überschneidet sich mit einer anderen Zeit derselben Person. Bitte die andere zuerst anpassen.",
+    "ausgang_nur_an_mich": "Die Übersicht geht nur an deine eigene Adresse.",
+    "ausgang_zeit_vorbei": "Diese Zeit ist schon vorbei. Bitte eine Zeit in der Zukunft wählen.",
+    "spesen_datum_zukunft": "Das Datum der Spese liegt in der Zukunft.",
+    "spesen_zu_hoch": "Betrag oder Kilometer sind unrealistisch hoch. Bitte prüfen.",
+    "service_person_ohne_zugriff": "Diese Person kann Aftersales nicht öffnen. Zuerst den Bereich unter Einstellungen › Personen freigeben.",
+    "service_person_unbekannt": "Diese Person ist nicht mehr aktiv.",
+    "projekt_termin_vergangen": "Der Termin liegt in der Vergangenheit. Für ein schon gebautes Altprojekt das Häkchen setzen, sonst ein Datum ab heute wählen.",
+    "baustelle_pruefpunkte_fehlen": "Im IBN-Protokoll fehlen Pflicht-Prüfpunkte.",
+    "finanzen_zahlung_negativ": "Eine Zahlung muss über 0 sein. Falsche Zahlungen in der Liste entfernen.",
+    "finanzen_zahlung_zukunft": "Das Zahlungsdatum liegt in der Zukunft.",
+    "finanzen_rechnung_negativ": "Eine Rechnung über einen negativen Betrag lässt sich nicht stellen.",
+    "finanzen_vertrag_storniert": "Der Werkvertrag dieses Projekts ist storniert. Daraus wird nichts mehr verrechnet.",
+    "service_termin_vor_eingang": "Der Einsatz liegt vor dem Eingang des Falls.",
+    "werkvertrag_zahlangaben_fehlen": "Für die Anzahlungsrechnung fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne Rechnung senden oder über AbaNinja verrechnen.",
+    "projekt_rueckgaengig_spaeter": "Seit diesem Bau-Schritt wurde am Projekt weitergearbeitet (Schritte, Einsätze oder Anlage). Rückgängig würde das überschreiben: bitte im Zeitplan oder Fahrplan von Hand korrigieren.",
+    "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück.",
+    "baustelle_montage_offen": "Die Inbetriebnahme kommt nach der Montage: zuerst «Montage ist fertig» melden.",
+    "baustelle_messwert_ungueltig": "Ein Messwert im IBN-Protokoll ist keine Zahl grösser null.",
+    "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
+    "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
+    "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
   },
   "ausgang": {
     "knopf": {
@@ -3783,7 +3828,7 @@
       "alle": "Alle"
     },
     "leer": "Nichts im Ausgangskorb",
-    "leerText": "Sobald Dimension Work eine Mail oder SMS senden möchte, erscheint sie hier zur Freigabe.",
+    "leerText": "Sobald Halora Work eine Mail oder SMS senden möchte, erscheint sie hier zur Freigabe.",
     "spalte": {
       "kanal": "Art",
       "an": "An",
@@ -3834,7 +3879,16 @@
       "baugesuch": "Baugesuch",
       "brief": "Brief",
       "datei": "Dateien",
-      "newsletter_test": "Newsletter-Testmail"
+      "newsletter_test": "Newsletter-Testmail",
+      "nicht_erreicht": "SMS «Nicht erreicht»",
+      "termin_link": "Termin-Link",
+      "portal_einladung": "Einladung ins Kundenportal",
+      "portal_antwort": "Antwort im Kundenportal",
+      "wartung_angebot": "Wartungsangebot",
+      "empfehlung_dank": "Dank für die Empfehlung",
+      "bewertung": "Bitte um Bewertung",
+      "ausschreibung": "Ausschreibung",
+      "wartung_ankuendigung": "Ankündigung Wartung"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
@@ -3855,7 +3909,7 @@
     "ablauf": "Ablauf",
     "erstellt": "Erstellt",
     "absender": "Absender",
-    "system": "Dimension Work (automatisch)",
+    "system": "Halora Work (automatisch)",
     "freigegeben": "Freigegeben",
     "gesendet": "Gesendet",
     "grund": "Grund",
@@ -4096,7 +4150,7 @@
       "speicher": "Das Bild liess sich nicht speichern.",
       "unklar": "Keine Antwort: Bitte im Netzwerk nachsehen, ob der Post erschienen ist.",
       "social_nicht_geplant": "Der Post ist nicht freigegeben.",
-      "ki_nicht_eingerichtet": "Die KI ist noch nicht eingerichtet (Schlüssel fehlt).",
+      "ki_nicht_eingerichtet": "Diese Hilfe ist noch nicht eingerichtet. Bitte bei der Administration melden.",
       "ki_aus": "Die KI ist ausgeschaltet.",
       "ki_limit": "Das Tageslimit für die KI ist erreicht.",
       "ki_modell": "Für diese Funktion ist kein Modell eingestellt.",
@@ -4113,7 +4167,7 @@
       "datei_zu_gross": "Die Datei ist zu gross (höchstens 5 MB).",
       "sicherung_laeuft": "Eine Sicherung läuft gerade. Bitte in einer Minute nochmals versuchen.",
       "sicherung_fehlt": "Diese Sicherung ist nicht mehr vorhanden.",
-      "sicherung_format": "Die Datei ist keine Sicherung von Dimension Work.",
+      "sicherung_format": "Die Datei ist keine Sicherung von Halora Work.",
       "uid_register": "Das UID-Register antwortet gerade nicht. Später nochmals versuchen oder von Hand erfassen.",
       "elcom": "Die ElCom-Daten (LINDAS) sind gerade nicht erreichbar.",
       "elcom_leer": "Die ElCom hat für dieses Jahr noch keine Daten veröffentlicht.",
@@ -4190,25 +4244,31 @@
     "offerteTitel": "Offerte {{nummer}} per Mail",
     "vertragTitel": "Werkvertrag {{nummer}} per Mail",
     "offerte": {
-      "betreff": "Ihre Offerte {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Offerte {{nummer}} von {{eigeneFirma}}",
+      "text": "{{anrede}}\n\nVielen Dank für Ihr Interesse. Im Anhang finden Sie unsere Offerte. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "werkvertrag": {
-      "betreff": "Ihr Werkvertrag {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Ihr Werkvertrag {{nummer}} und die Anzahlungsrechnung von Dimension Solaire",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihr Werkvertrag {{nummer}} von {{eigeneFirma}}",
+      "text": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag. Bitte senden Sie uns ein unterschriebenes Exemplar zurück.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
+      "betreffMitRechnung": "Ihr Werkvertrag {{nummer}} und die Anzahlungsrechnung von {{eigeneFirma}}",
+      "textMitRechnung": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie den Werkvertrag und die Anzahlungsrechnung über {{betrag}}. Bitte senden Sie uns den Werkvertrag unterschrieben zurück und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "nachfassTitel": "Nachfass-Mail zur Offerte {{nummer}}",
     "nachfassen": {
-      "betreff": "Ihre Offerte {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Offerte {{nummer}} von {{eigeneFirma}}",
+      "text": "{{anrede}}\n\nAm {{datum}} haben wir Ihnen unsere Offerte geschickt. Haben Sie sie in Ruhe anschauen können? Gerne beantworten wir Ihre Fragen oder passen die Offerte an Ihre Wünsche an.\n\nWir freuen uns auf Ihre Rückmeldung.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
     },
     "auftragsbestaetigung": {
-      "betreff": "Ihre Auftragsbestätigung {{nummer}} von Dimension Solaire",
-      "text": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire",
-      "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von Dimension Solaire",
-      "textMitRechnung": "Guten Tag\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\nDimension Solaire"
+      "betreff": "Ihre Auftragsbestätigung {{nummer}} von {{eigeneFirma}}",
+      "text": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte. Bitte prüfen Sie die Angaben und melden Sie sich, falls etwas nicht stimmt.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}",
+      "betreffMitRechnung": "Ihre Auftragsbestätigung {{nummer}} und die Anzahlungsrechnung von {{eigeneFirma}}",
+      "textMitRechnung": "{{anrede}}\n\nVielen Dank für Ihren Auftrag. Im Anhang finden Sie die Auftragsbestätigung zu Ihrer unterschriebenen Offerte und die Anzahlungsrechnung über {{betrag}}. Bitte prüfen Sie die Angaben und überweisen Sie die Anzahlung mit dem QR-Zahlteil. Nach Eingang der Anzahlung bestellen wir das Material und vereinbaren mit Ihnen den Montagetermin.\n\nFreundliche Grüsse\n{{absender}}\n{{eigeneFirma}}"
+    },
+    "ohneOutlook": "Dein Outlook ist nicht verbunden: «Senden» legt die Mail nur in den Ausgangskorb.",
+    "zuKonto": "Mit Microsoft verbinden",
+    "anrede": {
+      "mitName": "Guten Tag {{name}}",
+      "ohneName": "Guten Tag"
     }
   },
   "ausschreibungen": {
@@ -4299,7 +4359,7 @@
       "kontakte": "Kontakte",
       "keineKontakte": "Noch keine Kontakte. Ohne Kontakt kann niemand angeschrieben werden.",
       "ohneAdresse": "ohne Adresse",
-      "imCrm": "in Dimension Work",
+      "imCrm": "in Halora Work",
       "entwerfen": "Entwurf",
       "anschreiben": "Anschreiben",
       "doppelte": "Gleiche Meldung aus anderen Quellen",
@@ -4685,7 +4745,7 @@
     },
     "gng": {
       "titel": "Go/No-Go",
-      "hinweis": "Vorschlag von Dimension Work",
+      "hinweis": "Vorschlag von Halora Work",
       "empfehlung": {
         "go": "Empfehlung: teilnehmen",
         "pruefen": "Genau ansehen",
@@ -4725,7 +4785,7 @@
       "andere": "Anderer Grund"
     },
     "entscheidHilfe": {
-      "zuschlag": "Dimension Work legt das Projekt an (Vertragswert inkl. MWST, ohne eigenen Werkvertrag) und hebt die Sperre der Vergabestelle auf."
+      "zuschlag": "Halora Work legt das Projekt an (Vertragswert inkl. MWST, ohne eigenen Werkvertrag) und hebt die Sperre der Vergabestelle auf."
     },
     "eckdaten": {
       "titel": "Eckdaten der Submission",
@@ -4768,7 +4828,7 @@
       "art": "Nachweis",
       "ausgestellt": "Ausgestellt am",
       "gueltigBis": "Gültig bis",
-      "gueltigHinweis": "Leer lassen: rechnet Dimension Work aus der Art",
+      "gueltigHinweis": "Leer lassen: rechnet Halora Work aus der Art",
       "datei": "Datei (PDF oder Bild)",
       "notiz": "Notiz",
       "bis": "bis {{datum}}",
@@ -4981,7 +5041,9 @@
         "ohne_termin": "in der Bauplanung, Termin ausstehend",
         "geplant": "eingeplant",
         "gebaut": "als gebaut erfasst"
-      }
+      },
+      "vergangen": "Der Termin liegt in der Vergangenheit. Dann gilt die Anlage als gebaut: Projekt abgeschlossen, alle Schritte bis zur Inbetriebnahme erledigt, Anlage mit IBN-Datum angelegt. Das ist nur für Altprojekte gedacht, die schon gebaut sind.",
+      "gebautBestaetigen": "Ja, die Anlage ist schon gebaut und in Betrieb (Altprojekt übernehmen)."
     },
     "akte": {
       "greiferzettel": "Greiferzettel",
@@ -4993,7 +5055,13 @@
       "zuruecknehmen": "Zurück zu den Aufträgen",
       "rueckgaengig": "Letzten Bau-Schritt rückgängig",
       "spaet_one": "{{count}} Bewilligung überfällig",
-      "spaet_other": "{{count}} Bewilligungen überfällig"
+      "spaet_other": "{{count}} Bewilligungen überfällig",
+      "rueckgaengigFrage": {
+        "titel": "Letzten Bau-Schritt rückgängig machen?",
+        "wann": "Gemerkter Stand vom {{am}}.",
+        "was": "Stand, Bautermin und Montagetage kommen zurück auf den gemerkten Stand; Einsätze, Schritte und Anlage, die dieser Schritt angelegt hat, gehen in den Papierkorb.",
+        "bleibt": "Wurde seither am Projekt weitergearbeitet, lehnt Halora Work das ab, statt spätere Arbeit zu überschreiben. Der Schritt steht im Verlauf."
+      }
     },
     "feld": {
       "standort": "Standort",
@@ -5250,7 +5318,7 @@
       "verrechnen": "Zu verrechnen"
     },
     "hinweis": {
-      "material_fehlt": "{{anzahl}} Positionen fehlen",
+      "material_fehlt": "Fehlende Positionen: {{anzahl}}",
       "bewilligung_spaet": "Bewilligung überfällig",
       "zahlung_ueberfaellig": "Zahlung {{tage}} Tage überfällig",
       "ohne_termin": "ohne Bautermin",
@@ -5259,7 +5327,7 @@
       "material_ok": "Material komplett",
       "material_bestellen": "Material nicht bestellt",
       "frist": "Frist vorbei",
-      "maengel": "{{anzahl}} Mängel offen"
+      "maengel": "Offene Mängel: {{anzahl}}"
     },
     "woche": {
       "wer": "Wessen Projekte",
@@ -5320,7 +5388,8 @@
       "stundenSollIst": "Stunden geplant / erfasst",
       "materialSollIst": "Material Soll / Ist",
       "verrechnet": "Verrechnet",
-      "stunden": "{{stunden}} Std."
+      "stunden": "{{stunden}} Std.",
+      "nochKeineKosten": "noch keine Kosten gebucht"
     },
     "verlauf": {
       "art": {
@@ -5689,7 +5758,8 @@
         "abwesend": "{{name}} ist an dem Tag abwesend",
         "baustelle": "{{name}} ist auf der Baustelle {{was}} eingeteilt",
         "service": "{{name}} hat schon den Service-Termin {{was}}"
-      }
+      },
+      "vergangen": "Dieser Termin liegt in der Vergangenheit. Bitte das Datum prüfen: der Kunde sieht den Termin im Portal."
     },
     "zuteilen": {
       "an": "Zuteilen an",
@@ -5697,6 +5767,13 @@
       "hinweis": "Liegt bei {{name}} zum Zuteilen: Wer übernimmt den Fall?",
       "hinweisOhne": "Noch niemand zugeteilt: Wer übernimmt den Fall?",
       "badge": "Zuteilen"
+    },
+    "erledigen": {
+      "titel": "{{nummer}} erledigen",
+      "checkliste": "Checkliste: {{offen}} von {{alle}} Punkten noch offen.",
+      "einsatz": "Der Einsatz ist erst am {{datum}} geplant.",
+      "vermerk": "Erledigt",
+      "loesung": "Was wurde gemacht?"
     }
   },
   "wartung": {
@@ -5778,7 +5855,7 @@
       "zuruecknehmen": "Kündigung zurücknehmen",
       "rechnung": "Jahresrechnung erstellen",
       "rechnungen": "Rechnungen",
-      "keineRechnung": "Noch keine Rechnung. Dimension Work legt sie {{tage}} Tage vor dem Vertragsjahr als Entwurf an.",
+      "keineRechnung": "Noch keine Rechnung. Halora Work legt sie {{tage}} Tage vor dem Vertragsjahr als Entwurf an.",
       "anlage": "Anlage",
       "kleinreparatur": "Kleinreparaturen bis {{betrag}} pro Jahr inbegriffen",
       "rabattZusatz": "{{prozent}} % Rabatt auf Regiearbeiten, Reinigung und Thermografie",
@@ -5803,7 +5880,7 @@
       "proJahr": "pro Jahr inkl. MWST",
       "bedingungen": "Der Vertrag verlängert sich jeweils um ein Jahr, wenn er nicht drei Monate vor Ablauf schriftlich gekündigt wird. Material und Arbeiten ausserhalb der aufgeführten Leistungen werden nach Aufwand verrechnet.",
       "unterschriftKunde": "Ort, Datum, Unterschrift Kunde",
-      "unterschriftFirma": "Ort, Datum, Dimension Solaire",
+      "unterschriftFirma": "Ort, Datum, {{firma}}",
       "proJahrExkl": "pro Jahr exkl. MWST",
       "paket": "Paket",
       "anlage": "Anlage",
@@ -5849,10 +5926,11 @@
       "inkl": "Pro Jahr inkl. MWST",
       "hinweisTarif": "Vorschlag aus dem Tarif der Website. Ein tieferer Preis gilt als Rabatt und steht auf der Rechnung als eigene Zeile.",
       "hinweisAnfrage": "Über 100 kWp gibt es keinen Tarif: bitte den offerierten Preis eingeben.",
-      "abweichung": "{{prozent}} % Rabatt"
+      "abweichung": "{{prozent}} % Rabatt",
+      "rundung": "Rundung"
     },
     "bedingungen": {
-      "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Dimension Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
+      "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Halora Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
     },
     "bestand": {
       "titel": "Bestandsaufnahme nötig",
@@ -5895,7 +5973,7 @@
       "personWaehlen": "Person wählen",
       "entfernen": "Termin entfernen",
       "ankuendigen": "Jetzt ankündigen",
-      "hinweis": "Die Ankündigung an den Kunden legt Dimension Work 14 Tage vorher im Ausgangskorb an; dort gibst du sie mit einem Klick frei.",
+      "hinweis": "Die Ankündigung an den Kunden legt Halora Work 14 Tage vorher im Ausgangskorb an; dort gibst du sie mit einem Klick frei.",
       "angekuendigt": "Angekündigt am {{datum}} (Ausgangskorb)."
     },
     "insp": {
@@ -6194,7 +6272,7 @@
       "artikelnummer": "Artikelnummer",
       "artikelnummerHinweis": "Steht auf der Stückliste und dem Etikett.",
       "etikett": "Etikett drucken: {{platz}}",
-      "etikettFuss": "Dimension Solaire · Lager Bulle"
+      "etikettFuss": "{{firma}} · Lager"
     },
     "lieferant": {
       "name": "Name",
@@ -6710,7 +6788,14 @@
       "vorbehalte": "Vorbehalte bei der Abnahme",
       "vorbehalt": "Vorbehalt {{nr}}",
       "vorbehaltDazu": "Vorbehalt hinzufügen",
-      "vorbehalteHinweis": "Jeder Vorbehalt wird eine Aufgabe für die Projektleitung."
+      "vorbehalteHinweis": "Jeder Vorbehalt wird eine Aufgabe für die Projektleitung.",
+      "pruefpunkteFehlen": "Im IBN-Protokoll ist noch kein Prüfpunkt ausgefüllt.",
+      "pruefpunkteOffen": "Im IBN-Protokoll sind noch offen: {{liste}}.",
+      "pruefpunkteTreffenNicht": "Diese Punkte treffen bei dieser Anlage nicht zu.",
+      "pruefpunkteBestaetigen": "Bitte die offenen Prüfpunkte ausfüllen oder bestätigen, dass sie nicht zutreffen.",
+      "montageOffen": "Die Inbetriebnahme kommt nach der Montage: zuerst im Montage-Rapport «Montage ist fertig» melden.",
+      "messwertFalsch": "Bitte als Zahl grösser null eintragen: {{liste}}.",
+      "pruefpunktePflicht": "Diese Prüfpunkte sind bei dieser Anlage Pflicht: {{liste}}."
     },
     "neu": {
       "knopf": "Neuer Rapport",
@@ -6814,7 +6899,10 @@
       "datum": "Bitte ein Datum wählen.",
       "uhrzeit": "Bitte eine Uhrzeit wie 07:30 eingeben.",
       "pause": "Pause zwischen 0 und 600 Minuten.",
-      "stoppVorStart": "Stopp muss nach dem Start liegen."
+      "stoppVorStart": "Stopp muss nach dem Start liegen.",
+      "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+      "zukunft": "Die Zeit liegt in der Zukunft."
     },
     "senden": {
       "knopf": "An Kunde senden",
@@ -6822,7 +6910,7 @@
       "pdf": "PDF wird erstellt …",
       "beschreibung": "Das PDF mit Unterschrift und Fotos ist angehängt. Gesendet wird über den Ausgangskorb aus deinem Postfach.",
       "betreff": "Ihr Rapport {{nummer}} ({{art}} vom {{datum}})",
-      "text": "Guten Tag\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\nDimension Solaire"
+      "text": "{{anrede}}\n\nIm Anhang finden Sie den Rapport {{nummer}} zu unserem Einsatz vom {{datum}}. Bei Fragen sind wir gerne für Sie da.\n\nFreundliche Grüsse\n{{eigeneFirma}}"
     },
     "woche": {
       "titel": "Wochenplan je Person",
@@ -7105,12 +7193,12 @@
     "beschreibung": "Rechnungen stellen, Zahlungen sehen, Eingangsrechnungen visieren.",
     "neu": "Neue Rechnung",
     "neuTitel": "Neuer Rechnungsentwurf",
-    "neuText": "Die Positionen schlägt Dimension Work vor; im Entwurf lässt sich alles ändern.",
+    "neuText": "Die Positionen schlägt Halora Work vor; im Entwurf lässt sich alles ändern.",
     "entwurfAnlegen": "Entwurf anlegen",
     "entwurf": "Entwurf",
     "abgleich": "Abgleich AbaNinja",
     "abgleichFertig": "Abgleich fertig: {{gelesen}} Rechnungen in AbaNinja gelesen, {{rechnungen_neu}} neu übernommen, {{zahlungen}} neue Zahlungen, {{belege_neu}} neue Lieferantenrechnungen ({{belege_zugeordnet}} einem Projekt zugeordnet).",
-    "abgleichOhneKunde": "{{ohne_kunde}} Rechnungen aus AbaNinja haben keinen passenden Kunden in Dimension Work. In der Kundenakte «In AbaNinja suchen» wählen und verknüpfen, dann erneut abgleichen.",
+    "abgleichOhneKunde": "{{ohne_kunde}} Rechnungen aus AbaNinja haben keinen passenden Kunden in Halora Work. In der Kundenakte «In AbaNinja suchen» wählen und verknüpfen, dann erneut abgleichen.",
     "reiter": {
       "rechnungen": "Rechnungen",
       "verrechnen": "Zu verrechnen",
@@ -7288,7 +7376,10 @@
         "fehler": "Fehler",
         "verworfen": "verworfen"
       },
-      "mehr": "Weitere Aktionen"
+      "mehr": "Weitere Aktionen",
+      "zahlungName": "Zahlung {{betrag}} vom {{datum}}",
+      "ueberzahlt": "Überzahlt: {{betrag}} mehr bezahlt als verrechnet.",
+      "zuerstSpeichern": "Zuerst die geänderten Positionen speichern."
     },
     "pos": {
       "text": "Text",
@@ -7305,7 +7396,11 @@
       "betrag": "Betrag CHF",
       "datum": "Eingang am",
       "notiz": "Notiz",
-      "erfassen": "Zahlung erfassen"
+      "erfassen": "Zahlung erfassen",
+      "positiv": "Bitte einen Betrag über 0 eingeben. Falsche Zahlungen in der Liste entfernen.",
+      "zukunft": "Das Datum liegt in der Zukunft.",
+      "zuViel": "Das ist {{mehr}} mehr als offen. Trotzdem so erfassen (Überzahlung, bleibt in der Akte sichtbar).",
+      "zuAlt": "Über ein Jahr vor der Rechnung, bitte prüfen."
     },
     "mahnen": {
       "titel": "{{stufe}}. Mahnung zu {{nummer}}",
@@ -7328,15 +7423,16 @@
       "titel": "{{nummer}} per Mail",
       "mahnungTitel": "Mahnung zu {{nummer}} per Mail",
       "pdf": "PDF wird erstellt …",
-      "beschreibung": "Die Mail geht über den Ausgangskorb aus deinem Postfach. Im Normalfall kommt die QR-Rechnung aus AbaNinja."
+      "beschreibung": "Die Mail geht über den Ausgangskorb aus deinem Postfach. Im Normalfall kommt die QR-Rechnung aus AbaNinja.",
+      "ohneZahlteil": "Für den Versand per Mail fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne sie hat das PDF keinen Zahlteil; bitte über AbaNinja senden."
     },
     "mailtext": {
       "betreff": "Rechnung {{nummer}} · {{titel}}",
-      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse",
+      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}. Mahnung · Rechnung {{nummer}}",
-      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den Einzahlungsschein finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse",
+      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den QR-Zahlteil finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Zahlungserinnerung · Rechnung {{nummer}}",
-      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit Einzahlungsschein finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse"
+      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit QR-Zahlteil finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Firma",
@@ -7400,7 +7496,9 @@
       "an": "Rechnung an",
       "nummer": "Rechnungsnummer",
       "totalInkl": "Total inkl. MWST",
-      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
+      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}».",
+      "bankOhneName": "Bitte überweisen Sie den Betrag auf IBAN {{iban}}, Mitteilung {{nummer}}.",
+      "bankQrOhneName": "Zahlung mit dem QR-Zahlteil oder auf IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
     },
     "qr": {
       "empfangsschein": "Empfangsschein",
@@ -7420,7 +7518,7 @@
     },
     "heute": {
       "leer": "Heute ist nichts zu prüfen",
-      "leerText": "Entwürfe, Mahnungen und neue Zahlungen erscheinen hier, sobald Dimension Work sie vorbereitet hat.",
+      "leerText": "Entwürfe, Mahnungen und neue Zahlungen erscheinen hier, sobald Halora Work sie vorbereitet hat.",
       "zahlEntwuerfe_one": "{{count}} Entwurf bereit",
       "zahlEntwuerfe_other": "{{count}} Entwürfe bereit",
       "zahlMahnungen_one": "{{count}} Mahnung wartet",
@@ -7525,7 +7623,7 @@
     },
     "mahnlauf": {
       "titel": "Mahnlauf vom {{datum}}",
-      "text": "Jeden Montag bereitet Dimension Work den Mahnlauf vor. Nichts geht hinaus, bevor die Freigabe-Person freigibt.",
+      "text": "Jeden Montag bereitet Halora Work den Mahnlauf vor. Nichts geht hinaus, bevor die Freigabe-Person freigibt.",
       "nurFreigeber": "Freigeben kann nur die Freigabe-Person (Chris). Du siehst den Vorschlag.",
       "freigeben": "{{n}} freigeben",
       "leer": "Nichts zu mahnen",
@@ -7670,7 +7768,7 @@
         "ziehen": "Rechnung hierher ziehen oder auswählen",
         "liest": "Rechnung wird gelesen …",
         "warten": "noch {{n}} in der Schlange",
-        "hinweis": "PDF (Scan oder aus der Mail) oder Foto. Dimension Work liest die Angaben, benennt die Datei und legt sie in Compta ab."
+        "hinweis": "PDF (Scan oder aus der Mail) oder Foto. Halora Work liest die Angaben, benennt die Datei und legt sie in Compta ab."
       },
       "upload": {
         "titel": "Rechnung prüfen",
@@ -7738,7 +7836,25 @@
       "offen": "Gestellt",
       "ueberfaellig": "Überfällig",
       "bezahlt": "Bezahlt"
-    }
+    },
+    "stellen": {
+      "titel": "Rechnung stellen?",
+      "text": "Die Rechnung über {{betrag}} bekommt eine Nummer und das Datum von heute. Danach lässt sie sich nur noch stornieren.",
+      "abweichung": "Im Zahlungsplan steht {{plan}}, die Rechnung lautet auf {{rechnung}}.",
+      "ohneVisum": "Die Projektleitung hat noch kein Erstvisum gegeben (Karte «Rechnungen zum Visum» auf Mein Tag).",
+      "fehlt": {
+        "iban": "In den Firmenangaben fehlt eine gültige IBAN: das eigene PDF hat keinen QR-Zahlteil. Versand dann über AbaNinja.",
+        "mwst": "In den Firmenangaben fehlt die MWST-Nummer: das eigene PDF ist keine gültige MWST-Rechnung."
+      },
+      "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
+      "allesGut": "Betrag und Angaben sind vollständig.",
+      "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
+    },
+    "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
   },
   "spesen": {
     "titel": "Spesen",
@@ -7800,7 +7916,7 @@
       "text": "Zuerst den Beleg fotografieren: die KI füllt die Felder, du prüfst und speicherst.",
       "speichern": "Speichern",
       "kategorieWaehlen": "Kategorie wählen",
-      "zweckBeispiel": "z. B. Parkhaus Kundentermin Freiburg",
+      "zweckBeispiel": "z. B. Parkhaus beim Kundentermin",
       "notiz": "Notiz",
       "foto": "Foto",
       "datei": "Datei wählen",
@@ -7822,7 +7938,7 @@
       "personen": "Personen",
       "projektHinweis": "Kosten erscheinen in der Nachkalkulation.",
       "strecke": "Strecke",
-      "streckeBeispiel": "z. B. Bulle – Romont und zurück"
+      "streckeBeispiel": "z. B. Büro – Baustelle und zurück"
     },
     "storno": {
       "titel": "Spese stornieren",
@@ -7831,7 +7947,6 @@
     "auszahlen": {
       "titel_one": "{{count}} Spese auszahlen",
       "titel_other": "{{count}} Spesen auszahlen",
-      "text": "Total {{betrag}} an {{personen}} Personen. Danach sind die Spesen fest und jede Person bekommt eine Glocke.",
       "datum": "Ausbezahlt am",
       "knopf": "Auszahlung erstellen",
       "knopfAuswahl_one": "{{count}} auszahlen",
@@ -7858,7 +7973,9 @@
       "laeufe": "Bisherige Auszahlungen",
       "keineLaeufe": "Noch keine Auszahlung erstellt.",
       "personen_one": "{{count}} Person",
-      "personen_other": "{{count}} Personen"
+      "personen_other": "{{count}} Personen",
+      "text_one": "Total {{betrag}} an 1 Person. Danach sind die Spesen fest und die Person bekommt eine Glocke.",
+      "text_other": "Total {{betrag}} an {{count}} Personen. Danach sind die Spesen fest und jede Person bekommt eine Glocke."
     },
     "mail": {
       "knopf_one": "{{count}} an die Buchhaltung",
@@ -8032,6 +8149,13 @@
       "leer": "Noch kein Auszug eingelesen",
       "leerFilter": "Nichts in dieser Auswahl",
       "leerText": "Auszug der Firmenkarte als CSV einlesen. Danach siehst du hier jede Buchung mit oder ohne Beleg."
+    },
+    "fehler": {
+      "zukunft": "Das Datum liegt in der Zukunft.",
+      "betrag": "Bitte einen Betrag über 0 eingeben, z. B. 12.50.",
+      "betragZuHoch": "Mehr als CHF 100'000.00: bitte Betrag prüfen.",
+      "km": "Bitte die Kilometer als Zahl eingeben.",
+      "kmZuViel": "Mehr als 5'000 km: bitte prüfen."
     }
   },
   "finanzen": {
@@ -8220,7 +8344,7 @@
       "kontoKurz": "Konto {{konto}}"
     },
     "eingang": {
-      "text": "Offene Rechnungen und Tranchen kommen aus Dimension Work. «Anpassen» ändert nur die Vorschau.",
+      "text": "Offene Rechnungen und Tranchen kommen aus Halora Work. «Anpassen» ändert nur die Vorschau.",
       "neu": "Eingang",
       "bearbeiten": "Eingang bearbeiten",
       "rechnungen": "Offene Rechnungen",
@@ -8738,7 +8862,7 @@
       "wozu": {
         "meta": "Posts auf die deutsche und die französische Facebook-Seite und ihre Instagram-Konten.",
         "linkedin": "Posts auf die deutsche und die französische LinkedIn-Firmenseite.",
-        "canva": "Bilder mit dem Markenkit gestalten und in Dimension Work holen."
+        "canva": "Bilder mit dem Markenkit gestalten und in Halora Work holen."
       },
       "verbundenKurz": "Verbunden",
       "nicht": "Nicht verbunden",
@@ -8885,7 +9009,7 @@
   },
   "automationen": {
     "titel": "Automationen",
-    "beschreibung": "Wenn etwas passiert, erledigt Dimension Work den nächsten Schritt.",
+    "beschreibung": "Wenn etwas passiert, erledigt Halora Work den nächsten Schritt.",
     "regel": "Mails, SMS und Mahnungen gehen nie von selbst hinaus: Sie landen als Entwurf im Ausgangskorb und warten auf einen Klick. Nur wer eine Automation ausdrücklich auf «automatisch» stellt, verzichtet darauf.",
     "neu": "Neue Automation",
     "leerTitel": "Noch keine Automation",
@@ -9629,7 +9753,7 @@
     "aufgabeVorschlag_one": "Vorschlag: «{{titel}}» morgen",
     "aufgabeVorschlag_other": "Vorschlag: «{{titel}}» in {{count}} Tagen",
     "status": {
-      "nichtEingerichtet": "Die KI ist noch nicht eingerichtet (Schlüssel fehlt). Siehe docs/ki.md.",
+      "nichtEingerichtet": "Diese Hilfe ist noch nicht eingerichtet. Bitte bei der Administration melden.",
       "aus": "Die KI ist ausgeschaltet (KI-Assistent › Einstellungen).",
       "limit": "Das Tageslimit für die KI ist erreicht. Morgen geht es wieder, oder die Administration erhöht das Limit."
     },
@@ -9704,7 +9828,7 @@
     "mail": {
       "menue": "Mail mit KI lesen",
       "titel": "Mail mit KI lesen",
-      "beschreibung": "Text einfügen oder Mail-Datei (.msg oder .eml) wählen. Die KI erkennt Lead oder Anliegen; passende Kunden sucht Dimension Work.",
+      "beschreibung": "Text einfügen oder Mail-Datei (.msg oder .eml) wählen. Die KI erkennt Lead oder Anliegen; passende Kunden sucht Halora Work.",
       "text": "Mail-Text",
       "textHilfe": "Am besten mit Absender und Betreff kopieren.",
       "datei": "Datei «{{name}}»",
@@ -9718,7 +9842,7 @@
       "interesse": "Interesse",
       "kommentar": "Wunsch",
       "thema": "Anliegen",
-      "kandidaten": "Passende Kunden in Dimension Work",
+      "kandidaten": "Passende Kunden in Halora Work",
       "keinKunde": "Kein passender Kunde gefunden (E-Mail, Telefon, Name und PLZ geprüft).",
       "typ": {
         "lead": "Neue Anfrage",
@@ -10406,10 +10530,11 @@
     "bericht": {
       "knopf": "Monatsbericht PDF",
       "titel": "Monatsbericht {{monat}}",
-      "untertitel": "Dimension Solaire, Muri und Bulle",
+      "untertitel": "{{firma}}, Muri und Bulle",
+      "untertitelHalora": "{{firma}}, Muri",
       "kennzahl": "Kennzahl",
       "ziel": "Ziel",
-      "fuss": "Erstellt am {{datum}} mit Dimension Work",
+      "fuss": "Erstellt am {{datum}} mit Halora Work",
       "datei": "Monatsbericht",
       "z": {
         "leads": "Neue Leads",
@@ -10506,11 +10631,11 @@
       "beschreibungBeispiel": "z. B. Vom Leadeingang bis zum Beratungstermin vor Ort"
     },
     "videos": {
-      "intro": "Kurze Erklärvideos zu Dimension Work. Ein Klick spielt sie ab.",
+      "intro": "Kurze Erklärvideos zu Halora Work. Ein Klick spielt sie ab.",
       "suche": "Video suchen",
       "neu": "Video hinzufügen",
       "bearbeiten": "Video bearbeiten",
-      "dialogText": "Dauer und Vorschaubild liest Dimension Work selbst aus der Datei.",
+      "dialogText": "Dauer und Vorschaubild liest Halora Work selbst aus der Datei.",
       "leer": "Noch keine Videos abgelegt",
       "leerAdmin": "Mit «Video hinzufügen» das erste hochladen.",
       "abspielen": "Abspielen: {{titel}}",
@@ -10524,12 +10649,12 @@
       },
       "reihenfolge": "Reihenfolge",
       "reihenfolgeHinweis": "1 steht zuerst",
-      "titelBeispiel": "z. B. Leadbearbeitung in Dimension Work",
+      "titelBeispiel": "z. B. Leadbearbeitung in Halora Work",
       "beschreibungBeispiel": "z. B. Vom neuen Lead bis zur Offerte"
     },
     "meldungen": {
       "melden": "Fehler melden",
-      "meldenText": "Was ist passiert? Browser, Fenstergrösse und Sprache schickt Dimension Work automatisch mit.",
+      "meldenText": "Was ist passiert? Browser, Fenstergrösse und Sprache schickt Halora Work automatisch mit.",
       "senden": "Meldung senden",
       "titel": "Worum geht es?",
       "titelBeispiel": "z. B. Offerte lässt sich nicht speichern",
@@ -10548,7 +10673,7 @@
       "dateien": "Bildschirmfotos und Fotos",
       "dateienHinweis": "Ein Bildschirmfoto hilft am meisten.",
       "intro": "Deine Meldungen und die Antworten der Administration.",
-      "introAdmin": "Alle Meldungen der Mitarbeitenden. Dimension Work prüft jede Meldung und schreibt eine Einschätzung; entschieden wird mit «Erledige es» oder «Nicht». Die meldende Person sieht die Antwort hier, in der Glocke und per Mail.",
+      "introAdmin": "Alle Meldungen der Mitarbeitenden. Halora Work prüft jede Meldung und schreibt eine Einschätzung; entschieden wird mit «Erledige es» oder «Nicht». Die meldende Person sieht die Antwort hier, in der Glocke und per Mail.",
       "filter": "Meldungen filtern",
       "filterWert": {
         "offen": "Offen",
@@ -10621,7 +10746,7 @@
       "tippFilter": "In Listen ins Suchfeld",
       "alleKuerzel": "Alle Tastenkürzel anzeigen (?)",
       "tippHilfe": "Hilfe zum Bereich, in dem du gerade bist",
-      "intro": "Alles, was du für die Arbeit mit Dimension Work wissen musst. Du siehst nur die Bereiche, die du nutzen darfst.",
+      "intro": "Alles, was du für die Arbeit mit Halora Work wissen musst. Du siehst nur die Bereiche, die du nutzen darfst.",
       "suche": "In der Anleitung suchen"
     },
     "fehler": {
@@ -10638,7 +10763,7 @@
       "reiter": "Erste Schritte",
       "intro": "Alles Wichtige für den Start, auf einer Seite. Zum Verteilen im Team: «Drucken» (oder als PDF sichern).",
       "drucken": "Drucken",
-      "druckTitel": "Dimension Work: Erste Schritte",
+      "druckTitel": "Halora Work: Erste Schritte",
       "abschnitte": [
         {
           "titel": "1. Installieren",
@@ -10717,7 +10842,7 @@
       "hilfeText2": "oder das Fragezeichen oben rechts das passende Kapitel daneben, ohne die Arbeit zu verlassen."
     },
     "begriffe": {
-      "intro": "Was die Wörter in Dimension Work bedeuten, von A bis Z.",
+      "intro": "Was die Wörter in Halora Work bedeuten, von A bis Z.",
       "suche": "Begriff suchen"
     },
     "neu": {
@@ -10756,7 +10881,7 @@
     "fehler": "Keine Verbindung zum Update-Dienst. Später nochmals versuchen.",
     "testversion": "Testversion: Updates kommen hier nicht automatisch. Installiere die Version von der Download-Seite.",
     "autostart": "Mit Windows starten",
-    "autostartText": "Dimension Work öffnet sich nach dem Anmelden bei Windows. Gilt nur für diesen PC.",
+    "autostartText": "Halora Work öffnet sich nach dem Anmelden bei Windows. Gilt nur für diesen PC.",
     "downloadText": "Für den PC gibt es die Desktop-App mit Benachrichtigungen und automatischen Updates:",
     "download": "Desktop-App herunterladen"
   },
@@ -10768,7 +10893,7 @@
     "naechsteHeute": "nächste heute {{zeit}}",
     "naechsteMorgen": "nächste morgen {{zeit}}",
     "letzte": "letzte {{zeit}}",
-    "aufbewahren": "Automatische Sicherungen bleiben 14 Tage, alle anderen 90 Tage. Jede Sicherung enthält alle Daten von Dimension Work und kommt zusätzlich nach SharePoint (Direction Interne › CRM Backups).",
+    "aufbewahren": "Automatische Sicherungen bleiben 14 Tage, alle anderen 90 Tage. Jede Sicherung enthält alle Daten von Halora Work und kommt zusätzlich nach SharePoint (Direction Interne › CRM Backups).",
     "jetzt": "Jetzt sichern",
     "leerTitel": "Noch keine Sicherung",
     "leerText": "Die erste automatische Sicherung kommt beim nächsten Termin. Oder jetzt von Hand sichern.",
@@ -10792,7 +10917,7 @@
     },
     "dialogTitel": "Stand vom {{zeit}} wiederherstellen?",
     "dialogText": "Das betrifft alle im Team. Am besten, wenn niemand gerade arbeitet.",
-    "punktVorher": "Zuerst sichert Dimension Work den jetzigen Stand. So lässt sich auch das Wiederherstellen rückgängig machen.",
+    "punktVorher": "Zuerst sichert Halora Work den jetzigen Stand. So lässt sich auch das Wiederherstellen rückgängig machen.",
     "punktZurueck": "Alles, was seit {{zeit}} geändert wurde, bekommt wieder die Werte von damals.",
     "punktNeu": "Was seither neu erfasst wurde, kommt in den Papierkorb (nicht gelöscht).",
     "punktBleibt": "Gesendete Mails, SMS und Posts, Personen und Rollen bleiben, wie sie sind.",
@@ -10853,7 +10978,7 @@
       "microsoft": {
         "titel": "Microsoft 365 (Mails, Kalender, SharePoint)",
         "ok": "Eingerichtet, {{anzahl}} Personen verbunden.",
-        "offen": "Noch nicht eingerichtet (docs/integrationen.md). Ohne das gehen keine Mails aus Dimension Work und keine Kopie nach SharePoint."
+        "offen": "Noch nicht eingerichtet (docs/integrationen.md). Ohne das gehen keine Mails aus Halora Work und keine Kopie nach SharePoint."
       },
       "abaninja": {
         "titel": "AbaNinja",
@@ -11018,7 +11143,7 @@
     "feld": {
       "kennzeichen": "Kennzeichen",
       "bezeichnung": "Bezeichnung",
-      "bezeichnungBeispiel": "z. B. Lieferwagen Bulle",
+      "bezeichnungBeispiel": "z. B. Lieferwagen 1",
       "marke_modell": "Marke und Modell",
       "jahrgang": "Jahrgang",
       "km_stand": "Kilometerstand",
@@ -11112,7 +11237,7 @@
         "vignette": "Vignette gültig bis"
       },
       "mfkHinweis": "Steht auf dem Fahrzeugausweis.",
-      "automatisch": "Leer lassen: Dimension Work rechnet sie aus dem Intervall.",
+      "automatisch": "Leer lassen: Halora Work rechnet sie aus dem Intervall.",
       "kosten": "Kosten (CHF)",
       "bemerkung": "Bemerkung",
       "schadenBeispiel": "Was ist passiert? z. B. Naht am Gurt offen",
@@ -11241,7 +11366,11 @@
       "bis": "Bis",
       "fuer": "Für",
       "zweck": "Wofür",
-      "zweckBeispiel": "z. B. Material holen in Bulle"
+      "zweckBeispiel": "z. B. Material beim Lieferanten holen",
+      "titel": "Fahrzeug oder Gerät reservieren",
+      "titelEinsatz": "Reservation bearbeiten",
+      "bisVorVon": "«Bis» liegt vor «Von».",
+      "belegt": "In diesem Zeitraum ist es schon reserviert oder verplant."
     },
     "schaden": {
       "stand": {
@@ -11460,7 +11589,7 @@
       "bis": "bis {{datum}}",
       "angereichert": "Gebäudedaten vom {{datum}}: {{text}}",
       "anreichernBald": "Gebäudedaten werden innert einer Stunde geholt.",
-      "ohneAdresse": "Ohne Adresse oder Parzelle kann Dimension Work Dach und Heizung nicht nachschlagen.",
+      "ohneAdresse": "Ohne Adresse oder Parzelle kann Halora Work Dach und Heizung nicht nachschlagen.",
       "anreichern": "Gebäudedaten holen",
       "karte": "Auf der Solardach-Karte",
       "dossier": "Dossier öffnen",
@@ -11469,9 +11598,9 @@
       "zumLead": "Zum Lead",
       "bewilligtAndy": "Bewilligen darf Andy (Vertretung Chris).",
       "keineSchaetzung": "Noch keine Schätzung: Es fehlen Dachfläche oder Heizung.",
-      "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Dimension Work Dach und Heizung beim Bund.",
+      "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Halora Work Dach und Heizung beim Bund.",
       "geholt": "Gebäudedaten geholt: {{text}}",
-      "spaeter": "Der Bund ist gerade nicht erreichbar. Dimension Work holt die Gebäudedaten innert einer Stunde."
+      "spaeter": "Der Bund ist gerade nicht erreichbar. Halora Work holt die Gebäudedaten innert einer Stunde."
     },
     "schaetzung": {
       "pv": "Photovoltaik",
@@ -11498,7 +11627,7 @@
     "formular": {
       "neu": "Grossprojekt erfassen",
       "aendern": "Angaben ändern",
-      "beschreibung": "Mit Adresse oder Parzelle holt Dimension Work Dach und Heizung beim Bund. Was du hier einträgst, bleibt stehen.",
+      "beschreibung": "Mit Adresse oder Parzelle holt Halora Work Dach und Heizung beim Bund. Was du hier einträgst, bleibt stehen.",
       "titel": "Titel",
       "quell_url": "Quelle (Link oder Fundort)",
       "strasse": "Strasse und Nummer",
@@ -11546,7 +11675,7 @@
       "staffel": "Preis pro kWp",
       "staffelBis": "bis {{bis}} kWp: CHF {{chf}}",
       "staffelRest": "darüber: CHF {{chf}}",
-      "neuRechnen": "Nach dem Speichern rechnet Dimension Work alle offenen Grossprojekte neu.",
+      "neuRechnen": "Nach dem Speichern rechnet Halora Work alle offenen Grossprojekte neu.",
       "youdera_mail": "Mail Youdera (Dossier)",
       "eignungTitel": "Youdera-Prüfung",
       "eignungText": "Youdera kauft Strom-Contracting von 30 kWp bis 4 MWp, wenn der Eigentümer mindestens 70 % des Stroms selbst braucht. Die Anlage wird auf den Verbrauch ausgelegt.",
@@ -11573,15 +11702,15 @@
       "an": "Läuft",
       "aus": "Angehalten",
       "fortschritt": "Fortschritt der Dachsuche",
-      "text": "Dimension Work sucht selbst nach grossen Dächern mit viel Stromverbrauch: Es geht alle Regionen von Muri und Bulle stündlich ein Stück weiter durch (die nächsten Gebiete zuerst), holt grosse Industrie-, Gewerbe-, Spital-, Heim-, Schul- und Sportbauten aus dem Gebäuderegister und prüft das Dach bei sonnendach.ch. Was interessant ist, kommt in den Vorrat; pro Woche gibt Dimension Work die besten in die Liste und recherchiert dazu Eigentümer und Ansprechperson.",
+      "text": "Halora Work sucht selbst nach grossen Dächern mit viel Stromverbrauch: Es geht alle Regionen von Muri und Bulle stündlich ein Stück weiter durch (die nächsten Gebiete zuerst), holt grosse Industrie-, Gewerbe-, Spital-, Heim-, Schul- und Sportbauten aus dem Gebäuderegister und prüft das Dach bei sonnendach.ch. Was interessant ist, kommt in den Vorrat; pro Woche gibt Halora Work die besten in die Liste und recherchiert dazu Eigentümer und Ansprechperson.",
       "stand": "{{durchsucht}} von {{gebiete}} Gebieten durchsucht, {{gebaeude}} Gebäude angeschaut, {{treffer}} Treffer in der Liste.",
       "zuletzt": "Zuletzt gesucht: {{zeit}}",
       "woche": "Diese Woche {{diese}} von {{pro}} neuen Grossprojekten, {{vorrat}} gute Treffer warten im Vorrat (pro Woche kommen nur die besten in die Liste)."
     },
     "recherche": {
       "titel": "Eigentümer und Ansprechperson",
-      "wartet": "Die Recherche folgt innert einer halben Stunde: Dimension Work sucht im Web (Handelsregister, Firmenwebsite, Gemeinde) nach Eigentümer und Ansprechperson.",
-      "laeuft": "Dimension Work recherchiert gerade …",
+      "wartet": "Die Recherche folgt innert einer halben Stunde: Halora Work sucht im Web (Handelsregister, Firmenwebsite, Gemeinde) nach Eigentümer und Ansprechperson.",
+      "laeuft": "Halora Work recherchiert gerade …",
       "fehler": "Die Recherche hat nicht geklappt. Du kannst sie nochmals anstossen.",
       "keine": "Noch keine Recherche.",
       "starten": "Recherchieren",
@@ -11847,7 +11976,7 @@
       "ohneEinverstaendnis": "Das Einverständnis des Kunden zur Weitergabe der Daten ist noch nicht abgehakt (Unterlagen). Sende das Dossier erst, wenn es vorliegt.",
       "dossier": {
         "betreff": "Contracting-Anfrage {{nummer}}: {{name}}",
-        "text": "Hallo zusammen\n\nIm Anhang das Dossier für {{name}} in {{gemeinde}} mit Objekt, Anlage, Verbrauch, Ansprechpersonen, Unterlagen und Besichtigung. Bau und Wartung übernimmt Dimension Solaire.\n\nKönnt ihr uns ein Angebot mit Preis pro kWh und Laufzeit schicken? Fehlt etwas, melden wir uns gleich.\n\nBesten Dank und freundliche Grüsse"
+        "text": "Hallo zusammen\n\nIm Anhang das Dossier für {{name}} in {{gemeinde}} mit Objekt, Anlage, Verbrauch, Ansprechpersonen, Unterlagen und Besichtigung. Bau und Wartung übernimmt {{eigeneFirma}}.\n\nKönnt ihr uns ein Angebot mit Preis pro kWh und Laufzeit schicken? Fehlt etwas, melden wir uns gleich.\n\nBesten Dank und freundliche Grüsse"
       },
       "einverstaendnisPflicht": "Das Einverständnis des Kunden zur Weitergabe der Daten fehlt. Hake es unter «Unterlagen» ab, sobald es vorliegt. Vorher geht das Dossier nicht an den Partner."
     },
@@ -12249,7 +12378,7 @@
       "vereinbarungBis": "Vereinbarung bis {{datum}}",
       "ohneDatum": "Datum offen",
       "wartetAufDich": "wartet auf dich",
-      "ohneBudget": "Kein Budget für dieses Jahr eingetragen (Einstellungen › team).",
+      "ohneBudget": "Kein Budget für dieses Jahr eingetragen (Einstellungen › Team).",
       "neu": "Kurs planen",
       "beantragen": "Kurs beantragen",
       "neuText": "Mit Datum ist der Kurs angemeldet und der Tag in der Einsatzplanung gesperrt.",
@@ -12268,7 +12397,7 @@
       "werDabei": "Wer war dabei? Sie bekommen den Ausweis eingetragen.",
       "besucht": "Als besucht abschliessen",
       "art": "Ergibt den Ausweis",
-      "artHinweis": "Nach dem Kurs trägt Dimension Work den Ausweis mit «gültig bis» ein.",
+      "artHinweis": "Nach dem Kurs trägt Halora Work den Ausweis mit «gültig bis» ein.",
       "von": "Datum (erster Tag)",
       "vonHinweis": "Mit Datum: angemeldet",
       "bis": "Bis (letzter Tag)",
@@ -12567,7 +12696,7 @@
       "leadText": "Daraus einen Lead machen, Angaben aus der Mail sind schon ausgefüllt.",
       "leadKnopf": "Lead anlegen",
       "fall": "Störung",
-      "fallText": "Service-Fall eröffnen, Anlage und Garantie sucht Dimension Work.",
+      "fallText": "Service-Fall eröffnen, Anlage und Garantie sucht Halora Work.",
       "fallKnopf": "Service-Fall eröffnen",
       "fallOeffnen": "Service-Fall läuft",
       "fallOeffnenText": "Zu dieser Störung gibt es schon einen Fall.",
@@ -12703,7 +12832,7 @@
   },
   "ablage": {
     "titel": "Dateiablage in SharePoint",
-    "zweck": "Dimension Work legt den Ordner jeder neuen Offerte selbst an (mit den Unterordnern), verschiebt ihn bei Annahme zu den Aufträgen und bei Verlust ins Archiv und legt Dateien aus Dimension Work in den passenden Unterordner. Ältere Ordner bleiben, wie sie sind.",
+    "zweck": "Halora Work legt den Ordner jeder neuen Offerte selbst an (mit den Unterordnern), verschiebt ihn bei Annahme zu den Aufträgen und bei Verlust ins Archiv und legt Dateien aus Halora Work in den passenden Unterordner. Ältere Ordner bleiben, wie sie sind.",
     "aktiv": "Automatische Ablage eingeschaltet",
     "seit": "für Offerten ab {{datum}}",
     "fertig_one": "{{count}} Ordner am Platz",
@@ -12774,7 +12903,7 @@
   },
   "assistent": {
     "titel": "Assistent",
-    "beschreibung": "Frag Dimension Work etwas. Der Assistent schlägt vor, du entscheidest.",
+    "beschreibung": "Frag Halora Work etwas. Der Assistent schlägt vor, du entscheidest.",
     "ueberall": "Überall mit",
     "textSchreiben": "Text schreiben",
     "mailLesen": "Mail lesen",
@@ -12783,7 +12912,7 @@
       "auftraege": "Aufträge",
       "dokument": "Dokument lesen",
       "verlauf": "Verlauf",
-      "im_crm": "In Dimension Work",
+      "im_crm": "In Halora Work",
       "kosten": "Kosten",
       "stil": "Mein Schreibstil",
       "einstellungen": "Einstellungen",
@@ -12806,7 +12935,7 @@
     "oeffnen": "Öffnen",
     "uebernommen": "Übernommen",
     "mitBezug": "Der Assistent kennt den offenen Datensatz.",
-    "fensterText": "Frag etwas zu Dimension Work, die Antwort kommt mit Links und Vorschlägen.",
+    "fensterText": "Frag etwas zu Halora Work, die Antwort kommt mit Links und Vorschlägen.",
     "auftraegeText": "Fertige Aufträge mit einem Klick. Deine Rolle steht oben. Eigene Aufträge siehst nur du.",
     "auftragNeu": "Eigener Auftrag",
     "auftragNeuText": "Eine Frage oder ein Text, den du oft brauchst.",
@@ -12861,7 +12990,7 @@
     "verlaufText": "Nur für dich sichtbar. Nach 90 Tagen kommt ein Gespräch in den Papierkorb.",
     "verlaufLeer": "Noch kein Verlauf",
     "verlaufLeerText": "Stell unter «Fragen» deine erste Frage oder lies ein Dokument.",
-    "imCrmTitel": "Der Assistent in Dimension Work",
+    "imCrmTitel": "Der Assistent in Halora Work",
     "imCrmText": "Wo der Assistent mitarbeitet. Aufrufe und Kosten sind deine eigenen in diesem Monat.",
     "imCrmTextAdmin": "Wo der Assistent mitarbeitet, mit Aufrufen und Kosten aller in diesem Monat. Jede Funktion lässt sich einzeln ausschalten.",
     "schalter": "{{name}} ein oder aus",
@@ -12879,7 +13008,7 @@
       "runden": "Fragen"
     },
     "funktion": {
-      "frage": "Fragen an Dimension Work",
+      "frage": "Fragen an Halora Work",
       "dokument": "Dokumente lesen",
       "posteingang": "Posteingang einordnen",
       "grossprojekt_recherche": "Grossprojekte recherchieren"
@@ -13026,7 +13155,7 @@
     "titel": "Automatisch geplant",
     "anzahl_one": "{{count}} Schritt",
     "anzahl_other": "{{count}} Schritte",
-    "hinweis": "Kommt Dimension Work dem Kunden zuvor, weil er schon angerufen hat? Hier für diesen Fall stoppen oder verschieben.",
+    "hinweis": "Kommt Halora Work dem Kunden zuvor, weil er schon angerufen hat? Hier für diesen Fall stoppen oder verschieben.",
     "schrittVon": "Schritt {{schritt}} von {{schritte}}",
     "gestopptAm": "Angehalten",
     "grundIst": "Grund: {{grund}}",
@@ -13329,8 +13458,12 @@
       "werbemittel": "Werbemittel",
       "kreditor_zahlungen": "Lieferantenzahlungen",
       "finanz_konten": "Bankkonten",
-      "zahllaeufe": "Zahlläufe"
-    }
+      "zahllaeufe": "Zahlläufe",
+      "rechnung_zahlungen": "Zahlung"
+    },
+    "was": "Was",
+    "am": "Gelöscht am",
+    "hinweis": "Wiederhergestellte Einträge erscheinen wieder in ihrem Bereich, mit allem, was dazugehört."
   },
   "zugehoerigkeit": {
     "hauptkontakt": "Hauptkontakt",
@@ -13405,7 +13538,7 @@
       "keine": "Keine Kampagne",
       "gehoertZu": "Gehört zur Kampagne",
       "kennzeichen": "Kennzeichen:",
-      "kennzeichenHinweis": "Im Website-Formular als «Kampagne» oder im Inserat als «Kampagne: …» angeben, dann ordnet Dimension Work jede Anfrage dieser Kampagne zu.",
+      "kennzeichenHinweis": "Im Website-Formular als «Kampagne» oder im Inserat als «Kampagne: …» angeben, dann ordnet Halora Work jede Anfrage dieser Kampagne zu.",
       "leer": "Keine Kampagnen",
       "leerText": "Eine Kampagne hat ein Ziel, einen Zeitraum und zeigt, wie viele Leads und Aufträge sie bringt."
     },
@@ -13729,7 +13862,6 @@
     },
     "person": "Person",
     "nachtragen": "Zeit nachtragen",
-    "entfernen": "In den Papierkorb",
     "woche": {
       "titel": "Woche",
       "vorher": "Vorherige Woche",
@@ -13811,7 +13943,7 @@
     "liste": {
       "titel": "Gestempelt",
       "leer": "Diese Woche noch nichts gestempelt",
-      "leerText": "Mit «Start» oder «Zeit nachtragen» erfassen.",
+      "leerText": "Mit «Kommen» oder «Zeit nachtragen» erfassen.",
       "projekt": "Projekt {{nummer}}",
       "service": "Service",
       "reise": "Reise",
@@ -13822,7 +13954,7 @@
       "zurueckziehen": "Zurückziehen",
       "abwesenheiten": "Abwesenheiten {{jahr}}",
       "keineAbwesenheit": "Keine Abwesenheiten",
-      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit «Abwesenheit beantragen» erfassen.",
+      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit dem Knopf «Abwesenheit» eintragen.",
       "pausen": "Pause {{zeiten}}",
       "inPause": "in Pause",
       "nachgetragen": "Von Hand nachgetragen am {{am}} (nicht gestempelt)",
@@ -13846,7 +13978,13 @@
       "tage": "{{tage}} Arbeitstage",
       "restDanach": "danach {{tage}} Ferientage übrig",
       "bewilligen": "Bewilligen",
-      "ablehnen": "Ablehnen"
+      "ablehnen": "Ablehnen",
+      "rueckfrage": {
+        "titel": "Wirklich bewilligen?",
+        "eigen": "Das ist dein eigener Antrag.",
+        "minus": "Das Ferienkonto ginge ins Minus: danach {{tage}} Ferientage.",
+        "trotzdem": "Trotzdem bewilligen"
+      }
     },
     "ablehnen": {
       "titel": "Antrag ablehnen",
@@ -13885,7 +14023,7 @@
     },
     "uebertrag": {
       "titel": "Übertrag",
-      "text": "{{name}}, ins Jahr {{jahr}}: Restferien und Überstunden vom Vorjahr bzw. aus der Zeit vor Dimension Work.",
+      "text": "{{name}}, ins Jahr {{jahr}}: Restferien und Überstunden vom Vorjahr bzw. aus der Zeit vor Halora Work.",
       "ferien": "Ferientage",
       "saldo": "Saldo in Stunden (minus = Minusstunden)"
     },
@@ -13896,7 +14034,12 @@
       "art": "Bitte eine Art wählen.",
       "bisVorVon": "«Bis» liegt vor «Von».",
       "pause": "Pause zwischen 0 und 600 Minuten.",
-      "posten": "Bitte wählen, wofür."
+      "posten": "Bitte wählen, wofür.",
+      "zukunft": "Der Tag liegt in der Zukunft.",
+      "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+      "startZukunft": "Der Beginn liegt in der Zukunft.",
+      "endeZukunft": "Das Ende liegt in der Zukunft."
     },
     "einstellungen": {
       "leitung": "Zeit-Leitung",
@@ -14481,7 +14624,7 @@
       "kosten": "Kosten eintragen",
       "bearbeiten": "{{name}} bearbeiten",
       "papierkorb": "In den Papierkorb",
-      "hinweis": "Dimension Work schaltet in Google nichts ein und ändert dort kein Budget. Eingeschaltet wird nur nach deinem Ja."
+      "hinweis": "Halora Work schaltet in Google nichts ein und ändert dort kein Budget. Eingeschaltet wird nur nach deinem Ja."
     },
     "kosten": {
       "titel": "Kosten {{name}}",

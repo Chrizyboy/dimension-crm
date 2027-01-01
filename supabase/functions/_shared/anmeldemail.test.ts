@@ -40,18 +40,18 @@ describe('Mail bauen', () => {
   it('Code auf Deutsch ohne Sprache', () => {
     const m = baueAnmeldemail(daten('magiclink'))
     expect(m.an).toBe('person@test.local')
-    expect(m.betreff).toBe('Dein Anmeldecode · Dimension Work')
+    expect(m.betreff).toBe('Dein Anmeldecode · Halora Work')
     expect(m.html).toContain('123456')
     expect(m.html).not.toContain('Bonjour')
   })
   it('Code nur auf Französisch', () => {
     const m = baueAnmeldemail(daten('signup', 'fr'))
-    expect(m.betreff).toBe('Ton code de connexion · Dimension Work')
+    expect(m.betreff).toBe('Ton code de connexion · Halora Work')
     expect(m.html).not.toContain('Hallo')
   })
   it('Einladung mit Knopf zur App', () => {
     const m = baueAnmeldemail(daten('invite', 'de'))
-    expect(m.betreff).toBe('Einladung zu Dimension Work')
+    expect(m.betreff).toBe('Einladung zu Halora Work')
     expect(m.html).toContain('href="https://app.test.local"')
     expect(m.html).not.toContain('123456')
   })

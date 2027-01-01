@@ -91,7 +91,7 @@ export function NachfassZeile({
           <span className="text-muted-foreground line-clamp-2 text-xs">
             {[
               [o.plz, o.ort].filter(Boolean).join(' '),
-              o.betragRappen ? formatChf(o.betragRappen, { mitWaehrung: true }) : null,
+              o.betragRappen ? `${formatChf(o.betragRappen, { mitWaehrung: true })} ${t('offerten.akte.exkl')}` : null,
               o.kwp ? `${o.kwp} kWp` : null,
               o.verantwortlichName,
               o.entscheid === 'vertagt' && o.vertagtGrund ? o.vertagtGrund : null,

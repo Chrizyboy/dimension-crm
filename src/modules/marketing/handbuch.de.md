@@ -96,14 +96,14 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 2. **Übersicht**: Anfragen im Monat und im Jahr gegen das Ziel, das Diagramm (grau Solarguide-Plan, gold Ziel eigene, schwarz tatsächlich), die Ampel **Solarguide senken?** und die Kosten pro Auftrag je Herkunft.
 3. **Aufgaben**: nach Monat, abhaken, anklicken zum Ändern (Text, Wer, Notiz) oder **Aufgabe hinzufügen**. Oben nach Person filtern oder **Nur offene** zeigen. Aufgaben von Chris und Loris stehen zusätzlich in ihren **Aufgaben**; dort abhaken hakt auch im Plan ab.
 4. **Kanäle und Budget**: Stand je Kanal setzen und Werbekosten je Monat eintragen. Solarguide rechnet sich aus den Leads, die Reserve gibt nur Chris frei.
-5. Woher eine Anfrage kommt, steht im Lead unter **Herkunft**. Dimension Work erkennt sie selbst, du kannst sie dort ändern.
+5. Woher eine Anfrage kommt, steht im Lead unter **Herkunft**. Halora Work erkennt sie selbst, du kannst sie dort ändern.
 
 ## Läuft automatisch {#automatisch}
 
-- Stündlich holt Dimension Work die Rechner-Zahlen von halora.ch (letzte 35 Tage, Neusenden überschreibt). Solange die Website sie noch nicht liefert, bleibt die Karte leer.
+- Stündlich holt Halora Work die Rechner-Zahlen von halora.ch (letzte 35 Tage, Neusenden überschreibt). Solange die Website sie noch nicht liefert, bleibt die Karte leer.
 - Google Ads schickt jeden Morgen um 05:00 die Kosten der letzten 7 Tage (Skript im Google-Ads-Konto); Neusenden überschreibt.
 - Jede Anfrage merkt sich Klick-ID und utm-Angaben der Website und ihre Stufen mit Datum: Anfrage, Besichtigung, Offerte, Auftrag oder verloren.
-- Solarguide kostet CHF 85 je Lead: die Kosten rechnet Dimension Work aus der Anzahl Leads.
+- Solarguide kostet CHF 85 je Lead: die Kosten rechnet Halora Work aus der Anzahl Leads.
 - Aufträge mit Google-Klick und Deckungsbeitrag holt Google über eine geschützte Adresse ab (Conversions aus Klicks), ohne Namen.
 - Neue Leads bekommen ihre Kampagne in der Datenbank: Kennzeichen, Messe am selben Tag, Antwort auf eine Mail innerhalb von 60 Tagen oder Quelle.
 - Öffnungen und Klicks werden gezählt, ohne IP-Adresse.
@@ -112,7 +112,7 @@ Kampagnen und Messen planen, Kunden gezielt anschreiben (Serienbrief, Serien-Mai
 
 ## Regeln {#regeln}
 
-- Dimension Work schaltet in Google nichts ein und ändert dort kein Budget.
+- Halora Work schaltet in Google nichts ein und ändert dort kein Budget.
 - Werbe-Budget nie in einem Schritt verdoppeln; jede Änderung braucht einen Grund.
 - Newsletter nur an Kunden oder mit Einwilligung, jede Mail mit Abmelde-Link.
 - Posts gehen erst nach Freigabe durch die Administration raus (Halora: Loris oder Chris, Andreas seine eigenen LinkedIn-Beiträge).

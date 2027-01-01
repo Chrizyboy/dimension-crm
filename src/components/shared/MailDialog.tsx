@@ -6,10 +6,10 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/schalter'
-import { mailVorbereiten, type MailEntwurf } from '@/services/ausgang'
+import { ausgangStand, mailVorbereiten, type MailEntwurf } from '@/services/ausgang'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
-import { ausgangJetztSenden } from '@/services/integrationen'
+import { ausgangJetztSenden, useMeineMicrosoftVerbindung } from '@/services/integrationen'
 import { melde } from '@/services/meldungen'
 
 /**
@@ -25,6 +25,8 @@ export function MailDialog({
   onSchliessen,
   onGesendet,
   onFertig,
+  anhangPflicht,
+  anhangNurPdf = false,
 }: {
   vorlage: Omit<MailEntwurf, 'anhaenge'>
   /** Dateien zur Auswahl; die ersten `vorgewaehlt` sind angekreuzt. */
@@ -36,24 +38,45 @@ export function MailDialog({
   onGesendet?: () => void
   /** Nach Senden oder Ablegen, mit dem Text, wie er rausgeht (z. B. damit die KI den Schreibstil lernt). */
   onFertig?: (w: Omit<MailEntwurf, 'anhaenge'>) => void
+  /**
+   * Hinweis, wenn die Mail ohne Anhang keinen Sinn ergibt (z. B. «Im Anhang finden Sie unsere Offerte»):
+   * ohne angekreuzten Anhang zeigt der Dialog ihn und lässt weder senden noch ablegen.
+   */
+  anhangPflicht?: string
+  /** Mit `anhangPflicht`: nur ein angekreuztes PDF zählt (z. B. die Offerte, nicht ein Foto). */
+  anhangNurPdf?: boolean
 }) {
   const { t } = useTranslation()
   const [w, setW] = useState(vorlage)
   const [gewaehlt, setGewaehlt] = useState(() => new Set(dateien.filter((d) => d.vorgewaehlt).map((d) => d.id)))
   const [laeuft, setLaeuft] = useState<'senden' | 'ablegen' | null>(null)
+  const ohneAnhang =
+    anhangPflicht !== undefined && !dateien.some((d) => gewaehlt.has(d.id) && (!anhangNurPdf || /\.pdf$/i.test(d.name)))
+  // Ohne verbundenes Outlook geht «Senden» nicht raus (Prüfung 1.1.2027, TEAM-11 / Runde 2): vorher sagen, nachher
+  // ehrlich melden statt «wird in Kürze gesendet».
+  const ms = useMeineMicrosoftVerbindung()
+  const ohneOutlook = ms.isSuccess && (!ms.data || Boolean(ms.data.fehler))
 
   async function weiter(sofort: boolean) {
     setLaeuft(sofort ? 'senden' : 'ablegen')
     try {
       const anhaenge = dateien.filter((d) => gewaehlt.has(d.id)).map((d) => ({ dokument_id: d.id, name: d.name }))
-      await mailVorbereiten({ ...w, anhaenge }, sofort)
+      const id = await mailVorbereiten({ ...w, anhaenge }, sofort)
       onFertig?.(w)
       if (sofort) {
-        const r = await ausgangJetztSenden().catch(() => null)
-        melde(r && r.fehler === 0 ? 'ok' : 'info', {
-          de: r && r.fehler === 0 ? 'Mail gesendet' : 'Mail freigegeben, wird in Kürze gesendet',
-          fr: r && r.fehler === 0 ? 'E-mail envoyé' : 'E-mail approuvé, envoi sous peu',
-        })
+        // Meldung nach dem Stand genau dieser Mail, nicht nach dem ganzen Ausgangskorb.
+        await ausgangJetztSenden().catch(() => null)
+        const stand = await ausgangStand(id).catch(() => null)
+        if (stand === 'fehler')
+          melde('warnung', {
+            de: 'Nicht gesendet: liegt im Ausgangskorb unter «Fehler»',
+            fr: "Non envoyé : dans la boîte d'envoi sous « Erreurs »",
+          })
+        else
+          melde(stand === 'gesendet' ? 'ok' : 'info', {
+            de: stand === 'gesendet' ? 'Mail gesendet' : 'Mail freigegeben, wird in Kürze gesendet',
+            fr: stand === 'gesendet' ? 'E-mail envoyé' : 'E-mail approuvé, envoi sous peu',
+          })
         onGesendet?.()
       } else {
         melde('ok', { de: 'Im Ausgangskorb abgelegt', fr: "Déposé dans la boîte d'envoi" })
@@ -87,13 +110,17 @@ export function MailDialog({
             <Button
               variant="secondary"
               laedt={laeuft === 'ablegen'}
-              disabled={laeuft !== null}
+              disabled={laeuft !== null || ohneAnhang}
               onClick={() => void weiter(false)}
             >
               <Inbox />
               {t('mail.ablegen')}
             </Button>
-            <Button laedt={laeuft === 'senden'} disabled={laeuft !== null} onClick={() => void weiter(true)}>
+            <Button
+              laedt={laeuft === 'senden'}
+              disabled={laeuft !== null || ohneAnhang}
+              onClick={() => void weiter(true)}
+            >
               <Send />
               {t('mail.senden')}
             </Button>
@@ -101,6 +128,14 @@ export function MailDialog({
         }
       >
         <div className="flex flex-col gap-3">
+          {ohneOutlook && (
+            <p role="status" className="bg-warn-soft rounded-lg px-3 py-2 text-sm">
+              {t('mail.ohneOutlook')}{' '}
+              <a href="#/konto" className="text-primary underline-offset-4 hover:underline">
+                {t('mail.zuKonto')}
+              </a>
+            </p>
+          )}
           <Feld id="mail-an" label={t('ausgang.an')} pflicht>
             <Input
               id="mail-an"
@@ -159,6 +194,11 @@ export function MailDialog({
                 </label>
               ))}
             </fieldset>
+          )}
+          {ohneAnhang && (
+            <p role="alert" className="bg-warn-soft text-warn rounded-md p-3 text-sm">
+              {anhangPflicht}
+            </p>
           )}
         </div>
       </DialogInhalt>

@@ -24,11 +24,11 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
    - **Positions de l’offre** : reprises 1:1 de l’offre. Pour les options, cocher ce que le client a commandé ; les autres figurent dans le document comme « non commandées ».
    - **Date de montage**, **Objectifs du client / fonctionnalités convenues** (d’un clic ou texte libre) et **Remarques du client**.
    - **Convenu en plus** : monitoring, contrat d’entretien, divers.
-4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Dimension Work arrondit les tranches au franc.
+4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Halora Work arrondit les tranches au franc.
 
 ### Envoyer contrat et facture d’acompte
 
-1. Ouvrir le contrat. Dimension Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
+1. Ouvrir le contrat. Halora Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
 
@@ -110,6 +110,8 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 - 01.01.2027: Portail client (Halora, encore désactivé) : **… ne doit pas signer** demande désormais d’abord confirmation (**Oui, retirer**). Seules les personnes qui peuvent libérer des contrats pour le portail peuvent retirer quelqu’un. Si le client a déjà signé et que la deuxième personne est retirée, le contrat est aussitôt considéré comme signé. **Libérer pour le portail** indique dès l’ouverture si tu n’as pas ce droit et nomme les personnes qui l’ont.
 - 01.01.2027: Portail client (Halora, encore désactivé) : après sa signature, le client reçoit automatiquement un court e-mail servant d’**accusé de réception** : quel contrat, le jour et l’heure, et que le contrat et la preuve se trouvent dans le portail sous « Documents ». L’e-mail ne contient ni lien ni prix. Tu n’as rien à faire.
 - 01.01.2027: Portail client (Halora, encore désactivé) : **Libérer pour le portail** demande désormais, pour le contrat d’entreprise, **Signe pour nous**. On peut choisir une personne inscrite pour cela, qui a déposé sa signature dans **Mon compte** et l’a autorisée pour le portail client ; sinon la raison s’affiche et la libération est impossible. La signature n’entre dans le contrat qu’après celle du client. Un contrat n’est ainsi jamais « conclu » sans notre signature.
+- 01.01.2027 : si une commande n’a ni modules ni batterie (p. ex. pompe à chaleur), le dossier avertit : le modèle promettrait une installation photovoltaïque. Merci de vérifier le texte avant **Envoyer au client**. S’il manque l’IBAN ou le numéro TVA de l’entreprise, **Préparer l’e-mail** le signale : envoyer alors sans facture d’acompte ou facturer via AbaNinja ; les anciennes versions du même fichier n’apparaissent plus plusieurs fois dans le mail. La « Note » n’affiche plus la clé technique de la condition de paiement (p. ex. « 40_30_30 »).
+- 01.01.2027 : Dans le mandat Halora, les e-mails du contrat d'entreprise et de la confirmation de commande sont au nom de **Halora Energie AG**.
 - 31.12.2026 : Portail client (Halora, encore désactivé) : le contrat d’entreprise peut naître dans le portail à partir du choix du client et y est signé directement. Dans le dossier de contrat, **Contrat signé (PDF)** ouvre le contrat avec les signatures. La personne qui signe pour nous autorise sa signature pour cela sous **Mon compte**.
 - 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la preuve en PDF.
 - 30.12.2026 : CG dans le mandat Halora : le chiffre 12.3 indique désormais **5 ans de garantie pour les défauts dès la réception** et renvoie au chiffre 15. Rien ne change pour Dimension Solaire.

@@ -107,7 +107,7 @@ test.describe('Reiter in Schweizer Zeit', () => {
     for (const [ansicht, text, schema] of [
       ['liste', 'Nach Stand', 'dark'],
       ['tour', 'Adressen einfügen', 'light'],
-      ['bericht', 'Leads in Dimension Work', 'light'],
+      ['bericht', 'Leads in Halora Work', 'light'],
       ['kalender', 'Kalender laden', 'dark'],
     ] as const) {
       await page.emulateMedia({ colorScheme: schema })
