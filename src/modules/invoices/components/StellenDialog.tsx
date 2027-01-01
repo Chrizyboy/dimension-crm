@@ -1,16 +1,18 @@
 import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Checkbox } from '@/components/ui/schalter'
 import { formatChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
+import { useFreigabeNamen } from '../hooks/useFreigabeNamen'
 import { fehlendeZahlangaben } from '../lib/zahlteil'
 import { haloraNachStellen } from '../services/haloraNachStellen'
 import {
   darfFreigeben,
+  freigabeAnfragen,
   ladeOffeneMaengel,
   ladeTrancheBetrag,
   ladeTrancheMeilenstein,
@@ -39,7 +41,7 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
     // Fehlt die Funktion (Cloud noch ohne Update), stellt der Dialog wie bisher, ohne zu warten.
     retry: false,
   })
-  // Halora: Stellen ist die Freigabe, nur Chris oder Andy (Chris 1.1.2027); die Datenbank prüft es auch.
+  // Halora: Stellen ist die Freigabe, nur die Freigebenden (Chris 1.1.2027: Chris oder Andy); die Datenbank prüft es auch.
   const halora = r.firma_daten.mandant === 'halora'
   const freigabe = useQuery({
     queryKey: ['rechnungen', 'darf-freigeben'],
@@ -48,6 +50,8 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
     retry: false,
   })
   const keineFreigabe = halora && freigabe.data === false
+  const { namen } = useFreigabeNamen()
+  const freigebende = namen('rechnung')
   // Schlussrechnung mit offenen Mängeln (auch Vorbehalt der Abnahme, Kundenmangel): nur Hinweis, nicht gesperrt.
   const maengel = useQuery({
     queryKey: ['rechnungen', 'offene-maengel', r.projekt_id],
@@ -83,6 +87,12 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
     if (ok) onSchliessen()
   }
 
+  // Wer nicht freigeben darf (z. B. Buchhaltung), gibt die Rechnung zur Freigabe: Glocke an die Freigebenden.
+  async function zurFreigabe() {
+    const ok = await aus(() => freigabeAnfragen(r.id), { de: 'Zur Freigabe gegeben', fr: 'Transmise pour validation' })
+    if (ok) onSchliessen()
+  }
+
   return (
     <Dialog
       open
@@ -98,6 +108,12 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
             <Button variant="ghost" onClick={onSchliessen}>
               {t('allgemein.abbrechen')}
             </Button>
+            {keineFreigabe && (
+              <Button variant="secondary" onClick={() => void zurFreigabe()} laedt={laeuft}>
+                <Send />
+                {t('rechnungen.halora.zurFreigabe')}
+              </Button>
+            )}
             <Button
               onClick={() => void los()}
               laedt={laeuft}
@@ -118,7 +134,9 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
       >
         {keineFreigabe ? (
           <p role="alert" className="text-bad text-sm">
-            {t('rechnungen.halora.nurFreigebende')}
+            {freigebende
+              ? t('rechnungen.halora.nurFreigebende', { namen: freigebende })
+              : t('rechnungen.halora.nurFreigebendeAllgemein')}
           </p>
         ) : negativ ? (
           <p role="alert" className="text-bad text-sm">

@@ -3865,7 +3865,10 @@
     "offerte_richtofferte": "Une offre indicative ne peut pas être acceptée. Établis d’abord une offre ferme.",
     "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié.",
     "offerte_variante_waehlen": "Cette offre a plusieurs variantes. Choisissez d’abord celle que le client souhaite.",
-    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora."
+    "finanzen_rechnung_freigabe": "Seules les personnes habilitées valident les factures Halora.",
+    "finanzen_storno_freigabe": "Seules les personnes habilitées annulent une facture Halora émise.",
+    "finanzen_keine_freigebenden": "Personne n’est enregistré pour valider les factures Halora.",
+    "ausgang_platzhalter": "L’objet ou le texte contient encore un espace réservé entre doubles accolades. Complétez-le avant de valider."
   },
   "ausgang": {
     "knopf": {
@@ -5042,7 +5045,8 @@
     "status": {
       "auftrag": "Commande",
       "im_bau": "En chantier",
-      "abgeschlossen": "Terminé"
+      "abgeschlossen": "Terminé",
+      "in_betrieb": "En service"
     },
     "bauStatus": {
       "ausstehend": "Date en attente",
@@ -5358,7 +5362,7 @@
       "liste": "Liste",
       "filter": "Filtres rapides",
       "leer": "Rien dans cette phase.",
-      "standort": "Muri · Bulle",
+      "standort": "Par site",
       "ohneStandort": "Sans site"
     },
     "zahl": {
@@ -6831,7 +6835,7 @@
       "titel": "Clôturer le rapport",
       "text": {
         "montage": "Le client confirme les travaux et les avenants ouverts par sa signature.",
-        "ibn": "Avec la clôture, l’installation est en service : projet terminé, installation au service.",
+        "ibn": "Avec la clôture, l’installation est en service et passe au service. Le projet est terminé dès que le planning, les défauts et les tranches sont réglés.",
         "service": "Le client confirme l’intervention. L’entrée apparaît dans l’historique du cas de service.",
         "wartung": "Le client confirme la maintenance. La prochaine est ensuite planifiée."
       },
@@ -7495,11 +7499,11 @@
     },
     "mailtext": {
       "betreff": "Facture {{nummer}} · {{titel}}",
-      "text": "Bonjour\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
+      "text": "{{anrede}}\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}e rappel · facture {{nummer}}",
-      "mahnungText": "Bonjour\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez la section paiement QR en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
+      "mahnungText": "{{anrede}}\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez la section paiement QR en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Rappel de paiement · facture {{nummer}}",
-      "erinnerungText": "Bonjour\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec la section paiement QR en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
+      "erinnerungText": "{{anrede}}\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec la section paiement QR en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Société",
@@ -7692,7 +7696,7 @@
     "mahnlauf": {
       "titel": "Relances du {{datum}}",
       "text": "Chaque lundi, Halora Work prépare les relances. Rien ne part avant la validation par la personne désignée.",
-      "nurFreigeber": "Seule la personne désignée (Chris) peut valider. Tu vois la proposition.",
+      "nurFreigeber": "Validation : uniquement {{namen}}. Vous voyez la proposition.",
       "freigeben": "Valider {{n}}",
       "leer": "Rien à relancer",
       "leerText": "Aucune facture en retard n’a besoin d’un rappel ou d’une relance aujourd’hui.",
@@ -7724,7 +7728,8 @@
       "postPdf": "Pour la poste : le PDF s’ouvre pour l’impression.",
       "vorschau": "Aperçu",
       "alleWaehlen": "Tout choisir",
-      "ueberspringen": "Ignorée"
+      "ueberspringen": "Ignorée",
+      "nurFreigeberAllgemein": "Seule la personne habilitée peut valider. Vous voyez la proposition."
     },
     "projekte": {
       "titel": "État des paiements de mes projets",
@@ -7749,7 +7754,7 @@
     },
     "eingang": {
       "titel": "Factures fournisseurs",
-      "text": "Glisser les factures fournisseurs ici, depuis AbaNinja ou à la main. Les factures déposées sont validées par Erich ou Chris ; avec projet, premier visa par la direction de projet, dès {{betrag}} ou sans commande aussi par la direction. Le paiement se fait dans AbaNinja.",
+      "text": "Glisser les factures fournisseurs ici, depuis AbaNinja ou à la main. Les factures déposées sont validées par les personnes habilitées ; avec projet, premier visa par la direction de projet, dès {{betrag}} ou sans commande aussi par la direction. Le paiement se fait dans AbaNinja.",
       "neu": "Saisir une facture",
       "filter": "Filtrer les factures fournisseurs",
       "filterwert": {
@@ -7812,7 +7817,8 @@
         "freigabe": "Validation",
         "freigeben": "Valider",
         "freigegeben": "Validée par {{wer}} le {{datum}}",
-        "wartetFreigabe": "attend Erich ou Chris"
+        "wartetFreigabe": "en attente de {{namen}}",
+        "wartetFreigabeAllgemein": "en attente de validation"
       },
       "dialog": {
         "titel": "Saisir une facture fournisseur",
@@ -7926,12 +7932,14 @@
     "hinweisMahnlauf": "Relances : {{anzahl}}",
     "halora": {
       "freigebenStellen": "Valider et émettre",
-      "nurFreigebende": "Seuls Chris ou Andy valident les factures Halora.",
+      "nurFreigebende": "Valider et émettre : uniquement {{namen}}. Transmettez la facture pour validation, une notification est envoyée.",
       "nachFreigabe": "Ensuite, le PDF au style Halora est classé et la facture part dans l’AbaNinja de Halora.",
       "freigegeben": "Validée par {{name}} le {{datum}}.",
       "ohneKonto": "AbaNinja n’est pas encore configuré pour Halora. La facture y part dès que l’accès est saisi.",
       "fehler": "Pas encore dans AbaNinja ({{code}}). Halora Work réessaie de lui-même.",
-      "wartet": "Part dans AbaNinja dans l’heure."
+      "wartet": "Part dans AbaNinja dans l’heure.",
+      "nurFreigebendeAllgemein": "Seules les personnes habilitées valident les factures Halora.",
+      "zurFreigabe": "Transmettre pour validation"
     }
   },
   "spesen": {
@@ -12921,6 +12929,11 @@
     }
   },
   "einfach": {
+    "baustelle": {
+      "titel": "Chantier & rapports",
+      "text": "Commencer le rapport, photos, signaler un problème et mise en service.",
+      "knopf": "Vers le chantier"
+    },
     "titel": "Bonjour {{name}}",
     "text": "Temps de travail d’un clic, frais avec photo du justificatif et ton planning.",
     "zeit": {

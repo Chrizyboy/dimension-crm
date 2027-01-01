@@ -7,6 +7,7 @@ import { Skelett } from '@/components/ui/diverses'
 import { formatChf, formatDatum } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useNeuLaden } from '../hooks/useRechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
@@ -75,6 +76,7 @@ export function RechnungSenden({
     // Grussformel wie in den anderen Mails: wer sendet und für welche Firma (Prüfung 1.1.2027).
     absender: ich?.name ?? '',
     firma: r.firma_daten.name,
+    anrede: mailAnrede(ts, r.empfaenger.name),
   }
   return (
     <MailDialog

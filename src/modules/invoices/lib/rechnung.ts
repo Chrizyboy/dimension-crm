@@ -3,14 +3,17 @@ import type { Position, Rechnung } from '../types'
 /**
  * Summen einer Rechnung, genau wie die Datenbank (intern.rechnung_rechnen) sie rechnet: Zeilen auf Rappen
  * gerundet; inkl. MWST wird die MWST herausgerechnet, exkl. MWST draufgeschlagen. So stimmt die Vorschau
- * im Entwurf mit dem gespeicherten Betrag überein.
+ * im Entwurf mit dem gespeicherten Betrag überein. Fehlt die Menge (ältere Zeilen), zählt sie wie dort als 1.
  */
 export function summen(
   positionen: Pick<Position, 'menge' | 'preis_rappen'>[],
   inklMwst: boolean,
   satz: number,
 ): { netto: number; mwst: number; total: number } {
-  const summe = positionen.reduce((s, p) => s + Math.round((p.menge || 0) * (p.preis_rappen || 0)), 0)
+  const summe = positionen.reduce(
+    (s, p) => s + Math.round(((p.menge as number | undefined) ?? 1) * (p.preis_rappen || 0)),
+    0,
+  )
   if (inklMwst) {
     const netto = Math.round(summe / (1 + satz / 100))
     return { netto, mwst: summe - netto, total: summe }
