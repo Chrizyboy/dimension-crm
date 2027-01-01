@@ -13,7 +13,7 @@ insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) val
   ('00000000-0000-0000-0000-0000000390b1', 'sub_andy', 'Andy Sub', '00000000-0000-0000-0000-0000000390a1', 'mitarbeit', '{}'),
   ('00000000-0000-0000-0000-0000000390b2', 'sub_chris', 'Chris Sub', '00000000-0000-0000-0000-0000000390a2', 'mitarbeit', '{}'),
   ('00000000-0000-0000-0000-0000000390b3', 'sub_buha', 'Buha Sub', '00000000-0000-0000-0000-0000000390a3', 'mitarbeit', '{}');
-update public.einstellungen set wert = wert || '{"bewilligen": ["sub_andy"], "bewilligen_vertretung": [], "pruefen": ["sub_chris"],
+update public.einstellungen set wert = wert || '{"mandant": "dimension", "bewilligen": ["sub_andy"], "bewilligen_vertretung": [], "pruefen": ["sub_chris"],
   "pruefen_vertretung": [], "nachweise_zustaendig": ["sub_buha"], "pruefen_ab_rappen": 10000000}' where schluessel = 'ausschreibungen';
 
 create temporary table t (name text primary key, id uuid) on commit drop;

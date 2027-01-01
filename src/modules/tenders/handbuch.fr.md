@@ -1,15 +1,15 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: innendienst, verkauf, geschaeftsleitung, buchhaltung
 ---
 
 # Appels d’offres
 
-Le moniteur trouve les appels d’offres publics, demandes de permis et adjudications autour de Muri et Bulle, les classe en trois voies et les mène jusqu’à l’adjudication ou au courrier. Aucun e-mail ne part automatiquement : Andy approuve, Chris envoie.
+Le moniteur trouve les appels d’offres publics, demandes de permis et adjudications jusqu’à 60 minutes autour de Muri, les classe en trois voies et les mène jusqu’à l’adjudication ou au courrier. Aucun e-mail ne part automatiquement : Andy approuve, Chris envoie.
 
 ## Qui travaille ici {#wer}
 
-- **Service interne** : vérifie les nouveaux résultats, saisit à la main les annonces des cantons AG, LU, FR, VD et NE et tient la liste de contrôle du dépôt.
+- **Service interne** : vérifie les nouveaux résultats, saisit à la main les annonces des cantons AG et LU et tient la liste de contrôle du dépôt.
 - **Andy (direction)** : décide Go ou No-Go et approuve les courriers.
 - **Chris** : contrôle les grands dépôts (quatre yeux) et envoie les courriers approuvés.
 - **Comptabilité** : dépose les attestations comme l’extrait des poursuites, SUVA et AVS.
@@ -33,13 +33,15 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 ### Ouverture et adjudication
 
 1. Dans le bloc **Procès-verbal d’ouverture**, **Saisir** : toutes les offres avec montant, la nôtre marquée « nous ».
-2. **Adjugé** : Halora Work crée le projet. Ou **Refusé** avec le gagnant ; le délai de recours apparaît alors dans les délais.
+2. **Adjugé** : Halora Work crée le projet, chez la personne responsable. Ou **Refusé** avec le gagnant ; le délai de recours apparaît alors dans les délais. Seuls Andy, son remplaçant ou la personne responsable saisissent l’un ou l’autre.
+3. Si le moniteur annonce une adjudication en notre faveur, la tâche « Saisir l’adjudication » est créée ; elle se saisit comme ci-dessus.
 
 ### Écrire à une entreprise (voie Acquisition)
 
 1. Dans la liste, cliquer la ligne (dossier), ajouter le contact, vérifier le brouillon.
 2. Onglet **Approuver** : Andy valide le brouillon.
-3. Onglet **Envoyer** : Chris envoie via la [corbeille de sortie](kapitel:outbox). Un lead « Contacté » est créé avec relance après 5 jours ouvrables.
+3. Onglet **Envoyer** : Chris envoie via la [corbeille de sortie](kapitel:outbox). Un lead « Contacté » est créé chez Andy avec relance après 5 jours ouvrables. Un seul lead par dossier ; les autres personnes contactées (par exemple architecte et maître d’ouvrage) sont rattachées au même lead.
+4. Les demandes de permis d’entreprises (halle, artisanat, industrie) passent par les [grands projets](kapitel:contracting) : ici figure alors « Entreprise : passe par les grands projets », sans courrier.
 
 ### Attestations et références
 
@@ -61,9 +63,12 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 ## Automatique {#automatisch}
 
 - simap est lu à 06:52, 12:00 et 17:00, la feuille officielle à 06:52 (lundi à samedi).
-- La base de données détecte les doublons ; un pouvoir adjudicateur reste bloqué jusqu’à l’adjudication.
+- La base de données détecte les doublons ; un pouvoir adjudicateur reste bloqué jusqu’à l’adjudication, plus après « ne pas participer ».
 - L’onglet **Délais** planifie le contrôle et l’envoi postal à rebours depuis le dépôt.
-- 30 jours avant l’échéance d’une attestation, une tâche « Renouveler l’attestation » est créée.
+- 30 jours avant l’échéance d’une attestation, une tâche « Renouveler l’attestation » est créée, pour une attestation manquante « Attestation manquante ». Seules comptent les attestations de Halora Energie AG.
+- Les rappels de délai (« Dépôt dans 7 jours ») vont à la personne responsable ; après dépôt, adjudication, refus ou « ne pas participer », ils sont clos.
+- Les décisions urgentes vont à Andy ; son remplaçant ne les reçoit que s’il est absent.
+- Les lots électriques globaux vont toujours dans **Observer**, même avec du PV.
 - Chaque annonce est aussi vérifiée par le moniteur des [grands projets](kapitel:contracting).
 
 ## Règles {#regeln}
@@ -89,6 +94,7 @@ Dans l’onglet **Analyse**, avec le taux de succès, les concurrents et les mot
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Tout dans le mandat Halora : résultats, courriers avec signature Halora, attestations de Halora Energie AG, adjudication à Halora. Zone uniquement autour de Muri. Onglets **Liste du jour**, **Approuver**, **Envoyer**, **Délais**, **Attestations & références**, **Évaluation**, **Sources & règles** toujours visibles. Tuile **Oui – en cours**, filtres **Tous les états** et **Toutes les recommandations**. Ma journée affiche « Attestations manquantes » et « Délais dépassés » séparément ; l’onglet **Délais** montre le retard en haut. Un lead par dossier, chez Andy ; les demandes de permis d’entreprises passent par les grands projets.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets. Devant, comme avant, la **liste du jour du moniteur** : tuiles **Ouvert à décider**, **Oui – à approuver**, **Réalisé**, **Nouveau aujourd’hui**, filtres **Ouvert · Oui · Décidé · Tous** et **Faire · Observer · Ne pas faire**, canton et recherche. Un clic ouvre le dossier.
 - 04.11.2026: La fiche n’affiche les champs vides qu’après **+ autres informations** ; les champs remplis restent visibles.
 - 03.11.2026: «Mettre à la corbeille» pour les appels d'offres, les contacts et les attestations, avec confirmation et «Annuler». Restaurer depuis la corbeille (menu en haut à droite).

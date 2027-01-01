@@ -24,7 +24,9 @@ const PUNKTE: Punkt[] = [
   { schluessel: 'senden', reiter: 'senden', ton: 'warnung', nur: 'darf_senden' },
   { schluessel: 'antworten', reiter: 'leitstand', ton: 'info' },
   { schluessel: 'kontakt_fehlt', reiter: 'leitstand', ton: 'kritisch' },
+  { schluessel: 'fristen_ueberfaellig', reiter: 'fristen', ton: 'kritisch' },
   { schluessel: 'fristen', reiter: 'fristen', ton: 'warnung' },
+  { schluessel: 'nachweise_fehlen', reiter: 'nachweise', ton: 'kritisch' },
   { schluessel: 'nachweise_ablauf', reiter: 'nachweise', ton: 'warnung' },
   { schluessel: 'quellen_still', reiter: 'quellen', ton: 'kritisch' },
 ]
