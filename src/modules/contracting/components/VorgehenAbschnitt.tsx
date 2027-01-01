@@ -79,7 +79,10 @@ function GrundbuchZeile({ g }: { g: Grossprojekt }) {
 export function VorgehenAbschnitt({ g }: { g: Grossprojekt }) {
   const { t } = useTranslation()
   const r = g.recherche
+  // Die KI liefert das Verkaufsblatt als JSON: fehlende Listen nie als Absturz, sondern als leer behandeln.
   const v = r?.verkauf
+    ? { ...r.verkauf, argumente: r.verkauf.argumente ?? [], einwaende: r.verkauf.einwaende ?? [] }
+    : null
   const y = g.eignung
   return (
     <div className="flex flex-col gap-3">
@@ -99,7 +102,7 @@ export function VorgehenAbschnitt({ g }: { g: Grossprojekt }) {
             <h4 className="text-muted-foreground text-xs font-semibold">{t('grossprojekte.eignung.vorgehen.wer')}</h4>
             <p className="flex flex-wrap items-center gap-2">
               {v.wer}
-              <Badge>{t(`grossprojekte.eignung.kanal.${v.kanal}`)}</Badge>
+              {v.kanal && <Badge>{t(`grossprojekte.eignung.kanal.${v.kanal}`)}</Badge>}
             </p>
           </div>
           {v.einstieg && (

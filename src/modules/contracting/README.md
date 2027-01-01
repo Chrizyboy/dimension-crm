@@ -1,8 +1,8 @@
 # Modul: Grossprojekte (Contracting-Monitor)
 
-**Zweck:** Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann (grosse Dächer,
-Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen), bewertet sie mit 0 bis 100 Punkten, schätzt
-Grösse, Investition und Contracting-Preis und führt sie bis zum Lead. Alles bleibt im CRM, keine Mail.
+**Zweck:** Magnet für grosse PV-Aufträge (Entscheid 0082): findet Dächer ab 75 kWp mit viel Verbrauch von Firmen, die selbst
+entscheiden und viel Strom brauchen, bewertet sie mit 0 bis 100 Punkten (nur PV), schätzt Grösse, Investition und
+Contracting-Preis und führt sie bis zum Vertrag, getrennt vom Tagesgeschäft. Alles bleibt im CRM, keine Mail.
 
 Wunsch von Chris am 30.10.2026. Entscheid: `docs/entscheidungen/0029-grossprojekte-contracting.md`.
 
@@ -20,8 +20,8 @@ Wunsch von Chris am 30.10.2026. Entscheid: `docs/entscheidungen/0029-grossprojek
    mit schon gebauter PV (Bundesregister, `_shared/pv_register.ts`) fallen heraus (Nachtrag 19.11.2026).
    Die Akte zeigt «Warum und wie» mit Verkaufsblatt der Recherche und Link zum Grundbuch des Kantons.
 4. Starke Treffer meldet die Glocke einmal; die Karte auf «Mein Tag» zeigt die besten.
-5. Andy bewilligt (Lead entsteht), beobachtet (Wiedervorlage) oder verwirft (mit Grund); schnell im Reiter
-   «Zu entscheiden» mit den Tasten J/B/N.
+5. Andy übernimmt (ohne Lead, Entscheid 0082), legt auf später (Wiedervorlage) oder sagt Nein (mit Grund); schnell
+   im Reiter «Diese Woche» mit den Tasten J/B/N. Lead und Kunde entstehen erst mit «An Verkauf übergeben».
 6. Bewilligte bleiben bis zum Vertrag hier (Pipeline, Nachtrag 2.11.2026): Stufen, nächster Schritt, wer entscheidet,
    Verlauf, Rechner, Unterlagen und Stand bei Youdera in der Projekt-Akte (ganze Seite).
 
@@ -30,7 +30,8 @@ Wunsch von Chris am 30.10.2026. Entscheid: `docs/entscheidungen/0029-grossprojek
 - Besitzt: `grossprojekte`, Einstellung `grossprojekte` (mit `suche`), Fortschritt der Dachsuche in
   `intern.gp_suchkacheln`, Vorrat in `intern.gp_suchvorrat` (pro Woche nur die besten), Recherche und Ansprechperson in
   `grossprojekte.recherche`/`ansprechperson`, verantwortlich in `grossprojekte.verantwortlich_id`, Verlauf in `aktivitaeten.grossprojekt_id`.
-- Schreibt über Datenbank-Funktionen in: `verkaufschancen` und `kontakte` (`lead_anlegen`), `benachrichtigungen`.
+- Schreibt über Datenbank-Funktionen in: `verkaufschancen` und `kontakte` (`lead_anlegen`, nur über
+  `grossprojekt_an_verkauf`), `benachrichtigungen` (gebündelt).
 - Liest: `standorte`, `plz_verzeichnis`, `ausschreibungen` (Verknüpfung zum Dossier).
 
 ## Abhängigkeiten

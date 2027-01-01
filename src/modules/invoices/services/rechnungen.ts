@@ -139,6 +139,39 @@ export async function ladeTrancheMeilenstein(id: string): Promise<Meilenstein | 
   return (data as Meilenstein | null) ?? null
 }
 
+/** Halora: Freigabe und letzter Fehler der Übergabe an AbaNinja (nicht in der Liste, nur in der Akte). */
+export async function ladeHaloraStand(id: string): Promise<{
+  freigegeben_am: string | null
+  freigegeben_name: string | null
+  fehler: string | null
+}> {
+  const { data, error } = await db()
+    .from('rechnungen')
+    .select('freigegeben_am, abaninja_fehler, person:personen!rechnungen_freigegeben_von_fkey(name)')
+    .eq('id', id)
+    .single()
+  if (error) throw error
+  return {
+    freigegeben_am: data.freigegeben_am,
+    freigegeben_name: data.person?.name ?? null,
+    fehler: data.abaninja_fehler,
+  }
+}
+
+/** Offene Mängel des Projekts (Hinweis beim Stellen der Schlussrechnung). */
+export async function ladeOffeneMaengel(projektId: string): Promise<number> {
+  const { data, error } = await db().rpc('projekt_maengel_offen', { p_projekt: projektId })
+  if (error) throw error
+  return data
+}
+
+/** Darf ich im aktiven Mandat Kundenrechnungen freigeben (Halora: nur Chris oder Andy)? */
+export async function darfFreigeben(): Promise<boolean> {
+  const { data, error } = await db().rpc('rechnung_darf_freigeben')
+  if (error) throw error
+  return data
+}
+
 /** Gestellte Rechnung als Entwurf an AbaNinja. */
 export const anAbaninja = (id: string) => abaninja.rechnungUebergeben(id)
 

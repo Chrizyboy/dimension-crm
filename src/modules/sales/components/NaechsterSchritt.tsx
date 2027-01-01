@@ -1,7 +1,6 @@
 import { AlarmClock } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
-import { useEinVorgang } from '@/hooks/useGrossprojektVorgang'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { useJetzt } from '../hooks/useJetzt'
@@ -25,7 +24,6 @@ export function NaechsterSchritt({
   const e = useVerkaufEinstellung().data ?? VERKAUF_STANDARD
   const personen = useAussendienst()
   const jetzt = useJetzt()
-  const einVorgang = useEinVorgang()
 
   const datum = (iso: string | null) => (iso ? formatDatum(iso) : '–')
   let text: string
@@ -34,8 +32,8 @@ export function NaechsterSchritt({
 
   switch (g.stand) {
     case 'lead_neu': {
-      if (einVorgang && g.quelle === 'grossprojekt') {
-        // Eigener Fund (Entscheid 0073): ein Vorgang, geführt im Grossprojekt, darum hier keine Uhr.
+      if (g.quelle === 'grossprojekt') {
+        // Aus einem Grossprojekt übergeben (Entscheid 0073/0082): geführt im Grossprojekt, darum hier keine Uhr.
         text = t('verkauf.naechster.imGrossprojekt')
       } else if (g.erstkontaktAm || g.uebernommen || !g.eingangZeit) {
         text = t('verkauf.naechster.anrufen')

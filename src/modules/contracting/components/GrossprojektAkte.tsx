@@ -7,13 +7,12 @@ import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { formatDatum } from '@/lib/format'
-import { hatRecht } from '@/lib/rechte'
 import { zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
-import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
-import { useGrossprojekte, useNeuLaden, useRegeln } from '../hooks/useGrossprojekte'
+import { useDarfUebernehmen, useGrossprojekte, useNeuLaden } from '../hooks/useGrossprojekte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { adresse, kartenLink, STAND_TON } from '../lib/anzeige'
 import { anreichern, entscheiden } from '../services/grossprojekte'
 import type { Grossprojekt } from '../types'
@@ -31,7 +30,7 @@ const istLink = (s: string) => /^https?:\/\//i.test(s)
 /**
  * Akte eines Grossprojekts als Seitenpanel: warum es passt (Punkte), grobe Schätzung, Gebäude, Bauherrschaft und
  * Verlauf, dazu die Recherche (Eigentümer, Ansprechperson, nächste Schritte) und wer bei uns verantwortlich ist.
- * Unten der Entscheid: Verwerfen, Beobachten oder Bewilligen (legt den Lead an; nur Andy und Vertretung).
+ * Unten der Entscheid: Nein, Später oder Übernehmen (nimmt es in Arbeit, ohne Lead; nur Andy und Vertretung).
  */
 export function GrossprojektAkte({
   id,
@@ -44,15 +43,12 @@ export function GrossprojektAkte({
 }) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
-  const ich = useAnmeldung((z) => z.ich)
-  const regeln = useRegeln().data
   const { laeuft, aus } = useAktion()
   const neuLaden = useNeuLaden()
   const [holt, setHolt] = useState(false)
   const g = useGrossprojekte().data?.find((x) => x.id === id)
-  const darfBewilligen =
-    hatRecht(ich, 'admin') ||
-    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
+  const darfBewilligen = useDarfUebernehmen()
+  const ich = useAnmeldung((z) => z.ich?.id)
 
   // Gebäudedaten jetzt holen. Ist der Dienst des Bundes nicht erreichbar, holt der Zeitplan sie später.
   async function holen(projekt: string) {
@@ -67,9 +63,9 @@ export function GrossprojektAkte({
     }
   }
 
-  // Nach dem Bewilligen bleibt das Grossprojekt hier: Die Seite wechselt zur Projekt-Akte (Pipeline bis zum Vertrag).
+  // Nach dem Übernehmen bleibt das Grossprojekt hier (ohne Lead): Die Seite wechselt zur Projekt-Akte.
   async function bewilligen(x: Grossprojekt) {
-    await aus(() => entscheiden(x.id, 'bewilligen'), { de: 'In der Pipeline', fr: 'Dans le pipeline' })
+    await aus(() => entscheiden(x.id, 'bewilligen'), { de: 'Übernommen: in Arbeit', fr: 'Repris : en cours' })
   }
 
   const fuss = (x: Grossprojekt) => {
@@ -81,7 +77,10 @@ export function GrossprojektAkte({
         </a>
       ) : null
     }
+    // Nein, Später und «Wieder prüfen» wie «Übernehmen»: Andy, seine Vertretung oder die verantwortliche Person.
+    const darfNein = darfBewilligen || (!!x.verantwortlich_id && x.verantwortlich_id === ich)
     if (x.stand === 'verworfen') {
+      if (!darfNein) return null
       return (
         <Button variant="secondary" laedt={laeuft} onClick={() => void aus(() => entscheiden(x.id, 'zurueck'))}>
           <RotateCcw />
@@ -91,16 +90,18 @@ export function GrossprojektAkte({
     }
     return (
       <>
-        <Button
-          variant="ghost"
-          onClick={() => {
-            onAktion('verwerfen')
-          }}
-        >
-          <X />
-          {t('grossprojekte.entscheid.verwerfen')}
-        </Button>
-        {x.stand === 'pruefen' && (
+        {darfNein && (
+          <Button
+            variant="ghost"
+            onClick={() => {
+              onAktion('verwerfen')
+            }}
+          >
+            <X />
+            {t('grossprojekte.entscheid.verwerfen')}
+          </Button>
+        )}
+        {darfNein && x.stand === 'pruefen' && (
           <Button
             variant="secondary"
             onClick={() => {
@@ -155,14 +156,17 @@ export function GrossprojektAkte({
                   {t('grossprojekte.akte.bis', { datum: formatDatum(g.wiedervorlage_am) })}
                 </span>
               )}
-              <InPapierkorbKnopf
-                tabelle="grossprojekte"
-                id={g.id}
-                name={[g.nummer, g.titel].filter(Boolean).join(' ')}
-                onFertig={onSchliessen}
-                size="sm"
-                className="ml-auto"
-              />
+              {/* Wegräumen ist wie Nein: nur wer entscheidet. */}
+              {(darfBewilligen || (!!g.verantwortlich_id && g.verantwortlich_id === ich)) && (
+                <InPapierkorbKnopf
+                  tabelle="grossprojekte"
+                  id={g.id}
+                  name={[g.nummer, g.titel].filter(Boolean).join(' ')}
+                  onFertig={onSchliessen}
+                  size="sm"
+                  className="ml-auto"
+                />
+              )}
             </div>
             {g.grund && <p className="text-muted-foreground pb-2 text-sm">{g.grund}</p>}
             <VerantwortlichWahl g={g} />

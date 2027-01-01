@@ -1804,7 +1804,7 @@
       "wiedervorlage": "Wieder vorlegen am {{datum}}.",
       "aus": "Abgeschlossen: {{grund}}",
       "gewonnen": "Gewonnen. Weiter geht es im Projekt.",
-      "imGrossprojekt": "Kein Anruf von hier aus nötig: Der nächste Schritt steht im Grossprojekt."
+      "imGrossprojekt": "Aus einem Grossprojekt: Termin oder Offerte hier erfassen, Verlauf und Unterlagen stehen im Grossprojekt."
     },
     "dach": {
       "titel": "Dach und Gebäude",
@@ -3595,12 +3595,14 @@
     "grossprojekt_titel_fehlt": "Bitte einen Titel eingeben.",
     "grossprojekt_quelle_fehlt": "Bitte die Quelle angeben (Link oder Fundort).",
     "grossprojekt_weg": "Dieses Grossprojekt gibt es nicht mehr.",
-    "grossprojekt_nicht_bewilligen": "Bewilligen darf nur Andy oder seine Vertretung.",
-    "grossprojekt_bauherr_fehlt": "Für den Lead braucht es die Bauherrschaft. Bitte unter «Angaben ändern» eintragen.",
+    "grossprojekt_nicht_bewilligen": "Das dürfen nur Andy, seine Vertretung oder die verantwortliche Person.",
+    "grossprojekt_nur_andy": "Übernehmen dürfen nur Andy oder seine Vertretung.",
+    "grossprojekt_bauherr_fehlt": "Für Kunde und Lead braucht es die Firma (Eigentümer). Bitte unter «Angaben ändern» eintragen.",
     "grossprojekt_grund_fehlt": "Bitte einen Grund angeben.",
-    "grossprojekt_schon_lead": "Daraus ist schon ein Lead entstanden. Bitte dort weiterarbeiten.",
+    "grossprojekt_schon_lead": "Dieses Grossprojekt ist schon beim Verkauf. Bitte im Lead weiterarbeiten.",
     "grossprojekt_entscheid_unbekannt": "Diesen Entscheid gibt es nicht.",
     "grossprojekt_nur_ablauf": "Stand und Entscheid ändern nur die Knöpfe unten in der Akte.",
+    "grossprojekt_person_fehlt": "Bitte eine aktive Person wählen.",
     "posteingang_kein_recht": "Dafür fehlt dir das Recht (nur Administration).",
     "posteingang_nicht_gefunden": "Diese Mail gibt es nicht mehr oder du darfst sie nicht sehen.",
     "posteingang_person_fehlt": "Bitte eine aktive Person wählen.",
@@ -3685,7 +3687,7 @@
     "kurs_datum_fehlt": "Für «angemeldet» braucht es ein Datum.",
     "team_gueltigkeit": "Gültigkeit 1 bis 600 Monate.",
     "team_text_fehlt": "Bitte Bezeichnung Deutsch und Französisch eingeben.",
-    "grossprojekt_nicht_bewilligt": "Erst nach dem Ja (Bewilligen) gibt es Stufen.",
+    "grossprojekt_nicht_bewilligt": "Erst nach «Übernehmen» geht das.",
     "grossprojekt_stufe_unbekannt": "Diese Stufe gibt es nicht.",
     "grossprojekt_ungueltig": "Die Angaben sind ungültig.",
     "grossprojekt_text_fehlt": "Bitte einen Text eingeben.",
@@ -3859,7 +3861,8 @@
     "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
     "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
     "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern.",
-    "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will."
+    "offerte_variante_waehlen": "Diese Offerte hat mehrere Varianten. Bitte zuerst die Variante wählen, die der Kunde will.",
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
   },
   "ausgang": {
     "knopf": {
@@ -3920,7 +3923,7 @@
       "service_bestaetigung": "Service: Eingangsbestätigung",
       "rechnung": "Rechnung",
       "anzahlung": "Anzahlungsrechnung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "spesen": "Spesen",
       "subunternehmer": "Subunternehmer",
@@ -4222,7 +4225,8 @@
       "elcom": "Die ElCom-Daten (LINDAS) sind gerade nicht erreichbar.",
       "elcom_leer": "Die ElCom hat für dieses Jahr noch keine Daten veröffentlicht.",
       "geo_admin": "geo.admin.ch antwortet gerade nicht.",
-      "video_nur_metricool": "Videos gehen nur über Metricool."
+      "video_nur_metricool": "Videos gehen nur über Metricool.",
+      "abaninja_mandat_fehlt": "AbaNinja ist für dieses Mandat noch nicht eingerichtet."
     }
   },
   "verbindungen": {
@@ -5483,7 +5487,12 @@
       },
       "eingabe": "Was ist noch offen? Wo genau?",
       "frist": "Frist",
-      "erfassen": "Erfassen"
+      "erfassen": "Erfassen",
+      "quelle": {
+        "abnahme": "Vorbehalt Abnahme {{nummer}}",
+        "portal": "vom Kunden im Portal, Fall {{nummer}}",
+        "service": "Service-Fall {{nummer}}"
+      }
     },
     "beteiligte": {
       "titel": "Beteiligte",
@@ -7282,7 +7291,7 @@
     "mahnstufeKurz": "{{stufe}}. Mahnung",
     "art": {
       "anzahlung": "Anzahlung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "service": "Service",
       "wartung": "Wartung",
@@ -7509,7 +7518,8 @@
       "stundensatzHinweis": "Für Service-Rechnungen aus dem Rapport.",
       "abaninjaMail": "Beleg-Adresse AbaNinja (DeepBox)",
       "abaninjaMailHinweis": "Freigegebene Lieferantenrechnungen gehen als PDF an diese Adresse. Leer = es wird nichts verschickt.",
-      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben."
+      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben.",
+      "abaninjaMailHalora": "Beleg-Adresse AbaNinja Halora (DeepBox)"
     },
     "pdf": {
       "titel": "Rechnung {{nummer}}",
@@ -7536,8 +7546,8 @@
       "mahntext3": "Letzte Mahnung: Die Rechnung {{nummer}} vom {{datum}} ist weiterhin offen. Ohne Zahlung bis zur Frist leiten wir weitere Schritte ein.",
       "referenz": "Ihre Referenz",
       "art": {
-        "anzahlung": "Akontorechnung",
-        "teilzahlung": "Teilrechnung",
+        "anzahlung": "Anzahlungsrechnung",
+        "teilzahlung": "Zwischenrechnung",
         "schluss": "Schlussrechnung",
         "frei": "Rechnung"
       },
@@ -7899,12 +7909,22 @@
       "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
       "allesGut": "Betrag und Angaben sind vollständig.",
       "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
-      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart.",
+      "offeneMaengel": "Im Projekt sind noch {{anzahl}} Mängel offen."
     },
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
-    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}",
+    "halora": {
+      "freigebenStellen": "Freigeben und stellen",
+      "nurFreigebende": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+      "nachFreigabe": "Danach wird das PDF im Halora-Stil abgelegt und die Rechnung geht an das AbaNinja von Halora.",
+      "freigegeben": "Freigegeben von {{name}} am {{datum}}.",
+      "ohneKonto": "AbaNinja für Halora ist noch nicht eingerichtet. Die Rechnung geht hinüber, sobald der Zugang eingetragen ist.",
+      "fehler": "Noch nicht in AbaNinja ({{code}}). Halora Work versucht es von selbst wieder.",
+      "wartet": "Geht in der nächsten Stunde an AbaNinja."
+    }
   },
   "spesen": {
     "titel": "Spesen",
@@ -9833,7 +9853,8 @@
       "lead_bewertung": "Lead-Bewertung",
       "briefing": "Tagesbriefing",
       "automation": "Automationen",
-      "auftragsbestaetigung": "Auftragsbestätigung lesen"
+      "auftragsbestaetigung": "Auftragsbestätigung lesen",
+      "grossprojekt_recherche": "Grossprojekte: Eigentümer recherchieren"
     },
     "assistent": {
       "titel": "Mit KI schreiben",
@@ -11487,7 +11508,7 @@
   },
   "grossprojekte": {
     "titel": "Grossprojekte",
-    "beschreibung": "Grosse Dächer, bei denen sich Contracting lohnen kann.",
+    "beschreibung": "Grosse PV-Dächer von Firmen, die selbst entscheiden und viel Strom brauchen. Getrennt vom Tagesgeschäft.",
     "erfassen": "Grossprojekt erfassen",
     "punkte": "{{n}} Punkte",
     "fahrzeit": "{{min}} Min.",
@@ -11501,20 +11522,20 @@
       "beides": "PV und Wärme"
     },
     "reiter": {
-      "pruefen": "Zu entscheiden",
-      "beobachten": "Beobachten",
-      "bewilligt": "Bewilligt",
+      "pruefen": "Diese Woche",
+      "beobachten": "Später",
+      "bewilligt": "Übernommen",
       "alle": "Alle",
       "annahmen": "Annahmen",
-      "pipeline": "Pipeline"
+      "pipeline": "In Arbeit"
     },
     "leer": {
       "pruefen": "Nichts zu prüfen",
-      "beobachten": "Nichts in Beobachtung",
-      "bewilligt": "Noch nichts bewilligt",
+      "beobachten": "Nichts für später",
+      "bewilligt": "Noch nichts übernommen",
       "alle": "Noch keine Grossprojekte",
       "annahmen": "Keine Annahmen",
-      "text": "Der Monitor prüft jede Meldung von simap und dem Amtsblatt. Hinweise aus Gesprächen erfasst du oben rechts."
+      "text": "Die Dachsuche und das Amtsblatt liefern grosse PV-Dächer von Betrieben. Hinweise aus Gesprächen erfasst du oben rechts."
     },
     "spalte": {
       "punkte": "Punkte",
@@ -11526,9 +11547,9 @@
     },
     "stand": {
       "pruefen": "Prüfen",
-      "beobachten": "Beobachten",
-      "bewilligt": "Bewilligt",
-      "verworfen": "Verworfen"
+      "beobachten": "Später",
+      "bewilligt": "Übernommen",
+      "verworfen": "Nein"
     },
     "art": {
       "pv": "PV",
@@ -11541,15 +11562,21 @@
       "fahrzeit": "Zu weit",
       "zu_klein": "Zu klein",
       "pv_vorhanden": "Schon PV",
-      "kein_weg": "Kein Weg"
+      "kein_weg": "Kein Weg",
+      "oeffentlich": "Öffentlich",
+      "nur_waerme": "Nur Wärme",
+      "wenig_verbrauch": "Wenig Verbrauch"
     },
     "ausschlussText": {
       "geschuetzt": "Geschütztes Gebäude: Solaranlage und Heizungsersatz sind schwierig. Darum 0 Punkte.",
       "efh": "Einfamilienhaus: für Contracting zu klein. Darum 0 Punkte.",
-      "fahrzeit": "Mehr als 60 Minuten von Muri und Bulle entfernt. Darum 0 Punkte.",
-      "zu_klein": "Dach unter 200 m² und keine grosse Heizung. Darum 0 Punkte.",
+      "fahrzeit": "Zu weit von Muri und Bulle entfernt für diese Grösse (sehr grosse Anlagen dürfen weiter weg sein). Darum 0 Punkte.",
+      "zu_klein": "Unter 75 kWp (rund 450 m² geeignetes Dach): kein Grossauftrag. Darum 0 Punkte.",
+      "wenig_verbrauch": "Zu wenig Stromverbrauch im Gebäude: Der Strom vom Dach würde kaum selbst gebraucht. Darum 0 Punkte.",
       "pv_vorhanden": "Auf dem Dach steht schon eine grosse PV-Anlage (Bundesregister). Darum 0 Punkte.",
-      "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte."
+      "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte.",
+      "oeffentlich": "Gemeinde oder Kanton vergeben über eine Ausschreibung: Das läuft im Bereich «Ausschreibungen». Darum 0 Punkte.",
+      "nur_waerme": "Nur eine Heizung, kein grosses Dach bekannt. Grossprojekte zählen nur PV. Darum 0 Punkte."
     },
     "teil": {
       "dach": "Dach",
@@ -11559,7 +11586,12 @@
       "bauherr": "Bauherrschaft",
       "fahrzeit": "Fahrzeit",
       "wohnungen": "Wohnungen (ZEV)",
-      "youdera": "Youdera-Prüfung"
+      "youdera": "Youdera-Prüfung",
+      "groesse": "Grösse",
+      "eigenverbrauch": "Eigenverbrauch",
+      "entscheid": "Wer entscheidet",
+      "anlass": "Warum jetzt",
+      "naehe": "Nähe"
     },
     "bauherrArt": {
       "gemeinde": "Gemeinde",
@@ -11646,11 +11678,14 @@
       "entschieden": "Entschieden",
       "bearbeiten": "Angaben ändern",
       "zumLead": "Zum Lead",
-      "bewilligtAndy": "Bewilligen darf Andy (Vertretung Chris).",
+      "bewilligtAndy": "Übernehmen, Später und Nein entscheidet Andy (Vertretung Chris). Es entsteht noch kein Lead.",
       "keineSchaetzung": "Noch keine Schätzung: Es fehlen Dachfläche oder Heizung.",
       "wenigDaten": "Es fehlen noch Angaben. Mit Adresse holt Halora Work Dach und Heizung beim Bund.",
       "geholt": "Gebäudedaten geholt: {{text}}",
-      "spaeter": "Der Bund ist gerade nicht erreichbar. Halora Work holt die Gebäudedaten innert einer Stunde."
+      "spaeter": "Der Bund ist gerade nicht erreichbar. Halora Work holt die Gebäudedaten innert einer Stunde.",
+      "anVerkauf": "An Verkauf übergeben",
+      "anVerkaufTitel": "«{{name}}» an den Verkauf übergeben?",
+      "anVerkaufHinweis": "Legt Kunde und Lead an (hat die Firma für dieses Gebäude schon einen offenen Lead, wird er verknüpft). Erst dann sieht das Tagesgeschäft dieses Grossprojekt."
     },
     "schaetzung": {
       "pv": "Photovoltaik",
@@ -11663,14 +11698,14 @@
       "hinweis": "Grobe Schätzung aus Dachfläche und Annahmen (Reiter «Annahmen»), keine Offerte."
     },
     "entscheid": {
-      "bewilligen": "Bewilligen",
-      "beobachten": "Beobachten",
-      "verwerfen": "Verwerfen",
+      "bewilligen": "Übernehmen",
+      "beobachten": "Später",
+      "verwerfen": "Nein",
       "zurueck": "Wieder prüfen",
-      "verwerfenTitel": "Grossprojekt verwerfen",
+      "verwerfenTitel": "Nein zu diesem Grossprojekt",
       "verwerfenText": "Warum passt es nicht? Der Grund hilft, den Monitor zu verbessern.",
-      "beobachtenTitel": "Grossprojekt beobachten",
-      "beobachtenText": "Am Datum kommt es wieder in «Prüfen», zum Beispiel nach der Baubewilligung.",
+      "beobachtenTitel": "Grossprojekt später anschauen",
+      "beobachtenText": "Am Datum kommt es wieder in «Diese Woche», zum Beispiel nach der Baubewilligung.",
       "bisDatum": "Wieder prüfen am",
       "grund": "Grund"
     },
@@ -11712,15 +11747,17 @@
       "laufzeit_waerme_jahre": "Laufzeit Wärme (Jahre)",
       "nurAdmin": "Ändern darf nur die Administration.",
       "punkteTitel": "So entstehen die Punkte (0 bis 100)",
-      "punkteText": "Jeder Treffer bekommt Punkte aus sieben Bausteinen. Ab 70 Punkten sehr gut, ab 50 gut.",
+      "punkteText": "Nur PV zählt. Jeder Treffer bekommt Punkte aus fünf Bausteinen, dazu die Youdera-Prüfung. Ab 70 Punkten sehr gut, ab 50 gut.",
       "teil": {
-        "dach": "Dach: ab 500 m² geeigneter Fläche, volle 30 Punkte ab 1'500 m² (sonnendach.ch)",
-        "nutzung": "Eigenverbrauch: Industrie, Kühlung, Spital 20, Gewerbe 18, Heim 16, Schule und Überbauung 14",
-        "heizung": "Heizung: Öl 20, Gas 16, Elektro 14; halb so viel, wenn sie jünger als 15 Jahre oder kleiner als 50 kW ist",
-        "bauherr": "Bauherrschaft: Firma 15, Landwirtschaft und Gemeinde 13, Kanton 12, Kirche und Genossenschaft 10, unbekannt 7, Privat, Pensionskasse und Immobilienfirma 5 (vermieten meist)",
-        "fahrzeit": "Fahrzeit: bis 30 Min. 10, bis 45 Min. 7, bis 60 Min. 4",
-        "wohnungen": "Wohnungen für einen Zusammenschluss zum Eigenverbrauch (ZEV): ab 6 Wohnungen 3, ab 20 Wohnungen 5",
-        "youdera": "Youdera-Prüfung: Ampel grün +10, gelb 0, rot −15; belegtes Dach oder kein Weg: ausgeschlossen"
+        "youdera": "Youdera-Prüfung: Ampel grün +10, gelb 0, rot −15; belegtes Dach oder kein Weg: ausgeschlossen",
+        "groesse": "Grösse des ganzen geeigneten Dachs in kWp: ab {{min}} kWp {{ab}} Punkte, volle {{max}} ab {{voll}} kWp; darunter kein Grossprojekt",
+        "eigenverbrauch": "Eigenverbrauch: {{liste}}",
+        "entscheid": "Wer entscheidet: {{liste}}",
+        "anlass": "Warum jetzt: {{liste}}",
+        "naehe": "Nähe: {{liste}}; über 60 Min. nur ab {{weit}} kWp (bis {{max}} Min.)",
+        "aus": "Nicht aufgenommen: Gemeinde und Kanton (laufen über Ausschreibungen), geschützt, Einfamilienhaus, Dach schon mit PV, nur Heizung. Von Hand Erfasstes und Website-Anfragen fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur weniger Punkte.",
+        "naeheStufe": "bis {{bis}} Min. {{punkte}}",
+        "verbrauch": "Viel Verbrauch ist Pflicht: unter {{kwh}} kWh Strom im Jahr kein Grossprojekt. Der Verbrauch kommt aus der Rechnung (Website-Rechner) oder ist aus Fläche und Nutzung geschätzt; das steht am Fund."
       },
       "staffel": "Preis pro kWp",
       "staffelBis": "bis {{bis}} kWp: CHF {{chf}}",
@@ -11744,7 +11781,8 @@
       "alle_other": "{{count}} zu prüfen",
       "nichts": "Kein Grossprojekt wartet auf einen Entscheid.",
       "faellig": "Heute fällig",
-      "entscheiden": "Zum Entscheiden"
+      "entscheiden": "Zum Entscheiden",
+      "zurListe": "Zu den Grossprojekten"
     },
     "suche": {
       "titel": "Dachsuche",
@@ -11791,7 +11829,7 @@
     },
     "gebiet": {
       "titel": "Suchgebiet und Grössen",
-      "text": "Standard sind alle Regionen von dimension-solaire.ch. Ein Gebiet ist eine PLZ als Mitte mit Radius. Es gibt keine harte Schwelle: Was die Mindestgrösse erreicht, kommt in den Vorrat, und die Punkte (Dach, Verbrauch, Heizung, Eigentümer) bestimmen, welche pro Woche in die Liste kommen.",
+      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 450 m² geeigneter Fläche (rund 75 kWp), und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
       "pro_woche": "Neue pro Woche",
       "ab_punkte": "In den Vorrat ab Punkten",
       "min_dach_m2": "Dach mindestens (m²)",
@@ -11844,21 +11882,33 @@
     "auswahl": {
       "eigentuemer": "Eigentümer",
       "unbekannt": "noch unbekannt",
-      "ja": "Ja, angehen",
+      "ja": "Übernehmen",
       "nein": "Nein …",
-      "tasteJa": "Ja, angehen (in die Pipeline)",
-      "tasteB": "Beobachten",
+      "tasteJa": "Übernehmen (in Arbeit, ohne Lead)",
+      "tasteB": "Später",
       "tasteN": "Nein mit Grund",
       "tasten": "Tasten:",
-      "leer": "Die nächsten Treffer kommen am Montag aus der Dachsuche, Treffer aus Ausschreibungen sofort.",
+      "leer": "Die nächsten PV-Dächer kommen am Montag aus der Dachsuche, grosse Bauvorhaben aus dem Amtsblatt sofort.",
       "woche": "Diese Woche",
       "anzahl": {
-        "bewilligt": "Ja",
-        "beobachten": "Beobachten",
+        "bewilligt": "Übernommen",
+        "beobachten": "Später",
         "verworfen": "Nein",
         "offen": "Noch offen"
       },
-      "vorrat": "Vorrat: {{n}} Treffer warten. Diese Woche {{woche}} von {{max}} freigegeben."
+      "vorrat": "Vorrat: {{n}} Treffer warten. Diese Woche {{woche}} von {{max}} freigegeben.",
+      "spaeter": "Später",
+      "auftrag": "Auftrag ca. CHF {{chf}}",
+      "warum": "Warum es sich lohnt",
+      "entscheidet": "Entscheidet",
+      "anrufen": "Anrufen",
+      "rechercheLaeuft": "Eigentümer oder Ansprechperson fehlt noch: Die Recherche sucht weiter, du kannst es auch von Hand eintragen.",
+      "inArbeit": "In Arbeit",
+      "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp",
+      "kwpDach": "{{kwp}} kWp Dach",
+      "kwpAnlage": "{{kwp}} kWp Anlage · Dach {{dach}} kWp",
+      "verbrauchGeschaetzt": "Verbrauch ca. {{kwh}} kWh/Jahr (geschätzt)",
+      "verbrauchRechnung": "Verbrauch {{kwh}} kWh/Jahr (laut Rechnung)"
     },
     "projekt": {
       "verlorenTitel": "Grossprojekt verloren",
@@ -12059,7 +12109,7 @@
       "seite": {
         "kunde": "Kunde",
         "youdera": "Youdera",
-        "wir": "Dimension"
+        "wir": "Wir"
       },
       "kanal": {
         "telefon": "Telefon",
@@ -12152,6 +12202,18 @@
       "rechner": "Rechner",
       "eignung": "auf den Verbrauch ausgelegt",
       "schaetzung": "Schätzung vom Dach"
+    },
+    "grund": {
+      "groesse": "{{wert}} kWp Dach",
+      "eigenverbrauch": "Viel Strom am Tag: {{wert}}",
+      "entscheid": "Entscheidet: {{wert}}",
+      "anlass": "{{wert}}",
+      "naehe": "{{wert}} Min. entfernt"
+    },
+    "anlass": {
+      "neubau": "Neubau oder Umbau gemeldet",
+      "heizungsersatz": "Heizungsersatz geplant",
+      "fossil": "Öl- oder Gasheizung: Wärmepumpe kommt"
     }
   },
   "team": {

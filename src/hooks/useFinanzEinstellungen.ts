@@ -45,6 +45,8 @@ export interface FinanzEinstellungen {
     visum_gl_ab_rappen?: number
     /** Beleg-Adresse (DeepBox) von AbaNinja: freigegebene hochgeladene Rechnungen gehen als PDF dorthin; leer = nichts. */
     abaninja_mail?: string | null
+    /** Je Mandat (Halora, 1.1.2027): eigene Beleg-Adresse und Freigebende; Halora nimmt nie die von Dimension. */
+    mandate?: Record<string, { abaninja_mail?: string | null; pruefer_ids?: string[] }>
   }
   /** Aufwandkonten aus AbaNinja, für Fixkosten und Spesen (gleiche Nummern wie in der Buchhaltung). */
   kontenplan?: Konto[]
