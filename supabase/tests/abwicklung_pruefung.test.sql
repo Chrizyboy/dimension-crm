@@ -6,7 +6,7 @@
 -- Beträge mit Apostroph im Verlauf.
 -- Ausführen: npm run db:test
 begin;
-select plan(36);
+select plan(40);
 set local timezone = 'Europe/Zurich';
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000ab0a1', 'ab-gl@test.local');
@@ -120,6 +120,8 @@ select throws_ok(format('insert into public.rechnung_zahlungen (rechnung_id, bet
   'P0001', 'finanzen.zahlung_negativ', 'negative Zahlung wird abgewiesen');
 select throws_ok(format('insert into public.rechnung_zahlungen (rechnung_id, betrag_rappen, datum) values (%L, 10000, current_date + 30)', (select id from t_r where name = 'anz')),
   'P0001', 'finanzen.zahlung_zukunft', 'Zahlung in der Zukunft wird abgewiesen');
+select throws_ok(format('insert into public.rechnung_zahlungen (rechnung_id, betrag_rappen, datum) values (%L, 10000, date ''2020-01-01'')', (select id from t_r where name = 'anz')),
+  'P0001', 'finanzen.zahlung_zu_alt', 'Zahlung Jahre vor der Rechnung wird abgewiesen');
 insert into public.rechnung_zahlungen (id, rechnung_id, betrag_rappen, datum)
   values ('00000000-0000-0000-0000-0000000ab021', (select id from t_r where name = 'anz'), 100000, current_date);
 select is((select status from public.rechnungen where id = (select id from t_r where name = 'anz')), 'teilbezahlt', 'gültige Zahlung verbucht');
@@ -170,6 +172,19 @@ select is((select count(*)::int from pg_proc p join pg_namespace n on n.oid = p.
             where n.nspname in ('public', 'intern') and p.prosrc ~ '9G9|G99|99G|9D0|0D0'), 0,
   'keine Zahlenformate mit G/D in Funktionen');
 select is(intern.spesen_chf(3382400), 'CHF 33''824.00', 'Spesen-Beträge mit Apostroph');
+
+-- Fahrplan-Schritt mit Datum 1900 oder in der Zukunft, Wartungsvertrag ab 1990 (Prüfung 1.1.2027, Runde 4).
+select throws_ok(format('select public.projekt_schritt_setzen(%L, %L, %L)', '00000000-0000-0000-0000-0000000ab0e2',
+  (select schluessel from public.projekt_fahrplan where projekt_id = '00000000-0000-0000-0000-0000000ab0e2' and not automatisch
+    order by schluessel limit 1), '{"stand": "erledigt", "datum": "1900-01-01"}'),
+  'P0001', 'projekt.datum_ungueltig', 'Fahrplan nimmt «erledigt am 01.01.1900» nicht an');
+select throws_ok(format('select public.projekt_schritt_setzen(%L, %L, %L)', '00000000-0000-0000-0000-0000000ab0e2',
+  (select schluessel from public.projekt_fahrplan where projekt_id = '00000000-0000-0000-0000-0000000ab0e2' and not automatisch
+    order by schluessel limit 1), jsonb_build_object('stand', 'erledigt', 'datum', current_date + 5)),
+  'P0001', 'projekt.datum_ungueltig', 'Fahrplan nimmt kein Datum in der Zukunft an');
+select throws_ok($$ insert into public.wartungsvertraege (kontakt_id, start_am, status)
+  values ('00000000-0000-0000-0000-0000000ab0c1', date '1990-01-01', 'aktiv') $$,
+  'P0001', 'wartung.beginn_ungueltig', 'Wartungsvertrag ab 1990 wird abgewiesen');
 
 select * from finish();
 rollback;

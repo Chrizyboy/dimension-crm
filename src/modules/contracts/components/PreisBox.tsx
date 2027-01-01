@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
-import { mitMwst, useMwst } from '@/hooks/useMwst'
+import { mitMwst, mwstBetrag, useMwst } from '@/hooks/useMwst'
 import { formatChf } from '@/lib/format'
 import { rabattProzent } from '../lib/tarif'
 
@@ -56,8 +56,15 @@ export function PreisBox({
         <dl className="flex flex-col gap-1 border-t pt-2 text-sm">
           <div className="text-muted-foreground flex justify-between">
             <dt>{t('wartung.preis.mwst', { satz })}</dt>
-            <dd className="zahlen">CHF {formatChf(inkl - preisRappen)}</dd>
+            <dd className="zahlen">CHF {formatChf(mwstBetrag(preisRappen, satz))}</dd>
           </div>
+          {/* MWST genau, das Total auf 5 Rappen: die Differenz als eigene Zeile (Prüfung 1.1.2027: 28.25 statt 28.27). */}
+          {inkl - preisRappen !== mwstBetrag(preisRappen, satz) && (
+            <div className="text-muted-foreground flex justify-between">
+              <dt>{t('wartung.preis.rundung')}</dt>
+              <dd className="zahlen">CHF {formatChf(inkl - preisRappen - mwstBetrag(preisRappen, satz))}</dd>
+            </div>
+          )}
           <div className="flex justify-between font-semibold">
             <dt>{t('wartung.preis.inkl')}</dt>
             <dd className="zahlen">CHF {formatChf(inkl)}</dd>

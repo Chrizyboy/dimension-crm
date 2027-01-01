@@ -3774,7 +3774,11 @@
     "projekt_rueckgaengig_spaeter": "Seit diesem Bau-Schritt wurde am Projekt weitergearbeitet (Schritte, Einsätze oder Anlage). Rückgängig würde das überschreiben: bitte im Zeitplan oder Fahrplan von Hand korrigieren.",
     "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück.",
     "baustelle_montage_offen": "Die Inbetriebnahme kommt nach der Montage: zuerst «Montage ist fertig» melden.",
-    "baustelle_messwert_ungueltig": "Ein Messwert im IBN-Protokoll ist keine Zahl grösser null."
+    "baustelle_messwert_ungueltig": "Ein Messwert im IBN-Protokoll ist keine Zahl grösser null.",
+    "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
+    "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
+    "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
   },
   "ausgang": {
     "knopf": {
@@ -5876,7 +5880,8 @@
       "inkl": "Pro Jahr inkl. MWST",
       "hinweisTarif": "Vorschlag aus dem Tarif der Website. Ein tieferer Preis gilt als Rabatt und steht auf der Rechnung als eigene Zeile.",
       "hinweisAnfrage": "Über 100 kWp gibt es keinen Tarif: bitte den offerierten Preis eingeben.",
-      "abweichung": "{{prozent}} % Rabatt"
+      "abweichung": "{{prozent}} % Rabatt",
+      "rundung": "Rundung"
     },
     "bedingungen": {
       "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Dimension Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
@@ -7324,7 +7329,8 @@
       },
       "mehr": "Weitere Aktionen",
       "zahlungName": "Zahlung {{betrag}} vom {{datum}}",
-      "ueberzahlt": "Überzahlt: {{betrag}} mehr bezahlt als verrechnet."
+      "ueberzahlt": "Überzahlt: {{betrag}} mehr bezahlt als verrechnet.",
+      "zuerstSpeichern": "Zuerst die geänderten Positionen speichern."
     },
     "pos": {
       "text": "Text",
@@ -7344,7 +7350,8 @@
       "erfassen": "Zahlung erfassen",
       "positiv": "Bitte einen Betrag über 0 eingeben. Falsche Zahlungen in der Liste entfernen.",
       "zukunft": "Das Datum liegt in der Zukunft.",
-      "zuViel": "Das ist {{mehr}} mehr als offen. Trotzdem so erfassen (Überzahlung, bleibt in der Akte sichtbar)."
+      "zuViel": "Das ist {{mehr}} mehr als offen. Trotzdem so erfassen (Überzahlung, bleibt in der Akte sichtbar).",
+      "zuAlt": "Über ein Jahr vor der Rechnung, bitte prüfen."
     },
     "mahnen": {
       "titel": "{{stufe}}. Mahnung zu {{nummer}}",
@@ -7372,11 +7379,11 @@
     },
     "mailtext": {
       "betreff": "Rechnung {{nummer}} · {{titel}}",
-      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse",
+      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}. Mahnung · Rechnung {{nummer}}",
-      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den Einzahlungsschein finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse",
+      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den QR-Zahlteil finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Zahlungserinnerung · Rechnung {{nummer}}",
-      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit Einzahlungsschein finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse"
+      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit QR-Zahlteil finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Firma",
@@ -7796,7 +7803,9 @@
       "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
     },
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
-    "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen»."
+    "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
   },
   "spesen": {
     "titel": "Spesen",

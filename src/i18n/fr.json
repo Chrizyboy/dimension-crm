@@ -3774,7 +3774,11 @@
     "projekt_rueckgaengig_spaeter": "Le projet a évolué depuis cette étape de chantier (étapes, interventions ou installation). Annuler l’écraserait : merci de corriger à la main dans le planning ou la feuille de route.",
     "papierkorb_zahlung_storniert": "La facture est annulée : le paiement n’y revient plus.",
     "baustelle_montage_offen": "La mise en service vient après le montage : annoncer d’abord « Montage terminé ».",
-    "baustelle_messwert_ungueltig": "Une valeur mesurée du protocole MES n’est pas un nombre supérieur à zéro."
+    "baustelle_messwert_ungueltig": "Une valeur mesurée du protocole MES n’est pas un nombre supérieur à zéro.",
+    "finanzen_mahnfrist_laeuft": "Le délai du dernier rappel ou de la dernière relance court encore.",
+    "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
+    "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
+    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur."
   },
   "ausgang": {
     "knopf": {
@@ -5876,7 +5880,8 @@
       "inkl": "Par an TVA incl.",
       "hinweisTarif": "Proposition selon le tarif du site. Un prix plus bas compte comme rabais et figure sur la facture comme ligne séparée.",
       "hinweisAnfrage": "Au-delà de 100 kWc, il n’y a pas de tarif : veuillez saisir le prix offert.",
-      "abweichung": "{{prozent}} % de rabais"
+      "abweichung": "{{prozent}} % de rabais",
+      "rundung": "Arrondi"
     },
     "bedingungen": {
       "kurz": "Ensuite, le contrat se renouvelle de {{verl}} an, résiliation {{monate}} mois avant l’échéance. Facture annuelle à l’avance, payable à {{tage}} jours. Dimension Work la prépare {{vorlauf}} jours avant comme brouillon."
@@ -7324,7 +7329,8 @@
       },
       "mehr": "Autres actions",
       "zahlungName": "Paiement {{betrag}} du {{datum}}",
-      "ueberzahlt": "Trop-perçu : {{betrag}} payé de plus que facturé."
+      "ueberzahlt": "Trop-perçu : {{betrag}} payé de plus que facturé.",
+      "zuerstSpeichern": "Enregistrer d’abord les positions modifiées."
     },
     "pos": {
       "text": "Texte",
@@ -7344,7 +7350,8 @@
       "erfassen": "Saisir le paiement",
       "positiv": "Merci de saisir un montant supérieur à 0. Supprimer les paiements erronés dans la liste.",
       "zukunft": "La date est dans le futur.",
-      "zuViel": "C’est {{mehr}} de plus que le montant ouvert. Enregistrer quand même (trop-perçu, reste visible dans le dossier)."
+      "zuViel": "C’est {{mehr}} de plus que le montant ouvert. Enregistrer quand même (trop-perçu, reste visible dans le dossier).",
+      "zuAlt": "Plus d’un an avant la facture, merci de vérifier."
     },
     "mahnen": {
       "titel": "{{stufe}}e rappel pour {{nummer}}",
@@ -7372,11 +7379,11 @@
     },
     "mailtext": {
       "betreff": "Facture {{nummer}} · {{titel}}",
-      "text": "Bonjour\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations",
+      "text": "Bonjour\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}e rappel · facture {{nummer}}",
-      "mahnungText": "Bonjour\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez le bulletin de versement en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations",
+      "mahnungText": "Bonjour\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez la section paiement QR en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Rappel de paiement · facture {{nummer}}",
-      "erinnerungText": "Bonjour\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec le bulletin de versement en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations"
+      "erinnerungText": "Bonjour\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec la section paiement QR en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Société",
@@ -7796,7 +7803,9 @@
       "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client."
     },
     "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
-    "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer »."
+    "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer ».",
+    "hinweisVerrechnen": "À facturer : {{anzahl}}",
+    "hinweisMahnlauf": "Relances : {{anzahl}}"
   },
   "spesen": {
     "titel": "Frais",
@@ -8357,9 +8366,9 @@
       "tiefster": "Point le plus bas ({{wochen}} semaines)",
       "unterReserve": "sous la réserve",
       "kunden": "Les clients nous doivent",
-      "ueberfaellig": "dont échu {{betrag}}",
+      "ueberfaellig": "dont en retard {{betrag}}",
       "lieferanten": "Nous devons aux fournisseurs",
-      "faellig7": "échu dans 7 jours {{betrag}}",
+      "faellig7": "à payer dans les 7 jours {{betrag}}",
       "mwst": "TVA {{periode}}",
       "mwstLeer": "TVA",
       "grafikHinweis": "Solde à la fin de chaque semaine ; la ligne est la réserve.",

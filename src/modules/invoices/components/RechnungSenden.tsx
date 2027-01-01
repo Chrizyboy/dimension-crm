@@ -7,6 +7,7 @@ import { Skelett } from '@/components/ui/diverses'
 import { formatChf, formatDatum } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useNeuLaden } from '../hooks/useRechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import { rechnungPdfAblegen } from '@/services/rechnungsdaten'
@@ -31,6 +32,7 @@ export function RechnungSenden({
 }) {
   const { t, i18n } = useTranslation()
   const neuLaden = useNeuLaden()
+  const ich = useAnmeldung((z) => z.ich)
   const ts = i18n.getFixedT(r.sprache)
   const [geoeffnet] = useState(() => Date.now())
   const ablage = useQuery({
@@ -70,6 +72,9 @@ export function RechnungSenden({
     faellig: r.faellig_am ? formatDatum(r.faellig_am) : '',
     frist: r.mahnfrist ? formatDatum(r.mahnfrist) : '',
     stufe: mahnstufe,
+    // Grussformel wie in den anderen Mails: wer sendet und für welche Firma (Prüfung 1.1.2027).
+    absender: ich?.name ?? '',
+    firma: r.firma_daten.name,
   }
   return (
     <MailDialog

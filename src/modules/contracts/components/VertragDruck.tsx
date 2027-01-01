@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { createPortal } from 'react-dom'
-import { mitMwst, useMwst } from '@/hooks/useMwst'
+import { mitMwst, mwstBetrag, useMwst } from '@/hooks/useMwst'
 import { formatChf, formatDatum } from '@/lib/format'
 import { mindestBis, findePaket } from '../lib/tarif'
 import type { Katalog, Vertrag } from '../types'
@@ -106,7 +106,9 @@ export function VertragDruck({ vertrag: v, katalog }: { vertrag: Vertrag; katalo
             {tarif != null && tarif > netto && betrag(t('wartung.druck.tarif'), tarif)}
             {tarif != null && tarif > netto && betrag(t('wartung.druck.rabatt'), netto - tarif)}
             {betrag(t('wartung.druck.proJahrExkl'), netto)}
-            {betrag(t('wartung.druck.mwst', { satz }), mitMwst(netto, satz) - netto)}
+            {betrag(t('wartung.druck.mwst', { satz }), mwstBetrag(netto, satz))}
+            {mitMwst(netto, satz) - netto !== mwstBetrag(netto, satz) &&
+              betrag(t('wartung.preis.rundung'), mitMwst(netto, satz) - netto - mwstBetrag(netto, satz))}
             {betrag(t('wartung.druck.inkl'), mitMwst(netto, satz), true)}
           </tbody>
         </table>

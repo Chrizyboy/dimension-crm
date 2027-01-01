@@ -15,6 +15,9 @@
 -- 11. IBN: Pflichtpunkte je Ablauf, gültige Messwerte, erst nach der Montage.
 -- 12. Stellen vor dem Meilenstein nur nach ausdrücklicher Bestätigung (App), Meilenstein lesbar.
 -- 13. Bautermin und Einsätze kennen die Feiertage des Standorts.
+-- 14. Nächste Mahnstufe erst nach Ablauf der Frist.
+-- 15. Fahrplan-Schritte ohne Datum in der Zukunft oder lange vor dem Projekt.
+-- 16. Wartungsvertrag beginnt höchstens ein Jahr zurück; Zahlung nicht über ein Jahr vor der Rechnung.
 
 -- 1. Bautermin ---------------------------------------------------------------------------------------------
 create or replace function public.projekt_bau_planen(p_id uuid, p jsonb default '{}')
@@ -275,7 +278,7 @@ $function$
 ;
 
 -- 3. Zahlungen von Hand ------------------------------------------------------------------------------------
-/** Prüft eine Zahlung von Hand: Betrag positiv, Datum nicht in der Zukunft (AbaNinja bringt eigene Korrekturen). */
+/** Prüft eine Zahlung von Hand: Betrag positiv, Datum nicht in der Zukunft und nicht über ein Jahr vor der Rechnung. */
 create or replace function intern.zahlung_pruefen() returns trigger
 language plpgsql set search_path = '' as $$
 begin
@@ -284,6 +287,10 @@ begin
     if new.betrag_rappen <= 0 then raise exception using errcode = 'P0001', message = 'finanzen.zahlung_negativ'; end if;
     if new.datum > (now() at time zone 'Europe/Zurich')::date then
       raise exception using errcode = 'P0001', message = 'finanzen.zahlung_zukunft';
+    end if;
+    -- Nicht Jahre vor der Rechnung (Prüfung 1.1.2027: «Eingang 01.01.2020» auf einer Rechnung von 2027).
+    if new.datum < (select r.datum - 366 from public.rechnungen r where r.id = new.rechnung_id) then
+      raise exception using errcode = 'P0001', message = 'finanzen.zahlung_zu_alt';
     end if;
   end if;
   return new;
@@ -1516,5 +1523,114 @@ language sql stable security invoker set search_path = '' as $$
 $$;
 revoke execute on function public.projekt_feiertage(uuid, date, date) from public, anon;
 grant execute on function public.projekt_feiertage(uuid, date, date) to authenticated;
+
+-- 14. Mahnen von Hand: nächste Stufe erst nach Ablauf der Frist -----------------------------------------------------
+-- Prüfung 1.1.2027: Rechnung, Erinnerung und 1. Mahnung liessen sich am selben Tag schicken. Die App prüft dasselbe
+-- (lib/rechnung.ts mahnbar) auch für den Weg per Mail.
+create or replace function public.rechnung_mahnen(p_id uuid) returns int
+language plpgsql security invoker set search_path = '' as $$
+declare
+  r public.rechnungen;
+  v_heute date := (now() at time zone 'Europe/Zurich')::date;
+  v_tage int := coalesce((intern.fin_cfg() ->> 'mahnfrist_tage')::int, 10);
+  v_frist date;
+begin
+  if not public.mahnung_darf_freigeben() then
+    raise exception using errcode = 'P0001', message = 'finanzen.mahnung_nur_freigeber';
+  end if;
+  select * into r from public.rechnungen where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if r.status not in ('gestellt', 'teilbezahlt') or r.faellig_am >= v_heute then
+    raise exception using errcode = 'P0001', message = 'finanzen.nicht_ueberfaellig';
+  end if;
+  if r.mahnstufe = 0 and r.erinnert_am is null then
+    update public.rechnungen set erinnert_am = v_heute where id = p_id;
+    perform intern.rechnung_ereignis(p_id, 'system', 'Zahlungserinnerung per Post');
+    return 0;
+  end if;
+  if r.mahnstufe >= 3 then raise exception using errcode = 'P0001', message = 'finanzen.mahnstufe_max'; end if;
+  if (r.mahnstufe = 0 and r.erinnert_am + v_tage >= v_heute) or (r.mahnstufe > 0 and r.mahnfrist >= v_heute) then
+    raise exception using errcode = 'P0001', message = 'finanzen.mahnfrist_laeuft';
+  end if;
+  v_frist := v_heute + v_tage;
+  update public.rechnungen set mahnstufe = r.mahnstufe + 1, gemahnt_am = v_heute, mahnfrist = v_frist where id = p_id;
+  if r.zahlungsplan_id is not null then
+    update public.zahlungsplan set mahnstufe = r.mahnstufe + 1, mahnfrist = v_frist where id = r.zahlungsplan_id;
+  end if;
+  perform intern.rechnung_ereignis(p_id, 'system', (r.mahnstufe + 1)::text || '. Mahnung per Post');
+  return r.mahnstufe + 1;
+end
+$$;
+
+-- 15. Fahrplan: Datum eines Schritts plausibel ---------------------------------------------------------------------
+create or replace function public.projekt_schritt_setzen(p_projekt uuid, p_schluessel text, p jsonb)
+returns void
+language plpgsql security invoker set search_path = '' as $$
+declare
+  f public.projekt_fahrplan;
+  v_stand text := nullif(p ->> 'stand', '');
+  v_datum date := nullif(p ->> 'datum', '')::date;
+begin
+  select * into f from public.projekt_fahrplan where projekt_id = p_projekt and schluessel = p_schluessel;
+  if not found then raise exception using errcode = 'P0001', message = 'projekt.schritt_unbekannt'; end if;
+  if v_stand is not null and f.automatisch then
+    raise exception using errcode = 'P0001', message = 'projekt.schritt_automatisch';
+  end if;
+  if v_stand is not null and v_stand not in ('offen', 'teilweise', 'erledigt', 'nicht_noetig') then
+    raise exception using errcode = 'P0001', message = 'projekt.stand_ungueltig';
+  end if;
+  -- Datum nicht in der Zukunft und nicht lange vor dem Projekt (Prüfung 1.1.2027: «erledigt am 01.01.1900» stand so
+  -- im Kundenportal). Übernommene Projekte (alt_id) dürfen ältere Daten haben, aber nicht vor 2000.
+  if v_datum is not null and (
+       v_datum > (now() at time zone 'Europe/Zurich')::date
+       or v_datum < date '2000-01-01'
+       or v_datum < (select (p.erstellt_am at time zone 'Europe/Zurich')::date - 365 from public.projekte p
+                      where p.id = p_projekt and p.alt_id is null)) then
+    raise exception using errcode = 'P0001', message = 'projekt.datum_ungueltig';
+  end if;
+  v_stand := coalesce(v_stand, f.gespeichert, f.stand);
+
+  insert into public.projekt_schritte as ps (projekt_id, ablauf_schritt_id, schluessel, stand, frist, notiz, eingereicht_am, erledigt_am)
+  values (p_projekt, f.ablauf_schritt_id, p_schluessel, v_stand,
+          case when p ? 'frist' then nullif(p ->> 'frist', '')::date else f.eigene_frist end,
+          case when p ? 'notiz' then nullif(trim(p ->> 'notiz'), '') else f.notiz end,
+          case when v_stand = 'teilweise' then coalesce(v_datum, current_date) end,
+          case when v_stand = 'erledigt' then coalesce(v_datum, current_date) end)
+  on conflict (projekt_id, schluessel) do update set
+    stand = excluded.stand,
+    frist = excluded.frist,
+    notiz = excluded.notiz,
+    geloescht_am = null,
+    eingereicht_am = case when excluded.stand = 'teilweise' then coalesce(v_datum, ps.eingereicht_am, current_date)
+                          when excluded.stand = 'offen' then null else ps.eingereicht_am end,
+    erledigt_am = case when excluded.stand = 'erledigt' then coalesce(v_datum, case when ps.stand = 'erledigt' then ps.erledigt_am end, current_date) end;
+
+  if p_schluessel = 'material' and p ? 'stand' then
+    update public.projekte set material_status = case v_stand when 'erledigt' then 'lager' when 'teilweise' then 'bestellt' end
+     where id = p_projekt;
+  end if;
+end
+$$;
+
+-- 16. Wartungsvertrag: Beginn plausibel ----------------------------------------------------------------------------
+-- Prüfung 1.1.2027: Beginn 01.01.1990 ergab «Nächste Wartung 1992» und eine Jahresrechnung rückwirkend. Ein neuer
+-- Vertrag beginnt höchstens ein Jahr zurück; übernommene (alt_id) dürfen älter sein, aber nicht vor 2000.
+/** Prüft den Vertragsbeginn eines Wartungsvertrags (neu: höchstens ein Jahr zurück, zwei Jahre voraus). */
+create or replace function intern.wartung_beginn_pruefen() returns trigger
+language plpgsql set search_path = '' as $$
+declare
+  v_heute date := (now() at time zone 'Europe/Zurich')::date;
+begin
+  if new.start_am is null or (tg_op = 'UPDATE' and new.start_am is not distinct from old.start_am) then return new; end if;
+  if new.start_am < date '2000-01-01' or new.start_am > v_heute + 730
+     or (new.alt_id is null and new.start_am < v_heute - 365) then
+    raise exception using errcode = 'P0001', message = 'wartung.beginn_ungueltig';
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists zz_beginn on public.wartungsvertraege;
+create trigger zz_beginn before insert or update of start_am on public.wartungsvertraege
+  for each row execute function intern.wartung_beginn_pruefen();
 
 select intern.mandatslogik_einrichten();

@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/schalter'
 import { formatChf, parseChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
-import { heuteZuerich } from '../lib/rechnung'
+import { heuteZuerich, plusTage } from '../lib/rechnung'
 import { zahlungErfassen } from '../services/rechnungen'
 import type { Rechnung } from '../types'
 
@@ -28,9 +28,11 @@ export function ZahlungDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
   const gueltig = rappen !== null && rappen > 0
   const zuViel = gueltig && rappen > Math.max(r.offen_rappen, 0)
   const zukunft = datum > heute
+  // Wie die Datenbank: nicht über ein Jahr vor der Rechnung (vertipptes Jahr).
+  const zuAlt = Boolean(r.datum && datum && datum < plusTage(r.datum, -366))
 
   async function los() {
-    if (!gueltig || zukunft || (zuViel && !mehrOk)) return
+    if (!gueltig || zukunft || zuAlt || (zuViel && !mehrOk)) return
     const ok = await aus(
       () => zahlungErfassen({ rechnung_id: r.id, betrag_rappen: rappen, datum, notiz: notiz.trim() || null }),
       { de: 'Zahlung erfasst', fr: 'Paiement enregistré' },
@@ -56,7 +58,7 @@ export function ZahlungDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
             <Button
               onClick={() => void los()}
               laedt={laeuft}
-              disabled={!gueltig || !datum || zukunft || (zuViel && !mehrOk)}
+              disabled={!gueltig || !datum || zukunft || zuAlt || (zuViel && !mehrOk)}
             >
               {t('rechnungen.zahlung.erfassen')}
             </Button>
@@ -83,7 +85,11 @@ export function ZahlungDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
             id="zahlung-datum"
             label={t('rechnungen.zahlung.datum')}
             pflicht
-            {...(zukunft ? { fehler: t('rechnungen.zahlung.zukunft') } : {})}
+            {...(zukunft
+              ? { fehler: t('rechnungen.zahlung.zukunft') }
+              : zuAlt
+                ? { fehler: t('rechnungen.zahlung.zuAlt') }
+                : {})}
           >
             <Input
               id="zahlung-datum"

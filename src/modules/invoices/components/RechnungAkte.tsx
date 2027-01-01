@@ -72,6 +72,8 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
   const darfMahnen = useDarfMahnen().data === true
   const [fenster, setFenster] = useState<Fenster>(null)
   const [pdfLaeuft, setPdfLaeuft] = useState(false)
+  // Ungespeicherte Positionen: «Stellen» stellte sonst still den alten Betrag (Prüfung 1.1.2027).
+  const [ungespeichert, setUngespeichert] = useState(false)
   const r = daten.data
   const zu = () => {
     setFenster(null)
@@ -112,7 +114,8 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
       {r.status === 'entwurf' && (
         <Button
           laedt={laeuft}
-          disabled={r.positionen.length === 0 || r.total_rappen === 0}
+          disabled={r.positionen.length === 0 || r.total_rappen === 0 || ungespeichert}
+          title={ungespeichert ? t('rechnungen.akte.zuerstSpeichern') : undefined}
           onClick={() => {
             setFenster('stellen')
           }}
@@ -170,7 +173,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
           </MenueInhalt>
         </Menue>
       )}
-      {gestellt && darfMahnen && mahnbar(r, heuteZuerich()) && (
+      {gestellt && darfMahnen && mahnbar(r, heuteZuerich(), einstellungen.mahnfrist_tage) && (
         <Button
           variant="secondary"
           onClick={() => {
@@ -323,7 +326,11 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
               titel={t('rechnungen.akte.positionen')}
               zusatz={formatChf(r.total_rappen, { mitWaehrung: true })}
             >
-              <PositionenEditor key={`${JSON.stringify(r.positionen)}${String(r.inkl_mwst)}`} rechnung={r} />
+              <PositionenEditor
+                key={`${JSON.stringify(r.positionen)}${String(r.inkl_mwst)}`}
+                rechnung={r}
+                onGeaendert={setUngespeichert}
+              />
             </AkteAbschnitt>
             {r.status !== 'entwurf' && (
               <AkteAbschnitt
