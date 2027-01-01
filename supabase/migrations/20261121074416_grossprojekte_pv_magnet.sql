@@ -76,7 +76,9 @@ begin
   end if;
   -- Wer entscheidet: eine Firma auf eigenem Dach entscheidet in Wochen, eine Verwaltung in Jahren.
   -- Ein Hof gehört fast immer dem Bauern, der ihn bewirtschaftet (die Dachsuche kennt die Bauherrschaft nicht).
-  g.bauherr_art := coalesce(g.bauherr_art, case when g.nutzung = 'landwirtschaft' then 'landwirtschaft' end);
+  if coalesce(g.bauherr_art, 'unbekannt') = 'unbekannt' and g.nutzung = 'landwirtschaft' then
+    g.bauherr_art := 'landwirtschaft';
+  end if;
   n := coalesce((m -> 'entscheid' ->> coalesce(g.bauherr_art, 'unbekannt'))::numeric, 0);
   d := d || jsonb_build_object('was', 'entscheid', 'punkte', n, 'wert', coalesce(g.bauherr_art, 'unbekannt'));
   punkte := punkte + n;
@@ -217,16 +219,15 @@ $$;
 -- ---------- 3. Mandat: Treffer des Zeitplans ins Mandat ihres Standorts ----------
 
 /**
- * Ohne angemeldete Person (Zeitplan, Dachsuche) gehört ein neues Grossprojekt dem Mandat seines Standorts; ein Treffer
- * aus einer Ausschreibung bleibt im Mandat der Ausschreibung.
+ * Ohne angemeldete Person (Zeitplan, Dachsuche, Amtsblatt) gehört ein neues Grossprojekt dem Mandat seines Standorts.
+ * Das Mandat einer Ausschreibung hilft nicht: der Zeitplan legt sie ohne Person an, also immer bei Dimension.
  */
 create or replace function intern.gp_mandat_vorgeben() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
   if coalesce(new.mandant, '') = '' and intern.mandant() is null then
-    new.mandant := (select a.mandant from public.ausschreibungen a where a.id = new.ausschreibung_id);
-    new.mandant := coalesce(new.mandant, nullif(intern.gp_cfg() -> 'mandat_je_standort' ->> coalesce(public.standort_fuer_plz(
-      nullif(substring(coalesce(new.plz, '') from '\d{4}'), '')), ''), ''));
+    new.mandant := nullif(intern.gp_cfg() -> 'mandat_je_standort' ->> coalesce(public.standort_fuer_plz(
+      nullif(substring(coalesce(new.plz, '') from '\d{4}'), '')), ''), '');
     if new.mandant is not null and not exists (select 1 from public.mandanten x where x.schluessel = new.mandant) then
       new.mandant := null;
     end if;
@@ -242,7 +243,7 @@ create trigger a0_gp_mandat before insert on public.grossprojekte
 -- ---------- 4. Übernehmen ohne Lead; «An Verkauf übergeben» legt ihn bewusst an ----------
 
 /**
- * Ein übernommenes Grossprojekt zurücknehmen (Nein oder wieder prüfen) darf nur, wer übernehmen darf, oder die
+ * Ein übernommenes Grossprojekt zurücknehmen (Nein, Später, wieder prüfen) darf nur, wer übernehmen darf, oder die
  * verantwortliche Person, und nur solange kein Lead daraus entstanden ist. Offene Aufgaben dazu sind dann überholt.
  */
 create or replace function intern.gp_uebernommen_pruefen(g public.grossprojekte) returns void
@@ -293,8 +294,9 @@ begin
     perform intern.gp_vermerk(g.id, 'Übernommen: in Arbeit', jsonb_build_object('lead', v_lead));
     return v_lead;
   elsif p_entscheid = 'beobachten' then
+    perform intern.gp_uebernommen_pruefen(g);
     update public.grossprojekte set stand = 'beobachten', wiedervorlage_am = v_datum, grund = v_grund,
-           entschieden_von = intern.meine_person_id(), entschieden_am = now() where id = g.id;
+           stufe = null, naechster_schritt = null, naechster_schritt_am = null, entschieden_von = intern.meine_person_id(), entschieden_am = now() where id = g.id;
     perform intern.gp_vermerk(g.id, 'Später bis ' || to_char(v_datum, 'DD.MM.YYYY') || coalesce(': ' || v_grund, ''));
   elsif p_entscheid = 'verwerfen' then
     if v_grund is null then raise exception using errcode = 'P0001', message = 'grossprojekt.grund_fehlt'; end if;
@@ -323,6 +325,7 @@ language plpgsql security definer set search_path = '' as $$
 declare
   g public.grossprojekte;
   v_lead uuid;
+  v_kontakt uuid;
   s jsonb;
   p jsonb;
 begin
@@ -341,8 +344,16 @@ begin
   end if;
   s := g.schaetzung;
   p := coalesce(g.ansprechperson, '{}');
+  -- Ist die Firma schon Kontakt (frühere Anfrage, Adressbuch), kein Doppel in der Kundenliste.
+  select k.id into v_kontakt from public.kontakte k
+   where k.mandant = g.mandant and k.geloescht_am is null
+     and (intern.gp_norm_name(k.firma) = intern.gp_norm_name(g.bauherr)
+          or (nullif(p ->> 'email', '') is not null and lower(k.email) = lower(p ->> 'email')))
+   order by (intern.gp_norm_name(k.firma) = intern.gp_norm_name(g.bauherr)) desc nulls last, k.erstellt_am
+   limit 1;
   perform set_config('app.mandant', g.mandant, true);
   v_lead := public.lead_anlegen(jsonb_build_object(
+    'kontakt_id', v_kontakt,
     'kontakt', jsonb_build_object('art', case when g.bauherr_art = 'privat' then 'person' else 'firma' end,
                                   'firma', case when g.bauherr_art = 'privat' then null else g.bauherr end,
                                   'nachname', case when g.bauherr_art = 'privat' then g.bauherr end,
@@ -367,6 +378,30 @@ $$;
 revoke execute on function public.grossprojekt_an_verkauf(uuid) from public, anon;
 grant execute on function public.grossprojekt_an_verkauf(uuid) to authenticated;
 
+/**
+ * Verantwortliche Person wechseln: Ist das Grossprojekt schon beim Verkauf und der Lead noch nicht weiter als «neu»,
+ * wandert er mit. So liegt ein Geschäft nie bei zwei Personen (Chris 1.1.2027: «ein Lead kann nicht bei mehreren
+ * Leuten sein»).
+ */
+create or replace function public.grossprojekt_verantwortlich_setzen(p_id uuid, p_person uuid) returns void
+language plpgsql security invoker set search_path = '' as $$
+declare
+  v_lead uuid;
+begin
+  if not intern.hat_recht('basis') then raise exception using errcode = '42501', message = 'grossprojekt.kein_recht'; end if;
+  update public.grossprojekte set verantwortlich_id = p_person where id = p_id and geloescht_am is null
+  returning verkaufschance_id into v_lead;
+  if not found then raise exception using errcode = 'P0001', message = 'grossprojekt.weg'; end if;
+  if v_lead is not null and p_person is not null then
+    update public.verkaufschancen set tour_person_id = p_person
+     where id = v_lead and quelle = 'grossprojekt' and stufe = 'neu' and geloescht_am is null;
+  end if;
+  perform intern.gp_vermerk(p_id, 'Verantwortlich: ' || coalesce((select name from public.personen where id = p_person), '–'));
+end
+$$;
+revoke execute on function public.grossprojekt_verantwortlich_setzen(uuid, uuid) from public, anon;
+grant execute on function public.grossprojekt_verantwortlich_setzen(uuid, uuid) to authenticated;
+
 -- ---------- 5. Glocke gebündelt ----------
 
 /**
@@ -384,6 +419,7 @@ declare
   n_gemeldet int := 0;
   n_faellig int := 0;
   r record;
+  v_aus text;
   gl jsonb := '[]';
 begin
   perform set_config('gp.ablauf', 'ja', true);
@@ -397,18 +433,21 @@ begin
   -- Wiedervorlage: zurück zum Prüfen und der Person melden, die «Später» gewählt hat (mit ihrem Grund).
   for g in select * from public.grossprojekte where stand = 'beobachten' and wiedervorlage_am <= current_date
              and geloescht_am is null loop
-    update public.grossprojekte set stand = 'pruefen', wiedervorlage_am = null, gemeldet_am = now() where id = g.id;
+    update public.grossprojekte set stand = 'pruefen', wiedervorlage_am = null, gemeldet_am = now() where id = g.id
+    returning ausschluss into v_aus;
     perform intern.gp_vermerk(g.id, 'Wiedervorlage: wieder zum Prüfen');
+    n_wieder := n_wieder + 1;
+    -- Inzwischen ausgeschlossen (zu klein, Gemeinde …): still zurück, ohne Glocke.
+    continue when v_aus is not null;
     select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'wieder', 'mandant', g.mandant, 'id', g.id,
              'de', coalesce(g.bauherr, g.titel) || coalesce(' (' || g.grund || ')', ''),
              'fr', coalesce(g.bauherr, g.titel) || coalesce(' (' || g.grund || ')', ''))), '[]')
       into gl from (select distinct y from unnest(case when coalesce(g.entschieden_von, g.verantwortlich_id) is not null
-                      then array[g.entschieden_von, g.verantwortlich_id] else empfaenger end) y where y is not null) d(x);
-    n_wieder := n_wieder + 1;
+                      then array[coalesce(g.entschieden_von, g.verantwortlich_id)] else empfaenger end) y where y is not null) d(x);
   end loop;
 
   for g in select * from public.grossprojekte where stand = 'pruefen' and gemeldet_am is null and ausschluss is null
-             and punkte >= coalesce((c ->> 'melden_ab')::int, 50) and geloescht_am is null order by punkte desc loop
+             and punkte >= coalesce((c ->> 'melden_ab')::int, 55) and geloescht_am is null order by punkte desc loop
     select gl || coalesce(jsonb_agg(jsonb_build_object('person', x, 'art', 'neu', 'mandant', g.mandant, 'id', g.id,
              'de', coalesce(g.bauherr, g.titel), 'fr', coalesce(g.bauherr, g.titel))), '[]')
       into gl from (select distinct y from unnest(empfaenger || g.verantwortlich_id) y where y is not null) d(x);

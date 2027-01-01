@@ -34,9 +34,9 @@ Deno.serve(async (req) => {
         p: { ...p.lead, mandant: 'halora' },
       },
     )
-    // Gehört die Anfrage zu einem Grossprojekt in Arbeit ohne Lead, entsteht keiner: sie steht im Grossprojekt.
+    // Ohne Lead (z. B. dieselbe Anfrage nochmals): nichts nachschlagen.
     if (!r.verkaufschance_id) {
-      return antwort(200, { ok: true, lead: false, grossprojekt: true, ergebnis: r.ergebnis })
+      return antwort(200, { ok: true, lead: false, grossprojekt: Boolean(r.grossprojekt_id), ergebnis: r.ergebnis })
     }
     const [lead] = await dienst.lies<{ nummer: string }[]>(
       `verkaufschancen?id=eq.${encodeURIComponent(r.verkaufschance_id)}&select=nummer`,

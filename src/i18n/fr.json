@@ -9655,7 +9655,8 @@
       "lead_bewertung": "Évaluation du lead",
       "briefing": "Briefing du jour",
       "automation": "Automatisations",
-      "auftragsbestaetigung": "Lire une confirmation de commande"
+      "auftragsbestaetigung": "Lire une confirmation de commande",
+      "grossprojekt_recherche": "Grands projets : rechercher le propriétaire"
     },
     "assistent": {
       "titel": "Rédiger avec l’IA",
@@ -11544,12 +11545,12 @@
       "punkteText": "Seul le PV compte. Chaque résultat reçoit des points de cinq éléments, plus l’évaluation Youdera. Dès 70 points très bien, dès 50 bien.",
       "teil": {
         "youdera": "Évaluation Youdera : feu vert +10, orange 0, rouge −15 ; toit occupé ou aucune voie : écarté",
-        "groesse": "Taille de l’installation vendable (dimensionnée sur la consommation, toit entier en location de toiture) : dès {{min}} kWc {{ab}} points, {{max}} points dès {{voll}} kWc ; en dessous, pas de grand projet",
+        "groesse": "Taille de tout le toit adapté en kWc : dès {{min}} kWc {{ab}} points, {{max}} points dès {{voll}} kWc ; en dessous, pas de grand projet",
         "eigenverbrauch": "Autoconsommation : {{liste}}",
         "entscheid": "Qui décide : {{liste}}",
         "anlass": "Pourquoi maintenant : {{liste}}",
         "naehe": "Proximité : {{liste}} ; au-delà de 60 min seulement dès {{weit}} kWc (jusqu’à {{max}} min)",
-        "aus": "Non repris : commune et canton (passent par les appels d’offres), protégé, maison individuelle, toit déjà avec PV, chauffage seul. Les saisies manuelles et les demandes du site ne sont jamais exclues sans bruit.",
+        "aus": "Non repris : commune et canton (passent par les appels d’offres), protégé, maison individuelle, toit déjà avec PV, chauffage seul. Les saisies manuelles et les demandes du site ne sont exclues que comme maison individuelle ou bâtiment protégé, sinon elles reçoivent seulement moins de points.",
         "naeheStufe": "jusqu’à {{bis}} min {{punkte}}"
       },
       "staffel": "Prix par kWc",
@@ -11621,7 +11622,7 @@
     },
     "gebiet": {
       "titel": "Zone de recherche et tailles",
-      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 800 m² entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
+      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 850 m² de surface adaptée entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
       "pro_woche": "Nouveaux par semaine",
       "ab_punkte": "Dans la réserve dès (points)",
       "min_dach_m2": "Toiture au moins (m²)",
@@ -11898,7 +11899,7 @@
       "seite": {
         "kunde": "Client",
         "youdera": "Youdera",
-        "wir": "Dimension"
+        "wir": "Nous"
       },
       "kanal": {
         "telefon": "Téléphone",

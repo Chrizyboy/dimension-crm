@@ -79,6 +79,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 - Les résultats vont d’abord dans une réserve ; chaque semaine, seuls les meilleurs entrent dans la liste.
 - L’IA recherche en arrière-plan propriétaire, interlocuteur et étapes.
 - La cloche signale une fois et de manière groupée les nouveaux résultats forts (« 3 nouveaux grands projets »), seulement chez les personnes qui reprennent et la personne responsable. La carte sur Ma journée n’apparaît que chez elles, seulement s’il y a quelque chose à faire, et se trouve tout en bas.
+- Quand un projet revient de « Plus tard », la cloche sonne chez la personne qui a choisi « Plus tard » (« Grand projet de retour », avec son motif). S’il est entre-temps exclu, il revient sans bruit.
 - Dans le mandat Halora, chaque projet repris a une prochaine étape avec date : à la reprise et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable (une seule cloche : « 2 grands projets t’attendent ») et le projet figure sur sa Ma journée sous **À faire aujourd’hui**.
 - Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant. S’il a déjà un lead, elle y va. Sinon le lead de la demande est créé et rattaché au grand projet ; s’il est déjà en cours, le lead va à la personne responsable, la cloche sonne et la prochaine étape s’appelle « Répondre à la demande du site web ». Un grand projet exclu (commune, trop petit) ne reprend jamais de demande.
 - Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui reprennent. À la reprise, le lead de la demande reste lié.
@@ -88,7 +89,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ### D’où viennent les points ?
 
-Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. La taille compte tout le toit adapté. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste ; ce que tu saisis à la main ou ce qui vient du site n’est jamais exclu, il reçoit seulement moins de points. Les poids figurent sous **Hypothèses**.
+Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. La taille compte tout le toit adapté. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste ; ce que tu saisis à la main ou ce qui vient du site n’est exclu que comme maison individuelle ou bâtiment protégé, sinon il reçoit seulement moins de points. Les poids figurent sous **Hypothèses**.
 
 ### Pourquoi un grand projet n’est-il pas dans les leads ?
 

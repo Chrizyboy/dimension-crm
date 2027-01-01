@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(49);
+select plan(50);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -22,7 +22,7 @@ grant all on t to authenticated;
 -- Punkte und Ausschlüsse (Server ohne Login)
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, gemeinde, bauherr, bauherr_art, nutzung, dachflaeche_m2, stromertrag_kwh,
   heizung, heizung_jahr)
-values ('Gewerbehalle Test', 'dachsuche', 'https://test/1', '5630', 'Muri AG', 'Muster Metallbau AG', 'gewerbe', 'industrie', 1800, 330000,
+values ('Gewerbehalle Test', 'suche', 'https://test/1', '5630', 'Muri AG', 'Muster Metallbau AG', 'gewerbe', 'industrie', 1800, 330000,
   'oel', 1998)
 returning id) insert into t select 'gross', id from n;
 select cmp_ok((select punkte from public.grossprojekte where id = (select id from t where name = 'gross')), '>=', 70,
@@ -43,18 +43,18 @@ select is((select fahrzeit_min is not null and standort_id is not null from publ
   where id = (select id from t where name = 'gross')), true, 'Fahrzeit und Standort aus der PLZ');
 
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, nutzung, dachflaeche_m2, heizung) values
-  ('EFH', 'dachsuche', 'x', '1630', 'efh', 120, 'oel') returning id) insert into t select 'efh', id from n;
+  ('EFH', 'suche', 'x', '1630', 'efh', 120, 'oel') returning id) insert into t select 'efh', id from n;
 select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'efh')), '0/efh',
   'Einfamilienhaus: 0 Punkte, ausgeschlossen');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, nutzung, dachflaeche_m2, geschuetzt) values
-  ('Schloss', 'dachsuche', 'x', '1630', 'verwaltung', 2000, true) returning id) insert into t select 'schloss', id from n;
+  ('Schloss', 'suche', 'x', '1630', 'verwaltung', 2000, true) returning id) insert into t select 'schloss', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'schloss')), 'geschuetzt',
   'geschütztes Gebäude ausgeschlossen');
 select is((select string_agg(mandant, '/' order by titel) from public.grossprojekte
   where id in ((select id from t where name = 'gross'), (select id from t where name = 'efh'))), 'dimension/halora',
   'ohne Login: Fund um Muri ins Mandat Halora, um Bulle zu Dimension');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, nutzung, dachflaeche_m2) values
-  ('St. Moritz', 'dachsuche', 'x', '7500', 'gewerbe', 2000) returning id) insert into t select 'genf', id from n;
+  ('St. Moritz', 'suche', 'x', '7500', 'gewerbe', 2000) returning id) insert into t select 'genf', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'genf')), 'fahrzeit',
   'mehr als 2 Stunden Fahrt: ausgeschlossen');
 update public.grossprojekte set heizung = 'gas', heizung_jahr = extract(year from current_date)::int - 3
@@ -63,15 +63,19 @@ select is((select d ->> 'wert' from public.grossprojekte g, jsonb_array_elements
   where g.id = (select id from t where name = 'gross') and d ->> 'was' = 'anlass'), 'fossil',
   'fossile Heizung ist ein Anlass (bald Wärmepumpe, mehr Strom)');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
-  ('Kleine Halle', 'dachsuche', 'x', '5630', 'gewerbe', 'gewerbe', 600) returning id) insert into t select 'klein', id from n;
+  ('Kleine Halle', 'suche', 'x', '5630', 'gewerbe', 'gewerbe', 600) returning id) insert into t select 'klein', id from n;
 select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'klein')), '0/zu_klein',
   '600 m² (108 kWp) ist kein Grossauftrag');
+select is((select d ->> 'wert' from intern.gp_vorbereitet(jsonb_populate_record(null::public.grossprojekte,
+  '{"quelle": "suche", "plz": "1630", "bauherr_art": "unbekannt", "nutzung": "landwirtschaft", "dachflaeche_m2": 1200}'), true) b,
+  jsonb_array_elements(b.punkte_details) d where d ->> 'was' = 'entscheid'), 'landwirtschaft',
+  'Hof aus der Dachsuche: der Bauer entscheidet selbst');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
-  ('Gewerbe 1500', 'dachsuche', 'x', '1630', 'gewerbe', 'gewerbe', 1500) returning id) insert into t select 'mittel', id from n;
+  ('Gewerbe 1500', 'suche', 'x', '1630', 'gewerbe', 'gewerbe', 1500) returning id) insert into t select 'mittel', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'mittel')), null,
   'Gewerbedach 1''500 m² (270 kWp) zählt ganz, auch wenn der Betrieb wenig Strom braucht');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
-  ('Schulhaus', 'dachsuche', 'x', '1630', 'gemeinde', 'schule', 3000) returning id) insert into t select 'schule', id from n;
+  ('Schulhaus', 'suche', 'x', '1630', 'gemeinde', 'schule', 3000) returning id) insert into t select 'schule', id from n;
 select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'schule')), 'oeffentlich',
   'Gemeinde-Bau: läuft über Ausschreibungen, nicht hier');
 
@@ -158,19 +162,25 @@ select is((select stand from public.grossprojekte where id = (select id from t w
 -- Zeitplan (ohne Login): Wiedervorlage und Glocke einmal pro Treffer
 reset role;
 select set_config('request.jwt.claims', '', true);
-update public.grossprojekte set stand = 'beobachten', wiedervorlage_am = current_date - 1 where id = (select id from t where name = 'gross');
+select set_config('gp.ablauf', 'ja', true);
+update public.grossprojekte set stand = 'beobachten', wiedervorlage_am = current_date - 1,
+       entschieden_von = '00000000-0000-0000-0000-0000000008d2' where id = (select id from t where name = 'gross');
+select set_config('gp.ablauf', '', true);
 select cmp_ok((public.grossprojekte_melden() ->> 'wieder')::int, '>=', 1, 'fällige Wiedervorlage wieder zum Prüfen');
 select is((select count(*)::int from public.benachrichtigungen
-  where person_id = '00000000-0000-0000-0000-0000000008d1' and titel_de like '%rossprojekt%'), 2,
+  where person_id = '00000000-0000-0000-0000-0000000008d1'
+    and (titel_de like 'Neues Grossprojekt%' or titel_de like '% neue Grossprojekte%')), 2,
   'Andy bekommt je Mandat eine Glocke für alle neuen Treffer zusammen');
 select is((select count(*)::int from public.benachrichtigungen
-  where person_id = '00000000-0000-0000-0000-0000000008d1' and titel_de like '% · Halora Energie'), 1,
+  where person_id = '00000000-0000-0000-0000-0000000008d1'
+    and (titel_de like 'Neues Grossprojekt%' or titel_de like '% neue Grossprojekte%') and titel_de like '% · Halora Energie'), 1,
   'mit dem Namen des Mandats im Titel');
 select is((public.grossprojekte_melden() ->> 'gemeldet')::int, 0, 'zweiter Lauf meldet nichts doppelt');
-select cmp_ok((select count(*)::int from public.benachrichtigungen where titel_de like 'Grossprojekt wieder da%'), '>=', 1,
+select cmp_ok((select count(*)::int from public.benachrichtigungen where titel_de like 'Grossprojekt wieder da%'
+  and person_id = '00000000-0000-0000-0000-0000000008d2'), '>=', 1,
   'Wiedervorlage meldet sich');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung) values
-  ('Ohne Dach', 'dachsuche', 'x', '1630', 'gewerbe', 'kuehlung') returning id) insert into t select 'ohnedach', id from n;
+  ('Ohne Dach', 'suche', 'x', '1630', 'gewerbe', 'kuehlung') returning id) insert into t select 'ohnedach', id from n;
 select cmp_ok((select punkte from public.grossprojekte where id = (select id from t where name = 'ohnedach')), '<',
   (select (wert ->> 'melden_ab')::int from public.einstellungen where schluessel = 'grossprojekte'),
   'ohne Dach (Grösse offen) nie über der Glocken-Schwelle');

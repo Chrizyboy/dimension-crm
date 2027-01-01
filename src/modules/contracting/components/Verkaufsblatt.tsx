@@ -1,5 +1,7 @@
 import { Check, CircleHelp, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { hatRecht } from '@/lib/rechte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { zahl } from '../lib/anzeige'
@@ -12,7 +14,8 @@ const ICON = { ok: Check, offen: CircleHelp, nein: X } as const
 /** Text eines Prüfpunkts: «Spart rund CHF 20'900 pro Jahr …». Zahlen mit Tausendertrennung. */
 function PunktText({ p }: { p: Pruefpunkt }) {
   const { t } = useTranslation()
-  const wert = typeof p.wert === 'number' ? zahl(p.wert) : (p.wert ?? '–')
+  // Ein Baujahr ist keine Menge: ohne Tausender-Zeichen («2008», nicht «2'008»).
+  const wert = typeof p.wert === 'number' ? (p.code === 'dach' ? String(p.wert) : zahl(p.wert)) : (p.wert ?? '–')
   // PV-Bestand «offen» heisst entweder «noch nicht geprüft» oder «kleine Anlage, Erweiterung möglich».
   const stand = p.code === 'pv_bestand' && p.stand === 'offen' && Number(p.wert) > 0 ? 'teil' : p.stand
   return <>{t(`grossprojekte.eignung.punkt.${p.code}.${stand}`, { wert })}</>
@@ -74,6 +77,10 @@ export function EignungMarken({ g }: { g: Grossprojekt }) {
  */
 export function Verkaufsblatt({ g }: { g: Grossprojekt }) {
   const { t } = useTranslation()
+  const preise = hatRecht(
+    useAnmeldung((z) => z.ich),
+    'preise',
+  )
   const y = g.eignung
   if (!hatEignung(g)) {
     return <p className="text-muted-foreground text-sm">{t('grossprojekte.eignung.keine')}</p>
@@ -105,10 +112,15 @@ export function Verkaufsblatt({ g }: { g: Grossprojekt }) {
         <Kennzahl
           label={t('grossprojekte.eignung.zahl.auftrag')}
           wert={`CHF ${zahl(y.investition_chf ?? 0)}`}
-          zusatz={t('grossprojekte.eignung.zahl.margeWartung', {
-            marge: zahl(y.marge_chf ?? 0),
-            wartung: zahl(y.wartung_chf ?? 0),
-          })}
+          // Marge nur mit Recht «preise» (wie Kalkulation und Einkauf).
+          zusatz={
+            preise
+              ? t('grossprojekte.eignung.zahl.margeWartung', {
+                  marge: zahl(y.marge_chf ?? 0),
+                  wartung: zahl(y.wartung_chf ?? 0),
+                })
+              : undefined
+          }
         />
       </div>
       {p && (

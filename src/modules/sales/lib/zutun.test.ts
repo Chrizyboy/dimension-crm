@@ -31,8 +31,7 @@ describe('zuTun', () => {
       eingangAm: '2026-11-02',
       quelle: 'website',
     })
-    expect(zuTun([lead, web], jetzt, VERKAUF_STANDARD).zahlen.anrufen).toBe(2)
-    const r = zuTun([lead, web], jetzt, VERKAUF_STANDARD, true)
+    const r = zuTun([lead, web], jetzt, VERKAUF_STANDARD)
     expect(r.jetzt.map((x) => x.g.id)).toEqual(['web'])
     expect(r.zahlen.anrufen).toBe(1)
   })

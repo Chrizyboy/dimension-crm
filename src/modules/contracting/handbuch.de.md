@@ -79,6 +79,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 - Treffer kommen erst in einen Vorrat; pro Woche gehen nur die besten in die Liste.
 - Eigentümer, Ansprechperson und Schritte recherchiert die KI im Hintergrund.
 - Neue starke Treffer meldet die Glocke einmal und gebündelt («3 neue Grossprojekte»), nur bei den Personen, die übernehmen, und der verantwortlichen Person. Die Karte auf Mein Tag erscheint nur bei ihnen und nur, wenn etwas zu tun ist, und steht zuunterst.
+- Kommt ein Projekt aus «Später» zurück, läutet die Glocke bei der Person, die «Später» gewählt hat («Grossprojekt wieder da», mit ihrem Grund). Ist es inzwischen ausgeschlossen, kommt es still zurück.
 - Im Mandat Halora führt jedes übernommene Projekt einen nächsten Schritt mit Datum: Beim Übernehmen und bei jedem Wechsel der Stufe schlägt Dimension Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person (eine Glocke für alle: «2 Grossprojekte brauchen dich»), und das Projekt steht auf ihrem Mein Tag unter **Heute fällig**.
 - Schreibt dieselbe Firma über die Website, hängt die Anfrage am bestehenden Grossprojekt. Hat es schon einen Lead, kommt sie dorthin. Sonst entsteht der Lead der Anfrage und hängt am Grossprojekt; ist es schon in Arbeit, geht er an die verantwortliche Person, die Glocke läutet und der nächste Schritt heisst «Anfrage über die Website beantworten». Ausgeschlossene Grossprojekte (Gemeinde, zu klein) nehmen nie eine Anfrage auf.
 - Fragt ein Betrieb auf halora.ch über «Kauf prüfen» oder «Contracting prüfen» an, entsteht zum Lead ein Grossprojekt mit Stand «zu prüfen». Titel ist der Firmenname, Dachfläche und Stromverbrauch kommen aus dem Rechner, bei der Quelle steht das Anliegen. Die Glocke läutet bei den Personen, die übernehmen. Beim Übernehmen bleibt der Lead der Anfrage verknüpft.
@@ -88,7 +89,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 
 ### Woher kommen die Punkte?
 
-Nur aus PV: Grösse in kWp (bis 35), Eigenverbrauch (bis 25), wer entscheidet (bis 20), warum jetzt (bis 10) und Nähe (bis 10), dazu die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach. Unter 150 kWp, Gemeinden, Kantone und reine Heizungen kommen nicht in die Liste; was du von Hand erfasst oder was über die Website kommt, fällt nie heraus, es bekommt nur weniger Punkte. Die Gewichte stehen unter **Annahmen**.
+Nur aus PV: Grösse in kWp (bis 35), Eigenverbrauch (bis 25), wer entscheidet (bis 20), warum jetzt (bis 10) und Nähe (bis 10), dazu die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach. Unter 150 kWp, Gemeinden, Kantone und reine Heizungen kommen nicht in die Liste; was du von Hand erfasst oder was über die Website kommt, fällt nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommt es nur weniger Punkte. Die Gewichte stehen unter **Annahmen**.
 
 ### Warum steht ein Grossprojekt nicht bei den Leads?
 

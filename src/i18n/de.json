@@ -9655,7 +9655,8 @@
       "lead_bewertung": "Lead-Bewertung",
       "briefing": "Tagesbriefing",
       "automation": "Automationen",
-      "auftragsbestaetigung": "Auftragsbestätigung lesen"
+      "auftragsbestaetigung": "Auftragsbestätigung lesen",
+      "grossprojekt_recherche": "Grossprojekte: Eigentümer recherchieren"
     },
     "assistent": {
       "titel": "Mit KI schreiben",
@@ -11544,12 +11545,12 @@
       "punkteText": "Nur PV zählt. Jeder Treffer bekommt Punkte aus fünf Bausteinen, dazu die Youdera-Prüfung. Ab 70 Punkten sehr gut, ab 50 gut.",
       "teil": {
         "youdera": "Youdera-Prüfung: Ampel grün +10, gelb 0, rot −15; belegtes Dach oder kein Weg: ausgeschlossen",
-        "groesse": "Grösse der Anlage, die sich verkaufen lässt (auf den Verbrauch ausgelegt, bei Dachmiete das ganze Dach): ab {{min}} kWp {{ab}} Punkte, volle {{max}} ab {{voll}} kWp; darunter kein Grossprojekt",
+        "groesse": "Grösse des ganzen geeigneten Dachs in kWp: ab {{min}} kWp {{ab}} Punkte, volle {{max}} ab {{voll}} kWp; darunter kein Grossprojekt",
         "eigenverbrauch": "Eigenverbrauch: {{liste}}",
         "entscheid": "Wer entscheidet: {{liste}}",
         "anlass": "Warum jetzt: {{liste}}",
         "naehe": "Nähe: {{liste}}; über 60 Min. nur ab {{weit}} kWp (bis {{max}} Min.)",
-        "aus": "Nicht aufgenommen: Gemeinde und Kanton (laufen über Ausschreibungen), geschützt, Einfamilienhaus, Dach schon mit PV, nur Heizung. Von Hand Erfasstes und Website-Anfragen werden nie still ausgeschlossen.",
+        "aus": "Nicht aufgenommen: Gemeinde und Kanton (laufen über Ausschreibungen), geschützt, Einfamilienhaus, Dach schon mit PV, nur Heizung. Von Hand Erfasstes und Website-Anfragen fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur weniger Punkte.",
         "naeheStufe": "bis {{bis}} Min. {{punkte}}"
       },
       "staffel": "Preis pro kWp",
@@ -11621,7 +11622,7 @@
     },
     "gebiet": {
       "titel": "Suchgebiet und Grössen",
-      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 800 m², und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
+      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 850 m² geeigneter Fläche, und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
       "pro_woche": "Neue pro Woche",
       "ab_punkte": "In den Vorrat ab Punkten",
       "min_dach_m2": "Dach mindestens (m²)",
@@ -11898,7 +11899,7 @@
       "seite": {
         "kunde": "Kunde",
         "youdera": "Youdera",
-        "wir": "Dimension"
+        "wir": "Wir"
       },
       "kanal": {
         "telefon": "Telefon",

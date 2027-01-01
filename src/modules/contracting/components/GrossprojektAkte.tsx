@@ -7,13 +7,11 @@ import { Badge } from '@/components/ui/badge'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { formatDatum } from '@/lib/format'
-import { hatRecht } from '@/lib/rechte'
 import { zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
-import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
-import { useGrossprojekte, useNeuLaden, useRegeln } from '../hooks/useGrossprojekte'
+import { useDarfUebernehmen, useGrossprojekte, useNeuLaden } from '../hooks/useGrossprojekte'
 import { adresse, kartenLink, STAND_TON } from '../lib/anzeige'
 import { anreichern, entscheiden } from '../services/grossprojekte'
 import type { Grossprojekt } from '../types'
@@ -44,15 +42,11 @@ export function GrossprojektAkte({
 }) {
   const { t } = useTranslation()
   const sprache = useUi((z) => z.sprache)
-  const ich = useAnmeldung((z) => z.ich)
-  const regeln = useRegeln().data
   const { laeuft, aus } = useAktion()
   const neuLaden = useNeuLaden()
   const [holt, setHolt] = useState(false)
   const g = useGrossprojekte().data?.find((x) => x.id === id)
-  const darfBewilligen =
-    hatRecht(ich, 'admin') ||
-    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
+  const darfBewilligen = useDarfUebernehmen()
 
   // Gebäudedaten jetzt holen. Ist der Dienst des Bundes nicht erreichbar, holt der Zeitplan sie später.
   async function holen(projekt: string) {

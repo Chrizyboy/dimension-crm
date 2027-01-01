@@ -6,7 +6,7 @@ import { Karte, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { formatDatum } from '@/lib/format'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useAutomatik, useDarfUebernehmen, useGrossprojekte, useRegeln } from '../hooks/useGrossprojekte'
-import { groesse, name } from '../lib/anzeige'
+import { name, zahl } from '../lib/anzeige'
 import { heuteIso, heuteZuTun } from '../lib/pipeline'
 import { PunkteMarke } from './PunkteMarke'
 
@@ -93,11 +93,16 @@ export default function HeuteKarte() {
                 href={`#/contracting?projekt=${g.id}`}
                 className="hover:bg-surface-2 flex flex-col gap-1 px-4 py-2 text-sm"
               >
-                <span className="line-clamp-2">{g.titel}</span>
+                <span className="line-clamp-2">{name(g)}</span>
                 <span className="flex flex-wrap items-center gap-2">
                   <PunkteMarke g={g} t={t} />
                   <span className="text-muted-foreground zahlen text-xs">
-                    {[g.gemeinde, groesse(g, t('grossprojekte.waerme'))].filter(Boolean).join(' · ')}
+                    {[
+                      g.gemeinde,
+                      g.schaetzung.kwp ? t('grossprojekte.auswahl.kwpDach', { kwp: zahl(g.schaetzung.kwp) }) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' · ')}
                   </span>
                 </span>
               </a>
