@@ -117,7 +117,7 @@ function vertragSchritt(d: WegDaten): WegSchritt {
     { schluessel: 'vorbereitet', erledigt: !!w },
     { schluessel: 'ziele', erledigt: (w?.ziele ?? 0) > 0 },
     { schluessel: 'beginn', erledigt: !!w?.beginn },
-    { schluessel: 'email', erledigt: !!d.offerte?.email },
+    { schluessel: 'email', erledigt: !!w && !!d.offerte?.email },
     { schluessel: 'vertragVersendet', erledigt: versendet },
   ]
   // Eine Auftragsbestätigung unterschreibt der Kunde nicht (Entscheid 0062).
