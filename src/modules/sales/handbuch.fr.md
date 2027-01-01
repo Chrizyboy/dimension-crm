@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -34,6 +34,7 @@ Du premier contact à l’accord : saisir et appeler les leads, fixer et planifi
 3. Pour « pas joint », Dimension Work fixe le rappel au prochain jour ouvrable ; avec **Préparer un SMS dans la boîte d’envoi**, un SMS attend la validation.
 4. « Veut d’abord un prix » transmet le lead sans visite à Andy pour l’offre. Pour « pas intéressé », Dimension Work propose **Reprendre dans 12 mois**.
 5. Pour « plus tard », fixer une date sous **Quand recontacter**. Le lead revient alors comme rappel sur [Ma journée](kapitel:today).
+6. Sans résultat ni note, rien ne s’enregistre. Un rappel convenu vaut aussi quand le lead attend déjà, et un « pas joint » ultérieur ne l’avance pas.
 
 ### Fixer un rendez-vous
 
@@ -125,6 +126,7 @@ Dimension Work mémorise tout seul personne, source, région et colonnes. Pour p
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Saisir un contact** n’enregistre plus d’entrée vide, une nouvelle date de rappel convenue vaut aussi pour « Recontacter plus tard », et « Pas joint » n’avance plus un rappel convenu. Sans date de rendez-vous, la fenêtre indique ce qui manque.
 - 31.12.2026 : Rendez-vous sur place complété : check-list qui réfléchit, consignes de sécurité et amiante, autorisation des photos, **Impossible**, travail sans réseau, clôture avec résultat et transmission au service interne.
 - 31.12.2026 : Mode sur place pour la tablette : tuile **Sur place** sous Apps et **Démarrer sur place** dans le dossier du lead, check-lists pour solaire, pompe à chaleur, climatisation et toiture avec photos obligatoires, enregistrement automatique.
 - 30.12.2026 : Portail client (visible seulement une fois activé) : la cliente voit son rendez-vous dans le portail et peut le confirmer ; c’est alors noté dans l’historique du lead. Si le rendez-vous ne lui convient pas, la personne qui se rend sur place reçoit la tâche « Termin verschieben (Kundenportal) » avec une notification. Le rendez-vous reste inscrit jusqu’à ce que tu le modifies dans le dossier du lead. La demande de la cliente est alors traitée et la tâche terminée.

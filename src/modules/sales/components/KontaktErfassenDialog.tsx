@@ -75,6 +75,21 @@ export default function KontaktErfassenDialog({
   const mitErgebnis = art !== 'notiz'
 
   async function absenden() {
+    setFehler(null)
+    // Prüfung 1.1.2027: ein leerer Eintrag zählte als erster Kontakt, ein vergangenes Datum ging still verloren,
+    // ein leeres Termin-Datum warf «Invalid time value».
+    if (mitErgebnis && !ergebnis && !text.trim()) {
+      setFehler(t('fachfehler.kontakt_leer'))
+      return
+    }
+    if ((ergebnis === 'termin' || MIT_DATUM.has(ergebnis)) && (!datum || (ergebnis === 'termin' && !zeit))) {
+      setFehler(t(ergebnis === 'termin' ? 'fachfehler.stand_termin_fehlt' : 'fachfehler.stand_datum_fehlt'))
+      return
+    }
+    if ((ergebnis === 'termin' || MIT_DATUM.has(ergebnis)) && datum < heuteIso()) {
+      setFehler(t('fachfehler.stand_datum_vergangen'))
+      return
+    }
     const angaben: StandAngaben = {}
     if (ergebnis === 'termin') {
       angaben.termin_am = new Date(`${datum}T${zeit}`).toISOString()
