@@ -1,0 +1,59 @@
+# 0082 Grossprojekte als Magnet für grosse PV-Aufträge
+
+Datum: 01.01.2027
+
+## Ausgangslage
+
+Chris am 1.1.2027: «wir wollen auch an Grossprojekte kommen, das Tool dafür ist aktuell nicht gescheit und stört den
+normalen Geschäftsablauf», «es soll wirklich ein Magnet sein für Grossaufträge und nicht unnütze Sachen, vor allem
+PV», «die ganze Sache in Frage stellen». Beim Aufräumen der Daten hatte er am selben Tag 21 Firmen- und
+Gemeinde-Leads aus diesem Werkzeug zum Löschen bestimmt (SBB, Gemeinden, Architekturbüros, Abwasserverband).
+
+Was der Code bis dahin tat:
+
+- **Punkte mischten Heizung und Dach.** Eine alte Ölheizung brachte 20 Punkte, so viel wie ein grosses Dach. Gemeinde
+  (13) und Kanton (12) lagen fast gleich hoch wie eine Firma (15), obwohl sie über Ausschreibungen vergeben und nie auf
+  einen Brief hin kaufen. Schon 300 m² Dach (gut 50 kWp) kamen in den Vorrat.
+- **Jede Baumeldung** mit «Halle», «Schulhaus» oder «Heizungsersatz» wurde ein Grossprojekt, auch Gemeinde-Bauten.
+- **«Bewilligen» legte sofort Lead und Kunde an.** Firmen und Gemeinden standen zwischen den echten Anfragen in den
+  Leads, in der Kundenliste und in den Kennzahlen; die Zuteilung gab sie dem Verkauf nach PLZ.
+- **Jeder starke Treffer läutete einzeln die Glocke,** und die Karte «Grossprojekte» stand zuoberst auf «Mein Tag»
+  aller, die den Bereich sehen.
+- **Was der Zeitplan fand, landete im Mandat Dimension Solaire,** weil ohne angemeldete Person dieses Mandat gilt,
+  auch für Dächer um Muri, die seit dem 18.12.2026 zu Halora gehören.
+
+## Entscheid
+
+1. **Nur PV zählt, nur Grosses.** Punkte 0–100 aus Grösse in kWp (bis 35, ab `magnet.min_kwp` = 150 kWp 40 %, volle
+   Punkte ab 750 kWp), Eigenverbrauch der Nutzung (bis 25: Kühlhaus und Industrie vorne), wer entscheidet (bis 20:
+   Firma auf eigenem Dach vorne), Anlass «warum jetzt» (bis 10: Neubau/Umbau gemeldet, Heizungsersatz, fossile
+   Heizung) und Nähe (bis 10); dazu wie bisher die Youdera-Ampel. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
+   laufen über «Ausschreibungen») und reine Heizungen ohne Dach sind ausgeschlossen. Die Schätzung (kWp, Ertrag,
+   Investition) bleibt die alte Rechnung (`intern.gp_bewerten_alt`). Ohne `magnet.aktiv` gilt die alte Bewertung.
+2. **Quellen schärfer.** Dachsuche ab 800 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
+   Landwirtschaft, Büro, Spital, Heim; keine Schulen und Sporthallen). Baumeldungen nur mit grossem Gebäude, nicht
+   öffentlich und nicht als reine Heizungs-Meldung. Der Vorrat wird beim Einspielen neu bewertet.
+3. **Getrennt vom Tagesgeschäft.** «Übernehmen» (früher «Bewilligen») legt keinen Lead an, in keinem Mandat. Kunde
+   und Lead entstehen nur mit dem Knopf **An Verkauf übergeben** (`grossprojekt_an_verkauf`, darf wer übernehmen darf
+   oder verantwortlich ist), im Mandat des Grossprojekts, mit Ansprechperson. Eine Website-Anfrage zu einem
+   Grossprojekt in Arbeit ohne Lead erzeugt ebenfalls keinen Lead, sie kommt in den Vorgang (Verlauf, Kontakte,
+   nächster Schritt heute, Glocke). Ist das Grossprojekt noch zu prüfen, entsteht der Lead der Anfrage wie bisher.
+4. **Ruhe.** Glocke gebündelt je Person und Lauf: eine für neue Treffer («3 neue Grossprojekte»), eine für fällige
+   Schritte («2 Grossprojekte brauchen dich»). Glocke für neue Treffer ab `melden_ab` = 55 Punkten. «Mein Tag» zeigt
+   die Karte zuunterst und nur, wenn die Person verantwortlich ist und etwas fällig ist oder (nur wer übernehmen darf)
+   Treffer warten.
+5. **Mandat nach Standort.** Ohne angemeldete Person bekommt ein neues Grossprojekt das Mandat aus
+   `mandat_je_standort` (Muri → Halora, Bulle → Dimension).
+6. **Oberfläche.** Reiter «Diese Woche» (öffnet zuerst), «In Arbeit», «Später», «Alle», «Annahmen». Die Karte zeigt
+   oben den möglichen Auftrag in CHF und kWp, die stärksten Gründe in Worten (`lib/magnet.ts`), wer entscheidet und
+   wen man anruft, Fehlendes rot.
+
+Bestehende Grossprojekte und Leads ändert die Migration nicht (nur die Punkte der offenen werden neu gerechnet, weil
+sich die Einstellung ändert). Welche alten Leads weg sollen, entscheidet das Aufräumen (Thread «CRM zum Schluss
+aufräumen»).
+
+## Folgen
+
+- Werte in `einstellungen.grossprojekte.magnet`, `mandat_je_standort`, `suche` (nur Administration).
+- Neue Kennzahl-Quelle: Leads mit Quelle «grossprojekt» gibt es erst nach «An Verkauf übergeben».
+- Tests: `supabase/tests/grossprojekte.test.sql`, `grossprojekte_schritt1.test.sql`, `src/modules/contracting/lib/magnet.test.ts`.

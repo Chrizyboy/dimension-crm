@@ -1,24 +1,25 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: geschaeftsleitung, verkauf
 ---
 
 # Grands projets
 
-Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la peine : grands toits, artisanat, industrie, communes, lotissements, anciens chauffages au mazout ou au gaz. Chaque résultat reçoit 0 à 100 points et une estimation de taille, d’investissement et de prix de contracting. Chaque semaine, les dix meilleurs entrent dans la liste. Tout reste dans Dimension Work, aucun e-mail.
+Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entreprises qui décident elles-mêmes et consomment beaucoup de courant le jour (entrepôt frigorifique, industrie, artisanat, commerce, agriculture). Communes et cantons passent par **Appels d’offres**, un chauffage seul ne compte pas. Chaque résultat reçoit 0 à 100 points, le mandat possible en CHF et les raisons en mots. Chaque semaine, les dix meilleurs entrent dans la liste. Les grands projets sont séparés des affaires courantes : pas de lead, pas de client, pas de carte sur Ma journée des autres, jusqu’à ce que quelqu’un clique sur **Transmettre à la vente**.
 
 ## Qui travaille ici {#wer}
 
 - **Chris** : responsable des grands projets, recherche et prépare.
-- **Andy** : approuve, observe ou écarte.
+- **Andy** : reprend, met à plus tard ou dit non.
 
 ## Comment faire {#so}
 
 ### Décider des résultats de la semaine
 
-1. Onglet **À décider** : une carte par résultat avec points, toit, chauffage, propriétaire et interlocuteur.
-2. **Oui, y aller** (touche J, Andy ou remplaçant) : le grand projet entre dans le pipeline, étape « Qualifier ». **Observer** (B) avec rappel, **Non …** (N) avec motif.
-3. Reprendre les propositions de recherche d’un clic ; ce qui a été saisi à la main reste toujours.
+1. Onglet **Cette semaine** (s’ouvre en premier) : une carte par résultat avec le mandat possible (« Mandat env. CHF … », kWc), les raisons en vert (par exemple « Toit de 820 kWc », « Beaucoup de courant le jour : entrepôt frigorifique », « Construction ou transformation annoncée »), qui **décide** et qui **appeler**. S’il manque l’un des deux, c’est en rouge.
+2. **Reprendre** (touche J, Andy ou remplaçant) : le grand projet passe dans l’onglet **En cours**, étape « Qualifier », sans lead. **Plus tard** (B) avec date, **Non …** (N) avec motif.
+3. À droite : ce qui est décidé cette semaine et ce qui est **En cours** (projets, kWc, CHF).
+4. Reprendre les propositions de recherche d’un clic ; ce qui a été saisi à la main reste toujours.
 
 ### Pourquoi et comment : la fiche de vente
 
@@ -30,11 +31,12 @@ Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la
 
 ### Travailler dans le pipeline jusqu’au contrat
 
-1. Onglet **Pipeline** : en haut les MWp ouverts, pondérés et signés par rapport à l’objectif, en dessous un tableau par étape.
+1. Onglet **En cours** : en haut les MWp ouverts, pondérés et signés par rapport à l’objectif, en dessous un tableau par étape.
 2. Ouvrir une carte : le dossier montre bâtiment, contacts, prochaine étape, historique, calculateur, documents et Youdera.
 3. Chaque projet ouvert a une **prochaine étape** avec date ; celles en retard sont en rouge.
 4. **Suite : …** passe à l’étape suivante. **Perdu** demande un motif, **Contrat** une date et une puissance.
 5. Noter appels, e-mails et rendez-vous dans l’**historique**.
+6. **Transmettre à la vente** (en haut du dossier) : crée le client et le lead. Ce n’est qu’alors que le grand projet apparaît dans les leads, les clients et les chiffres clés, par exemple quand l’offre ou le contrat approche. Ensuite, le bouton s’appelle **Vers le lead**.
 
 ### Analyse de potentiel au client
 
@@ -63,29 +65,34 @@ Trouve les bâtiments et projets où le contracting PV ou chaleur peut valoir la
 
 ## Statuts {#staende}
 
-- **À décider** : nouveau, attend une décision.
-- **Observer** : à revoir plus tard.
-- **Pipeline** : Qualifier, Premier contact, Visite, Données & faisabilité, Offre & négociation, Contrat.
+- **Cette semaine** : nouveau, attend une décision.
+- **Plus tard** : revient à la date dans « Cette semaine ».
+- **En cours** : Qualifier, Premier contact, Visite, Données & faisabilité, Offre & négociation, Contrat.
 - **Perdu** : avec motif, peut être repris.
-- **Écarté** : avec motif.
+- **Non** : avec motif.
 
 ## Automatique {#automatisch}
 
-- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche de grands bâtiments très consommateurs.
+- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche d’industrie, d’entrepôts, de commerces, d’agriculture, de bureaux, d’hôpitaux et d’EMS avec au moins 800 m² de toit adapté. Les résultats autour de Muri vont dans le mandat Halora, autour de Bulle chez Dimension.
+- De la feuille officielle ne viennent que les grands projets de construction qu’aucune commune ni aucun canton ne met au concours.
 - Chaque toit est comparé au registre fédéral des installations PV : là où une grande installation existe déjà, rien n’entre dans la liste.
 - Les résultats vont d’abord dans une réserve ; chaque semaine, seuls les meilleurs entrent dans la liste.
 - L’IA recherche en arrière-plan propriétaire, interlocuteur et étapes.
-- La cloche signale une fois les résultats forts, la carte sur Ma journée montre les meilleurs.
-- Dans le mandat Halora, chaque projet approuvé a une prochaine étape avec date : à l’approbation et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable et le projet figure sur Ma journée sous **À faire aujourd’hui**.
-- Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant : pas de deuxième lead, la cloche sonne, la prochaine étape s’appelle « Répondre à la demande du site web ».
-- Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui approuvent. À l’approbation, le lead de la demande est repris.
+- La cloche signale une fois et de manière groupée les nouveaux résultats forts (« 3 nouveaux grands projets »), seulement chez les personnes qui reprennent et la personne responsable. La carte sur Ma journée n’apparaît que chez elles, seulement s’il y a quelque chose à faire, et se trouve tout en bas.
+- Dans le mandat Halora, chaque projet repris a une prochaine étape avec date : à la reprise et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable (une seule cloche : « 2 grands projets t’attendent ») et le projet figure sur sa Ma journée sous **À faire aujourd’hui**.
+- Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant : s’il est en cours, aucun lead n’est créé ; la cloche sonne, la prochaine étape s’appelle « Répondre à la demande du site web ». S’il est encore dans « Cette semaine », le lead de la demande est créé et rattaché au grand projet.
+- Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui reprennent. À la reprise, le lead de la demande reste lié.
 - Après l’envoi du dossier, Dimension Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
 
 ## Questions fréquentes {#fragen}
 
 ### D’où viennent les points ?
 
-De la taille du toit, de la consommation, du chauffage, du type de bâtiment et des mots-clés. Les poids figurent sous **Hypothèses**.
+Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste. Les poids figurent sous **Hypothèses**.
+
+### Pourquoi un grand projet n’est-il pas dans les leads ?
+
+Parce qu’un toit trouvé n’est pas encore une demande. Il reste dans le domaine Grands projets jusqu’à ce que tu cliques sur **Transmettre à la vente**. Ainsi, leads, clients et chiffres clés restent propres.
 
 ### Pourquoi « Ne convient pas ainsi » ou « Déjà PV » ?
 
@@ -104,6 +111,8 @@ Les grands projets ne signalent jamais les nouveaux résultats par e-mail, seule
 Youdera finance et possède l’installation, nous la construisons et l’entretenons. Le calculateur montre la marge de construction et la maintenance par an ; les deux ne figurent jamais dans le PDF pour le client.
 
 ## Nouveautés {#neu}
+
+- 01.01.2027: Les grands projets sont un aimant pour les grands mandats PV : points seulement pour le PV (taille dès 150 kWc, autoconsommation, qui décide, pourquoi maintenant, proximité), communes et chauffages seuls sont écartés. **Reprendre** ne crée plus de lead, seulement **Transmettre à la vente**. Onglets **Cette semaine**, **En cours**, **Plus tard** ; cartes avec mandat en CHF et raisons en mots ; cloche groupée ; Ma journée seulement si tu as quelque chose à faire.
 
 - 29.12.2026: Les demandes de halora.ch par « Kauf prüfen » et « Contracting prüfen » apparaissent d’elles-mêmes comme grand projet « à examiner » dans le mandat Halora.
 - 29.12.2026: Dans le mandat Halora, un grand projet est un seul dossier de l’approbation au contrat : prochaine étape avec date obligatoire, **À faire aujourd’hui** sur Ma journée, demandes du site web de la même entreprise rattachées au projet existant, rappel pour Youdera, dossier seulement avec l’accord du client. La puissance indique d’où vient le chiffre (« dimensionné sur la consommation »). Dans le mandat Dimension, rien ne change.

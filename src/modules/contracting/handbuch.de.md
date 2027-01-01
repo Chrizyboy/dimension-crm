@@ -1,24 +1,25 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: geschaeftsleitung, verkauf
 ---
 
 # Grossprojekte
 
-Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann: grosse Dächer, Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen. Jeder Treffer bekommt 0 bis 100 Punkte und eine Schätzung von Grösse, Investition und Contracting-Preis. Pro Woche kommen die besten zehn in die Liste. Alles bleibt in Dimension Work, keine Mail.
+Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die selbst entscheiden und tagsüber viel Strom brauchen (Kühlhaus, Industrie, Gewerbe, Handel, Landwirtschaft). Gemeinden und Kantone laufen über **Ausschreibungen**, Heizungen allein zählen nicht. Jeder Treffer bekommt 0 bis 100 Punkte, den möglichen Auftrag in CHF und die Gründe in Worten. Pro Woche kommen die besten zehn in die Liste. Grossprojekte sind vom Tagesgeschäft getrennt: kein Lead, kein Kunde, keine Karte auf Mein Tag der anderen, bis jemand **An Verkauf übergeben** drückt.
 
 ## Wer arbeitet hier {#wer}
 
 - **Chris**: verantwortlich für Grossprojekte, recherchiert und bereitet vor.
-- **Andy**: bewilligt, beobachtet oder verwirft.
+- **Andy**: übernimmt, legt auf später oder sagt Nein.
 
 ## So geht's {#so}
 
 ### Die Treffer der Woche entscheiden
 
-1. Reiter **Zu entscheiden**: eine Karte pro Treffer mit Punkten, Dach, Heizung, Eigentümer und Ansprechperson.
-2. **Ja, angehen** (Taste J, Andy oder Vertretung): das Grossprojekt kommt in die Pipeline, Stufe «Qualifizieren». **Beobachten** (B) mit Wiedervorlage, **Nein …** (N) mit Grund.
-3. Recherche-Vorschläge mit einem Klick übernehmen; von Hand Eingetragenes bleibt immer.
+1. Reiter **Diese Woche** (öffnet zuerst): eine Karte pro Treffer mit dem möglichen Auftrag («Auftrag ca. CHF …», kWp), den Gründen in Grün (zum Beispiel «820 kWp Dach», «Viel Strom am Tag: Kühlhaus», «Neubau oder Umbau gemeldet»), wer **entscheidet** und wen man **anruft**. Fehlt eines davon, steht es rot.
+2. **Übernehmen** (Taste J, Andy oder Vertretung): das Grossprojekt kommt in den Reiter **In Arbeit**, Stufe «Qualifizieren», ohne Lead. **Später** (B) mit Datum, **Nein …** (N) mit Grund.
+3. Rechts: was diese Woche entschieden ist und was **In Arbeit** ist (Projekte, kWp, CHF).
+4. Recherche-Vorschläge mit einem Klick übernehmen; von Hand Eingetragenes bleibt immer.
 
 ### Warum und wie: das Verkaufsblatt
 
@@ -30,11 +31,12 @@ Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohn
 
 ### In der Pipeline bis zum Vertrag arbeiten
 
-1. Reiter **Pipeline**: oben MWp offen, gewichtet und unterschrieben gegen das Ziel, darunter ein Board nach Stufe.
+1. Reiter **In Arbeit**: oben MWp offen, gewichtet und unterschrieben gegen das Ziel, darunter ein Board nach Stufe.
 2. Karte öffnen: die Akte zeigt Gebäude, Kontakte, nächsten Schritt, Verlauf, Rechner, Unterlagen und Youdera.
 3. Jedes offene Projekt hat einen **nächsten Schritt** mit Datum; überfällige sind rot.
 4. **Weiter: …** setzt die nächste Stufe. **Verloren** braucht einen Grund, **Vertrag** Datum und Leistung.
 5. Anrufe, Mails und Termine im **Verlauf** festhalten.
+6. **An Verkauf übergeben** (oben in der Akte): legt Kunde und Lead an. Erst jetzt erscheint das Grossprojekt in Leads, Kunden und Kennzahlen, zum Beispiel wenn die Offerte oder der Vertrag ansteht. Danach heisst der Knopf **Zum Lead**.
 
 ### Potenzialanalyse an den Kunden
 
@@ -63,29 +65,34 @@ Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohn
 
 ## Stände {#staende}
 
-- **Zu entscheiden**: neu, wartet auf Entscheid.
-- **Beobachten**: später wieder anschauen.
-- **Pipeline**: Qualifizieren, Erstkontakt, Besichtigung, Daten & Machbarkeit, Angebot & Verhandlung, Vertrag.
+- **Diese Woche**: neu, wartet auf Entscheid.
+- **Später**: kommt am Datum wieder in «Diese Woche».
+- **In Arbeit**: Qualifizieren, Erstkontakt, Besichtigung, Daten & Machbarkeit, Angebot & Verhandlung, Vertrag.
 - **Verloren**: mit Grund, lässt sich wieder aufnehmen.
-- **Verworfen**: mit Grund.
+- **Nein**: mit Grund.
 
 ## Läuft automatisch {#automatisch}
 
-- Stündlich durchsucht die Dachsuche Gebiete um Muri und Bulle nach grossen Gebäuden mit viel Verbrauch.
+- Stündlich durchsucht die Dachsuche Gebiete um Muri und Bulle nach Industrie, Lager, Handel, Landwirtschaft, Büro, Spital und Heim mit mindestens 800 m² geeignetem Dach. Funde um Muri kommen ins Mandat Halora, um Bulle zu Dimension.
+- Aus dem Amtsblatt kommen nur grosse Bauvorhaben, die keine Gemeinde und kein Kanton ausschreibt.
 - Jedes Dach wird mit dem PV-Register des Bundes verglichen: Wo schon eine grosse Anlage steht, kommt nichts in die Liste.
 - Treffer kommen erst in einen Vorrat; pro Woche gehen nur die besten in die Liste.
 - Eigentümer, Ansprechperson und Schritte recherchiert die KI im Hintergrund.
-- Starke Treffer meldet die Glocke einmal, die Karte auf Mein Tag zeigt die besten.
-- Im Mandat Halora führt jedes bewilligte Projekt einen nächsten Schritt mit Datum: Beim Bewilligen und bei jedem Wechsel der Stufe schlägt Dimension Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person, und das Projekt steht auf Mein Tag unter **Heute fällig**.
-- Schreibt dieselbe Firma über die Website, hängt die Anfrage am bestehenden Grossprojekt: kein zweiter Lead, die Glocke läutet, der nächste Schritt heisst «Anfrage über die Website beantworten».
-- Fragt ein Betrieb auf halora.ch über «Kauf prüfen» oder «Contracting prüfen» an, entsteht zum Lead ein Grossprojekt mit Stand «zu prüfen». Titel ist der Firmenname, Dachfläche und Stromverbrauch kommen aus dem Rechner, bei der Quelle steht das Anliegen. Die Glocke läutet bei den Personen, die bewilligen. Beim Bewilligen wird der Lead der Anfrage übernommen.
+- Neue starke Treffer meldet die Glocke einmal und gebündelt («3 neue Grossprojekte»), nur bei den Personen, die übernehmen, und der verantwortlichen Person. Die Karte auf Mein Tag erscheint nur bei ihnen und nur, wenn etwas zu tun ist, und steht zuunterst.
+- Im Mandat Halora führt jedes übernommene Projekt einen nächsten Schritt mit Datum: Beim Übernehmen und bei jedem Wechsel der Stufe schlägt Dimension Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person (eine Glocke für alle: «2 Grossprojekte brauchen dich»), und das Projekt steht auf ihrem Mein Tag unter **Heute fällig**.
+- Schreibt dieselbe Firma über die Website, hängt die Anfrage am bestehenden Grossprojekt: Ist es in Arbeit, entsteht kein Lead; die Glocke läutet, der nächste Schritt heisst «Anfrage über die Website beantworten». Ist es noch in «Diese Woche», entsteht der Lead der Anfrage und hängt am Grossprojekt.
+- Fragt ein Betrieb auf halora.ch über «Kauf prüfen» oder «Contracting prüfen» an, entsteht zum Lead ein Grossprojekt mit Stand «zu prüfen». Titel ist der Firmenname, Dachfläche und Stromverbrauch kommen aus dem Rechner, bei der Quelle steht das Anliegen. Die Glocke läutet bei den Personen, die übernehmen. Beim Übernehmen bleibt der Lead der Anfrage verknüpft.
 - Nach dem Senden des Dossiers setzt Dimension Work «Antwort erwartet bis» und erinnert ans Nachfragen bei Youdera. Bei **Vertrag** oder **Verloren** schliessen sich offene Aufgaben des Projekts.
 
 ## Häufige Fragen {#fragen}
 
 ### Woher kommen die Punkte?
 
-Aus Dachgrösse, Verbrauch, Heizung, Gebäudeart und Stichworten. Die Gewichte stehen unter **Annahmen**.
+Nur aus PV: Grösse in kWp (bis 35), Eigenverbrauch (bis 25), wer entscheidet (bis 20), warum jetzt (bis 10) und Nähe (bis 10), dazu die Youdera-Ampel. Unter 150 kWp, Gemeinden, Kantone und reine Heizungen kommen nicht in die Liste. Die Gewichte stehen unter **Annahmen**.
+
+### Warum steht ein Grossprojekt nicht bei den Leads?
+
+Weil ein gefundenes Dach noch keine Anfrage ist. Es bleibt im Bereich Grossprojekte, bis du **An Verkauf übergeben** drückst. So bleiben Leads, Kunden und Kennzahlen sauber.
 
 ### Warum steht «Passt so nicht» oder «Schon PV»?
 
@@ -104,6 +111,8 @@ Grossprojekte melden neue Treffer nie per Mail, nur Glocke und Mein Tag. Mails a
 Youdera finanziert und besitzt die Anlage, wir bauen und warten sie. Der Rechner zeigt die Marge am Bau und die Wartung pro Jahr; beides steht nie im PDF für den Kunden.
 
 ## Neu {#neu}
+
+- 01.01.2027: Grossprojekte sind ein Magnet für grosse PV-Aufträge: Punkte nur noch für PV (Grösse ab 150 kWp, Eigenverbrauch, wer entscheidet, warum jetzt, Nähe), Gemeinden und reine Heizungen fallen heraus. **Übernehmen** legt keinen Lead mehr an, erst **An Verkauf übergeben**. Reiter **Diese Woche**, **In Arbeit**, **Später**; Karten mit Auftrag in CHF und Gründen in Worten; Glocke gebündelt; Mein Tag nur, wenn du etwas tun musst.
 
 - 29.12.2026: Anfragen von halora.ch über «Kauf prüfen» und «Contracting prüfen» erscheinen im Mandat Halora von selbst als Grossprojekt «zu prüfen».
 - 29.12.2026: Im Mandat Halora ist ein Grossprojekt ein Vorgang von der Bewilligung bis zum Vertrag: nächster Schritt mit Datum als Pflicht, **Heute fällig** auf Mein Tag, Website-Anfragen derselben Firma am bestehenden Projekt, Erinnerung an Youdera, Dossier nur mit Einverständnis des Kunden. Die Leistung nennt, woher die Zahl kommt («auf den Verbrauch ausgelegt»). Im Mandat Dimension bleibt alles wie bisher.

@@ -2,16 +2,16 @@ import AxeBuilder from '@axe-core/playwright'
 import { devices, expect, test, type Page } from '@playwright/test'
 import { anmelden, brauchtDatenbank } from './hilfen'
 
-// Phase 8c: Grossprojekte für Contracting. Die Administration erfasst ein Schulhaus von Hand, sieht Punkte, Aufschlüsselung
-// und Schätzung, verwirft zuerst ohne Grund (Fehler), stellt es in «Beobachten», holt es zurück und bewilligt: Es kommt
-// in die Pipeline (Stufe, nächster Schritt, Verlauf, Rechner). Am Handy: Liste und Akte ohne Verstösse gegen die
-// Barrierefreiheit.
+// Phase 8c mit PV-Magnet (Entscheid 0082): Die Administration erfasst eine Käserei mit Kühlung von Hand, sieht Punkte,
+// Aufschlüsselung (nur PV) und Schätzung, verwirft zuerst ohne Grund (Fehler), legt es auf «Später» und übernimmt: Es
+// kommt ohne Lead in «In Arbeit» (Stufe, nächster Schritt, Verlauf, Rechner), der Lead entsteht erst mit «An Verkauf
+// übergeben». Am Handy: Liste und Akte ohne Verstösse gegen die Barrierefreiheit.
 
 test.describe.configure({ mode: 'serial' })
 brauchtDatenbank()
 
 const kennung = String(Date.now()).slice(-5)
-const titel = `E2E Schulhaus ${kennung}`
+const titel = `E2E Käserei ${kennung}`
 
 /** WCAG 2.1 AA; Meldungen ausgenommen. */
 async function verstoesse(page: Page): Promise<string[]> {
@@ -39,14 +39,14 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await page.getByRole('button', { name: 'Grossprojekt erfassen' }).click()
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Titel').fill(titel)
-  await dialog.getByLabel('Quelle (Link oder Fundort)').fill('Gespräch mit der Gemeinde')
+  await dialog.getByLabel('Quelle (Link oder Fundort)').fill('Gespräch an der Messe')
   await dialog.getByLabel('PLZ').fill('1630')
   await dialog.getByLabel('Gemeinde').fill('Bulle')
-  await dialog.getByLabel('Bauherrschaft', { exact: true }).fill('Commune de Test')
+  await dialog.getByLabel('Bauherrschaft', { exact: true }).fill('Fromagerie Test SA')
   await dialog.getByRole('combobox', { name: 'Art der Bauherrschaft' }).click()
-  await page.getByRole('option', { name: 'Gemeinde' }).click()
+  await page.getByRole('option', { name: 'Firma' }).click()
   await dialog.getByRole('combobox', { name: 'Nutzung' }).click()
-  await page.getByRole('option', { name: 'Schule' }).click()
+  await page.getByRole('option', { name: 'Kühlung' }).click()
   await dialog.getByLabel('Geeignete Dachfläche (m²)').fill('1200')
   await dialog.getByRole('combobox', { name: 'Heizung', exact: true }).click()
   await page.getByRole('option', { name: 'Öl' }).click()
@@ -56,8 +56,9 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   // Die Akte öffnet sich gleich: Punkte, Aufschlüsselung, Schätzung.
   const akte = page.getByRole('dialog', { name: titel })
   await expect(akte).toContainText(/\d+ Punkte/)
-  await expect(akte).toContainText('PV und Wärme')
-  await expect(akte).toContainText('Eigenverbrauch · Schule')
+  await expect(akte).toContainText('Grösse · 216 kWp')
+  await expect(akte).toContainText('Eigenverbrauch · Kühlung')
+  await expect(akte).toContainText('Wer entscheidet · Firma')
   await expect(akte).toContainText('216 kWp')
   await expect(akte).toContainText('Rp./kWh')
   // Recherche zu Eigentümer und Ansprechperson folgt vom Zeitplan; verantwortlich bei uns ist änderbar.
@@ -72,26 +73,29 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await expect(frage.getByText('Bitte ausfüllen.')).toBeVisible()
   await frage.getByRole('button', { name: 'Abbrechen' }).click()
 
-  await akte.getByRole('button', { name: 'Beobachten' }).click()
-  frage = page.getByRole('dialog', { name: 'Grossprojekt beobachten' })
-  await frage.getByLabel('Grund').fill('Budget der Gemeinde abwarten')
-  await frage.getByRole('button', { name: 'Beobachten' }).click()
+  await akte.getByRole('button', { name: 'Später' }).click()
+  frage = page.getByRole('dialog', { name: 'Grossprojekt später anschauen' })
+  await frage.getByLabel('Grund').fill('Dachsanierung abwarten')
+  await frage.getByRole('button', { name: 'Später' }).click()
   await expect(frage).toBeHidden()
-  await expect(akte).toContainText('Budget der Gemeinde abwarten')
-  await expect(akte.getByText('Beobachten', { exact: true })).toBeVisible()
+  await expect(akte).toContainText('Dachsanierung abwarten')
+  await expect(akte.getByText('Später', { exact: true })).toBeVisible()
 
-  // Bewilligen: Das Grossprojekt bleibt hier und öffnet als Projekt-Akte (Pipeline bis zum Vertrag), der Lead ist verknüpft.
-  await akte.getByRole('button', { name: 'Bewilligen' }).click()
-  await expect(page.getByRole('heading', { name: 'Commune de Test', level: 1 })).toBeVisible()
+  // Übernehmen: Das Grossprojekt öffnet als Projekt-Akte (In Arbeit bis zum Vertrag), noch ohne Lead.
+  await akte.getByRole('button', { name: 'Übernehmen' }).click()
+  await expect(page.getByRole('heading', { name: 'Fromagerie Test SA', level: 1 })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Zum Lead' })).toBeHidden()
+  // Erst «An Verkauf übergeben» legt Kunde und Lead an.
+  await page.getByRole('button', { name: 'An Verkauf übergeben' }).click()
   await expect(page.getByRole('link', { name: 'Zum Lead' })).toBeVisible()
   const stufen = page.getByRole('list', { name: 'Stufen bis zum Vertrag' })
   await expect(stufen.getByRole('button', { name: /Qualifizieren/ })).toHaveAttribute('aria-current', 'step')
   await page.getByRole('button', { name: 'Weiter: Erstkontakt' }).click()
   await expect(stufen.getByRole('button', { name: /Erstkontakt/ })).toHaveAttribute('aria-current', 'step')
-  await page.getByLabel('Was ist als Nächstes zu tun?').fill('Gemeindeschreiber anrufen')
+  await page.getByLabel('Was ist als Nächstes zu tun?').fill('Betriebsleiter anrufen')
   await page.getByLabel('Bis wann?').fill('2030-01-15')
   await page.getByRole('button', { name: 'Speichern' }).first().click()
-  await expect(page.getByText('Nächster Schritt: Gemeindeschreiber anrufen (bis 15.01.2030)')).toBeVisible()
+  await expect(page.getByText('Nächster Schritt: Betriebsleiter anrufen (bis 15.01.2030)')).toBeVisible()
   await page.getByRole('group', { name: 'Art des Eintrags' }).getByRole('button', { name: 'Anruf' }).click()
   await page.getByLabel('Was ist passiert?').fill('Interessiert, Termin im Januar')
   await page.getByRole('button', { name: 'Festhalten' }).click()
@@ -122,10 +126,10 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await fenster.getByRole('button', { name: 'Senden' }).click()
   await expect(page.getByRole('button', { name: 'Dossier nochmals senden' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
-  // In der Pipeline steht es unter «Erstkontakt» mit dem nächsten Schritt.
-  await page.getByRole('button', { name: /^Pipeline/ }).click()
+  // In «In Arbeit» steht es unter «Erstkontakt» mit dem nächsten Schritt.
+  await page.getByRole('button', { name: /^In Arbeit/ }).click()
   const spalte = page.getByRole('region', { name: 'Erstkontakt' })
-  await expect(spalte.getByRole('button', { name: /Commune de Test.*Gemeindeschreiber anrufen/ }).first()).toBeVisible()
+  await expect(spalte.getByRole('button', { name: /Fromagerie Test SA.*Betriebsleiter anrufen/ }).first()).toBeVisible()
 
   // Dachsuche: Stand bei den Annahmen, die Administration kann sie anhalten und wieder starten.
   await page.goto('/#/contracting?ansicht=annahmen')
