@@ -6,11 +6,12 @@
 -- 2. «Nur verbindliche Offerte»: Eine Richtofferte trägt das Merkmal `richtofferte`, hat kein «annehmbar bis»,
 --    kann nicht angenommen werden, und aus ihr entsteht weder Auftrag noch Werkvertrag.
 
-alter table public.offerten add column richtofferte boolean not null default false;
+alter table public.offerten add column if not exists richtofferte boolean not null default false;
 comment on column public.offerten.richtofferte is 'Unverbindliche Richtofferte: nie angenommen, kein Werkvertrag daraus';
 -- Bisherige Richtofferten aus dem Fenster «Richtofferte» tragen deren Titel; entschiedene bleiben, wie sie sind.
 update public.offerten set richtofferte = true
- where titel in ('Richtofferte', 'Offre indicative') and status in ('in_arbeit', 'offeriert');
+ where titel in ('Richtofferte', 'Offre indicative') and status in ('in_arbeit', 'offeriert')
+   and eturnity_id is null and stueckliste is null;
 
 /** Sperrt «angenommen» für eine Richtofferte, egal über welchen Weg (Akte, Pipeline, Auftrag, Portal). */
 create or replace function intern.richtofferte_pruefen() returns trigger
