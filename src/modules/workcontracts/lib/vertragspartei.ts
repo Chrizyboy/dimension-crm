@@ -63,7 +63,7 @@ const AGB_EIGEN: Record<'halora', Record<'de' | 'fr', Record<string, string>>> =
         '12.3. Die Gewährleistung für das Werk beträgt 5 Jahre ab Abnahme. Es gelten die Bestimmungen von Ziffer 15.',
       // «Dimension Solaire» wird wie überall durch die Vertragspartei ersetzt.
       // Prüfrunde 5 (B1, K5-06): Halora baut auch Wärmepumpen, Klima, Ladestationen und Dächer, und jeder Vertrag
-      // hat einen eigenen Zahlungsplan. Vorschlag an Chris, Karte vom 01.01.2027.
+      // hat einen eigenen Zahlungsplan. Chris 01.01.2027 (Karte): «Beide Ziffern anpassen».
       'Diese AGB gelten für Verträge über die Erstellung oder Lieferung von Solaranlagen oder Teilen davon an Endkunden.':
         'Diese AGB gelten für Verträge über die Erstellung oder Lieferung von Solaranlagen, Batteriespeichern, Ladestationen, Wärmepumpen, Klimaanlagen und Dacharbeiten oder Teilen davon an Endkunden.',
       '9.1.':
