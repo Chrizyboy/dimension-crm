@@ -6,7 +6,7 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/schalter'
-import { mailVorbereiten, type MailEntwurf } from '@/services/ausgang'
+import { ausgangStand, mailVorbereiten, type MailEntwurf } from '@/services/ausgang'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { ausgangJetztSenden, useMeineMicrosoftVerbindung } from '@/services/integrationen'
@@ -50,19 +50,21 @@ export function MailDialog({
     setLaeuft(sofort ? 'senden' : 'ablegen')
     try {
       const anhaenge = dateien.filter((d) => gewaehlt.has(d.id)).map((d) => ({ dokument_id: d.id, name: d.name }))
-      await mailVorbereiten({ ...w, anhaenge }, sofort)
+      const id = await mailVorbereiten({ ...w, anhaenge }, sofort)
       onFertig?.(w)
       if (sofort) {
-        const r = await ausgangJetztSenden().catch(() => null)
-        if (r && r.fehler > 0)
+        // Meldung nach dem Stand genau dieser Mail, nicht nach dem ganzen Ausgangskorb.
+        await ausgangJetztSenden().catch(() => null)
+        const stand = await ausgangStand(id).catch(() => null)
+        if (stand === 'fehler')
           melde('warnung', {
             de: 'Nicht gesendet: liegt im Ausgangskorb unter «Fehler»',
             fr: "Non envoyé : dans la boîte d'envoi sous « Erreurs »",
           })
         else
-          melde(r && r.gesendet > 0 ? 'ok' : 'info', {
-            de: r && r.gesendet > 0 ? 'Mail gesendet' : 'Mail freigegeben, wird in Kürze gesendet',
-            fr: r && r.gesendet > 0 ? 'E-mail envoyé' : 'E-mail approuvé, envoi sous peu',
+          melde(stand === 'gesendet' ? 'ok' : 'info', {
+            de: stand === 'gesendet' ? 'Mail gesendet' : 'Mail freigegeben, wird in Kürze gesendet',
+            fr: stand === 'gesendet' ? 'E-mail envoyé' : 'E-mail approuvé, envoi sous peu',
           })
         onGesendet?.()
       } else {
