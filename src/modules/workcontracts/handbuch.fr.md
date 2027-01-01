@@ -116,6 +116,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Le contrat d’entreprise nomme toutes les installations de l’offre (p. ex. photovoltaïque et pompe à chaleur), et l’installation solaire figure dans le matériel même sans nombre de modules. **Créer la commande** coche déjà les options de la variante choisie (p. ex. batterie). Dès que la facture d’une tranche est émise, le contrat affiche son échéance. Si le client signe dans le portail, l’aperçu ne nomme la personne qui signe pour nous qu’à la validation.
 - 01.01.2027: Halora : **Annuler** et **Mettre à la corbeille** ne sont proposés sur un contrat d’entreprise qu’à Andreas Meyer et Chris Rosenberg. Les autres ne voient pas ces boutons et lisent dessous à qui s’adresser.
 - 01.01.2027: Halora : si un contrat validé est modifié, la validation n’est plus valable. Le bandeau vert disparaît et Chris et Andreas reçoivent la cloche. Si l’une des deux personnes a renvoyé le contrat avec un motif, l’autre le voit aussi avant d’envoyer.
 - 01.01.2027: Dans le mandat Halora, chaque contrat d’entreprise est validé par Andreas Meyer ou Chris Rosenberg, par e-mail comme pour le portail client, et eux seuls signent pour l’entreprise. Les autres choisissent **Demander la validation** dans le dossier du contrat ; les deux reçoivent une notification et envoient, valident ou renvoient le contrat avec **Renvoyer à …** et le motif.

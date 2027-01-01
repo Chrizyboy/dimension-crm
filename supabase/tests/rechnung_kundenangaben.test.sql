@@ -2,7 +2,7 @@
 -- leere Felder nichts verdecken und eine von Hand gesetzte Fälligkeit bleibt.
 -- Ausführen: npm run db:test
 begin;
-select plan(6);
+select plan(8);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000052a1', 'rk-bh@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -38,6 +38,10 @@ select is((select rechnung_an from public.rechnungen where id = (select id from 
 select public.rechnung_stellen((select id from t_r where name = 'vera'), current_date);
 select is((select faellig_am from public.rechnungen where id = (select id from t_r where name = 'vera')), current_date + 10,
   'eigene Zahlungsfrist des Kunden gilt beim Stellen');
+select is((select faellig_am from public.zahlungsplan where id = '00000000-0000-0000-0000-0000000052f1'), current_date + 10,
+  'Rate im Vertrag übernimmt die Fälligkeit der gestellten Rechnung (Prüfrunde 5, K5-06a)');
+select is((select faellig_am from public.zahlungsplan where id = '00000000-0000-0000-0000-0000000052f2'), current_date,
+  'Rate mit Rechnung im Entwurf behält ihr Datum');
 select public.rechnung_stellen((select id from t_r where name = 'otto'), current_date);
 select is((select faellig_am from public.rechnungen where id = (select id from t_r where name = 'otto')),
   current_date + (select zahlungsfrist_tage from public.firmen f join public.rechnungen r on r.firma_id = f.id

@@ -64,11 +64,16 @@ describe('Vertragspartei je Mandat', () => {
     expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'fr' }, halora).agb)).toEqual([
       '12.3. La garantie pour les défauts de l’ouvrage est de 5 ans dès la réception. Les dispositions du chiffre 15 s’appliquent.',
     ])
-    // Nur diese eine Ziffer weicht ab: gleich viele Abschnitte und Absätze wie in der Vorlage.
+    // Nur 12.3, der Geltungsbereich (2) und 9.1 weichen ab (Prüfrunde 5): gleich viele Abschnitte und Absätze.
     const v = vertragInhalt({ ...BEISPIEL, sprache: 'de' }, halora).agb
     const vorlage = agbFuer('Halora Energie AG', false)
     expect(v.map(([t, a]) => [t, a.length])).toEqual(vorlage.map(([t, a]) => [t, a.length]))
-    expect(v.flatMap(([, a]) => a).filter((a, i) => a !== vorlage.flatMap(([, b]) => b)[i])).toHaveLength(1)
+    expect(v.flatMap(([, a]) => a).filter((a, i) => a !== vorlage.flatMap(([, b]) => b)[i])).toHaveLength(3)
+    const alle = v.flatMap(([, a]) => a).join(' ')
+    expect(alle).toContain('Wärmepumpen, Klimaanlagen')
+    expect(alle).toContain(
+      '9.1. Die Zahlungen richten sich nach dem Zahlungsplan im Werkvertrag. Ist keiner festgelegt, verlangt die Halora Energie AG',
+    )
 
     const dimension = einstellungFuerMandat(EINSTELLUNG, WERT, 'dimension')
     expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'de' }, dimension).agb)).toEqual([

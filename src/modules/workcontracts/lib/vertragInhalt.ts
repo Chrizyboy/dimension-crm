@@ -1,3 +1,4 @@
+import { gewerke, gewerkeText } from './gewerke'
 import { formatChf, formatDatum } from '@/lib/format'
 import type { OffertPosition, Werkvertrag, WerkvertragEinstellung } from '../types'
 import { aufteilen, positionText } from './positionen'
@@ -77,14 +78,24 @@ export function vorlagePasst(w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batt
   return (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0 || !!w.batterie
 }
 
-/** Vorschlag für die Zeile unter den Parteien, z. B. «19.2 kWp Photovoltaikanlage in Meisterschwanden». */
+/**
+ * Vorschlag für die Zeile unter den Parteien, z. B. «19.2 kWp Photovoltaikanlage in Meisterschwanden». Mit mehreren
+ * Gewerken nennt sie alle («… Photovoltaikanlage und Wärmepumpe in Villmergen», Prüfrunde 5, B1).
+ */
 export function vorschlagGegenstand(
   w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batterie' | 'objekt' | 'sprache' | 'titel'>,
+  bestellt: readonly Pick<OffertPosition, 'bezeichnung'>[] = [],
 ): string {
   const fr = w.sprache === 'fr'
   const ort = w.objekt.ort ?? ''
   const pv = (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0
   const kwp = w.kwp ? w.kwp.toLocaleString(fr ? 'fr-CH' : 'de-CH') : null
+  const liste = gewerke(w, bestellt)
+  if (liste.some((g) => g !== 'pv' && g !== 'speicher')) {
+    const alle = gewerkeText(liste, fr, kwp)
+    const text = alle.charAt(0).toUpperCase() + alle.slice(1)
+    return ort ? `${text} ${fr ? 'à' : 'in'} ${ort}` : text
+  }
   const was = pv
     ? fr
       ? `Installation photovoltaïque${kwp ? ` de ${kwp} kWc` : ''}`
@@ -103,7 +114,13 @@ export function vorschlagMaterial(
 ): string {
   const fr = w.sprache === 'fr'
   return [
-    w.anzahlModule ? `${w.anzahlModule} ${fr ? 'modules' : 'Module'}` : null,
+    w.anzahlModule
+      ? `${w.anzahlModule} ${fr ? 'modules' : 'Module'}`
+      : // Ohne Modulzahl (Richtofferte, Variante) trotzdem die Solaranlage nennen, sonst stünde nur die Batterie da
+        // (Prüfrunde 5, K5-06c).
+        Number(w.kwp) > 0
+        ? `${fr ? 'modules photovoltaïques' : 'Solarmodule'} ${fr ? 'pour' : 'für'} ${w.kwp} kWp`
+        : null,
     w.wechselrichter ? `${fr ? 'onduleur' : 'Wechselrichter'} ${w.wechselrichter}` : null,
     w.batterie ? `${fr ? 'batterie' : 'Batterie'} ${w.batterie}` : null,
   ]
@@ -136,6 +153,10 @@ export function vertragInhalt(
   const pv = (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0
   const nurBatterie = !pv && !!w.batterie
   const { bestellt, offen } = aufteilen(positionen, a.gewaehlt)
+  // Mehr als Photovoltaik und Speicher (Wärmepumpe, Klima, Ladestation, Dach): alle Gewerke nennen (Prüfrunde 5, B1).
+  const liste = gewerke(w, bestellt)
+  const mehrere = liste.some((g) => g !== 'pv' && g !== 'speicher')
+  const gegenstand = a.gegenstand?.trim() || vorschlagGegenstand(w, bestellt)
   const offerte = w.angebotAm ? formatDatum(w.angebotAm) : null
   const B = (fett: string, rest = ''): Teil[] => [{ text: fett, fett: true }, ...(rest ? [{ text: rest }] : [])]
   const gemaessOfferte = `${T(' gemäss Offerte', ' selon l’offre')}${w.offerteNummer ? ` ${w.offerteNummer}` : ''}${offerte ? T(` vom ${offerte}`, ` du ${offerte}`) : ''}`
@@ -209,7 +230,7 @@ export function vertragInhalt(
       ? T('Auftragsbestätigung', 'Confirmation de commande')
       : T('Werkvertrag zwischen', 'Contrat d’entreprise entre'),
     parteien: `${firma}   &   ${w.name}`,
-    gegenstand: a.gegenstand?.trim() || vorschlagGegenstand(w),
+    gegenstand,
     kundeTitel: T('Auftraggeber (Kunde):', 'Maître d’ouvrage (client) :'),
     kunde: [
       [d(T('Name/Firma', 'Nom/Société')), w.name],
@@ -245,26 +266,18 @@ export function vertragInhalt(
             },
           ]
         : []),
-      {
-        text: T(
-          `Die ${firma} verpflichtet sich, ${nurBatterie ? 'einen ' : 'eine '}`,
-          `${firma} s’engage à planifier, livrer et installer ${nurBatterie ? 'un ' : 'une '}`,
-        ),
-      },
-      {
-        text: nurBatterie
-          ? T('schlüsselfertigen Batteriespeicher', 'système de stockage par batterie clé en main')
-          : T('schlüsselfertige Photovoltaikanlage', 'installation photovoltaïque clé en main'),
-        fett: true,
-      },
-      {
-        text: nurBatterie
-          ? T(
-              ' zu planen, liefern und installieren, angeschlossen an die bestehende Photovoltaikanlage.',
-              ', raccordé à l’installation photovoltaïque existante.',
-            )
-          : T(' zu planen, liefern und installieren.', '.'),
-      },
+      ...(mehrere
+        ? [
+            {
+              text: T(
+                `Die ${firma} verpflichtet sich, folgende Anlagen schlüsselfertig zu planen, liefern und installieren: `,
+                `${firma} s’engage à planifier, livrer et installer clés en main : `,
+              ),
+            },
+            { text: gewerkeText(liste, fr, w.kwp ? w.kwp.toLocaleString(fr ? 'fr-CH' : 'de-CH') : null), fett: true },
+            { text: '.' },
+          ]
+        : einleitungEinzeln(T, firma, nurBatterie)),
     ],
     leistungenTitel: T('Der Leistungsumfang umfasst:', 'Les prestations comprennent :'),
     leistungen,
@@ -356,8 +369,32 @@ export function vertragInhalt(
           'Par la signature ci-dessous, le client confirme avoir lu et accepté les présentes CG.',
         ),
     kundeUnterschreibt: !ab,
-    ...(eigen
-      ? { blatt: vertragBlatt(w, e, { firma, gegenstand: a.gegenstand?.trim() || vorschlagGegenstand(w), ort, ab }) }
-      : {}),
+    ...(eigen ? { blatt: vertragBlatt(w, e, { firma, gegenstand, ort, ab }) } : {}),
   }
+}
+
+/** Einleitung von Ziffer 1 für nur Photovoltaik oder nur einen Batteriespeicher (Vorlage Muri). */
+function einleitungEinzeln(T: (de: string, fr: string) => string, firma: string, nurBatterie: boolean): Teil[] {
+  return [
+    {
+      text: T(
+        `Die ${firma} verpflichtet sich, ${nurBatterie ? 'einen ' : 'eine '}`,
+        `${firma} s’engage à planifier, livrer et installer ${nurBatterie ? 'un ' : 'une '}`,
+      ),
+    },
+    {
+      text: nurBatterie
+        ? T('schlüsselfertigen Batteriespeicher', 'système de stockage par batterie clé en main')
+        : T('schlüsselfertige Photovoltaikanlage', 'installation photovoltaïque clé en main'),
+      fett: true,
+    },
+    {
+      text: nurBatterie
+        ? T(
+            ' zu planen, liefern und installieren, angeschlossen an die bestehende Photovoltaikanlage.',
+            ', raccordé à l’installation photovoltaïque existante.',
+          )
+        : T(' zu planen, liefern und installieren.', '.'),
+    },
+  ]
 }

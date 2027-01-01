@@ -42,6 +42,7 @@ export default function EingangAkte({
   const bearbeiten = useOffertAenderung((uebernehmen: boolean) =>
     setzeEingangStatus(e?.id ?? '', 'bearbeitung', { uebernehmen }),
   )
+  const richtWeg = Boolean(e?.richtofferte && !e.offerteId)
   const meinVorname = ich?.name.split(' ')[0] ?? ''
   const andere = e?.von && e.von !== meinVorname && (e.status === 'bearbeitung' || e.status === 'rueckfrage')
 
@@ -89,11 +90,22 @@ export default function EingangAkte({
                 {t('offerten.eingang.andere', { name: e.von, seit: e.seit ? formatRelativ(e.seit, sprache) : '' })}
               </p>
             )}
+            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben. «Bearbeiten»,
+                «Zur Prüfung» und «Versendet» legten hier eine gewöhnliche Offerte an, danach war der Weg zur Richtofferte weg und das
+                Portal zeigte den Richtpreis als verbindliche Offerte (Prüfrunde 5, K5-03): darum erst mit Offerte. */}
+            {richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <Knopfleiste haupt="erste" className="border-b pb-3">
-              <Button size="sm" laedt={bearbeiten.isPending} onClick={() => void nimm()}>
-                <Hand />
-                {t(andere ? 'offerten.eingang.uebernehmen' : 'offerten.eingang.bearbeiten')}
-              </Button>
+              {(!richtWeg || andere) && (
+                <Button
+                  size="sm"
+                  variant={richtWeg ? 'secondary' : 'primary'}
+                  laedt={bearbeiten.isPending}
+                  onClick={() => void nimm()}
+                >
+                  <Hand />
+                  {t(andere ? 'offerten.eingang.uebernehmen' : 'offerten.eingang.bearbeiten')}
+                </Button>
+              )}
               <Button
                 size="sm"
                 variant="secondary"
@@ -104,26 +116,30 @@ export default function EingangAkte({
                 <MessageCircleQuestion />
                 {t('offerten.status.rueckfrage')}
               </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  setDialog('pruefung')
-                }}
-              >
-                <ShieldCheck />
-                {t('offerten.eingang.zurPruefung')}
-              </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  setDialog('offeriert')
-                }}
-              >
-                <Send />
-                {t('offerten.eingang.versendet')}
-              </Button>
+              {!richtWeg && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDialog('pruefung')
+                  }}
+                >
+                  <ShieldCheck />
+                  {t('offerten.eingang.zurPruefung')}
+                </Button>
+              )}
+              {!richtWeg && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDialog('offeriert')
+                  }}
+                >
+                  <Send />
+                  {t('offerten.eingang.versendet')}
+                </Button>
+              )}
               {e.offerteId && (
                 <Button
                   size="sm"
@@ -147,7 +163,7 @@ export default function EingangAkte({
                 {t('offerten.akte.lead')}
               </Button>
             </Knopfleiste>
-            {!e.offerteId && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
+            {!e.offerteId && !richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <AkteAbschnitt titel={t('offerten.eingang.angaben')}>
               <dl>
                 <Angabe label={t('offerten.spalte.termin')}>
