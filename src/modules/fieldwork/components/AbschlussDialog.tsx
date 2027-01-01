@@ -51,6 +51,8 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
     r.art === 'ibn'
       ? (punkte.data ?? []).filter((p) => r.pruefpunkte[p.schluessel] == null || r.pruefpunkte[p.schluessel] === '')
       : []
+  // Wie die Datenbank: gar kein Punkt ausgefüllt sperrt, auch wenn die Liste (offline) nicht geladen ist.
+  const keinerBeantwortet = r.art === 'ibn' && !Object.values(r.pruefpunkte).some((v) => v != null && v !== '')
   const punkteListe = punkteOffen.map((p) => (sprache === 'fr' ? p.fr : p.de)).join(', ')
   // Montage mit Einsatz: Pflichtfotos gelten für die ganze Baustelle und erst bei der Abnahme.
   const fotosFehlen =
@@ -66,7 +68,7 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
   const fehlt =
     !r.arbeiten?.trim() && !schritteHeute
       ? t('baustelle.abschluss.arbeitenFehlen')
-      : punkteOffen.length > 0 && punkteOffen.length === (punkte.data ?? []).length
+      : keinerBeantwortet
         ? t('baustelle.abschluss.pruefpunkteFehlen')
         : punkteOffen.length > 0 && !punkteOk
           ? t('baustelle.abschluss.pruefpunkteBestaetigen')
@@ -133,7 +135,7 @@ export function AbschlussDialog({ rapport: r, onSchliessen }: { rapport: Rapport
         }
       >
         <div className="flex flex-col gap-4">
-          {punkteOffen.length > 0 && punkteOffen.length < (punkte.data ?? []).length && (
+          {punkteOffen.length > 0 && !keinerBeantwortet && (
             <div role="alert" className="bg-warn-soft flex flex-col gap-2 rounded-md p-3 text-sm">
               <p>{t('baustelle.abschluss.pruefpunkteOffen', { liste: punkteListe })}</p>
               <label className="flex items-start gap-2">

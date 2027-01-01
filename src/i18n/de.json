@@ -13365,7 +13365,8 @@
       "werbemittel": "Werbemittel",
       "kreditor_zahlungen": "Lieferantenzahlungen",
       "finanz_konten": "Bankkonten",
-      "zahllaeufe": "Zahlläufe"
+      "zahllaeufe": "Zahlläufe",
+      "rechnung_zahlungen": "Zahlung"
     }
   },
   "zugehoerigkeit": {

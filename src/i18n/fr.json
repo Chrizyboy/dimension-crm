@@ -13365,7 +13365,8 @@
       "werbemittel": "Supports publicitaires",
       "kreditor_zahlungen": "Paiements fournisseurs",
       "finanz_konten": "Comptes bancaires",
-      "zahllaeufe": "Lots de paiement"
+      "zahllaeufe": "Lots de paiement",
+      "rechnung_zahlungen": "Paiement"
     }
   },
   "zugehoerigkeit": {

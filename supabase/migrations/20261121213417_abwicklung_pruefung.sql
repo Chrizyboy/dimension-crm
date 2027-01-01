@@ -222,6 +222,12 @@ begin
        and exists (select 1 from public.kontakte where id = p_id and zusammengefuehrt_in is not null) then
       return 'papierkorb.zusammengefuehrt';
     end if;
+    -- Eine Zahlung kommt nicht auf eine inzwischen stornierte Rechnung zurück.
+    if p_tabelle = 'rechnung_zahlungen'
+       and exists (select 1 from public.rechnung_zahlungen z join public.rechnungen r on r.id = z.rechnung_id
+                    where z.id = p_id and r.status = 'storniert') then
+      return 'papierkorb.gebucht';
+    end if;
     return null;
   end if;
 
@@ -372,7 +378,7 @@ begin
     end if;
     v_projekt := v_zp.projekt_id;
     -- Art nach der Reihenfolge im Zahlungsplan, nicht nach der Reihenfolge der Entwürfe: erste Tranche =
-    -- Anzahlung, letzte = Schluss (mit den bestätigten Nachträgen), dazwischen Teilrechnung (Prüfung 1.1.2027).
+    -- Anzahlung, letzte = Schluss, dazwischen Teilrechnung (Prüfung 1.1.2027).
     select case when x.n > 1 and x.nr = x.n then 'schluss' when x.nr = 1 then 'anzahlung' else 'teilzahlung' end
       into v_art
       from (select z.id, row_number() over (order by z.reihenfolge nulls last, z.faellig_am nulls last, z.erstellt_am, z.id) as nr,
@@ -382,7 +388,15 @@ begin
     v_inkl := true;
     v_pos := jsonb_build_array(jsonb_build_object('text', v_zp.bezeichnung, 'menge', 1, 'einheit', 'pauschal',
                                                   'preis_rappen', v_zp.betrag_rappen, 'bezug', 'tranche', 'bezug_id', v_zp.id));
-    if v_art = 'schluss' then v_pos := v_pos || intern.nachtrag_positionen(v_projekt, null, true, v_satz); end if;
+    -- Bestätigte Nachträge wie bisher auf den zuletzt angelegten Entwurf (keine andere Tranche mehr offen), auch wenn
+    -- die Tranche mit der höchsten Reihenfolge früher verrechnet wurde: sonst gingen sie verloren.
+    select count(*) into v_rest from public.zahlungsplan z
+     where z.projekt_id = v_projekt and z.geloescht_am is null and z.id <> v_zp.id
+       and not exists (select 1 from public.rechnungen r where r.zahlungsplan_id = z.id and r.geloescht_am is null
+                         and r.status <> 'storniert');
+    if v_rest = 0 and (select count(*) from public.zahlungsplan where projekt_id = v_projekt and geloescht_am is null) > 1 then
+      v_pos := v_pos || intern.nachtrag_positionen(v_projekt, null, true, v_satz);
+    end if;
 
   elsif nullif(p ->> 'rapport_id', '') is not null then
     select * into v_ra from public.rapporte where id = (p ->> 'rapport_id')::uuid and geloescht_am is null;
@@ -498,10 +512,11 @@ language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.rechnungen r where r.id = p_id and r.abaninja_uuid is not null)
       or exists (select 1 from public.ausgangskorb a where a.bezug_tabelle = 'rechnungen' and a.bezug_id = p_id
                    and a.art = 'rechnung' and a.status = 'gesendet' and a.geloescht_am is null)
-      or exists (select 1 from public.rechnungen r
+      -- Jede abgelegte Fassung der Rechnung zählt, nicht nur die letzte: «Per Mail» legt beim Öffnen ein neues PDF ab.
+      or exists (select 1 from public.dokumente d
                    join public.ausgangskorb a on a.status = 'gesendet' and a.geloescht_am is null
-                    and a.anhaenge @> jsonb_build_array(jsonb_build_object('dokument_id', r.dokument_id))
-                  where r.id = p_id and r.dokument_id is not null)
+                    and a.anhaenge @> jsonb_build_array(jsonb_build_object('dokument_id', d.id))
+                  where d.bezug_tabelle = 'rechnungen' and d.bezug_id = p_id)
 $$;
 
 -- 7. Beträge mit Apostroph, Glocke «Bezahlt» mit Betrag -----------------------------------------------------
@@ -964,8 +979,7 @@ begin
   if w.status = 'storniert' then raise exception using errcode = 'P0001', message = 'werkvertrag.storniert'; end if;
   select * into z from public.zahlungsplan
    where projekt_id = w.projekt_id and geloescht_am is null
-   -- Erste Tranche wie in rechnung_entwurf (Art nach der Reihenfolge), sonst hiesse die Anzahlung «Teilrechnung».
-   order by reihenfolge nulls last, faellig_am nulls last, erstellt_am, id limit 1;
+   order by faellig_am nulls last, betrag_rappen desc limit 1;
   if not found then raise exception using errcode = 'P0001', message = 'werkvertrag.kein_zahlungsplan'; end if;
   select * into r from public.rechnungen
    where zahlungsplan_id = z.id and geloescht_am is null and status <> 'storniert' order by erstellt_am desc limit 1;

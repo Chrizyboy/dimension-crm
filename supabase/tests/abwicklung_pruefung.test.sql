@@ -1,11 +1,12 @@
 -- Prüft die Korrekturen nach der unabhängigen Prüfung der Abwicklung (1.1.2027): Bautermin in der Vergangenheit nur
--- mit Bestätigung, IBN nur mit allen Prüfpunkten, Zahlungen von Hand nur positiv und nicht in der Zukunft, Entfernen
+-- mit Bestätigung, IBN nicht ohne Prüfpunkte, Zahlungen von Hand nur positiv und nicht in der Zukunft, Entfernen
 -- und Storno im Verlauf, keine negative Rechnung, nichts aus einem stornierten Vertrag, Art des Entwurfs nach der
 -- Reihenfolge im Zahlungsplan, Aufgabe «Anzahlungsrechnung prüfen» erledigt sich, «versendet» auch als Anhang,
--- Service-Einsatz nicht vor dem Eingang, Anzahlungsrechnung zum Werkvertrag nur mit IBAN, Beträge mit Apostroph.
+-- Service-Einsatz nicht vor dem Eingang, Anzahlungsrechnung zum Werkvertrag nur mit IBAN,
+-- Beträge mit Apostroph im Verlauf.
 -- Ausführen: npm run db:test
 begin;
-select plan(25);
+select plan(26);
 set local timezone = 'Europe/Zurich';
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000ab0a1', 'ab-gl@test.local');
@@ -69,6 +70,15 @@ insert into public.aufgaben (titel, faellig_am, bezug_tabelle, bezug_id)
 select public.rechnung_stellen((select id from t_r where name = 'anz'));
 select ok((select erledigt_am is not null from public.aufgaben where bezug_id = '00000000-0000-0000-0000-0000000ab0e1'
             and titel like 'Anzahlungsrechnung prüfen%'), 'Aufgabe «Anzahlungsrechnung prüfen und stellen» erledigt sich beim Stellen');
+-- Als Anhang einer gesendeten Mail (z. B. mit dem Werkvertrag) gilt die Rechnung als versendet, auch wenn danach
+-- eine neuere Fassung des PDFs abgelegt wurde.
+insert into public.dokumente (id, name, speicher, bezug_tabelle, bezug_id) values
+  ('00000000-0000-0000-0000-0000000ab051', 'R-alt.pdf', 'intern', 'rechnungen', (select id from t_r where name = 'anz')),
+  ('00000000-0000-0000-0000-0000000ab052', 'R-neu.pdf', 'intern', 'rechnungen', (select id from t_r where name = 'anz'));
+insert into public.ausgangskorb (art, an, status, anhaenge) values
+  ('mail', 'kunde@example.test', 'gesendet', '[{"dokument_id": "00000000-0000-0000-0000-0000000ab051", "name": "R-alt.pdf"}]');
+update public.rechnungen set dokument_id = '00000000-0000-0000-0000-0000000ab052' where id = (select id from t_r where name = 'anz');
+select ok(intern.rechnung_versendet((select id from t_r where name = 'anz')), 'als Anhang einer gesendeten Mail versendet');
 insert into t_r select 'neg', public.rechnung_entwurf(jsonb_build_object('kontakt_id', '00000000-0000-0000-0000-0000000ab0c1'));
 update public.rechnungen set positionen = '[{"text": "Gutschrift", "menge": -3, "einheit": "Stk", "preis_rappen": 10000}]'
  where id = (select id from t_r where name = 'neg');

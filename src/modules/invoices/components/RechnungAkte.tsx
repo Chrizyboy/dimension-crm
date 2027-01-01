@@ -201,6 +201,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
           variant="secondary"
           disabled={zahlFehlt.length > 0}
           title={zahlFehlt.length > 0 ? t('rechnungen.senden.ohneZahlteil') : undefined}
+          aria-describedby={zahlFehlt.length > 0 ? 'rechnung-ohne-zahlteil' : undefined}
           onClick={() => {
             setFenster('senden')
           }}
@@ -256,7 +257,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
             <Schritte r={r} />
             <Hinweise r={r} />
             {gestellt && zahlFehlt.length > 0 && (
-              <p className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
+              <p id="rechnung-ohne-zahlteil" className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
                 {t('rechnungen.senden.ohneZahlteil')}
               </p>
             )}
@@ -355,6 +356,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
                               nurSymbol
                               tabelle="rechnung_zahlungen"
                               id={z.id}
+                              knopfText={t('rechnungen.akte.zahlungEntfernen')}
                               name={t('rechnungen.akte.zahlungName', {
                                 betrag: formatChf(z.betrag_rappen, { mitWaehrung: true }),
                                 datum: formatDatum(z.datum),
