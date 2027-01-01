@@ -23141,6 +23141,7 @@ export type Database = {
       firmenkarte_verbinden: { Args: { p_buchung: string; p_spese: string }; Returns: undefined }
       foto_titel_setzen: { Args: { p_dokument: string; p_titel: boolean }; Returns: undefined }
       foto_werbung_setzen: { Args: { p_erlaubt: boolean; p_grund?: string; p_rapport: string }; Returns: undefined }
+      freigabe_namen: { Args: Record<PropertyKey, never>; Returns: Json }
       fristen_melden: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_km_erinnern: { Args: { p_heute?: string }; Returns: number }
       fuhrpark_kosten: { Args: { p_jahr: number }; Returns: Json }
@@ -24080,6 +24081,7 @@ export type Database = {
       }
       rechnung_darf_freigeben: { Args: Record<PropertyKey, never>; Returns: boolean }
       rechnung_entwurf: { Args: { p: Json }; Returns: string }
+      rechnung_freigabe_anfragen: { Args: { p_id: string }; Returns: number }
       rechnung_mahnen: { Args: { p_id: string }; Returns: number }
       rechnung_mahnsperre: { Args: { p_bis: string; p_grund: string; p_id: string }; Returns: undefined }
       rechnung_notiz: { Args: { p_art: string; p_id: string; p_text: string }; Returns: undefined }

@@ -6,6 +6,13 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.72
+
+- Rechnungen (Halora): Wer freigibt, steht mit Namen da. Wer nicht freigeben darf, drückt **Zur Freigabe geben**, die Freigebenden bekommen eine Glocke. Eine gestellte Halora-Rechnung stornieren nur die Freigebenden.
+- Zahlungserinnerung und Mahnung beginnen mit dem Namen des Kunden und enden mit Absender und Firma. Eine Mail mit leerem Platzhalter lässt sich nicht mehr freigeben.
+- Projekte: Nach der Inbetriebnahme steht das Projekt auf **In Betrieb**, abgeschlossen ist es erst, wenn Fahrplan, Mängel und Raten erledigt sind. Fahrplan-Schritte in Klartext.
+- Monteur: Auf der Startseite gibt es die Karte **Baustelle & Rapporte**. Eine Rechnung ohne Mengenangabe öffnet wieder.
+
 ## 1.3.71
 
 - Kundenportal (Halora, noch aus): Das Portal hat **Bilder** (Offerte, Varianten, Anlage, Weitere Leistungen), bei der Anlage die Live-Ansicht **Jetzt gerade** (sobald die Anlage beim Hersteller angebunden ist) und neben der Ansprechperson ihr **Foto**. Das Foto lädt jede Person selbst hoch: Mein Konto › **Mein Foto**.

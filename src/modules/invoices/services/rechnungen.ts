@@ -233,3 +233,25 @@ export async function ladeOffeneRaten(projektId: string): Promise<{ anzahl: numb
   if (error) throw error
   return { anzahl: data.length, summe: data.reduce((a, x) => a + (x.betrag_rappen ?? 0), 0) }
 }
+
+/** Wer im aktiven Mandat freigibt, mit Namen (Kundenrechnung, hochgeladene Lieferantenrechnung, GL-Visum, Mahnlauf). */
+export interface FreigabeNamen {
+  rechnung: string[]
+  eingang: string[]
+  visum_gl: string[]
+  mahnung: string[]
+}
+
+/** Namen der Freigebenden aus der Datenbank, damit kein Text fest «Chris oder Andy» sagt (Prüfrunde 5). */
+export async function ladeFreigabeNamen(): Promise<FreigabeNamen> {
+  const { data, error } = await db().rpc('freigabe_namen')
+  if (error) throw error
+  return data as unknown as FreigabeNamen
+}
+
+/** Halora: Entwurf zur Freigabe geben (Glocke an die Freigebenden). Gibt zurück, wie viele benachrichtigt wurden. */
+export async function freigabeAnfragen(id: string): Promise<number> {
+  const { data, error } = await db().rpc('rechnung_freigabe_anfragen', { p_id: id })
+  if (error) throw error
+  return data
+}
