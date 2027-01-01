@@ -2121,7 +2121,8 @@
       "uebernehmenVersendet": "Als aktuelle Offerte übernehmen (Nachfassen beginnt neu)",
       "nichtGesendet": "Eine Version ändert nur die Werte. Als gesendet gilt die Offerte erst mit «Versendet».",
       "betragFalsch": "Bitte einen Betrag grösser als 0 eingeben, z. B. 12'500.00.",
-      "kwpFalsch": "Bitte eine Leistung grösser als 0 eingeben, z. B. 10.5."
+      "kwpFalsch": "Bitte eine Leistung grösser als 0 eingeben, z. B. 10.5.",
+      "pdfNichtErkannt": "PDF nicht erkannt: Es ist keine Eturnity-Offerte oder hat kein Total. Das PDF wird abgelegt; Betrag, kWp und Batterie bitte unten prüfen und von Hand eintragen."
     },
     "verlauf": {
       "leer": "Noch kein Verlauf",
@@ -2453,7 +2454,13 @@
       "voll": "Es gibt schon drei Varianten.",
       "quelle_richtofferte": "aus der Richtofferte gerechnet",
       "quelle_eturnity": "aus Eturnity",
-      "pdf": "PDF"
+      "pdf": "PDF",
+      "fehler": {
+        "betrag": "Variante {{k}}: Betrag exkl. MWST fehlt oder ist keine Zahl (z. B. 38'450.00).",
+        "titel": "Variante {{k}}: Bezeichnung höchstens 80 Zeichen.",
+        "kwp": "Variante {{k}}: kWp leer lassen oder eine Zahl über 0 eintragen.",
+        "batterie": "Variante {{k}}: Batterie höchstens 60 Zeichen."
+      }
     },
     "auswertung": {
       "zeitraum": "Zeitraum der Auswertung",

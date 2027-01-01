@@ -37,6 +37,8 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   const [uebernehmen, setUebernehmen] = useState(!entschieden)
   const [fehler, setFehler] = useState<string | null>(null)
   const [wertFehler, setWertFehler] = useState<{ betrag?: string; kwp?: string }>({})
+  // PDF nicht erkannt (kein Eturnity-Total): sagen, dass Betrag und Angaben von Hand stimmen müssen (Prüfrunde 5, S5).
+  const [pdfNichtErkannt, setPdfNichtErkannt] = useState(false)
   const versendet = o.status === 'offeriert'
   const speichern = useOffertAenderung(async () => {
     const dokument = datei ? await legePdfAb(o, datei) : undefined
@@ -54,14 +56,17 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
   async function nimmPdf(f: File | undefined) {
     if (!f) return
     setDatei(f)
+    setPdfNichtErkannt(false)
     try {
       const w = leseEturnityOfferte(await pdfZeilen(f))
+      if (!w.betragRappen) setPdfNichtErkannt(true)
       if (w.betragRappen) setBetrag(formatChf(w.betragRappen))
       if (w.kwp) setKwp(String(w.kwp))
       if (w.batterie) setBatterie(w.batterie)
       if (w.datum) setDatum(w.datum)
     } catch (e) {
       // Ein PDF, das nicht von Eturnity stammt, wird trotzdem abgelegt; nur das Ausfüllen entfällt.
+      setPdfNichtErkannt(true)
       meldeFehler(e, 'offerten.version.pdf')
     }
   }
@@ -129,6 +134,11 @@ export default function VersionDialog({ o, onSchliessen }: { o: Offerte; onSchli
               onChange={(e) => void nimmPdf(e.target.files?.[0])}
             />
           </Feld>
+          {pdfNichtErkannt && (
+            <p role="status" className="bg-warn-soft text-warn rounded-md p-3 text-sm">
+              {t('offerten.versionen.pdfNichtErkannt')}
+            </p>
+          )}
           <div className="grid gap-4 sm:grid-cols-2">
             <Feld id="version-datum" label={t('offerten.versionen.datum')} pflicht>
               <Input

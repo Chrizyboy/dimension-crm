@@ -2121,7 +2121,8 @@
       "uebernehmenVersendet": "Reprendre comme offre actuelle (la relance recommence)",
       "nichtGesendet": "Une version ne modifie que les valeurs. L’offre ne compte comme envoyée qu’avec « Envoyée ».",
       "betragFalsch": "Merci de saisir un montant supérieur à 0, p. ex. 12'500.00.",
-      "kwpFalsch": "Merci de saisir une puissance supérieure à 0, p. ex. 10.5."
+      "kwpFalsch": "Merci de saisir une puissance supérieure à 0, p. ex. 10.5.",
+      "pdfNichtErkannt": "PDF non reconnu : ce n’est pas une offre Eturnity ou il n’a pas de total. Le PDF est classé ; merci de vérifier et saisir montant, kWc et batterie ci-dessous."
     },
     "verlauf": {
       "leer": "Pas encore d’historique",
@@ -2453,7 +2454,13 @@
       "voll": "Il y a déjà trois variantes.",
       "quelle_richtofferte": "calculée par l’offre indicative",
       "quelle_eturnity": "depuis Eturnity",
-      "pdf": "PDF"
+      "pdf": "PDF",
+      "fehler": {
+        "betrag": "Variante {{k}} : montant HT manquant ou invalide (p. ex. 38'450.00).",
+        "titel": "Variante {{k}} : désignation de 80 caractères au maximum.",
+        "kwp": "Variante {{k}} : laisser kWc vide ou saisir un nombre supérieur à 0.",
+        "batterie": "Variante {{k}} : batterie de 60 caractères au maximum."
+      }
     },
     "auswertung": {
       "zeitraum": "Période de l'analyse",
