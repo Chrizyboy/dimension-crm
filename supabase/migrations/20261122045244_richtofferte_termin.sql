@@ -27,7 +27,7 @@ stable
 as $$
   select p.proname in ('mandant', 'mandant_setzen', 'meine_mandate', 'mandant_wechseln', 'kunde_mandant_setzen',
                        'mandat_verschieben', 'firma_fuer_beleg', 'marke_im_text',
-                       'ausgang_telefon_im_mandat', 'termin_belegt')
+                       'ausgang_telefon_im_mandat', 'naechste_rechnungsnummer', 'termin_belegt')
       or pg_get_functiondef(p.oid) ~* '(vault\.|\mnet\.|\mcron\.|storage\.|auth\.users|auth\.identities|auth\.sessions|supabase_migrations|(alter|create|drop)\s+(table|policy|trigger|index|function|role))'
     from pg_proc p where p.oid = p_oid
 $$;
