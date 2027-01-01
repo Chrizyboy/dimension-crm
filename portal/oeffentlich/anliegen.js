@@ -60,19 +60,34 @@ export function anliegenFormular(ctx, fassung) {
   const dokument = (ctx.sicht.dokumente ?? []).find((d) => d.id === fassung) ?? null
   const arten = ['nachricht', 'stoerung', 'mangel'].filter((a) => a === 'nachricht' || erlaubt(ctx.sicht, a).length)
   const alt = lese()
+  // «Störung melden» bei der Anlage führt direkt zur Störung; «Frage zum Projekt» sagt uns, worum es geht.
+  const gewuenscht = !dokument && arten.includes(fassung) ? fassung : ''
+  const thema = !dokument && Object.hasOwn(t.themen, fassung) ? fassung : ''
   const entwurf = {
     id: alt?.id ?? crypto.randomUUID(),
-    wahl: !dokument && arten.includes(alt?.wahl) ? alt.wahl : 'nachricht',
+    wahl: gewuenscht || (!dokument && !thema && arten.includes(alt?.wahl) ? alt.wahl : 'nachricht'),
     text: alt?.text ?? '',
     objekt: alt?.objekt ?? '',
   }
+  /** Zeile, die unserer Antwort-Person sagt, von welcher Seite die Frage kommt. Sie zählt zur Länge. */
+  const vorspann = thema ? `${t.themen[thema]}\n` : ''
+  const platz = LAENGE - vorspann.length
 
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const hilfe = h('p', { klasse: 'leise', id: 'a-hilfe' })
   const gefahr = h('p', { klasse: 'notiz ernst' }, t.gefahr)
   const marke = h('label', { for: 'a-text' })
-  const text = h('textarea', { id: 'a-text', rows: 5, maxlength: LAENGE, 'aria-describedby': 'a-hilfe' })
-  text.value = entwurf.text
+  const text = h('textarea', { id: 'a-text', rows: 5, maxlength: platz, 'aria-describedby': 'a-hilfe a-zaehler' })
+  text.value = entwurf.text.slice(0, platz)
+  const zaehler = h('p', { klasse: 'leise zaehler', id: 'a-zaehler', 'aria-live': 'polite' })
+  /** Ab vier Fünfteln zeigt die Seite, wie viel Platz bleibt; an der Grenze sagt sie, was zu tun ist. */
+  const zaehle = () => {
+    const n = text.value.length
+    zaehler.textContent =
+      n >= platz ? fuelle(t.voll, { max: platz }) : n >= platz * 0.8 ? fuelle(t.zeichen, { n, max: platz }) : ''
+    zaehler.classList.toggle('ernst', n >= platz)
+  }
+  zaehle()
   const haus = h('select', { id: 'a-haus' })
   const hausFeld = h('div', { klasse: 'feld' }, h('label', { for: 'a-haus' }, t.gebaeude), haus)
   const senden = h('button', { type: 'submit', klasse: 'knopf haupt' }, t.senden)
@@ -118,6 +133,7 @@ export function anliegenFormular(ctx, fassung) {
         )
       : null
   text.addEventListener('input', () => {
+    zaehle()
     entwurf.text = text.value
     merke(entwurf.text.trim() ? entwurf : null)
   })
@@ -142,10 +158,11 @@ export function anliegenFormular(ctx, fassung) {
           ),
         )
       : null,
+    thema ? h('p', { klasse: 'notiz gold' }, h('span', null, t.themen[thema])) : null,
     wahl,
     gefahr,
     hausFeld,
-    h('div', { klasse: 'feld' }, marke, text, hilfe),
+    h('div', { klasse: 'feld' }, marke, text, hilfe, zaehler),
     meldung,
     senden,
   )
@@ -160,7 +177,7 @@ export function anliegenFormular(ctx, fassung) {
     const r = await ruf('anliegen', {
       id: entwurf.id,
       was: dokument ? 'frage' : entwurf.wahl,
-      text: inhalt,
+      text: vorspann + inhalt,
       objekt: dokument || entwurf.wahl === 'nachricht' ? null : entwurf.objekt || null,
       fassung: dokument?.id ?? null,
     })
@@ -203,12 +220,18 @@ export function anliegenFormular(ctx, fassung) {
 export function anliegenKarte(ctx, wie = {}) {
   const t = ctx.t.anliegen
   const alle = ctx.sicht.anliegen ?? []
-  const liste = wie.kurz ? alle.filter((a) => a.stand !== 'erledigt').slice(0, 3) : alle
+  const jung = (a) => [a.am ?? '', a.beantwortet_am ?? ''].sort().at(-1)
+  const liste = wie.kurz
+    ? alle
+        .filter((a) => a.stand !== 'erledigt')
+        .sort((a, b) => (jung(a) < jung(b) ? 1 : -1))
+        .slice(0, 3)
+    : alle
   if (wie.kurz && !liste.length) return null
   return karte(
     t.liste,
     { klasse: 'karte meldungen' },
-    liste.length ? anliegenListe(ctx, liste) : h('p', { klasse: 'leise' }, t.leer),
+    liste.length ? anliegenListe(ctx, liste, wie.kurz === true) : h('p', { klasse: 'leise' }, t.leer),
     wie.kurz ? h('a', { klasse: 'knopf klein', href: '#hilfe' }, t.alle) : null,
   )
 }

@@ -58,6 +58,10 @@ function zeile(ctx, { titel, betrag, stand, r, rate }, meldung) {
         ? h('span', { klasse: 'leise' }, t.folgt)
         : marke(standText(t, stand, r, rate), TON[stand] ?? 'offen'),
       r?.nummer ? h('small', null, fuelle(t.rechnung, { nr: r.nummer, tag: tagKurz(r.datum) })) : null,
+      // Offen, aber hier nicht als PDF abgelegt: sagen, wo die Rechnung ist, statt die Kundin suchen zu lassen.
+      meldung && r && !r.pdf && stand !== 'bezahlt' && stand !== 'folgt'
+        ? h('small', { klasse: 'ohne-pdf' }, t.ohnePdf)
+        : null,
     ),
     h('div', { klasse: 'zahlung-rechts' }, h('span', { klasse: 'betrag' }, chf(betrag)), pdfKnopf(ctx, r, meldung)),
   )
@@ -161,7 +165,7 @@ export function zeigeRechnungen(ctx) {
     null,
     null,
     h('p', { klasse: 'leise' }, t.hinweis),
-    h('a', { klasse: 'knopf dunkel', href: '#hilfe' }, zeichen('brief'), t.frage),
+    h('a', { klasse: 'knopf dunkel', href: '#hilfe/rechnung' }, zeichen('brief'), t.frage),
   )
   const beide = spalten([...plaene.map((z) => plan(ctx, z, meldung)), uebrige], [hilfe])
   beide.classList.add('projekt-spalten')

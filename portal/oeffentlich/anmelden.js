@@ -4,9 +4,41 @@
 import { ruf } from './api.js'
 import { h } from './bausteine.js'
 import { holeKontakt, kontaktLinks } from './kontakt.js'
+import { fuelle } from './texte.js'
 
-/** Was die Person schon eingegeben hat. Bleibt beim Neuzeichnen (Sprachwechsel) erhalten. */
-const lage = { schritt: 'email', email: '', meldung: '', ton: '' }
+const MERK = 'mh_anmelden'
+/** Ab so vielen Codes in dieser Sitzung sagt die Seite, dass nur der neuste gilt und wie es sonst weitergeht. */
+const VIELE_CODES = 3
+
+/** Adresse, für die gerade ein Code unterwegs ist: So steht nach dem Wechsel in die Mail-App das Code-Feld wieder da. */
+function gemerkt() {
+  try {
+    const e = JSON.parse(sessionStorage.getItem(MERK) ?? 'null')
+    return e && typeof e.email === 'string' ? e : null
+  } catch {
+    return null
+  }
+}
+
+/** Adresse merken oder (ohne Wert) vergessen. Ohne Speicher gilt sie nur bis zum Neuladen. */
+function merke(email, codes = 0) {
+  try {
+    if (email) sessionStorage.setItem(MERK, JSON.stringify({ email, codes }))
+    else sessionStorage.removeItem(MERK)
+  } catch {
+    // Privater Modus ohne Speicher: kein Fehler für die Kundin.
+  }
+}
+
+const alt = gemerkt()
+/** Was die Person schon eingegeben hat. Bleibt beim Neuzeichnen (Sprachwechsel) und beim Neuladen erhalten. */
+const lage = {
+  schritt: alt ? 'code' : 'email',
+  email: alt?.email ?? '',
+  meldung: '',
+  ton: '',
+  codes: Number(alt?.codes) || 0,
+}
 
 /**
  * Seite «Anmelden».
@@ -63,8 +95,14 @@ export function zeigeAnmelden(ctx, hinweis) {
 
   const sendeCode = async () => {
     const r = await ruf('code', { email: lage.email })
-    if (r.status === 200) Object.assign(lage, { schritt: 'code', meldung: t.gesendet, ton: 'gut' })
-    else Object.assign(lage, { meldung: r.status === 502 ? t.versand : ctx.fehlerText(r), ton: 'ernst' })
+    if (r.status === 200) {
+      lage.codes += 1
+      merke(lage.email, lage.codes)
+      // Ob es die Adresse gibt und ob gebremst wird, verrät der Server nie. Wer mehrmals anfordert, bekommt
+      // deshalb hier den Satz, der in beiden Fällen stimmt.
+      const viele = lage.codes >= VIELE_CODES
+      Object.assign(lage, { schritt: 'code', meldung: viele ? t.viele : t.gesendet, ton: viele ? 'gold' : 'gut' })
+    } else Object.assign(lage, { meldung: r.status === 502 ? t.versand : ctx.fehlerText(r), ton: 'ernst' })
   }
 
   const emailForm = () => {
@@ -85,7 +123,12 @@ export function zeigeAnmelden(ctx, hinweis) {
         onsubmit: (e) => {
           e.preventDefault()
           lage.email = feld.value.trim()
-          if (!/^\S+@\S+\.\S+$/.test(lage.email)) return feld.focus()
+          if (!/^\S+@\S+\.\S+$/.test(lage.email)) {
+            Object.assign(lage, { meldung: lage.email ? t.ungueltig : t.leer, ton: 'ernst' })
+            zeichneKiste()
+            return kiste.querySelector('input')?.focus()
+          }
+          lage.codes = 0
           void waehrend(knopf, sendeCode).then(() => {
             zeichneKiste()
             kiste.querySelector('input')?.focus()
@@ -105,8 +148,8 @@ export function zeigeAnmelden(ctx, hinweis) {
       name: 'code',
       autocomplete: 'one-time-code',
       inputmode: 'numeric',
-      maxlength: '6',
-      pattern: '[0-9]{6}',
+      // Keine Längengrenze am Feld: Wer «516 916» aus der E-Mail einfügt, soll alle sechs Ziffern behalten.
+      pattern: '[0-9 ]*',
       required: true,
     })
     const knopf = h('button', { klasse: 'knopf haupt voll', disabled: true }, t.los)
@@ -124,8 +167,9 @@ export function zeigeAnmelden(ctx, hinweis) {
           void waehrend(knopf, async () => {
             const r = await ruf('anmelden', { email: lage.email, code: feld.value })
             if (r.status === 200) {
-              Object.assign(lage, { schritt: 'email', email: '', meldung: '', ton: '' })
-              location.hash = '#start'
+              merke('')
+              Object.assign(lage, { schritt: 'email', email: '', meldung: '', ton: '', codes: 0 })
+              // Die Adresse bleibt, wie sie ist: Wer «#rechnungen» aufgerufen hat, landet nach der Anmeldung dort.
               await ctx.neuLaden()
               return
             }
@@ -135,6 +179,7 @@ export function zeigeAnmelden(ctx, hinweis) {
           })
         },
       },
+      h('p', { klasse: 'leise' }, fuelle(t.an, { email: lage.email })),
       h('div', { klasse: 'feld' }, h('label', { for: 'f-code' }, t.code), feld),
       knopf,
       h(
@@ -154,7 +199,11 @@ export function zeigeAnmelden(ctx, hinweis) {
           {
             type: 'button',
             klasse: 'textlink',
-            onclick: () => (Object.assign(lage, { schritt: 'email', meldung: '', ton: '' }), zeichneKiste()),
+            onclick: () => {
+              merke('')
+              Object.assign(lage, { schritt: 'email', meldung: '', ton: '', codes: 0 })
+              zeichneKiste()
+            },
           },
           t.andere,
         ),

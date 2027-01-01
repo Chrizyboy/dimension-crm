@@ -252,3 +252,20 @@
     margin-top: 18px;
   }
 }
+
+/* «Das steht für Sie an»: offene Zahlung, nächster Einsatz. */
+.ansteht-liste {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.ansteht-liste li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.ansteht-liste .zeichen {
+  margin-top: 2px;
+  color: var(--gold-text);
+}

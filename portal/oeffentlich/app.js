@@ -5,12 +5,14 @@ import { zeigeAnlage } from './anlage.js'
 import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
+import { neueAntworten } from './anliegenListe.js'
+import { holeKontakt } from './kontakt.js'
 import { zeigeHilfe } from './hilfe.js'
 import { zeigeOfferte } from './offerte.js'
 import { zeigeProjekt } from './projekt.js'
 import { zeigeRechnungen } from './rechnungen.js'
 import { zeigeStart } from './start.js'
-import { texte } from './texte.js'
+import { fuelle, texte } from './texte.js'
 import { zeigeUnterlagen } from './unterlagen.js'
 import { zeigeVertrag } from './vertrag.js'
 import { zeigeZugang } from './zugang.js'
@@ -83,10 +85,10 @@ const ctx = {
     zustand.hinweis = texte(zustand.sprache).fehler.sitzung
     zeichne()
   },
-  /** Nach dem Abmelden: zurück zur Anmeldung, ohne Hinweis. */
+  /** Nach dem Abmelden: zurück zur Anmeldung, mit dem Satz, dass es geklappt hat. */
   abgemeldet: () => {
     zustand.sicht = null
-    zustand.hinweis = ''
+    zustand.hinweis = texte(zustand.sprache).anmelden.abgemeldet
     location.hash = ''
     zeichne()
   },
@@ -128,7 +130,10 @@ async function lade() {
 /** Seite und Zusatz aus der Adresse: «#vertrag/<id>» → ['vertrag', '<id>']. */
 function ziel() {
   const [seite = '', teil = ''] = location.hash.replace(/^#/, '').split('/')
-  return [Object.hasOwn(SEITEN, seite) ? seite : 'start', teil]
+  if (Object.hasOwn(SEITEN, seite)) return [seite, teil]
+  // Eine Adresse, die es nicht gibt (Tippfehler, alter Link): Start zeigen und die Adresse richtigstellen.
+  if (seite && zustand.sicht) history.replaceState(null, '', '#start')
+  return ['start', '']
 }
 
 /** Zwei Buchstaben für den Knopf «Ihr Zugang» oben rechts: Vor- und Nachname, sonst die Firma. */
@@ -168,6 +173,7 @@ function zeichneReiter(seite) {
     projekt: (zustand.sicht?.projekte ?? []).length > 0,
     anlage: (zustand.sicht?.anlagen ?? []).length > 0,
   }
+  const neu = seite === 'hilfe' ? 0 : neueAntworten(zustand.sicht?.anliegen)
   nav.replaceChildren(
     ...REITER.filter(([name]) => nur[name] !== false).map(([name, bild]) =>
       h(
@@ -178,9 +184,64 @@ function zeichneReiter(seite) {
         },
         zeichen(bild),
         h('span', null, ctx.t.reiter[name]),
+        // Eine Antwort von Halora, die noch niemand gelesen hat: ein Punkt am Bereich «Hilfe», mit Worten dazu.
+        name === 'hilfe' && neu
+          ? h(
+              'b',
+              { klasse: 'neu-punkt' },
+              h('span', { klasse: 'nur-vorlesen' }, fuelle(ctx.t.neuesZeichen, { n: neu })),
+            )
+          : null,
       ),
     ),
   )
+  pruefePlatz()
+}
+
+/**
+ * Haben die Beschriftungen der Leiste unten keinen Platz (grosse Schrift, schmales Handy, lange Wörter), zeigt die
+ * Leiste nur noch die Zeichen und den Namen des aktuellen Bereichs. Vorlese-Programme hören weiter alle Namen.
+ */
+function pruefePlatz() {
+  const nav = el('reiter')
+  delete nav.dataset.eng
+  if (nav.hidden) return
+  const eng = [...nav.querySelectorAll('a > span')].some((s) => s.scrollWidth > s.clientWidth + 1)
+  if (eng) nav.dataset.eng = ''
+}
+
+/** Nur Web-Adressen mit https werden ein Link. */
+function sicher(adr) {
+  try {
+    return new URL(adr).protocol === 'https:' ? adr : ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Fusszeile auf jeder Seite, auch vor der Anmeldung: wer hinter dem Portal steht, mit Adresse, Impressum und
+ * Datenschutz. Die Angaben kommen aus den Einstellungen im CRM; fehlt etwas, fehlt nur dieser Teil.
+ */
+function zeichneFuss(k) {
+  const fuss = el('fuss')
+  const t = ctx.t.fuss
+  const link = (adr, wort) =>
+    sicher(adr)
+      ? h(
+          'a',
+          { href: adr, target: '_blank', rel: 'noopener noreferrer' },
+          wort,
+          h('span', { klasse: 'nur-vorlesen' }, ` ${t.neuesFenster}`),
+        )
+      : null
+  const teile = [
+    k?.firma || k?.adresse ? h('span', null, [k.firma, k.adresse].filter(Boolean).join(' · ')) : null,
+    link(k?.impressum, t.impressum),
+    link(k?.datenschutz, t.datenschutz),
+  ].filter(Boolean)
+  fuss.hidden = !teile.length
+  fuss.replaceChildren(...teile)
 }
 
 /** Nur ein Seitenwechsel lässt den Inhalt aufsteigen. Ein Neuladen nach einem Entscheid bleibt ruhig stehen. */
@@ -206,15 +267,21 @@ function zeichne() {
     bewege(inhalt, zustand.zuletzt !== 'anmelden')
     inhalt.replaceChildren(...zeigeAnmelden(ctx, zustand.hinweis))
     zustand.zuletzt = 'anmelden'
+    const sprache = zustand.sprache
+    void holeKontakt(sprache).then((k) => {
+      if (!zustand.sicht && zustand.sprache === sprache) zeichneFuss(k)
+    })
     return
   }
+  zeichneFuss(zustand.sicht.kontakt)
   const [seite, teil] = ziel()
   el('rahmen').dataset.seite = seite
   zeichneReiter(seite)
   zeichneKonto(seite)
   const haus = zustand.sicht.gebaeude?.[0]
   el('gruss-zeile').textContent = haus ? adresse(haus) : ''
-  el('gruss-titel').textContent = [t.start.gruss, anrede(zustand.sicht.person)].filter(Boolean).join(', ') + '.'
+  el('gruss-titel').textContent =
+    [t.start.gruss, anrede(zustand.sicht.person, t.anreden)].filter(Boolean).join(', ') + '.'
   const knoten = SEITEN[seite](ctx, teil)
   const schluessel = `${seite}/${teil}`
   bewege(inhalt, zustand.zuletzt !== schluessel)
@@ -232,5 +299,20 @@ window.addEventListener('hashchange', async () => {
   if (zustand.sicht && Date.now() - zustand.geladen > FRISCH_MS) await lade()
   zeichne()
 })
+// «Zum Inhalt springen» bleibt auf der Seite: Der Fokus geht in den Inhalt, die Adresse ändert sich nicht.
+el('sprung').addEventListener('click', (e) => {
+  e.preventDefault()
+  el('inhalt').focus()
+  el('inhalt').scrollIntoView()
+})
+// Zurück im Reiter (Handy aus der Tasche, zweites Fenster): neuer Stand. Wer gerade schreibt, wird nicht gestört,
+// dort holt der nächste Seitenwechsel den Stand.
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !zustand.sicht || Date.now() - zustand.geladen <= FRISCH_MS) return
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? '')) return ctx.veraltet()
+  await lade()
+  zeichne()
+})
+window.addEventListener('resize', pruefePlatz)
 await lade()
 zeichne()

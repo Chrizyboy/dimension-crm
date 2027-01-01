@@ -2,9 +2,45 @@
 // fertig aus der Datenbank; die Seite verspricht nichts, was dort nicht steht.
 
 import { anliegenKarte } from './anliegen.js'
-import { h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { chf, h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
+
+/**
+ * Dieselbe Leiter wie auf der Seite «Projekt»: die Meilensteine mit ihrem Stand, dazu derselbe Satz. So können
+ * Start und Projekt nie Verschiedenes sagen. «Abgeschlossen» steht erst da, wenn jeder Meilenstein es ist.
+ */
+function leiter(ctx, p) {
+  const t = ctx.t.projekt
+  const alle = p.meilensteine
+  const fertig = alle.filter((m) => m.stand === 'erledigt').length
+  const jetzt = alle.findIndex((m) => m.jetzt)
+  const liste = h(
+    'ol',
+    { klasse: 'stationen', 'aria-hidden': 'true' },
+    alle.map((m, i) =>
+      h(
+        'li',
+        { klasse: m.stand === 'erledigt' ? 'fertig' : i === jetzt ? 'jetzt' : '' },
+        h('i', null, m.stand === 'erledigt' ? zeichen('haken') : String(i + 1)),
+        h('span', null, m.titel),
+      ),
+    ),
+  )
+  // Die Linie reicht bis zum Meilenstein, an dem wir stehen.
+  const teil = fertig === alle.length ? 1 : jetzt < 0 ? 0 : jetzt / Math.max(alle.length - 1, 1)
+  liste.style.setProperty('--teil', String(teil))
+  const satz =
+    fertig === alle.length
+      ? t.alleFertig
+      : [
+          `${fuelle(t.fortschritt, { n: fertig, alle: alle.length })}.`,
+          jetzt >= 0 ? `${t.jetzt}: ${alle[jetzt].titel}.` : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+  return [liste, h('p', { klasse: 'station-text' }, satz)]
+}
 
 /** Sechs Stationen als Punkte, dazu ein Satz, der dasselbe in Worten sagt (nie nur Farbe). */
 function stationen(t, station) {
@@ -74,13 +110,14 @@ function schritt(ctx, v, dokumente) {
 /** Karte eines Vorhabens. */
 function vorhaben(ctx, v, nr) {
   const t = ctx.t.start
+  const projekt = (ctx.sicht.projekte ?? []).find((p) => p.id === v.id)
   return h(
     'section',
     { klasse: 'karte gold', 'aria-labelledby': `vorhaben-${nr}` },
     h('p', { klasse: 'etikett' }, t.stand),
     h('h2', { id: `vorhaben-${nr}`, klasse: 'vorhaben-titel' }, v.titel || t.vorhaben),
     v.satz ? h('p', { klasse: 'satz' }, v.satz) : null,
-    ...stationen(t, Number(v.station) || 0),
+    ...(projekt?.meilensteine?.length ? leiter(ctx, projekt) : stationen(t, Number(v.station) || 0)),
     schritt(ctx, v, ctx.sicht.dokumente ?? []),
     h(
       'div',
@@ -94,6 +131,62 @@ function vorhaben(ctx, v, nr) {
             h('span', null, h('strong', null, `${t.zustaendig}: `), v.zustaendig.name),
           )
         : null,
+    ),
+  )
+}
+
+/**
+ * «Das steht für Sie an»: was die Kundin selbst tun oder wissen muss, ohne danach zu suchen: offene Zahlungen mit
+ * Betrag und Frist, und der nächste Service-Einsatz. Gibt es nichts, fehlt die Karte.
+ */
+function ansteht(ctx) {
+  const t = ctx.t.start
+  const istOffen = (x) => x.stand === 'offen' || x.stand === 'teilbezahlt'
+  const zahlungen = [
+    ...(ctx.sicht.zahlungen ?? []).flatMap((z) => z.raten ?? []).filter(istOffen),
+    ...(ctx.sicht.rechnungen ?? [])
+      .filter(istOffen)
+      .map((r) => ({ text: r.titel, rechnung: r, betrag_rappen: r.betrag_rappen })),
+  ].map((x) => {
+    const r = x.rechnung
+    const betrag = r?.offen_rappen ?? x.betrag_rappen
+    return h(
+      'li',
+      null,
+      zeichen('datei'),
+      h(
+        'span',
+        null,
+        h('strong', null, `${t.zahlung}: ${chf(betrag)}`),
+        h('br'),
+        [x.text || ctx.t.rechnungen.art.frei, r?.faellig_am ? fuelle(t.zahlbarBis, { tag: tagKurz(r.faellig_am) }) : '']
+          .filter(Boolean)
+          .join(' · '),
+      ),
+    )
+  })
+  const einsaetze = (ctx.sicht.service ?? [])
+    .filter((f) => f.stand !== 'erledigt' && f.termin_am)
+    .map((f) =>
+      h(
+        'li',
+        null,
+        zeichen('uhr'),
+        h('span', null, h('strong', null, `${t.einsatz}: `), tagLang(f.termin_am, ctx.sprache)),
+      ),
+    )
+  if (!zahlungen.length && !einsaetze.length) return null
+  return karte(
+    t.ansteht,
+    { klasse: 'karte ansteht' },
+    h('ul', { klasse: 'ansteht-liste' }, zahlungen, einsaetze),
+    h(
+      'div',
+      { klasse: 'zeile-knoepfe' },
+      zahlungen.length
+        ? h('a', { klasse: 'knopf dunkel', href: '#rechnungen' }, zeichen('datei'), ctx.t.rechnungen.ansehen)
+        : null,
+      einsaetze.length ? h('a', { klasse: 'knopf', href: '#anlage' }, zeichen('sonne'), t.zurAnlage) : null,
     ),
   )
 }
@@ -144,7 +237,7 @@ export function zeigeStart(ctx) {
     // Der Termin steht direkt unter dem Vorhaben: Er ist das Nächste, was die Kundin wissen muss.
     // Am PC daneben, was schon erledigt ist und wer hilft.
     spalten(
-      [...terminKarten(ctx), anliegenKarte(ctx, { kurz: true })],
+      [ansteht(ctx), ...terminKarten(ctx), anliegenKarte(ctx, { kurz: true })],
       [
         erledigt(
           t,

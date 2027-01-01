@@ -104,10 +104,14 @@ export function tagKurz(wert) {
   )
 }
 
-/** Anrede für die Begrüssung: «Herr Meier», sonst Vor- und Nachname, sonst die Firma. */
-export function anrede(person) {
+/**
+ * Anrede für die Begrüssung: «Herr Meier» bzw. «Monsieur Meier», sonst Vor- und Nachname, sonst die Firma.
+ * @param {any} person
+ * @param {Record<string, string>} [worte] Anreden in der Sprache der Seite (texte.anreden)
+ */
+export function anrede(person, worte) {
   if (!person) return ''
-  if (person.anrede && person.nachname) return `${person.anrede} ${person.nachname}`
+  if (person.anrede && person.nachname) return `${worte?.[person.anrede] ?? person.anrede} ${person.nachname}`
   return [person.vorname, person.nachname].filter(Boolean).join(' ') || person.firma || ''
 }
 

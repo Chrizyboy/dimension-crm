@@ -2,7 +2,7 @@
 -- nie aus der Oberfläche, und jedes Mandat sieht nur die eigenen.
 -- Ausführen: npm run db:test
 begin;
-select plan(9);
+select plan(11);
 
 update public.einstellungen
    set wert = jsonb_set(wert, '{mandate,halora}',
@@ -34,6 +34,23 @@ update public.einstellungen
 select is(public.portal_kontakt('halora', 'de'), '{"firma": "Halora Energie AG"}'::jsonb,
   'Was keine Telefonnummer und keine Adresse ist, geht nicht ins Portal');
 update public.einstellungen set wert = wert - 'kontakt' where schluessel = 'portal';
+
+-- Fusszeile des Portals: Adresse der Vertragspartei, Impressum und Datenschutz nur als https-Links.
+update public.einstellungen set wert = jsonb_set(wert, '{mandate,halora,adresse}', '"Beispielweg 1, 5000 Probe"')
+ where schluessel = 'werkvertrag';
+update public.einstellungen
+   set wert = wert || '{"kontakt": {"halora": {"impressum": "https://www.halora.test/impressum/", "datenschutz": "http://unsicher.test/ds"}}}'
+ where schluessel = 'portal';
+select is(public.portal_kontakt('halora', 'de') - 'telefon' - 'email',
+  '{"firma": "Halora Energie AG", "adresse": "Beispielweg 1, 5000 Probe", "impressum": "https://www.halora.test/impressum/"}'::jsonb,
+  'Adresse und Impressum kommen mit; ein Link ohne https geht nicht ins Portal');
+update public.einstellungen
+   set wert = wert || '{"kontakt": {"halora": {"impressum": "https://www.halora.test/impressum/", "impressum_fr": "https://www.halora.test/fr/mentions/"}}}'
+ where schluessel = 'portal';
+select is(public.portal_kontakt('halora', 'fr') ->> 'impressum', 'https://www.halora.test/fr/mentions/',
+  'Gibt es den Link in der Sprache der Person, gilt der');
+update public.einstellungen set wert = wert - 'kontakt' where schluessel = 'portal';
+update public.einstellungen set wert = wert #- '{mandate,halora,adresse}' where schluessel = 'werkvertrag';
 
 insert into public.kontakte (id, vorname, nachname, email, mandant) values
   ('00000000-0000-0000-0000-0000000090c1', 'Karl', 'Kontakt', 'karl@portal-kontakt.test', 'halora');

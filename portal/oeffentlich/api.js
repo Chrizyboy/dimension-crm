@@ -49,8 +49,7 @@ export async function sendeDatei(datei, angaben) {
 }
 
 /**
- * Öffnet eine Datei im selben Fenster (so blockiert kein Browser ein neues Fenster). Der Server gibt nur einen Link,
- * der nach einer Minute erlischt.
+ * Öffnet eine Datei in einem neuen Fenster. Der Server gibt nur einen Link, der nach einer Minute erlischt.
  * @param {any} ctx
  * @param {string} weg Weg der Schnittstelle, «dokument» oder «rechnung»
  * @param {Record<string, unknown>} koerper
@@ -58,18 +57,30 @@ export async function sendeDatei(datei, angaben) {
  * @returns {Promise<string>} Fehlertext oder leer
  */
 export async function oeffneDatei(ctx, weg, koerper, nichtDa) {
+  // Das neue Fenster entsteht sofort beim Klick (später würde der Browser es blockieren) und bekommt die Adresse,
+  // sobald der Server sie nennt. So bleibt das Portal offen, und «Zurück» führt nie auf einen erloschenen Link.
+  let fenster = null
+  try {
+    fenster = window.open('', '_blank')
+    if (fenster) fenster.opener = null
+  } catch {
+    fenster = null
+  }
+  const zu = (text) => (fenster?.close(), text)
   const r = await ruf(weg, koerper)
-  if (r.status === 401) return (ctx.abgelaufen(), '')
-  if (r.status === 404) return nichtDa
-  if (r.status !== 200 || typeof r.daten.url !== 'string') return ctx.fehlerText(r)
+  if (r.status === 401) return (ctx.abgelaufen(), zu(''))
+  if (r.status === 404) return zu(nichtDa)
+  if (r.status !== 200 || typeof r.daten.url !== 'string') return zu(ctx.fehlerText(r))
   let adr
   try {
     adr = new URL(r.daten.url)
   } catch {
-    return ctx.fehlerText(r)
+    return zu(ctx.fehlerText(r))
   }
   // Nur Web-Adressen: nie ein Skript oder eine andere Art von Link ausführen.
-  if (adr.protocol !== 'https:' && adr.protocol !== 'http:') return ctx.fehlerText(r)
-  location.assign(adr.href)
+  if (adr.protocol !== 'https:' && adr.protocol !== 'http:') return zu(ctx.fehlerText(r))
+  // Ohne neues Fenster (vom Browser verhindert) öffnet die Datei wie bisher im selben.
+  if (fenster) fenster.location.replace(adr.href)
+  else location.assign(adr.href)
   return ''
 }

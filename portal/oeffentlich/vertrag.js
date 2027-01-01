@@ -33,7 +33,7 @@ function personen(t, liste) {
           'div',
           { klasse: 'zeile-text' },
           h('strong', null, u.ich ? `${u.name} (${t.sie})` : u.name),
-          u.funktion ? h('small', null, u.funktion) : null,
+          t.funktion[u.funktion] ? h('small', null, t.funktion[u.funktion]) : null,
           unterschriftBild(u.zeichnung, fuelle(t.bildVon, { name: u.name })),
         ),
         u.am
@@ -277,7 +277,13 @@ export function zeigeVertrag(ctx, id) {
         karte(
           t.fertigTitel,
           null,
-          h('p', null, t.fertigText),
+          h(
+            'p',
+            null,
+            u.fuer_halora
+              ? fuelle(t.fertigText, { name: u.fuer_halora, firma: ctx.sicht.kontakt?.firma || 'Halora' })
+              : t.fertigTextOhne,
+          ),
           h(
             'a',
             {
@@ -322,16 +328,12 @@ export function zeigeVertrag(ctx, id) {
               .sort()
               .at(-1)
           : null
-      const wir = ausWahl?.vertrag.fuer_halora
+      const unsName = u.fuer_halora || ausWahl?.vertrag.fuer_halora
+      const wir = unsName
         ? h(
             'li',
             null,
-            h(
-              'div',
-              { klasse: 'zeile-text' },
-              h('strong', null, ausWahl.vertrag.fuer_halora),
-              h('small', null, t.fuerUns),
-            ),
+            h('div', { klasse: 'zeile-text' }, h('strong', null, unsName), h('small', null, t.fuerUns)),
             letzte ? marke(fuelle(t.am, { tag: tagKurz(letzte) }), 'gut') : marke(t.mitIhnen, 'offen'),
           )
         : null

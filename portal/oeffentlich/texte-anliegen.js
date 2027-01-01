@@ -34,6 +34,10 @@ export const ANLIEGEN = {
     bis: 'Wir melden uns bis spätestens {tag}.',
     verzug: 'Wir sind im Verzug. Zugesagt war {tag}. Das tut uns leid. Wir melden uns so schnell wie möglich.',
     termin: 'Termin bei Ihnen: {tag}',
+    neu: 'neue Antwort',
+    zeichen: '{n} von {max} Zeichen',
+    voll: 'Mehr als {max} Zeichen haben hier keinen Platz. Bitte teilen Sie Längeres auf zwei Nachrichten auf oder laden Sie es unter «Unterlagen» als Datei hoch.',
+    themen: { projekt: 'Frage zum Projekt', rechnung: 'Frage zu einer Rechnung' },
     antwort: 'Antwort von Halora',
     antwortVon: 'Antwort von {name} am {tag}',
     gruende: {
@@ -78,6 +82,10 @@ export const ANLIEGEN = {
     verzug:
       'Nous avons du retard. Nous avions promis une réponse pour le {tag}. Nous en sommes désolés et revenons vers vous au plus vite.',
     termin: 'Rendez-vous chez vous : {tag}',
+    neu: 'nouvelle réponse',
+    zeichen: '{n} caractères sur {max}',
+    voll: 'Il n’y a pas de place ici pour plus de {max} caractères. Veuillez répartir un texte plus long sur deux messages ou le déposer comme fichier sous « Documents ».',
+    themen: { projekt: 'Question sur le projet', rechnung: 'Question sur une facture' },
     antwort: 'Réponse de Halora',
     antwortVon: 'Réponse de {name} le {tag}',
     gruende: {

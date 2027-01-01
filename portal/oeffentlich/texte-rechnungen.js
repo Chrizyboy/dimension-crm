@@ -23,6 +23,8 @@ export const RECHNUNGEN = {
       frei: 'Rechnung',
     },
     pdf: 'Rechnung öffnen',
+    ohnePdf:
+      'Diese Rechnung haben Sie per E-Mail oder Post erhalten, mit allen Angaben zur Zahlung. Hier liegt sie noch nicht als PDF. Fehlt sie Ihnen? Schreiben Sie uns, wir senden sie noch einmal.',
     nichtDa: 'Diese Rechnung ist im Moment nicht abrufbar. Bitte melden Sie sich bei uns.',
     frage: 'Frage zu einer Rechnung stellen',
     hinweis: 'Ihre Zahlung erscheint hier, sobald sie in unserer Buchhaltung verbucht ist.',
@@ -40,7 +42,7 @@ export const RECHNUNGEN = {
     weitere: 'Autres factures',
     stand: { bezahlt: 'Payé', teilbezahlt: 'Payé en partie', offen: 'Ouvert', folgt: 'À venir' },
     bezahltAm: 'Payé le {tag}',
-    zahlbarBis: 'Ouvert, payable jusqu’au {tag}',
+    zahlbarBis: 'À payer jusqu’au {tag}',
     teilOffen: 'Payé en partie, reste {betrag}',
     verrechnetAm: 'Facturé le {tag}',
     folgt: 'Sera facturé plus tard',
@@ -54,6 +56,8 @@ export const RECHNUNGEN = {
       frei: 'Facture',
     },
     pdf: 'Ouvrir la facture',
+    ohnePdf:
+      'Vous avez reçu cette facture par e-mail ou par la poste, avec toutes les indications de paiement. Elle n’est pas encore disponible ici en PDF. Elle vous manque ? Écrivez-nous, nous vous la renvoyons.',
     nichtDa: 'Cette facture n’est pas disponible pour le moment. Merci de nous contacter.',
     frage: 'Poser une question sur une facture',
     hinweis: 'Votre paiement apparaît ici dès qu’il est enregistré dans notre comptabilité.',

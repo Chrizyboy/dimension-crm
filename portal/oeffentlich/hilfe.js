@@ -2,6 +2,7 @@
 // eigene Zugang mit «Abmelden».
 
 import { anliegenFormular, anliegenKarte } from './anliegen.js'
+import { merkeGelesen } from './anliegenListe.js'
 import { ruf } from './api.js'
 import { anrede, h, karte, spalten, zeichen } from './bausteine.js'
 import { kontaktLinks } from './kontakt.js'
@@ -45,7 +46,7 @@ export function zeigeHilfe(ctx, teil = '') {
   const zugang = karte(
     t.zugang,
     null,
-    h('p', null, fuelle(t.angemeldet, { name: anrede(ctx.sicht.person) })),
+    h('p', null, fuelle(t.angemeldet, { name: anrede(ctx.sicht.person, ctx.t.anreden) })),
     h(
       'div',
       { klasse: 'zeile-knoepfe' },
@@ -53,8 +54,11 @@ export function zeigeHilfe(ctx, teil = '') {
       abmelden,
     ),
   )
+  const liste = anliegenKarte(ctx)
+  // Erst zeichnen (neue Antworten tragen noch ihre Marke), dann gelten sie als gelesen.
+  merkeGelesen(ctx.sicht.anliegen)
   return [
     h('h1', { klasse: 'seitentitel' }, t.titel),
-    spalten([anliegenFormular(ctx, teil), anliegenKarte(ctx)], [person, direkt, zugang].filter(Boolean)),
+    spalten([anliegenFormular(ctx, teil), liste], [person, direkt, zugang].filter(Boolean)),
   ]
 }

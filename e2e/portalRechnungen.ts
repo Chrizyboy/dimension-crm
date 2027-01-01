@@ -44,8 +44,14 @@ export function rechnungenTests() {
         expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)
 
         // Das PDF kommt über einen Link vom Server.
-        await raten.nth(1).getByRole('button', { name: 'Rechnung öffnen' }).click()
-        await page.waitForURL(/\/datei\/.*\.pdf/)
+        // Die Rechnung öffnet in einem neuen Fenster: Das Portal bleibt offen, «Zurück» führt nie auf einen toten Link.
+        const [fenster] = await Promise.all([
+          page.waitForEvent('popup'),
+          raten.nth(1).getByRole('button', { name: 'Rechnung öffnen' }).click(),
+        ])
+        await fenster.waitForURL(/\/datei\/.*\.pdf/)
+        await fenster.close()
+        await expect(page.getByRole('heading', { name: 'Zahlungen und Rechnungen' })).toBeVisible()
         expect((await zustand()).zaehler.rechnungGeoeffnet).toBe(1)
       })
     }
@@ -65,7 +71,9 @@ export function rechnungenTests() {
       await expect(page.getByText("CHF 38'450.00 payés sur CHF 38'450.00")).toBeVisible()
       const weitere = page.locator('section', { has: page.getByRole('heading', { name: 'Autres factures' }) })
       await expect(weitere).toContainText('Contrat d’entretien Comfort 2027')
-      await expect(weitere).toContainText('Ouvert, payable jusqu’au 02.05.2027')
+      await expect(weitere).toContainText('À payer jusqu’au 02.05.2027')
+      // Ohne PDF im Portal steht da, wo die Rechnung zu finden ist, statt nur ein Betrag ohne Weg zum Bezahlen.
+      await expect(weitere).toContainText('Vous avez reçu cette facture par e-mail ou par la poste')
       await expect(weitere.getByRole('button', { name: 'Ouvrir la facture' })).toHaveCount(0)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })

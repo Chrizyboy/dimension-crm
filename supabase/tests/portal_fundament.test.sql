@@ -85,7 +85,7 @@ select is(public.portal_code_anfordern('dimension', 'peter.meier@portal-beispiel
   'im falschen Mandat gibt es den Zugang nicht');
 insert into t values ('code1', public.portal_code_anfordern('halora', ' Peter.Meier@Portal-Beispiel.test '));
 select ok((select wert ->> 'senden' = 'true' and wert ->> 'code' ~ '^\d{6}$' and wert ->> 'an' = 'peter.meier@portal-beispiel.test'
-             and wert ->> 'name' = 'Peter Meier' and wert ->> 'absender' = 'Halora Energie' from t where name = 'code1'),
+             and wert ->> 'name' = 'Peter Meier' and wert ->> 'absender' = 'Halora Energie AG' from t where name = 'code1'),
   'bekannte Adresse (Gross- und Kleinschreibung egal): sechsstelliger Code für den Versand');
 reset role;
 select ok((select octet_length(c.code_hash) = 32 and encode(c.code_hash, 'hex') not like '%' || (select wert ->> 'code' from t where name = 'code1') || '%'
@@ -121,7 +121,7 @@ select throws_ok($$ select intern.portal_ereignis('freier_text', '00000000-0000-
 
 set local role service_role;
 insert into t values ('sicht', public.portal_sicht((select wert ->> 'token' from t where name = 'an')));
-select ok((select wert -> 'person' ->> 'nachname' = 'Meier' and wert ->> 'absender' = 'Halora Energie'
+select ok((select wert -> 'person' ->> 'nachname' = 'Meier' and wert ->> 'absender' = 'Halora Energie AG'
              and wert -> 'ansprechperson' ->> 'name' = 'Petra Portal'
              and jsonb_array_length(wert -> 'gebaeude') = 2 and wert -> 'gebaeude' -> 0 ->> 'strasse' = 'Sonnenweg 8'
              and (wert -> 'gebaeude' -> 0 ->> 'unterschreiben')::boolean from t where name = 'sicht'),

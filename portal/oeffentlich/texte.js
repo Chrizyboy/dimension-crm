@@ -54,6 +54,12 @@ const DE = {
     versand: 'Wir konnten den Code gerade nicht senden. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
     hinweis: 'Kein Code angekommen? Schauen Sie im Spam-Ordner nach oder rufen Sie uns an.',
     erreichen: 'So erreichen Sie uns',
+    leer: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
+    ungueltig: 'Diese E-Mail-Adresse ist nicht vollständig. Bitte prüfen Sie sie, zum Beispiel name@beispiel.ch.',
+    an: 'Code für {email}',
+    viele:
+      'Sie haben mehrere Codes angefordert. Es gilt immer nur der neuste. Kommt keine E-Mail mehr an, warten Sie bitte eine Stunde oder rufen Sie uns an.',
+    abgemeldet: 'Sie sind abgemeldet.',
     sprache: 'Français',
   },
   start: {
@@ -76,12 +82,17 @@ const DE = {
     alle: 'Alle bisherigen Schritte ansehen',
     leer: 'Im Moment läuft bei uns kein Vorhaben für Sie. Haben Sie eine Frage? Wir sind gern für Sie da.',
     vorhaben: 'Ihr Vorhaben',
+    ansteht: 'Das steht für Sie an',
+    zahlung: 'Offene Zahlung',
+    zahlbarBis: 'zahlbar bis {tag}',
+    einsatz: 'Service-Einsatz bei Ihnen',
+    zurAnlage: 'Zur Anlage',
   },
   unterlagen: {
     titel: 'Ihre Unterlagen',
     offerten: 'Offerten',
     vertraege: 'Werkverträge',
-    leer: 'Hier erscheinen Ihre Offerte und Ihr Werkvertrag, sobald wir sie für Sie bereitgestellt haben.',
+    leer: 'Hier erscheinen Ihre Dokumente, sobald wir sie für Sie bereitgestellt haben. Fehlt Ihnen etwas? Schreiben Sie uns unter «Hilfe».',
     fassung: 'Fassung {n} vom {tag}',
     bis: 'gültig bis {tag}',
     vorbei: 'Die Frist ist abgelaufen. Bitte melden Sie sich bei uns.',
@@ -127,13 +138,19 @@ const DE = {
       'Vielen Dank. Ihre Unterschrift ist gespeichert. Der Werkvertrag gilt, sobald auch die weiteren Personen unterschrieben haben.',
     schon: 'Sie haben diesen Werkvertrag bereits unterschrieben.',
     personen: 'Wer unterschreibt',
+    funktion: {
+      eigentuemer: 'Eigentümerin oder Eigentümer',
+      miteigentuemer: 'Miteigentümerin oder Miteigentümer',
+      partner: 'Partnerin oder Partner',
+    },
     offen: 'offen',
     am: 'unterschrieben am {tag}',
     papier: 'auf Papier unterschrieben',
     sie: 'Sie',
     papierweg: 'Lieber auf Papier? Rufen Sie uns an, wir bringen den Vertrag vorbei oder senden ihn per Post.',
     fertigTitel: 'Ihr unterschriebener Werkvertrag',
-    fertigText: 'Der Werkvertrag mit allen Unterschriften, zum Ablegen.',
+    fertigText: 'Der Werkvertrag mit Ihrer Unterschrift und der Unterschrift von {name} für {firma}, zum Ablegen.',
+    fertigTextOhne: 'Der Werkvertrag mit Ihrer Unterschrift, zum Ablegen.',
     fertigKnopf: 'Unterschriebenen Werkvertrag herunterladen',
     belegTitel: 'Nachweis der Unterschrift',
     belegText:
@@ -171,6 +188,9 @@ const DE = {
     sicher:
       'Sie melden sich immer mit einem Code an, den wir Ihnen per E-Mail schicken. Wir fragen Sie nie am Telefon oder per E-Mail nach diesem Code.',
   },
+  fuss: { impressum: 'Impressum', datenschutz: 'Datenschutz', neuesFenster: '(öffnet in einem neuen Fenster)' },
+  anreden: { Herr: 'Herr', Frau: 'Frau' },
+  neuesZeichen: '{n} neue Antwort',
 }
 
 const FR = {
@@ -217,6 +237,12 @@ const FR = {
     versand: 'Nous n’avons pas pu envoyer le code. Veuillez réessayer dans quelques minutes.',
     hinweis: 'Pas de code reçu ? Vérifiez votre dossier de courrier indésirable ou appelez-nous.',
     erreichen: 'Pour nous joindre',
+    leer: 'Veuillez saisir votre adresse e-mail.',
+    ungueltig: 'Cette adresse e-mail est incomplète. Veuillez la vérifier, par exemple nom@exemple.ch.',
+    an: 'Code pour {email}',
+    viele:
+      'Vous avez demandé plusieurs codes. Seul le dernier est valable. Si vous ne recevez plus d’e-mail, veuillez patienter une heure ou nous appeler.',
+    abgemeldet: 'Vous êtes déconnecté.',
     sprache: 'Deutsch',
   },
   start: {
@@ -240,12 +266,17 @@ const FR = {
     alle: 'Voir toutes les étapes précédentes',
     leer: 'Aucun projet n’est en cours pour vous actuellement. Une question ? Nous sommes à votre disposition.',
     vorhaben: 'Votre projet',
+    ansteht: 'Ce qui vous attend',
+    zahlung: 'Paiement ouvert',
+    zahlbarBis: 'à payer jusqu’au {tag}',
+    einsatz: 'Intervention de service chez vous',
+    zurAnlage: 'Vers l’installation',
   },
   unterlagen: {
     titel: 'Vos documents',
     offerten: 'Offres',
     vertraege: 'Contrats d’entreprise',
-    leer: 'Votre offre et votre contrat apparaîtront ici dès que nous les aurons mis à votre disposition.',
+    leer: 'Vos documents apparaîtront ici dès que nous les aurons mis à votre disposition. Il vous manque quelque chose ? Écrivez-nous sous « Aide ».',
     fassung: 'Version {n} du {tag}',
     bis: 'valable jusqu’au {tag}',
     vorbei: 'Le délai est échu. Veuillez nous contacter.',
@@ -291,6 +322,7 @@ const FR = {
       'Merci. Votre signature est enregistrée. Le contrat est valable dès que les autres personnes ont signé.',
     schon: 'Vous avez déjà signé ce contrat.',
     personen: 'Qui signe',
+    funktion: { eigentuemer: 'propriétaire', miteigentuemer: 'copropriétaire', partner: 'partenaire' },
     offen: 'en attente',
     am: 'signé le {tag}',
     papier: 'signé sur papier',
@@ -298,7 +330,8 @@ const FR = {
     papierweg:
       'Vous préférez le papier ? Appelez-nous, nous vous apportons le contrat ou vous l’envoyons par la poste.',
     fertigTitel: 'Votre contrat signé',
-    fertigText: 'Le contrat avec toutes les signatures, à classer.',
+    fertigText: 'Le contrat avec votre signature et celle de {name} pour {firma}, à classer.',
+    fertigTextOhne: 'Le contrat avec votre signature, à classer.',
     fertigKnopf: 'Télécharger le contrat signé',
     belegTitel: 'Preuve de la signature',
     belegText: 'Qui a signé quelle version et quand, avec date, heure et code : noir sur blanc, à classer.',
@@ -332,6 +365,13 @@ const FR = {
     sicher:
       'Vous vous connectez toujours avec un code que nous vous envoyons par e-mail. Nous ne vous demandons jamais ce code par téléphone ou par e-mail.',
   },
+  fuss: {
+    impressum: 'Mentions légales',
+    datenschutz: 'Protection des données',
+    neuesFenster: '(s’ouvre dans une nouvelle fenêtre)',
+  },
+  anreden: { Herr: 'Monsieur', Frau: 'Madame' },
+  neuesZeichen: '{n} nouvelle réponse',
 }
 
 /** Die Texte einer Sprache. Unbekanntes fällt auf Deutsch zurück. */

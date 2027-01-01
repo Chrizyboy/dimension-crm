@@ -127,9 +127,9 @@ function projekt(ctx, p, nr) {
           h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.zustaendig.name.slice(0, 1)),
           h('span', null, h('strong', null, p.zustaendig.name), h('br'), ctx.sicht.absender ?? ''),
         ),
-        h('a', { klasse: 'knopf dunkel', href: '#hilfe' }, zeichen('brief'), t.frage),
+        h('a', { klasse: 'knopf dunkel', href: '#hilfe/projekt' }, zeichen('brief'), t.frage),
       )
-    : karte(t.leitung, null, h('a', { klasse: 'knopf dunkel', href: '#hilfe' }, zeichen('brief'), t.frage))
+    : karte(t.leitung, null, h('a', { klasse: 'knopf dunkel', href: '#hilfe/projekt' }, zeichen('brief'), t.frage))
   const beide = spalten([weg], [leitung, alle.length ? h('p', { klasse: 'leise quelle' }, t.quelle) : null])
   beide.classList.add('projekt-spalten')
   return [kopf, beide]

@@ -27,7 +27,14 @@ const OFFERTE = '22222222-2222-4222-8222-222222222222'
 const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 const ARTEN = ['frage', 'nachricht', 'stoerung', 'mangel']
 /** Erfundene Angaben der Firma, wie sie `portal_kontakt` aus den Einstellungen liefert. */
-const KONTAKT = { firma: 'Halora Energie AG', telefon: '+41 56 555 01 23', email: 'info@test.local' }
+const KONTAKT = {
+  firma: 'Halora Energie AG',
+  adresse: 'Beispielweg 1, 5000 Probe',
+  telefon: '+41 56 555 01 23',
+  email: 'info@test.local',
+  impressum: 'https://www.halora.test/impressum/',
+  datenschutz: 'https://www.halora.test/datenschutz/',
+}
 
 /** Der Anfangszustand. `zaehler` zeigt den Tests, wie oft etwas wirklich ausgelöst wurde. */
 const anfang = () => ({

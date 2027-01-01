@@ -131,7 +131,7 @@ function anlage(ctx, a, mehrere) {
     t.melden,
     null,
     h('p', { klasse: 'leise' }, t.meldenSatz),
-    h('a', { klasse: 'knopf dunkel', href: '#hilfe' }, zeichen('warnung'), t.melden),
+    h('a', { klasse: 'knopf dunkel', href: '#hilfe/stoerung' }, zeichen('warnung'), t.melden),
   )
   const beide = spalten([kopf, teile, service], [monitoring, wartung, melden])
   beide.classList.add('projekt-spalten')

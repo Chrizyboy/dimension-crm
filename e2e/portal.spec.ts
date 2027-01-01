@@ -6,6 +6,7 @@ import { meldungenTests } from './portalMeldungen'
 import { offerteTests } from './portalOfferte'
 import { anlageTests } from './portalAnlage'
 import { projektTests } from './portalProjekt'
+import { pruefrundeTests } from './portalPruefrunde'
 import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
@@ -238,3 +239,4 @@ vertragTests()
 projektTests()
 rechnungenTests()
 anlageTests()
+pruefrundeTests()

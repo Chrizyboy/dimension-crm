@@ -37,7 +37,7 @@ function anmeldung(ctx) {
   return karte(
     t.anmeldung,
     { id: 'anmeldung' },
-    h('p', null, fuelle(ctx.t.hilfe.angemeldet, { name: anrede(ctx.sicht.person) })),
+    h('p', null, fuelle(ctx.t.hilfe.angemeldet, { name: anrede(ctx.sicht.person, ctx.t.anreden) })),
     z.email ? h('p', { klasse: 'leise' }, fuelle(t.mail, { email: z.email })) : null,
     h(
       'fieldset',
