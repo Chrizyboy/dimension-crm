@@ -89,6 +89,10 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
                   <span className="text-muted-foreground text-xs">
                     {[
                       t(`projekte.maengel.art.${m.art}`),
+                      // Herkunft (Prüfung 1.1.2027): derselbe Mangel wie im Rapport oder im Service-Fall.
+                      m.quelle && m.quelle !== 'hand'
+                        ? t(`projekte.maengel.quelle.${m.quelle}`, { nummer: m.herkunft ?? '' })
+                        : null,
                       m.ort,
                       m.verantwortlich ?? m.subunternehmer,
                       m.status === 'erledigt' && m.erledigt_am

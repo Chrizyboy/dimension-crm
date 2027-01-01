@@ -119,6 +119,8 @@ writeFileSync(
     `ABANINJA_URL=http://${HOST}:${PORT}/aba`,
     'ABANINJA_TOKEN=aba-token',
     'ABANINJA_KONTO=konto-1',
+    'ABANINJA_TOKEN_HALORA=aba-token-halora',
+    'ABANINJA_KONTO_HALORA=konto-halora',
     `ASPSMS_URL=http://${HOST}:${PORT}/sms`,
     'ASPSMS_USERKEY=ersatz',
     'ASPSMS_PASSWORT=ersatz',
@@ -587,6 +589,31 @@ try {
     method: 'PATCH',
     body: JSON.stringify({ geloescht_am: new Date().toISOString() }),
   })
+
+  // Halora (1.1.2027): eigenes AbaNinja-Konto. Kunde fehlt dort → wird angelegt, Rechnung geht ins Konto von Halora,
+  // nie in das von Dimension.
+  const hk = randomUUID()
+  const hr = randomUUID()
+  const hNummer = `R2099-${String(randomInt(1000, 9999))}`
+  sql(`insert into public.kontakte (id, vorname, nachname, email, kundennummer, mandant)
+       values ('${hk}', 'Hanna', 'Halora', 'hanna-${hk}@beispiel.test', ${String(randomInt(900000, 999999))}, 'halora')`)
+  sql(`insert into public.rechnungen (id, nummer, art, status, kontakt_id, titel, datum, faellig_am, positionen,
+       inkl_mwst, mandant, firma_id)
+       values ('${hr}', '${hNummer}', 'teilzahlung', 'gestellt', '${hk}', 'Anzahlung Halora', current_date,
+       current_date + 30, '[{"text": "Anzahlung", "menge": 1, "preis_rappen": 1000000}]', true, 'halora',
+       (select id from public.firmen where kuerzel = 'halora'))`)
+  const vorher = z.aba.konten.length
+  r = await funktion('abaninja', { aktion: 'rechnung_uebergeben', rechnung_id: hr }, token)
+  const haloraRe = z.aba.rechnungen.find((x) => x.reference === hNummer)
+  const aufrufe = z.aba.konten.slice(vorher)
+  ok(
+    r.daten?.uuid && haloraRe?.konto === 'konto-halora' && aufrufe.every((x) => x.includes(' konto-halora ')),
+    'AbaNinja Halora: Kunde angelegt und Rechnung im eigenen Konto, nichts im Konto von Dimension',
+    JSON.stringify({ daten: r.daten, aufrufe }),
+  )
+  const [hKunde] = await rest(`kontakte?id=eq.${hk}&select=abaninja_id`)
+  ok(Boolean(hKunde?.abaninja_id), 'AbaNinja Halora: Kunde verknüpft')
+  sql(`update public.rechnungen set geloescht_am = now() where id = '${hr}'`)
 
   // --- Tests auf der Seite «Verbindungen» --------------------------------------------------------------
   for (const d of ['microsoft', 'abaninja', 'sms']) {
