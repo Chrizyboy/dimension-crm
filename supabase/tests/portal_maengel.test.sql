@@ -41,7 +41,7 @@ insert into public.projekt_maengel (id, projekt_id, art, text, quelle, status, e
 select ok(pg_temp.hat('Abdeckung am Kabelkanal fehlt'), 'Ein Vorbehalt aus der Abnahme steht mit seinem Wortlaut da');
 select ok(not pg_temp.hat('Intern: Sub hat gepfuscht') and pg_temp.m()::text not like '%gepfuscht%',
   'Ein von Hand im Projekt erfasster Punkt bleibt intern');
-select ok((select e @> '{"stand": "erledigt", "art": "restarbeit"}' and (e ->> 'erledigt_am')::date = (now() - interval '5 days')::date
+select ok((select e @> '{"stand": "erledigt", "art": "restarbeit"}' and (e ->> 'erledigt_am')::date = ((now() - interval '5 days') at time zone 'Europe/Zurich')::date
              from jsonb_array_elements(pg_temp.m()) e where e ->> 'text' = 'Beschriftung im Tableau'),
   'Kürzlich Erledigtes steht als erledigt mit Datum da');
 select ok(pg_temp.m()::text not like '%Notiz nur intern%', 'Unsere Notiz zum Erledigen geht nicht ins Portal');
