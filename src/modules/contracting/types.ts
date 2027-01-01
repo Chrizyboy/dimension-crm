@@ -141,9 +141,6 @@ export interface Schaetzung {
   kwp?: number
   ertrag_kwh?: number
   investition_rappen?: number
-  /** PV-Magnet: verkaufbare Anlage (auf den Verbrauch oder, ab Dachmiete-Grösse, das ganze Dach) und ihr Preis. */
-  kwp_verkauf?: number
-  investition_verkauf_rappen?: number
   preis_rp_kwh?: number
   waerme_kw?: number
   waerme_investition_rappen?: number

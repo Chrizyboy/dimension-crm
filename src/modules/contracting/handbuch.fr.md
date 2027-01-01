@@ -16,9 +16,9 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ### Décider des résultats de la semaine
 
-1. Onglet **Cette semaine** (s’ouvre en premier) : une carte par résultat avec le mandat possible (« Mandat env. CHF … », kWc), les raisons en vert (par exemple « Toit de 820 kWc », « Beaucoup de courant le jour : entrepôt frigorifique », « Construction ou transformation annoncée »), qui **décide** et qui **appeler**. S’il manque l’un des deux, c’est en rouge.
+1. Onglet **Cette semaine** (s’ouvre en premier) : une carte par résultat avec le mandat possible pour tout le toit (« Mandat env. CHF … », « … kWc de toit »), les raisons en vert (par exemple « Toit de 820 kWc », « Beaucoup de courant le jour : entrepôt frigorifique », « Construction ou transformation annoncée »), qui **décide** et qui **appeler**. S’il manque l’un des deux, c’est en rouge.
 2. **Reprendre** (touche J, Andy ou remplaçant) : le grand projet passe dans l’onglet **En cours**, étape « Qualifier », sans lead. **Plus tard** (B) avec date, **Non …** (N) avec motif.
-3. À droite : ce qui est décidé cette semaine et ce qui est **En cours** (projets, kWc, CHF).
+3. À droite : ce qui est décidé cette semaine et ce qui est **En cours** (projets et kWc).
 4. Reprendre les propositions de recherche d’un clic ; ce qui a été saisi à la main reste toujours.
 
 ### Pourquoi et comment : la fiche de vente
@@ -73,14 +73,14 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ## Automatique {#automatisch}
 
-- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche d’industrie, d’entrepôts, de commerces, d’agriculture, de bureaux, d’hôpitaux et d’EMS avec au moins 800 m² de toit adapté. Les résultats autour de Muri vont dans le mandat Halora, autour de Bulle chez Dimension.
+- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche d’industrie, d’entrepôts, de commerces, d’agriculture, de bureaux, d’hôpitaux et d’EMS avec au moins 850 m² de toit adapté. Les résultats autour de Muri vont dans le mandat Halora, autour de Bulle chez Dimension.
 - De la feuille officielle ne viennent que les grands projets de construction qu’aucune commune ni aucun canton ne met au concours.
 - Chaque toit est comparé au registre fédéral des installations PV : là où une grande installation existe déjà, rien n’entre dans la liste.
 - Les résultats vont d’abord dans une réserve ; chaque semaine, seuls les meilleurs entrent dans la liste.
 - L’IA recherche en arrière-plan propriétaire, interlocuteur et étapes.
 - La cloche signale une fois et de manière groupée les nouveaux résultats forts (« 3 nouveaux grands projets »), seulement chez les personnes qui reprennent et la personne responsable. La carte sur Ma journée n’apparaît que chez elles, seulement s’il y a quelque chose à faire, et se trouve tout en bas.
 - Dans le mandat Halora, chaque projet repris a une prochaine étape avec date : à la reprise et à chaque changement d’étape, Dimension Work la propose (par exemple « Convenir d’une visite » dans sept jours), tu peux modifier texte et date. Si elle est en retard ou manque, la cloche sonne chez la personne responsable (une seule cloche : « 2 grands projets t’attendent ») et le projet figure sur sa Ma journée sous **À faire aujourd’hui**.
-- Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant : s’il est en cours, aucun lead n’est créé ; la cloche sonne, la prochaine étape s’appelle « Répondre à la demande du site web ». S’il est encore dans « Cette semaine », le lead de la demande est créé et rattaché au grand projet.
+- Si la même entreprise écrit par le site web, la demande est rattachée au grand projet existant. S’il a déjà un lead, elle y va. Sinon le lead de la demande est créé et rattaché au grand projet ; s’il est déjà en cours, le lead va à la personne responsable, la cloche sonne et la prochaine étape s’appelle « Répondre à la demande du site web ». Un grand projet exclu (commune, trop petit) ne reprend jamais de demande.
 - Si une entreprise fait une demande sur halora.ch par « Kauf prüfen » ou « Contracting prüfen », un grand projet à l’état « à examiner » est créé en plus du lead. Le titre est le nom de l’entreprise, la surface du toit et la consommation viennent du calculateur, la source indique la demande. La cloche sonne chez les personnes qui reprennent. À la reprise, le lead de la demande reste lié.
 - Après l’envoi du dossier, Dimension Work fixe « Réponse attendue jusqu’au » et rappelle de relancer Youdera. À **Contrat** ou **Perdu**, les tâches ouvertes du projet se ferment.
 
@@ -88,7 +88,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ### D’où viennent les points ?
 
-Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste. Les poids figurent sous **Hypothèses**.
+Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. La taille compte tout le toit adapté. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste ; ce que tu saisis à la main ou ce qui vient du site n’est jamais exclu, il reçoit seulement moins de points. Les poids figurent sous **Hypothèses**.
 
 ### Pourquoi un grand projet n’est-il pas dans les leads ?
 

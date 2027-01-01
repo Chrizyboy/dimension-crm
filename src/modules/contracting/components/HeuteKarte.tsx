@@ -28,7 +28,8 @@ export default function HeuteKarte() {
   const offen = darf ? alle.filter((g) => g.stand === 'pruefen' && !g.ausschluss && g.punkte >= ab) : []
   const faellig = automatik
     ? heuteZuTun(
-        alle.filter((g) => g.verantwortlich_id === ich?.id),
+        // Wie die Glocke: die verantwortliche Person, ohne Verantwortliche wer übernehmen darf.
+        alle.filter((g) => g.verantwortlich_id === ich?.id || (darf && !g.verantwortlich_id)),
         heute,
       )
     : []

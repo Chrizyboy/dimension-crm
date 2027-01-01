@@ -72,25 +72,14 @@ export function fehlt(g: Pick<Grossprojekt, 'bauherr' | 'ansprechperson' | 'rech
 }
 
 /**
- * Möglicher Auftrag in Rappen: nur PV, für die Anlage, die sich verkaufen lässt (`schaetzung.kwp_verkauf`, danach
- * punktet auch die Grösse), sonst die Schätzung vom Dach. Wärme zählt hier bewusst nicht (PV-Magnet).
+ * Möglicher PV-Auftrag in Rappen: das ganze geeignete Dach (wie die Grösse in den Punkten). Wärme zählt hier bewusst
+ * nicht (PV-Magnet). Die Anlage für Youdera (auf den Verbrauch ausgelegt) zeigen Akte und «In Arbeit».
  */
 export function auftragPv(g: Pick<Grossprojekt, 'schaetzung'>): number {
-  return g.schaetzung.investition_verkauf_rappen ?? g.schaetzung.investition_rappen ?? 0
+  return g.schaetzung.investition_rappen ?? 0
 }
 
-/** Verkaufbare Leistung in kWp (wie die Grösse in den Punkten), sonst die Schätzung vom Dach. */
-export function kwpVerkauf(g: Pick<Grossprojekt, 'schaetzung'>): number {
-  return g.schaetzung.kwp_verkauf ?? g.schaetzung.kwp ?? 0
-}
-
-/** Summe über Projekte in Arbeit: Leistung in kWp und möglicher PV-Auftrag in Rappen (wie auf der Karte). */
-export function summe<T extends Pick<Grossprojekt, 'schaetzung'>>(
-  liste: T[],
-  kwp: (g: T) => number,
-): { kwp: number; rappen: number } {
-  return liste.reduce((s, g) => ({ kwp: s.kwp + kwp(g), rappen: s.rappen + auftragPv(g) }), {
-    kwp: 0,
-    rappen: 0,
-  })
+/** Summe über Projekte in Arbeit: Leistung in kWp (dieselbe wie in der Akte, siehe `kwpMitQuelle`). */
+export function summe<T>(liste: T[], kwp: (g: T) => number): number {
+  return liste.reduce((s, g) => s + kwp(g), 0)
 }

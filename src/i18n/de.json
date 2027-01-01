@@ -11365,7 +11365,7 @@
     "ausschlussText": {
       "geschuetzt": "Geschütztes Gebäude: Solaranlage und Heizungsersatz sind schwierig. Darum 0 Punkte.",
       "efh": "Einfamilienhaus: für Contracting zu klein. Darum 0 Punkte.",
-      "fahrzeit": "Mehr als 60 Minuten von Muri und Bulle entfernt. Darum 0 Punkte.",
+      "fahrzeit": "Zu weit von Muri und Bulle entfernt für diese Grösse (sehr grosse Anlagen dürfen weiter weg sein). Darum 0 Punkte.",
       "zu_klein": "Unter 150 kWp (rund 850 m² geeignetes Dach): kein Grossauftrag. Darum 0 Punkte.",
       "pv_vorhanden": "Auf dem Dach steht schon eine grosse PV-Anlage (Bundesregister). Darum 0 Punkte.",
       "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte.",
@@ -11696,7 +11696,8 @@
       "anrufen": "Anrufen",
       "rechercheLaeuft": "Eigentümer oder Ansprechperson fehlt noch: Die Recherche sucht weiter, du kannst es auch von Hand eintragen.",
       "inArbeit": "In Arbeit",
-      "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp · CHF {{chf}}"
+      "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp",
+      "kwpDach": "{{kwp}} kWp Dach"
     },
     "projekt": {
       "verlorenTitel": "Grossprojekt verloren",
@@ -11994,7 +11995,7 @@
     "grund": {
       "groesse": "{{wert}} kWp Dach",
       "eigenverbrauch": "Viel Strom am Tag: {{wert}}",
-      "entscheid": "Entscheidet selbst: {{wert}}",
+      "entscheid": "Entscheidet: {{wert}}",
       "anlass": "{{wert}}",
       "naehe": "{{wert}} Min. entfernt"
     },

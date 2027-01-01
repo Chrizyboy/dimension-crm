@@ -27,17 +27,21 @@ Was der Code bis dahin tat:
 1. **Nur PV zählt, nur Grosses.** Punkte 0–100 aus Grösse in kWp (bis 35, ab `magnet.min_kwp` = 150 kWp 40 %, volle
    Punkte ab 750 kWp), Eigenverbrauch der Nutzung (bis 25: Kühlhaus und Industrie vorne), wer entscheidet (bis 20:
    Firma auf eigenem Dach vorne), Anlass «warum jetzt» (bis 10: Neubau/Umbau gemeldet, Heizungsersatz, fossile
-   Heizung) und Nähe (bis 10); dazu wie bisher die Youdera-Ampel. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
+   Heizung) und Nähe (bis 10); dazu wie bisher die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach (eine
+   Firma kann kaufen und einspeisen); die Youdera-Anlage auf den Verbrauch zeigt die Akte separat. Von Hand Erfasstes,
+   Website-Anfragen und Übernommenes werden nie ausgeschlossen, sie bekommen nur die Punkte. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
    laufen über «Ausschreibungen») und reine Heizungen ohne Dach sind ausgeschlossen. Die Schätzung (kWp, Ertrag,
    Investition) bleibt die alte Rechnung (`intern.gp_bewerten_alt`). Ohne `magnet.aktiv` gilt die alte Bewertung.
-2. **Quellen schärfer.** Dachsuche ab 800 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
+2. **Quellen schärfer.** Dachsuche ab 850 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
    Landwirtschaft, Büro, Spital, Heim; keine Schulen und Sporthallen). Baumeldungen nur mit grossem Gebäude, nicht
    öffentlich und nicht als reine Heizungs-Meldung. Der Vorrat wird beim Einspielen neu bewertet.
 3. **Getrennt vom Tagesgeschäft.** «Übernehmen» (früher «Bewilligen») legt keinen Lead an, in keinem Mandat. Kunde
    und Lead entstehen nur mit dem Knopf **An Verkauf übergeben** (`grossprojekt_an_verkauf`, darf wer übernehmen darf
-   oder verantwortlich ist), im Mandat des Grossprojekts, mit Ansprechperson. Eine Website-Anfrage zu einem
-   Grossprojekt in Arbeit ohne Lead erzeugt ebenfalls keinen Lead, sie kommt in den Vorgang (Verlauf, Kontakte,
-   nächster Schritt heute, Glocke). Ist das Grossprojekt noch zu prüfen, entsteht der Lead der Anfrage wie bisher.
+   oder verantwortlich ist), im Mandat des Grossprojekts, mit Ansprechperson, an die verantwortliche Person. Eine
+   Website-Anfrage derselben Firma ist eine echte Anfrage: Hat das Grossprojekt noch keinen Lead, entsteht ihrer und
+   hängt am Grossprojekt (in Arbeit: an die verantwortliche Person, nächster Schritt heute, Glocke). Ausgeschlossene
+   Grossprojekte nehmen keine Anfrage auf. Zurücknehmen (Nein, wieder prüfen) eines übernommenen Grossprojekts ohne
+   Lead darf nur, wer übernehmen darf oder verantwortlich ist; Stufe, Schritt und Aufgaben werden dabei geleert.
 4. **Ruhe.** Glocke gebündelt je Person und Lauf: eine für neue Treffer («3 neue Grossprojekte»), eine für fällige
    Schritte («2 Grossprojekte brauchen dich»). Glocke für neue Treffer ab `melden_ab` = 55 Punkten. «Mein Tag» zeigt
    die Karte zuunterst und nur, wenn die Person verantwortlich ist und etwas fällig ist oder (nur wer übernehmen darf)

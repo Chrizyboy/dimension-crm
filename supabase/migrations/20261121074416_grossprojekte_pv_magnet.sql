@@ -27,8 +27,9 @@ alter function intern.gp_bewerten(public.grossprojekte) rename to gp_bewerten_al
 
 /**
  * Bewertung eines Grossprojekts. Mit `magnet.aktiv` nur PV: Grösse (bis 35), Eigenverbrauch (bis 25), wer entscheidet
- * (bis 20), Anlass (bis 10), Nähe (bis 10). Die Grösse zählt die Anlage, die sich verkaufen lässt (auf den Verbrauch
- * ausgelegt oder, ab Dachmiete-Grösse, das ganze Dach), nicht jede Dachfläche.
+ * (bis 20), Anlass (bis 10), Nähe (bis 10). Die Grösse zählt das ganze geeignete Dach in kWp: Eine Firma kann kaufen
+ * und den Rest einspeisen; wie viel sie selbst braucht, zählt der Eigenverbrauch (die Anlage für Youdera legt
+ * `intern.gp_eignung` separat auf den Verbrauch aus).
  * Schätzung (kWp, Ertrag, Investition) wie bisher aus `gp_bewerten_alt`. Ohne `magnet.aktiv` die bisherige Bewertung.
  */
 create or replace function intern.gp_bewerten(g public.grossprojekte,
@@ -41,12 +42,11 @@ declare
   d jsonb := '[]';
   n numeric;
   kwp numeric;
-  e jsonb;
   min_kwp numeric := coalesce((m ->> 'min_kwp')::numeric, 150);
   voll_kwp numeric := coalesce((m ->> 'voll_kwp')::numeric, 750);
   max_groesse numeric := coalesce((m ->> 'groesse_max')::numeric, 35);
   fahrzeit_max int;
-  -- Von Hand erfasst oder von der Website: jemand hat bewusst hingeschaut, darum nie still ausschliessen.
+  -- Von Hand erfasst oder von der Website: jemand hat bewusst hingeschaut, darum nie ausschliessen (nur weniger Punkte).
   bewusst boolean := g.quelle in ('hand', 'website');
   anlass text;
 begin
@@ -58,17 +58,6 @@ begin
   end if;
   schaetzung := coalesce(alt.schaetzung, '{}');
   kwp := nullif(schaetzung ->> 'kwp', '')::numeric;
-  -- Verkaufbar ist die Anlage auf den Verbrauch (Kauf oder PPA) oder, ab `dachmiete_ab_kwp`, das ganze Dach
-  -- (Dachmiete). Die grössere zählt; Karte und Annahmen zeigen dieselbe Zahl (`schaetzung.kwp_verkauf`).
-  if kwp is not null then
-    g.schaetzung := schaetzung;
-    e := intern.gp_eignung(g);
-    kwp := greatest(coalesce(nullif(e ->> 'kwp_empfohlen', '')::numeric, 0),
-                    case when kwp >= coalesce((c #>> '{eignung,dachmiete_ab_kwp}')::numeric, 300) then kwp else 0 end);
-    kwp := round(kwp);
-    schaetzung := schaetzung || jsonb_build_object('kwp_verkauf', kwp,
-      'investition_verkauf_rappen', round(kwp * coalesce(intern.gp_staffel(c #> '{annahmen,chf_pro_kwp}', kwp, 'chf'), 1200) * 100));
-  end if;
   punkte := 0;
 
   -- Grösse: ab min_kwp 40 % der Punkte, ab voll_kwp alle; darunter wenig (und Ausschluss, siehe unten).
@@ -86,6 +75,8 @@ begin
     punkte := punkte + n;
   end if;
   -- Wer entscheidet: eine Firma auf eigenem Dach entscheidet in Wochen, eine Verwaltung in Jahren.
+  -- Ein Hof gehört fast immer dem Bauern, der ihn bewirtschaftet (die Dachsuche kennt die Bauherrschaft nicht).
+  g.bauherr_art := coalesce(g.bauherr_art, case when g.nutzung = 'landwirtschaft' then 'landwirtschaft' end);
   n := coalesce((m -> 'entscheid' ->> coalesce(g.bauherr_art, 'unbekannt'))::numeric, 0);
   d := d || jsonb_build_object('was', 'entscheid', 'punkte', n, 'wert', coalesce(g.bauherr_art, 'unbekannt'));
   punkte := punkte + n;
@@ -117,12 +108,53 @@ begin
     when g.geschuetzt then 'geschuetzt'
     when g.nutzung = 'efh' then 'efh'
     when g.fahrzeit_min > fahrzeit_max then 'fahrzeit'
-    when not bewusst and coalesce(m -> 'oeffentlich', '[]') ? coalesce(g.bauherr_art, '') then 'oeffentlich'
+    when coalesce(m -> 'oeffentlich', '[]') ? coalesce(g.bauherr_art, '') then 'oeffentlich'
     when kwp is not null and kwp < min_kwp then 'zu_klein'
-    when not bewusst and kwp is null and g.dachflaeche_m2 is null and alt.art = 'waerme' then 'nur_waerme' end;
+    when kwp is null and g.dachflaeche_m2 is null and alt.art = 'waerme' then 'nur_waerme' end;
+  -- Bewusst erfasst oder schon übernommen: nur Einfamilienhaus und Denkmalschutz schliessen aus, alles andere
+  -- senkt nur die Punkte (sonst verschwände es aus der Liste oder zeigte in «In Arbeit» «0 Punkte»).
+  if (bewusst or g.stand = 'bewilligt') and ausschluss not in ('efh', 'geschuetzt') then ausschluss := null; end if;
   if ausschluss is not null then punkte := 0; end if;
   art := case when kwp is not null then 'pv' end;
   details := d;
+end
+$$;
+
+/**
+ * Wie bisher (Youdera-Prüfung nach der Bewertung), aber ein belegtes Dach oder «kein Weg» schliesst bewusst Erfasstes
+ * (von Hand, Website) und schon Übernommenes nicht aus: es zeigt die Ampel, verschwindet aber nicht.
+ */
+create or replace function intern.gp_vorbereitet(g public.grossprojekte, p_lage boolean) returns public.grossprojekte
+language plpgsql stable security definer set search_path = '' as $$
+declare
+  b record;
+  n int;
+begin
+  g.plz := nullif(substring(coalesce(g.plz, '') from '\d{4}'), '');
+  if g.plz is not null and p_lage then
+    g.kanton := coalesce((select v.kanton from public.plz_verzeichnis v where v.plz = g.plz limit 1), g.kanton);
+    g.standort_id := (select s.id from public.standorte s where s.kuerzel = public.standort_fuer_plz(g.plz));
+    g.sprache := coalesce((select s.sprache from public.standorte s where s.id = g.standort_id), g.sprache, 'de');
+    select min(intern.fahrzeit_min(s.plz, g.plz)) into g.fahrzeit_min from public.standorte s where s.geloescht_am is null;
+  end if;
+  select * into b from intern.gp_bewerten(g);
+  g.punkte := b.punkte;
+  g.punkte_details := b.details;
+  g.art := b.art;
+  g.ausschluss := b.ausschluss;
+  g.schaetzung := b.schaetzung;
+  g.eignung := coalesce(intern.gp_eignung(g), '{}');
+  -- Wärme-Contracting bleibt möglich, auch wenn PV nicht passt: dann kein Ausschluss, nur weniger Punkte.
+  if g.ausschluss is null and g.eignung ->> 'ausschluss' is not null and g.art = 'pv'
+     and coalesce(g.quelle, '') not in ('hand', 'website') and g.stand is distinct from 'bewilligt' then
+    g.ausschluss := g.eignung ->> 'ausschluss';
+    g.punkte := 0;
+  elsif g.ausschluss is null and g.eignung ? 'ampel' then
+    n := coalesce((g.eignung ->> 'punkte')::int, 0);
+    g.punkte_details := g.punkte_details || jsonb_build_object('was', 'youdera', 'punkte', n, 'wert', g.eignung ->> 'ampel');
+    g.punkte := least(100, greatest(0, g.punkte + n));
+  end if;
+  return g;
 end
 $$;
 
@@ -209,6 +241,27 @@ create trigger a0_gp_mandat before insert on public.grossprojekte
 
 -- ---------- 4. Übernehmen ohne Lead; «An Verkauf übergeben» legt ihn bewusst an ----------
 
+/**
+ * Ein übernommenes Grossprojekt zurücknehmen (Nein oder wieder prüfen) darf nur, wer übernehmen darf, oder die
+ * verantwortliche Person, und nur solange kein Lead daraus entstanden ist. Offene Aufgaben dazu sind dann überholt.
+ */
+create or replace function intern.gp_uebernommen_pruefen(g public.grossprojekte) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if g.stand <> 'bewilligt' then return; end if;
+  if g.verkaufschance_id is not null then
+    raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
+  end if;
+  if not (intern.gp_darf_bewilligen() or g.verantwortlich_id = intern.meine_person_id()) then
+    raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
+  end if;
+  update public.aufgaben a
+     set erledigt_am = now(), erledigt_von = intern.meine_person_id(), erledigt_notiz = 'Grossprojekt zurückgenommen'
+   where a.bezug_tabelle = 'grossprojekte' and a.bezug_id = g.id and a.erledigt_am is null and a.geloescht_am is null;
+end
+$$;
+revoke execute on function intern.gp_uebernommen_pruefen(public.grossprojekte) from public, anon, authenticated;
+
 create or replace function public.grossprojekt_entscheiden(p_id uuid, p_entscheid text, p_angaben jsonb default '{}'::jsonb)
 returns uuid language plpgsql security definer set search_path = '' as $$
 declare
@@ -245,18 +298,14 @@ begin
     perform intern.gp_vermerk(g.id, 'Später bis ' || to_char(v_datum, 'DD.MM.YYYY') || coalesce(': ' || v_grund, ''));
   elsif p_entscheid = 'verwerfen' then
     if v_grund is null then raise exception using errcode = 'P0001', message = 'grossprojekt.grund_fehlt'; end if;
-    if g.verkaufschance_id is not null and g.stand = 'bewilligt' then
-      raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
-    end if;
+    perform intern.gp_uebernommen_pruefen(g);
     update public.grossprojekte set stand = 'verworfen', grund = v_grund, wiedervorlage_am = null,
-           entschieden_von = intern.meine_person_id(), entschieden_am = now() where id = g.id;
+           stufe = null, naechster_schritt = null, naechster_schritt_am = null, entschieden_von = intern.meine_person_id(), entschieden_am = now() where id = g.id;
     perform intern.gp_vermerk(g.id, 'Nein: ' || v_grund);
   elsif p_entscheid = 'zurueck' then
-    if g.verkaufschance_id is not null and g.stand = 'bewilligt' then
-      raise exception using errcode = 'P0001', message = 'grossprojekt.schon_lead';
-    end if;
+    perform intern.gp_uebernommen_pruefen(g);
     update public.grossprojekte set stand = 'pruefen', grund = null, wiedervorlage_am = null,
-           entschieden_von = null, entschieden_am = null where id = g.id;
+           stufe = null, naechster_schritt = null, naechster_schritt_am = null, entschieden_von = null, entschieden_am = null where id = g.id;
     perform intern.gp_vermerk(g.id, 'Wieder zum Prüfen');
   else
     raise exception using errcode = 'P0001', message = 'grossprojekt.entscheid_unbekannt';
@@ -381,8 +430,10 @@ begin
     n_faellig := n_faellig + 1;
   end loop;
 
+  -- Wer in zwei Mandaten arbeitet, muss sehen, wohin er umschalten muss: Name des Mandats im Titel.
   for r in select x.person, x.art, count(*)::int as n, min(x.id::text)::uuid as id,
-                  string_agg(x.de, ' · ' order by x.de) as de, string_agg(x.fr, ' · ' order by x.fr) as fr
+                  string_agg(x.de, ' · ' order by x.de) as de, string_agg(x.fr, ' · ' order by x.fr) as fr,
+                  coalesce((select ' · ' || md.name from public.mandanten md where md.schluessel = x.mandant), '') as wo
              from jsonb_to_recordset(gl) x(person uuid, art text, mandant text, id uuid, de text, fr text)
             group by x.person, x.art, x.mandant loop
     insert into public.benachrichtigungen (person_id, art, titel_de, titel_fr, text_de, text_fr, ziel)
@@ -390,11 +441,11 @@ begin
       case r.art
         when 'neu' then case when r.n = 1 then 'Neues Grossprojekt' else r.n || ' neue Grossprojekte' end
         when 'wieder' then case when r.n = 1 then 'Grossprojekt wieder da' else r.n || ' Grossprojekte wieder da' end
-        else case when r.n = 1 then 'Grossprojekt braucht dich' else r.n || ' Grossprojekte brauchen dich' end end,
+        else case when r.n = 1 then 'Grossprojekt braucht dich' else r.n || ' Grossprojekte brauchen dich' end end || r.wo,
       case r.art
         when 'neu' then case when r.n = 1 then 'Nouveau grand projet' else r.n || ' nouveaux grands projets' end
         when 'wieder' then case when r.n = 1 then 'Grand projet de retour' else r.n || ' grands projets de retour' end
-        else case when r.n = 1 then 'Un grand projet t’attend' else r.n || ' grands projets t’attendent' end end,
+        else case when r.n = 1 then 'Un grand projet t’attend' else r.n || ' grands projets t’attendent' end end || r.wo,
       left(r.de, 300), left(r.fr, 300),
       case when r.n = 1 then '/contracting?projekt=' || r.id
            when r.art = 'faellig' then '/contracting?ansicht=pipeline' else '/contracting' end);
@@ -405,10 +456,36 @@ $$;
 
 -- ---------- 5b. Website-Anfrage zu einem Grossprojekt in Arbeit: kein Lead, die Anfrage gehört in den Vorgang ----------
 
+/** Wie bisher, aber nie ein ausgeschlossenes Grossprojekt (Gemeinde, zu klein …): dort gehört keine Anfrage hin. */
+create or replace function intern.gp_fuer_anfrage(p jsonb) returns uuid
+language sql stable security definer set search_path = '' as $$
+  with a as (
+    select lower(nullif(trim(p -> 'kontakt' ->> 'email'), '')) as email,
+           intern.telefon_ziffern(p -> 'kontakt' ->> 'telefon') as tel,
+           intern.gp_norm_name(p -> 'kontakt' ->> 'firma') as firma,
+           intern.gp_norm_strasse(p -> 'objekt' ->> 'strasse') as strasse,
+           nullif(trim(p -> 'objekt' ->> 'plz'), '') as plz)
+  select g.id
+    from public.grossprojekte g, a
+   where g.geloescht_am is null and g.stand in ('pruefen', 'beobachten', 'bewilligt')
+     and (g.ausschluss is null or g.stand = 'bewilligt')
+     and coalesce(g.stufe, '') not in ('vertrag', 'verloren')
+     and g.mandant = intern.mandant()
+     and ((a.plz is not null and a.strasse is not null and g.plz = a.plz and intern.gp_norm_strasse(g.strasse) = a.strasse)
+       or (a.firma is not null and length(a.firma) >= 4 and intern.gp_norm_name(g.bauherr) = a.firma)
+       or exists (select 1
+                    from jsonb_array_elements(g.kontakte || case when g.ansprechperson is null then '[]'::jsonb
+                                                                 else jsonb_build_array(g.ansprechperson) end) k
+                   where (a.email is not null and lower(k ->> 'email') = a.email)
+                      or (length(a.tel) >= 9 and intern.telefon_ziffern(k ->> 'telefon') = a.tel)))
+   order by (g.stand = 'bewilligt') desc, g.punkte desc
+   limit 1
+$$;
+
 /**
- * Wie bisher (Schritt 1), dazu: Ist das Grossprojekt derselben Firma schon in Arbeit und hat keinen Lead, entsteht
- * auch jetzt keiner. Die Anfrage kommt in den Verlauf, die Person zu den Kontakten, der nächste Schritt heisst
- * «Anfrage beantworten» (heute) und die verantwortliche Person bekommt die Glocke.
+ * Wie bisher (Schritt 1), für alle Mandate. Neu: Hat das Grossprojekt derselben Firma (noch) keinen Lead, entsteht
+ * ein normaler Lead aus der Anfrage und hängt am Grossprojekt; ist es schon übernommen, geht er an die
+ * verantwortliche Person. So geht keine Anfrage verloren, und es bleibt ein Vorgang.
  */
 create or replace function intern.lead_aus_website_vorgang(p jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
@@ -426,11 +503,11 @@ begin
   if v_gp.id is not null and v_kennung is not null then
     select v.id, v.kontakt_id into v_lead, v_kontakt from public.verkaufschancen v
      where v.id = v_gp.verkaufschance_id and v.geloescht_am is null;
-    if v_lead is not null or v_gp.stand = 'bewilligt' then
+    if v_lead is not null then
       if exists (select 1 from intern.mail_eingang m where m.kennung = v_kennung) then
         return jsonb_build_object('ergebnis', 'schon', 'verkaufschance_id', v_lead);
       end if;
-      if v_lead is not null then
+      begin
         insert into public.aktivitaeten (art, text, kontakt_id, verkaufschance_id, mail_kennung, details)
         values ('aenderung',
                 concat_ws(E'\n', 'Anfrage über ' || coalesce(nullif(p ->> 'quelle_text', ''), 'die Website')
@@ -440,7 +517,7 @@ begin
                 v_kontakt, v_lead, v_kennung,
                 jsonb_build_object('quelle', p ->> 'quelle', 'automatisch', true, 'grossprojekt_id', v_gp.id,
                                    'kontakt', p -> 'kontakt', 'herkunft', p -> 'herkunft'));
-      end if;
+      end;
       insert into intern.mail_eingang (kennung, quelle, ergebnis, verkaufschance_id)
       values (v_kennung, coalesce(p ->> 'quelle', '?'), 'ergaenzt', v_lead);
       perform intern.gp_anfrage_vermerken(v_gp.id, p, 'Anfrage über die Website', true);
@@ -462,12 +539,17 @@ begin
            verbrauch_kwh = coalesce(verbrauch_kwh, nullif(p ->> 'verbrauch_kwh', '')::int)
      where id = v_objekt;
   end if;
-  -- Grossprojekt noch in Prüfung: Der neue Lead (die Firma hat angefragt) hängt am Grossprojekt.
+  -- Der neue Lead (die Firma hat angefragt) hängt am Grossprojekt; übernommen: an die verantwortliche Person.
   if v_gp.id is not null and r ->> 'ergebnis' = 'neu' then
     perform set_config('gp.ablauf', 'ja', true);
     update public.grossprojekte set verkaufschance_id = v_lead where id = v_gp.id and verkaufschance_id is null;
     perform set_config('gp.ablauf', '', true);
-    perform intern.gp_anfrage_vermerken(v_gp.id, p, 'Anfrage über die Website, bitte entscheiden', false);
+    if v_gp.stand = 'bewilligt' and v_gp.verantwortlich_id is not null then
+      update public.verkaufschancen set tour_person_id = v_gp.verantwortlich_id where id = v_lead;
+    end if;
+    perform intern.gp_anfrage_vermerken(v_gp.id, p,
+      case when v_gp.stand = 'bewilligt' then 'Anfrage über die Website'
+           else 'Anfrage über die Website, bitte entscheiden' end, v_gp.stand = 'bewilligt');
     r := r || jsonb_build_object('grossprojekt_id', v_gp.id);
   end if;
   return r;
@@ -576,8 +658,8 @@ update public.einstellungen
  where schluessel = 'grossprojekte';
 
 -- Dachsuche nach Gebäuden, die Firmen gehören und viel Strom brauchen: Industrie, Lager, Handel, Landwirtschaft, Büro,
--- Spital, Heim, Hotel, Parkhaus. Schulhäuser und Sporthallen (fast immer öffentlich) nicht mehr.
-update public.einstellungen set wert = jsonb_set(wert, '{suche,klassen}', '[1251, 1252, 1230, 1271, 1220, 1264, 1130, 1211, 1242]')
+-- Spital, Heim. Schulhäuser und Sporthallen (fast immer öffentlich) nicht mehr.
+update public.einstellungen set wert = jsonb_set(wert, '{suche,klassen}', '[1251, 1252, 1230, 1271, 1220, 1264, 1130]')
  where schluessel = 'grossprojekte';
 
 -- Der Vorrat der Dachsuche war nach den alten Punkten geordnet: neu bewerten, damit montags die besten PV-Dächer kommen.

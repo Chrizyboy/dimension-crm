@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 import { useAktion } from '../hooks/useAktion'
 import { useDarfUebernehmen, useGrossprojekte, useRegeln, useSucheStand } from '../hooks/useGrossprojekte'
 import { name, zahl } from '../lib/anzeige'
-import { auftragPv, fehlt, kwpVerkauf, magnetGruende, magnetMax, summe } from '../lib/magnet'
+import { auftragPv, fehlt, magnetGruende, magnetMax, summe } from '../lib/magnet'
 import { inArbeit, kwpVon } from '../lib/pipeline'
 import { entscheiden, rechercheUebernehmen } from '../services/grossprojekte'
 import type { Grossprojekt } from '../types'
@@ -50,7 +50,7 @@ function AuswahlKarte({
   const person = g.ansprechperson ?? r?.ansprechpersonen?.[0]
   const regeln = useRegeln().data
   const inv = auftragPv(g)
-  const kwp = kwpVerkauf(g)
+  const kwp = g.schaetzung.kwp ?? 0
   const gruende = magnetGruende(g, 3, magnetMax(regeln))
   const luecken = fehlt(g)
   // Warum dieses Gebäude: aus dem Verkaufsblatt der Recherche, sonst die Zusammenfassung.
@@ -67,7 +67,11 @@ function AuswahlKarte({
               {t('grossprojekte.auswahl.auftrag', { chf: zahl(inv / 100) })}
             </span>
           )}
-          {kwp > 0 && <span className="zahlen text-muted-foreground text-sm">{zahl(kwp)} kWp</span>}
+          {kwp > 0 && (
+            <span className="zahlen text-muted-foreground text-sm">
+              {t('grossprojekte.auswahl.kwpDach', { kwp: zahl(kwp) })}
+            </span>
+          )}
           <PunkteMarke g={g} t={t} />
           <EignungMarken g={g} />
         </div>
@@ -298,13 +302,7 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
           <b className="zahlen">{offen.length}</b>
         </p>
         <h2 className="mt-2 border-t pt-2 text-sm font-semibold">{t('grossprojekte.auswahl.inArbeit')}</h2>
-        <p className="zahlen">
-          {t('grossprojekte.auswahl.inArbeitSumme', {
-            n: arbeit.length,
-            kwp: zahl(inSumme.kwp),
-            chf: zahl(inSumme.rappen / 100),
-          })}
-        </p>
+        <p className="zahlen">{t('grossprojekte.auswahl.inArbeitSumme', { n: arbeit.length, kwp: zahl(inSumme) })}</p>
         {stand && (
           <p className="text-muted-foreground text-xs">
             {t('grossprojekte.auswahl.vorrat', { n: stand.vorrat, woche: stand.diese_woche, max: stand.pro_woche })}

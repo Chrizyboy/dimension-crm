@@ -41,12 +41,8 @@ describe('fehlt', () => {
 })
 
 describe('summe', () => {
-  it('zählt kWp und Investition', () => {
-    const l: { schaetzung: { kwp?: number; investition_rappen?: number; investition_verkauf_rappen?: number } }[] = [
-      { schaetzung: { kwp: 300, investition_rappen: 30_000_000 } },
-      { schaetzung: { kwp: 200, investition_rappen: 99, investition_verkauf_rappen: 20_000_000 } },
-    ]
-    expect(summe(l, (g) => g.schaetzung.kwp ?? 0)).toEqual({ kwp: 500, rappen: 50_000_000 })
+  it('zählt kWp', () => {
+    expect(summe([{ kwp: 300 }, { kwp: 200 }], (g) => g.kwp)).toBe(500)
   })
 
   it('nimmt die Höchstpunkte aus den Einstellungen', () => {

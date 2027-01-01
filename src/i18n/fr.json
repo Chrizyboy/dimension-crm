@@ -11365,7 +11365,7 @@
     "ausschlussText": {
       "geschuetzt": "Bâtiment protégé : installation solaire et remplacement du chauffage difficiles. D’où 0 point.",
       "efh": "Maison individuelle : trop petite pour un contracting. D’où 0 point.",
-      "fahrzeit": "À plus de 60 minutes de Muri et de Bulle. D’où 0 point.",
+      "fahrzeit": "Trop loin de Muri et de Bulle pour cette taille (les très grandes installations peuvent être plus loin). D’où 0 point.",
       "zu_klein": "Moins de 150 kWc (env. 850 m² de toit adapté) : pas un grand mandat. D’où 0 point.",
       "pv_vorhanden": "Une grande installation PV existe déjà sur le toit (registre fédéral). D’où 0 point.",
       "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point.",
@@ -11696,7 +11696,8 @@
       "anrufen": "Appeler",
       "rechercheLaeuft": "Il manque encore le propriétaire ou l’interlocuteur : la recherche continue, tu peux aussi le saisir à la main.",
       "inArbeit": "En cours",
-      "inArbeitSumme": "{{n}} projets · {{kwp}} kWc · CHF {{chf}}"
+      "inArbeitSumme": "{{n}} projets · {{kwp}} kWc",
+      "kwpDach": "{{kwp}} kWc de toit"
     },
     "projekt": {
       "verlorenTitel": "Grand projet perdu",
@@ -11994,7 +11995,7 @@
     "grund": {
       "groesse": "Toit de {{wert}} kWc",
       "eigenverbrauch": "Beaucoup de courant le jour : {{wert}}",
-      "entscheid": "Décide seul : {{wert}}",
+      "entscheid": "Décide : {{wert}}",
       "anlass": "{{wert}}",
       "naehe": "À {{wert}} min"
     },

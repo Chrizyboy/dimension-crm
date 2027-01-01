@@ -36,10 +36,10 @@ select is(public.grossprojekt_vorrat_freigeben(), 0, 'Woche voll: nichts mehr');
 select is((public.grossprojekt_suche_stand() ->> 'vorrat')::int >= 1, true, 'Stand zeigt den Vorrat');
 
 -- Recherche
-insert into t select 'gp', id from public.grossprojekte where egid = '8r0004';
+insert into t select 'gp', id from public.grossprojekte where egid = '8r0001';
 select is((select recherche_stand from public.grossprojekte where id = (select id from t)), 'wartet', 'Neues wartet auf die Recherche');
--- 8r0001 und 8r0004 haben gleich viele Punkte und dieselbe Zeit: 8r0001 eine Sekunde später, sonst entscheidet der Zufall.
-update public.grossprojekte set erstellt_am = erstellt_am + interval '1 second' where egid = '8r0001';
+-- 8r0001 hat einen Punkt mehr als 8r0004; zur Sicherheit 8r0004 eine Sekunde später.
+update public.grossprojekte set erstellt_am = erstellt_am + interval '1 second' where egid = '8r0004';
 select is((public.grossprojekt_recherche_offen(5) -> 0 ->> 'id')::uuid, (select id from t), 'beste zuerst an die Recherche');
 select public.grossprojekt_recherche_speichern((select id from t), '{"eigentuemer": {"name": "Spital Test AG", "art": "gewerbe"},
   "naechste_schritte": [{"titel": "Eigentum bestätigen", "text": "Grundbuch", "in_tagen": 2}, {"titel": "Anrufen", "text": "", "in_tagen": 5}]}');

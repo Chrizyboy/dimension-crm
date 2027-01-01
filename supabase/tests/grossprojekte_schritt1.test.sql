@@ -85,18 +85,19 @@ select public.grossprojekte_melden();
 update public.grossprojekte set naechster_schritt_am = current_date - 2 where id = (select id from t where name = 'gp');
 select is((public.grossprojekte_melden() ->> 'faellig')::int, 1, 'Überfälliger Schritt: Glocke');
 select is((select count(*)::int from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-0000000097b1'
-            and titel_de = 'Grossprojekt braucht dich' and text_de like 'Halle Schritt AG: %'), 1,
+            and titel_de like 'Grossprojekt braucht dich%' and text_de like 'Halle Schritt AG: %'), 1,
   'an die verantwortliche Person, mit dem Firmennamen');
 select is((public.grossprojekte_melden() ->> 'faellig')::int, 0, 'nur einmal pro Datum');
 
 -- ---------- Website-Anfrage derselben Firma ----------
-select is(public.lead_aus_website('{"mandant": "halora", "kennung": "web:H-SCHRITT1", "quelle": "webseite",
+insert into t values ('web_gp', (public.lead_aus_website('{"mandant": "halora", "kennung": "web:H-SCHRITT1", "quelle": "webseite",
     "kontakt": {"vorname": "Bea", "nachname": "Beispiel", "email": "bea@halle-schritt.test", "telefon": "+41 56 000 00 01"},
     "objekt": {"strasse": "Industriestr. 12", "plz": "5630", "ort": "Muri"},
-    "lead": {"interesse": ["pv"], "kommentar_kunde": "Bitte um Rückruf"}}'::jsonb) - 'grossprojekt_id',
-  jsonb_build_object('ergebnis', 'ergaenzt', 'verkaufschance_id', null),
-  'Anfrage von der Adresse des Grossprojekts in Arbeit: kein Lead, sie gehört in den Vorgang');
-select is((select count(*)::int from public.kontakte where email = 'bea@halle-schritt.test'), 0, 'auch kein zweiter Kontakt');
+    "lead": {"interesse": ["pv"], "kommentar_kunde": "Bitte um Rückruf"}}'::jsonb) ->> 'verkaufschance_id')::uuid);
+select is((select verkaufschance_id from public.grossprojekte where id = (select id from t where name = 'gp')),
+  (select id from t where name = 'web_gp'), 'Anfrage zum Grossprojekt in Arbeit: ein Lead, der am Grossprojekt hängt');
+select is((select tour_person_id from public.verkaufschancen where id = (select id from t where name = 'web_gp')),
+  '00000000-0000-0000-0000-0000000097b1'::uuid, 'und an die verantwortliche Person geht');
 select ok((select naechster_schritt like 'Anfrage über die Website beantworten: Bea Beispiel' and naechster_schritt_am = intern.gp_frist(0)
              and kontakte @> '[{"email": "bea@halle-schritt.test"}]'
              from public.grossprojekte where id = (select id from t where name = 'gp')),
