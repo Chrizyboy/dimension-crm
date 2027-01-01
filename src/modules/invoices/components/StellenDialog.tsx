@@ -84,7 +84,7 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
           <div role="alert" className="bg-warn-soft flex flex-col gap-2 rounded-md p-3 text-sm">
             <p>
               {t('rechnungen.stellen.vorMeilenstein', {
-                meilenstein: t(`rechnungen.verrechnen.meilenstein.${offenerMeilenstein ?? 'datum'}`),
+                meilenstein: t(`rechnungen.verrechnen.meilenstein.${offenerMeilenstein}`),
               })}
             </p>
             {hinweise.length > 0 && (
