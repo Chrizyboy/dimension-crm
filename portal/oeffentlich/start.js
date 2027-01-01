@@ -40,7 +40,10 @@ function leiter(ctx, p) {
         ]
           .filter(Boolean)
           .join(' ')
-  return [liste, h('p', { klasse: 'station-text' }, satz)]
+  // Vor dem Auftrag zählte die Seite «Schritt 3 von 6: Vertrag». Damit die neue Leiter nicht wie ein Rückschritt
+  // aussieht, steht darüber, dass Beratung, Offerte und Vertrag hinter uns liegen.
+  const vorher = h('p', { klasse: 'station-vorher' }, zeichen('haken'), h('span', null, t.vorher))
+  return [vorher, liste, h('p', { klasse: 'station-text' }, satz)]
 }
 
 /** Sechs Stationen als Punkte, dazu ein Satz, der dasselbe in Worten sagt (nie nur Farbe). */

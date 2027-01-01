@@ -231,6 +231,21 @@
   color: var(--leise);
   font-size: 0.95rem;
 }
+.station-vorher {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--leise);
+  font-size: 0.95rem;
+}
+.station-vorher svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--gut);
+}
 
 /* Startseite am PC: links, was jetzt zu tun ist, rechts, was schon erledigt ist und wer hilft. */
 .spalten {

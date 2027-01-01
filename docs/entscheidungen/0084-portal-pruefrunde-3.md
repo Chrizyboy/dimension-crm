@@ -26,6 +26,16 @@ aussen 10 von 10, Anmeldung 9, Gestaltung 8. Die Fehler lagen im wichtigsten Abl
   kommt ganz an.
 - **Nach der Unterschrift nennt das Portal die erste Rate** mit Betrag und Bezeichnung aus dem Zahlungsplan, solange
   nichts verrechnet ist, mit dem Satz «Die Rechnung dazu erhalten Sie von uns.» Mehr verspricht es nicht.
+- **SMS mit dem Code:** der Code steht vor der Vertragsnummer («Ihr Code lautet … für den Werkvertrag Nr. …»).
+  Zwei sechsstellige Zahlen nebeneinander liessen das Handy die falsche vorschlagen. Der Text bleibt eine
+  Einstellung (`einstellungen.portal.unterschrift.sms`), geändert wird nur der unberührte Standard.
+- **Störung oder Mangel aus dem Portal** (`portal_anliegen_erfassen`): der Service-Fall hängt an der Anlage des
+  Gebäudes, wenn es genau eine gibt (bei mehreren wählt das Büro). Der Titel beginnt mit dem Text der Meldung. Die
+  Frist im Haus (`reaktion_bis`) endet nie später als die Zusage an die Kundin (17 Uhr am zugesagten Tag); sie wird
+  nur gekürzt, nie verlängert.
+- **Startseite mit Auftrag:** über den Meilensteinen steht «Beratung, Offerte und Vertrag sind abgeschlossen. So
+  geht es weiter:». Vorher sprang die Anzeige von «Schritt 3 von 6» auf «1 von 6».
+- Auf der Startseite sind auch lange Antworten auf drei Zeilen gekürzt (ganz stehen sie unter «Hilfe»).
 
 ## Bewusst nicht geändert
 

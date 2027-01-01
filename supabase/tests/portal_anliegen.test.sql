@@ -2,7 +2,7 @@
 -- Jede Meldung ist genau ein Vorgang mit genau einer Folge im CRM, auch bei Doppelklick oder zweitem Gerät.
 -- Ausführen: npm run db:test
 begin;
-select plan(39);
+select plan(42);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -20,6 +20,8 @@ insert into public.kontakte (id, vorname, nachname, email, telefon, mandant) val
 insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values
   ('00000000-0000-0000-0000-0000000097d1', '00000000-0000-0000-0000-0000000097c1', 'Probeweg 7', '5630', 'Muri', 'halora'),
   ('00000000-0000-0000-0000-0000000097d2', '00000000-0000-0000-0000-0000000097c3', 'Fremdweg 1', '5630', 'Muri', 'halora');
+insert into public.anlagen (id, objekt_id, leistung_kwp, mandant) values
+  ('00000000-0000-0000-0000-0000000097f1', '00000000-0000-0000-0000-0000000097d1', 9.9, 'halora');
 insert into public.projekte (id, nummer, kontakt_id, objekt_id, titel, status, verantwortlich_id, mandant) values
   ('00000000-0000-0000-0000-0000000097e1', 'T97-P1', '00000000-0000-0000-0000-0000000097c1',
    '00000000-0000-0000-0000-0000000097d1', 'Solaranlage Probe', 'im_bau', '00000000-0000-0000-0000-0000000097b2', 'halora');
@@ -96,6 +98,16 @@ select is((select count(*)::int from public.service_faelle f
   'Genau ein Service-Fall: Kunde ist der Eigentümer, gemeldet hat die Mitbewohnerin');
 select is((select count(*)::int from public.aufgaben a where a.quelle = 'portal'), 1,
   'Eine Störung macht keine zusätzliche Aufgabe: der Service-Fall ist der Vorgang');
+select ok((select f.titel like 'Störung · Sandra Probe: Der Wechselrichter blinkt rot.%' from public.service_faelle f
+            where f.quelle = 'portal' and f.kategorie = 'stoerung'), 'Der Titel des Falls sagt, worum es geht');
+select ok((select f.reaktion_bis is null
+                  or f.reaktion_bis <= ((a.rueckmeldung_bis::timestamp + time '17:00') at time zone 'Europe/Zurich')
+             from public.service_faelle f join public.portal_anliegen a on a.service_fall_id = f.id
+            where a.id = '00000000-0000-0000-0000-000000009702'),
+  'Die Frist im Haus endet nie später als die Zusage an die Kundin');
+select is((select f.anlage_id from public.service_faelle f join public.portal_anliegen a on a.service_fall_id = f.id
+            where a.id = '00000000-0000-0000-0000-000000009702'), '00000000-0000-0000-0000-0000000097f1'::uuid,
+  'Steht auf dem Gebäude genau eine Anlage, hängt der Fall an ihr');
 
 -- ---------- Wer was darf ----------
 set local role service_role;

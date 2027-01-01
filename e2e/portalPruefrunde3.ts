@@ -52,6 +52,16 @@ export function pruefrunde3Tests() {
       await expect(weiter).toContainText('Die Rechnung dazu erhalten Sie von uns.')
     })
 
+    test('Mit Auftrag sagt die Startseite über den Meilensteinen, dass Beratung, Offerte und Vertrag hinter uns liegen', async ({
+      page,
+    }) => {
+      await fetch(`${ATTRAPPE}/projekt`)
+      await anmelden(page)
+      await expect(page.locator('.station-vorher')).toHaveText(
+        'Beratung, Offerte und Vertrag sind abgeschlossen. So geht es weiter:',
+      )
+    })
+
     test('Ohne Anlage sagt die Seite «Anlage», wann dort etwas steht', async ({ page }) => {
       await anmelden(page)
       await page.goto('/#anlage')
