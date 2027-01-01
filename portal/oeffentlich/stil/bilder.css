@@ -52,6 +52,24 @@
   object-fit: cover;
   animation: ruhe 1.6s var(--kurve) both;
 }
+/* Das Hausbild der Offerte folgt der Auswahl: Das neue Bild liegt über dem alten und blendet ein. */
+.bild-flaeche.szene img {
+  position: absolute;
+  inset: 0;
+}
+.bild-flaeche.szene img.szene-neu {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.6s var(--kurve);
+}
+.bild-flaeche.szene img.szene-neu.da {
+  opacity: 1;
+}
+/* Rechts im Bild stehen Speicher und Auto: Das Wort «Beispielbild» weicht nach links. */
+.bild-flaeche.szene figcaption {
+  right: auto;
+  left: 10px;
+}
 .bild-flaeche.produkt img {
   object-fit: contain;
   padding: 18px;
@@ -101,27 +119,91 @@
   transform: scale(1.04);
 }
 
-/* ---------- Varianten mit Bild ---------- */
-.variante.mit-bild {
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: 14px;
+/* ---------- Varianten mit Bild ----------
+   Jede Variante ist eine Karte mit ihrem Bild oben. Am PC stehen sie nebeneinander, damit man Bild, Eckdaten und
+   Preis auf einer Höhe vergleicht; am Handy untereinander. */
+.varianten:has(.bild-oben) {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  align-items: stretch;
 }
-.variante.mit-bild > .bild-kachel {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  align-self: start;
+.variante.bild-oben {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
 }
-.variante.mit-bild > .variante-kopf,
-.variante.mit-bild > .variante-titel,
-.variante.mit-bild > .variante-eck,
-.variante.mit-bild > .variante-text,
-.variante.mit-bild > .variante-preis {
-  grid-column: 2;
+.variante.bild-oben > * {
+  margin-bottom: 4px;
 }
-.variante.mit-bild > .variante-preis {
-  grid-row: auto;
-  margin-top: 8px;
+.variante.bild-oben > .variante-bild {
+  margin: -16px -16px 12px;
+  border-radius: 0;
+  aspect-ratio: 3 / 2;
+}
+/* Näher am Haus: Dach und Unterstand füllen das Bild, dort liegt der Unterschied zwischen den Varianten. */
+.variante.bild-oben .variante-bild img[src^='/bild/haus/'] {
+  transform: scale(1.3);
+  transform-origin: 78% 58%;
+  animation: none;
+  transition: transform 0.5s var(--kurve);
+}
+.variante.bild-oben:hover .variante-bild img[src^='/bild/haus/'] {
+  transform: scale(1.38);
+}
+.variante.bild-oben > .variante-text {
+  flex: 1;
+}
+.variante.bild-oben > .variante-preis {
+  margin-top: 10px;
   text-align: left;
+}
+.variante.bild-oben > .variante-knoepfe {
+  display: grid;
+  align-content: start;
+  margin-bottom: 0;
+}
+.variante.bild-oben > .variante-knoepfe .knopf {
+  justify-content: center;
+}
+.variante.gewaehlt.bild-oben {
+  box-shadow: 0 0 0 1px var(--gold);
+}
+/* Nebeneinander stehen Bild, Titel, Eckdaten, Preis und Knöpfe aller Varianten auf derselben Höhe. */
+@supports (grid-template-rows: subgrid) {
+  .variante.bild-oben {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 7;
+    row-gap: 0;
+  }
+  .variante.bild-oben > .variante-bild {
+    grid-row: 1;
+  }
+  .variante.bild-oben > .variante-kopf {
+    grid-row: 2;
+  }
+  .variante.bild-oben > .variante-titel {
+    grid-row: 3;
+  }
+  .variante.bild-oben > .variante-eck {
+    grid-row: 4;
+  }
+  .variante.bild-oben > .variante-text {
+    grid-row: 5;
+  }
+  .variante.bild-oben > .variante-preis {
+    grid-row: 6;
+  }
+  .variante.bild-oben > .variante-knoepfe {
+    grid-row: 7;
+  }
+  .variante.bild-oben > * {
+    grid-column: 1;
+  }
+}
+.varianten-karte > .bild-quelle {
+  margin: 12px 0 0;
 }
 
 /* ---------- Weitere Leistungen: Auswahl mit Bild ---------- */
@@ -311,27 +393,15 @@
   .wahl.bilder {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .variante.mit-bild {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-  .variante.mit-bild > .variante-kopf {
-    grid-column: 2 / -1;
-  }
-  .variante.mit-bild > .variante-preis {
-    grid-column: 3;
-    grid-row: 2 / span 3;
-    margin-top: 0;
-    text-align: right;
-  }
-  .variante.mit-bild > .bild-kachel {
-    width: 96px;
-    height: 96px;
-  }
 }
 @media (min-width: 900px) {
   .bild-kachel {
     width: 60px;
     height: 60px;
+  }
+  /* Varianten zum Vergleichen brauchen Breite: Die Hauptspalte wird breiter, die Nebenspalte schmal. */
+  .spalten:has(.variante.bild-oben) {
+    grid-template-columns: minmax(0, 1fr) 260px;
   }
   .karte.mit-bild > .bild-flaeche {
     margin: -28px -30px 22px;

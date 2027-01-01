@@ -4,6 +4,7 @@
 import { oeffneDatei } from './api.js'
 import { terminKnopf } from './anfrage.js'
 import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
+import { bildKarte, vorhabenBild } from './bilder.js'
 import { hochladenKarte } from './hochladen.js'
 import { protokolleKarte, protokolleVon } from './protokolle.js'
 import { zahlungenKarte } from './rechnungen.js'
@@ -118,20 +119,22 @@ export function zeigeUnterlagen(ctx) {
   const t = ctx.t.unterlagen
   const alle = ctx.sicht.dokumente ?? []
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
+  // Mit Varianten tragen diese die Bilder; sonst steht beim Richtpreis das Bild zum Vorhaben.
+  const richtVarianten = (ctx.sicht.varianten ?? []).some((v) => v.richtpreis && (v.liste ?? []).length > 1)
   const gruppe = (titel, art, richtpreis = false) => {
     const liste = alle.filter((d) => d.art === art && !!d.richtpreis === richtpreis)
-    return liste.length
-      ? karte(
-          titel,
-          null,
-          richtpreis ? h('p', { klasse: 'leise' }, ctx.t.anfrage.richtpreis.hinweis) : null,
-          h(
-            'ul',
-            { klasse: 'zeilen' },
-            liste.map((d) => zeile(ctx, d, meldung)),
-          ),
-        )
-      : null
+    if (!liste.length) return null
+    const inhalt = [
+      richtpreis ? h('p', { klasse: 'leise' }, ctx.t.anfrage.richtpreis.hinweis) : null,
+      h(
+        'ul',
+        { klasse: 'zeilen' },
+        liste.map((d) => zeile(ctx, d, meldung)),
+      ),
+    ]
+    return richtpreis && !richtVarianten
+      ? bildKarte(titel, vorhabenBild(liste[0].titel, ctx.t.beispielbild), null, ...inhalt)
+      : karte(titel, null, ...inhalt)
   }
   const haeuser = ctx.sicht.gebaeude ?? []
   return [

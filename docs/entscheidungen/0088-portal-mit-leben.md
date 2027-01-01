@@ -15,6 +15,14 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
   entscheidet `portal/oeffentlich/bilder.js` aus Art, Hersteller und Modell. Das Gerät eines Herstellers steht nur
   da, wenn der Hersteller genannt ist; sonst ein allgemeines Bild des Themas. Unter Herstellerbildern steht die
   Quelle («Bilder: Huawei.»).
+- **Vergleichbare Bilder** (Chris 01.01.2027: «die Bilder müssten unterschiedlich sein und vergleichbar»): Die
+  Varianten zeigen dasselbe Haus im selben Ausschnitt, je nach Variante ausgestattet (halbes oder ganzes Dach,
+  Speicher im Carport, Auto an der Ladestation; acht Bilder unter `bild/haus/`). Jede Option hat ein eigenes Bild,
+  auch Notstrom, Lastmanagement, Optimierer und Energiemanager; mehrere Speicher einer Liste zeigen denselben
+  Speicher in ein bis drei Modulen. In einer Liste steht kein Bild zweimal (`bildWahl.js`: `variantenBilder`,
+  `optionenBilder`). «Ohne Speicher» zählt nicht als Speicher (`bereinigt`). Beim Zusammenstellen folgt das grosse
+  Hausbild der Auswahl (`hausSzene`). Die Serie ist selbst erzeugt und als «Beispielbilder» bezeichnet.
+  Wärmepumpe, Klima und Dach haben je ein Themenbild, noch keine Serie.
 - **Live-Ansicht «Jetzt gerade»** bei der Anlage: Leistung von Dach, Haus, Speicher und Netz als Energiefluss und in
   Zahlen, dazu der Ertrag von heute. Die Werte liegen je Anlage in `intern.anlagen_live`; nur der Server schreibt sie
   (`anlage_live_setzen`, service_role). **Ohne Werte gibt es keine Karte, nie erfundene Zahlen.** Nach 45 Minuten

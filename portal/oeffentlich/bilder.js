@@ -7,7 +7,10 @@ import { h, zeichen } from './bausteine.js'
 
 /** Art aus dem Namen einer Position oder Komponente (DE und FR). Die Reihenfolge entscheidet bei mehreren Treffern. */
 const ARTEN = [
-  ['steuerung', /lastmanagement|gestion de charge|notstrom|ersatzstrom|backup|secours|optimierer|smart ?meter/i],
+  ['notstrom', /notstrom|ersatzstrom|backup|secours|inselbetrieb/i],
+  ['lastmanagement', /lastmanagement|gestion de (la )?charge|load ?management/i],
+  ['optimierer', /optimierer|optimiseur|optimizer/i],
+  ['energiemanager', /energiemanag|gestionnaire d.énergie|smart ?meter|solar ?manager|steuerung/i],
   ['ladestation', /ladestation|wallbox|borne|charger|wattpilot|elektroauto|voiture/i],
   ['speicher', /speicher|batter|stockage|luna|sigenstor|reserva/i],
   ['wechselrichter', /wechselrichter|onduleur|inverter|sun2000|gen24|symo|primo/i],
@@ -33,7 +36,7 @@ const PRODUKTE = new Set([
   'fronius-speicher',
   'fronius-wechselrichter',
 ])
-/** Themenbild je Art; ein Wechselrichter oder eine Steuerung ohne Hersteller bekommt ein Zeichen. */
+/** Themenbild je Art; ein Wechselrichter ohne Hersteller bekommt ein Zeichen. */
 const THEMA = {
   solar: 'solar',
   speicher: 'speicher',
@@ -42,11 +45,38 @@ const THEMA = {
   klima: 'klima',
   dach: 'dach',
   wartung: 'module',
+  notstrom: 'notstrom',
+  lastmanagement: 'lastmanagement',
+  optimierer: 'optimierer',
+  energiemanager: 'energiemanager',
 }
-const ZEICHEN = { steuerung: 'regler', wechselrichter: 'sonne' }
+const ZEICHEN = { wechselrichter: 'sonne' }
 const NAME = { sigenergy: 'Sigenergy', huawei: 'Huawei', fronius: 'Fronius' }
 
 const finde = (liste, text) => liste.find(([, muster]) => muster.test(text))?.[0] ?? null
+
+/** Speicher für Wärme (Warmwasser, Puffer) sind keine Batterie: Sie dürfen kein Batteriebild auslösen. */
+const WASSER =
+  /(warm|brauch|trink)wasser\p{L}*|puffer\p{L}*|w(ä|ae)rmespeicher|boiler|chauffe-eau|ballon\p{L}*|eau chaude|accumulateur\p{L}*/giu
+
+/**
+ * Text ohne das, was ausdrücklich nicht dabei ist: «Ganze Südseite, ohne Speicher» ist kein Speicher.
+ * Gestrichen wird von «ohne», «kein», «sans», «pas de» bis zum nächsten Satzzeichen oder «mit», «aber»; dazu die
+ * Worte für Wärmespeicher.
+ * @param {string} text
+ * @returns {string}
+ */
+export const bereinigt = (text) =>
+  String(text ?? '')
+    .replace(
+      /(^|[^\p{L}])(ohne|kein\p{L}*|sans|pas d[e'’])(?=[^\p{L}])[^,.;:()]*?(?=[,.;:()]|[^\p{L}](mit|aber|avec|mais)[^\p{L}]|$)/giu,
+      '$1',
+    )
+    .replace(WASSER, ' ')
+
+/** Themenbild einer Art (`solar`, `speicher`, `notstrom` …), klein oder mit `gross` in voller Breite; sonst nichts. */
+export const themenBild = (art, gross = false) =>
+  THEMA[art] ? `/bild/thema/${THEMA[art]}${gross ? '' : '-k'}.webp` : null
 
 /**
  * Welches Bild zu einem Namen passt.
@@ -54,7 +84,7 @@ const finde = (liste, text) => liste.find(([, muster]) => muster.test(text))?.[0
  * @returns {{ art: string | null, datei: string | null, gross: string | null, quelle: string | null, zeichen: string }}
  */
 export function bildZu(...worte) {
-  const text = worte.filter(Boolean).join(' ')
+  const text = bereinigt(worte.filter(Boolean).join(' '))
   const art = finde(ARTEN, text)
   const marke = finde(HERSTELLER, text)
   if (art && marke && PRODUKTE.has(`${marke}-${art}`)) {

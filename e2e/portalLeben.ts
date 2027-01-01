@@ -9,6 +9,10 @@ import { ATTRAPPE, anmelden } from './portalHilfen'
 const ohneQuerRollen = (page: import('@playwright/test').Page) =>
   page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth + 1')
 
+/** Adressen der Bilder einer Liste, in der Reihenfolge der Seite. */
+const bildAdressen = (page: import('@playwright/test').Page, wahl: string) =>
+  page.evaluate<string[]>(`[...document.querySelectorAll(${JSON.stringify(wahl)})].map((x) => x.getAttribute('src'))`)
+
 /** Meldet die Tests an (Aufruf beim Laden von portal.spec.ts). */
 export function lebenTests() {
   test.describe('Kundenportal: Bilder, Live-Ansicht, Ansprechperson', () => {
@@ -80,9 +84,70 @@ export function lebenTests() {
       await expect(page.locator('.baustein.mit-bild').first()).toBeVisible()
       await expect(page.locator('.bild-kachel.produkt')).toHaveCount(0)
       await expect(page.locator('.bild-quelle')).toHaveCount(0)
+      // Jede Option hat ein Bild, auch Notstrom und Lastmanagement, und keines steht zweimal: Die zwei Speicher
+      // zeigen denselben Speicher in zwei Grössen.
+      const kacheln = await bildAdressen(page, '.baustein.mit-bild .bild-kachel img')
+      expect(kacheln).toHaveLength(5)
+      expect(new Set(kacheln).size).toBe(5)
+      expect(kacheln.slice(0, 3)).toEqual([
+        '/bild/thema/speicher-2-k.webp',
+        '/bild/thema/speicher-3-k.webp',
+        '/bild/thema/notstrom-k.webp',
+      ])
+      expect(kacheln[4]).toBe('/bild/thema/lastmanagement-k.webp')
       expect(await ohneQuerRollen(page)).toBe(true)
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })
+
+    test('Das Hausbild der Offerte folgt der Auswahl: mit Speicher und Ladestation stehen sie im Bild', async ({
+      page,
+    }) => {
+      await fetch(`${ATTRAPPE}/offerte`)
+      await anmelden(page)
+      await page.goto('/#offerte')
+      const bild = page.locator('.bild-flaeche.szene img')
+      await expect(bild).toHaveAttribute('src', '/bild/haus/solar.webp')
+      await page.getByRole('checkbox', { name: /Batteriespeicher 10 kWh/ }).check({ force: true })
+      await expect(bild.last()).toHaveAttribute('src', '/bild/haus/solar-speicher.webp')
+      await page.getByRole('checkbox', { name: /Ladestation 11 kW/ }).check({ force: true })
+      await expect(bild.last()).toHaveAttribute('src', '/bild/haus/solar-speicher-laden.webp')
+      // Nach dem Überblenden bleibt ein einziges Bild stehen.
+      await expect(bild).toHaveCount(1)
+      // Notstrom ändert das Haus nicht, abwählen nimmt den Speicher wieder aus dem Bild.
+      await page.getByRole('checkbox', { name: /Batteriespeicher 10 kWh/ }).uncheck({ force: true })
+      await expect(bild.last()).toHaveAttribute('src', '/bild/haus/solar-laden.webp')
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+    })
+
+    for (const [geraet, viewport] of [
+      ['Handy', { width: 390, height: 844 }],
+      ['PC', { width: 1440, height: 900 }],
+    ] as const) {
+      test(`${geraet}: Varianten zeigen dasselbe Haus je anders ausgestattet, kein Bild zweimal`, async ({ page }) => {
+        await page.setViewportSize(viewport)
+        await fetch(`${ATTRAPPE}/offerte`)
+        await fetch(`${ATTRAPPE}/varianten`)
+        await anmelden(page)
+        await page.goto('/#unterlagen')
+        await expect(page.locator('.variante.bild-oben')).toHaveCount(3)
+        // A nur Solar, B mit Speicher («ohne Speicher» bei A zählt nicht als Speicher), C mehr Module.
+        expect(await bildAdressen(page, '.variante .variante-bild img')).toEqual([
+          '/bild/haus/solar.webp',
+          '/bild/haus/solar-speicher.webp',
+          '/bild/haus/gross.webp',
+        ])
+        await expect(page.locator('.varianten-karte .bild-quelle')).toContainText('dasselbe Haus')
+        if (geraet === 'PC') {
+          // Nebeneinander, und die Preise stehen auf einer Höhe (auch wenn eine Variante kein PDF hat).
+          const oben = await page.evaluate<number[]>(
+            "[...document.querySelectorAll('.variante .variante-preis')].map((x) => Math.round(x.getBoundingClientRect().top))",
+          )
+          expect(new Set(oben).size).toBe(1)
+        }
+        expect(await ohneQuerRollen(page)).toBe(true)
+        expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      })
+    }
 
     test('«Weitere Leistungen»: Auswahl als Bildkacheln, ohne das Wort «null», mit der Tastatur wählbar', async ({
       page,

@@ -36,6 +36,7 @@ const DE = {
   bilder: {
     quelle: 'Bilder: {namen}.',
     beispiele: 'Beispielbilder, Ihr Gerät kann anders aussehen.',
+    haus: 'Beispielbilder: dasselbe Haus, je nach Variante ausgestattet. Ihr Haus und Ihre Geräte sehen anders aus.',
   },
   fehler: {
     verbindung: 'Keine Verbindung. Bitte prüfen Sie Ihr Internet und versuchen Sie es noch einmal.',
@@ -259,6 +260,7 @@ const FR = {
   bilder: {
     quelle: 'Images : {namen}.',
     beispiele: 'Images d’exemple, votre appareil peut avoir un autre aspect.',
+    haus: 'Images d’exemple : la même maison, équipée selon la variante. Votre maison et vos appareils sont différents.',
   },
   fehler: {
     verbindung: 'Pas de connexion. Veuillez vérifier votre accès à Internet et réessayer.',

@@ -7,6 +7,7 @@
 import { ruf } from './api.js'
 import { chf, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
 import { bildKachel, bildKarte, bildQuellen, bildZu, vorhabenBild } from './bilder.js'
+import { hausSzene, merkmale, optionenBilder, variantenMerkmale } from './bildWahl.js'
 import { fehlt, gleich, schalte, summe } from './offerteWahl.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
@@ -111,6 +112,19 @@ export function zeigeOfferte(ctx, teil) {
   const einmal = nachricht
   nachricht = null
 
+  // ---------- Die Bilder ----------
+  // Jede Option hat ihr eigenes Bild. Das grosse Bild zeigt bei einer Solaranlage das Haus, wie es offeriert ist,
+  // und folgt der Auswahl; Wärmepumpe, Klima und Dach behalten das Bild ihres Themas.
+  const bilder = optionenBilder(optionen.map((o) => o.name))
+  const liste = (ctx.sicht.varianten ?? []).find((x) => x.fassung_id === w.fassung_id)?.liste ?? []
+  const wieOfferiert = variante
+    ? variantenMerkmale(liste)[liste.findIndex((x) => x.k === variante.k)]
+    : { ...merkmale(w.titel), gross: false }
+  const szene =
+    wieOfferiert && !['waermepumpe', 'klima', 'dach'].includes(bildZu(w.titel).art ?? '')
+      ? hausSzene(wieOfferiert, ctx.t.beispielbild)
+      : null
+
   // ---------- Die Bausteine ----------
   const zeilen = optionen.map((o, i) => {
     // Der Name fürs Vorlesen ist Komponente und Preis; Empfehlung und Grund einer Sperre folgen als Beschreibung.
@@ -123,7 +137,7 @@ export function zeigeOfferte(ctx, teil) {
     })
     const zeichenFeld = h('span', { klasse: 'baustein-haken', 'aria-hidden': 'true' })
     const grund = h('small', { id: `baustein-h-${i}`, klasse: 'baustein-hinweis' })
-    const bild = bildZu(o.name)
+    const bild = bilder[i]
     const label = h(
       'label',
       { klasse: 'baustein mit-bild' },
@@ -215,6 +229,7 @@ export function zeigeOfferte(ctx, teil) {
     }
     const zeile = (text, betrag) => h('li', null, h('span', null, text), h('span', { klasse: 'betrag' }, betrag))
     const dabei = optionen.filter((o) => gewaehlt.has(o.k))
+    szene?.zeige(dabei.map((o) => o.name))
     rechnung.replaceChildren(
       zeile(t.wieGeschickt, chf(w.grund_inkl_rappen)),
       ...(dabei.length
@@ -434,7 +449,7 @@ export function zeigeOfferte(ctx, teil) {
     [
       bildKarte(
         t.grund,
-        vorhabenBild(w.titel, ctx.t.beispielbild),
+        szene?.el ?? vorhabenBild(w.titel, ctx.t.beispielbild),
         null,
         h(
           'div',

@@ -6,7 +6,8 @@
 import { terminKnopf } from './anfrage.js'
 import { oeffneDatei, ruf } from './api.js'
 import { chf, h, karte, marke, zeichen } from './bausteine.js'
-import { bildKachel, bildZu } from './bilder.js'
+import { bildFlaeche } from './bilder.js'
+import { variantenBilder } from './bildWahl.js'
 import { fuelle } from './texte.js'
 
 /** Ein Satz, der nach dem Wählen einmal über den Varianten steht: [Kennung der Fassung, Text]. */
@@ -28,8 +29,8 @@ function eckdaten(t, x) {
     .join(' · ')
 }
 
-/** Eine Variante als Feld: Buchstabe, Titel, Eckdaten, Preis, PDF und (wenn möglich) «wählen». */
-function feld(ctx, v, x, meldung) {
+/** Eine Variante als Feld: Bild, Buchstabe, Titel, Eckdaten, Preis, PDF und (wenn möglich) «wählen». */
+function feld(ctx, v, x, meldung, bild) {
   const t = ctx.t.offerte.varianten
   const gewaehlt = v.gewaehlt === x.k
   const pdf = x.pdf
@@ -81,12 +82,11 @@ function feld(ctx, v, x, meldung) {
         )
       : null
   const eck = eckdaten(t, x)
-  // Mit Speicher das Bild des Speichers, sonst das der Solaranlage (oder was der Titel nennt).
-  const eigenes = bildZu(x.batterie ? `Speicher ${x.batterie}` : '', x.titel, x.text)
   return h(
     'li',
-    { klasse: `${gewaehlt ? 'variante gewaehlt' : 'variante'} mit-bild`, data: { variante: x.k } },
-    bildKachel(eigenes.datei ? eigenes : bildZu('solar')),
+    { klasse: `${gewaehlt ? 'variante gewaehlt' : 'variante'}${bild ? ' bild-oben' : ''}`, data: { variante: x.k } },
+    // Jede Variante hat ihr eigenes Bild: bei Solar dasselbe Haus, ausgestattet wie die Variante.
+    bild ? bildFlaeche(bild, '', 'variante-bild') : null,
     h(
       'div',
       { klasse: 'variante-kopf' },
@@ -128,6 +128,7 @@ export function variantenKarten(ctx, meldung, richtpreis) {
   gesagt = null
   return liste.map((v) => {
     const dok = (ctx.sicht.dokumente ?? []).find((d) => d.id === v.fassung_id)
+    const bilder = variantenBilder(v.liste)
     const kannZusammenstellen = !!v.gewaehlt && (ctx.sicht.wahl ?? []).some((w) => w.fassung_id === v.fassung_id)
     const satz = v.richtpreis
       ? t.einleitungRicht
@@ -146,8 +147,9 @@ export function variantenKarten(ctx, meldung, richtpreis) {
       h(
         'ul',
         { klasse: 'varianten' },
-        v.liste.map((x) => feld(ctx, v, x, meldung)),
+        v.liste.map((x, i) => feld(ctx, v, x, meldung, bilder[i])),
       ),
+      bilder.some((b) => b?.startsWith('/bild/haus/')) ? h('p', { klasse: 'bild-quelle' }, ctx.t.bilder.haus) : null,
       kannZusammenstellen
         ? h(
             'a',

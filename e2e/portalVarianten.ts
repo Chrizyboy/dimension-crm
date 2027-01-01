@@ -50,15 +50,20 @@ export function variantenTests() {
         expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)
         const [a, b] = [await felder.nth(0).boundingBox(), await felder.nth(1).boundingBox()]
         if (!a || !b) throw new Error('Varianten nicht sichtbar')
-        // Untereinander, und der Preis steht am PC rechts (zum Vergleichen), am Handy unter dem Text.
-        expect(b.y).toBeGreaterThan(a.y + a.height - 1)
-        const [titel, preis] = [
+        // Am PC nebeneinander auf gleicher Höhe (zum Vergleichen), am Handy untereinander; das Bild steht oben,
+        // der Preis unter dem Titel.
+        if (geraet === 'PC') {
+          expect(b.x).toBeGreaterThan(a.x + a.width - 1)
+          expect(Math.abs(b.y - a.y)).toBeLessThan(2)
+        } else expect(b.y).toBeGreaterThan(a.y + a.height - 1)
+        const [bild, titel, preis] = [
+          await felder.nth(0).locator('.variante-bild').boundingBox(),
           await felder.nth(0).locator('.variante-titel').boundingBox(),
           await felder.nth(0).locator('.variante-preis').boundingBox(),
         ]
-        if (!titel || !preis) throw new Error('Preis nicht sichtbar')
-        if (geraet === 'PC') expect(preis.x).toBeGreaterThan(titel.x + 200)
-        else expect(preis.y).toBeGreaterThan(titel.y + titel.height - 1)
+        if (!bild || !titel || !preis) throw new Error('Bild oder Preis nicht sichtbar')
+        expect(titel.y).toBeGreaterThan(bild.y + bild.height - 1)
+        expect(preis.y).toBeGreaterThan(titel.y + titel.height - 1)
 
         // Wählen: Die Variante ist markiert, der Satz sagt es, und «Zusammenstellen» erscheint.
         await felder.nth(1).getByRole('button', { name: 'Variante B wählen' }).click()
