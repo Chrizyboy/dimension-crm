@@ -90,8 +90,8 @@ export default function EingangAkte({
                 {t('offerten.eingang.andere', { name: e.von, seit: e.seit ? formatRelativ(e.seit, sprache) : '' })}
               </p>
             )}
-            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben. «Bearbeiten» und
-                «Versendet» legten hier eine gewöhnliche Offerte an, danach war der Weg zur Richtofferte weg und das
+            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben. «Bearbeiten»,
+                «Zur Prüfung» und «Versendet» legten hier eine gewöhnliche Offerte an, danach war der Weg zur Richtofferte weg und das
                 Portal zeigte den Richtpreis als verbindliche Offerte (Prüfrunde 5, K5-03): darum erst mit Offerte. */}
             {richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <Knopfleiste haupt="erste" className="border-b pb-3">
@@ -116,16 +116,18 @@ export default function EingangAkte({
                 <MessageCircleQuestion />
                 {t('offerten.status.rueckfrage')}
               </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  setDialog('pruefung')
-                }}
-              >
-                <ShieldCheck />
-                {t('offerten.eingang.zurPruefung')}
-              </Button>
+              {!richtWeg && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDialog('pruefung')
+                  }}
+                >
+                  <ShieldCheck />
+                  {t('offerten.eingang.zurPruefung')}
+                </Button>
+              )}
               {!richtWeg && (
                 <Button
                   size="sm"
