@@ -153,6 +153,18 @@ export function rahmen(z: Zeichner, x: number, yOben: number, b: number, h: numb
 export const BILD_DACH = './richtofferte/dach.jpg'
 export const LEISTUNGEN = ['solar', 'waermepumpe', 'klima', 'dach'] as const
 
+/**
+ * Titelbild je Auswahl, dieselben 7 Bilder wie der Rechner-Bericht auf halora.ch (Chris 28.12.2026: «immer das
+ * richtige nehmen»): ein Foto für Solar, Wärmepumpe, Ladestation und jede Kombination. Ohne eines davon (z. B. nur
+ * Klima) bleibt das Dachfoto der Halora-Offerte.
+ */
+export function titelbild(w: { solar: boolean; waermepumpe: boolean; ladestation: boolean }): string {
+  const teile = [w.solar && 'solaranlage', w.waermepumpe && 'waermepumpe', w.ladestation && 'ladestation'].filter(
+    (x): x is string => Boolean(x),
+  )
+  return teile.length ? `./richtofferte/titel-${teile.join('-')}.jpg` : BILD_DACH
+}
+
 /** Lädt ein JPEG für das PDF; ohne Bild (offline, Test) null, das PDF entsteht dann ohne Foto. */
 export async function ladeJpg(doc: PDFDocument, pfad: string): Promise<PDFImage | null> {
   try {
@@ -174,4 +186,16 @@ export function bildFuellend(z: Zeichner, bild: PDFImage, x: number, yOben: numb
   z.seite.pushOperators(pushGraphicsState(), rectangle(x, yOben - h, b, h), clip(), endPath())
   z.seite.drawImage(bild, { x: x - (bw - b) / 2, y: yOben - h - (bh - h) / 2, width: bw, height: bh })
   z.seite.pushOperators(popGraphicsState())
+}
+
+/**
+ * Oben weich abdunkeln, damit weisser Titel auf hellem Himmel lesbar bleibt. pdf-lib kennt keinen Verlauf: darum
+ * übereinander gelegte, nach unten kürzer werdende Flächen mit wenig Deckkraft (keine Kanten zwischen Streifen).
+ */
+export function obenAbdunkeln(z: Zeichner, x: number, yOben: number, b: number, h: number) {
+  const lagen = 16
+  for (let i = 1; i <= lagen; i++) {
+    const hoehe = (h * i) / lagen
+    z.seite.drawRectangle({ x, y: yOben - hoehe, width: b, height: hoehe, color: z.farbe([0, 0, 0]), opacity: 0.045 })
+  }
 }
