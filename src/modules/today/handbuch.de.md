@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-03
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, montage
 ---
 
@@ -107,6 +107,7 @@ Ja, die Karten stehen untereinander. Telefonnummern lassen sich direkt antippen.
 
 ## Neu {#neu}
 
+- 01.01.2027: Mein Tag zeigt nur Karten der Bereiche, die du sehen darfst; Wetter verlinkt das Projekt nur mit Zugriff. **Übersicht per Mail an mich** geht immer an deine eigene Adresse.
 - 03.12.2026: Reiter wie im alten CRM: **Mein Tag** und **Spesen**. Aufgaben öffnest du mit dem Knopf **Aufgabe** auf Mein Tag.
 - 27.11.2026: Aufbau wie V234: alle Karten in einem Raster ohne Zwischentitel, leere Listen stehen als Häkchen in der Karte **Nichts offen**. Knöpfe oben **Aufgabe**, **Dashboard**, **Per E-Mail senden**. Die Version steht unter Einstellungen.
 - 27.11.2026: Leere Karten (Termine, Aufgaben, Meine Woche, Team und Betrieb) erscheinen nicht mehr.

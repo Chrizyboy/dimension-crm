@@ -1,11 +1,24 @@
 import type { ModulMeta } from '@/types/modul'
 import type { Person, Rolle } from '../types'
 
-/** Bereiche, die man pro Person oder Rolle an- und abwählen kann (nicht «immer», keine System-Bereiche). */
+/**
+ * Bereiche, die man pro Person oder Rolle an- und abwählen kann: nicht «immer», keine System-Bereiche, keine
+ * ausgeblendeten und keine, die einem anderen folgen (`sichtbarWie`, z. B. Lager wie Einkauf). Sonst stand «Lager»
+ * ohne Häkchen da und war trotzdem offen (Prüfung 1.1.2027, TEAM-09).
+ */
 export function waehlbareBereiche(module: readonly ModulMeta[]): ModulMeta[] {
   return module.filter(
-    (m) => !m.immer && !(m.recht === 'admin' || (Array.isArray(m.recht) && m.recht.includes('admin'))),
+    (m) =>
+      !m.immer &&
+      !m.ausgeblendet &&
+      !m.sichtbarWie &&
+      !(m.recht === 'admin' || (Array.isArray(m.recht) && m.recht.includes('admin'))),
   )
+}
+
+/** Bereiche, die jede angemeldete Person ohne Häkchen sieht (z. B. Mein Tag, Zeiterfassung, Aufgaben). */
+export function immerSichtbar(module: readonly ModulMeta[]): ModulMeta[] {
+  return module.filter((m) => m.immer && !m.ausgeblendet)
 }
 
 /** Sieht die Person ohnehin alles? Nur die Administration (Zusatz an der Person oder an der Rolle), nicht mehr «gl». */
