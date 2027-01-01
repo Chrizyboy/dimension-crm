@@ -52,8 +52,13 @@ export function warnungen(p: WochenPerson, heute: string, regeln: ZeitRegeln = S
   return w
 }
 
-/** Soll der Woche nach Pensum; ganze Abwesenheitstage an Werktagen zählen als erfüllt. */
+/**
+ * Soll der Woche: wie in der Zeiterfassung aus der Datenbank (Feiertage, Abwesenheiten, Pensum), damit beide
+ * dieselbe Zahl zeigen. Nur ohne diese Angabe (ältere Datenbank) nach Pensum; ganze Abwesenheitstage an Werktagen
+ * zählen als erfüllt.
+ */
 export function wochenSoll(p: WochenPerson, regeln: ZeitRegeln = STANDARD_REGELN): number {
+  if (typeof p.soll_h === 'number') return Math.round(p.soll_h * 10) / 10
   const tag = (regeln.woche_soll_h / 5) * (p.pensum / 100)
   const werktage = p.tage.filter((t, i) => i < 5 && !(t.abwesenheit && !t.abwesenheit.halbtag)).length
   return Math.round(tag * werktage * 10) / 10

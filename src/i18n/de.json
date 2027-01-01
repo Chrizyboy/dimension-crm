@@ -435,7 +435,8 @@
       "gl": "Administration, sieht alles",
       "keine": "nur Mein Tag, nichts freigegeben",
       "zuruecksetzen": "{{name}}: wieder wie die Rolle",
-      "legende": "Blasse Häkchen kommen von der Rolle. Daten schützt zusätzlich die Datenbank (Rechte)."
+      "legende": "Blasse Häkchen kommen von der Rolle. Daten schützt zusätzlich die Datenbank (Rechte).",
+      "immer": "Ohne Häkchen für alle sichtbar: {{bereiche}}. Was darin steht, regeln die Rechte (z. B. sieht in der Zeiterfassung jede Person nur sich selbst, ausser Zeit-Leitung und Recht «Personal»)."
     }
   },
   "rechte": {
@@ -3761,7 +3762,15 @@
     "wahl_unterschrift_aus": "Unterschreiben im Kundenportal ist für dieses Mandat ausgeschaltet.",
     "wahl_unterzeichner_fehlt": "Wähle, wer für uns unterschreibt. Es muss eine Person sein, die dafür eingetragen ist.",
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
-    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift."
+    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
+    "baustelle_zeit_pause_zu_lang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+    "baustelle_zeit_zu_lang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen.",
+    "baustelle_zeit_vor_start": "Vor dem Start der Zeiterfassung kann man keine Zeit erfassen.",
+    "baustelle_zeit_ueberschneidung": "Diese Zeit überschneidet sich mit einer anderen Zeit derselben Person. Bitte die andere zuerst anpassen.",
+    "ausgang_nur_an_mich": "Die Übersicht geht nur an deine eigene Adresse.",
+    "ausgang_zeit_vorbei": "Diese Zeit ist schon vorbei. Bitte eine Zeit in der Zukunft wählen.",
+    "spesen_datum_zukunft": "Das Datum der Spese liegt in der Zukunft.",
+    "spesen_zu_hoch": "Betrag oder Kilometer sind unrealistisch hoch. Bitte prüfen."
   },
   "ausgang": {
     "knopf": {
@@ -3831,7 +3840,15 @@
       "baugesuch": "Baugesuch",
       "brief": "Brief",
       "datei": "Dateien",
-      "newsletter_test": "Newsletter-Testmail"
+      "newsletter_test": "Newsletter-Testmail",
+      "nicht_erreicht": "Nicht erreicht",
+      "empfehlung_dank": "Dank für Empfehlung",
+      "portal_einladung": "Einladung Kundenportal",
+      "portal_antwort": "Antwort Kundenportal",
+      "termin_link": "Termin-Link",
+      "wartung_ankuendigung": "Ankündigung Wartung",
+      "wartung_angebot": "Angebot Wartungsvertrag",
+      "bewertung": "Bitte um Bewertung"
     },
     "titelMail": "Mail prüfen",
     "titelSms": "SMS prüfen",
@@ -4093,7 +4110,7 @@
       "speicher": "Das Bild liess sich nicht speichern.",
       "unklar": "Keine Antwort: Bitte im Netzwerk nachsehen, ob der Post erschienen ist.",
       "social_nicht_geplant": "Der Post ist nicht freigegeben.",
-      "ki_nicht_eingerichtet": "Die KI ist noch nicht eingerichtet (Schlüssel fehlt).",
+      "ki_nicht_eingerichtet": "Diese Hilfe ist noch nicht eingerichtet. Bitte bei der Administration melden.",
       "ki_aus": "Die KI ist ausgeschaltet.",
       "ki_limit": "Das Tageslimit für die KI ist erreicht.",
       "ki_modell": "Für diese Funktion ist kein Modell eingestellt.",
@@ -7797,7 +7814,7 @@
       "text": "Zuerst den Beleg fotografieren: die KI füllt die Felder, du prüfst und speicherst.",
       "speichern": "Speichern",
       "kategorieWaehlen": "Kategorie wählen",
-      "zweckBeispiel": "z. B. Parkhaus Kundentermin Freiburg",
+      "zweckBeispiel": "z. B. Parkhaus beim Kundentermin",
       "notiz": "Notiz",
       "foto": "Foto",
       "datei": "Datei wählen",
@@ -7819,7 +7836,7 @@
       "personen": "Personen",
       "projektHinweis": "Kosten erscheinen in der Nachkalkulation.",
       "strecke": "Strecke",
-      "streckeBeispiel": "z. B. Bulle – Romont und zurück"
+      "streckeBeispiel": "z. B. Büro – Baustelle und zurück"
     },
     "storno": {
       "titel": "Spese stornieren",
@@ -7828,7 +7845,6 @@
     "auszahlen": {
       "titel_one": "{{count}} Spese auszahlen",
       "titel_other": "{{count}} Spesen auszahlen",
-      "text": "Total {{betrag}} an {{personen}} Personen. Danach sind die Spesen fest und jede Person bekommt eine Glocke.",
       "datum": "Ausbezahlt am",
       "knopf": "Auszahlung erstellen",
       "knopfAuswahl_one": "{{count}} auszahlen",
@@ -7855,7 +7871,9 @@
       "laeufe": "Bisherige Auszahlungen",
       "keineLaeufe": "Noch keine Auszahlung erstellt.",
       "personen_one": "{{count}} Person",
-      "personen_other": "{{count}} Personen"
+      "personen_other": "{{count}} Personen",
+      "text_one": "Total {{betrag}} an 1 Person. Danach sind die Spesen fest und die Person bekommt eine Glocke.",
+      "text_other": "Total {{betrag}} an {{count}} Personen. Danach sind die Spesen fest und jede Person bekommt eine Glocke."
     },
     "mail": {
       "knopf_one": "{{count}} an die Buchhaltung",
@@ -8029,6 +8047,13 @@
       "leer": "Noch kein Auszug eingelesen",
       "leerFilter": "Nichts in dieser Auswahl",
       "leerText": "Auszug der Firmenkarte als CSV einlesen. Danach siehst du hier jede Buchung mit oder ohne Beleg."
+    },
+    "fehler": {
+      "zukunft": "Das Datum liegt in der Zukunft.",
+      "betrag": "Bitte einen Betrag über 0 eingeben, z. B. 12.50.",
+      "betragZuHoch": "Mehr als CHF 100'000.00: bitte Betrag prüfen.",
+      "km": "Bitte die Kilometer als Zahl eingeben.",
+      "kmZuViel": "Mehr als 5'000 km: bitte prüfen."
     }
   },
   "finanzen": {
@@ -9565,7 +9590,8 @@
       "selbst": "Selbst",
       "person": "Vergeben",
       "ki": "KI-Vorschlag",
-      "posteingang": "Posteingang"
+      "posteingang": "Posteingang",
+      "portal": "Kundenportal"
     },
     "wiederholung": {
       "nie": "Nie",
@@ -9625,7 +9651,7 @@
     "aufgabeVorschlag_one": "Vorschlag: «{{titel}}» morgen",
     "aufgabeVorschlag_other": "Vorschlag: «{{titel}}» in {{count}} Tagen",
     "status": {
-      "nichtEingerichtet": "Die KI ist noch nicht eingerichtet (Schlüssel fehlt). Siehe docs/ki.md.",
+      "nichtEingerichtet": "Diese Hilfe ist noch nicht eingerichtet. Bitte bei der Administration melden.",
       "aus": "Die KI ist ausgeschaltet (KI-Assistent › Einstellungen).",
       "limit": "Das Tageslimit für die KI ist erreicht. Morgen geht es wieder, oder die Administration erhöht das Limit."
     },
@@ -10848,7 +10874,7 @@
       },
       "microsoft": {
         "titel": "Microsoft 365 (Mails, Kalender, SharePoint)",
-        "ok": "Eingerichtet, {{anzahl}} Personen verbunden.",
+        "ok": "Eingerichtet, verbunden: {{anzahl}}.",
         "offen": "Noch nicht eingerichtet (docs/integrationen.md). Ohne das gehen keine Mails aus Dimension Work und keine Kopie nach SharePoint."
       },
       "abaninja": {
@@ -11014,7 +11040,7 @@
     "feld": {
       "kennzeichen": "Kennzeichen",
       "bezeichnung": "Bezeichnung",
-      "bezeichnungBeispiel": "z. B. Lieferwagen Bulle",
+      "bezeichnungBeispiel": "z. B. Lieferwagen 1",
       "marke_modell": "Marke und Modell",
       "jahrgang": "Jahrgang",
       "km_stand": "Kilometerstand",
@@ -11237,7 +11263,9 @@
       "bis": "Bis",
       "fuer": "Für",
       "zweck": "Wofür",
-      "zweckBeispiel": "z. B. Material holen in Bulle"
+      "zweckBeispiel": "z. B. Material beim Lieferanten holen",
+      "titel": "Fahrzeug oder Gerät reservieren",
+      "titelEinsatz": "Reservation bearbeiten"
     },
     "schaden": {
       "stand": {
@@ -12245,7 +12273,7 @@
       "vereinbarungBis": "Vereinbarung bis {{datum}}",
       "ohneDatum": "Datum offen",
       "wartetAufDich": "wartet auf dich",
-      "ohneBudget": "Kein Budget für dieses Jahr eingetragen (Einstellungen › team).",
+      "ohneBudget": "Kein Budget für dieses Jahr eingetragen (Einstellungen › Team).",
       "neu": "Kurs planen",
       "beantragen": "Kurs beantragen",
       "neuText": "Mit Datum ist der Kurs angemeldet und der Tag in der Einsatzplanung gesperrt.",
@@ -13326,7 +13354,10 @@
       "kreditor_zahlungen": "Lieferantenzahlungen",
       "finanz_konten": "Bankkonten",
       "zahllaeufe": "Zahlläufe"
-    }
+    },
+    "was": "Was",
+    "am": "Gelöscht am",
+    "hinweis": "Wiederhergestellte Einträge erscheinen wieder in ihrem Bereich, mit allem, was dazugehört."
   },
   "zugehoerigkeit": {
     "hauptkontakt": "Hauptkontakt",
@@ -13807,7 +13838,7 @@
     "liste": {
       "titel": "Gestempelt",
       "leer": "Diese Woche noch nichts gestempelt",
-      "leerText": "Mit «Start» oder «Zeit nachtragen» erfassen.",
+      "leerText": "Mit «Kommen» oder «Zeit nachtragen» erfassen.",
       "projekt": "Projekt {{nummer}}",
       "service": "Service",
       "reise": "Reise",
@@ -13818,7 +13849,7 @@
       "zurueckziehen": "Zurückziehen",
       "abwesenheiten": "Abwesenheiten {{jahr}}",
       "keineAbwesenheit": "Keine Abwesenheiten",
-      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit «Abwesenheit beantragen» erfassen.",
+      "keineAbwesenheitText": "Ferien und Abwesenheiten oben mit dem Knopf «Abwesenheit» eintragen.",
       "pausen": "Pause {{zeiten}}",
       "inPause": "in Pause",
       "nachgetragen": "Von Hand nachgetragen am {{am}} (nicht gestempelt)",
@@ -13892,7 +13923,10 @@
       "art": "Bitte eine Art wählen.",
       "bisVorVon": "«Bis» liegt vor «Von».",
       "pause": "Pause zwischen 0 und 600 Minuten.",
-      "posten": "Bitte wählen, wofür."
+      "posten": "Bitte wählen, wofür.",
+      "zukunft": "Der Tag liegt in der Zukunft.",
+      "pauseZuLang": "Die Pause ist so lang wie die Arbeitszeit oder länger.",
+      "zuLang": "Mehr als 14 Stunden an einem Stück: bitte prüfen und aufteilen."
     },
     "einstellungen": {
       "leitung": "Zeit-Leitung",

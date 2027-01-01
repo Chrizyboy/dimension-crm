@@ -104,6 +104,7 @@ Elles sont encore **demandées**. Dès que la direction du temps valide, elles c
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : La saisie du temps refuse désormais les temps impossibles : pause plus longue que le temps, plus de 14 heures d’affilée, dans le futur, avant le début de la saisie ou qui chevauchent un autre de tes temps. Démarrer un nouveau temps termine celui en cours exactement au nouveau début. La vignette de la semaine du Nouvel An compte toute la semaine, les jours fériés sont en français, les semaines calendaires sont justes au changement d’année. Dans la demande de vacances, la ligne « ensuite … jours de vacances restants » est en rouge si le compte de vacances devient négatif.
 - 01.01.2027 : Pendant la semaine du Nouvel An, la saisie du temps affiche la nouvelle année dès le 1er janvier (compte de vacances et liste des absences). Jusqu’ici elle restait sur l’ancienne année jusqu’au premier lundi ; une demande pour la nouvelle année n’apparaissait alors pas dans la liste.
 - 02.12.2026 : **Ajouter un temps** se fait avec des boutons (Aujourd’hui/Hier, pause, pour quoi). La semaine montre par jour **Arrivée – Départ** et **Pause** ; les temps ajoutés après coup ou modifiés portent « ajouté après coup » ou « modifié », sous **Pointé** figurent quand, par qui et l’heure d’avant.
 - 02.12.2026 : le planning montre aussi les interventions provisoires de la planification des chantiers (traitillé, « provisoire »). Nouveau **Saisie du temps dès** par personne et absence **École professionnelle**.

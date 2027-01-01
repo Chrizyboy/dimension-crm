@@ -10,7 +10,7 @@ import { formatDatum } from '@/lib/format'
 import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { heute, plusTage, stundenText, zeitpunkt, zuerich } from '../lib/zeit'
-import { zeitSchema } from '../schema'
+import { zeitSchemaFuer } from '../schema'
 import { zeitEntfernen, zeitSpeichern } from '../services/zeit'
 import type { Posten, Zeit } from '../types'
 
@@ -48,7 +48,7 @@ export function ZeitDialog({
     intern: zeit?.intern ?? (posten.some((p) => p.schluessel === 'buero') ? 'buero' : (posten[0]?.schluessel ?? '')),
     notiz: zeit?.notiz ?? '',
   })
-  const pruefung = zeitSchema.safeParse(w)
+  const pruefung = zeitSchemaFuer(jetzt).safeParse(w)
   const fehler = pruefung.success
     ? {}
     : Object.fromEntries(pruefung.error.issues.map((i) => [String(i.path[0]), t(i.message)]))
@@ -152,6 +152,11 @@ export function ZeitDialog({
                 }}
               />
             </div>
+            {fehler['tag'] && (
+              <p role="alert" className="text-bad text-xs">
+                {fehler['tag']}
+              </p>
+            )}
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -170,6 +175,11 @@ export function ZeitDialog({
               }}
               optionen={PAUSEN.map((m) => ({ wert: String(m), text: t('zeit.dialog.minuten', { min: m }) }))}
             />
+            {fehler['pause_min'] && (
+              <p role="alert" className="text-bad text-xs">
+                {fehler['pause_min']}
+              </p>
+            )}
           </div>
 
           {posten.length > 1 && (
