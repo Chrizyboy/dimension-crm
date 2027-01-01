@@ -1,0 +1,993 @@
+-- Abwicklung nach der unabhängigen Prüfung vom 1.1.2027 (Bericht «Abwicklung» und «Kette»): nur Fehler und
+-- fehlende Sperren, keine neuen Abläufe.
+--  1. Bautermin in der Vergangenheit schliesst ein Projekt nur noch mit ausdrücklicher Bestätigung ab.
+--  2. IBN-Protokoll lässt sich nicht ohne einen einzigen Prüfpunkt abschliessen.
+--  3. Zahlungen von Hand: nur positive Beträge, kein Datum in der Zukunft; «Entfernen» geht über den Papierkorb
+--     (mit Rückgängig), Entfernen und Wiederherstellen stehen im Verlauf der Rechnung.
+--  4. Stellen: keine negative Rechnung, nichts aus einem stornierten Werkvertrag; Storno steht im Verlauf;
+--     die Aufgabe «Anzahlungsrechnung prüfen und stellen» erledigt sich beim Stellen.
+--  5. Rechnungsentwurf aus dem Zahlungsplan: Art nach der Reihenfolge der Tranchen (Schluss = letzte).
+--  6. «Versendet» zählt auch, wenn die Rechnung als Anhang einer gesendeten Mail hinausging.
+--  7. Beträge in Texten mit Apostroph (CHF 33'858.65 statt 33,858.65); Glocke «Bezahlt» nennt den Betrag.
+--  8. Service-Einsatz: nicht vor dem Eingang des Falls, Namen statt technischer Schlüssel im Verlauf.
+--  9. Anzahlungsrechnung zum Werkvertrag wird nur mit IBAN (und MWST-Nummer) der Firma gestellt.
+
+-- 1. Bautermin ---------------------------------------------------------------------------------------------
+create or replace function public.projekt_bau_planen(p_id uuid, p jsonb default '{}')
+returns text
+language plpgsql security invoker set search_path = '' as $$
+declare
+  v_von date := nullif(p ->> 'von', '')::date;
+  v_bis date := coalesce(nullif(p ->> 'bis', '')::date, nullif(p ->> 'von', '')::date);
+  v_std uuid := nullif(p ->> 'standort_id', '')::uuid;
+  v_vorher jsonb;
+  v_modus text;
+  pr public.projekte;
+begin
+  select * into pr from public.projekte where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0001', message = 'projekt.nicht_gefunden'; end if;
+  if v_bis < v_von then raise exception using errcode = 'P0001', message = 'einsatz.bis_vor_von'; end if;
+  -- Ein Termin in der Vergangenheit erfasst die Anlage als gebaut (Altprojekt, V126): Schritte bis zur Montage
+  -- erledigt, Anlage mit IBN-Datum, Projekt abgeschlossen. Das geschieht nur noch mit ausdrücklicher Bestätigung
+  -- («gebaut»), nicht mehr mit einem vertippten Datum (Prüfung 1.1.2027).
+  if v_bis < (now() at time zone 'Europe/Zurich')::date and not coalesce((p ->> 'gebaut')::boolean, false) then
+    raise exception using errcode = 'P0001', message = 'projekt.termin_vergangen';
+  end if;
+  v_vorher := intern.bau_merken(p_id);
+  v_modus := case when v_von is null then 'ohne_termin' when v_bis < (now() at time zone 'Europe/Zurich')::date then 'gebaut' else 'geplant' end;
+
+  if v_von is not null then
+    insert into public.einsaetze (projekt_id, art, von, bis) values (p_id, 'intern', v_von, v_bis);
+  end if;
+
+  update public.projekte set
+    status = case v_modus when 'gebaut' then 'abgeschlossen' else 'im_bau' end,
+    bau_status = case v_modus when 'gebaut' then 'fertig' when 'geplant' then 'terminiert'
+                              else coalesce(pr.bau_status, 'ausstehend') end,
+    standort_id = coalesce(v_std, pr.standort_id),
+    baubeginn = coalesce(v_von, pr.baubeginn),
+    werktage = case when v_von is not null then intern.werktage(v_von, v_bis) else pr.werktage end,
+    material_status = case when v_modus = 'gebaut' then 'lager' else pr.material_status end,
+    unterzeichnet_am = coalesce(pr.unterzeichnet_am, case when v_modus = 'gebaut' then v_von else current_date end),
+    bau_vorher = v_vorher
+  where id = p_id;
+
+  if v_modus = 'gebaut' then
+    -- Alle offenen Schritte, die man von Hand setzen kann, gelten mit dem Baudatum als erledigt.
+    insert into public.projekt_schritte as ps (projekt_id, ablauf_schritt_id, schluessel, stand, erledigt_am)
+    select p_id, f.ablauf_schritt_id, f.schluessel, 'erledigt', v_bis
+      from public.projekt_fahrplan f
+     where f.projekt_id = p_id and not f.automatisch and f.stand not in ('erledigt', 'nicht_noetig')
+    on conflict (projekt_id, schluessel) do update set stand = 'erledigt', erledigt_am = v_bis, geloescht_am = null;
+    perform intern.anlage_zum_projekt(p_id, v_bis);
+  end if;
+  return v_modus;
+end
+$$;
+
+-- 2. IBN-Protokoll ----------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.rapport_abschliessen(p_id uuid, p jsonb DEFAULT '{}'::jsonb)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  r public.rapporte;
+  v_unterschrift jsonb;
+  v_fehlt text;
+  v_beantwortet int;
+  v_stopp timestamptz := coalesce(nullif(p ->> 'stopp', '')::timestamptz, now());
+  v_text text;
+  v_fertig boolean;
+  v_pflicht boolean;
+  v_pl uuid;
+begin
+  select * into r from public.rapporte where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0001', message = 'baustelle.rapport_nicht_gefunden'; end if;
+  if r.abgeschlossen_am is not null then return; end if;  -- Wiederholung nach Funkloch
+  v_fertig := coalesce((p ->> 'montage_fertig')::boolean, r.montage_fertig);
+  v_pflicht := r.art <> 'montage' or v_fertig
+               or exists (select 1 from public.nachtraege n where n.rapport_id = p_id and n.status = 'offen' and n.geloescht_am is null);
+  if nullif(trim(coalesce(p -> 'unterschrift' ->> 'name', '')), '') is not null and nullif(p -> 'unterschrift' ->> 'dokument_id', '') is not null then
+    v_unterschrift := jsonb_build_object('name', trim(p -> 'unterschrift' ->> 'name'), 'dokument_id', p -> 'unterschrift' ->> 'dokument_id',
+                                         'am', coalesce(p -> 'unterschrift' ->> 'am', now()::text));
+  elsif nullif(trim(coalesce(p ->> 'ohne_unterschrift', '')), '') is not null then
+    v_unterschrift := jsonb_build_object('ohne', trim(p ->> 'ohne_unterschrift'), 'am', now());
+  elsif v_pflicht then
+    raise exception using errcode = 'P0001', message = 'baustelle.unterschrift_fehlt';
+  end if;
+  if nullif(trim(coalesce(r.arbeiten, '')), '') is null and r.projekt_id is not null then
+    r.arbeiten := intern.baustelle_schritt_text(r.projekt_id, r.schritte);
+  end if;
+  if nullif(trim(coalesce(r.arbeiten, '')), '') is null then
+    raise exception using errcode = 'P0001', message = 'baustelle.arbeiten_fehlen';
+  end if;
+  if r.art in ('service', 'wartung') and coalesce(nullif(p ->> 'verrechnung', ''), r.verrechnung) is null then
+    raise exception using errcode = 'P0001', message = 'baustelle.verrechnung_fehlt';
+  end if;
+  -- IBN-Protokoll: ohne einen einzigen Prüfpunkt gilt die Anlage als in Betrieb, ohne dass geprüft wurde
+  -- (Prüfung 1.1.2027: 0 von 9 schloss das Projekt ab). Nicht jeder Punkt passt zu jeder Anlage (Wärmepumpe,
+  -- ohne Batterie): einzelne offene Punkte bestätigt die Person in der App, hier sperrt nur «gar nichts geprüft».
+  if r.art = 'ibn' then
+    select string_agg(x ->> 'de', ', ') filter (
+             where nullif(trim(coalesce(r.pruefpunkte ->> (x ->> 'schluessel'), '')), '') is null),
+           count(*) filter (where nullif(trim(coalesce(r.pruefpunkte ->> (x ->> 'schluessel'), '')), '') is not null)
+      into v_fehlt, v_beantwortet
+      from jsonb_array_elements(coalesce((select e.wert from public.einstellungen e where e.schluessel = 'ibn_pruefpunkte'), '[]')) x;
+    if v_fehlt is not null and v_beantwortet = 0 then
+      raise exception using errcode = 'P0001', message = 'baustelle.pruefpunkte_fehlen', detail = v_fehlt;
+    end if;
+  end if;
+
+  update public.zeiten set stopp = greatest(v_stopp, start + interval '1 minute')
+   where rapport_id = p_id and stopp is null and geloescht_am is null;
+  update public.rapporte set unterschrift_kunde = v_unterschrift, abgeschlossen_am = now(), arbeiten = r.arbeiten,
+         montage_fertig = v_fertig,
+         verrechnung = coalesce(nullif(p ->> 'verrechnung', ''), verrechnung),
+         vorbehalte = case when p ? 'vorbehalte' then coalesce(p -> 'vorbehalte', '[]') else vorbehalte end,
+         fotos_werbung = coalesce((p ->> 'fotos_werbung')::boolean, fotos_werbung)
+   where id = p_id
+  returning * into r;
+
+  if v_unterschrift ? 'dokument_id' then
+    update public.nachtraege set status = 'vom_kunden_bestaetigt', bestaetigt_am = now(), unterschrift_kunde = v_unterschrift
+     where rapport_id = p_id and status = 'offen' and geloescht_am is null;
+  end if;
+
+  v_text := r.nummer || ': ' || left(coalesce(r.arbeiten, ''), 300);
+  if r.art = 'montage' and r.montage_fertig and r.projekt_id is not null then
+    update public.projekte set bau_vorher = intern.bau_merken(id), bau_status = 'ibn'
+     where id = r.projekt_id and coalesce(bau_status, 'ausstehend') in ('ausstehend', 'terminiert');
+  elsif r.art = 'ibn' and r.projekt_id is not null then
+    update public.projekte set bau_vorher = intern.bau_merken(id), status = 'abgeschlossen', bau_status = 'fertig'
+     where id = r.projekt_id and coalesce(bau_status, '') <> 'fertig';
+    perform intern.anlage_zum_projekt(r.projekt_id, r.datum);
+    perform intern.referenz_post_entwurf(r.projekt_id);  -- Marketing (20261111001300): Referenz-Post als Entwurf
+  elsif r.art = 'service' and r.service_fall_id is not null then
+    update public.service_faelle
+       set verlauf = verlauf || jsonb_build_array(jsonb_build_object('am', now(), 'person_id', intern.meine_person_id(),
+                                                                    'text', v_text, 'rapport_id', r.id)),
+           status = case when coalesce((p ->> 'fall_erledigt')::boolean, false) then 'erledigt' else status end
+     where id = r.service_fall_id;
+  elsif r.art = 'wartung' and r.wartungsvertrag_id is not null then
+    perform public.wartung_erledigt(r.wartungsvertrag_id, r.datum, v_text);
+  end if;
+  if r.projekt_id is not null and (r.art = 'ibn' or jsonb_array_length(r.seriennummern) > 0) then
+    perform intern.seriennummern_in_anlage(r.projekt_id);
+  end if;
+  if jsonb_array_length(r.vorbehalte) > 0 and r.projekt_id is not null then
+    select verantwortlich_id into v_pl from public.projekte where id = r.projekt_id;
+    perform intern.aufgabe_einmal(v_pl, 'Abnahme mit Vorbehalt ' || r.nummer, current_date + 7, 'rapporte', r.id,
+      (select string_agg('• ' || (v ->> 'text'), E'\n') from jsonb_array_elements(r.vorbehalte) v));
+  end if;
+end
+$function$
+
+;
+
+-- 3. Zahlungen von Hand ------------------------------------------------------------------------------------
+/** Prüft eine Zahlung von Hand: Betrag positiv, Datum nicht in der Zukunft (AbaNinja bringt eigene Korrekturen). */
+create or replace function intern.zahlung_pruefen() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if new.quelle = 'hand' and new.geloescht_am is null
+     and (tg_op = 'INSERT' or new.betrag_rappen is distinct from old.betrag_rappen or new.datum is distinct from old.datum) then
+    if new.betrag_rappen <= 0 then raise exception using errcode = 'P0001', message = 'finanzen.zahlung_negativ'; end if;
+    if new.datum > (now() at time zone 'Europe/Zurich')::date then
+      raise exception using errcode = 'P0001', message = 'finanzen.zahlung_zukunft';
+    end if;
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists zz_pruefen on public.rechnung_zahlungen;
+create trigger zz_pruefen before insert or update on public.rechnung_zahlungen
+  for each row execute function intern.zahlung_pruefen();
+
+/** Entfernte oder wiederhergestellte Zahlung als Eintrag im Verlauf der Rechnung (wer, wann, was). */
+create or replace function intern.zahlung_vermerken() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if old.geloescht_am is null and new.geloescht_am is not null then
+    insert into public.rechnung_ereignisse (rechnung_id, art, text)
+    values (new.rechnung_id, 'system',
+            'Zahlung ' || intern.chf_text((new.betrag_rappen)::bigint) || ' vom ' || to_char(new.datum, 'DD.MM.YYYY') || ' entfernt');
+  elsif old.geloescht_am is not null and new.geloescht_am is null then
+    insert into public.rechnung_ereignisse (rechnung_id, art, text)
+    values (new.rechnung_id, 'system',
+            'Zahlung ' || intern.chf_text((new.betrag_rappen)::bigint) || ' vom ' || to_char(new.datum, 'DD.MM.YYYY') || ' wiederhergestellt');
+  end if;
+  return null;
+end
+$$;
+drop trigger if exists zz_vermerken on public.rechnung_zahlungen;
+create trigger zz_vermerken after update of geloescht_am on public.rechnung_zahlungen
+  for each row execute function intern.zahlung_vermerken();
+
+-- «Zahlung entfernen» über den Papierkorb: bisher sperrte er alle Zahlungen als gebucht.
+create or replace function intern.papierkorb_sperre(p_tabelle text, p_id uuid, p_zurueck boolean default false)
+returns text
+language plpgsql
+stable
+security definer
+set search_path = public, intern
+as $$
+declare
+  v_text text;
+  v_zeit timestamptz;
+begin
+  if p_zurueck then
+    -- Zusammengeführte Doppelte bleiben weg, sonst gäbe es den Kunden wieder zweimal.
+    if p_tabelle = 'kontakte'
+       and exists (select 1 from public.kontakte where id = p_id and zusammengefuehrt_in is not null) then
+      return 'papierkorb.zusammengefuehrt';
+    end if;
+    return null;
+  end if;
+
+  case p_tabelle
+    when 'rechnungen' then
+      select status into v_text from public.rechnungen where id = p_id;
+      if v_text is not null and v_text <> 'entwurf' then return 'papierkorb.rechnung_stornieren'; end if;
+    when 'bestellungen' then
+      select status into v_text from public.bestellungen where id = p_id;
+      if v_text is not null and v_text not in ('entwurf', 'storniert') then return 'papierkorb.bestellung_stornieren'; end if;
+    when 'spesen', 'spesen_auszahlungen' then
+      return 'papierkorb.spesen_stornieren';
+    when 'rechnung_zahlungen' then
+      -- Eine von Hand erfasste Zahlung ist ein Eintrag der Person, keine Buchung: sie darf in den Papierkorb
+      -- (mit Rückgängig und Vermerk im Verlauf). Zahlungen aus AbaNinja und auf stornierten Rechnungen bleiben.
+      if not exists (select 1 from public.rechnung_zahlungen z join public.rechnungen r on r.id = z.rechnung_id
+                      where z.id = p_id and z.quelle = 'hand' and r.status <> 'storniert') then
+        return 'papierkorb.gebucht';
+      end if;
+    when 'kreditor_zahlungen', 'firmenkarte_buchungen', 'lagerbewegungen', 'lagerbestand', 'zeiten_wochen' then
+      return 'papierkorb.gebucht';
+    when 'zeiten' then
+      select exportiert_am into v_zeit from public.zeiten where id = p_id;
+      if v_zeit is not null then return 'papierkorb.zeit_exportiert'; end if;
+    when 'personen' then
+      return 'papierkorb.person_deaktivieren';
+    when 'ausgangskorb' then
+      select status into v_text from public.ausgangskorb where id = p_id;
+      if v_text = 'wird_gesendet' then return 'papierkorb.wird_gesendet'; end if;
+    when 'werkvertraege' then
+      select unterschrieben_am into v_zeit from public.werkvertraege where id = p_id;
+      if v_zeit is not null and not intern.hat_recht('admin') then return 'papierkorb.nur_admin'; end if;
+    when 'rapporte' then
+      select abgeschlossen_am into v_zeit from public.rapporte where id = p_id;
+      if v_zeit is not null and not intern.hat_recht('admin') then return 'papierkorb.nur_admin'; end if;
+    else
+      null;
+  end case;
+  return null;
+end;
+$$;
+revoke all on function intern.papierkorb_sperre(text, uuid, boolean) from public;
+grant execute on function intern.papierkorb_sperre(text, uuid, boolean) to authenticated;
+
+-- 4. Stellen und Storno ------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.rechnung_stellen(p_id uuid, p_datum date DEFAULT NULL::date)
+ RETURNS text
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  r public.rechnungen;
+  v_datum date := coalesce(p_datum, (now() at time zone 'Europe/Zurich')::date);
+  v_nr text;
+begin
+  if not intern.hat_recht('finanzen') then raise exception using errcode = 'P0001', message = 'finanzen.kein_recht'; end if;
+  select * into r from public.rechnungen where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if r.status <> 'entwurf' then raise exception using errcode = 'P0001', message = 'finanzen.rechnung_gestellt'; end if;
+  if jsonb_array_length(r.positionen) = 0 or r.total_rappen = 0 then
+    raise exception using errcode = 'P0001', message = 'finanzen.rechnung_leer';
+  end if;
+  -- Eine Rechnung über einen negativen Betrag ist eine Gutschrift und gehört nicht als Rechnung hinaus.
+  if r.total_rappen < 0 then raise exception using errcode = 'P0001', message = 'finanzen.rechnung_negativ'; end if;
+  -- Ist der Werkvertrag des Projekts storniert (und kein anderer gültig), wird daraus nichts mehr verrechnet.
+  if r.projekt_id is not null and r.zahlungsplan_id is not null
+     and exists (select 1 from public.werkvertraege w where w.projekt_id = r.projekt_id and w.geloescht_am is null
+                                                    and w.status = 'storniert')
+     and not exists (select 1 from public.werkvertraege w where w.projekt_id = r.projekt_id and w.geloescht_am is null
+                                                        and w.status <> 'storniert') then
+    raise exception using errcode = 'P0001', message = 'finanzen.vertrag_storniert';
+  end if;
+  v_nr := intern.naechste_rechnungsnummer(extract(year from v_datum)::int);
+  update public.rechnungen set
+    nummer = v_nr, status = 'gestellt', datum = v_datum,
+    faellig_am = coalesce(faellig_am, v_datum + coalesce((select zahlungsfrist_tage from public.firmen where id = r.firma_id), 30))
+  where id = p_id;
+  if r.zahlungsplan_id is not null then
+    update public.zahlungsplan set rechnung_nr = v_nr, rechnung_am = v_datum where id = r.zahlungsplan_id;
+  end if;
+  update public.nachtraege set status = 'verrechnet'
+   where id in (select (x ->> 'bezug_id')::uuid from jsonb_array_elements(r.positionen) x where x ->> 'bezug' = 'nachtrag');
+  return v_nr;
+end
+$function$
+
+;
+
+/**
+ * Nach dem Stellen: offene Aufgabe «Anzahlungsrechnung prüfen und stellen» des Projekts erledigen. Nach dem Storno:
+ * Eintrag im Verlauf (wer, wann, Grund), damit der Storno nachvollziehbar bleibt.
+ */
+create or replace function intern.rechnung_stand_vermerken() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.status is not distinct from old.status then return null; end if;
+  if old.status = 'entwurf' and new.status = 'gestellt' and new.art = 'anzahlung' and new.projekt_id is not null then
+    update public.aufgaben set erledigt_am = now(), erledigt_von = intern.meine_person_id(),
+           erledigt_notiz = coalesce(erledigt_notiz, 'Rechnung ' || new.nummer || ' gestellt')
+     where bezug_tabelle = 'projekte' and bezug_id = new.projekt_id and erledigt_am is null and geloescht_am is null
+       and (titel like 'Anzahlungsrechnung prüfen und stellen%' or titel like 'Vérifier et émettre la facture d’acompte%');
+  elsif new.status = 'storniert' then
+    insert into public.rechnung_ereignisse (rechnung_id, art, text)
+    values (new.id, 'system', 'Storniert' || coalesce(': ' || new.storniert_grund, ''));
+  end if;
+  return null;
+end
+$$;
+drop trigger if exists zz_stand_vermerken on public.rechnungen;
+create trigger zz_stand_vermerken after update of status on public.rechnungen
+  for each row execute function intern.rechnung_stand_vermerken();
+
+-- 5. Art des Entwurfs nach der Reihenfolge im Zahlungsplan -------------------------------------------------
+CREATE OR REPLACE FUNCTION public.rechnung_entwurf(p jsonb)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  v_zp public.zahlungsplan;
+  v_pr public.projekte;
+  v_ra public.rapporte;
+  v_wv public.wartungsvertraege;
+  v_art text := nullif(p ->> 'art', '');
+  v_kontakt uuid := nullif(p ->> 'kontakt_id', '')::uuid;
+  v_projekt uuid := nullif(p ->> 'projekt_id', '')::uuid;
+  v_satz numeric := public.mwst_satz();
+  v_inkl boolean := false;
+  v_pos jsonb := '[]';
+  v_titel text;
+  v_sprache text;
+  v_cfg jsonb := intern.fin_cfg();
+  v_id uuid;
+  v_rest int;
+  v_prozent numeric := nullif(p ->> 'prozent', '')::numeric;
+  v_stunden numeric;
+begin
+  if not intern.hat_recht('finanzen') then raise exception using errcode = 'P0001', message = 'finanzen.kein_recht'; end if;
+
+  if nullif(p ->> 'zahlungsplan_id', '') is not null then
+    select * into v_zp from public.zahlungsplan where id = (p ->> 'zahlungsplan_id')::uuid and geloescht_am is null;
+    if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+    select id into v_id from public.rechnungen
+     where zahlungsplan_id = v_zp.id and geloescht_am is null and status <> 'storniert' order by erstellt_am desc limit 1;
+    if v_id is not null then
+      if (select status from public.rechnungen where id = v_id) = 'entwurf' then return v_id; end if;
+      raise exception using errcode = 'P0001', message = 'finanzen.schon_verrechnet';
+    end if;
+    v_projekt := v_zp.projekt_id;
+    -- Art nach der Reihenfolge im Zahlungsplan, nicht nach der Reihenfolge der Entwürfe: erste Tranche =
+    -- Anzahlung, letzte = Schluss (mit den bestätigten Nachträgen), dazwischen Teilrechnung (Prüfung 1.1.2027).
+    select case when x.n > 1 and x.nr = x.n then 'schluss' when x.nr = 1 then 'anzahlung' else 'teilzahlung' end
+      into v_art
+      from (select z.id, row_number() over (order by z.reihenfolge nulls last, z.faellig_am nulls last, z.erstellt_am, z.id) as nr,
+                   count(*) over () as n
+              from public.zahlungsplan z where z.projekt_id = v_projekt and z.geloescht_am is null) x
+     where x.id = v_zp.id;
+    v_inkl := true;
+    v_pos := jsonb_build_array(jsonb_build_object('text', v_zp.bezeichnung, 'menge', 1, 'einheit', 'pauschal',
+                                                  'preis_rappen', v_zp.betrag_rappen, 'bezug', 'tranche', 'bezug_id', v_zp.id));
+    if v_art = 'schluss' then v_pos := v_pos || intern.nachtrag_positionen(v_projekt, null, true, v_satz); end if;
+
+  elsif nullif(p ->> 'rapport_id', '') is not null then
+    select * into v_ra from public.rapporte where id = (p ->> 'rapport_id')::uuid and geloescht_am is null;
+    if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+    if v_ra.verrechnung in ('garantie', 'kulanz', 'vertrag') then
+      raise exception using errcode = 'P0001', message = 'finanzen.rapport_nicht_verrechenbar';
+    end if;
+    select id into v_id from public.rechnungen where rapport_id = v_ra.id and geloescht_am is null and status <> 'storniert' limit 1;
+    if v_id is not null then
+      if (select status from public.rechnungen where id = v_id) = 'entwurf' then return v_id; end if;
+      raise exception using errcode = 'P0001', message = 'finanzen.schon_verrechnet';
+    end if;
+    v_art := case when v_ra.art = 'wartung' then 'wartung' else 'service' end;
+    v_projekt := v_ra.projekt_id;
+    select coalesce(v_kontakt, f.kontakt_id, pp.kontakt_id) into v_kontakt
+      from (select 1) x left join public.service_faelle f on f.id = v_ra.service_fall_id
+      left join public.projekte pp on pp.id = coalesce(v_ra.projekt_id, f.projekt_id);
+    if v_kontakt is null then
+      select w.kontakt_id into v_kontakt from public.wartungsvertraege w where w.id = v_ra.wartungsvertrag_id;
+    end if;
+    -- Arbeit: erfasste Zeiten des Rapports (Stunden auf Viertelstunden gerundet) zum Service-Stundensatz.
+    select (round(coalesce(sum(extract(epoch from (z.stopp - z.start)) / 3600 - coalesce(z.pause_min, 0) / 60.0), 0) * 4) / 4)::numeric(8, 2)
+      into v_stunden from public.zeiten z where z.rapport_id = v_ra.id and z.stopp is not null and z.geloescht_am is null;
+    if v_stunden > 0 then
+      v_pos := v_pos || jsonb_build_array(jsonb_build_object(
+        'text', 'Arbeit Rapport ' || v_ra.nummer || ' vom ' || to_char(v_ra.datum, 'DD.MM.YYYY'), 'menge', v_stunden,
+        'einheit', 'h', 'preis_rappen', coalesce((v_cfg ->> 'service_stundensatz_rappen')::bigint, 12000),
+        'bezug', 'zeit', 'bezug_id', v_ra.id));
+    end if;
+    v_pos := v_pos || coalesce((
+      select jsonb_agg(jsonb_build_object('text', coalesce(a.name, m ->> 'bezeichnung', ''),
+                                          'menge', coalesce((m ->> 'menge')::numeric, 1),
+                                          'einheit', coalesce(m ->> 'einheit', a.einheit, 'Stk'),
+                                          'preis_rappen', coalesce(a.verkauf_rappen, 0),
+                                          'bezug', 'material', 'bezug_id', a.id))
+        from jsonb_array_elements(v_ra.material) m
+        left join public.artikel a on a.id = nullif(m ->> 'artikel_id', '')::uuid), '[]');
+    v_pos := v_pos || intern.nachtrag_positionen(null, v_ra.id, false, v_satz);
+
+  elsif nullif(p ->> 'wartungsvertrag_id', '') is not null then
+    select * into v_wv from public.wartungsvertraege where id = (p ->> 'wartungsvertrag_id')::uuid and geloescht_am is null;
+    if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+    v_art := 'wartung';
+    v_kontakt := coalesce(v_kontakt, v_wv.kontakt_id);
+    v_projekt := v_wv.projekt_id;
+    v_inkl := true;  -- Preis des Vertrags ist inkl. MWST
+    v_pos := jsonb_build_array(jsonb_build_object(
+      'text', 'Wartungsvertrag ' || coalesce(v_wv.nummer, '') || ', ' || extract(year from current_date)::text,
+      'menge', 1, 'einheit', 'Jahr', 'preis_rappen', coalesce(v_wv.preis_rappen, 0), 'bezug', 'wartung', 'bezug_id', v_wv.id));
+
+  elsif v_projekt is not null then
+    select * into v_pr from public.projekte where id = v_projekt and geloescht_am is null;
+    if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+    v_art := coalesce(v_art, 'teilzahlung');
+    v_inkl := true;
+    if v_art = 'schluss' and v_prozent is null then
+      -- Schlussrechnung: Vertragswert abzüglich gestellter Rechnungen, dazu bestätigte Nachträge.
+      v_pos := jsonb_build_array(jsonb_build_object('text', 'Vertragswert', 'menge', 1, 'einheit', 'pauschal',
+                                                    'preis_rappen', coalesce(v_pr.vertragswert_rappen, 0)))
+        || coalesce((select jsonb_agg(jsonb_build_object('text', 'Abzüglich Rechnung ' || r.nummer || ' vom ' || to_char(r.datum, 'DD.MM.YYYY'),
+                                                        'menge', 1, 'einheit', 'pauschal', 'preis_rappen', -r.total_rappen,
+                                                        'bezug', 'rechnung', 'bezug_id', r.id) order by r.datum)
+                       from public.rechnungen r where r.projekt_id = v_projekt and r.geloescht_am is null
+                        and r.status not in ('entwurf', 'storniert') and r.art in ('anzahlung', 'teilzahlung')), '[]')
+        || intern.nachtrag_positionen(v_projekt, null, true, v_satz);
+    else
+      if v_prozent is null or v_prozent <= 0 or v_prozent > 100 then
+        raise exception using errcode = 'P0001', message = 'finanzen.prozent_fehlt';
+      end if;
+      v_pos := jsonb_build_array(jsonb_build_object(
+        'text', trim(to_char(v_prozent, 'FM990.##')) || ' % des Vertragswerts', 'menge', 1, 'einheit', 'pauschal',
+        'preis_rappen', public.runde_5_rappen(coalesce(v_pr.vertragswert_rappen, 0) * v_prozent / 100)));
+    end if;
+
+  else
+    v_art := 'frei';
+    if v_kontakt is null then raise exception using errcode = 'P0001', message = 'finanzen.kontakt_fehlt'; end if;
+    v_inkl := coalesce((p ->> 'inkl_mwst')::boolean, false);
+  end if;
+
+  if v_projekt is not null then
+    select * into v_pr from public.projekte where id = v_projekt;
+    v_kontakt := coalesce(v_kontakt, v_pr.kontakt_id);
+  end if;
+  if v_kontakt is null then raise exception using errcode = 'P0001', message = 'finanzen.kontakt_fehlt'; end if;
+  select coalesce(nullif(p ->> 'sprache', ''), v_pr.vertrag_sprache, k.sprache, 'de') into v_sprache
+    from public.kontakte k where k.id = v_kontakt;
+  v_titel := coalesce(nullif(trim(p ->> 'titel'), ''),
+    case v_art when 'anzahlung' then case v_sprache when 'fr' then 'Facture d''acompte' else 'Anzahlungsrechnung' end
+               when 'teilzahlung' then case v_sprache when 'fr' then 'Facture partielle' else 'Teilrechnung' end
+               when 'schluss' then case v_sprache when 'fr' then 'Facture finale' else 'Schlussrechnung' end
+               when 'service' then case v_sprache when 'fr' then 'Facture de service' else 'Service-Rechnung' end
+               when 'wartung' then case v_sprache when 'fr' then 'Facture d''entretien' else 'Wartungsrechnung' end
+               else case v_sprache when 'fr' then 'Facture' else 'Rechnung' end end
+    || coalesce(' ' || v_pr.nummer, ''));
+
+  insert into public.rechnungen (art, kontakt_id, projekt_id, zahlungsplan_id, rapport_id, service_fall_id,
+                                 wartungsvertrag_id, firma_id, sprache, titel, inkl_mwst, mwst_satz, positionen, notiz)
+  values (v_art, v_kontakt, v_projekt, v_zp.id, v_ra.id, v_ra.service_fall_id, coalesce(v_wv.id, v_ra.wartungsvertrag_id),
+          coalesce(nullif(p ->> 'firma_id', '')::uuid, intern.firma_fuer(v_projekt, v_sprache)), v_sprache, v_titel,
+          v_inkl, v_satz, v_pos, nullif(trim(p ->> 'notiz'), ''))
+  returning id into v_id;
+  return v_id;
+end
+$function$
+
+;
+
+-- 6. Versendet auch als Anhang einer gesendeten Mail (z. B. mit dem Werkvertrag) -----------------------------
+/** Wurde eine gestellte Rechnung versendet (AbaNinja, eigene Mail oder als Anhang einer gesendeten Mail)? */
+create or replace function intern.rechnung_versendet(p_id uuid) returns boolean
+language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.rechnungen r where r.id = p_id and r.abaninja_uuid is not null)
+      or exists (select 1 from public.ausgangskorb a where a.bezug_tabelle = 'rechnungen' and a.bezug_id = p_id
+                   and a.art = 'rechnung' and a.status = 'gesendet' and a.geloescht_am is null)
+      or exists (select 1 from public.rechnungen r
+                   join public.ausgangskorb a on a.status = 'gesendet' and a.geloescht_am is null
+                    and a.anhaenge @> jsonb_build_array(jsonb_build_object('dokument_id', r.dokument_id))
+                  where r.id = p_id and r.dokument_id is not null)
+$$;
+
+-- 7. Beträge mit Apostroph, Glocke «Bezahlt» mit Betrag -----------------------------------------------------
+CREATE OR REPLACE FUNCTION public.auftrag_erstellen(p_offerte uuid, p jsonb)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  o public.offerten;
+  std uuid;
+  spr text;
+  kond text := coalesce(nullif(p ->> 'kondition', ''), 'normal');
+  zahlung jsonb;
+  wert bigint := nullif(p ->> 'vertragswert_rappen', '')::bigint;
+  unterz date := coalesce(nullif(p ->> 'unterzeichnet_am', '')::date, current_date);
+  -- Ohne «angaben» bleiben die gespeicherten Texte (z. B. Aufruf aus einer Online-Annahme).
+  ang jsonb := case when p ? 'angaben' then intern.werkvertrag_angaben(p -> 'angaben') end;
+  pr public.projekte;
+  wv public.werkvertraege;
+  firma uuid;
+begin
+  select * into o from public.offerten where id = p_offerte and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if o.status in ('verloren', 'archiviert') then raise exception using message = 'auftrag.offerte_verloren'; end if;
+  if wert is null or wert <= 0 then raise exception using message = 'auftrag.wert_fehlt'; end if;
+  zahlung := jsonb_strip_nulls(jsonb_build_object('kondition', kond,
+               'anzahlung_rappen', case when kond = 'anzahlung' then nullif(p ->> 'anzahlung_rappen', '')::bigint end,
+               'raten', case when kond = 'eigene' then p -> 'raten' end));
+  -- Prüft die Bedingung, bevor etwas gespeichert wird (z. B. Anzahlung fehlt).
+  perform 1 from public.zahlungsplan_vorschlag(wert, zahlung, 'de', unterz);
+  std := coalesce(nullif(p ->> 'standort_id', '')::uuid, o.standort_id);
+  spr := coalesce(nullif(p ->> 'sprache', ''), (select sprache from public.standorte where id = std), o.sprache);
+  select firma_id into firma from public.standorte where id = std;
+  -- Der Standort gehört zu Dimension Solaire; im Mandat Halora ist die Firma des Mandats Vertragspartnerin.
+  firma := intern.firma_im_mandat(firma, o.mandant);
+
+  update public.offerten set status = 'angenommen', entscheid = 'angenommen',
+         entscheid_am = coalesce(entscheid_am, unterz), entscheid_von = intern.mein_vorname()
+   where id = o.id;
+
+  select * into pr from public.projekte where offerte_id = o.id and geloescht_am is null order by erstellt_am desc limit 1;
+  if pr.id is null then
+    insert into public.projekte (nummer, kontakt_id, objekt_id, offerte_id, verkaufschance_id, titel, status, standort_id,
+                                 verantwortlich_id, unterzeichnet_am, vertragswert_rappen, vertrag_sprache, zahlungskonditionen,
+                                 ablauf_vorlage_id)
+    values (case when exists (select 1 from public.projekte where nummer = o.nummer) then o.nummer || '-A' else o.nummer end,
+            o.kontakt_id, o.objekt_id, o.id, o.verkaufschance_id, o.titel, 'auftrag', std,
+            o.verantwortlich_id, unterz, wert, spr, kond, intern.ablauf_fuer_offerte(o))
+    returning * into pr;
+  else
+    update public.projekte set standort_id = std, unterzeichnet_am = unterz, vertragswert_rappen = wert,
+           vertrag_sprache = spr, zahlungskonditionen = kond,
+           ablauf_vorlage_id = coalesce(ablauf_vorlage_id, intern.ablauf_fuer_offerte(o))
+     where id = pr.id returning * into pr;
+  end if;
+
+  if not exists (select 1 from public.zahlungsplan z where z.projekt_id = pr.id and z.geloescht_am is null
+                  and (z.rechnung_nr is not null or z.bezahlt_am is not null or z.abaninja_id is not null
+                       or exists (select 1 from public.rechnungen r where r.zahlungsplan_id = z.id
+                                     and r.geloescht_am is null and r.status <> 'storniert'))) then
+    -- Papierkorb statt Löschen: der alte Plan bleibt nachvollziehbar.
+    update public.zahlungsplan set geloescht_am = now() where projekt_id = pr.id and geloescht_am is null;
+    insert into public.zahlungsplan (projekt_id, bezeichnung, betrag_rappen, faellig_am)
+    select pr.id, z.bezeichnung, z.betrag_rappen, z.faellig_am
+      from public.zahlungsplan_vorschlag(wert, zahlung, spr, unterz, pr.baubeginn) z order by z.nr;
+  end if;
+
+  if coalesce((p ->> 'werkvertrag')::boolean, true) then
+    select * into wv from public.werkvertraege
+     where offerte_id = o.id and geloescht_am is null and status <> 'storniert' order by erstellt_am desc limit 1;
+    if wv.id is null then
+      insert into public.werkvertraege (nummer, offerte_id, projekt_id, kontakt_id, firma_id, sprache, betrag_rappen,
+                                        status, erstellt_datum, notiz, angaben)
+      values (case when exists (select 1 from public.werkvertraege where nummer = o.nummer)
+                   then o.nummer || '-' || (select count(*) + 1 from public.werkvertraege where nummer like o.nummer || '%')
+                   else o.nummer end,
+              o.id, pr.id, o.kontakt_id, firma, spr, wert, 'erstellt', current_date, kond,
+              coalesce(ang, '{}') || jsonb_build_object('zahlung', zahlung));
+    elsif wv.status in ('entwurf', 'erstellt', 'versendet') then
+      ang := coalesce(ang, intern.werkvertrag_angaben(wv.angaben)) || jsonb_build_object('zahlung', zahlung);
+      update public.werkvertraege
+         set projekt_id = pr.id, firma_id = firma, sprache = spr, betrag_rappen = wert, notiz = kond,
+             angaben = ang,
+             version = case when wv.status = 'versendet' or betrag_rappen is distinct from wert
+                              or sprache is distinct from spr or angaben is distinct from ang
+                            then version + 1 else version end,
+             status = 'erstellt', versendet_am = null, erstellt_datum = current_date
+       where id = wv.id;
+    end if;
+  end if;
+
+  perform intern.vermerke(o.kontakt_id, o.verkaufschance_id, pr.id,
+    format('Auftrag erstellt: %s · %s inkl. MWST', o.nummer, intern.chf_text(wert::bigint)),
+    jsonb_build_object('offerte_id', o.id, 'projekt_id', pr.id, 'kondition', kond, 'meilenstein', true));
+  return pr.id;
+end
+$function$
+
+;
+
+CREATE OR REPLACE FUNCTION public.rechnung_ausbuchen(p_id uuid, p_betrag bigint, p_art text, p_grund text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  r public.rechnungen;
+  v_offen bigint;
+begin
+  if not intern.hat_recht('finanzen') then raise exception using errcode = 'P0001', message = 'finanzen.kein_recht'; end if;
+  select * into r from public.rechnungen where id = p_id and geloescht_am is null for update;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if r.status not in ('gestellt', 'teilbezahlt') then raise exception using errcode = 'P0001', message = 'finanzen.nicht_gestellt'; end if;
+  if p_art not in ('rundung', 'skonto', 'kulanz', 'verlust') then
+    raise exception using errcode = 'P0001', message = 'finanzen.art_ungueltig';
+  end if;
+  if nullif(trim(p_grund), '') is null then raise exception using errcode = 'P0001', message = 'finanzen.grund_fehlt'; end if;
+  v_offen := r.total_rappen - r.bezahlt_rappen - r.ausgebucht_rappen;
+  if p_betrag is null or p_betrag <= 0 or p_betrag > v_offen then
+    raise exception using errcode = 'P0001', message = 'finanzen.betrag_ungueltig';
+  end if;
+  update public.rechnungen set ausgebucht_rappen = r.ausgebucht_rappen + p_betrag, ausgebucht_art = p_art,
+         ausgebucht_grund = trim(p_grund)
+   where id = p_id;
+  perform intern.rechnung_stand_setzen(p_id);
+  perform intern.rechnung_ereignis(p_id, 'ausgebucht',
+    'Ausgebucht ' || intern.chf_text((p_betrag)::bigint) || ' (' || p_art || '): ' || trim(p_grund));
+end
+$function$
+
+;
+
+CREATE OR REPLACE FUNCTION intern.mahnlauf_melden()
+ RETURNS integer
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  n int;
+  v_summe bigint;
+begin
+  select count(*), coalesce(sum(offen_rappen), 0) into n, v_summe from intern.mahnlauf_liste() where aktion = 'senden';
+  if n = 0 then return 0; end if;
+  perform intern.glocke(intern.mahnung_freigeber(), 'warnung',
+    'Mahnlauf: ' || n || ' Rechnungen zur Freigabe', 'Relances : ' || n || ' factures à valider',
+    'Offen zusammen ' || intern.chf_text((v_summe)::bigint) || '. Erst nach deiner Freigabe geht etwas hinaus.',
+    'Total ouvert ' || intern.chf_text((v_summe)::bigint) || '. Rien ne part sans ta validation.',
+    '/invoices?reiter=mahnlauf');
+  return n;
+end
+$function$
+
+;
+
+CREATE OR REPLACE FUNCTION intern.eingang_melden()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_text text := new.lieferant || coalesce(' ' || new.nummer, '') || ' · '
+                 || intern.chf_text(new.betrag_rappen)
+                 || coalesce(' · ' || (select p.nummer from public.projekte p where p.id = new.projekt_id), '');
+  v_ziel text := '/invoices?reiter=eingang&eingang=' || new.id;
+begin
+  if tg_op = 'UPDATE' and new.status is not distinct from old.status
+     and new.visum_pl_person_id is not distinct from old.visum_pl_person_id then
+    return null;
+  end if;
+  if new.status = 'visum_pl' and new.quelle = 'upload' then
+    perform intern.glocke(array(select x from unnest(intern.eingang_pruefer()) x where x is distinct from new.hochgeladen_von),
+                          'info', 'Rechnung freigeben', 'Facture à valider', v_text, v_text, v_ziel);
+  elsif new.status = 'visum_pl' then
+    perform intern.glocke(array[new.visum_pl_person_id], 'info', 'Rechnung visieren', 'Facture à viser',
+                          v_text, v_text, v_ziel);
+  elsif new.status = 'visum_gl' then
+    perform intern.glocke(array(select x from unnest(intern.visum_gl_personen()) x where x is distinct from new.visum_pl_von),
+                          'info', 'Zweitvisum Geschäftsleitung', 'Second visa direction', v_text, v_text, v_ziel);
+  elsif new.status = 'bereit' then
+    perform intern.glocke(intern.buchhaltung_personen(), 'ok', 'Zur Zahlung bereit', 'Prête au paiement',
+                          v_text, v_text, v_ziel);
+  elsif new.status = 'abgelehnt' and new.quelle = 'upload' then
+    perform intern.glocke(array[new.hochgeladen_von], 'warnung', 'Rechnung zurückgewiesen', 'Facture refusée',
+                          v_text || coalesce(' · ' || new.abgelehnt_grund, ''),
+                          v_text || coalesce(' · ' || new.abgelehnt_grund, ''), v_ziel);
+  end if;
+  return null;
+end
+$function$
+
+;
+
+CREATE OR REPLACE FUNCTION intern.eingang_an_abaninja()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_an text := nullif(trim(intern.fin_cfg() #>> '{eingang,abaninja_mail}'), '');
+  v_name text := intern.eingang_dateiname(new.datum, new.lieferant, new.nummer, new.grund);
+  v_id uuid;
+begin
+  if new.quelle <> 'upload' or new.status <> 'bereit' or old.status = 'bereit' or new.dokument_id is null
+     or new.abaninja_ausgang_id is not null or v_an is null then
+    return null;
+  end if;
+  insert into public.ausgangskorb (kanal, art, an, betreff, text, anhaenge, absender_person_id, sprache, bezug_tabelle,
+                                   bezug_id, schluessel, status, freigegeben_von, freigegeben_am)
+  values ('mail', 'abaninja_beleg', v_an, left(v_name, 200),
+          new.lieferant || coalesce(' ' || new.nummer, '') || ' · ' || intern.chf_text((new.betrag_rappen)::bigint),
+          jsonb_build_array(jsonb_build_object('dokument_id', new.dokument_id, 'name', v_name)),
+          coalesce(new.visum_pl_von, new.hochgeladen_von), 'de', 'eingangsrechnungen', new.id,
+          'eingang_abaninja:' || new.id, 'freigegeben', new.visum_pl_von, now())
+  on conflict do nothing
+  returning id into v_id;
+  if v_id is not null then
+    update public.eingangsrechnungen set abaninja_ausgang_id = v_id where id = new.id;
+  end if;
+  return null;
+end
+$function$
+
+;
+
+CREATE OR REPLACE FUNCTION intern.automation_kontext(p_tabelle text, p_id uuid, p_daten jsonb DEFAULT '{}'::jsonb)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v_heute date := (now() at time zone 'Europe/Zurich')::date;
+  k jsonb := '{}';
+  z jsonb;
+  b jsonb := '{}';
+  kontakt uuid;
+  zustaendig uuid;
+  standort uuid;
+  sprache text;
+  titel text;
+  ph jsonb;
+  v public.verkaufschancen;
+  o public.offerten;
+  p public.projekte;
+  r public.rechnungen;
+  w public.wartungsvertraege;
+  sf public.service_faelle;
+  ra public.rapporte;
+  be public.bestellungen;
+  li public.lieferanten;
+  ob public.objekte;
+  termin timestamp;
+begin
+  if p_tabelle = 'verkaufschancen' then
+    select * into v from public.verkaufschancen where id = p_id;
+    select * into ob from public.objekte where id = v.objekt_id;
+    kontakt := v.kontakt_id; zustaendig := v.tour_person_id; standort := v.standort_id;
+    titel := concat_ws(' · ', v.nummer, (select coalesce(nullif(concat_ws(' ', vorname, nachname), ''), firma)
+                                           from public.kontakte where id = v.kontakt_id));
+    termin := v.termin_am at time zone 'Europe/Zurich';
+    b := jsonb_build_object('lead', jsonb_build_object(
+      'nummer', v.nummer, 'quelle', v.quelle, 'stufe', v.stufe, 'stand', intern.stand_verkaufschance(v),
+      'eingang_am', v.eingang_am, 'termin_am', termin::date, 'termin_vorbei', v.termin_am < now(),
+      'interesse', to_jsonb(v.interesse), 'plz', ob.plz, 'ort', ob.ort, 'kanton', ob.kanton,
+      'hat_offerte', exists (select 1 from public.offerten x where x.verkaufschance_id = v.id and x.geloescht_am is null),
+      'geloescht', v.geloescht_am is not null));
+  elsif p_tabelle = 'offerten' then
+    select * into o from public.offerten where id = p_id;
+    kontakt := o.kontakt_id; zustaendig := o.verantwortlich_id; standort := o.standort_id;
+    titel := concat_ws(' · ', o.nummer, o.titel);
+    b := jsonb_build_object('offerte', jsonb_build_object(
+      'nummer', o.nummer, 'status', o.status, 'entscheid', o.entscheid, 'angebot_am', o.angebot_am,
+      'tage_seit_angebot', v_heute - o.angebot_am, 'betrag_chf', round(o.betrag_rappen / 100.0, 2),
+      'leistung_kwp', o.leistung_kwp, 'stand', intern.stand_offerte(o, false), 'nachfassen_am', o.nachfassen_am,
+      'geloescht', o.geloescht_am is not null));
+  elsif p_tabelle = 'projekte' then
+    select * into p from public.projekte where id = p_id;
+    kontakt := p.kontakt_id; zustaendig := p.verantwortlich_id; standort := p.standort_id;
+    titel := concat_ws(' · ', p.nummer, p.titel);
+    b := jsonb_build_object('projekt', jsonb_build_object(
+      'nummer', p.nummer, 'titel', p.titel, 'status', p.status, 'bau_status', p.bau_status, 'baubeginn', p.baubeginn,
+      'vertragswert_chf', round(p.vertragswert_rappen / 100.0, 2),
+      'hat_zahlungsplan', exists (select 1 from public.zahlungsplan x where x.projekt_id = p.id and x.geloescht_am is null),
+      'schritte', coalesce((select jsonb_object_agg(f.schluessel, f.stand) from public.projekt_fahrplan f
+                             where f.projekt_id = p.id), '{}'),
+      'schritt_stand', (select f.stand from public.projekt_fahrplan f
+                         where f.projekt_id = p.id and f.schluessel = p_daten ->> 'schritt'),
+      'geloescht', p.geloescht_am is not null));
+  elsif p_tabelle = 'rechnungen' then
+    select * into r from public.rechnungen where id = p_id;
+    kontakt := r.kontakt_id;
+    select verantwortlich_id, standort_id into zustaendig, standort from public.projekte where id = r.projekt_id;
+    titel := concat_ws(' · ', coalesce(r.nummer, 'Entwurf'), r.titel);
+    b := jsonb_build_object('rechnung', jsonb_build_object(
+      'nummer', r.nummer, 'art', r.art, 'status', r.status, 'total_chf', round(r.total_rappen / 100.0, 2),
+      'offen_chf', round((r.total_rappen - coalesce(r.bezahlt_rappen, 0)) / 100.0, 2), 'faellig_am', r.faellig_am,
+      'tage_ueberfaellig', greatest(v_heute - r.faellig_am, 0), 'mahnstufe', r.mahnstufe, 'mahnfrist', r.mahnfrist,
+      'geloescht', r.geloescht_am is not null));
+  elsif p_tabelle = 'wartungsvertraege' then
+    select * into w from public.wartungsvertraege where id = p_id;
+    kontakt := w.kontakt_id;
+    select standort_id into standort from public.projekte where id = w.projekt_id;
+    titel := concat_ws(' · ', w.nummer, 'Wartung');
+    b := jsonb_build_object('wartung', jsonb_build_object(
+      'nummer', w.nummer, 'status', w.status, 'naechste_wartung', w.naechste_wartung,
+      'tage_bis', w.naechste_wartung - v_heute, 'letzte_wartung', w.letzte_wartung,
+      'geloescht', w.geloescht_am is not null));
+  elsif p_tabelle = 'service_faelle' then
+    select * into sf from public.service_faelle where id = p_id;
+    kontakt := sf.kontakt_id; zustaendig := sf.person_id;
+    select pp.standort_id into standort from public.projekte pp where pp.id = sf.projekt_id;
+    titel := concat_ws(' · ', sf.nummer, sf.titel);
+    b := jsonb_build_object('service', jsonb_build_object(
+      'nummer', sf.nummer, 'titel', sf.titel, 'kategorie', sf.kategorie, 'prioritaet', sf.prioritaet,
+      'status', sf.status, 'garantie', coalesce(sf.garantie, false), 'erledigt_am', sf.erledigt_am,
+      'geloescht', sf.geloescht_am is not null));
+  elsif p_tabelle = 'rapporte' then
+    select * into ra from public.rapporte where id = p_id;
+    select coalesce(f.kontakt_id, pp.kontakt_id, wv.kontakt_id), coalesce(f.person_id, ra.person_id), pp.standort_id
+      into kontakt, zustaendig, standort
+      from (select 1) x
+      left join public.service_faelle f on f.id = ra.service_fall_id
+      left join public.projekte pp on pp.id = coalesce(ra.projekt_id, f.projekt_id)
+      left join public.wartungsvertraege wv on wv.id = ra.wartungsvertrag_id;
+    titel := concat_ws(' · ', nullif(ra.nummer, ''), 'Rapport');
+    b := jsonb_build_object('rapport', jsonb_build_object(
+      'nummer', ra.nummer, 'art', ra.art, 'verrechnung', ra.verrechnung, 'datum', ra.datum,
+      'abgeschlossen', ra.abgeschlossen_am is not null, 'geloescht', ra.geloescht_am is not null));
+  elsif p_tabelle = 'bestellungen' then
+    select * into be from public.bestellungen where id = p_id;
+    select * into li from public.lieferanten where id = be.lieferant_id;
+    kontakt := li.kontakt_id; zustaendig := be.freigegeben_von;
+    select pp.standort_id into standort from public.projekte pp where pp.id = be.projekt_id;
+    titel := concat_ws(' · ', be.nummer, li.name);
+    b := jsonb_build_object('bestellung', jsonb_build_object(
+      'nummer', be.nummer, 'status', be.status, 'lieferant', li.name, 'bestellt_am', be.bestellt_am,
+      'liefertermin', be.liefertermin, 'tage_seit_bestellt', v_heute - be.bestellt_am,
+      'tage_ueberfaellig', greatest(v_heute - be.liefertermin, 0), 'geloescht', be.geloescht_am is not null));
+  elsif p_tabelle = 'kontakte' then
+    kontakt := p_id;
+  end if;
+
+  if kontakt is not null then
+    k := coalesce(intern.automation_kontakt(kontakt), '{}');
+    if titel is null then titel := k ->> 'name'; end if;
+  end if;
+  if p_tabelle = 'bestellungen' then
+    k := k || jsonb_strip_nulls(jsonb_build_object('email', nullif(trim(li.email_bestellung), ''), 'sprache', li.sprache,
+                                                   'name', coalesce(k ->> 'name', li.name), 'firma', coalesce(k ->> 'firma', li.name)));
+    if titel is null then titel := li.name; end if;
+  end if;
+  sprache := coalesce(k ->> 'sprache', 'de');
+  z := intern.automation_person(zustaendig);
+
+  ph := jsonb_build_object(
+    'Anrede', intern.anrede_text(k ->> 'vorname', k ->> 'nachname', sprache),
+    'Vorname', coalesce(k ->> 'vorname', ''), 'Nachname', coalesce(k ->> 'nachname', ''),
+    'Name', coalesce(k ->> 'name', ''), 'Firma', coalesce(k ->> 'firma', ''), 'Ort', coalesce(k ->> 'ort', ''),
+    'Kundennummer', coalesce(k ->> 'kundennummer', ''),
+    'Absender', coalesce(z ->> 'name', ''),
+    'Standort', coalesce((select s.name from public.standorte s where s.id = standort), ''),
+    'Datum', intern.datum_text(v_heute),
+    'Termin', coalesce(case when termin is not null then intern.datum_text(termin::date)
+                         || case when sprache = 'fr' then ' à ' || to_char(termin, 'HH24"h"MI')
+                                 else ' um ' || to_char(termin, 'HH24:MI') || ' Uhr' end end, ''),
+    'Offerte', coalesce(o.nummer, ''),
+    'Projekt', coalesce(p.nummer, (select pp.nummer from public.projekte pp
+                                    where pp.id = coalesce(sf.projekt_id, ra.projekt_id, be.projekt_id)), ''),
+    'Fall', coalesce(sf.nummer, ''),
+    'Falltitel', coalesce(sf.titel, ''),
+    'Rapport', coalesce(nullif(ra.nummer, ''), ''),
+    'Bestellung', coalesce(be.nummer, ''),
+    'Liefertermin', coalesce(intern.datum_text(be.liefertermin), ''),
+    'Rechnung', coalesce(r.nummer, ''),
+    -- Offener Betrag; ist nichts mehr offen (z. B. «Rechnung bezahlt»), der Rechnungsbetrag statt CHF 0.00.
+    'Betrag', coalesce(intern.chf_text(case when r.total_rappen - coalesce(r.bezahlt_rappen, 0) > 0
+                                            then r.total_rappen - coalesce(r.bezahlt_rappen, 0) else r.total_rappen end),
+                       intern.chf_text(o.betrag_rappen), ''),
+    'Fällig', coalesce(intern.datum_text(r.faellig_am), ''),
+    'Wartung', coalesce(intern.datum_text(w.naechste_wartung), ''),
+    'Mahnung', case when r.id is null then ''
+                    when sprache = 'fr' then case r.mahnstufe when 0 then 'Rappel de paiement' when 1 then '2e rappel'
+                                                              else 'Dernier rappel' end
+                    else case r.mahnstufe when 0 then 'Zahlungserinnerung' when 1 then '2. Mahnung'
+                                          else 'Letzte Mahnung' end end,
+    'Bewertungslink', coalesce(intern.bewertung_link(sprache), ''),
+    'Meilenstein', coalesce(intern.zweisprachig(jsonb_build_object('de', p_daten ->> 'schritt_de',
+                                                                   'fr', p_daten ->> 'schritt_fr'), sprache), ''));
+
+  return b || jsonb_build_object(
+    'tabelle', p_tabelle, 'id', p_id, 'titel', titel, 'ziel', intern.automation_ziel(p_tabelle, p_id),
+    'kontakt', k, 'zustaendig', coalesce(z, '{}'), 'sprache', sprache,
+    'standort', coalesce((select jsonb_build_object('id', s.id, 'kuerzel', s.kuerzel, 'name', s.name)
+                            from public.standorte s where s.id = standort), '{}'),
+    'ereignis', coalesce(p_daten, '{}'), 'heute', v_heute, 'platzhalter', ph);
+end
+$function$
+
+;
+
+-- 8. Service-Einsatz ---------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.service_einsatz(p_id uuid, p_termin timestamp with time zone, p_dauer integer, p_person uuid, p_team uuid[])
+ RETURNS void
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  v_team uuid[] := coalesce((select array_agg(distinct x) from unnest(p_team) x where x is distinct from p_person), '{}');
+  v_namen text;
+begin
+  -- Ein Einsatz vor dem Eingang des Falls ist ein Tippfehler (Prüfung 1.1.2027: 01.01.2020 wurde angenommen).
+  -- Übernommene Fälle (alt_id) sind früher eingegangen als erfasst: dort gilt die Sperre nicht.
+  if p_termin is not null and (p_termin at time zone 'Europe/Zurich')::date
+       < (select (f.erstellt_am at time zone 'Europe/Zurich')::date from public.service_faelle f
+           where f.id = p_id and f.alt_id is null) then
+    raise exception using errcode = 'P0001', message = 'service.termin_vor_eingang';
+  end if;
+  -- Namen statt technischer Schlüssel (kuerzel) im Verlauf.
+  select string_agg(pe.name, ', ' order by pe.name) into v_namen
+    from public.personen pe where pe.id = any (array_prepend(p_person, v_team));
+  update public.service_faelle
+     set termin_am = p_termin,
+         dauer_minuten = case when p_termin is null then null else p_dauer end,
+         person_id = p_person,
+         team = case when p_termin is null then '{}' else v_team end,
+         status = case when p_termin is not null and status in ('neu', 'bearbeitung', 'kunde') then 'termin'
+                       when p_termin is null and status = 'termin' then 'bearbeitung'
+                       else status end,
+         verlauf = verlauf || jsonb_build_array(jsonb_build_object(
+           'am', now(), 'person_id', intern.meine_person_id(), 'art', 'system',
+           'text', case when p_termin is null then 'Einsatz entfernt'
+                        else 'Einsatz ' || to_char(p_termin at time zone 'Europe/Zurich', 'DD.MM.YYYY HH24:MI')
+                             || coalesce(' · ' || v_namen, '') end))
+   where id = p_id and geloescht_am is null;
+  if not found then raise exception using errcode = 'P0001', message = 'service.nicht_gefunden'; end if;
+end
+$function$
+
+;
+
+-- 9. Anzahlungsrechnung zum Werkvertrag nur mit Zahlangaben der Firma ---------------------------------------
+CREATE OR REPLACE FUNCTION public.werkvertrag_anzahlungsrechnung(p_werkvertrag uuid)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare
+  w public.werkvertraege;
+  z public.zahlungsplan;
+  r public.rechnungen;
+  v_id uuid;
+begin
+  if not intern.hat_recht('finanzen') then raise exception using errcode = 'P0001', message = 'finanzen.kein_recht'; end if;
+  select * into w from public.werkvertraege where id = p_werkvertrag and geloescht_am is null;
+  if not found then raise exception using errcode = 'P0002', message = 'stand.unbekannt'; end if;
+  if w.status = 'storniert' then raise exception using errcode = 'P0001', message = 'werkvertrag.storniert'; end if;
+  select * into z from public.zahlungsplan
+   where projekt_id = w.projekt_id and geloescht_am is null
+   -- Erste Tranche wie in rechnung_entwurf (Art nach der Reihenfolge), sonst hiesse die Anzahlung «Teilrechnung».
+   order by reihenfolge nulls last, faellig_am nulls last, erstellt_am, id limit 1;
+  if not found then raise exception using errcode = 'P0001', message = 'werkvertrag.kein_zahlungsplan'; end if;
+  select * into r from public.rechnungen
+   where zahlungsplan_id = z.id and geloescht_am is null and status <> 'storniert' order by erstellt_am desc limit 1;
+  if r.id is null then
+    if z.rechnung_nr is not null or z.abaninja_id is not null or z.bezahlt_am is not null then
+      raise exception using errcode = 'P0001', message = 'werkvertrag.anzahlung_verrechnet';
+    end if;
+    v_id := public.rechnung_entwurf(jsonb_build_object('zahlungsplan_id', z.id, 'sprache', w.sprache));
+    select * into r from public.rechnungen where id = v_id;
+  end if;
+  -- Die Rechnung geht als eigenes PDF an den Kunden: ohne IBAN kein QR-Zahlteil, ohne MWST-Nummer keine gültige
+  -- MWST-Rechnung. Dann lieber nicht stellen und über AbaNinja verrechnen (Prüfung 1.1.2027).
+  if r.status = 'entwurf' and exists (select 1 from public.firmen f where f.id = r.firma_id
+                                         and (nullif(trim(coalesce(f.iban, '')), '') is null
+                                              or (r.mwst_rappen <> 0 and nullif(trim(coalesce(f.mwst_nr, '')), '') is null))) then
+    raise exception using errcode = 'P0001', message = 'werkvertrag.zahlangaben_fehlen';
+  end if;
+  if r.status = 'entwurf' then perform public.rechnung_stellen(r.id); end if;
+  return r.id;
+end
+$function$
+
+;
+
+select intern.mandatslogik_einrichten();

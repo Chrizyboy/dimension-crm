@@ -150,7 +150,7 @@ select ok(public.baustelle_auswertung(current_date - 30, current_date + 1) -> 'f
 -- IBN: Seriennummern in die Anlage
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000ba5a1", "role": "authenticated"}', true);
 select public.rapport_speichern('{"id": "00000000-0000-0000-0000-0000000ba513", "art": "ibn", "projekt_id": "00000000-0000-0000-0000-0000000ba5f1",
-  "arbeiten": "IBN mit Elektriker"}');
+  "arbeiten": "IBN mit Elektriker", "pruefpunkte": {"sichtpruefung": true}}');
 select is((select count(*)::int from public.benachrichtigungen where person_id = '00000000-0000-0000-0000-0000000ba5b1'
             and titel_de like 'Rückfrage%'), 1, 'Rückfrage geht an den Monteur');
 select public.rapport_abschliessen('00000000-0000-0000-0000-0000000ba513', '{"ohne_unterschrift": "Kunde nicht da"}');
