@@ -41,7 +41,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge bis 6
 1. In der Liste die Zeile anklicken (Akte), Kontakt hinzufügen, Entwurf prüfen.
 2. Reiter **Bewilligen**: Andy gibt den Entwurf frei.
 3. Reiter **Senden**: Chris sendet über den [Ausgangskorb](kapitel:outbox). Es entsteht ein Lead «Angeschrieben» bei Andy mit Wiedervorlage nach 5 Arbeitstagen. Pro Dossier gibt es nur einen Lead; wer zusätzlich angeschrieben wird (zum Beispiel Architekt und Bauherr), hängt am selben Lead.
-4. Baugesuche von Firmen (Halle, Gewerbe, Industrie) laufen über [Grossprojekte](kapitel:contracting): Hier steht dann «Firma: läuft über Grossprojekte», ohne Anschreiben.
+4. Baugesuche von Firmen (Halle, Gewerbe, Industrie) laufen über [Grossprojekte](kapitel:contracting): Hier steht dann «Firma: läuft über Grossprojekte», ohne Anschreiben. Nimmt Grossprojekte es später nicht (z. B. Dach zu klein), kommt das Dossier zurück in die Akquise.
 
 ### Nachweise und Referenzen
 
@@ -68,7 +68,7 @@ Der Monitor findet öffentliche Ausschreibungen, Baugesuche und Zuschläge bis 6
 - 30 Tage vor Ablauf eines Nachweises entsteht eine Aufgabe «Nachweis erneuern», für fehlende «Nachweis fehlt». Es zählen nur die Nachweise der Halora Energie AG.
 - Frist-Erinnerungen («Eingabe in 7 Tagen») bekommt die verantwortliche Person; nach Eingabe, Zuschlag, Absage oder «nicht teilnehmen» sind sie erledigt.
 - Dringende Entscheide gehen an Andy; seine Vertretung bekommt sie erst, wenn er abwesend ist.
-- Elektro-Gesamtlose kommen immer zu **Beobachten**, auch wenn PV darin ist.
+- Elektro-Gesamtlose (Titel nennt «Gesamtlos», «BKP 23» oder «lot électricité») kommen immer zu **Beobachten**, auch wenn PV darin ist. Eine PV-Ausschreibung, die nur die Elektroinstallation erwähnt, bleibt ein Angebot.
 - Jede Meldung prüft auch der Monitor für [Grossprojekte](kapitel:contracting).
 
 ## Regeln {#regeln}

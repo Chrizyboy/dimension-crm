@@ -66,7 +66,7 @@ export function fristenplan(
 /** Offene Dossiers, deren Frist schon vorbei ist (älteste zuerst): gehören oben in die Agenda. */
 export function ueberfaellig(dossiers: Dossier[], heute = new Date().toISOString().slice(0, 10)): Dossier[] {
   return dossiers
-    .filter((d) => d.spur === 'angebot' && OFFEN_ANGEBOT.has(d.status))
+    .filter((d) => d.spur === 'angebot' && (d.status === 'teilnahme' || d.status === 'kalkulation'))
     .filter((d) => {
       const f = d.frist_eingabe ?? d.frist
       return !!f && f.slice(0, 10) < heute

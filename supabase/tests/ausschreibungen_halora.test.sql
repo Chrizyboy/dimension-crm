@@ -4,7 +4,7 @@
 -- beobachten, Sperre endet mit «nicht teilnehmen».
 -- Ausführen: npm run db:test
 begin;
-select plan(19);
+select plan(24);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000a50a1', 'ash-andy@test.local'),
@@ -28,10 +28,15 @@ select is((select mandant from public.ausschreibungen where id = (select id from
   'Monitor-Treffer ohne Login landet im Mandat Halora');
 
 insert into t select 'g', (public.ausschreibung_einlesen('{"quelle": "simap", "quell_id": "ash-2", "art": "ausschreibung",
-  "titel": "Elektroinstallationen Neubau Schulhaus inkl. Photovoltaik", "plz": "5630", "vergabestelle": "Gemeinde Halodorf",
+  "titel": "Gesamtlos Elektroinstallationen (BKP 23) Neubau Schulhaus inkl. Photovoltaik", "plz": "5630", "vergabestelle": "Gemeinde Halodorf",
   "frist_eingabe": "2099-03-20T12:00:00+01", "quell_url": "https://www.simap.ch/ash2"}') ->> 'id')::uuid;
 select is((select spur from public.ausschreibungen where id = (select id from t where name = 'g')), 'beobachten',
   'Elektro-Gesamtlos mit PV wird beobachtet');
+insert into t select 'p', (public.ausschreibung_einlesen('{"quelle": "simap", "quell_id": "ash-4", "art": "ausschreibung",
+  "titel": "Photovoltaikanlage Turnhalle inkl. Elektroinstallation", "plz": "5630", "vergabestelle": "Gemeinde Halodorf",
+  "frist_eingabe": "2099-03-22T12:00:00+01", "quell_url": "https://www.simap.ch/ash4"}') ->> 'id')::uuid;
+select is((select spur from public.ausschreibungen where id = (select id from t where name = 'p')), 'angebot',
+  'PV-Ausschreibung mit Elektroinstallation bleibt ein Angebot');
 
 insert into t select 'f', (public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "ash-3", "art": "baugesuch",
   "titel": "Neubau Produktionshalle mit Photovoltaikanlage 300 kWp", "plz": "5630", "gemeinde": "Muri AG", "bauherr": "Halo Metall AG",
@@ -75,6 +80,10 @@ select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-000000
 set local role authenticated;
 select throws_ok(format($$ select public.ausschreibung_entscheiden(%L, 'zuschlag', '{"ohne_protokoll": "test"}') $$,
   (select id from t where name = 'a')), '42501', 'ausschreibung.kein_recht', 'Zuschlag nur durch Berechtigte');
+select throws_ok(format($$ update public.ausschreibungen set verantwortlich_id = '00000000-0000-0000-0000-0000000a50b2' where id = %L $$,
+  (select id from t where name = 'a')), '42501', 'ausschreibung.kein_recht', 'Verantwortung nicht selbst übernehmen');
+select throws_ok(format($$ update public.ausschreibungen set status = 'absage' where id = %L $$,
+  (select id from t where name = 'a')), '42501', 'ausschreibung.kein_recht', 'Absage auch direkt nur durch Berechtigte');
 reset role;
 select set_config('request.jwt.claims', '', true);
 
@@ -93,6 +102,26 @@ select ok(not exists (select 1 from public.aufgaben where titel like 'Nachweis%(
             and person_id = '00000000-0000-0000-0000-0000000a50b1'), 'keine Nachweis-Aufgaben für Dimension');
 select ok(exists (select 1 from public.aufgaben where titel like 'Nachweis fehlt:%(Halora Energie AG)' and erledigt_am is null
             and person_id = '00000000-0000-0000-0000-0000000a50b1'), 'fehlende Nachweise heissen «fehlt»');
+
+-- Neuer Nachweis erledigt «Nachweis fehlt»
+select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000a50a1", "role": "authenticated"}', true);
+set local role authenticated;
+select public.firmen_nachweis_speichern(jsonb_build_object('firma_id', (select id from public.firmen where name = 'Halora Energie AG'),
+  'art', intern.as_cfg() -> 'nachweise' -> 0 ->> 'art'));
+reset role;
+select set_config('request.jwt.claims', '', true);
+select ok(not exists (select 1 from public.aufgaben where titel = 'Nachweis fehlt: ' || (intern.as_cfg() -> 'nachweise' -> 0 ->> 'de')
+            || ' (Halora Energie AG)' and erledigt_am is null), 'neuer Nachweis erledigt «Nachweis fehlt»');
+
+-- Absage an eine andere Firma bleibt, auch wenn die Meldung nochmals kommt
+update public.ausschreibungen set status = 'eingereicht', angebot_rappen = 100 where id = (select id from t where name = 'p');
+select public.ausschreibung_einlesen('{"quelle": "simap", "quell_id": "ash-4", "art": "zuschlag", "titel": "Photovoltaikanlage Turnhalle",
+  "plz": "5630", "kontakte": [{"firma": "Andere Solar GmbH", "rolle": "gewinner"}], "quell_url": "https://www.simap.ch/ash4"}');
+update public.ausschreibungen set art = 'ausschreibung' where id = (select id from t where name = 'p');
+select public.ausschreibung_einlesen('{"quelle": "simap", "quell_id": "ash-4", "art": "zuschlag", "titel": "Photovoltaikanlage Turnhalle",
+  "plz": "5630", "kontakte": [{"firma": "Andere Solar GmbH", "rolle": "gewinner"}], "quell_url": "https://www.simap.ch/ash4"}');
+select is((select spur || ' / ' || status from public.ausschreibungen where id = (select id from t where name = 'p')),
+  'angebot / absage', 'Absage bleibt beim zweiten Lesen');
 
 select * from finish();
 rollback;

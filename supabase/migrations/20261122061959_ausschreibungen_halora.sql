@@ -13,10 +13,12 @@ update public.einstellungen
      || jsonb_build_object('mandant', coalesce(wert ->> 'mandant', 'halora'))
      -- Gebiet nur um Muri (Chris 01.01.2027): ohne Westschweiz.
      || jsonb_build_object('standorte', '["muri"]'::jsonb,
-          'kantone', coalesce((select jsonb_agg(k) from jsonb_array_elements_text(wert -> 'kantone') k
-                                where k not in ('FR', 'VD', 'NE', 'VS', 'JU', 'GE')), '[]'),
-          'amtsblatt_rubriken', coalesce((select jsonb_agg(r) from jsonb_array_elements_text(wert -> 'amtsblatt_rubriken') r
-                                           where r not in ('BP-VS', 'BP-FR', 'BP-VD', 'BP-NE')), '[]'))
+          -- Fehlt eine Liste, bleibt sie leer (null = kein Filter), statt alles auszuschliessen.
+          'kantone', case when wert ? 'kantone' then coalesce((select jsonb_agg(k) from jsonb_array_elements_text(wert -> 'kantone') k
+                                where k not in ('FR', 'VD', 'NE', 'VS', 'JU', 'GE')), '[]') end,
+          'amtsblatt_rubriken', case when wert ? 'amtsblatt_rubriken' then coalesce((select jsonb_agg(r)
+                                  from jsonb_array_elements_text(wert -> 'amtsblatt_rubriken') r
+                                 where r not in ('BP-VS', 'BP-FR', 'BP-VD', 'BP-NE')), '[]') end)
      || jsonb_build_object('mandate', coalesce(wert -> 'mandate', '{}') || jsonb_build_object('halora',
           coalesce(wert #> '{mandate,halora}', jsonb_build_object(
             'signatur', jsonb_build_object(
@@ -65,7 +67,11 @@ CREATE OR REPLACE FUNCTION intern.as_firma(a ausschreibungen)
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select coalesce((select f.id from public.firmen f where f.mandant = a.mandant and f.geloescht_am is null order by f.erstellt_am limit 1),
+  -- Firma des Standorts, wenn sie zum Mandat gehört (Dimension hat zwei Firmen), sonst die erste Firma des Mandats.
+  select coalesce((select f.id from public.standorte s join public.firmen f on f.id = s.firma_id
+                    where s.id = a.standort_id and f.mandant = a.mandant and f.geloescht_am is null),
+                  (select f.id from public.firmen f where f.mandant = a.mandant and f.geloescht_am is null
+                    order by f.erstellt_am, f.id limit 1),
                   (select s.firma_id from public.standorte s where s.id = a.standort_id),
                   (select s.firma_id from public.standorte s where s.kuerzel = 'muri'),
                   (select id from public.firmen order by erstellt_am limit 1))
@@ -82,6 +88,8 @@ declare
   k jsonb;
   wir boolean := false;
 begin
+  -- Schon entschieden (simap liest dieselbe Meldung mehrmals): nichts mehr ändern.
+  if a.spur = 'angebot' and a.status in ('zuschlag', 'absage') then return; end if;
   for k in select * from jsonb_array_elements(coalesce(p -> 'kontakte', '[]')) loop
     perform intern.as_kontakt_anlegen(a.id, k, p ->> 'quell_url');
     wir := wir or lower(coalesce(k ->> 'name', '') || ' ' || coalesce(k ->> 'firma', '')) like any (array['%dimension solaire%', '%halora%'] ||
@@ -90,7 +98,10 @@ begin
   update public.kontaktsperren set aufgehoben_am = now() where ausschreibung_id = a.id and aufgehoben_am is null;
   if a.spur = 'angebot' and a.status in ('teilnahme', 'kalkulation', 'eingereicht') and wir then
     -- AUS-03: Zuschlag an uns nie still buchen; er läuft mit Öffnungsprotokoll über «Zuschlag erfassen» (legt das Projekt an).
-    perform intern.as_vermerk(a.id, 'Zuschlag an uns publiziert: bitte Zuschlag erfassen');
+    if not exists (select 1 from public.aufgaben x where x.bezug_tabelle = 'ausschreibungen' and x.bezug_id = a.id
+                     and x.titel = 'Zuschlag erfassen: ' || a.nummer and x.geloescht_am is null) then
+      perform intern.as_vermerk(a.id, 'Zuschlag an uns publiziert: bitte Zuschlag erfassen');
+    end if;
     perform intern.aufgabe_einmal(coalesce(a.verantwortlich_id, (intern.as_personen('bewilligen'))[1]),
       'Zuschlag erfassen: ' || a.nummer, current_date, 'ausschreibungen', a.id, a.titel);
   elsif a.spur = 'angebot' and a.status in ('teilnahme', 'kalkulation', 'eingereicht') then
@@ -246,7 +257,8 @@ AS $function$
     'fristen', (select count(*) from public.ausschreibungen where geloescht_am is null
                   and status in ('pruefen', 'teilnahme', 'kalkulation') and frist between current_date and current_date + 7),
     'fristen_ueberfaellig', (select count(*) from public.ausschreibungen where geloescht_am is null and haupt_id is null
-                  and status in ('pruefen', 'teilnahme', 'kalkulation') and frist < current_date),
+                  and spur = 'angebot' and status in ('teilnahme', 'kalkulation')
+                  and coalesce((frist_eingabe at time zone 'Europe/Zurich')::date, frist) < current_date),
     'eingereicht_rappen', (select coalesce(sum(angebot_rappen), 0) from public.ausschreibungen
                              where status = 'eingereicht' and geloescht_am is null),
     'quellen_still', (select count(*) from (select quelle from public.quellen_laeufe where geloescht_am is null group by quelle
@@ -286,9 +298,13 @@ begin
             where zeit is not null loop
     -- AUS-12: eine Person, die verantwortliche des Dossiers (sonst wer bewilligt).
     wer := case when a.verantwortlich_id is not null then array[a.verantwortlich_id] else intern.as_personen('bewilligen') end;
+    -- Wechselt die verantwortliche Person, gehen Einträge und Erinnerungen der bisherigen weg.
+    update public.kalender_eintraege set geloescht_am = now()
+     where quelle = 'crm' and extern_id = 'as:' || a.id || ':' || f.art and geloescht_am is null;
+    update public.aufgaben set erledigt_am = now()
+     where bezug_tabelle = 'ausschreibungen' and bezug_id = a.id and erledigt_am is null and geloescht_am is null
+       and titel ~ ('^' || f.de || ' in \d+ Tagen: ') and not (person_id = any (wer));
     foreach p in array wer loop
-      update public.kalender_eintraege set geloescht_am = now()
-       where person_id = p and quelle = 'crm' and extern_id = 'as:' || a.id || ':' || f.art and geloescht_am is null;
       insert into public.kalender_eintraege (person_id, beginn, ende, ganztags, betreff, ort, plz, anzeige_als, quelle, extern_id)
       values (p, (f.zeit at time zone 'Europe/Zurich')::date::timestamp at time zone 'Europe/Zurich',
               ((f.zeit at time zone 'Europe/Zurich')::date + 1)::timestamp at time zone 'Europe/Zurich', true,
@@ -499,7 +515,10 @@ begin
     return jsonb_build_object('aktion', 'uebersprungen', 'grund', 'nicht_relevant');
   end if;
   if v_art = 'ausschreibung' and b.planer then v_art := 'planermandat';
-  elsif v_art = 'ausschreibung' and b.elektro then v_art := 'elektro_gesamtlos'; -- Gesamtlos auch mit PV: beobachten (Chris)
+  -- Elektro ohne PV ist ein Gesamtlos; mit PV nur, wenn es ausdrücklich ein Gesamtlos ist (Chris: dann beobachten).
+  elsif v_art = 'ausschreibung' and b.elektro
+        and (not b.pv or concat_ws(' ', p ->> 'titel', p ->> 'beschreibung') ~* '(gesamtlos|[bc][kf][pc]\s*23([^0-9]|$)|lot\s+(unique\s+)?[ée]lectricit)') then
+    v_art := 'elektro_gesamtlos';
   end if;
   if v_kanton is null and v_plz is not null then
     select kanton into v_kanton from public.plz_verzeichnis where plz = v_plz;
@@ -630,19 +649,16 @@ begin
     end;
   end loop;
 
-  -- Erinnern: Entwürfe und Prüf-Fälle, die zu lange warten. Nach 2 Arbeitstagen Andy, nach 3 auch die Vertretung;
-  -- läuft eine Frist in weniger als 7 Tagen ab, gleich beide.
+  -- Erinnern: Entwürfe und Prüf-Fälle, die zu lange warten (nach 2 Arbeitstagen oder bei naher Frist).
   for a in select x.* from public.ausschreibungen x
             where x.geloescht_am is null and x.haupt_id is null
               and (x.status = 'pruefen' or (x.status in ('entwurf', 'nachfassen')
                    and exists (select 1 from public.anschreiben y where y.ausschreibung_id = x.id and y.status = 'entwurf'))) loop
-    for p in select unnest(intern.as_personen('bewilligen'))
+    -- Vertretung nur, wenn alle Bewilligenden heute abwesend sind (oder keine erfasst ist); sonst nur sie (Chris 01.01.2027).
+    for p in select unnest(case when exists (select 1 from unnest(intern.as_personen('bewilligen')) b where not intern.abwesend(b))
+                                then intern.as_personen('bewilligen') else intern.as_personen('bewilligen_vertretung') end)
               where intern.arbeitstage_plus(a.geaendert_am::date, coalesce((c ->> 'bewilligen_erinnern_arbeitstage')::int, 2)) <= current_date
-                 or (a.frist is not null and a.frist - current_date < coalesce((c ->> 'frist_beide_tage')::int, 7))
-              union
-             select unnest(intern.as_personen('bewilligen_vertretung'))
-              -- Vertretung erst, wenn alle Bewilligenden heute abwesend sind (Chris: eine Person).
-              where not exists (select 1 from unnest(intern.as_personen('bewilligen')) b where not intern.abwesend(b)) loop
+                 or (a.frist is not null and a.frist - current_date < coalesce((c ->> 'frist_beide_tage')::int, 7)) loop
       if intern.aufgabe_einmal(p, case when a.status = 'pruefen' then 'Entscheiden: ' else 'Bewilligen: ' end || a.nummer,
            current_date, 'ausschreibungen', a.id, a.titel) is not null then
         n_erinnert := n_erinnert + 1;
@@ -825,6 +841,12 @@ begin
       update public.ausschreibungen set status = v_status, grund = null, wiedervorlage_am = null,
              gng_entscheid = case when v_status = 'pruefen' then null else gng_entscheid end
        where id = p_id;
+      -- Wieder im Angebot: Vergabestelle bis zum Zuschlag wieder sperren.
+      if a.spur = 'angebot' and nullif(trim(a.vergabestelle), '') is not null
+         and not exists (select 1 from public.kontaktsperren x where x.ausschreibung_id = p_id and x.aufgehoben_am is null) then
+        insert into public.kontaktsperren (art, wert, grund, ausschreibung_id)
+        values ('name', trim(a.vergabestelle), 'Vergabestelle bis zum Zuschlag (' || a.nummer || ')', p_id);
+      end if;
     else
       raise exception using errcode = 'P0001', message = 'ausschreibung.unbekannt';
   end case;
@@ -835,6 +857,32 @@ begin
 end
 $function$;
 
+
+-- Jede angeschriebene Person bekommt einen Kontakt (auch wenn sie am Lead des Dossiers hängt).
+create or replace function intern.as_kontakt_sichern(p_dossier_kontakt uuid)
+returns uuid
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  k public.ausschreibung_kontakte;
+  a public.ausschreibungen;
+  v_kontakt uuid;
+begin
+  select * into k from public.ausschreibung_kontakte where id = p_dossier_kontakt;
+  if k.kontakt_id is not null then return k.kontakt_id; end if;
+  select * into a from public.ausschreibungen where id = k.ausschreibung_id;
+  insert into public.kontakte (art, kontaktart, vorname, nachname, firma, email, telefon, sprache, notiz)
+  values (case when k.art = 'privat' then 'person' else 'firma' end,
+    case when k.art = 'privat' then 'privat' else 'firma' end,
+    null, case when k.art = 'privat' then k.name end, case when k.art = 'privat' then k.firma else coalesce(k.firma, k.name) end,
+    k.email, k.telefon, k.sprache, 'Aus Ausschreibung ' || a.nummer || ', Quelle: ' || k.quelle_link)
+  returning id into v_kontakt;
+  update public.ausschreibung_kontakte set kontakt_id = v_kontakt where id = k.id;
+  return v_kontakt;
+end
+$$;
 
 -- Chris 01.01.2027: ein Lead je Dossier, bei Andy.
 CREATE OR REPLACE FUNCTION intern.as_lead(s anschreiben)
@@ -851,16 +899,7 @@ declare
 begin
   select * into k from public.ausschreibung_kontakte where id = s.dossier_kontakt_id;
   select * into a from public.ausschreibungen where id = s.ausschreibung_id;
-  v_kontakt := k.kontakt_id;
-  if v_kontakt is null then
-    insert into public.kontakte (art, kontaktart, vorname, nachname, firma, email, telefon, sprache, notiz)
-    values (case when k.art = 'privat' then 'person' else 'firma' end,
-      case when k.art = 'privat' then 'privat' else 'firma' end,
-      null, case when k.art = 'privat' then k.name end, case when k.art = 'privat' then k.firma else coalesce(k.firma, k.name) end,
-      k.email, k.telefon, k.sprache, 'Aus Ausschreibung ' || a.nummer || ', Quelle: ' || k.quelle_link)
-    returning id into v_kontakt;
-    update public.ausschreibung_kontakte set kontakt_id = v_kontakt where id = k.id;
-  end if;
+  v_kontakt := intern.as_kontakt_sichern(k.id);
   v_lead := public.lead_anlegen(jsonb_build_object(
     'kontakt_id', v_kontakt,
     'objekt', jsonb_build_object('plz', coalesce(a.plz, k.plz), 'ort', coalesce(a.gemeinde, k.ort)),
@@ -906,6 +945,12 @@ begin
                        (select verkaufschance_id from public.anschreiben
                          where dossier_kontakt_id = s.dossier_kontakt_id and verkaufschance_id is not null limit 1),
                        intern.as_lead(s));
+    perform intern.as_kontakt_sichern(k.id);
+    -- Hatte eine andere Person des Dossiers abgesagt, ist der gemeinsame Lead mit diesem Anschreiben wieder offen.
+    update public.verkaufschancen
+       set stufe = 'angeschrieben', verlustgrund = null, wiedervorlage_grund = 'Nachfassen ' || (select nummer from public.ausschreibungen where id = s.ausschreibung_id),
+           wiedervorlage_am = intern.arbeitstage_plus(current_date, coalesce((intern.as_cfg() ->> 'nachfassen_arbeitstage')::int, 5))
+     where id = v_lead and stufe = 'kein_interesse';
     v_ausgang := null;
     v_aufgabe := null;
     if s.kanal = 'mail' then
@@ -955,15 +1000,177 @@ begin
     raise warning 'grossprojekt: %', sqlerrm;
   end;
   if v_id is not null and g is not null and coalesce(p ->> 'art', '') = 'baugesuch'
-     and exists (select 1 from public.grossprojekte x where x.id = g and x.ausschluss is null and x.geloescht_am is null) then
+     and exists (select 1 from public.grossprojekte x where x.id = g and x.ausschluss is null and x.geloescht_am is null
+                   and coalesce(x.bauherr_art, 'unbekannt') not in ('privat', 'landwirtschaft', 'gemeinde', 'kanton', 'kirche')) then
     update public.anschreiben set status = 'abgelehnt', abgelehnt_grund = 'Läuft über Grossprojekte'
      where ausschreibung_id = v_id and status in ('entwurf', 'bewilligt');
     update public.ausschreibungen set status = 'verworfen', grund = 'Firma: läuft über Grossprojekte'
      where id = v_id and status not in ('verworfen', 'archiviert');
+    update public.aufgaben set erledigt_am = now()
+     where bezug_tabelle = 'ausschreibungen' and bezug_id = v_id and titel like 'Kontakt suchen:%' and erledigt_am is null;
     perform intern.as_vermerk(v_id, 'Läuft über Grossprojekte', jsonb_build_object('grossprojekt_id', g));
   end if;
   return r || case when g is not null then jsonb_build_object('grossprojekt', g) else '{}' end;
 end
 $$;
+
+-- Ein Lead je Dossier: Antworten mehrerer Personen zusammen auswerten.
+CREATE OR REPLACE FUNCTION intern.as_antwort(p_id uuid, p_art text)
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  s public.anschreiben;
+  k public.ausschreibung_kontakte;
+  offen boolean;
+begin
+  if p_art not in ('interesse', 'kein_interesse', 'keine_werbung') then
+    raise exception using errcode = 'P0001', message = 'ausschreibung.unbekannt';
+  end if;
+  update public.anschreiben set antwort_am = coalesce(antwort_am, now()), antwort_art = p_art
+   where id = p_id and status = 'versendet' returning * into s;
+  if not found then raise exception using errcode = 'P0001', message = 'ausschreibung.nicht_aenderbar'; end if;
+  select * into k from public.ausschreibung_kontakte where id = s.dossier_kontakt_id;
+  -- Ein Lead je Dossier: eine Absage schliesst ihn nur, wenn keine andere angeschriebene Person mehr offen ist oder Interesse hat.
+  offen := exists (select 1 from public.anschreiben y where y.ausschreibung_id = s.ausschreibung_id and y.id <> s.id
+                     and y.dossier_kontakt_id <> s.dossier_kontakt_id and y.status = 'versendet' and y.geloescht_am is null
+                     and (y.antwort_am is null or y.antwort_art = 'interesse'));
+  update public.ausschreibungen set status = case when p_art = 'interesse' then 'lead' else 'kein_interesse' end
+   where id = s.ausschreibung_id and (p_art = 'interesse' or not offen);
+  if p_art = 'interesse' then
+    update public.verkaufschancen set stufe = 'neu', verlustgrund = null, wiedervorlage_am = null, wiedervorlage_grund = null
+     where id = s.verkaufschance_id and stufe in ('angeschrieben', 'kein_interesse');
+  elsif not offen then
+    update public.verkaufschancen set stufe = 'kein_interesse',
+           verlustgrund = case when p_art = 'keine_werbung' then 'Keine Werbung erwünscht' else 'Kein Interesse (Ausschreibung)' end,
+           wiedervorlage_am = null
+     where id = s.verkaufschance_id and stufe in ('angeschrieben', 'neu', 'offen', 'warten');
+  end if;
+  if p_art = 'keine_werbung' then
+    if k.email is not null and intern.gesperrt(k.email, null) is null then
+      insert into public.kontaktsperren (art, wert, grund) values ('email', lower(k.email), 'Keine Werbung erwünscht');
+    elsif k.email is null and intern.gesperrt(null, coalesce(k.firma, k.name)) is null then
+      insert into public.kontaktsperren (art, wert, grund) values ('name', coalesce(k.firma, k.name), 'Keine Werbung erwünscht');
+    end if;
+    update public.kontakte set werbesperre = true where id = k.kontakt_id;
+  end if;
+  -- Ein offener Nachfass-Entwurf ist nach einer Antwort überflüssig.
+  update public.anschreiben set status = 'abgelehnt', abgelehnt_grund = 'Antwort erhalten'
+   where dossier_kontakt_id = k.id and art = 'nachfassen' and status in ('entwurf', 'bewilligt');
+  perform intern.as_vermerk(s.ausschreibung_id, 'Antwort: ' || case p_art when 'interesse' then 'Interesse, Lead an den Verkauf'
+    when 'kein_interesse' then 'kein Interesse' else 'keine Werbung (gesperrt)' end);
+end
+$function$;
+
+-- Neuer Nachweis erledigt «Nachweis erneuern» und «Nachweis fehlt».
+CREATE OR REPLACE FUNCTION public.firmen_nachweis_speichern(p jsonb)
+ RETURNS uuid
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare
+  v uuid;
+  art text := intern.pflicht(nullif(p ->> 'art', ''), 'ausschreibung.art_fehlt');
+  aus date := coalesce(nullif(p ->> 'ausgestellt_am', '')::date, current_date);
+  monate int;
+  f public.firmen;
+begin
+  if not intern.hat_recht('basis') then raise exception using errcode = '42501', message = 'ausschreibung.kein_recht'; end if;
+  select * into f from public.firmen where id = (p ->> 'firma_id')::uuid and geloescht_am is null;
+  if not found then raise exception using errcode = 'P0002', message = 'ausschreibung.unbekannt'; end if;
+  select (x ->> 'monate')::int into monate from jsonb_array_elements(coalesce(intern.as_cfg() -> 'nachweise', '[]')) x
+   where x ->> 'art' = art;
+  if monate is null then raise exception using errcode = 'P0001', message = 'ausschreibung.art_fehlt'; end if;
+  insert into public.firmen_nachweise (firma_id, art, ausgestellt_am, gueltig_bis, datei_pfad, notiz)
+  values (f.id, art, aus, coalesce(nullif(p ->> 'gueltig_bis', '')::date, (aus + make_interval(months => monate))::date),
+          nullif(p ->> 'datei_pfad', ''), nullif(trim(p ->> 'notiz'), ''))
+  returning id into v;
+  update public.aufgaben set erledigt_am = now()
+   where bezug_id = f.id and bezug_tabelle = 'firmen' and erledigt_am is null and geloescht_am is null
+     and (titel like 'Nachweis erneuern: ' || coalesce((select x ->> 'de' from jsonb_array_elements(intern.as_cfg() -> 'nachweise') x
+                                                        where x ->> 'art' = art), art) || ' (%'
+          or titel like 'Nachweis fehlt: ' || coalesce((select x ->> 'de' from jsonb_array_elements(intern.as_cfg() -> 'nachweise') x
+                                                        where x ->> 'art' = art), art) || ' (%');
+  return v;
+end
+$function$;
+
+-- Zuschlag/Absage und verantwortliche Person nur durch Bewilligende oder die verantwortliche Person (auch bei direktem
+-- Schreiben); Monitor und Zeitplan ohne Login dürfen weiter.
+create or replace function intern.as_rechte_pruefen()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  ich uuid := intern.meine_person_id();
+begin
+  if ich is null or intern.as_darf('bewilligen') then return new; end if;
+  if new.status in ('zuschlag', 'absage') and new.status is distinct from old.status
+     and old.verantwortlich_id is distinct from ich then
+    raise exception using errcode = '42501', message = 'ausschreibung.kein_recht';
+  end if;
+  if new.verantwortlich_id is distinct from old.verantwortlich_id
+     and (old.verantwortlich_id is null or old.verantwortlich_id is distinct from ich) then
+    raise exception using errcode = '42501', message = 'ausschreibung.kein_recht';
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists rechte_pruefen on public.ausschreibungen;
+create trigger rechte_pruefen before update of status, verantwortlich_id on public.ausschreibungen
+  for each row execute function intern.as_rechte_pruefen();
+
+-- Neue verantwortliche Person: Fristen (Kalender und Erinnerungen) ziehen mit.
+create or replace function intern.as_fristen_nachziehen()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if new.verantwortlich_id is distinct from old.verantwortlich_id and new.status in ('teilnahme', 'kalkulation') then
+    perform intern.as_fristen(new);
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists fristen_nachziehen on public.ausschreibungen;
+create trigger fristen_nachziehen after update of verantwortlich_id on public.ausschreibungen
+  for each row execute function intern.as_fristen_nachziehen();
+
+-- Nimmt Grossprojekte eine umgeleitete Firmen-Meldung später nicht (z. B. Dach zu klein), kommt das Dossier zurück.
+create or replace function intern.as_gp_zurueck()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  a public.ausschreibungen;
+begin
+  select * into a from public.ausschreibungen
+   where id = new.ausschreibung_id and status = 'verworfen' and grund = 'Firma: läuft über Grossprojekte' and geloescht_am is null;
+  if found then
+    update public.ausschreibungen set status = 'kontakt_fehlt', grund = null where id = a.id;
+    perform intern.as_vermerk(a.id, 'Grossprojekte nimmt es nicht (' || new.ausschluss || '): zurück in die Akquise');
+    perform intern.akquise_vorbereiten(a.id);
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists as_zurueck on public.grossprojekte;
+create trigger as_zurueck after update of ausschluss on public.grossprojekte
+  for each row when (old.ausschluss is null and new.ausschluss is not null and new.ausschreibung_id is not null)
+  execute function intern.as_gp_zurueck();
+
+-- Bestehende Dossiers: nach «nicht teilnehmen» oder «verwerfen» ist die Vergabestelle frei.
+update public.kontaktsperren k set aufgehoben_am = now()
+  from public.ausschreibungen a
+ where a.id = k.ausschreibung_id and k.aufgehoben_am is null and a.status in ('nicht_teilnehmen', 'verworfen');
 
 select intern.mandatslogik_einrichten();

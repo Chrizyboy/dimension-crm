@@ -41,7 +41,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 1. Dans la liste, cliquer la ligne (dossier), ajouter le contact, vérifier le brouillon.
 2. Onglet **Approuver** : Andy valide le brouillon.
 3. Onglet **Envoyer** : Chris envoie via la [corbeille de sortie](kapitel:outbox). Un lead « Contacté » est créé chez Andy avec relance après 5 jours ouvrables. Un seul lead par dossier ; les autres personnes contactées (par exemple architecte et maître d’ouvrage) sont rattachées au même lead.
-4. Les demandes de permis d’entreprises (halle, artisanat, industrie) passent par les [grands projets](kapitel:contracting) : ici figure alors « Entreprise : passe par les grands projets », sans courrier.
+4. Les demandes de permis d’entreprises (halle, artisanat, industrie) passent par les [grands projets](kapitel:contracting) : ici figure alors « Entreprise : passe par les grands projets », sans courrier. Si les grands projets ne le retiennent pas plus tard (p. ex. toit trop petit), le dossier revient en acquisition.
 
 ### Attestations et références
 
@@ -68,7 +68,7 @@ Le moniteur trouve les appels d’offres publics, demandes de permis et adjudica
 - 30 jours avant l’échéance d’une attestation, une tâche « Renouveler l’attestation » est créée, pour une attestation manquante « Attestation manquante ». Seules comptent les attestations de Halora Energie AG.
 - Les rappels de délai (« Dépôt dans 7 jours ») vont à la personne responsable ; après dépôt, adjudication, refus ou « ne pas participer », ils sont clos.
 - Les décisions urgentes vont à Andy ; son remplaçant ne les reçoit que s’il est absent.
-- Les lots électriques globaux vont toujours dans **Observer**, même avec du PV.
+- Les lots électriques globaux (le titre mentionne « Gesamtlos », « CFC 23 » ou « lot électricité ») vont toujours dans **Observer**, même avec du PV. Un appel d’offres PV qui mentionne seulement l’installation électrique reste une offre.
 - Chaque annonce est aussi vérifiée par le moniteur des [grands projets](kapitel:contracting).
 
 ## Règles {#regeln}
