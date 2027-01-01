@@ -106,6 +106,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Der Werkvertrag nennt alle Anlagen der Offerte (z. B. Photovoltaik und Wärmepumpe), auch ohne Modulzahl die Solaranlage im Material. **Auftrag erstellen** hakt die Optionen der gewählten Variante (z. B. Batterie) schon an. Ist die Rechnung zu einer Rate gestellt, zeigt der Vertrag deren Fälligkeit. Unterschreibt der Kunde im Portal, nennt die Vorschau die Person, die für uns unterschreibt, erst bei der Freigabe.
 - 01.01.2027: Die Vertrags-Akte zeigt bis zur Unterschrift **Bis zum Vertrag**. **Vor dem Versand prüfen** zeigt, was fehlt, ohne Häkchen.
 - 01.01.2027: Kundenportal (Halora, noch aus), nach der vierten Prüfung: Unterschreiben zwei Personen, sieht auch die zweite auf ihrer Startseite **Ein Werkvertrag wartet auf Ihre Unterschrift**, und wer schon unterschrieben hat, liest, wessen Unterschrift noch fehlt. Unter **Weitere Person unterschreibt** warnt Halora Work, wenn bei der Person keine Handynummer erfasst ist: Der Code kommt per SMS und käme nicht an. Ein abgelaufener oder gesperrter Code führt den Kunden zurück zu **Code anfordern**.
 - 01.01.2027: Kundenportal (Halora, noch aus): Vor der Unterschrift sieht der Kunde **Werklohn, seine Auswahl und die Raten** aus dem Zahlungsplan und liest, an welche Handynummer der Code geht. Lädt er die Seite neu oder wechselt er zur SMS, geht es beim Code weiter. Nach der Unterschrift steht **Ihre erste Rate** mit Betrag da, solange noch keine Rechnung verschickt ist.

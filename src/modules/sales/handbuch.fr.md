@@ -126,6 +126,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Le compteur « sans appel » s’arrête les jours fériés et le week-end, et la tâche « Premier contact » n’est jamais due un jour libre. Un rendez-vous saisi avec **Saisir un contact** est conservé même si le lead est déjà à l’offre. Une demande de halora.ch en français ou de Suisse romande est traitée en français. Une demande n’est rattachée à un grand projet qu’avec la même entreprise ou adresse, plus seulement à cause du même numéro de téléphone.
 - 01.01.2027 : Une liste commune **Jusqu’au contrat** remplace la check-list de visite dans le dossier : rendez-vous, offre et contrat montrent les mêmes points, les données viennent du mode sur place. **Prêt pour l’offre** transmet tout de suite le lead à l’offre.
 - 01.01.2027 : **Saisir un contact** n’enregistre plus d’entrée vide, une nouvelle date de rappel convenue vaut aussi pour « Recontacter plus tard », et « Pas joint » n’avance plus un rappel convenu. Sans date de rendez-vous, la fenêtre indique ce qui manque. Un double-clic sur « Enregistrer » ne crée plus qu’une entrée.
 - 01.01.2027 : Qui transmet un lead via **Rendez-vous avec** transmet aussi les tâches ouvertes ; la nouvelle personne reçoit une cloche, l'historique nomme les deux. Si un client connu refait une demande, la personne du lead reçoit une cloche et la tâche **Nouvelle demande**. Un double-clic sur **Enregistrer** ne crée plus qu'un seul lead.
