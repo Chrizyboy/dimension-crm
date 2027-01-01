@@ -11,12 +11,14 @@ import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
 export type PortalAnfrage =
   | { art: 'code'; email: string }
   | { art: 'anmelden'; email: string; code: string }
+  | { art: 'kontakt'; sprache: 'de' | 'fr' }
   | { art: 'sicht'; token: string }
   | { art: 'abmelden'; token: string }
   | { art: 'abmelden_alle'; token: string }
   | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'beleg'; token: string; fassung: string }
+  | { art: 'rechnung'; token: string; rechnung: string }
   | {
       art: 'unterschrift_code'
       token: string
@@ -64,6 +66,8 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!/^\d{6}$/.test(code)) return { art: 'fehler', fehler: 'code' }
     return { art: 'anmelden', email, code }
   }
+  // Telefon und E-Mail der Firma für die Anmeldeseite: öffentliche Angaben, darum ohne Sitzung.
+  if (o.aktion === 'kontakt') return { art: 'kontakt', sprache: o.sprache === 'fr' ? 'fr' : 'de' }
   if (o.aktion === 'sicht' || o.aktion === 'abmelden' || o.aktion === 'abmelden_alle') {
     const token = text(o.token)
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
@@ -74,6 +78,14 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
     if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
     if (o.sprache !== 'de' && o.sprache !== 'fr') return { art: 'fehler', fehler: 'sprache' }
     return { art: 'sprache', token, sprache: o.sprache }
+  }
+  if (o.aktion === 'rechnung') {
+    // Das abgelegte PDF einer Rechnung. Ob die Person sie sehen darf, prüft die Datenbank.
+    const token = text(o.token)
+    if (!TOKEN.test(token)) return { art: 'fehler', fehler: 'sitzung' }
+    const rechnung = text(o.rechnung).toLowerCase()
+    if (!UUID.test(rechnung)) return { art: 'fehler', fehler: 'dokument' }
+    return { art: 'rechnung', token, rechnung }
   }
   if (
     o.aktion === 'dokument' ||
@@ -212,6 +224,172 @@ export function baueUnterschriftSms(a: UnterschriftAuftrag): { an: string; text:
   if (!a.senden || a.kanal !== 'sms' || !a.an || !a.code || !a.text) return null
   if (!/^\+417[5-9]\d{7}$/.test(a.an) || !a.text.includes(a.code)) return null
   return { an: a.an, text: a.text.slice(0, 300), absender: a.sms_absender || 'Halora' }
+}
+
+/** Antwort der Datenbank auf «Empfangsbeleg nach der Unterschrift» (portal_unterschrift_empfang). */
+export interface EmpfangAuftrag {
+  senden: boolean
+  an?: string
+  sprache?: string
+  name?: string
+  absender?: string
+  nummer?: string | null
+  am?: string | null
+  stand?: string
+  fuer_halora?: string | null
+  telefon?: string | null
+}
+
+const TEXTE_EMPFANG = {
+  de: {
+    betreff: (n: string) => `Ihre Unterschrift ist eingegangen${n ? `: Werkvertrag ${n}` : ''}`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: (n: string, tag: string, zeit: string) =>
+      `Sie haben den Werkvertrag${n ? ` ${n}` : ''} am ${tag} um ${zeit} Uhr im Kundenportal unterschrieben. Vielen Dank.`,
+    beide: (p: string, a: string) => `Für ${a} hat ${p} unterschrieben. Der Vertrag ist damit abgeschlossen.`,
+    alle: 'Auf Ihrer Seite haben damit alle unterschrieben.',
+    teil: 'Der Vertrag ist abgeschlossen, sobald alle eingetragenen Personen unterschrieben haben.',
+    wo: 'Den unterschriebenen Vertrag und den Nachweis Ihrer Unterschrift finden Sie im Kundenportal unter «Unterlagen».',
+    fuss: (t: string) =>
+      `Haben Sie nicht unterschrieben? Dann melden Sie sich bitte sofort bei uns${t ? `: ${t}` : ''}.`,
+  },
+  fr: {
+    betreff: (n: string) => `Votre signature nous est parvenue${n ? ` : contrat ${n}` : ''}`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: (n: string, tag: string, zeit: string) =>
+      `Vous avez signé le contrat d’entreprise${n ? ` ${n}` : ''} le ${tag} à ${zeit.replace('.', ' h ')} dans le portail client. Merci.`,
+    beide: (p: string, a: string) => `${p} a signé pour ${a}. Le contrat est ainsi conclu.`,
+    alle: 'De votre côté, toutes les personnes ont ainsi signé.',
+    teil: 'Le contrat est conclu dès que toutes les personnes inscrites ont signé.',
+    wo: 'Vous trouvez le contrat signé et la preuve de votre signature dans le portail client, sous « Documents ».',
+    fuss: (t: string) => `Vous n’avez pas signé ? Contactez-nous immédiatement${t ? ` : ${t}` : ''}.`,
+  },
+}
+
+/** Tag und Uhrzeit in der Schweiz, wie sie in der Mail stehen. */
+function schweiz(iso: string): { tag: string; zeit: string } | null {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return null
+  const teile = new Intl.DateTimeFormat('de-CH', {
+    timeZone: 'Europe/Zurich',
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(d)
+  const t = (art: string) => teile.find((x) => x.type === art)?.value ?? ''
+  // Uhrzeit wie im Portal und auf dem Nachweis: «14.32 Uhr».
+  return { tag: `${t('day')}.${t('month')}.${t('year')}`, zeit: `${Number(t('hour'))}.${t('minute')}` }
+}
+
+/**
+ * Empfangsbeleg nach der Unterschrift: was, wann, und wo Vertrag und Nachweis liegen. Ohne Link und ohne Preis, wie
+ * die Code-Mails. Geht von selbst hinaus (Chris 29.12.2026: «Nur Anmelde-Codes und Empfangsbelege»).
+ */
+export function baueEmpfangMail(a: EmpfangAuftrag): { an: string; betreff: string; html: string } | null {
+  const wann = a.am ? schweiz(a.am) : null
+  if (!a.senden || !a.an || !wann) return null
+  const t = TEXTE_EMPFANG[a.sprache === 'fr' ? 'fr' : 'de']
+  const absender = sicher(a.absender || 'Halora Energie')
+  const nummer = sicher(a.nummer ?? '')
+  const telefon = /^\+?[0-9][0-9 ]{6,20}$/.test(a.telefon ?? '') ? (a.telefon ?? '') : ''
+  const stand = a.stand !== 'unterzeichnet' ? t.teil : a.fuer_halora ? t.beide(sicher(a.fuer_halora), absender) : t.alle
+  const zeile = (text: string, stil = 'font-size:16px;margin:0 0 12px 0') => `<p style="${stil}">${text}</p>`
+  return {
+    an: a.an,
+    betreff: t.betreff(a.nummer ?? ''),
+    html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">
+<tr><td style="padding:28px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f">
+<p style="font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 16px 0">${absender}</p>
+${zeile(t.hallo(sicher(a.name || '')), 'font-size:16px;margin:0 0 8px 0')}
+${zeile(t.text(nummer, wann.tag, wann.zeit))}
+${zeile(stand)}
+${zeile(t.wo)}
+${zeile(t.fuss(telefon), 'font-size:13px;color:#4b4b52;margin:24px 0 28px 0')}
+</td></tr></table></td></tr></table>`,
+  }
+}
+
+/** Auftrag der Datenbank für den Empfangsbeleg einer Meldung aus dem Portal (`portal_anliegen_empfang`). */
+export interface MeldungEmpfang {
+  senden: boolean
+  an?: string
+  sprache?: string
+  name?: string
+  absender?: string
+  art?: string
+  am?: string | null
+  bis?: string | null
+  nummer?: string | null
+  telefon?: string | null
+}
+
+const TEXTE_MELDUNG = {
+  de: {
+    was: { frage: 'Ihre Frage', nachricht: 'Ihre Nachricht', stoerung: 'Ihre Störungsmeldung', mangel: 'Ihre Meldung' },
+    betreff: (w: string, n: string) => `${w} ist bei uns eingegangen${n ? ` (${n})` : ''}`,
+    hallo: (n: string) => `Guten Tag ${n}`,
+    text: (w: string, tag: string, zeit: string) =>
+      `${w} vom ${tag}, ${zeit} Uhr, ist bei uns eingegangen. Vielen Dank.`,
+    nummer: (n: string) => `Sie läuft bei uns unter der Nummer ${n}.`,
+    bis: (tag: string) => `Wir melden uns bis spätestens ${tag} bei Ihnen.`,
+    wo: 'Ihre Meldung und unsere Antwort finden Sie im Kundenportal unter «Hilfe».',
+    fuss: (t: string) => `Ist es dringend? Dann rufen Sie uns bitte an${t ? `: ${t}` : ''}.`,
+  },
+  fr: {
+    was: {
+      frage: 'Votre question',
+      nachricht: 'Votre message',
+      stoerung: 'Votre annonce de panne',
+      mangel: 'Votre annonce',
+    },
+    betreff: (w: string, n: string) => `${w} nous est bien parvenue${n ? ` (${n})` : ''}`,
+    hallo: (n: string) => `Bonjour ${n}`,
+    text: (w: string, tag: string, zeit: string) =>
+      `${w} du ${tag} à ${zeit.replace('.', ' h ')} nous est bien parvenue. Merci.`,
+    nummer: (n: string) => `Elle porte chez nous le numéro ${n}.`,
+    bis: (tag: string) => `Nous vous répondons au plus tard le ${tag}.`,
+    wo: 'Vous trouvez votre annonce et notre réponse dans le portail client, sous « Aide ».',
+    fuss: (t: string) => `C’est urgent ? Appelez-nous${t ? ` : ${t}` : ''}.`,
+  },
+}
+
+/**
+ * Empfangsbeleg für eine Frage, Nachricht, Störung oder einen Mangel aus dem Portal: was eingegangen ist, bis wann
+ * wir uns melden, und die Telefonnummer für Dringendes. Ohne Link und ohne den Text des Kunden.
+ */
+export function baueMeldungMail(a: MeldungEmpfang): { an: string; betreff: string; html: string } | null {
+  const wann = a.am ? schweiz(a.am) : null
+  if (!a.senden || !a.an || !wann) return null
+  const fr = a.sprache === 'fr'
+  const t = TEXTE_MELDUNG[fr ? 'fr' : 'de']
+  // «Votre message» ist männlich, die anderen drei sind weiblich: die Endung folgt dem Wort.
+  const was = t.was[(a.art ?? '') as keyof typeof t.was] ?? t.was.nachricht
+  const maennlich = fr && a.art === 'nachricht'
+  const m = (satz: string) => (maennlich ? satz.replace('parvenue', 'parvenu').replace('Elle porte', 'Il porte') : satz)
+  const absender = sicher(a.absender || 'Halora Energie')
+  const nummer = /^[A-Za-z0-9-]{1,20}$/.test(a.nummer ?? '') ? (a.nummer ?? '') : ''
+  const telefon = /^\+?[0-9][0-9 ]{6,20}$/.test(a.telefon ?? '') ? (a.telefon ?? '') : ''
+  const bis = /^\d{4}-\d{2}-\d{2}$/.test(a.bis ?? '') ? (a.bis ?? '').split('-').reverse().join('.') : ''
+  const zeile = (text: string, stil = 'font-size:16px;margin:0 0 12px 0') => `<p style="${stil}">${text}</p>`
+  return {
+    an: a.an,
+    betreff: m(t.betreff(was, nummer)),
+    html: `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#ffffff;border-radius:16px;border-top:4px solid #e8a317">
+<tr><td style="padding:28px 28px 0 28px;font-family:Segoe UI,Arial,sans-serif;color:#1d1d1f">
+<p style="font-size:13px;font-weight:600;letter-spacing:.04em;margin:0 0 16px 0">${absender}</p>
+${zeile(t.hallo(sicher(a.name || '')), 'font-size:16px;margin:0 0 8px 0')}
+${zeile(m(t.text(was, wann.tag, wann.zeit)))}
+${nummer ? zeile(m(t.nummer(nummer))) : ''}
+${bis ? zeile(t.bis(bis)) : ''}
+${zeile(t.wo)}
+${zeile(t.fuss(telefon), 'font-size:13px;color:#4b4b52;margin:24px 0 28px 0')}
+</td></tr></table></td></tr></table>`,
+  }
 }
 
 type CodeTexte = (typeof TEXTE)['de']

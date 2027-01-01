@@ -1003,7 +1003,9 @@
         "hinweis": "La réponse apparaît ensuite dans le portail et ne peut plus être modifiée. Le client reçoit un court e-mail sans le contenu.",
         "senden": "Envoyer la réponse",
         "gesendet": "La réponse est dans le portail",
-        "antwortVon": "Réponse de {{name}} le {{am}}"
+        "antwortVon": "Réponse de {{name}} le {{am}}",
+        "eine": "Message du portail client",
+        "hierAntworten": "Réponds ici : la réponse apparaît ensuite dans le portail et la tâche est terminée."
       },
       "was": {
         "anliegen": "Question ou demande écrite",
@@ -2539,6 +2541,7 @@
         "unabhaengigkeit": "Autonomie",
         "unabhaengigkeitHinweis": "p. ex. «~60–70 %», vide = pas dans le PDF",
         "terminAb": "Visite sur place dès le",
+        "terminFrei": "Libre selon l’agenda : {{name}}, {{zeit}}",
         "weitere": "Autres positions",
         "weitereText": "Texte",
         "weitereChf": "CHF hors TVA",
@@ -3710,6 +3713,7 @@
     "portal_anliegen_beantwortet": "Cette demande a déjà une réponse. Une réponse ne peut plus être modifiée.",
     "portal_anliegen_unbekannt": "Cette demande n’existe pas (ou plus).",
     "portal_anliegen_text": "Veuillez écrire une réponse de 4000 caractères au maximum.",
+    "portal_antwort_fehlt": "Cette tâche vient du portail client. Elle est terminée dès que tu réponds au client : en haut de la tâche, sous « Message du portail client ».",
     "portal_url_fehlt": "L’adresse du portail client manque dans les réglages.",
     "portal_zugang_unbekannt": "Cet accès n’existe pas (plus).",
     "team_taetigkeit_unbekannt": "Cette activité n’existe pas (plus).",
@@ -3808,7 +3812,8 @@
     "finanzen_mahnfrist_laeuft": "Le délai du dernier rappel ou de la dernière relance court encore.",
     "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
-    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur."
+    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
+    "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora."
   },
   "ausgang": {
     "knopf": {
@@ -3869,7 +3874,7 @@
       "service_bestaetigung": "Service : accusé de réception",
       "rechnung": "Facture",
       "anzahlung": "Facture d'acompte",
-      "teilzahlung": "Facture partielle",
+      "teilzahlung": "Facture intermédiaire",
       "schluss": "Facture finale",
       "spesen": "Frais",
       "subunternehmer": "Sous-traitant",
@@ -4171,7 +4176,8 @@
       "elcom": "Les données ElCom (LINDAS) sont inaccessibles.",
       "elcom_leer": "L’ElCom n’a pas encore publié de données pour cette année.",
       "geo_admin": "geo.admin.ch ne répond pas.",
-      "video_nur_metricool": "Les vidéos passent uniquement par Metricool."
+      "video_nur_metricool": "Les vidéos passent uniquement par Metricool.",
+      "abaninja_mandat_fehlt": "AbaNinja n’est pas encore configuré pour ce mandat."
     }
   },
   "verbindungen": {
@@ -5437,7 +5443,12 @@
       },
       "eingabe": "Qu’est-ce qui reste à faire ? Où exactement ?",
       "frist": "Délai",
-      "erfassen": "Saisir"
+      "erfassen": "Saisir",
+      "quelle": {
+        "abnahme": "Réserve réception {{nummer}}",
+        "portal": "signalé par le client au portail, cas {{nummer}}",
+        "service": "Cas de service {{nummer}}"
+      }
     },
     "beteiligte": {
       "titel": "Intervenants",
@@ -7236,7 +7247,7 @@
     "mahnstufeKurz": "{{stufe}}e rappel",
     "art": {
       "anzahlung": "Acompte",
-      "teilzahlung": "Facture partielle",
+      "teilzahlung": "Facture intermédiaire",
       "schluss": "Facture finale",
       "service": "Service",
       "wartung": "Entretien",
@@ -7463,7 +7474,8 @@
       "stundensatzHinweis": "Pour les factures de service issues du rapport.",
       "abaninjaMail": "Adresse justificatifs AbaNinja (DeepBox)",
       "abaninjaMailHinweis": "Les factures fournisseurs validées sont envoyées en PDF à cette adresse. Vide = rien n'est envoyé.",
-      "abaninjaMailFalsch": "Veuillez saisir une adresse e-mail valide."
+      "abaninjaMailFalsch": "Veuillez saisir une adresse e-mail valide.",
+      "abaninjaMailHalora": "Adresse justificatifs AbaNinja Halora (DeepBox)"
     },
     "pdf": {
       "titel": "Facture {{nummer}}",
@@ -7491,7 +7503,7 @@
       "referenz": "Votre référence",
       "art": {
         "anzahlung": "Facture d’acompte",
-        "teilzahlung": "Facture partielle",
+        "teilzahlung": "Facture intermédiaire",
         "schluss": "Facture finale",
         "frei": "Facture"
       },
@@ -7853,12 +7865,22 @@
       "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
       "allesGut": "Montant et données sont complets.",
       "vorMeilenstein": "L’étape de cette tranche ({{meilenstein}}) n’est pas encore atteinte.",
-      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client."
+      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client.",
+      "offeneMaengel": "Il reste {{anzahl}} défauts ouverts dans le projet."
     },
     "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
     "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer ».",
     "hinweisVerrechnen": "À facturer : {{anzahl}}",
-    "hinweisMahnlauf": "Relances : {{anzahl}}"
+    "hinweisMahnlauf": "Relances : {{anzahl}}",
+    "halora": {
+      "freigebenStellen": "Valider et émettre",
+      "nurFreigebende": "Seuls Chris ou Andy valident les factures Halora.",
+      "nachFreigabe": "Ensuite, le PDF au style Halora est classé et la facture part dans l’AbaNinja de Halora.",
+      "freigegeben": "Validée par {{name}} le {{datum}}.",
+      "ohneKonto": "AbaNinja n’est pas encore configuré pour Halora. La facture y part dès que l’accès est saisi.",
+      "fehler": "Pas encore dans AbaNinja ({{code}}). Halora Work réessaie de lui-même.",
+      "wartet": "Part dans AbaNinja dans l’heure."
+    }
   },
   "spesen": {
     "titel": "Frais",
@@ -14870,14 +14892,25 @@
     "unterzeichnerText": "Le contrat n’est considéré comme signé que lorsque toutes les personnes inscrites ont signé.",
     "unterzeichnerWer": "Qui signe également ?",
     "unterzeichnerKeine": "Personne d’autre n’a accès à ce bâtiment. Invite d’abord la personne dans la fiche client, section « Portail client », sous « Personnes ».",
+    "unterzeichnerOhneHandy": "Aucun numéro de mobile n’est enregistré pour cette personne. Le code de signature arrive par SMS et ne lui parviendrait pas. Saisis d’abord le numéro dans le contact, ou la personne signe sur papier.",
     "unterzeichnerEintragen": "Inscrire",
     "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
     "unterzeichnerEntfernen": "{{name}} ne doit pas signer",
     "unterzeichnerEntfernt": "{{name}} ne doit plus signer.",
+    "unterzeichnerFrage": "Vraiment retirer {{name}} ? Le contrat sera alors valable sans cette signature.",
+    "unterzeichnerJa": "Oui, retirer",
+    "nichtBerechtigt": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Adresse-toi à l’administration.",
+    "nichtBerechtigtWer": "Tu ne peux pas publier de contrats d’entreprise dans le portail. Peuvent le faire : {{namen}}.",
     "unterschrieben": "Contrat signé (PDF)",
     "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail."
   },
   "portalWahl": {
+    "wunsch": {
+      "titel": "Souhait du client depuis le portail, le {{datum}}",
+      "offen": "pas encore répondu",
+      "beantwortet": "répondu",
+      "zurAufgabe": "Vers la tâche avec la réponse"
+    },
     "titel": "Choix dans le portail",
     "an": "Le client peut choisir",
     "aus": "Désactivé",

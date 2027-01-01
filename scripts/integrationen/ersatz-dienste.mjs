@@ -34,6 +34,8 @@ export function starteErsatz({ port, tenant, email }) {
       neu: [],
       geaendert: [],
       rechnungen: [],
+      // Konto je Aufruf (Halora hat ein eigenes AbaNinja-Konto): prüft, dass nichts im falschen Konto landet.
+      konten: [],
     },
     hochgeladen: [],
     // Ordner (Automation «SharePoint-Ordner»): Pfad → id
@@ -263,7 +265,10 @@ export function starteErsatz({ port, tenant, email }) {
 
     // --- AbaNinja ----------------------------------------------------------------------------------------
     if (p.startsWith('/aba/accounts/')) {
-      if (req.headers.authorization !== 'Bearer aba-token') return json(res, 401, { message: 'Unauthenticated' })
+      const konto = /^\/aba\/accounts\/([^/]+)/.exec(p)[1]
+      const token = konto === 'konto-halora' ? 'Bearer aba-token-halora' : 'Bearer aba-token'
+      if (req.headers.authorization !== token) return json(res, 401, { message: 'Unauthenticated' })
+      z.aba.konten.push(`${req.method} ${konto} ${p.replace(/^\/aba\/accounts\/[^/]+/, '')}`)
       const a = p.replace(/^\/aba\/accounts\/[^/]+/, '')
       if (a === '/addresses/v2/persons') return json(res, 200, { data: z.aba.personen })
       if (a === '/addresses/v2/companies') return json(res, 200, { data: [] })
@@ -293,6 +298,7 @@ export function starteErsatz({ port, tenant, email }) {
         const summe = d.positions.reduce((s, x) => s + x.singlePrice * x.quantity, 0)
         const total = d.pricesIncludeVat ? summe : summe * (1 + d.positions[0].vat.percentage / 100)
         const neu = {
+          konto,
           uuid: 'inv-' + randomUUID(),
           systemInvoiceNumber: 'RE-2026-' + (100 + z.aba.rechnungen.length),
           reference: d.reference,

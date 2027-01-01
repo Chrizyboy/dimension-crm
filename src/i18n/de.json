@@ -1003,7 +1003,9 @@
         "hinweis": "Die Antwort steht danach im Portal und lässt sich nicht mehr ändern. Der Kunde bekommt eine kurze Mail ohne den Inhalt.",
         "senden": "Antwort senden",
         "gesendet": "Antwort steht im Portal",
-        "antwortVon": "Antwort von {{name}} am {{am}}"
+        "antwortVon": "Antwort von {{name}} am {{am}}",
+        "eine": "Nachricht aus dem Kundenportal",
+        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt."
       },
       "was": {
         "anliegen": "Frage oder Meldung geschrieben",
@@ -2539,6 +2541,7 @@
         "unabhaengigkeit": "Unabhängigkeit",
         "unabhaengigkeitHinweis": "z. B. «~60–70 %», leer = nicht im PDF",
         "terminAb": "Termin vor Ort ab",
+        "terminFrei": "Frei laut Kalender: {{name}}, {{zeit}} Uhr",
         "weitere": "Weitere Positionen",
         "weitereText": "Text",
         "weitereChf": "CHF exkl. MWST",
@@ -3710,6 +3713,7 @@
     "portal_anliegen_beantwortet": "Diese Meldung ist schon beantwortet. Eine Antwort lässt sich nicht ändern.",
     "portal_anliegen_unbekannt": "Diese Meldung gibt es nicht (mehr).",
     "portal_anliegen_text": "Bitte eine Antwort mit höchstens 4000 Zeichen schreiben.",
+    "portal_antwort_fehlt": "Diese Aufgabe kommt aus dem Kundenportal. Sie ist erledigt, sobald du dem Kunden antwortest: oben in der Aufgabe bei «Nachricht aus dem Kundenportal».",
     "portal_url_fehlt": "Die Adresse des Kundenportals fehlt in den Einstellungen.",
     "portal_zugang_unbekannt": "Diesen Zugang gibt es nicht (mehr).",
     "team_taetigkeit_unbekannt": "Diese Tätigkeit gibt es nicht (mehr).",
@@ -3808,7 +3812,8 @@
     "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
     "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
-    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
   },
   "ausgang": {
     "knopf": {
@@ -3869,7 +3874,7 @@
       "service_bestaetigung": "Service: Eingangsbestätigung",
       "rechnung": "Rechnung",
       "anzahlung": "Anzahlungsrechnung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "spesen": "Spesen",
       "subunternehmer": "Subunternehmer",
@@ -4171,7 +4176,8 @@
       "elcom": "Die ElCom-Daten (LINDAS) sind gerade nicht erreichbar.",
       "elcom_leer": "Die ElCom hat für dieses Jahr noch keine Daten veröffentlicht.",
       "geo_admin": "geo.admin.ch antwortet gerade nicht.",
-      "video_nur_metricool": "Videos gehen nur über Metricool."
+      "video_nur_metricool": "Videos gehen nur über Metricool.",
+      "abaninja_mandat_fehlt": "AbaNinja ist für dieses Mandat noch nicht eingerichtet."
     }
   },
   "verbindungen": {
@@ -5437,7 +5443,12 @@
       },
       "eingabe": "Was ist noch offen? Wo genau?",
       "frist": "Frist",
-      "erfassen": "Erfassen"
+      "erfassen": "Erfassen",
+      "quelle": {
+        "abnahme": "Vorbehalt Abnahme {{nummer}}",
+        "portal": "vom Kunden im Portal, Fall {{nummer}}",
+        "service": "Service-Fall {{nummer}}"
+      }
     },
     "beteiligte": {
       "titel": "Beteiligte",
@@ -7236,7 +7247,7 @@
     "mahnstufeKurz": "{{stufe}}. Mahnung",
     "art": {
       "anzahlung": "Anzahlung",
-      "teilzahlung": "Teilrechnung",
+      "teilzahlung": "Zwischenrechnung",
       "schluss": "Schlussrechnung",
       "service": "Service",
       "wartung": "Wartung",
@@ -7463,7 +7474,8 @@
       "stundensatzHinweis": "Für Service-Rechnungen aus dem Rapport.",
       "abaninjaMail": "Beleg-Adresse AbaNinja (DeepBox)",
       "abaninjaMailHinweis": "Freigegebene Lieferantenrechnungen gehen als PDF an diese Adresse. Leer = es wird nichts verschickt.",
-      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben."
+      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben.",
+      "abaninjaMailHalora": "Beleg-Adresse AbaNinja Halora (DeepBox)"
     },
     "pdf": {
       "titel": "Rechnung {{nummer}}",
@@ -7490,8 +7502,8 @@
       "mahntext3": "Letzte Mahnung: Die Rechnung {{nummer}} vom {{datum}} ist weiterhin offen. Ohne Zahlung bis zur Frist leiten wir weitere Schritte ein.",
       "referenz": "Ihre Referenz",
       "art": {
-        "anzahlung": "Akontorechnung",
-        "teilzahlung": "Teilrechnung",
+        "anzahlung": "Anzahlungsrechnung",
+        "teilzahlung": "Zwischenrechnung",
         "schluss": "Schlussrechnung",
         "frei": "Rechnung"
       },
@@ -7853,12 +7865,22 @@
       "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
       "allesGut": "Betrag und Angaben sind vollständig.",
       "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
-      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart.",
+      "offeneMaengel": "Im Projekt sind noch {{anzahl}} Mängel offen."
     },
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
-    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}",
+    "halora": {
+      "freigebenStellen": "Freigeben und stellen",
+      "nurFreigebende": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+      "nachFreigabe": "Danach wird das PDF im Halora-Stil abgelegt und die Rechnung geht an das AbaNinja von Halora.",
+      "freigegeben": "Freigegeben von {{name}} am {{datum}}.",
+      "ohneKonto": "AbaNinja für Halora ist noch nicht eingerichtet. Die Rechnung geht hinüber, sobald der Zugang eingetragen ist.",
+      "fehler": "Noch nicht in AbaNinja ({{code}}). Halora Work versucht es von selbst wieder.",
+      "wartet": "Geht in der nächsten Stunde an AbaNinja."
+    }
   },
   "spesen": {
     "titel": "Spesen",
@@ -14870,14 +14892,25 @@
     "unterzeichnerText": "Der Vertrag gilt erst als unterschrieben, wenn alle eingetragenen Personen unterzeichnet haben.",
     "unterzeichnerWer": "Wer unterschreibt mit?",
     "unterzeichnerKeine": "Niemand sonst hat Zugang zu diesem Gebäude. Lade die Person zuerst in der Kundenakte im Abschnitt «Kundenportal» unter «Personen» ein.",
+    "unterzeichnerOhneHandy": "Bei dieser Person ist keine Handynummer erfasst. Der Code zum Unterschreiben kommt per SMS und käme nicht an. Trage die Nummer zuerst beim Kontakt ein, oder die Person unterschreibt auf Papier.",
     "unterzeichnerEintragen": "Eintragen",
     "unterzeichnerGesetzt": "Die Person ist eingetragen. Sie sieht den Vertrag in ihrem Portal.",
     "unterzeichnerEntfernen": "{{name}} muss nicht unterschreiben",
     "unterzeichnerEntfernt": "{{name}} muss nicht mehr unterschreiben.",
+    "unterzeichnerFrage": "{{name}} wirklich entfernen? Der Vertrag gilt dann ohne diese Unterschrift.",
+    "unterzeichnerJa": "Ja, entfernen",
+    "nichtBerechtigt": "Du kannst Werkverträge nicht fürs Portal freigeben. Bitte wende dich an die Administration.",
+    "nichtBerechtigtWer": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}.",
     "unterschrieben": "Unterschriebener Vertrag (PDF)",
     "unterschriebenFehlt": "Der unterschriebene Vertrag ist noch nicht als PDF abgelegt. Er entsteht, sobald der Kunde ihn im Portal öffnet."
   },
   "portalWahl": {
+    "wunsch": {
+      "titel": "Wunsch des Kunden aus dem Portal vom {{datum}}",
+      "offen": "noch nicht beantwortet",
+      "beantwortet": "beantwortet",
+      "zurAufgabe": "Zur Aufgabe mit der Antwort"
+    },
     "titel": "Auswahl im Portal",
     "an": "Kunde kann wählen",
     "aus": "Aus",

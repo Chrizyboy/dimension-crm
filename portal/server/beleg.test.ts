@@ -46,7 +46,14 @@ describe('Inhalt des Belegs', () => {
     const i = belegInhalt(BELEG)
     expect(i.titel).toBe('Nachweis der Unterschrift zu Ihrem Werkvertrag')
     // 23:41 Weltzeit ist in der Schweiz schon der 17.: Der Abschlusstag darf nicht um einen Tag danebenliegen.
-    expect(i.einleitung).toContain('seit dem 17.01.2027 abgeschlossen')
+    // Ohne Person, die für uns unterschreibt, behauptet der Nachweis keinen Abschluss mit allen Unterschriften.
+    expect(i.einleitung).toContain(
+      'Auf Seite der Bauherrschaft haben alle Personen unterschrieben, zuletzt am 17.01.2027.',
+    )
+    expect(i.einleitung).not.toContain('abgeschlossen')
+    const mitUns = belegInhalt({ ...BELEG, absender: 'Halora Energie AG', halora: 'Anna Beispiel' })
+    expect(mitUns.einleitung).toContain('Alle Personen haben unterschrieben, für Halora Energie AG Anna Beispiel.')
+    expect(mitUns.einleitung).toContain('seit dem 17.01.2027 abgeschlossen')
     expect(i.abschnitte[0]?.zeilen).toEqual([
       { name: 'Vertrag', text: 'Werkvertrag Dach und Solaranlage' },
       { name: 'Nummer', text: '200031' },
@@ -54,7 +61,7 @@ describe('Inhalt des Belegs', () => {
       { name: 'Prüfsumme (SHA-256)', text: Array(16).fill('a3f1').join(' ') },
     ])
     expect(i.abschnitte[1]?.zeilen).toEqual([
-      { name: 'Hans Meier (Eigentümer)', text: 'am 15.01.2027 um 14:32 Uhr im Kundenportal, mit einem Code per SMS' },
+      { name: 'Hans Meier (Eigentümer)', text: 'am 15.01.2027 um 14.32 Uhr im Kundenportal, mit einem Code per SMS' },
       { name: 'Sandra Meier (Miteigentümer)', text: 'auf Papier unterschrieben, erfasst am 17.01.2027' },
     ])
     expect(i.abschnitte[2]?.zeilen.map((z) => z.text)).toEqual([
@@ -78,14 +85,14 @@ describe('Inhalt des Belegs', () => {
     expect(i.abschnitte).toHaveLength(2)
     expect(i.abschnitte[1]?.zeilen[1]).toEqual({ name: 'Sandra Meier', text: 'en attente' })
     expect(i.abschnitte[1]?.zeilen[0]?.text).toBe(
-      'le 15.01.2027 à 14:32 dans l’espace client, avec un code reçu par SMS',
+      'le 15.01.2027 à 14 h 32 dans l’espace client, avec un code reçu par SMS',
     )
     // Der Dateiname kommt in einen Kopf der Antwort: nur Buchstaben, Ziffern und Bindestrich.
     expect(i.dateiname).toBe('halora-preuve-signature-etcx.pdf')
   })
 
   it('rechnet Sommerzeit richtig und übersteht ein kaputtes Datum', () => {
-    expect(schweizerZeit('2027-07-01T22:30:00Z')).toEqual({ tag: '02.07.2027', zeit: '00:30' })
+    expect(schweizerZeit('2027-07-01T22:30:00Z')).toEqual({ tag: '02.07.2027', zeit: '0.30' })
     expect(schweizerZeit('kein Datum')).toEqual({ tag: '', zeit: '' })
     expect(schweizerZeit(null)).toEqual({ tag: '', zeit: '' })
   })
@@ -106,7 +113,7 @@ describe('Beleg als PDF', () => {
     expect(belegInhalt(mit).abschnitte[1]?.zeilen).toEqual([
       {
         name: 'Hans Meier (Eigentümer)',
-        text: 'am 15.01.2027 um 14:32 Uhr im Kundenportal von Hand unterschrieben und mit einem Code per SMS bestätigt',
+        text: 'am 15.01.2027 um 14.32 Uhr im Kundenportal von Hand unterschrieben und mit einem Code per SMS bestätigt',
         striche,
       },
     ])

@@ -15,11 +15,14 @@ const HOECHSTENS_BYTES = 12_000
 const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] }> = {
   '/api/code': { aktion: 'code', sitzung: false, felder: ['email'] },
   '/api/anmelden': { aktion: 'anmelden', sitzung: false, felder: ['email', 'code'] },
+  // Telefon und E-Mail der Firma, auch ohne Anmeldung: Wer nicht hineinkommt, muss uns erreichen können.
+  '/api/kontakt': { aktion: 'kontakt', sitzung: false, felder: ['sprache'] },
   '/api/sicht': { aktion: 'sicht', sitzung: true, felder: [] },
   '/api/abmelden': { aktion: 'abmelden', sitzung: true, felder: [] },
   '/api/abmelden-alle': { aktion: 'abmelden_alle', sitzung: true, felder: [] },
   '/api/sprache': { aktion: 'sprache', sitzung: true, felder: ['sprache'] },
   '/api/dokument': { aktion: 'dokument', sitzung: true, felder: ['fassung'] },
+  '/api/rechnung': { aktion: 'rechnung', sitzung: true, felder: ['rechnung'] },
   '/api/unterschrift-code': {
     aktion: 'unterschrift_code',
     sitzung: true,

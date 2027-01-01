@@ -117,11 +117,17 @@ async function sharepointOrdner(s: ServerSchritt): Promise<ServerErgebnis> {
 /** Kunde in AbaNinja: verknüpfen, wenn genau ein Kunde mit derselben Mail da ist, sonst neu anlegen. */
 async function abaninjaKunde(s: ServerSchritt): Promise<ServerErgebnis> {
   if (!s.kontakt_id) return uebersprungen('kein_kontakt')
-  const [k] = await dienst.lies<(aba.CrmKunde & { id: string; abaninja_id: string | null })[]>(
-    `kontakte?id=eq.${s.kontakt_id}&select=id,art,anrede,vorname,nachname,firma,email,telefon,sprache,kundennummer,abaninja_id`,
+  const [k] = await dienst.lies<(aba.CrmKunde & { id: string; abaninja_id: string | null; mandant: string })[]>(
+    `kontakte?id=eq.${s.kontakt_id}&select=id,art,anrede,vorname,nachname,firma,email,telefon,sprache,kundennummer,abaninja_id,mandant`,
   )
   if (!k) return uebersprungen('kein_kontakt')
   if (k.abaninja_id) return { ergebnis: 'ok', meldung: 'abaninja_schon' }
+  // Jedes Mandat in sein eigenes AbaNinja-Konto, nie in das eines anderen.
+  if (!aba.eingerichtet(k.mandant)) return uebersprungen('nicht_eingerichtet')
+  return await aba.imMandat(k.mandant, () => kundeVerknuepfen(k))
+}
+
+async function kundeVerknuepfen(k: aba.CrmKunde & { id: string }): Promise<ServerErgebnis> {
   const [o] = await dienst.lies<{ strasse: string | null; plz: string | null; ort: string | null }[]>(
     `objekte?kontakt_id=eq.${k.id}&geloescht_am=is.null&select=strasse,plz,ort&order=erstellt_am.desc&limit=1`,
   )

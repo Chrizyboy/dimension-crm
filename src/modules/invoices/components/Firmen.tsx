@@ -2,6 +2,7 @@ import { NurAdministration } from '@/components/shared/NurAdministration'
 import { Save } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMandat } from '@/stores/mandat'
 import { Fehlerzustand } from '@/components/shared/Zustaende'
 import { Button } from '@/components/ui/button'
 import { Skelett } from '@/components/ui/diverses'
@@ -99,7 +100,11 @@ function RechnungsEinstellungen() {
   const { laeuft, aus } = useAktion()
   const [frist, setFrist] = useState(String(e.mahnfrist_tage))
   const [satz, setSatz] = useState(formatChf(e.service_stundensatz_rappen))
-  const [beleg, setBeleg] = useState(e.eingang?.abaninja_mail ?? '')
+  // Halora hat ein eigenes AbaNinja-Konto (Chris 1.1.2027), also auch eine eigene Beleg-Adresse.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
+  const [beleg, setBeleg] = useState(
+    (halora ? e.eingang?.mandate?.halora?.abaninja_mail : e.eingang?.abaninja_mail) ?? '',
+  )
   const rappen = parseChf(satz)
   const belegOk = !beleg.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(beleg.trim())
   return (
@@ -140,7 +145,7 @@ function RechnungsEinstellungen() {
         </Feld>
         <Feld
           id="einst-abaninja-mail"
-          label={t('rechnungen.einstellungen.abaninjaMail')}
+          label={t(halora ? 'rechnungen.einstellungen.abaninjaMailHalora' : 'rechnungen.einstellungen.abaninjaMail')}
           hinweis={t('rechnungen.einstellungen.abaninjaMailHinweis')}
           {...(belegOk ? {} : { fehler: t('rechnungen.einstellungen.abaninjaMailFalsch') })}
           className="sm:col-span-2"
@@ -165,7 +170,15 @@ function RechnungsEinstellungen() {
                     ...e,
                     mahnfrist_tage: Number(frist),
                     service_stundensatz_rappen: rappen ?? e.service_stundensatz_rappen,
-                    eingang: { ...e.eingang, abaninja_mail: beleg.trim() || null },
+                    eingang: halora
+                      ? {
+                          ...e.eingang,
+                          mandate: {
+                            ...e.eingang?.mandate,
+                            halora: { ...e.eingang?.mandate?.halora, abaninja_mail: beleg.trim() || null },
+                          },
+                        }
+                      : { ...e.eingang, abaninja_mail: beleg.trim() || null },
                   }),
                 {
                   de: 'Gespeichert',
@@ -196,7 +209,7 @@ export function Firmen() {
           <FirmaKarte key={`${f.id}${f.iban ?? ''}${f.name}`} firma={f} />
         ))}
         <RechnungsEinstellungen
-          key={`${String(e.mahnfrist_tage)}-${String(e.service_stundensatz_rappen)}-${e.eingang?.abaninja_mail ?? ''}`}
+          key={`${String(e.mahnfrist_tage)}-${String(e.service_stundensatz_rappen)}-${e.eingang?.abaninja_mail ?? ''}-${e.eingang?.mandate?.halora?.abaninja_mail ?? ''}`}
         />
       </div>
     </NurAdministration>

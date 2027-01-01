@@ -6,6 +6,35 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.67
+
+- Kundenportal (Halora, noch aus): **vierte unabhängige Prüfung**. Meilensteine gelten erst als abgeschlossen, wenn wirklich gebaut wurde. Unterschreiben zwei Personen, sieht jede ihren Vertrag und liest, wessen Unterschrift noch fehlt; Halora Work warnt, wenn der zweiten Person die Handynummer für den Code fehlt. Ein abgelaufener Code führt zurück zu «Code anfordern». Wer die Offerte betreut, steht schon vor dem Vertrag als Ansprechperson da.
+- Kundenportal (Halora, noch aus): **dritte unabhängige Prüfung**. Vor der Unterschrift stehen Werklohn, Auswahl und Raten da und wohin der Code geht; die Meldung zum falschen Code steht beim Feld; Neuladen verliert den Schritt nicht. Nach der Unterschrift nennt das Portal die erste Rate mit Betrag. Eine Rechnung erscheint beim Kunden erst, wenn sie **versendet** ist, nicht schon beim Stellen. Die SMS nennt den Code vor der Vertragsnummer. Eine Störung aus dem Portal hängt gleich an der Anlage, und ihre Frist endet nie später als die Zusage an den Kunden.
+- Kundenportal (Halora, noch aus): **zweite unabhängige Prüfung**. Nach der Unterschrift steht «So geht es weiter», der Nachweis liegt auch unter «Unterlagen», Abmelden gilt in jedem Fenster, bei einer Störung steht eine eigene Seite mit «Noch einmal versuchen». Fragen tragen den Bezug zu genau dem Projekt oder der Rechnung. Hochladen nimmt mehrere Dateien und fragt bei einer doppelten Datei nach. Es gibt eine Druckansicht.
+- Kundenportal (Halora, noch aus): Nach einer Frage, Nachricht oder Störungsmeldung bekommt der Kunde von selbst eine kurze **Eingangsbestätigung per E-Mail**: Nummer, bis wann wir uns melden, Telefon für Dringendes. Ohne seinen Text und ohne Link.
+- Offerten und Werkverträge: Der **Wunsch des Kunden aus dem Portal** steht in der Offert-Akte. **… muss nicht unterschreiben** fragt zuerst nach, und **Fürs Portal freigeben** sagt gleich, wer freigeben darf.
+- Kundenportal (Halora, noch aus): neuer Bereich **Projekt**. Der Kunde sieht den Weg vom Auftrag bis zur Übergabe als sechs Meilensteine mit den Schritten in seiner Sprache. Der Stand kommt direkt aus dem Fahrplan der Projekt-Akte: Was du dort erledigst oder als eingereicht setzt, sieht er sofort, mit Datum. Notizen, Fristen und interne Schritte sieht er nie.
+- Kundenportal (Halora, noch aus): **Zahlungen und Rechnungen**. Der Kunde sieht seinen Zahlungsplan mit jeder Rate (folgt, offen mit Zahlbar-bis, bezahlt am) und seine übrigen Rechnungen, mit denselben Zahlen wie hier. Das PDF kann er öffnen, wenn es hier abgelegt ist. Entwürfe, Stornos und Mahnstufen sieht er nie, und das Portal mahnt nicht.
+- Kundenportal (Halora, noch aus): **Anlage**. Der Kunde sieht seine Anlage aus der Anlage-Akte: Komponenten mit Seriennummer, Garantie-Daten, Link zum Monitoring des Herstellers, Wartungsvertrag und jeden Service-Fall mit Stand und Termin. Interne Texte eines Falls sieht er nie.
+- Kundenportal (Halora, noch aus): **Telefon und E-Mail von Halora** stehen jetzt auf der Anmeldeseite und unter «Hilfe», zum Antippen. Es ist dieselbe Nummer wie im Werkvertrag.
+- Kundenportal (Halora, noch aus), nach einer unabhängigen Prüfung Klick für Klick: Die Startseite zeigt dieselben Meilensteine wie «Projekt» und zuoberst, was für den Kunden ansteht (offene Zahlung, Service-Einsatz). Der Code aus der Mail lässt sich einfügen, ein Link auf eine Seite des Portals führt nach der Anmeldung dorthin, unten stehen Impressum und Datenschutz.
+- Werkverträge (Halora, Kundenportal noch aus): **Fürs Portal freigeben** fragt neu, wer für uns unterschreibt. Ohne hinterlegte und fürs Portal freigegebene Unterschrift geht die Freigabe nicht. So gilt ein Vertrag nie als abgeschlossen, ohne dass unsere Unterschrift darin steht.
+- Kundenportal (Halora, noch aus): Nach der Unterschrift bekommt der Kunde von selbst eine kurze E-Mail als **Empfangsbeleg** (Vertrag, Tag, Uhrzeit, wo Vertrag und Nachweis liegen). Ohne Link und ohne Preis.
+- Aufgaben und Aftersales (Halora, Kundenportal noch aus): Eine Frage aus dem Kundenportal beantwortest du direkt in der Aufgabe oder im Service-Fall (**Nachricht aus dem Kundenportal**, **Antworten**). Die Aufgabe ist mit der Antwort erledigt; ohne Antwort lässt sie sich nicht abhaken. Sie geht an die Person, die den Lead oder die Offerte des Kunden betreut.
+- Projekte: Der Schritt **Anzahlung** im Fahrplan wird jetzt sicher erledigt, sobald die erste Rate bezahlt ist. Vorher konnte er offen bleiben, wenn die Raten kein Fälligkeitsdatum hatten.
+
+## 1.3.66
+
+- Richtofferte: «Termin vor Ort ab» schlägt den ersten freien Termin aus dem Kalender von Chris und Loris vor (Outlook, Abwesenheiten, gebuchte Besichtigungen, über beide Mandate).
+- Richtofferte: das Titelbild passt zur Auswahl (Solar, Wärmepumpe, Ladestation und Kombinationen), dieselben Bilder wie der Rechner auf halora.ch.
+
+## 1.3.65
+
+- Halora: Kundenrechnungen (Anzahlung, Zwischenrechnung, Schlussrechnung) geben nur Chris oder Andy frei, mit **Freigeben und stellen**. Danach liegt das PDF im Halora-Stil bei der Rechnung und sie geht als Entwurf ins eigene AbaNinja von Halora (sobald der Zugang eingetragen ist).
+- Halora: Hochgeladene Lieferantenrechnungen gehen nach der Freigabe von Chris oder Andy an die Beleg-Adresse von Halora (Rechnungen › Firmen & Einstellungen).
+- Mängel an einem Ort: Vorbehalte der Abnahme und Mängel aus dem Portal stehen im Projekt mit ihrer Herkunft; beim Stellen der Schlussrechnung steht, wie viele noch offen sind.
+- Ein Wort je Zahlung: «Zwischenrechnung» statt «Teilrechnung», bei vier Raten «1. Zwischenrechnung» und «2. Zwischenrechnung»; das PDF heisst «Anzahlungsrechnung».
+
 ## 1.3.64
 
 - Grossprojekte sind jetzt ein Magnet für grosse PV-Aufträge: In die Liste kommen nur Dächer ab 75 kWp von Firmen, die selbst entscheiden und viel Strom brauchen (ohne viel Verbrauch kein Treffer; ob der Verbrauch gemessen oder geschätzt ist, steht am Fund). Gemeinden, Kantone und reine Heizungen fallen heraus (die laufen über Ausschreibungen).

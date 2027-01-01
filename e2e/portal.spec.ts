@@ -1,8 +1,15 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { belegTests } from './portalBeleg'
+import { kontaktTests } from './portalKontakt'
 import { meldungenTests } from './portalMeldungen'
 import { offerteTests } from './portalOfferte'
+import { anlageTests } from './portalAnlage'
+import { projektTests } from './portalProjekt'
+import { pruefrundeTests } from './portalPruefrunde'
+import { pruefrunde3Tests } from './portalPruefrunde3'
+import { pruefrunde4Tests } from './portalPruefrunde4'
+import { rechnungenTests } from './portalRechnungen'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
 import { vertragTests } from './portalVertrag'
@@ -59,7 +66,10 @@ test.describe('Kundenportal am Handy', () => {
     await expect(page.getByText('Ihr Werkvertrag ist bereit.')).toBeVisible()
     await expect(page.getByText('Schritt 3 von 6: Vertrag')).toBeVisible()
     await expect(page.getByText(/spätestens Donnerstag, 21\. Januar/)).toBeVisible()
-    await expect(page.getByText('Für Sie zuständig:')).toBeVisible()
+    // Die zuständige Person ist dieselbe wie die Ansprechperson darunter: Sie steht nur einmal da.
+    await expect(page.getByText('Für Sie zuständig:')).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Ihre Ansprechperson' })).toBeVisible()
+    await expect(page.getByText('Loris Pisciotta').first()).toBeVisible()
     await expect(page.getByText('Das haben wir bereits für Sie erledigt')).toBeVisible()
     const ergebnis = await new AxeBuilder({ page }).analyze()
     expect(ergebnis.violations).toEqual([])
@@ -96,10 +106,13 @@ test.describe('Kundenportal am Handy', () => {
     await expect(page.getByText('Sie haben diesen Werkvertrag bereits unterschrieben.')).toBeVisible()
     // Die eigene Unterschrift steht bei der Person, als Zeichnung.
     await expect(page.getByRole('img', { name: 'Unterschrift von Hans Meier' })).toBeVisible()
-    await page.getByRole('link', { name: 'Start' }).click()
+    // Nach der Unterschrift steht da, wie es weitergeht, in den Worten aus der Planung.
+    const weiter = page.locator('section', { has: page.getByRole('heading', { name: 'So geht es weiter' }) })
+    await expect(weiter).toContainText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')
+    await page.getByRole('link', { name: 'Start', exact: true }).click()
     await expect(page.getByText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')).toBeVisible()
     await expect(page.getByRole('link', { name: /unterschreiben/ })).toHaveCount(0)
-    await page.getByRole('link', { name: 'Unterlagen' }).click()
+    await page.getByRole('link', { name: 'Unterlagen', exact: true }).click()
     await expect(page.getByText('unterschrieben', { exact: true })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Ansehen und unterschreiben' })).toHaveCount(0)
   })
@@ -112,7 +125,9 @@ test.describe('Kundenportal am Handy', () => {
     await bisZumCode(page)
     const zweites = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage()
     await anmelden(zweites)
-    await bisZumCode(zweites)
+    // Auf dem zweiten Gerät ist der Code schon unterwegs: Es geht dort direkt beim Code weiter.
+    await zweites.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
+    await expect(zweites.getByText(/Ihr Code ist unterwegs/)).toBeVisible()
 
     await page.getByLabel('Code (sechs Ziffern)').fill('654321')
     await page.getByRole('button', { name: 'Werkvertrag verbindlich unterschreiben' }).click()
@@ -131,7 +146,7 @@ test.describe('Kundenportal am Handy', () => {
   }) => {
     await anmelden(page)
     await fetch(`${ATTRAPPE}/sperren`)
-    await page.getByRole('link', { name: 'Unterlagen' }).click()
+    await page.getByRole('link', { name: 'Unterlagen', exact: true }).click()
     await page.getByRole('button', { name: 'Öffnen' }).first().click()
     await expect(page.getByText('Bitte melden Sie sich neu an.', { exact: false })).toBeVisible()
     await expect(page.getByLabel('Ihre E-Mail-Adresse')).toBeVisible()
@@ -223,6 +238,7 @@ test.describe('Kundenportal am PC', () => {
 })
 
 meldungenTests()
+kontaktTests()
 zugangTests()
 unterlagenTests()
 
@@ -230,3 +246,9 @@ terminTests()
 belegTests()
 offerteTests()
 vertragTests()
+projektTests()
+rechnungenTests()
+anlageTests()
+pruefrundeTests()
+pruefrunde3Tests()
+pruefrunde4Tests()

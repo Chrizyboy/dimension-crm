@@ -1,31 +1,17 @@
 // Unterlagen: die freigegebenen Fassungen von Offerte und Werkvertrag. Die Datei selbst kommt über einen Link, der
 // nach einer Minute erlischt; die Datenbank vermerkt jedes Öffnen.
 
-import { ruf } from './api.js'
+import { oeffneDatei } from './api.js'
 import { adresse, h, karte, marke, spalten, tagKurz, zeichen } from './bausteine.js'
 import { hochladenKarte } from './hochladen.js'
+import { zahlungenKarte } from './rechnungen.js'
 import { fuelle } from './texte.js'
 
 /**
- * Öffnet ein Dokument im selben Fenster (so blockiert kein Browser ein neues Fenster).
+ * Öffnet die freigegebene Fassung einer Offerte oder eines Werkvertrags.
  * @returns {Promise<string>} Fehlertext oder leer
  */
-export async function oeffneDokument(ctx, fassung) {
-  const r = await ruf('dokument', { fassung })
-  if (r.status === 401) return (ctx.abgelaufen(), '')
-  if (r.status === 404) return ctx.t.unterlagen.nichtDa
-  if (r.status !== 200 || typeof r.daten.url !== 'string') return ctx.fehlerText(r)
-  let adr
-  try {
-    adr = new URL(r.daten.url)
-  } catch {
-    return ctx.fehlerText(r)
-  }
-  // Nur Web-Adressen: nie ein Skript oder eine andere Art von Link ausführen.
-  if (adr.protocol !== 'https:' && adr.protocol !== 'http:') return ctx.fehlerText(r)
-  location.assign(adr.href)
-  return ''
-}
+export const oeffneDokument = (ctx, fassung) => oeffneDatei(ctx, 'dokument', { fassung }, ctx.t.unterlagen.nichtDa)
 
 /** Stand der Unterschrift als Marke, oder nichts, wenn dieses Dokument nicht unterschrieben wird. */
 function standMarke(t, u) {
@@ -98,6 +84,19 @@ function zeile(ctx, d, meldung) {
             t.unterschrieben,
           )
         : oeffnen,
+      // Der Nachweis der Unterschrift liegt bei den Unterlagen, nicht nur auf der Seite des Vertrags.
+      d.art === 'werkvertrag' && d.unterschrift?.unterzeichner?.some((x) => x.am && x.weg !== 'papier')
+        ? h(
+            'a',
+            {
+              klasse: 'knopf klein',
+              href: `/api/beleg.pdf?f=${encodeURIComponent(d.id)}`,
+              download: 'halora-nachweis-unterschrift.pdf',
+            },
+            zeichen('schild'),
+            ctx.t.vertrag.belegTitel,
+          )
+        : null,
       h('a', { klasse: 'knopf klein', href: `#hilfe/${d.id}` }, zeichen('hilfe'), ctx.t.anliegen.fragen),
     ),
   )
@@ -134,6 +133,8 @@ export function zeigeUnterlagen(ctx) {
       [
         alle.length ? null : h('section', { klasse: 'karte' }, h('p', null, t.leer)),
         gruppe(t.vertraege, 'werkvertrag'),
+        // In der Hauptspalte, damit eine offene Rechnung am Handy nicht ganz unten steht.
+        zahlungenKarte(ctx),
         gruppe(t.offerten, 'offerte'),
         hochladenKarte(ctx),
       ],

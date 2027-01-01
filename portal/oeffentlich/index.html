@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="/stil/meldungen.css" />
     <link rel="stylesheet" href="/stil/termin.css" />
     <link rel="stylesheet" href="/stil/offerte.css" />
+    <link rel="stylesheet" href="/stil/projekt.css" />
     <link rel="stylesheet" href="/stil/rahmen.css" />
     <link rel="icon" href="/bild/zeichen-halora.svg" type="image/svg+xml" />
   </head>
@@ -44,8 +45,11 @@
           />
           <figcaption id="hausbild-hinweis"></figcaption>
         </figure>
-        <div id="inhalt" tabindex="-1"><p class="laden" id="laden">Einen Moment bitte …</p></div>
+        <div id="inhalt" tabindex="-1" aria-busy="true">
+          <p class="laden" id="laden" role="status">Einen Moment bitte …</p>
+        </div>
       </main>
+      <footer id="fuss" hidden></footer>
     </div>
     <noscript
       ><p class="ohne-skript">Mein Halora braucht JavaScript. Bitte schalten Sie es in Ihrem Browser ein.</p></noscript

@@ -8,7 +8,14 @@ import { Checkbox } from '@/components/ui/schalter'
 import { formatChf } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
 import { fehlendeZahlangaben } from '../lib/zahlteil'
-import { ladeTrancheBetrag, ladeTrancheMeilenstein, stellen } from '../services/rechnungen'
+import { haloraNachStellen } from '../services/haloraNachStellen'
+import {
+  darfFreigeben,
+  ladeOffeneMaengel,
+  ladeTrancheBetrag,
+  ladeTrancheMeilenstein,
+  stellen,
+} from '../services/rechnungen'
 import type { RechnungVoll } from '../types'
 
 /**
@@ -18,7 +25,7 @@ import type { RechnungVoll } from '../types'
  * erreicht, braucht es ein ausdrückliches Häkchen: sonst ginge die Schlussrechnung am Tag der Unterschrift hinaus.
  */
 export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: RechnungVoll; onSchliessen: () => void }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { laeuft, aus } = useAktion()
   const tranche = useQuery({
     queryKey: ['rechnungen', 'tranche-betrag', r.zahlungsplan_id],
@@ -30,6 +37,22 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
     queryFn: () => ladeTrancheMeilenstein(r.zahlungsplan_id ?? ''),
     enabled: Boolean(r.zahlungsplan_id),
     // Fehlt die Funktion (Cloud noch ohne Update), stellt der Dialog wie bisher, ohne zu warten.
+    retry: false,
+  })
+  // Halora: Stellen ist die Freigabe, nur Chris oder Andy (Chris 1.1.2027); die Datenbank prüft es auch.
+  const halora = r.firma_daten.mandant === 'halora'
+  const freigabe = useQuery({
+    queryKey: ['rechnungen', 'darf-freigeben'],
+    queryFn: darfFreigeben,
+    enabled: halora,
+    retry: false,
+  })
+  const keineFreigabe = halora && freigabe.data === false
+  // Schlussrechnung mit offenen Mängeln (auch Vorbehalt der Abnahme, Kundenmangel): nur Hinweis, nicht gesperrt.
+  const maengel = useQuery({
+    queryKey: ['rechnungen', 'offene-maengel', r.projekt_id],
+    queryFn: () => ladeOffeneMaengel(r.projekt_id ?? ''),
+    enabled: r.art === 'schluss' && Boolean(r.projekt_id),
     retry: false,
   })
   const [trotzdem, setTrotzdem] = useState(false)
@@ -44,11 +67,19 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
         })
       : null,
     r.projekt_id && !r.visum.am ? t('rechnungen.stellen.ohneVisum') : null,
+    maengel.data ? t('rechnungen.stellen.offeneMaengel', { anzahl: maengel.data }) : null,
     ...fehlendeZahlangaben(r.firma_daten, r.mwst_rappen).map((f) => t(`rechnungen.stellen.fehlt.${f}`)),
   ].filter((x): x is string => x !== null)
 
   async function los() {
-    const ok = await aus(() => stellen(r.id), { de: 'Rechnung gestellt', fr: 'Facture émise' })
+    const ok = await aus(
+      async () => {
+        await stellen(r.id)
+        // Halora: PDF ablegen und an AbaNinja; gelingt das nicht, holt es der Zeitplan nach.
+        if (r.firma_daten.mandant === 'halora') await haloraNachStellen(r.id, (s) => i18n.getFixedT(s))
+      },
+      { de: 'Rechnung gestellt', fr: 'Facture émise' },
+    )
     if (ok) onSchliessen()
   }
 
@@ -70,15 +101,26 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
             <Button
               onClick={() => void los()}
               laedt={laeuft}
-              disabled={negativ || tranche.isLoading || meilenstein.isLoading || (vorMeilenstein && !trotzdem)}
+              disabled={
+                negativ ||
+                keineFreigabe ||
+                tranche.isLoading ||
+                meilenstein.isLoading ||
+                freigabe.isLoading ||
+                (vorMeilenstein && !trotzdem)
+              }
             >
               <CheckCircle2 />
-              {t('rechnungen.akte.stellen')}
+              {t(halora ? 'rechnungen.halora.freigebenStellen' : 'rechnungen.akte.stellen')}
             </Button>
           </>
         }
       >
-        {negativ ? (
+        {keineFreigabe ? (
+          <p role="alert" className="text-bad text-sm">
+            {t('rechnungen.halora.nurFreigebende')}
+          </p>
+        ) : negativ ? (
           <p role="alert" className="text-bad text-sm">
             {t('rechnungen.stellen.negativ')}
           </p>
@@ -114,6 +156,9 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
           </ul>
         ) : (
           <p className="text-muted-foreground text-sm">{t('rechnungen.stellen.allesGut')}</p>
+        )}
+        {halora && !keineFreigabe && (
+          <p className="text-muted-foreground mt-2 text-sm">{t('rechnungen.halora.nachFreigabe')}</p>
         )}
       </DialogInhalt>
     </Dialog>

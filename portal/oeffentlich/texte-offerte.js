@@ -107,7 +107,7 @@ export const OFFERTE = {
     ohneZusatz: 'sans option, telle que proposée',
     gewuenscht: 'Souhaité : {namen}.',
     ihrWunsch: 'Votre souhait du {tag} : {namen}.',
-    antwort: 'Réponse de {name} le {tag}',
+    antwort: '{name} a répondu le {tag}',
     dank: 'Merci. Nous avons bien reçu votre souhait.',
     zurAuswahl: 'Voir mon choix',
     leer: 'Il n’y a rien à choisir pour votre offre en ce moment. Vous trouvez l’offre dans les documents.',

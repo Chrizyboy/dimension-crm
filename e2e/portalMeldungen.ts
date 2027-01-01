@@ -33,7 +33,8 @@ export function meldungenTests() {
 
       await fetch(`${ATTRAPPE}/antworten`)
       await page.reload()
-      await expect(page.locator('.meldungsliste li')).toContainText('beantwortet')
+      // Eine Marke, nicht zwei: zuerst «neue Antwort», nach dem Lesen der Stand.
+      await expect(page.locator('.meldungsliste li')).toContainText('neue Antwort')
       await expect(page.locator('.antwort')).toContainText('Antwort von Loris Pisciotta')
       await expect(page.locator('.antwort')).toContainText('Ja, der Speicher ist im Preis enthalten.')
     })

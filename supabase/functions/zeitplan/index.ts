@@ -44,7 +44,8 @@ import { grossprojektePvNachtragen } from '../_shared/pv_register.ts'
 import { ablageAbarbeiten } from '../_shared/ablage.ts'
 import { eingangAblegen } from '../_shared/eingang_ablage.ts'
 import { anfragenAbholen, kalenderAbgleichen, mailsAbgleichen, msEinstellungen } from '../_shared/abgleich.ts'
-import { abgleichDaten, testen as abaTesten } from '../_shared/abaninja.ts'
+import { abgleichDaten, eingerichtet as abaEingerichtet, imMandat, testen as abaTesten } from '../_shared/abaninja.ts'
+import { rechnungUebergeben } from '../_shared/abaninja_crm.ts'
 import { bewertungenEinschaetzen } from '../_shared/bewertung.ts'
 import { guthaben, zugangAbgelehnt } from '../_shared/aspsms.ts'
 import { serverSchritteAbarbeiten } from '../_shared/automation_server.ts'
@@ -230,8 +231,36 @@ Deno.serve(async (req) => {
       )
       if (stunde !== 2) return 'wartet auf die Nacht'
       const seit = new Date(Date.now() - 3 * 86_400_000).toISOString()
-      const r = await dienst.rpc<Record<string, number>>('abaninja_abgleich_anwenden', { p: await abgleichDaten(seit) })
+      const daten = await imMandat('dimension', () => abgleichDaten(seit))
+      const r = await dienst.rpc<Record<string, number>>('abaninja_abgleich_anwenden', { p: daten })
       return `${r.zahlungen ?? 0} Zahlungen, ${r.belege_neu ?? 0} Lieferantenrechnungen neu`
+    })
+  }
+
+  // Halora (Chris 1.1.2027): eigenes AbaNinja-Konto. Jede Stunde gehen freigegebene (gestellte) Rechnungen als
+  // Entwurf hinüber und der Abgleich holt Nummer, Stand und Zahlungen zurück. Dimension bleibt beim Lauf in der Nacht.
+  if (abaEingerichtet('halora')) {
+    ergebnis.abaninja_halora = await job('abaninja_halora', 60, async () => {
+      const offen = await dienst.rpc<string[]>('abaninja_zu_uebergeben', { p_mandant: 'halora' })
+      let uebergeben = 0
+      for (const id of offen) {
+        try {
+          await rechnungUebergeben(id, null)
+          uebergeben++
+        } catch (f) {
+          await dienst.rpc('abaninja_uebergabe_fehler', {
+            p_id: id,
+            p_code: f instanceof DienstFehler ? f.code : 'fehler',
+          })
+        }
+      }
+      const seit = new Date(Date.now() - 3 * 86_400_000).toISOString()
+      const daten = await imMandat('halora', () => abgleichDaten(seit))
+      const r = await dienst.rpc<Record<string, number>>('abaninja_abgleich_anwenden_mandat', {
+        p_mandant: 'halora',
+        p: daten,
+      })
+      return `${uebergeben}/${offen.length} übergeben, ${r.zahlungen ?? 0} Zahlungen, ${r.belege_neu ?? 0} Lieferantenrechnungen neu`
     })
   }
 
@@ -257,7 +286,7 @@ Deno.serve(async (req) => {
     }
     if (ein.abaninja) {
       try {
-        await abaTesten()
+        await imMandat('dimension', abaTesten)
         extern.abaninja = { ok: true }
       } catch (f) {
         extern.abaninja = { ok: false, meldung: code(f) }
