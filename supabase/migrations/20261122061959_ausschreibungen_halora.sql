@@ -12,13 +12,13 @@ update public.einstellungen
    set wert = wert
      || jsonb_build_object('mandant', coalesce(wert ->> 'mandant', 'halora'))
      -- Gebiet nur um Muri (Chris 01.01.2027): ohne Westschweiz.
-     || jsonb_build_object('standorte', '["muri"]'::jsonb,
+     || jsonb_strip_nulls(jsonb_build_object('standorte', '["muri"]'::jsonb,
           -- Fehlt eine Liste, bleibt sie leer (null = kein Filter), statt alles auszuschliessen.
           'kantone', case when wert ? 'kantone' then coalesce((select jsonb_agg(k) from jsonb_array_elements_text(wert -> 'kantone') k
                                 where k not in ('FR', 'VD', 'NE', 'VS', 'JU', 'GE')), '[]') end,
           'amtsblatt_rubriken', case when wert ? 'amtsblatt_rubriken' then coalesce((select jsonb_agg(r)
                                   from jsonb_array_elements_text(wert -> 'amtsblatt_rubriken') r
-                                 where r not in ('BP-VS', 'BP-FR', 'BP-VD', 'BP-NE')), '[]') end)
+                                 where r not in ('BP-VS', 'BP-FR', 'BP-VD', 'BP-NE')), '[]') end))
      || jsonb_build_object('mandate', coalesce(wert -> 'mandate', '{}') || jsonb_build_object('halora',
           coalesce(wert #> '{mandate,halora}', jsonb_build_object(
             'signatur', jsonb_build_object(
@@ -98,12 +98,13 @@ begin
   update public.kontaktsperren set aufgehoben_am = now() where ausschreibung_id = a.id and aufgehoben_am is null;
   if a.spur = 'angebot' and a.status in ('teilnahme', 'kalkulation', 'eingereicht') and wir then
     -- AUS-03: Zuschlag an uns nie still buchen; er läuft mit Öffnungsprotokoll über «Zuschlag erfassen» (legt das Projekt an).
+    -- Nur beim ersten Lesen (simap liefert die Meldung mehrmals), auch wenn die Aufgabe schon erledigt ist.
     if not exists (select 1 from public.aufgaben x where x.bezug_tabelle = 'ausschreibungen' and x.bezug_id = a.id
                      and x.titel = 'Zuschlag erfassen: ' || a.nummer and x.geloescht_am is null) then
       perform intern.as_vermerk(a.id, 'Zuschlag an uns publiziert: bitte Zuschlag erfassen');
+      perform intern.aufgabe_einmal(coalesce(a.verantwortlich_id, (intern.as_personen('bewilligen'))[1]),
+        'Zuschlag erfassen: ' || a.nummer, current_date, 'ausschreibungen', a.id, a.titel);
     end if;
-    perform intern.aufgabe_einmal(coalesce(a.verantwortlich_id, (intern.as_personen('bewilligen'))[1]),
-      'Zuschlag erfassen: ' || a.nummer, current_date, 'ausschreibungen', a.id, a.titel);
   elsif a.spur = 'angebot' and a.status in ('teilnahme', 'kalkulation', 'eingereicht') then
     update public.ausschreibungen set status = case when wir then 'zuschlag' else 'absage' end where id = a.id;
     perform intern.as_vermerk(a.id, case when wir then 'Zuschlag erhalten' else 'Zuschlag an eine andere Firma' end);
@@ -221,7 +222,7 @@ begin
            and erledigt_am is null and geloescht_am is null;
         if v is null then
           perform intern.aufgabe_einmal(p, case when bis is null then 'Nachweis fehlt: ' else 'Nachweis erneuern: ' end || n.de || ' (' || f.name || ')',
-            coalesce(least(bis, current_date + 7), current_date), 'firmen', f.id,
+            case when bis is null then current_date else least(bis, current_date + 7) end, 'firmen', f.id,
             case when bis is null then 'Fehlt noch. Für Ausschreibungen nötig.' else 'Gültig bis ' || to_char(bis, 'DD.MM.YYYY') end);
           neu := neu + 1;
         end if;
@@ -912,7 +913,10 @@ begin
          wiedervorlage_am = intern.arbeitstage_plus(current_date, coalesce((intern.as_cfg() ->> 'nachfassen_arbeitstage')::int, 5)),
          wiedervorlage_grund = 'Nachfassen ' || a.nummer
    where id = v_lead;
-  update public.ausschreibungen set verkaufschance_id = coalesce(verkaufschance_id, v_lead) where id = a.id;
+  -- Lead im Papierkorb zählt nicht mehr: der neue wird der Lead des Dossiers.
+  update public.ausschreibungen x set verkaufschance_id = v_lead
+   where x.id = a.id and (x.verkaufschance_id is null or not exists (select 1 from public.verkaufschancen v
+                          where v.id = x.verkaufschance_id and v.geloescht_am is null));
   return v_lead;
 end
 $function$;
@@ -942,8 +946,9 @@ begin
     v_lead := coalesce((select x.verkaufschance_id from public.ausschreibungen x
                          join public.verkaufschancen v on v.id = x.verkaufschance_id and v.geloescht_am is null
                         where x.id = s.ausschreibung_id),
-                       (select verkaufschance_id from public.anschreiben
-                         where dossier_kontakt_id = s.dossier_kontakt_id and verkaufschance_id is not null limit 1),
+                       (select y.verkaufschance_id from public.anschreiben y
+                         join public.verkaufschancen v on v.id = y.verkaufschance_id and v.geloescht_am is null
+                         where y.dossier_kontakt_id = s.dossier_kontakt_id limit 1),
                        intern.as_lead(s));
     perform intern.as_kontakt_sichern(k.id);
     -- Hatte eine andere Person des Dossiers abgesagt, ist der gemeinsame Lead mit diesem Anschreiben wieder offen.
@@ -968,7 +973,7 @@ begin
            verkaufschance_id = v_lead, ausgang_id = v_ausgang, aufgabe_id = v_aufgabe
      where id = s.id;
     update public.ausschreibungen set status = case when s.art = 'nachfassen' then 'nachfassen' else 'versendet' end
-     where id = s.ausschreibung_id and status in ('bewilligt', 'entwurf', 'nachfassen');
+     where id = s.ausschreibung_id and status in ('bewilligt', 'entwurf', 'nachfassen', 'kein_interesse');
     perform intern.as_vermerk(s.ausschreibung_id,
       case s.kanal when 'mail' then 'Mail gesendet an ' when 'brief' then 'Brief gedruckt für ' else 'Anruf geplant: ' end
       || coalesce(k.firma, k.name) || case when s.art = 'nachfassen' then ' (Nachfassen)' else '' end,
@@ -1040,7 +1045,9 @@ begin
   update public.ausschreibungen set status = case when p_art = 'interesse' then 'lead' else 'kein_interesse' end
    where id = s.ausschreibung_id and (p_art = 'interesse' or not offen);
   if p_art = 'interesse' then
-    update public.verkaufschancen set stufe = 'neu', verlustgrund = null, wiedervorlage_am = null, wiedervorlage_grund = null
+    -- Der Lead gehört zur Person, die Interesse hat (nicht zu einer, die abgesagt hat).
+    update public.verkaufschancen set stufe = 'neu', verlustgrund = null, wiedervorlage_am = null, wiedervorlage_grund = null,
+           kontakt_id = coalesce(k.kontakt_id, kontakt_id)
      where id = s.verkaufschance_id and stufe in ('angeschrieben', 'kein_interesse');
   elsif not offen then
     update public.verkaufschancen set stufe = 'kein_interesse',
@@ -1157,15 +1164,17 @@ begin
    where id = new.ausschreibung_id and status = 'verworfen' and grund = 'Firma: läuft über Grossprojekte' and geloescht_am is null;
   if found then
     update public.ausschreibungen set status = 'kontakt_fehlt', grund = null where id = a.id;
-    perform intern.as_vermerk(a.id, 'Grossprojekte nimmt es nicht (' || new.ausschluss || '): zurück in die Akquise');
+    perform intern.as_vermerk(a.id, 'Grossprojekte nimmt es nicht (' || coalesce(new.ausschluss, 'gelöscht') || '): zurück in die Akquise');
     perform intern.akquise_vorbereiten(a.id);
   end if;
   return new;
 end
 $$;
 drop trigger if exists as_zurueck on public.grossprojekte;
-create trigger as_zurueck after update of ausschluss on public.grossprojekte
-  for each row when (old.ausschluss is null and new.ausschluss is not null and new.ausschreibung_id is not null)
+-- Ohne Spaltenliste: «ausschluss» setzt der Trigger «vorbereiten», nie das UPDATE selbst.
+create trigger as_zurueck after update on public.grossprojekte
+  for each row when (new.ausschreibung_id is not null and ((old.ausschluss is null and new.ausschluss is not null)
+                     or (old.geloescht_am is null and new.geloescht_am is not null)))
   execute function intern.as_gp_zurueck();
 
 -- Bestehende Dossiers: nach «nicht teilnehmen» oder «verwerfen» ist die Vergabestelle frei.

@@ -4,7 +4,7 @@
 -- beobachten, Sperre endet mit «nicht teilnehmen».
 -- Ausführen: npm run db:test
 begin;
-select plan(24);
+select plan(25);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000a50a1', 'ash-andy@test.local'),
@@ -45,6 +45,9 @@ select is((select status || ' / ' || grund from public.ausschreibungen where id 
   'verworfen / Firma: läuft über Grossprojekte', 'Baugesuch einer Firma läuft nur über Grossprojekte');
 select ok(not exists (select 1 from public.anschreiben where ausschreibung_id = (select id from t where name = 'f')),
   'kein Anschreiben an die Firma');
+update public.grossprojekte set nutzung = 'efh' where ausschreibung_id = (select id from t where name = 'f');
+select is((select status in ('kontakt_fehlt', 'entwurf') from public.ausschreibungen where id = (select id from t where name = 'f')), true,
+  'Nimmt Grossprojekte es nicht, kommt das Dossier zurück in die Akquise');
 select ok(not (intern.as_cfg() -> 'kantone') ? 'FR' and (intern.as_cfg() -> 'kantone') ? 'AG', 'Gebiet ohne Westschweiz');
 
 select is((select f.name from public.firmen f where f.id = intern.as_firma((select a from public.ausschreibungen a
