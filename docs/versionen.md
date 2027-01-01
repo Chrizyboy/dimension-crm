@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.71
+
+- Kundenmails im Mandat Halora kommen im **Halora-Design**: Logo, Karte der zuständigen Person mit Foto, Handynummer und Mail, Firmenangaben, und mit dem Knopf **Zum Kundenportal**, sobald der Kunde dort Zugang hat. Gilt für alle Mails an Kunden (Offerte, Nachfassen, Termin, Vertrag, Rechnung, Service, Wartung, Portal).
+- Offerten: neue Mail-Texte; die **Richtofferte-Mail** nennt Investition, Bandbreite und Termin vor Ort ab wie im PDF.
+
 ## 1.3.70
 
 - Leads, Offerten und Verträge: **eine gemeinsame Liste «Bis zum Vertrag»** ersetzt die fünf Checklisten (Vor Ort, Besichtigung, Unterlagen, Richtofferte, Vertragsversand). Sie steht in jeder Akte gleich und zeigt, was bis zum Vertrag noch fehlt.

@@ -9,6 +9,7 @@ import { smsSenden } from './aspsms.ts'
 import { eingerichtet } from './umgebung.ts'
 import { DienstFehler, rufe, type Bytes } from './http.ts'
 import { marketingHtml, wirdGezaehlt } from './zaehler.ts'
+import { kundenRahmen, textZuInhalt, type InlineBild, type RahmenDaten } from './kundenmail.ts'
 import { env } from './umgebung.ts'
 
 /** Ein Eintrag aus ausgang_holen (Ausschnitt). */
@@ -81,13 +82,26 @@ async function grossAnhaengen(personId: string, entwurf: string, name: string, b
  * Mail aus dem Outlook der Person senden: Entwurf anlegen, Anhänge dazu, senden. Gibt die
  * internetMessageId zurück (damit der Mail-Abgleich dieselbe Mail nicht noch einmal vermerkt).
  */
-export async function mailSenden(personId: string, a: Ausgang): Promise<string> {
+export async function mailSenden(personId: string, a: Ausgang, inline: InlineBild[] = []): Promise<string> {
   const entwurf = await graph<{ id: string; internetMessageId?: string }>(personId, '/me/messages', {
     methode: 'POST',
     inhalt: mailZuOutlook(a),
     koepfe: { Prefer: 'IdType="ImmutableId"' },
   })
   try {
+    // Bilder des Kundenmail-Rahmens (Logo, Foto der zuständigen Person) als Inline-Anhang (cid).
+    for (const b of inline)
+      await graph(personId, `/me/messages/${entwurf.id}/attachments`, {
+        methode: 'POST',
+        inhalt: {
+          '@odata.type': '#microsoft.graph.fileAttachment',
+          name: b.name,
+          contentType: b.contentType,
+          contentBytes: b.base64,
+          contentId: b.cid,
+          isInline: true,
+        },
+      })
     const ids = (a.anhaenge ?? []).map((x) => x.dokument_id)
     if (ids.length) {
       const docs = await dienst.lies<Dokument[]>(
@@ -118,6 +132,18 @@ export async function mailSenden(personId: string, a: Ausgang): Promise<string> 
     throw f
   }
   return entwurf.internetMessageId ?? entwurf.id
+}
+
+/**
+ * Kundenmail im Halora-Rahmen (Entscheid 0088): fragt die Datenbank, ob der Eintrag ihn bekommt, und setzt ihn um den
+ * Text. Scheitert die Abfrage, geht die Mail schlicht raus: der Rahmen darf den Versand nie verhindern.
+ */
+export async function mitRahmen(a: Ausgang): Promise<{ a: Ausgang; inline: InlineBild[] }> {
+  if (a.kanal !== 'mail' || a.html?.trim()) return { a, inline: [] }
+  const daten = await dienst.rpc<RahmenDaten | null>('ausgang_rahmen', { p_id: a.id }).catch(() => null)
+  if (!daten) return { a, inline: [] }
+  const r = kundenRahmen(textZuInhalt(a.text ?? ''), daten)
+  return { a: { ...a, html: r.html }, inline: r.inline }
 }
 
 /** Fehler → kurzer Schlüssel für die App. Nach einem Zeitlimit beim Senden ist offen, ob es raus ist. */
@@ -178,7 +204,8 @@ export async function ausgangAbarbeiten(limit = 10): Promise<{ gesendet: number;
         const person = a.absender_person_id ?? a.freigegeben_von
         if (!person) throw new DienstFehler('ausgang.kein_absender', 400, 'Kein Absender')
         if (!ein.microsoft) throw new Error('konfiguration:MS_CLIENT_ID')
-        extern = await mailSenden(person, a)
+        const r = await mitRahmen(a)
+        extern = await mailSenden(person, r.a, r.inline)
       }
       ok = true
       gesendet++

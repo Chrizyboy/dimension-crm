@@ -1,4 +1,3 @@
-import { mailAnrede } from '@/lib/mailAnrede'
 import { useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeft,
@@ -24,11 +23,9 @@ import { AblageLink } from '@/components/shared/AblageLink'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
 import { AufgabeKnopf } from '@/components/shared/AufgabeKnopf'
-import { MailDialog } from '@/components/shared/MailDialog'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { useAuswahl } from '@/hooks/useAuswahl'
-import i18n from '@/i18n'
 import { formatDatum } from '@/lib/format'
 import { formatKundennummer } from '@/lib/kontakt'
 import { hatRecht } from '@/lib/rechte'
@@ -37,6 +34,7 @@ import type { Offerte } from '../types'
 import type { Entscheid } from './EntscheidDialog'
 import { OFFERTEN_ZUSAETZE } from '../lib/zusaetze'
 import { NachfassChip, OffertStand } from './OffertStand'
+import { OffertMail } from './OffertMail'
 
 const EntscheidDialog = lazy(() => import('./EntscheidDialog'))
 const VersionDialog = lazy(() => import('./VersionDialog'))
@@ -272,24 +270,9 @@ export function OffertKopf({
         />
       </Knopfleiste>
       {mail && (
-        <MailDialog
-          titel={t('mail.offerteTitel', { nummer: o.nummer })}
-          vorlage={{
-            an: o.email ?? '',
-            betreff: i18n.getFixedT(o.sprache)('mail.offerte.betreff', { nummer: o.nummer }),
-            text: i18n.getFixedT(o.sprache)('mail.offerte.text', {
-              anrede: mailAnrede(i18n.getFixedT(o.sprache), o.name),
-              absender: ich?.name ?? '',
-            }),
-            sprache: o.sprache,
-            art: 'offerte',
-            kontakt_id: o.kontaktId,
-            offerte_id: o.id,
-            ...(o.verkaufschanceId ? { verkaufschance_id: o.verkaufschanceId } : {}),
-          }}
-          dateien={offertAnhaenge(dokumente)}
-          anhangPflicht={t('offerten.akte.mailOhnePdf')}
-          anhangNurPdf
+        <OffertMail
+          o={o}
+          dokumente={dokumente}
           onSchliessen={() => {
             setMail(false)
           }}
@@ -330,7 +313,3 @@ export function OffertKopf({
  * Anhänge für die Offert-Mail: angekreuzt ist das neueste PDF (die Liste kommt neueste zuerst), nicht ein
  * Foto oder eine Kalkulation, die zufällig zuoberst liegt (Prüfung 1.1.2027).
  */
-function offertAnhaenge(dokumente: { id: string; name: string }[]) {
-  const pdf = dokumente.find((d) => /\.pdf$/i.test(d.name))
-  return dokumente.map((d) => ({ id: d.id, name: d.name, vorgewaehlt: d.id === pdf?.id }))
-}

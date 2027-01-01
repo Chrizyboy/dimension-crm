@@ -61,6 +61,7 @@ Tout ce que Halora Work veut envoyer par e-mail, SMS ou courrier attend ici : of
 - L’envoi se fait uniquement sur le serveur, chaque minute. L’application ne connaît aucun accès. Le serveur n’envoie jamais de courrier.
 - Si une entrée attend plus de 4 heures de travail, une notification arrive ; après 8 heures aussi à la suppléance. Les erreurs sont signalées tout de suite.
 - Seules les automatisations que l’administration a explicitement réglées sur « automatique » envoient sans approbation. Elles portent la mention **Automatique**.
+- Les e-mails aux clients du mandat Halora reçoivent à l’envoi le cadre Halora : logo, votre texte, la carte de la personne responsable (photo, nom, fonction, portable, e-mail) et les coordonnées de l’entreprise. Si le portail client est activé et que le client y a accès avec exactement cette adresse, un bouton **Ouvrir le portail client** s’ajoute. N’ajoutez donc pas de signature avec logo dans le texte. Fournisseurs, partenaires, newsletters et envois en série restent sans cadre.
 
 ## Règles {#regeln}
 
@@ -84,6 +85,7 @@ Oui, les e-mails partent de ta propre boîte et y figurent sous « Éléments en
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Les e-mails aux clients du mandat Halora partent au design Halora, avec photo et coordonnées de la personne responsable et, si le client y a accès, le bouton **Ouvrir le portail client**. Chacun téléverse sa photo dans **Mon compte** ; sans photo, l’initiale s’affiche.
 - 01.01.2027 : Si la vérification montre une erreur rouge, **Valider** et **Plus tard** sont bloqués et la raison s’affiche au-dessus ; si Microsoft manque, le bouton devient **Envoyer depuis mon Outlook** (expéditeur et nom dans la signature deviennent les tiens). **Envoyer plus tard** n’accepte pas d’heure passée, l’adresse en **Copie à** est vérifiée, le résumé de Ma journée ne part qu’à toi. Dans la fenêtre d’e-mail (facture, offre, contrat …), un message en haut indique si ton Outlook n’est pas connecté ; après **Envoyer**, il dit clairement si l’e-mail est sous **Erreurs**.
 - 09.12.2026 : Sur le téléphone, la corbeille de sortie tient dans la largeur : dossiers en haut, liste en dessous.
 - 27.11.2026: La boîte d’envoi n’a plus d’entrée dans la barre latérale : le bouton rond **Boîte d’envoi** en haut, à côté de la cloche, montre ce qui vous attend.

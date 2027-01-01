@@ -154,7 +154,17 @@ export default function RichtofferteDialog({
       ...(ergebnis.kwp > 0 ? { leistung_kwp: ergebnis.kwp, anzahl_module: ergebnis.module } : {}),
       ...(ergebnis.speicherKwh > 0 ? { batterie: `${ergebnis.speicherKwh} kWh` } : {}),
     })
-    await markiereRichtofferte(id)
+    await markiereRichtofferte(
+      id,
+      ergebnis.investitionRappen > 0
+        ? {
+            investition_rappen: ergebnis.investitionRappen,
+            von_rappen: ergebnis.bandbreite[0],
+            bis_rappen: ergebnis.bandbreite[1],
+            termin_ab: terminAb || null,
+          }
+        : undefined,
+    )
     // Varianten in die Offerte (Chris 1.1.2027); gewählt ist die angekreuzte, vollständige.
     if (varianten.length > 1)
       await setzeAngaben(id, {

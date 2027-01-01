@@ -4302,7 +4302,7 @@
     "vertragTitel": "Contrat {{nummer}} par e-mail",
     "offerte": {
       "betreff": "Votre offre {{nummer}} de {{eigeneFirma}}",
-      "text": "{{anrede}}\n\nMerci de votre intérêt. Vous trouverez notre offre en pièce jointe. Nous restons à votre disposition pour toute question.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nMerci de votre intérêt et de votre confiance. Vous trouverez en pièce jointe notre offre {{nummer}}.\n\nNous la parcourons volontiers avec vous et l'adaptons à vos souhaits. Répondez simplement à ce message ou appelez-moi.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
     "werkvertrag": {
       "betreff": "Votre contrat d'entreprise {{nummer}} de {{eigeneFirma}}",
@@ -4313,7 +4313,7 @@
     "nachfassTitel": "E-mail de relance pour l'offre {{nummer}}",
     "nachfassen": {
       "betreff": "Votre offre {{nummer}} de {{eigeneFirma}}",
-      "text": "{{anrede}}\n\nLe {{datum}}, nous vous avons envoyé notre offre. Avez-vous pu la consulter tranquillement ? Nous répondons volontiers à vos questions ou adaptons l'offre à vos souhaits.\n\nDans l'attente de votre retour.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
+      "text": "{{anrede}}\n\nLe {{datum}}, nous vous avons envoyé notre offre. Avez-vous pu la consulter tranquillement ? Nous répondons volontiers à vos questions ou adaptons l'offre à vos souhaits. Si cela vous aide, nous la parcourons aussi brièvement avec vous par téléphone.\n\nDans l'attente de votre retour.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}"
     },
     "auftragsbestaetigung": {
       "betreff": "Votre confirmation de commande {{nummer}} de {{eigeneFirma}}",
@@ -4326,6 +4326,13 @@
     "anrede": {
       "mitName": "Bonjour {{name}},",
       "ohneName": "Bonjour,"
+    },
+    "richtofferte": {
+      "betreff": "Votre offre indicative {{nummer}} de {{eigeneFirma}}",
+      "text": "{{anrede}}\n\nMerci pour votre demande et les documents.{{uebernahme}}\n\nVous trouverez en pièce jointe votre offre indicative.{{betraege}}\n\nNous établissons l'offre définitive après une courte visite sur place{{terminAb}}. Répondez simplement à ce message ou appelez-moi pour la fixer.\n\nMeilleures salutations\n{{absender}}\n{{eigeneFirma}}",
+      "uebernahme": " Halora Energie reprend les activités de Dimension Solaire en Suisse alémanique.",
+      "betraege": " L'essentiel en bref :\nVotre investissement après subventions : environ {{investition}}\nFourchette selon le toit et l'exécution : {{von}} à {{bis}}",
+      "terminAb": " (possible dès le {{datum}})"
     }
   },
   "ausschreibungen": {
