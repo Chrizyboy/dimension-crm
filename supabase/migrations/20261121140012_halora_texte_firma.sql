@@ -386,4 +386,23 @@ begin
 end
 $$;
 
+-- 6. Lager je Mandat (Chris 01.01.2027, Karte «Eigener Lagerort nur für Halora»): Halora hat kein Lager Bulle, nur ein
+--    kleines Zwischenlager bei Sprinter Logistik in Muri. Dimension behält Lager Bulle. Bestehende Lagerorte gehören
+--    Dimension; die Liste wird aus der geltenden ergänzt, damit andere Migrationen ihre Einträge behalten.
+do $$
+declare
+  l text[] := intern.mandatstabellen();
+begin
+  if not 'lagerorte' = any (l) then
+    execute format('create or replace function intern.mandatstabellen() returns text[] language sql immutable
+                    as $f$ select %L::text[] $f$', l || 'lagerorte'::text);
+  end if;
+end;
+$$;
+select intern.richte_mandat_ein('lagerorte');
+insert into public.lagerorte (standort_id, name, mandant)
+select s.id, 'Zwischenlager Sprinter Logistik', 'halora' from public.standorte s
+ where s.kuerzel = 'muri'
+   and not exists (select 1 from public.lagerorte l where l.mandant = 'halora' and l.geloescht_am is null);
+
 select intern.mandatslogik_einrichten();

@@ -25,8 +25,9 @@ select is((select count(*) from fach where not exists (
 
 -- Konfiguration als Daten
 select is((select count(*) from public.firmen where mandant = 'dimension'), 2::bigint, 'zwei Firmen bei Dimension Solaire (GmbH Muri, Sàrl Bulle)');
-select results_eq($$ select s.kuerzel from public.lagerorte l join public.standorte s on s.id = l.standort_id $$,
-  array['bulle'], 'eigenes Lager nur in Bulle');
+select results_eq($$ select s.kuerzel from public.lagerorte l join public.standorte s on s.id = l.standort_id
+                    where l.mandant = 'dimension' $$,
+  array['bulle'], 'Dimension: eigenes Lager nur in Bulle (Halora: Zwischenlager Sprinter)');
 select is((select count(*) from public.ablauf_vorlagen), 4::bigint, 'Abläufe für PV, Wärmepumpe, Speicher, Wallbox');
 select is((select count(*) from public.ablauf_schritte s join public.ablauf_vorlagen v on v.id = s.ablauf_vorlage_id where v.schluessel = 'pv'),
   21::bigint, 'PV-Ablauf hat die 20 Schritte des V233-Fahrplans plus Inbetriebnahme (Phase 9)');

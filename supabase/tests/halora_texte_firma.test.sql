@@ -1,7 +1,7 @@
 -- Halora-Texte mit der Firma (Aufräumen 01.01.2027): Vorlagen und Termin-Link im Mandat Halora.
 -- Ausführen: npm run db:test
 begin;
-select plan(19);
+select plan(21);
 
 select is(intern.marke_im_text('Ihr Team von Dimension Solaire', 'halora'), 'Ihr Team von Halora Energie AG',
   'Halora: voller Firmenname aus firmen');
@@ -117,5 +117,9 @@ select is((select v.kontakt_id from public.verkaufschancen v
             where v.id = (select verkaufschance_id from intern.mail_eingang where kennung = 'test-zuord-2')),
   '00000000-0000-0000-0000-00000000a7c1'::uuid, 'Neuer Lead beim bestehenden Kunden');
 
+-- Lager je Mandat: Halora sieht nur das Zwischenlager Sprinter, Dimension nur Lager Bulle.
+select ok(intern.ist_mandatstabelle('lagerorte'), 'Lagerorte gehören einem Mandat');
+select is((select string_agg(name, ',' order by name) from public.lagerorte where mandant = 'halora'),
+  'Zwischenlager Sprinter Logistik', 'Halora: nur Zwischenlager Sprinter');
 select * from finish();
 rollback;
