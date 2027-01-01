@@ -3536,6 +3536,7 @@
     "grossprojekt_schon_lead": "Dieses Grossprojekt ist schon beim Verkauf. Bitte im Lead weiterarbeiten.",
     "grossprojekt_entscheid_unbekannt": "Diesen Entscheid gibt es nicht.",
     "grossprojekt_nur_ablauf": "Stand und Entscheid ändern nur die Knöpfe unten in der Akte.",
+    "grossprojekt_person_fehlt": "Bitte eine aktive Person wählen.",
     "posteingang_kein_recht": "Dafür fehlt dir das Recht (nur Administration).",
     "posteingang_nicht_gefunden": "Diese Mail gibt es nicht mehr oder du darfst sie nicht sehen.",
     "posteingang_person_fehlt": "Bitte eine aktive Person wählen.",

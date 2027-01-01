@@ -113,8 +113,8 @@ function AnVerkaufDialog({ g, onSchliessen }: { g: Grossprojekt; onSchliessen: (
   const { laeuft, aus } = useAktion()
   async function ok() {
     const fertig = await aus(() => anVerkauf(g.id), {
-      de: 'An den Verkauf übergeben: Lead angelegt',
-      fr: 'Transmis à la vente : lead créé',
+      de: 'An den Verkauf übergeben',
+      fr: 'Transmis à la vente',
     })
     if (fertig) onSchliessen()
   }

@@ -162,6 +162,25 @@ $$;
 
 -- ---------- 2. Baumeldungen: nur grosse, nicht öffentliche Gebäude ----------
 
+
+/**
+ * Stichwort am Wortanfang: «stall» trifft «Stall» und «Stallbau», aber nicht «Installation» (Prüfung Runde 5).
+ * Zusammengesetzte Wörter wie «Lagerhalle» stehen darum selbst in der Liste.
+ */
+create or replace function intern.gp_wortanfang(p_wort text, p_text text) returns boolean
+language sql immutable set search_path = '' as $$
+  select p_text ~ ('\m' || regexp_replace(lower(p_wort), '([.*+?^${}()|\[\]\\])', '\\\1', 'g'))
+$$;
+
+/** Wie `intern.gp_stichwort`, aber nur am Wortanfang (für die Nutzung aus Baugesuch-Titeln). */
+create or replace function intern.gp_stichwort_wort(p_listen jsonb, p_text text) returns text
+language sql stable set search_path = '' as $$
+  select l.key from jsonb_each(coalesce(p_listen, '{}')) l, jsonb_array_elements_text(l.value) w
+   where intern.gp_wortanfang(w, p_text)
+   order by length(w) desc, l.key
+   limit 1
+$$;
+
 /**
  * Prüft eine Meldung des Ausschreibungs-Monitors: grosses Gebäude im Text, kein Ausschluss (Einfamilienhaus …). Mit
  * `magnet.aktiv` zählen reine Heizungs-Meldungen nicht mehr und öffentliche Bauherren (Vergabestelle, Gemeinde, Kanton)
@@ -187,7 +206,7 @@ begin
   end if;
   -- Mit dem Magnet zählen nur Bauten von Betrieben (Halle, Lager, Produktion …), nicht Wohnungen, Schulen, Werkhöfe.
   gross := exists (select 1 from jsonb_array_elements_text(case when magnet then coalesce(c #> '{magnet,stichworte_gross}', st -> 'gross')
-                                                          else st -> 'gross' end) w where position(w in t) > 0);
+                                                          else st -> 'gross' end) w where intern.gp_wortanfang(w, t));
   waerme := exists (select 1 from jsonb_array_elements_text(st -> 'waerme') w where position(w in t) > 0);
   if magnet and not gross then return null; end if;
   if not (gross or waerme) then return null; end if;
@@ -209,7 +228,7 @@ begin
   values (left(coalesce(nullif(trim(p ->> 'titel'), ''), '–'), 500), p ->> 'beschreibung', coalesce(p ->> 'quelle', 'hand'),
     p ->> 'quell_id', coalesce(nullif(p ->> 'quell_url', ''), p ->> 'quelle'), p_ausschreibung, nullif(trim(p ->> 'strasse'), ''),
     nullif(p ->> 'plz', ''), nullif(trim(p ->> 'gemeinde'), ''), upper(nullif(trim(p ->> 'kanton'), '')),
-    nullif(trim(p ->> 'parzelle'), ''), v_bauherr, v_bauherr_art, intern.gp_stichwort(st -> 'nutzung', t),
+    nullif(trim(p ->> 'parzelle'), ''), v_bauherr, v_bauherr_art, intern.gp_stichwort_wort(st -> 'nutzung', t),
     waerme and position('ersatz' in t) + position('sanierung' in t) + position('remplacement' in t) > 0, v_wohnungen)
   returning id into v_id;
   perform set_config('gp.ablauf', '', true);
@@ -357,7 +376,7 @@ begin
    limit 1;
   -- Hat die Firma schon einen offenen Lead (frühere Anfrage), ist das derselbe Vorgang: verknüpfen statt ein zweiter.
   select v.id into v_lead from public.verkaufschancen v
-   where v.kontakt_id = v_kontakt and v.geloescht_am is null and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart')
+   where v.kontakt_id = v_kontakt and v.geloescht_am is null and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart', 'zur_offerte')
      and not exists (select 1 from public.grossprojekte x where x.verkaufschance_id = v.id and x.id <> g.id and x.geloescht_am is null)
    order by v.erstellt_am desc limit 1;
   if v_lead is not null then
@@ -401,7 +420,7 @@ grant execute on function public.grossprojekt_an_verkauf(uuid) to authenticated;
  * Person eintragen und damit zurücknehmen oder übergeben). Der Lead wandert mit (Trigger `gp_eine_person`).
  */
 create or replace function public.grossprojekt_verantwortlich_setzen(p_id uuid, p_person uuid) returns void
-language plpgsql security invoker set search_path = '' as $$
+language plpgsql security definer set search_path = '' as $$
 declare
   g public.grossprojekte;
 begin
@@ -411,7 +430,16 @@ begin
   if not (intern.gp_darf_bewilligen() or g.verantwortlich_id is null or g.verantwortlich_id = intern.meine_person_id()) then
     raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
   end if;
+  -- Ohne Recht zum Bewilligen: ein freies Grossprojekt nur sich selbst nehmen; das eigene an jemanden weitergeben.
+  if not intern.gp_darf_bewilligen() and g.verantwortlich_id is null and p_person is distinct from intern.meine_person_id() then
+    raise exception using errcode = '42501', message = 'grossprojekt.nicht_bewilligen';
+  end if;
+  if p_person is null or not exists (select 1 from public.personen where id = p_person and aktiv and geloescht_am is null) then
+    raise exception using errcode = 'P0001', message = 'grossprojekt.person_fehlt';
+  end if;
+  perform set_config('gp.ablauf', 'ja', true);
   update public.grossprojekte set verantwortlich_id = p_person where id = p_id;
+  perform set_config('gp.ablauf', '', true);
   perform intern.gp_vermerk(p_id, 'Verantwortlich: ' || coalesce((select name from public.personen where id = p_person), '–'));
 end
 $$;
@@ -429,15 +457,21 @@ create or replace function intern.gp_eine_person() returns trigger
 language plpgsql security definer set search_path = '' as $$
 declare
   v record;
+  verknuepft boolean;
 begin
   if new.verkaufschance_id is null or coalesce(current_setting('gp.eine_person', true), '') = 'ja' then return new; end if;
   select x.id, x.stufe, x.tour_person_id into v from public.verkaufschancen x
    where x.id = new.verkaufschance_id and x.geloescht_am is null;
   if v.id is null then return new; end if;
-  if (tg_op = 'INSERT' or old.verkaufschance_id is distinct from new.verkaufschance_id)
-     and v.stufe <> 'neu' and v.tour_person_id is not null then
+  verknuepft := tg_op = 'INSERT' or old.verkaufschance_id is distinct from new.verkaufschance_id;
+  -- Neu verknüpft: arbeitet schon jemand am Lead, oder ist das Grossprojekt noch nicht übernommen (Anfrage zu einem
+  -- Fund, den niemand angeschaut hat), bleibt der Lead bei seiner Person und das Grossprojekt folgt ihr.
+  if verknuepft and v.tour_person_id is not null and (v.stufe <> 'neu' or new.stand <> 'bewilligt' or new.verantwortlich_id is null) then
     new.verantwortlich_id := v.tour_person_id;
-  elsif new.verantwortlich_id is not null and v.tour_person_id is distinct from new.verantwortlich_id then
+  elsif (verknuepft or old.verantwortlich_id is distinct from new.verantwortlich_id)
+     and new.verantwortlich_id is not null and v.tour_person_id is distinct from new.verantwortlich_id
+     -- Gewonnene oder verlorene Leads behalten ihre Person (sonst wandern Aufträge in den Kennzahlen).
+     and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart', 'zur_offerte') then
     perform set_config('gp.eine_person', 'ja', true);
     update public.verkaufschancen set tour_person_id = new.verantwortlich_id where id = v.id;
     perform set_config('gp.eine_person', '', true);
@@ -446,7 +480,9 @@ begin
 end
 $$;
 drop trigger if exists gp_eine_person on public.grossprojekte;
-create trigger gp_eine_person before insert or update of verkaufschance_id, verantwortlich_id on public.grossprojekte
+-- «zz_»: läuft nach `verantwortlich_vorgeben` und `vorbereiten` (Trigger laufen alphabetisch).
+drop trigger if exists zz_gp_eine_person on public.grossprojekte;
+create trigger zz_gp_eine_person before insert or update of verkaufschance_id, verantwortlich_id on public.grossprojekte
   for each row execute function intern.gp_eine_person();
 
 /**
@@ -455,12 +491,26 @@ create trigger gp_eine_person before insert or update of verkaufschance_id, vera
  */
 create or replace function intern.gp_lead_folgen() returns trigger
 language plpgsql security definer set search_path = '' as $$
+declare
+  r record;
 begin
   if coalesce(current_setting('gp.eine_person', true), '') = 'ja' then return null; end if;
   perform set_config('gp.eine_person', 'ja', true);
   perform set_config('gp.ablauf', 'ja', true);
   if new.geloescht_am is not null and old.geloescht_am is null then
-    update public.grossprojekte set verkaufschance_id = null where verkaufschance_id = new.id;
+    for r in update public.grossprojekte set verkaufschance_id = null where verkaufschance_id = new.id returning id loop
+      perform intern.gp_vermerk(r.id, 'Lead im Papierkorb', jsonb_build_object('lead', new.id));
+    end loop;
+  elsif new.geloescht_am is null and old.geloescht_am is not null then
+    -- Wiederhergestellt: wieder an das Grossprojekt hängen, wenn es inzwischen keinen anderen Lead hat.
+    for r in update public.grossprojekte g set verkaufschance_id = new.id
+              where g.verkaufschance_id is null and g.geloescht_am is null
+                and g.id = (select a.grossprojekt_id from public.aktivitaeten a
+                             where a.text = 'Lead im Papierkorb' and a.details ->> 'lead' = new.id::text
+                             order by a.zeitpunkt desc limit 1)
+             returning g.id loop
+      perform intern.gp_vermerk(r.id, 'Lead wiederhergestellt', jsonb_build_object('lead', new.id));
+    end loop;
   elsif new.tour_person_id is not null and new.tour_person_id is distinct from old.tour_person_id then
     update public.grossprojekte set verantwortlich_id = new.tour_person_id
      where verkaufschance_id = new.id and verantwortlich_id is distinct from new.tour_person_id and geloescht_am is null;
@@ -474,9 +524,36 @@ drop trigger if exists gp_lead_folgen on public.verkaufschancen;
 create trigger gp_lead_folgen after update of tour_person_id, geloescht_am on public.verkaufschancen
   for each row execute function intern.gp_lead_folgen();
 
+-- Nur über `grossprojekt_verantwortlich_setzen` (Recht geprüft) oder die Abläufe: sonst setzte sich jemand per
+-- direktem Update selbst ein und nähme den Lead mit.
+create or replace function intern.gp_verantwortlich_schuetzen() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  if auth.uid() is not null and coalesce(current_setting('gp.ablauf', true), '') <> 'ja'
+     and new.verantwortlich_id is distinct from old.verantwortlich_id then
+    raise exception using errcode = '42501', message = 'grossprojekt.nur_ablauf';
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists schuetzen_verantwortlich on public.grossprojekte;
+create trigger schuetzen_verantwortlich before update of verantwortlich_id on public.grossprojekte
+  for each row execute function intern.gp_verantwortlich_schuetzen();
+
 -- Leads, die schon im Papierkorb liegen, hängen nicht mehr am Grossprojekt (nichts wird gelöscht).
 update public.grossprojekte g set verkaufschance_id = null
   from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is not null;
+
+-- Bestehende Paare angleichen, nach derselben Regel wie der Trigger (einmalig, nur offene Leads).
+select set_config('gp.eine_person', 'ja', true);
+update public.grossprojekte g set verantwortlich_id = v.tour_person_id
+  from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is null and g.geloescht_am is null
+   and v.tour_person_id is not null and g.verantwortlich_id is distinct from v.tour_person_id
+   and v.stufe in ('offen', 'warten', 'termin_vereinbart', 'zur_offerte');
+update public.verkaufschancen v set tour_person_id = g.verantwortlich_id
+  from public.grossprojekte g where v.id = g.verkaufschance_id and v.geloescht_am is null and g.geloescht_am is null
+   and g.verantwortlich_id is not null and v.tour_person_id is distinct from g.verantwortlich_id and v.stufe = 'neu';
+select set_config('gp.eine_person', '', true);
 
 
 -- ---------- 5. Glocke gebündelt ----------
@@ -662,7 +739,7 @@ begin
   -- (Trigger `gp_eine_person`).
   if v_gp.id is not null and r ->> 'ergebnis' in ('neu', 'ergaenzt')
      and exists (select 1 from public.verkaufschancen v where v.id = v_lead and v.geloescht_am is null
-                  and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart'))
+                  and v.stufe in ('neu', 'offen', 'warten', 'termin_vereinbart', 'zur_offerte'))
      and not exists (select 1 from public.grossprojekte x where x.verkaufschance_id = v_lead and x.geloescht_am is null) then
     perform set_config('gp.ablauf', 'ja', true);
     update public.grossprojekte set verkaufschance_id = v_lead where id = v_gp.id and verkaufschance_id is null;
@@ -797,7 +874,7 @@ update public.einstellungen
        "naehe": [{"bis": 30, "punkte": 10}, {"bis": 45, "punkte": 7}, {"bis": 60, "punkte": 3}],
        "weit_ab_kwp": 500,
        "stichworte_gross": ["industrie", "gewerbe", "lager", "logistik", "kühlhaus", "kühlraum", "produktion",
-                            "fabrik", "werkhalle", "gewerbehalle", "industriehalle", "lagerhalle", "stall", "einkaufszentrum",
+                            "fabrik", "werkhalle", "gewerbehalle", "industriehalle", "lagerhalle", "stall", "stallbau", "stallung", "laufstall", "rinderstall", "milchviehstall", "schweinestall", "geflügelstall", "einkaufszentrum",
                             "verteilzentrum", "supermarkt", "usine", "entrepôt", "halle industrielle", "halle artisanale",
                             "artisanal", "logistique", "frigorifique", "stabulation", "centre commercial"],
        "fahrzeit_max_weit": 90

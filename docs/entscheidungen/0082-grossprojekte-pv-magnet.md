@@ -43,9 +43,14 @@ Was der Code bis dahin tat:
    Grossprojekte nehmen keine Anfrage auf. Zurücknehmen (Nein, wieder prüfen) eines übernommenen Grossprojekts ohne
    Lead darf nur, wer übernehmen darf oder verantwortlich ist; Stufe, Schritt und Aufgaben werden dabei geleert.
    **Ein Geschäft, eine Person:** Grossprojekt und verknüpfter Lead haben immer dieselbe Person (Trigger
-   `gp_eine_person`, `gp_lead_folgen`). Beim Verknüpfen gewinnt das Grossprojekt, solange der Lead «neu» ist, sonst
-   die Person am Lead. Ein Lead im Papierkorb hängt nicht mehr am Grossprojekt. Baumeldungen zählen nur mit einem
-   Stichwort für Betriebsbauten (`magnet.stichworte_gross`), und nur Funde der Dachsuche zählen gegen `pro_woche`.
+   `zz_gp_eine_person`, `gp_lead_folgen`). Beim Verknüpfen gewinnt das Grossprojekt nur, wenn es übernommen ist und
+   der Lead «neu»; sonst (Anfrage zu einem noch nicht angeschauten Fund, Lead schon in Arbeit) gewinnt die Person am
+   Lead. Gewonnene und verlorene Leads behalten ihre Person (Kennzahlen). Die Person ändert nur
+   `grossprojekt_verantwortlich_setzen` (Trigger `schuetzen_verantwortlich`): ohne Recht zum Bewilligen nur ein freies
+   Grossprojekt für sich selbst oder das eigene weitergeben. Ein Lead im Papierkorb hängt nicht mehr am Grossprojekt,
+   wiederhergestellt hängt er wieder daran. Baumeldungen zählen nur mit einem Stichwort für Betriebsbauten
+   (`magnet.stichworte_gross`, am Wortanfang: «stall» trifft nicht «Installation»), und nur Funde der Dachsuche zählen
+   gegen `pro_woche`. Der Vorrat kennt kein Mandat: `pro_woche` gilt für beide zusammen (offen für Chris).
 4. **Ruhe.** Glocke gebündelt je Person und Lauf: eine für neue Treffer («3 neue Grossprojekte»), eine für fällige
    Schritte («2 Grossprojekte brauchen dich»). Glocke für neue Treffer ab `melden_ab` = 55 Punkten. «Mein Tag» zeigt
    die Karte zuunterst und nur, wenn die Person verantwortlich ist und etwas fällig ist oder (nur wer übernehmen darf)

@@ -3536,6 +3536,7 @@
     "grossprojekt_schon_lead": "Ce grand projet est déjà à la vente. Merci de continuer dans le lead.",
     "grossprojekt_entscheid_unbekannt": "Cette décision n’existe pas.",
     "grossprojekt_nur_ablauf": "État et décision se modifient uniquement avec les boutons en bas du dossier.",
+    "grossprojekt_person_fehlt": "Merci de choisir une personne active.",
     "posteingang_kein_recht": "Tu n’as pas le droit (administration uniquement).",
     "posteingang_nicht_gefunden": "Cet e-mail n’existe plus ou tu n’as pas le droit de le voir.",
     "posteingang_person_fehlt": "Merci de choisir une personne active.",

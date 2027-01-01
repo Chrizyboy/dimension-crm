@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(55);
+select plan(58);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -84,6 +84,10 @@ select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp
   "titel": "Neubau Überbauung mit 24 Wohnungen", "gemeinde": "Wohlen AG", "plz": "5610",
   "bauherr": "Wohnbaugenossenschaft Test", "quell_url": "https://amtsblattportal.ch/test/gp-b0"}') ->> 'grossprojekt', null,
   'Wohnüberbauung ist kein Betriebsbau: bleibt draussen');
+select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b00", "art": "baugesuch",
+  "titel": "Installation einer Wärmepumpe", "gemeinde": "Wohlen AG", "plz": "5610",
+  "bauherr": "Muster Hans", "quell_url": "https://amtsblattportal.ch/test/gp-b00"}') ->> 'grossprojekt', null,
+  '«Installation» ist kein Stall: Stichworte nur am Wortanfang');
 select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b1", "art": "baugesuch",
   "titel": "Neubau Gewerbehalle mit Büro und 24 Wohnungen", "gemeinde": "Wohlen AG", "plz": "5610",
   "bauherr": "Wohnbaugenossenschaft Test", "quell_url": "https://amtsblattportal.ch/test/gp-b1"}') ->> 'grossprojekt'), null,
@@ -164,7 +168,13 @@ select is((select verantwortlich_id from public.grossprojekte where id = (select
 update public.verkaufschancen set geloescht_am = now() where id = (select id from t where name = 'lead');
 select is((select verkaufschance_id from public.grossprojekte where id = (select id from t where name = 'hand')), null,
   'Lead im Papierkorb hängt nicht mehr am Grossprojekt');
+update public.verkaufschancen set geloescht_am = null where id = (select id from t where name = 'lead');
+select is((select verkaufschance_id from public.grossprojekte where id = (select id from t where name = 'hand')),
+  (select id from t where name = 'lead'), 'wiederhergestellt: hängt wieder am Grossprojekt');
 set local role authenticated;
+select throws_ok($$ update public.grossprojekte set verantwortlich_id = '00000000-0000-0000-0000-0000000008c1'
+  where id = (select id from t where name = 'hand') $$, '42501', 'grossprojekt.nur_ablauf',
+  'verantwortliche Person nur über den Knopf (Recht geprüft), nicht direkt');
 select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'bewilligen');
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000008c2", "role": "authenticated"}', true);
 select throws_ok($$ select public.grossprojekt_entscheiden((select id from t where name = 'schule'), 'verwerfen',
