@@ -54,6 +54,8 @@ const anfang = () => ({
   wahl: null,
   vertrag: null,
   projekt: null,
+  // Zeit «Richtpreis liegt bereit»: muss hier stehen, sonst bleibt sie nach dem Zurücksetzen für den nächsten Test an.
+  richt: null,
   protokollWeg: false,
   sprache: 'de',
   zaehler: {
