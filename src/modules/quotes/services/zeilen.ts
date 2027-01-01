@@ -145,6 +145,7 @@ export function offerteAusZeile(z: OffertZeile): Offerte {
     geaendertAm: z.geaendert_am,
     suchtext: z.suchtext ?? '',
     gueltigBis: z.gueltig_bis,
+    richtofferte: z.richtofferte ?? false,
     abgelaufen: z.abgelaufen ?? false,
     varianten: variantenAus(z.varianten),
     variante: z.variante,

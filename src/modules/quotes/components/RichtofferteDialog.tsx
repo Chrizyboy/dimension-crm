@@ -26,7 +26,7 @@ import {
   speicherAusVerbrauch,
   type RoEingabe,
 } from '../lib/richtofferte'
-import { legeOfferteAn, legePdfAb } from '../services/offerten'
+import { legeOfferteAn, legePdfAb, markiereRichtofferte } from '../services/offerten'
 import {
   ladeOffertNummer,
   ladeRichtofferteAbsender,
@@ -128,6 +128,7 @@ export default function RichtofferteDialog({
       ...(ergebnis.kwp > 0 ? { leistung_kwp: ergebnis.kwp, anzahl_module: ergebnis.module } : {}),
       ...(ergebnis.speicherKwh > 0 ? { batterie: `${ergebnis.speicherKwh} kWh` } : {}),
     })
+    await markiereRichtofferte(id)
     const nummer = await ladeOffertNummer(id)
     const bytes = await pdf(nummer)
     const name = `${tk('offerten.ro.pdf.titel')}_${nummer}_${daten.data.grundlage.name}.pdf`.replace(/[^\w.\- ]+/g, '_')

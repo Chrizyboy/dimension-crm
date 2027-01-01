@@ -123,6 +123,19 @@ export async function erstelleAuftrag(
   return v.data?.id ?? ''
 }
 
+/**
+ * Werkvertrag nur vorbereiten (Chris 1.1.2027): Projekt, Datum «Unterschrieben» und Raten entstehen erst mit der
+ * letzten Unterschrift (Portal oder von Hand). Gibt den Werkvertrag zurück.
+ */
+export async function vorbereiteAuftrag(
+  offerteId: string,
+  a: Omit<Parameters<typeof erstelleAuftrag>[1], 'unterzeichnet_am' | 'werkvertrag'>,
+): Promise<string> {
+  const { data, error } = await db().rpc('auftrag_vorbereiten', { p_offerte: offerteId, p: a as unknown as Json })
+  if (error) throw error
+  return data
+}
+
 /** Stand des Werkvertrags: erstellt, versendet, unterschrieben (datum), storniert (grund). */
 export async function setzeVertragStatus(
   id: string,

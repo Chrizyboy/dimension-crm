@@ -2096,7 +2096,8 @@
       "kundenakte": "Kundenakte",
       "version": "Neue Version",
       "verlauf": "Verlauf",
-      "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»)."
+      "mailOhnePdf": "Kein PDF der Offerte angehängt. Die Mail sagt «Im Anhang finden Sie unsere Offerte»: bitte das PDF ankreuzen oder es zuerst ablegen (über «Neue Version» oder «PDF-Werte übernehmen»).",
+      "richtofferte": "Richtofferte (unverbindlich)"
     },
     "versionen": {
       "titel": "Versionen",
@@ -2815,7 +2816,11 @@
       "rateHinzu": "Rate hinzufügen",
       "rateEntfernen": "Rate {{nr}} entfernen",
       "ratenSumme": "Zusammen {{summe}} % – es müssen genau 100 % sein.",
-      "ratenHinweis": "Die erste Rate ist die Anzahlung (fällig 10 Tage nach Unterzeichnung)."
+      "ratenHinweis": "Die erste Rate ist die Anzahlung (fällig 10 Tage nach Unterzeichnung).",
+      "vorbereitet": "Werkvertrag zu Offerte {{nummer}} vorbereitet",
+      "vorbereiten": "Werkvertrag vorbereiten",
+      "schonUnterschrieben": "Der Kunde hat schon unterschrieben (auf Papier)",
+      "erstMitUnterschrift": "Projekt, Datum «Unterschrieben» und Raten entstehen, sobald der Kunde unterschrieben hat: im Kundenportal oder hier mit «Unterschrieben» eingetragen."
     },
     "felder": {
       "gegenstand": "Gegenstand (Zeile unter den Parteien)",
@@ -2830,7 +2835,7 @@
       "divers": "Diverses",
       "art": "Dokument",
       "artHinweis": {
-        "werkvertrag": "Der Kunde unterschreibt den Werkvertrag und schickt ihn zurück.",
+        "werkvertrag": "Der Kunde unterschreibt den Werkvertrag im Kundenportal oder auf Papier.",
         "auftragsbestaetigung": "Ohne Unterschrift des Kunden: bestätigt die unterschriebene Offerte."
       },
       "positionen": "Positionen der Offerte ({{anzahl}})",
@@ -2853,7 +2858,8 @@
         "vorhanden": "Die Rechnung gibt es schon in Halora Work, sie wird beigelegt.",
         "keinRecht": "Rechnungen stellen braucht das Recht «Finanzen».",
         "schonVerrechnet": "Schon verrechnet (z. B. in AbaNinja) {{nummer}}: bitte jene Rechnung von Hand anhängen.",
-        "keinPlan": "Noch kein Zahlungsplan."
+        "keinPlan": "Noch kein Zahlungsplan.",
+        "nachUnterschrift": "Die Anzahlungsrechnung folgt, sobald der Kunde unterschrieben hat (Fälligkeit ab der Unterschrift)."
       },
       "mitUnterschrift": "Mit meiner Unterschrift unterschreiben",
       "unterschriftHinweis": "Deine Unterschrift steht im Kasten «Unterschrift {{eigeneFirma}}», dein Name darunter.",
@@ -3806,7 +3812,9 @@
     "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
     "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
-    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
+    "offerte_richtofferte": "Eine Richtofferte kann nicht angenommen werden. Bitte zuerst eine verbindliche Offerte erstellen.",
+    "auftrag_vertrag_unterschrieben": "Der Vertrag ist schon unterschrieben und lässt sich nicht mehr ändern."
   },
   "ausgang": {
     "knopf": {

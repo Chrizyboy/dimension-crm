@@ -114,6 +114,12 @@ export async function legeOfferteAn(angaben: Record<string, unknown>): Promise<s
   return data
 }
 
+/** Merkt eine Offerte als unverbindliche Richtofferte (nie annehmbar, kein Werkvertrag daraus). */
+export async function markiereRichtofferte(offerteId: string): Promise<void> {
+  const { error } = await db().from('offerten').update({ richtofferte: true }).eq('id', offerteId)
+  if (error) throw error
+}
+
 /** Zuständige Person ändern (V193: offerPerson von Hand überschreiben). */
 export async function setzeVerantwortlich(offerteId: string, personId: string | null): Promise<void> {
   const { error } = await db().from('offerten').update({ verantwortlich_id: personId }).eq('id', offerteId)

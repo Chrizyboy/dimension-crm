@@ -207,6 +207,13 @@ test('Werkvertrag 70/30 erstellen und mit Anzahlungsrechnung in den Ausgangskorb
   await d.getByLabel('Montagetermin').fill('Woche vom 9. November')
   await d.getByRole('button', { name: 'Eigenverbrauch erhöhen' }).click()
   expect(await verstoesse(page)).toEqual([])
+  // Standard: nur vorbereiten, Projekt und Raten kommen mit der Unterschrift (Chris 1.1.2027)
+  await expect(d.getByRole('button', { name: 'Werkvertrag vorbereiten' })).toBeVisible()
+  await expect(d.getByText(/entstehen, sobald der Kunde unterschrieben hat/)).toBeVisible()
+  // Hier auf Papier schon unterschrieben: dann mit Datum alles gleich, auch die Anzahlungsrechnung
+  await d.getByRole('checkbox', { name: /schon unterschrieben/ }).check()
+  await expect(d.getByLabel('Unterzeichnet am')).toBeVisible()
+  expect(await verstoesse(page)).toEqual([])
   await d.getByRole('button', { name: 'Auftrag erstellen' }).click()
 
   const akte = page.getByRole('dialog', { name: /^Werkvertrag \d+/ })

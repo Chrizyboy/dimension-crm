@@ -31,6 +31,8 @@ type Pruefpunkt = (typeof PRUEFPUNKTE)[number]
 
 /** Kann die Anzahlungsrechnung beigelegt werden? Sonst der Grund (Text-Schlüssel). */
 function rechnungMoeglich(w: Werkvertrag, finanzen: boolean): { ok: boolean; grund: string } {
+  // Chris 1.1.2027: Raten (und damit die Anzahlungsrechnung) erst ab der Unterschrift.
+  if (!w.projektId) return { ok: false, grund: 'nachUnterschrift' }
   const a = w.anzahlung
   if (!a) return { ok: false, grund: 'keinPlan' }
   if (a.rechnungId) return { ok: finanzen, grund: finanzen ? 'vorhanden' : 'keinRecht' }

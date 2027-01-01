@@ -24,7 +24,8 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
    - **Positionen der Offerte**: kommen 1:1 aus der Offerte. Bei Optionen ankreuzen, was der Kunde bestellt hat; die anderen stehen im Dokument als «nicht bestellt».
    - **Montagetermin**, **Kundenziele / vereinbarte Funktionen** (per Klick oder eigener Text) und **Bemerkungen des Kunden**.
    - **Zusätzlich vereinbart**: Monitoring, Wartungsvertrag, Diverses.
-4. **Erstellen**. Projekt, Zahlungsplan und Vertrags-PDF entstehen in einem Schritt. Raten rundet Halora Work auf ganze Franken.
+4. **Werkvertrag vorbereiten**. Der Vertrag und sein PDF entstehen, der Zahlungsplan steht als Vorschau ohne Fälligkeit darin. Projekt, Datum «Unterschrieben» und Raten entstehen erst, wenn der Kunde unterschrieben hat: im Kundenportal oder mit **Unterschrieben** in der Akte. Raten rundet Halora Work auf ganze Franken.
+5. Hat der Kunde schon auf Papier unterschrieben (oder bei einer **Auftragsbestätigung**): **Der Kunde hat schon unterschrieben** ankreuzen, Datum eintragen, **Auftrag erstellen**. Dann entsteht alles gleich.
 
 ### Vertrag und Anzahlungsrechnung senden
 
@@ -107,6 +108,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 - 01.01.2027: Hat ein Auftrag weder Module noch Batterie (z. B. Wärmepumpe), warnt die Akte: die Vorlage würde eine Photovoltaikanlage versprechen. Vor **An Kunden senden** bitte den Text prüfen. Fehlen der Firma IBAN oder MWST-Nummer, meldet **Mail vorbereiten** das: dann ohne Anzahlungsrechnung senden oder über AbaNinja verrechnen; ältere Fassungen derselben Datei erscheinen nicht mehr mehrfach in der Mail. Unter «Notiz» steht nicht mehr der technische Schlüssel der Zahlungsbedingung (z. B. «40_30_30»).
 - 01.01.2027: Die Mails zu Werkvertrag und Auftragsbestätigung lauten im Mandat Halora auf **Halora Energie AG**.
+- 01.01.2027: **Auftrag erstellen** bereitet einen Werkvertrag zuerst nur vor. Projekt, Datum «Unterschrieben» und Raten entstehen mit der letzten Unterschrift (Portal oder **Unterschrieben**); die Anzahlungsrechnung folgt dann. Aus einer Richtofferte gibt es keinen Werkvertrag mehr.
 - 31.12.2026: Kundenportal (Halora, noch aus): Der Werkvertrag kann im Portal aus der Auswahl des Kunden entstehen und wird dort direkt unterschrieben. In der Vertrags-Akte öffnest du mit **Unterschriebener Vertrag (PDF)** den Vertrag mit den Unterschriften. Wer für uns unterschreibt, gibt seine Unterschrift in **Mein Konto** dafür frei.
 - 31.12.2026: Unterschrift im Kundenportal (Halora, noch aus): Der Kunde unterschreibt den Werkvertrag neu von Hand, mit dem Finger oder der Maus, und bestätigt mit dem Code per SMS. Die Unterschrift steht in der Vertrags-Akte neben dem Namen und auf dem Nachweis als PDF.
 - 30.12.2026: AGB im Mandat Halora: Ziffer 12.3 nennt neu **5 Jahre Gewährleistung ab Abnahme** und verweist auf Ziffer 15. Bei Dimension Solaire bleibt der Wortlaut gleich.

@@ -88,6 +88,7 @@ export function OffertKopf({
           <OffertStand stand={o.stand} />
           {versendet && <NachfassChip offerte={o} />}
           {o.imEingang && <Badge ton="info">{t('offerten.akte.imEingang')}</Badge>}
+          {o.richtofferte && <Badge ton="info">{t('offerten.akte.richtofferte')}</Badge>}
           {o.status !== 'angenommen' && o.status !== 'verloren' && (OFFERTEN_ZUSAETZE || o.chanceProzent !== null) && (
             <Badge>{t('offerten.chance.kurz', { p: o.chance })}</Badge>
           )}
@@ -119,15 +120,18 @@ export function OffertKopf({
       <Knopfleiste haupt="erste">
         {versendet && (
           <>
-            <Button
-              size="sm"
-              onClick={() => {
-                setEntscheid('angenommen')
-              }}
-            >
-              <Check />
-              {t('offerten.nachfassen.angenommen')}
-            </Button>
+            {/* Eine Richtofferte ist unverbindlich: annehmen geht erst mit der verbindlichen Offerte. */}
+            {!o.richtofferte && (
+              <Button
+                size="sm"
+                onClick={() => {
+                  setEntscheid('angenommen')
+                }}
+              >
+                <Check />
+                {t('offerten.nachfassen.angenommen')}
+              </Button>
+            )}
             <Button
               size="sm"
               variant="secondary"

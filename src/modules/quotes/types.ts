@@ -170,6 +170,8 @@ export interface Offerte {
   suchtext: string
   /** Neu (Entscheid 0046) */
   gueltigBis: string | null
+  /** Unverbindliche Richtofferte: nie annehmbar, kein Werkvertrag daraus (Chris 1.1.2027). */
+  richtofferte: boolean
   abgelaufen: boolean
   varianten: OffertVariante[]
   variante: string | null

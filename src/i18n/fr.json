@@ -2096,7 +2096,8 @@
       "kundenakte": "Dossier client",
       "version": "Nouvelle version",
       "verlauf": "Historique",
-      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »)."
+      "mailOhnePdf": "Aucun PDF de l’offre joint. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord (via « Nouvelle version » ou « Reprendre les valeurs du PDF »).",
+      "richtofferte": "Offre indicative (sans engagement)"
     },
     "versionen": {
       "titel": "Versions",
@@ -2815,7 +2816,11 @@
       "rateHinzu": "Ajouter une échéance",
       "rateEntfernen": "Supprimer l’échéance {{nr}}",
       "ratenSumme": "Total {{summe}} % – il faut exactement 100 %.",
-      "ratenHinweis": "La première échéance est l’acompte (payable 10 jours après la signature)."
+      "ratenHinweis": "La première échéance est l’acompte (payable 10 jours après la signature).",
+      "vorbereitet": "Contrat pour l’offre {{nummer}} préparé",
+      "vorbereiten": "Préparer le contrat",
+      "schonUnterschrieben": "Le client a déjà signé (sur papier)",
+      "erstMitUnterschrift": "Le projet, la date « Signé » et les acomptes sont créés dès que le client a signé : dans le portail client ou saisi ici avec « Signé »."
     },
     "felder": {
       "gegenstand": "Objet (ligne sous les parties)",
@@ -2830,7 +2835,7 @@
       "divers": "Divers",
       "art": "Document",
       "artHinweis": {
-        "werkvertrag": "Le client signe le contrat d’entreprise et le renvoie.",
+        "werkvertrag": "Le client signe le contrat dans le portail client ou sur papier.",
         "auftragsbestaetigung": "Sans signature du client : confirme l’offre signée."
       },
       "positionen": "Positions de l’offre ({{anzahl}})",
@@ -2853,7 +2858,8 @@
         "vorhanden": "La facture existe déjà dans Halora Work, elle est jointe.",
         "keinRecht": "Émettre des factures nécessite le droit «Finances».",
         "schonVerrechnet": "Déjà facturé (p. ex. dans AbaNinja) {{nummer}} : veuillez joindre cette facture à la main.",
-        "keinPlan": "Pas encore d’échéancier."
+        "keinPlan": "Pas encore d’échéancier.",
+        "nachUnterschrift": "La facture d’acompte suit dès que le client a signé (échéance dès la signature)."
       },
       "mitUnterschrift": "Signer avec ma signature",
       "unterschriftHinweis": "Ta signature figure dans la case « Signature {{eigeneFirma}} », ton nom en dessous.",
@@ -3806,7 +3812,9 @@
     "finanzen_mahnfrist_laeuft": "Le délai du dernier rappel ou de la dernière relance court encore.",
     "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
-    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur."
+    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
+    "offerte_richtofferte": "Une offre indicative ne peut pas être acceptée. Établis d’abord une offre ferme.",
+    "auftrag_vertrag_unterschrieben": "Le contrat est déjà signé et ne peut plus être modifié."
   },
   "ausgang": {
     "knopf": {

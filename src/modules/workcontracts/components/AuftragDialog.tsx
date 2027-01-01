@@ -23,7 +23,7 @@ import {
 } from '../hooks/useWerkvertraege'
 import { vorschlagGegenstand, vorschlagMaterial } from '../lib/vertragInhalt'
 import { berechneZahlungsplan, eigeneTranchen, ratenGueltig, ratenStart, vorschlagKondition } from '../lib/zahlungsplan'
-import { erstelleAuftrag } from '../services/werkvertraege'
+import { erstelleAuftrag, setzeVertragStatus, vorbereiteAuftrag } from '../services/werkvertraege'
 import type { AuftragsOfferte, EigeneRate, KonditionTranche, VertragAngaben } from '../types'
 import { VertragFelder } from './VertragFelder'
 import { ZahlungWahl } from './ZahlungWahl'
@@ -72,6 +72,9 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   )
   const [datum, setDatum] = useState(alt?.unterzeichnet ?? heute())
   const [mitVertrag, setMitVertrag] = useState(true)
+  // Chris 1.1.2027: Projekt, Datum und Raten erst mit der Unterschrift. Ohne Häkchen wird der Werkvertrag nur
+  // vorbereitet; hat der Kunde schon unterschrieben (Papier), gilt das eingetragene Datum.
+  const [schonUnterschrieben, setSchonUnterschrieben] = useState(!!alt?.unterzeichnet)
   const [fehler, setFehler] = useState<string | null>(null)
   const standort = standorte.data?.find((s) => s.id === standortId)
   const spracheJetzt = sprache ?? (standort?.sprache === 'fr' ? 'fr' : o.sprache)
@@ -83,8 +86,19 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
         ? eigeneTranchen(raten)
         : []
       : tranchenAus(konditionen.finde(kondition)?.eigenschaften)
-  const vorschau =
-    rappen && datum ? berechneZahlungsplan(rappen, tranchen, spracheJetzt, datum, null, anzahlungRappen) : []
+  // Werkvertrag (nicht Auftragsbestätigung): der Kunde unterschreibt ihn noch.
+  const istWerkvertrag = mitVertrag && angaben.art !== 'auftragsbestaetigung'
+  const nurVorbereiten = istWerkvertrag && !schonUnterschrieben
+  const vorschau = rappen
+    ? berechneZahlungsplan(
+        rappen,
+        tranchen,
+        spracheJetzt,
+        nurVorbereiten ? heute() : datum || heute(),
+        null,
+        anzahlungRappen,
+      )
+    : []
   const fuerVorschlag = {
     kwp: o.kwp,
     anzahlModule: o.anzahlModule,
@@ -95,23 +109,26 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
     objekt: { strasse: null, plz: null, ort: o.ort ?? null },
   }
 
-  const speichern = useVertragAenderung(() =>
-    erstelleAuftrag(o.id, {
+  const speichern = useVertragAenderung(async () => {
+    const gemeinsam = {
       standort_id: standortId,
       sprache: spracheJetzt,
       kondition,
       vertragswert_rappen: rappen ?? 0,
-      unterzeichnet_am: datum,
-      werkvertrag: mitVertrag,
       anzahlung_rappen: anzahlungRappen,
       raten: kondition === 'eigene' ? raten : null,
       angaben,
-    }),
-  )
+    }
+    if (nurVorbereiten) return vorbereiteAuftrag(o.id, gemeinsam)
+    const vertrag = await erstelleAuftrag(o.id, { ...gemeinsam, unterzeichnet_am: datum, werkvertrag: mitVertrag })
+    // Neu auf Papier unterschrieben: der Vertrag steht gleich auf «Unterschrieben».
+    if (istWerkvertrag && vertrag && !alt?.unterzeichnet) await setzeVertragStatus(vertrag, 'unterschrieben', { datum })
+    return vertrag
+  })
 
   async function absenden() {
     setFehler(null)
-    if (!standortId || !rappen || !datum) {
+    if (!standortId || !rappen || (!nurVorbereiten && !datum)) {
       setFehler(t('werkvertraege.auftrag.pflicht'))
       return
     }
@@ -125,7 +142,12 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
     }
     try {
       const vertrag = await speichern.mutateAsync(undefined)
-      melde('ok', zweisprachig('werkvertraege.auftrag.erstellt', { nummer: o.nummer }))
+      melde(
+        'ok',
+        zweisprachig(nurVorbereiten ? 'werkvertraege.auftrag.vorbereitet' : 'werkvertraege.auftrag.erstellt', {
+          nummer: o.nummer,
+        }),
+      )
       onSchliessen(mitVertrag && vertrag ? vertrag : null)
     } catch (f) {
       const s = fachFehlerSchluessel(f)
@@ -150,7 +172,13 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           </Button>
           <Button laedt={speichern.isPending} onClick={() => void absenden()}>
             <ClipboardCheck />
-            {t(alt ? 'werkvertraege.auftrag.speichern' : 'werkvertraege.auftrag.erstellen')}
+            {t(
+              alt
+                ? 'werkvertraege.auftrag.speichern'
+                : nurVorbereiten
+                  ? 'werkvertraege.auftrag.vorbereiten'
+                  : 'werkvertraege.auftrag.erstellen',
+            )}
           </Button>
         </>
       }
@@ -201,17 +229,37 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
               }}
             />
           </Feld>
-          <Feld id="auftrag-datum" label={t('werkvertraege.auftrag.datum')} pflicht>
-            <Input
-              id="auftrag-datum"
-              type="date"
-              value={datum}
-              onChange={(e) => {
-                setDatum(e.target.value)
-              }}
-            />
-          </Feld>
+          {!nurVorbereiten && (
+            <Feld id="auftrag-datum" label={t('werkvertraege.auftrag.datum')} pflicht>
+              <Input
+                id="auftrag-datum"
+                type="date"
+                value={datum}
+                max={heute()}
+                onChange={(e) => {
+                  setDatum(e.target.value)
+                }}
+              />
+            </Feld>
+          )}
         </div>
+        {istWerkvertrag && (
+          <div className="flex flex-col gap-1">
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={schonUnterschrieben}
+                disabled={!!alt?.unterzeichnet}
+                onCheckedChange={(an) => {
+                  setSchonUnterschrieben(an === true)
+                }}
+              />
+              {t('werkvertraege.auftrag.schonUnterschrieben')}
+            </label>
+            {nurVorbereiten && (
+              <p className="text-muted-foreground text-xs">{t('werkvertraege.auftrag.erstMitUnterschrift')}</p>
+            )}
+          </div>
+        )}
         <AkteAbschnitt titel={t('werkvertraege.auftrag.zahlung')}>
           <ZahlungWahl
             kondition={kondition}
@@ -259,9 +307,10 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
 }
 
 /**
- * «Auftrag erstellen» (V232) und «Vertrag bearbeiten»: Standort, Sprache, Vertragswert inkl. MWST, Datum der
- * Unterzeichnung, Zahlungsbedingung per Klick (mit Vorschau des Zahlungsplans) und was im Vertrag steht. Speichern legt Projekt, Zahlungsplan und
- * (wahlweise) den Werkvertrag an; die Offerte gilt danach als angenommen.
+ * «Auftrag erstellen» (V232) und «Vertrag bearbeiten»: Standort, Sprache, Vertragswert inkl. MWST, Zahlungsbedingung
+ * per Klick (mit Vorschau des Zahlungsplans) und was im Vertrag steht. Ein Werkvertrag wird zuerst nur vorbereitet;
+ * Projekt, Zahlungsplan und «angenommen» kommen mit der Unterschrift (Chris 1.1.2027). Hat der Kunde schon auf
+ * Papier unterschrieben, oder ist es eine Auftragsbestätigung, legt Speichern mit dem Datum alles gleich an.
  */
 export default function AuftragDialog({
   offerteId,
