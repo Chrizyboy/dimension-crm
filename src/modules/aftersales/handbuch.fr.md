@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, innendienst, montage, geschaeftsleitung
 ---
 
@@ -46,7 +46,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 
 1. Après l’intervention, le rapport figure sous **Rapports et facturation**.
 2. Payant ? **Créer la facture** crée un brouillon dans [Factures](kapitel:invoices).
-3. Mettre le cas sur **Terminé**. Si le client revient : **Rouvrir**.
+3. **Terminé** et indiquer ce qui a été fait (va dans l’historique). Les points ouverts de la liste de contrôle et une intervention encore à venir sont signalés. Si le client revient : **Rouvrir**.
 
 ### Traiter une annonce du site web
 
@@ -93,6 +93,7 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Terminé** demande ce qui a été fait et signale les points ouverts de la liste de contrôle et une intervention encore à venir. Une intervention antérieure à l’entrée du cas est refusée ; l’historique indique les noms de l’équipe. **Planifier** avertit si la date est dans le passé ; avant la réception du cas, la base de données la refuse.
 - 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la liste des cas avec les colonnes N°, Client, Sujet, Catégorie, Priorité, Responsable, Rendez-vous, État. Filtrer par état, catégorie et personne (en haut à droite **Toutes les personnes**). Les installations s’ouvrent depuis le cas ou Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

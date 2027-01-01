@@ -113,6 +113,7 @@ select public.rapport_speichern('{"id": "00000000-0000-0000-0000-00000000b902", 
 select public.rapport_speichern('{"id": "00000000-0000-0000-0000-00000000b902", "pruefpunkte": {"erdung": true}}');
 select is((select pruefpunkte from public.rapporte where id = '00000000-0000-0000-0000-00000000b902'),
   '{"isolation": "200", "erdung": true}'::jsonb, 'Prüfpunkte einzeln gesendet werden zusammengeführt');
+update public.rapporte set pruefpunkte = pruefpunkte || '{"sichtpruefung": true, "leerlaufspannung": "420 / 418", "kurzschlussstrom": "11.2", "isolation": "200", "erdung": true, "wechselrichter": true, "instruktion": true}' where id = '00000000-0000-0000-0000-00000000b902';
 select public.rapport_abschliessen('00000000-0000-0000-0000-00000000b902', '{"ohne_unterschrift": "Kunde nicht anwesend"}');
 select ok((select ibn_am = current_date from public.anlagen where projekt_id = '00000000-0000-0000-0000-00000000b9e1'),
   'IBN legt die Anlage mit IBN-Datum an');

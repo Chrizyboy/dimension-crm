@@ -24,6 +24,11 @@ export function useMwst(): number {
   return abfrage.data ?? MWST_STANDARD
 }
 
+/** MWST-Betrag auf den Rappen genau (ohne 5-Rappen-Rundung des Totals). */
+export function mwstBetrag(rappen: number, satz: number): number {
+  return Math.round((rappen * satz) / 100)
+}
+
 /** Betrag inkl. MWST in Rappen, auf 5 Rappen gerundet. */
 export function mitMwst(rappen: number, satz: number): number {
   return rundeAuf5Rappen(rappen * (1 + satz / 100))

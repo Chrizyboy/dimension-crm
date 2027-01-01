@@ -142,6 +142,39 @@ export default function Rechnungen({
             </ReiterKnopf>
           ))}
         </ReiterListe>
+        {/* Die Leiste zeigt wie V234 nur drei Reiter; «Zu verrechnen» und «Mahnlauf» wären sonst nur über einen Link
+            erreichbar, und fällige Raten blieben liegen (Prüfung 1.1.2027). Darum hier ein Hinweis mit Sprung. */}
+        {finanzen &&
+          (aktiv === 'crm' || aktiv === 'aba') &&
+          ((anzahl.verrechnen ?? 0) > 0 || (anzahl.mahnlauf ?? 0) > 0) && (
+            <div
+              role="status"
+              className="bg-surface-2 mt-3 flex flex-wrap items-center gap-2 rounded-md px-3 py-2 text-sm"
+            >
+              {(anzahl.verrechnen ?? 0) > 0 && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    onNavigation({ reiter: 'verrechnen', rechnung: null })
+                  }}
+                >
+                  {t('rechnungen.hinweisVerrechnen', { anzahl: anzahl.verrechnen })}
+                </Button>
+              )}
+              {(anzahl.mahnlauf ?? 0) > 0 && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    onNavigation({ reiter: 'mahnlauf', rechnung: null })
+                  }}
+                >
+                  {t('rechnungen.hinweisMahnlauf', { anzahl: anzahl.mahnlauf })}
+                </Button>
+              )}
+            </div>
+          )}
         {finanzen && (
           <ReiterInhalt value="heute" className="pt-4">
             <HeutePruefen
@@ -165,7 +198,16 @@ export default function Rechnungen({
         )}
         {/* Wie V234: «Aus dem CRM» (hier entstanden) und «AbaNinja» (direkt dort gestellt, vom Abgleich übernommen). */}
         <ReiterInhalt value="crm" className="pt-4">
-          <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} quelle="crm" />
+          <RechnungListe
+            aktiveId={rechnungId}
+            onOeffnen={oeffnen}
+            filter={filter}
+            onFilter={setFilter}
+            quelle="crm"
+            onZuVerrechnen={() => {
+              onNavigation({ reiter: 'verrechnen', rechnung: null })
+            }}
+          />
         </ReiterInhalt>
         <ReiterInhalt value="aba" className="pt-4">
           <RechnungListe
@@ -177,7 +219,15 @@ export default function Rechnungen({
           />
         </ReiterInhalt>
         <ReiterInhalt value="rechnungen" className="pt-4">
-          <RechnungListe aktiveId={rechnungId} onOeffnen={oeffnen} filter={filter} onFilter={setFilter} />
+          <RechnungListe
+            aktiveId={rechnungId}
+            onOeffnen={oeffnen}
+            filter={filter}
+            onFilter={setFilter}
+            onZuVerrechnen={() => {
+              onNavigation({ reiter: 'verrechnen', rechnung: null })
+            }}
+          />
         </ReiterInhalt>
         <ReiterInhalt value="mahnlauf" className="pt-4">
           <Mahnlauf onRechnung={oeffnen} />

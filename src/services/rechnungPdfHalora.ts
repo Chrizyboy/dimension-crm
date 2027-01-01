@@ -1,3 +1,4 @@
+import { formatKundennummer } from '@/lib/kontakt'
 import type { TFunction } from 'i18next'
 import { formatChf, formatDatum } from '@/lib/format'
 import { HALORA_WEB } from '@/lib/haloraMarke'
@@ -6,6 +7,7 @@ import type { RechnungVoll } from '@/types/rechnung'
 import { Blatt, BREITE, MM, RAND } from './haloraPdf/blatt'
 import { kaesten, klein, type Reihe, type Spalte, tabelle, titel, unterzeile } from './haloraPdf/teile'
 import { zahlteilZeichnen } from './zahlteil'
+import { mwstNummerOhneZusatz } from '@/lib/mwstNummer'
 
 const chf = (rappen: number) => formatChf(rappen, { mitWaehrung: false })
 
@@ -22,14 +24,19 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
     ? t('rechnungen.pdf.mahnung', { stufe: mahnstufe, nummer: r.nummer ?? '' })
     : t(`rechnungen.pdf.art.${r.art}`, { defaultValue: t('rechnungen.pdf.art.frei') })
   const ort = [f.plz, f.ort].filter(Boolean).join(' ')
-  const firmaZeile = [f.name, [f.strasse, ort].filter(Boolean).join(', '), f.mwst_nr ? `UID ${f.mwst_nr}` : '', f.email]
+  const firmaZeile = [
+    f.name,
+    [f.strasse, ort].filter(Boolean).join(', '),
+    f.mwst_nr ? `UID ${mwstNummerOhneZusatz(f.mwst_nr)}` : '',
+    f.email,
+  ]
     .filter(Boolean)
     .join(' · ')
   const b = await Blatt.neu(`${kopfTitel} ${r.nummer ?? ''}`.trim(), {
     firma: f.name,
     zeilen: [
       [f.strasse, ort].filter(Boolean).join(', '),
-      f.mwst_nr ? t('rechnungen.pdf.uidMwst', { nummer: f.mwst_nr }) : '',
+      f.mwst_nr ? t('rechnungen.pdf.uidMwst', { nummer: mwstNummerOhneZusatz(f.mwst_nr) }) : '',
       [f.email, HALORA_WEB].filter(Boolean).join(' · '),
     ].filter(Boolean),
     fuss: firmaZeile,
@@ -47,7 +54,10 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
   ])
   b.y += 8
   titel(b, kopfTitel)
-  if (r.titel.trim() && r.titel.trim() !== r.positionen[0]?.text.trim()) unterzeile(b, r.titel)
+  // Keine Unterzeile, die nur den Kopftitel wiederholt («Teilrechnung / Teilrechnung 200005»).
+  const unter = r.titel.trim()
+  const doppelt = unter === kopfTitel || unter === `${kopfTitel} ${r.projekt_nummer ?? ''}`.trim()
+  if (unter && unter !== r.positionen[0]?.text.trim() && !doppelt) unterzeile(b, r.titel)
   else b.y -= 10
 
   const angaben: [string, string][] = [
@@ -61,7 +71,9 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
           ],
         ]
       : []),
-    ...(r.kundennummer ? [[t('rechnungen.pdf.kundennummer'), String(r.kundennummer)] as [string, string]] : []),
+    ...(r.kundennummer
+      ? [[t('rechnungen.pdf.kundennummer'), formatKundennummer(r.kundennummer)] as [string, string]]
+      : []),
     ...(r.kunden_referenz ? [[t('rechnungen.pdf.referenz'), r.kunden_referenz] as [string, string]] : []),
     [
       t('rechnungen.pdf.faellig'),
@@ -110,11 +122,7 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
     })),
     { zellen: [t('rechnungen.pdf.netto'), ...leer, chf(r.netto_rappen)] },
     {
-      zellen: [
-        t(r.inkl_mwst ? 'rechnungen.pdf.mwstInkl' : 'rechnungen.pdf.mwst', { satz }),
-        ...leer,
-        chf(r.mwst_rappen),
-      ],
+      zellen: [t('rechnungen.pdf.mwst', { satz }), ...leer, chf(r.mwst_rappen)],
     },
     { zellen: [t('rechnungen.pdf.totalInkl'), ...leer, chf(r.total_rappen)], art: 'summe' },
     ...(r.bezahlt_rappen > 0
@@ -132,7 +140,8 @@ export async function rechnungPdfHalora(r: RechnungVoll, t: TFunction, mahnstufe
   if (f.iban) {
     klein(
       b,
-      t(iban ? 'rechnungen.pdf.bankQr' : 'rechnungen.pdf.bank', {
+      // Ohne Bankname nicht «auf , IBAN …» (Prüfung 1.1.2027).
+      t(`rechnungen.pdf.${iban ? 'bankQr' : 'bank'}${f.bank?.trim() ? '' : 'OhneName'}`, {
         bank: f.bank ?? '',
         iban: ibanAnzeige(f.iban),
         firma: f.name,

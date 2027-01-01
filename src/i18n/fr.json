@@ -2903,7 +2903,8 @@
       "montage": "Montage",
       "ibn": "Mise en service",
       "schluss": "Facture finale"
-    }
+    },
+    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi."
   },
   "preise": {
     "titel": "Prix",
@@ -3763,7 +3764,23 @@
     "wahl_unterschrift_aus": "La signature dans le portail client est désactivée pour ce mandat.",
     "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
-    "unterschrift_fehlt": "Dépose d'abord ta signature."
+    "unterschrift_fehlt": "Dépose d'abord ta signature.",
+    "projekt_termin_vergangen": "La date est dans le passé. Pour un ancien projet déjà construit, cocher la case, sinon choisir une date à partir d’aujourd’hui.",
+    "baustelle_pruefpunkte_fehlen": "Des points de contrôle obligatoires manquent dans le protocole MES.",
+    "finanzen_zahlung_negativ": "Un paiement doit être supérieur à 0. Supprimer les paiements erronés dans la liste.",
+    "finanzen_zahlung_zukunft": "La date de paiement est dans le futur.",
+    "finanzen_rechnung_negativ": "Une facture d’un montant négatif ne peut pas être émise.",
+    "finanzen_vertrag_storniert": "Le contrat d’entreprise de ce projet est annulé. Plus rien n’en est facturé.",
+    "service_termin_vor_eingang": "L’intervention est antérieure à l’entrée du cas.",
+    "werkvertrag_zahlangaben_fehlen": "Pour la facture d’acompte, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Envoyer sans facture ou facturer par AbaNinja.",
+    "projekt_rueckgaengig_spaeter": "Le projet a évolué depuis cette étape de chantier (étapes, interventions ou installation). Annuler l’écraserait : merci de corriger à la main dans le planning ou la feuille de route.",
+    "papierkorb_zahlung_storniert": "La facture est annulée : le paiement n’y revient plus.",
+    "baustelle_montage_offen": "La mise en service vient après le montage : annoncer d’abord « Montage terminé ».",
+    "baustelle_messwert_ungueltig": "Une valeur mesurée du protocole MES n’est pas un nombre supérieur à zéro.",
+    "finanzen_mahnfrist_laeuft": "Le délai du dernier rappel ou de la dernière relance court encore.",
+    "projekt_datum_ungueltig": "La date est dans le futur ou bien avant le projet.",
+    "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
+    "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur."
   },
   "ausgang": {
     "knopf": {
@@ -4984,7 +5001,9 @@
         "ohne_termin": "dans la planification, date en attente",
         "geplant": "planifié",
         "gebaut": "saisi comme construit"
-      }
+      },
+      "vergangen": "La date est dans le passé. L’installation est alors considérée comme construite : projet terminé, toutes les étapes jusqu’à la mise en service faites, installation créée avec la date de mise en service. Réservé aux anciens projets déjà construits.",
+      "gebautBestaetigen": "Oui, l’installation est déjà construite et en service (reprendre un ancien projet)."
     },
     "akte": {
       "greiferzettel": "Bon de prélèvement",
@@ -4996,7 +5015,13 @@
       "zuruecknehmen": "Retour aux commandes",
       "rueckgaengig": "Annuler la dernière étape de chantier",
       "spaet_one": "{{count}} autorisation en retard",
-      "spaet_other": "{{count}} autorisations en retard"
+      "spaet_other": "{{count}} autorisations en retard",
+      "rueckgaengigFrage": {
+        "titel": "Annuler la dernière étape de chantier ?",
+        "wann": "État enregistré le {{am}}.",
+        "was": "L’état, la date de chantier et les jours de montage reviennent à l’état enregistré ; les interventions, étapes et installation créées par cette étape vont à la corbeille.",
+        "bleibt": "Si le projet a évolué depuis, Halora Work refuse plutôt que d’écraser ce travail. L’étape figure dans l’historique."
+      }
     },
     "feld": {
       "standort": "Site",
@@ -5253,7 +5278,7 @@
       "verrechnen": "À facturer"
     },
     "hinweis": {
-      "material_fehlt": "{{anzahl}} positions manquent",
+      "material_fehlt": "Positions manquantes : {{anzahl}}",
       "bewilligung_spaet": "Autorisation en retard",
       "zahlung_ueberfaellig": "Paiement en retard de {{tage}} jours",
       "ohne_termin": "sans date de chantier",
@@ -5262,7 +5287,7 @@
       "material_ok": "Matériel complet",
       "material_bestellen": "Matériel pas commandé",
       "frist": "Délai dépassé",
-      "maengel": "{{anzahl}} défauts ouverts"
+      "maengel": "Défauts ouverts : {{anzahl}}"
     },
     "woche": {
       "wer": "Projets de qui",
@@ -5323,7 +5348,8 @@
       "stundenSollIst": "Heures prévues / saisies",
       "materialSollIst": "Matériel prévu / réel",
       "verrechnet": "Facturé",
-      "stunden": "{{stunden}} h"
+      "stunden": "{{stunden}} h",
+      "nochKeineKosten": "aucun coût saisi"
     },
     "verlauf": {
       "art": {
@@ -5692,7 +5718,8 @@
         "abwesend": "{{name}} est absent·e ce jour-là",
         "baustelle": "{{name}} est prévu·e sur le chantier {{was}}",
         "service": "{{name}} a déjà l’intervention {{was}}"
-      }
+      },
+      "vergangen": "Ce rendez-vous est dans le passé. Merci de vérifier la date : le client voit le rendez-vous dans le portail."
     },
     "zuteilen": {
       "an": "Attribuer à",
@@ -5700,6 +5727,13 @@
       "hinweis": "Chez {{name}} pour attribution : qui reprend le cas ?",
       "hinweisOhne": "Personne n’est encore attribué : qui reprend le cas ?",
       "badge": "À attribuer"
+    },
+    "erledigen": {
+      "titel": "Terminer {{nummer}}",
+      "checkliste": "Liste de contrôle : {{offen}} points sur {{alle}} encore ouverts.",
+      "einsatz": "L’intervention n’est prévue que le {{datum}}.",
+      "vermerk": "Terminé",
+      "loesung": "Qu’est-ce qui a été fait ?"
     }
   },
   "wartung": {
@@ -5852,7 +5886,8 @@
       "inkl": "Par an TVA incl.",
       "hinweisTarif": "Proposition selon le tarif du site. Un prix plus bas compte comme rabais et figure sur la facture comme ligne séparée.",
       "hinweisAnfrage": "Au-delà de 100 kWc, il n’y a pas de tarif : veuillez saisir le prix offert.",
-      "abweichung": "{{prozent}} % de rabais"
+      "abweichung": "{{prozent}} % de rabais",
+      "rundung": "Arrondi"
     },
     "bedingungen": {
       "kurz": "Ensuite, le contrat se renouvelle de {{verl}} an, résiliation {{monate}} mois avant l’échéance. Facture annuelle à l’avance, payable à {{tage}} jours. Halora Work la prépare {{vorlauf}} jours avant comme brouillon."
@@ -6713,7 +6748,14 @@
       "vorbehalte": "Réserves à la réception",
       "vorbehalt": "Réserve {{nr}}",
       "vorbehaltDazu": "Ajouter une réserve",
-      "vorbehalteHinweis": "Chaque réserve devient une tâche pour le chef de projet."
+      "vorbehalteHinweis": "Chaque réserve devient une tâche pour le chef de projet.",
+      "pruefpunkteFehlen": "Aucun point de contrôle n’est encore rempli dans le protocole de mise en service.",
+      "pruefpunkteOffen": "Encore ouverts dans le protocole de mise en service : {{liste}}.",
+      "pruefpunkteTreffenNicht": "Ces points ne concernent pas cette installation.",
+      "pruefpunkteBestaetigen": "Merci de remplir les points ouverts ou de confirmer qu’ils ne concernent pas cette installation.",
+      "montageOffen": "La mise en service vient après le montage : annoncer d’abord « Montage terminé, prêt pour la MES » dans le rapport de montage.",
+      "messwertFalsch": "Saisir un nombre supérieur à zéro : {{liste}}.",
+      "pruefpunktePflicht": "Ces points de contrôle sont obligatoires pour cette installation : {{liste}}."
     },
     "neu": {
       "knopf": "Nouveau rapport",
@@ -7291,7 +7333,10 @@
         "fehler": "erreur",
         "verworfen": "rejeté"
       },
-      "mehr": "Autres actions"
+      "mehr": "Autres actions",
+      "zahlungName": "Paiement {{betrag}} du {{datum}}",
+      "ueberzahlt": "Trop-perçu : {{betrag}} payé de plus que facturé.",
+      "zuerstSpeichern": "Enregistrer d’abord les positions modifiées."
     },
     "pos": {
       "text": "Texte",
@@ -7308,7 +7353,11 @@
       "betrag": "Montant CHF",
       "datum": "Reçu le",
       "notiz": "Remarque",
-      "erfassen": "Saisir le paiement"
+      "erfassen": "Saisir le paiement",
+      "positiv": "Merci de saisir un montant supérieur à 0. Supprimer les paiements erronés dans la liste.",
+      "zukunft": "La date est dans le futur.",
+      "zuViel": "C’est {{mehr}} de plus que le montant ouvert. Enregistrer quand même (trop-perçu, reste visible dans le dossier).",
+      "zuAlt": "Plus d’un an avant la facture, merci de vérifier."
     },
     "mahnen": {
       "titel": "{{stufe}}e rappel pour {{nummer}}",
@@ -7331,15 +7380,16 @@
       "titel": "{{nummer}} par e-mail",
       "mahnungTitel": "Rappel pour {{nummer}} par e-mail",
       "pdf": "Création du PDF …",
-      "beschreibung": "L’e-mail part via la boîte d’envoi depuis ta messagerie. Normalement, la facture QR vient d’AbaNinja."
+      "beschreibung": "L’e-mail part via la boîte d’envoi depuis ta messagerie. Normalement, la facture QR vient d’AbaNinja.",
+      "ohneZahlteil": "Pour l’envoi par e-mail, il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque. Sans eux, le PDF n’a pas de section de paiement ; merci d’envoyer par AbaNinja."
     },
     "mailtext": {
       "betreff": "Facture {{nummer}} · {{titel}}",
-      "text": "Bonjour\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations",
+      "text": "Bonjour\n\nVeuillez trouver ci-joint notre facture {{nummer}} d’un montant de {{betrag}}, payable jusqu’au {{faellig}}.\n\nNous vous remercions de votre confiance.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}e rappel · facture {{nummer}}",
-      "mahnungText": "Bonjour\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez le bulletin de versement en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations",
+      "mahnungText": "Bonjour\n\nNotre facture {{nummer}} est encore ouverte. Nous vous prions de verser le montant de {{betrag}} d’ici au {{frist}}. Vous trouverez la section paiement QR en annexe.\n\nSi votre paiement a croisé ce courrier, merci de ne pas en tenir compte.\n\nMeilleures salutations\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Rappel de paiement · facture {{nummer}}",
-      "erinnerungText": "Bonjour\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec le bulletin de versement en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations"
+      "erinnerungText": "Bonjour\n\nCela vous a peut-être échappé : notre facture {{nummer}} de {{betrag}} était payable le {{faellig}}. Nous vous prions de bien vouloir effectuer le virement dans les prochains jours. Vous trouverez la facture avec la section paiement QR en annexe.\n\nSi vous avez déjà payé, veuillez ne pas tenir compte de ce message.\n\nMeilleures salutations\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Société",
@@ -7403,7 +7453,9 @@
       "an": "Facture à",
       "nummer": "Numéro de facture",
       "totalInkl": "Total TVA incluse",
-      "bankQr": "Paiement avec la section paiement QR ou sur {{bank}}, IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} »."
+      "bankQr": "Paiement avec la section paiement QR ou sur {{bank}}, IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} ».",
+      "bankOhneName": "Merci de verser le montant sur l’IBAN {{iban}}, communication {{nummer}}.",
+      "bankQrOhneName": "Paiement avec la section paiement QR ou sur l’IBAN {{iban}}, au nom de {{firma}}, communication « {{nummer}} »."
     },
     "qr": {
       "empfangsschein": "Récépissé",
@@ -7741,7 +7793,25 @@
       "offen": "Émises",
       "ueberfaellig": "En retard",
       "bezahlt": "Payées"
-    }
+    },
+    "stellen": {
+      "titel": "Émettre la facture ?",
+      "text": "La facture de {{betrag}} reçoit un numéro et la date du jour. Ensuite, elle ne peut plus qu’être annulée.",
+      "abweichung": "Le plan de paiement prévoit {{plan}}, la facture est de {{rechnung}}.",
+      "ohneVisum": "La direction de projet n’a pas encore donné son premier visa (carte « Factures à viser » dans Ma journée).",
+      "fehlt": {
+        "iban": "Il manque un IBAN valable dans les données de l’entreprise : le PDF n’a pas de section de paiement QR. Envoi alors par AbaNinja.",
+        "mwst": "Il manque le numéro TVA dans les données de l’entreprise : le PDF n’est pas une facture TVA valable."
+      },
+      "negativ": "Le montant est négatif. Un avoir ne peut pas être émis comme facture, merci de vérifier les positions.",
+      "allesGut": "Montant et données sont complets.",
+      "vorMeilenstein": "L’étape de cette tranche ({{meilenstein}}) n’est pas encore atteinte.",
+      "trotzdem": "Émettre quand même, la tranche est convenue ainsi avec le client."
+    },
+    "neuOffeneRaten_one": "Ce projet a une tranche ouverte dans le plan de paiement ({{summe}}). Une facture ici s’y ajoute et ne la remplace pas ; les tranches se facturent sous « À facturer ».",
+    "neuOffeneRaten_other": "Ce projet a {{count}} tranches ouvertes dans le plan de paiement (total {{summe}}). Une facture ici s’y ajoute et ne les remplace pas ; les tranches se facturent sous « À facturer ».",
+    "hinweisVerrechnen": "À facturer : {{anzahl}}",
+    "hinweisMahnlauf": "Relances : {{anzahl}}"
   },
   "spesen": {
     "titel": "Frais",
@@ -8302,9 +8372,9 @@
       "tiefster": "Point le plus bas ({{wochen}} semaines)",
       "unterReserve": "sous la réserve",
       "kunden": "Les clients nous doivent",
-      "ueberfaellig": "dont échu {{betrag}}",
+      "ueberfaellig": "dont en retard {{betrag}}",
       "lieferanten": "Nous devons aux fournisseurs",
-      "faellig7": "échu dans 7 jours {{betrag}}",
+      "faellig7": "à payer dans les 7 jours {{betrag}}",
       "mwst": "TVA {{periode}}",
       "mwstLeer": "TVA",
       "grafikHinweis": "Solde à la fin de chaque semaine ; la ligne est la réserve.",
@@ -13332,7 +13402,8 @@
       "werbemittel": "Supports publicitaires",
       "kreditor_zahlungen": "Paiements fournisseurs",
       "finanz_konten": "Comptes bancaires",
-      "zahllaeufe": "Lots de paiement"
+      "zahllaeufe": "Lots de paiement",
+      "rechnung_zahlungen": "Paiement"
     }
   },
   "zugehoerigkeit": {

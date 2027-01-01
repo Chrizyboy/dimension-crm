@@ -31,3 +31,8 @@ on conflict (alt_id) do nothing;
 -- Zeiterfassung (Entscheid 0059): lokal ist die Test-Administration Zeit-Leitung, damit Browser-Tests bewilligen.
 update public.einstellungen set wert = jsonb_set(wert, '{leitung}', (wert -> 'leitung') || '["seed_admin"]')
  where schluessel = 'zeiterfassung' and not (wert -> 'leitung') ? 'seed_admin';
+
+-- Zahlangaben der Test-Firmen: ohne IBAN stellt die Datenbank keine Anzahlungsrechnung zum Werkvertrag und die App
+-- sperrt «Per Mail». Muster-IBAN und -MWST-Nummer aus den Beispielen der Banken/ESTV, keine echten Angaben.
+update public.firmen set iban = 'CH9300762011623852957' where iban is null;
+update public.firmen set mwst_nr = 'CHE-123.456.789 MWST' where mwst_nr is null;

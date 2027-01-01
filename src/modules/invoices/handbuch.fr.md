@@ -38,14 +38,14 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 ### Émettre et envoyer une facture
 
-1. Ouvrir le brouillon, **Émettre**. C’est seulement maintenant qu’elle reçoit son numéro (R2026-001 …) et son échéance. Ensuite, elle est figée.
+1. Ouvrir le brouillon, **Émettre**. Une question de contrôle montre ce qui frappe (montant différent du plan de paiement, pas encore de premier visa, pas d’IBAN ou de numéro TVA). C’est seulement maintenant qu’elle reçoit son numéro (R2026-001 …) et son échéance. Ensuite, elle est figée. Une facture au total négatif ne peut pas être émise.
 2. Voie normale : **Vers AbaNinja**. La facture y est en brouillon avec facture QR, l’envoi se fait depuis AbaNinja.
-3. Solution de repli : **Par e-mail**. Le PDF avec section paiement QR est avec le mail dans la [Boîte d’envoi](kapitel:outbox) et ne part qu’après validation.
+3. Solution de repli : **Par e-mail**. Le PDF avec section paiement QR est avec le mail dans la [Boîte d’envoi](kapitel:outbox) et ne part qu’après validation. S’il manque l’IBAN ou le numéro TVA sous Paramètres › Sociétés et banque, **Par e-mail** est bloqué.
 
 ### Saisir un paiement
 
 1. Le plus souvent rien à faire : **Synchroniser AbaNinja** récupère les paiements et met à jour l’état.
-2. À la main : ouvrir la facture, **Saisir un paiement**, montant et **Reçu le**.
+2. À la main : ouvrir la facture, **Saisir un paiement**, montant et **Reçu le** (pas dans le futur, montant supérieur à 0). Plus que le montant ouvert seulement avec la case cochée ; le dossier indique alors **Trop-perçu**. Supprimer un paiement erroné avec la corbeille à côté ; cela figure dans l’historique.
 3. Paiement partiel ? Le reste reste ouvert, état **Payée partiellement**.
 
 ### Envoyer un rappel
@@ -153,6 +153,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Émettre** demande confirmation et montre les écarts ; si l’étape de la tranche (p. ex. « après la MES ») n’est pas encore atteinte, seulement avec la case **Émettre quand même**. La tranche du plan de paiement reprend ensuite le délai de paiement de la facture. Sans nom de banque, le PDF indique seulement l’IBAN, le numéro TVA sans « TVA » répété. Pas de factures négatives ni rien d’un contrat d’entreprise annulé. Paiements à la main seulement supérieurs à 0 et pas dans le futur ; trop seulement avec la case, visible comme **Trop-perçu**. **Supprimer le paiement** avec confirmation, suppression et annulation figurent dans l’historique. **Par e-mail** est bloqué sans IBAN ou numéro TVA. Les brouillons du plan de paiement sont nommés selon l’ordre des tranches (dernière = facture finale). Si la liste est vide, un bouton **À facturer** l’ouvre. **Nouvelle facture** avertit si le projet a encore des tranches ouvertes dans le plan de paiement. Dans le PDF, le numéro client est comme partout (K0010), la ligne TVA s’appelle « TVA 8.1 % » et le titre n’est plus répété. En haut figurent **À facturer** et **Relances** avec leur nombre ; un clic ouvre l’onglet. Le niveau de relance suivant n’est possible qu’une fois le délai du précédent écoulé (10 jours après le rappel). **Émettre** n’est possible qu’une fois les positions modifiées enregistrées. La mail de facture se termine par votre nom et la société et parle de la « section paiement QR ». Un paiement daté de plus d’un an avant la facture est refusé.
 - 01.01.2027 : Dans le mandat Halora, le filtre **Bulle** est masqué.
 - 30.12.2026 : Dans le mandat Halora, la société sur les factures s’appelle **Halora Energie AG**, et le PDF (**PDF**, **Par e-mail**, rappel) est établi sur le papier à en-tête Halora comme la facture d’acompte de Hünenberg : logo en haut à gauche, encadré **Facture à**, positions en tableau, section paiement QR en bas. **Synchroniser AbaNinja** reprend désormais aussi les positions des factures émises directement dans AbaNinja, si elles correspondent au total au centime près ; sinon il reste comme avant une ligne avec le total. Ainsi une facture AbaNinja apparaît aussi au format Halora via **PDF**. Les factures déjà reprises ne changent pas. Pour Dimension Solaire, le PDF reste identique.
 - 29.12.2026 : Dans le mandat Halora, les nouvelles factures portent la société Halora Energie. Les factures émises par Dimension Solaire avant le transfert réapparaissent dans la liste et gardent leur société. Les brouillons sont passés à Halora Energie.

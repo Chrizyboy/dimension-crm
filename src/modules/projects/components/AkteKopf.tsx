@@ -32,6 +32,7 @@ import { BAU_TON } from '../lib/fahrplan'
 import { bauRueckgaengig, bauZuruecknehmen } from '../services/projekte'
 import { GESUCHE, type Akte, type Gesuch, type Hinweis, type Projekt } from '../types'
 import { BauDialog } from './BauDialog'
+import { RueckgaengigDialog } from './RueckgaengigDialog'
 import { GesuchDruck } from './GesuchDruck'
 
 /**
@@ -58,6 +59,7 @@ export function SeiteKopf({
   const [verschieben, setVerschieben] = useState(false)
   const mandatZiel = useMandatZiel()
   const [gesuch, setGesuch] = useState<Gesuch | null>(null)
+  const [rueckFrage, setRueckFrage] = useState(false)
   const { aktiv: druckt, drucke } = useDrucken()
   const papierkorb = usePapierkorb({
     tabelle: 'projekte',
@@ -183,7 +185,7 @@ export function SeiteKopf({
             {p.bau_vorher != null && (
               <MenueEintrag
                 onSelect={() => {
-                  void aus(() => bauRueckgaengig(p.id), { de: 'Rückgängig gemacht', fr: 'Annulé' })
+                  setRueckFrage(true)
                 }}
               >
                 <Undo2 />
@@ -228,6 +230,14 @@ export function SeiteKopf({
       )}
       {gesuch && druckt && <GesuchDruck projekt={p} gesuch={gesuch} />}
       {papierkorb.dialog}
+      {rueckFrage && (
+        <RueckgaengigDialog
+          projekt={p}
+          onSchliessen={() => {
+            setRueckFrage(false)
+          }}
+        />
+      )}
       {verschieben && mandatZiel && (
         <MandatVerschiebenDialog
           tabelle="projekte"

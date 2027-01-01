@@ -36,7 +36,7 @@ Die Handy-Ansicht für die Montage und die Büro-Sicht dazu: Tagesplan, ein Rapp
 ### Die Inbetriebnahme (IBN) protokollieren
 
 1. Beim letzten Montagetag **IBN beginnen**.
-2. Alle Prüfpunkte und Messwerte eintragen, Fotos von Wechselrichter und Zähler.
+2. Alle Prüfpunkte und Messwerte eintragen, Fotos von Wechselrichter und Zähler. **Abschliessen** geht erst, wenn mindestens ein Prüfpunkt ausgefüllt ist. Punkte, die bei dieser Anlage nicht zutreffen (z. B. Batterie bei einer Wärmepumpe), bestätigst du mit dem Häkchen «Diese Punkte treffen bei dieser Anlage nicht zu».
 3. Mit Unterschrift abschliessen. Die Anlage entsteht in [Service & Garantie](kapitel:aftersales).
 
 ### Eine Inspektion (Wartungsvertrag) machen
@@ -104,6 +104,7 @@ Im Reiter **Zeiten** nachtragen oder dem Büro melden; die Buchhaltung korrigier
 
 ## Neu {#neu}
 
+- 01.01.2027: Das IBN-Protokoll lässt sich erst abschliessen, wenn die Montage mit **Montage ist fertig** gemeldet ist. Pflicht sind je nach Anlage die Punkte zu Sicherheit und Messung (bei PV z. B. Erdung, Isolation, Leerlaufspannung), Messwerte als Zahl grösser null. Der Dialog nennt, was fehlt; nur die übrigen offenen Punkte (z. B. Batterie) bestätigst du mit einem Häkchen, dass sie nicht zutreffen. Eine Montage von heute öffnet auch über **Rapport weiterführen** zuerst den **Sicherheits-Check**, solange er fehlt.
 - 01.01.2027: Die Mail zum Rapport und der Rapport-Druck lauten im Mandat Halora auf **Halora Energie AG**.
 - 27.11.2026: Baustelle & Rapporte steht unter **Bauplanung** (oben umschalten). Monteure ohne Bauplanung sehen den Bereich weiter direkt.
 - 04.11.2026: Jede Zeit braucht ein Ziel (**Wofür**): Baustelle, Service-Fall oder Lager / Werkstatt, Fahrzeug, Weiterbildung. «Ohne Baustelle» gibt es nicht mehr; der Lohn-Export zeigt das Ziel. Ein Knopf startet und stoppt die Zeit fürs ganze Team. Foto des Tages pro Baustelle: ohne Foto kein Stopp, Erinnerung um 18:00. Ein Rapport pro Baustelle und Tag fürs Team (**Rapport weiterführen**); am Handy zeigt die Montage nur **Mein Tag**, **Wochenplan** und **Zeiten**.

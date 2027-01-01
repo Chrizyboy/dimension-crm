@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auswahl } from '@/components/ui/auswahl'
+import { Checkbox } from '@/components/ui/schalter'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
@@ -8,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
-import { useNeuLaden, useStandorte } from '../hooks/useProjekte'
+import { useFeiertage, useNeuLaden, useStandorte } from '../hooks/useProjekte'
 import { alsIso, endeNachWerktagen, naechsterWerktag } from '../lib/zeitplan'
 import { bauPlanen, bauRueckgaengig } from '../services/projekte'
 import type { Projekt } from '../types'
@@ -31,20 +32,26 @@ export function BauDialog({
   const { laeuft, aus } = useAktion()
   const neuLaden = useNeuLaden()
   const standorte = useStandorte()
-  const [start] = useState(() => alsIso(naechsterWerktag(new Date())))
+  const frei = useFeiertage(projekt.id).data
+  const start = useMemo(() => alsIso(naechsterWerktag(new Date(), frei)), [frei])
   const [w, setW] = useState({
     standort: projekt.standort_id ?? '',
     von: '',
     bis: '',
   })
   const tage = projekt.werktage ?? 3
+  // Termin vor heute = Altprojekt «als gebaut» (Anlage, IBN, abgeschlossen): nur mit ausdrücklichem Häkchen.
+  const [gebaut, setGebaut] = useState(false)
+  const bis = w.bis || (w.von ? endeNachWerktagen(w.von, tage, frei) : '')
+  // «Heute» wie die Datenbank (Zürich), sonst sind App und Datenbank um Mitternacht verschiedener Meinung.
+  const vergangen = Boolean(bis) && bis < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
 
   async function speichern(mitTermin: boolean) {
     let ergebnis = ''
     const ok = await aus(async () => {
       ergebnis = await bauPlanen(projekt.id, {
         ...(w.standort ? { standort_id: w.standort } : {}),
-        ...(mitTermin && w.von ? { von: w.von, bis: w.bis || endeNachWerktagen(w.von, tage) } : {}),
+        ...(mitTermin && w.von ? { von: w.von, bis, ...(vergangen && gebaut ? { gebaut: true } : {}) } : {}),
       })
     })
     if (!ok) return
@@ -81,7 +88,7 @@ export function BauDialog({
             <Button variant="ghost" onClick={() => void speichern(false)} disabled={laeuft}>
               {t('projekte.bau.ohneTermin')}
             </Button>
-            <Button onClick={() => void speichern(true)} laedt={laeuft} disabled={!w.von}>
+            <Button onClick={() => void speichern(true)} laedt={laeuft} disabled={!w.von || (vergangen && !gebaut)}>
               {t('projekte.bau.planen')}
             </Button>
           </>
@@ -111,7 +118,7 @@ export function BauDialog({
               value={w.von}
               onChange={(e) => {
                 const von = e.target.value
-                setW({ ...w, von, bis: von ? endeNachWerktagen(von, tage) : '' })
+                setW({ ...w, von, bis: von ? endeNachWerktagen(von, tage, frei) : '' })
               }}
             />
           </Feld>
@@ -127,7 +134,22 @@ export function BauDialog({
             />
           </Feld>
         </div>
-        <p className="text-muted-foreground mt-3 text-sm">{t('projekte.bau.hilfe')}</p>
+        {vergangen ? (
+          <div role="alert" className="bg-warn-soft mt-3 flex flex-col gap-2 rounded-md p-3 text-sm">
+            <p>{t('projekte.bau.vergangen')}</p>
+            <label className="flex items-start gap-2">
+              <Checkbox
+                checked={gebaut}
+                onCheckedChange={(an) => {
+                  setGebaut(an === true)
+                }}
+              />
+              <span>{t('projekte.bau.gebautBestaetigen')}</span>
+            </label>
+          </div>
+        ) : (
+          <p className="text-muted-foreground mt-3 text-sm">{t('projekte.bau.hilfe')}</p>
+        )}
       </DialogInhalt>
     </Dialog>
   )

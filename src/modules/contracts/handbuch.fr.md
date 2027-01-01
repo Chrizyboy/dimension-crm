@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-09
+stand: 2027-01-01
 rollen: innendienst, verkauf, buchhaltung, geschaeftsleitung
 ---
 
@@ -89,6 +89,7 @@ Seuls les contrats avec formule la reçoivent automatiquement. Pour les anciens 
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : un début de contrat avant 2000, plus de deux ans à l’avance ou (pour un nouveau contrat) plus d’un an en arrière est refusé. La TVA est indiquée au centime près, le prix TTC arrondi à 5 centimes ; la différence figure sur la ligne **Arrondi**.
 - 09.12.2026 : En haut du contrat, la chaîne **Client › … › Projet › Maintenance** ; chaque élément ouvre son dossier. Les chiffres en haut ne montrent que ce qui n’est pas 0.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : la liste des contrats. Le bouton **Inspections** en haut les ouvre.
 - 20.11.2026 : Les tuiles du haut montrent le filtre choisi (encadré) ; la valeur annuelle est un simple chiffre, pas un bouton.

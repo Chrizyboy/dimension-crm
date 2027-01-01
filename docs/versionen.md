@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.61
+
+- Rechnungen und Projekte geprüft (01.01.): Ohne IBAN der Firma gibt es keine Anzahlungsrechnung und keine Rechnungs-Mail. Vertrag, Projekt und Rechnung nennen dieselbe Zahlungsfrist; gemahnt wird erst nach Ablauf der Frist. Zahlungen in der Zukunft, mit Minus oder Jahre vor der Rechnung werden abgewiesen.
+- Inbetriebnahme erst nach der Montage und mit gültigen Pflicht-Messwerten; der Sicherheits-Check lässt sich nicht mehr umgehen. Bautermin und Zeitplan überspringen die Feiertage des Standorts.
+- Rechnungs-Mail mit Name und Firma, «QR-Zahlteil»; oben in Rechnungen Sprünge zu «Zu verrechnen» und «Mahnlauf». Falsche Daten im Fahrplan und beim Wartungsvertrag werden abgewiesen, MWST im Wartungsvertrag auf den Rappen genau.
+
 ## 1.3.60
 
 - Aufgeräumt (Chris 31.12./01.01.): Die App heisst überall **Halora Work**. Im Mandat Halora tragen alle Ausdrucke (Etiketten, Bestellungen, Listen, Rapporte, Spesen, Briefe, Berichte, Preisliste, Wartungsvertrag, Potenzialanalyse) Name, Adresse und Logo der Halora Energie AG, und die Kunden-Mails zu Offerte, Nachfassen, Werkvertrag, Auftragsbestätigung und Rapport lauten auf Halora Energie AG, ebenso die automatischen Mails und SMS (Absender «Halora», Halora-Nummer). Den Termin-Link gibt es in Halora erst, wenn halora.ch eine Termin-Seite hat.

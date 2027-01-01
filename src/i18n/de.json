@@ -2903,7 +2903,8 @@
       "montage": "Montage",
       "ibn": "Inbetriebnahme",
       "schluss": "Schlussrechnung"
-    }
+    },
+    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen."
   },
   "preise": {
     "titel": "Preise",
@@ -3763,7 +3764,23 @@
     "wahl_unterschrift_aus": "Unterschreiben im Kundenportal ist für dieses Mandat ausgeschaltet.",
     "wahl_unterzeichner_fehlt": "Wähle, wer für uns unterschreibt. Es muss eine Person sein, die dafür eingetragen ist.",
     "wahl_unterschrift_fehlt": "Die gewählte Person hat keine Unterschrift fürs Kundenportal bereit. Sie hinterlegt sie selbst unter «Mein Konto» und setzt dort das Häkchen.",
-    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift."
+    "unterschrift_fehlt": "Hinterlege zuerst deine Unterschrift.",
+    "projekt_termin_vergangen": "Der Termin liegt in der Vergangenheit. Für ein schon gebautes Altprojekt das Häkchen setzen, sonst ein Datum ab heute wählen.",
+    "baustelle_pruefpunkte_fehlen": "Im IBN-Protokoll fehlen Pflicht-Prüfpunkte.",
+    "finanzen_zahlung_negativ": "Eine Zahlung muss über 0 sein. Falsche Zahlungen in der Liste entfernen.",
+    "finanzen_zahlung_zukunft": "Das Zahlungsdatum liegt in der Zukunft.",
+    "finanzen_rechnung_negativ": "Eine Rechnung über einen negativen Betrag lässt sich nicht stellen.",
+    "finanzen_vertrag_storniert": "Der Werkvertrag dieses Projekts ist storniert. Daraus wird nichts mehr verrechnet.",
+    "service_termin_vor_eingang": "Der Einsatz liegt vor dem Eingang des Falls.",
+    "werkvertrag_zahlangaben_fehlen": "Für die Anzahlungsrechnung fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne Rechnung senden oder über AbaNinja verrechnen.",
+    "projekt_rueckgaengig_spaeter": "Seit diesem Bau-Schritt wurde am Projekt weitergearbeitet (Schritte, Einsätze oder Anlage). Rückgängig würde das überschreiben: bitte im Zeitplan oder Fahrplan von Hand korrigieren.",
+    "papierkorb_zahlung_storniert": "Die Rechnung ist storniert: die Zahlung kommt nicht mehr darauf zurück.",
+    "baustelle_montage_offen": "Die Inbetriebnahme kommt nach der Montage: zuerst «Montage ist fertig» melden.",
+    "baustelle_messwert_ungueltig": "Ein Messwert im IBN-Protokoll ist keine Zahl grösser null.",
+    "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
+    "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
+    "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
   },
   "ausgang": {
     "knopf": {
@@ -4984,7 +5001,9 @@
         "ohne_termin": "in der Bauplanung, Termin ausstehend",
         "geplant": "eingeplant",
         "gebaut": "als gebaut erfasst"
-      }
+      },
+      "vergangen": "Der Termin liegt in der Vergangenheit. Dann gilt die Anlage als gebaut: Projekt abgeschlossen, alle Schritte bis zur Inbetriebnahme erledigt, Anlage mit IBN-Datum angelegt. Das ist nur für Altprojekte gedacht, die schon gebaut sind.",
+      "gebautBestaetigen": "Ja, die Anlage ist schon gebaut und in Betrieb (Altprojekt übernehmen)."
     },
     "akte": {
       "greiferzettel": "Greiferzettel",
@@ -4996,7 +5015,13 @@
       "zuruecknehmen": "Zurück zu den Aufträgen",
       "rueckgaengig": "Letzten Bau-Schritt rückgängig",
       "spaet_one": "{{count}} Bewilligung überfällig",
-      "spaet_other": "{{count}} Bewilligungen überfällig"
+      "spaet_other": "{{count}} Bewilligungen überfällig",
+      "rueckgaengigFrage": {
+        "titel": "Letzten Bau-Schritt rückgängig machen?",
+        "wann": "Gemerkter Stand vom {{am}}.",
+        "was": "Stand, Bautermin und Montagetage kommen zurück auf den gemerkten Stand; Einsätze, Schritte und Anlage, die dieser Schritt angelegt hat, gehen in den Papierkorb.",
+        "bleibt": "Wurde seither am Projekt weitergearbeitet, lehnt Halora Work das ab, statt spätere Arbeit zu überschreiben. Der Schritt steht im Verlauf."
+      }
     },
     "feld": {
       "standort": "Standort",
@@ -5253,7 +5278,7 @@
       "verrechnen": "Zu verrechnen"
     },
     "hinweis": {
-      "material_fehlt": "{{anzahl}} Positionen fehlen",
+      "material_fehlt": "Fehlende Positionen: {{anzahl}}",
       "bewilligung_spaet": "Bewilligung überfällig",
       "zahlung_ueberfaellig": "Zahlung {{tage}} Tage überfällig",
       "ohne_termin": "ohne Bautermin",
@@ -5262,7 +5287,7 @@
       "material_ok": "Material komplett",
       "material_bestellen": "Material nicht bestellt",
       "frist": "Frist vorbei",
-      "maengel": "{{anzahl}} Mängel offen"
+      "maengel": "Offene Mängel: {{anzahl}}"
     },
     "woche": {
       "wer": "Wessen Projekte",
@@ -5323,7 +5348,8 @@
       "stundenSollIst": "Stunden geplant / erfasst",
       "materialSollIst": "Material Soll / Ist",
       "verrechnet": "Verrechnet",
-      "stunden": "{{stunden}} Std."
+      "stunden": "{{stunden}} Std.",
+      "nochKeineKosten": "noch keine Kosten gebucht"
     },
     "verlauf": {
       "art": {
@@ -5692,7 +5718,8 @@
         "abwesend": "{{name}} ist an dem Tag abwesend",
         "baustelle": "{{name}} ist auf der Baustelle {{was}} eingeteilt",
         "service": "{{name}} hat schon den Service-Termin {{was}}"
-      }
+      },
+      "vergangen": "Dieser Termin liegt in der Vergangenheit. Bitte das Datum prüfen: der Kunde sieht den Termin im Portal."
     },
     "zuteilen": {
       "an": "Zuteilen an",
@@ -5700,6 +5727,13 @@
       "hinweis": "Liegt bei {{name}} zum Zuteilen: Wer übernimmt den Fall?",
       "hinweisOhne": "Noch niemand zugeteilt: Wer übernimmt den Fall?",
       "badge": "Zuteilen"
+    },
+    "erledigen": {
+      "titel": "{{nummer}} erledigen",
+      "checkliste": "Checkliste: {{offen}} von {{alle}} Punkten noch offen.",
+      "einsatz": "Der Einsatz ist erst am {{datum}} geplant.",
+      "vermerk": "Erledigt",
+      "loesung": "Was wurde gemacht?"
     }
   },
   "wartung": {
@@ -5852,7 +5886,8 @@
       "inkl": "Pro Jahr inkl. MWST",
       "hinweisTarif": "Vorschlag aus dem Tarif der Website. Ein tieferer Preis gilt als Rabatt und steht auf der Rechnung als eigene Zeile.",
       "hinweisAnfrage": "Über 100 kWp gibt es keinen Tarif: bitte den offerierten Preis eingeben.",
-      "abweichung": "{{prozent}} % Rabatt"
+      "abweichung": "{{prozent}} % Rabatt",
+      "rundung": "Rundung"
     },
     "bedingungen": {
       "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Halora Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
@@ -6713,7 +6748,14 @@
       "vorbehalte": "Vorbehalte bei der Abnahme",
       "vorbehalt": "Vorbehalt {{nr}}",
       "vorbehaltDazu": "Vorbehalt hinzufügen",
-      "vorbehalteHinweis": "Jeder Vorbehalt wird eine Aufgabe für die Projektleitung."
+      "vorbehalteHinweis": "Jeder Vorbehalt wird eine Aufgabe für die Projektleitung.",
+      "pruefpunkteFehlen": "Im IBN-Protokoll ist noch kein Prüfpunkt ausgefüllt.",
+      "pruefpunkteOffen": "Im IBN-Protokoll sind noch offen: {{liste}}.",
+      "pruefpunkteTreffenNicht": "Diese Punkte treffen bei dieser Anlage nicht zu.",
+      "pruefpunkteBestaetigen": "Bitte die offenen Prüfpunkte ausfüllen oder bestätigen, dass sie nicht zutreffen.",
+      "montageOffen": "Die Inbetriebnahme kommt nach der Montage: zuerst im Montage-Rapport «Montage ist fertig» melden.",
+      "messwertFalsch": "Bitte als Zahl grösser null eintragen: {{liste}}.",
+      "pruefpunktePflicht": "Diese Prüfpunkte sind bei dieser Anlage Pflicht: {{liste}}."
     },
     "neu": {
       "knopf": "Neuer Rapport",
@@ -7291,7 +7333,10 @@
         "fehler": "Fehler",
         "verworfen": "verworfen"
       },
-      "mehr": "Weitere Aktionen"
+      "mehr": "Weitere Aktionen",
+      "zahlungName": "Zahlung {{betrag}} vom {{datum}}",
+      "ueberzahlt": "Überzahlt: {{betrag}} mehr bezahlt als verrechnet.",
+      "zuerstSpeichern": "Zuerst die geänderten Positionen speichern."
     },
     "pos": {
       "text": "Text",
@@ -7308,7 +7353,11 @@
       "betrag": "Betrag CHF",
       "datum": "Eingang am",
       "notiz": "Notiz",
-      "erfassen": "Zahlung erfassen"
+      "erfassen": "Zahlung erfassen",
+      "positiv": "Bitte einen Betrag über 0 eingeben. Falsche Zahlungen in der Liste entfernen.",
+      "zukunft": "Das Datum liegt in der Zukunft.",
+      "zuViel": "Das ist {{mehr}} mehr als offen. Trotzdem so erfassen (Überzahlung, bleibt in der Akte sichtbar).",
+      "zuAlt": "Über ein Jahr vor der Rechnung, bitte prüfen."
     },
     "mahnen": {
       "titel": "{{stufe}}. Mahnung zu {{nummer}}",
@@ -7331,15 +7380,16 @@
       "titel": "{{nummer}} per Mail",
       "mahnungTitel": "Mahnung zu {{nummer}} per Mail",
       "pdf": "PDF wird erstellt …",
-      "beschreibung": "Die Mail geht über den Ausgangskorb aus deinem Postfach. Im Normalfall kommt die QR-Rechnung aus AbaNinja."
+      "beschreibung": "Die Mail geht über den Ausgangskorb aus deinem Postfach. Im Normalfall kommt die QR-Rechnung aus AbaNinja.",
+      "ohneZahlteil": "Für den Versand per Mail fehlen in Einstellungen › Firmen & Bank die IBAN oder die MWST-Nummer. Ohne sie hat das PDF keinen Zahlteil; bitte über AbaNinja senden."
     },
     "mailtext": {
       "betreff": "Rechnung {{nummer}} · {{titel}}",
-      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse",
+      "text": "Guten Tag\n\nIm Anhang senden wir Ihnen unsere Rechnung {{nummer}} über {{betrag}}, zahlbar bis {{faellig}}.\n\nHerzlichen Dank für Ihr Vertrauen.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "mahnungBetreff": "{{stufe}}. Mahnung · Rechnung {{nummer}}",
-      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den Einzahlungsschein finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse",
+      "mahnungText": "Guten Tag\n\nUnsere Rechnung {{nummer}} ist noch offen. Wir bitten Sie, den Betrag von {{betrag}} bis zum {{frist}} zu überweisen. Den QR-Zahlteil finden Sie im Anhang.\n\nSollte sich Ihre Zahlung mit diesem Schreiben gekreuzt haben, betrachten Sie es bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}",
       "erinnerungBetreff": "Zahlungserinnerung · Rechnung {{nummer}}",
-      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit Einzahlungsschein finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse"
+      "erinnerungText": "Guten Tag\n\nVielleicht ist es Ihnen entgangen: Unsere Rechnung {{nummer}} über {{betrag}} war am {{faellig}} fällig. Wir bitten Sie, den Betrag in den nächsten Tagen zu überweisen. Die Rechnung mit QR-Zahlteil finden Sie im Anhang.\n\nHaben Sie bereits bezahlt? Dann betrachten Sie diese Mail bitte als gegenstandslos.\n\nFreundliche Grüsse\n{{absender}}\n{{firma}}"
     },
     "firma": {
       "name": "Firma",
@@ -7403,7 +7453,9 @@
       "an": "Rechnung an",
       "nummer": "Rechnungsnummer",
       "totalInkl": "Total inkl. MWST",
-      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
+      "bankQr": "Zahlung mit dem QR-Zahlteil oder auf {{bank}}, IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}».",
+      "bankOhneName": "Bitte überweisen Sie den Betrag auf IBAN {{iban}}, Mitteilung {{nummer}}.",
+      "bankQrOhneName": "Zahlung mit dem QR-Zahlteil oder auf IBAN {{iban}}, lautend auf {{firma}}, Mitteilung «{{nummer}}»."
     },
     "qr": {
       "empfangsschein": "Empfangsschein",
@@ -7741,7 +7793,25 @@
       "offen": "Gestellt",
       "ueberfaellig": "Überfällig",
       "bezahlt": "Bezahlt"
-    }
+    },
+    "stellen": {
+      "titel": "Rechnung stellen?",
+      "text": "Die Rechnung über {{betrag}} bekommt eine Nummer und das Datum von heute. Danach lässt sie sich nur noch stornieren.",
+      "abweichung": "Im Zahlungsplan steht {{plan}}, die Rechnung lautet auf {{rechnung}}.",
+      "ohneVisum": "Die Projektleitung hat noch kein Erstvisum gegeben (Karte «Rechnungen zum Visum» auf Mein Tag).",
+      "fehlt": {
+        "iban": "In den Firmenangaben fehlt eine gültige IBAN: das eigene PDF hat keinen QR-Zahlteil. Versand dann über AbaNinja.",
+        "mwst": "In den Firmenangaben fehlt die MWST-Nummer: das eigene PDF ist keine gültige MWST-Rechnung."
+      },
+      "negativ": "Der Betrag ist negativ. Eine Gutschrift lässt sich nicht als Rechnung stellen, bitte die Positionen prüfen.",
+      "allesGut": "Betrag und Angaben sind vollständig.",
+      "vorMeilenstein": "Der Meilenstein dieser Rate ({{meilenstein}}) ist noch nicht erreicht.",
+      "trotzdem": "Trotzdem stellen, die Rate ist mit dem Kunden so vereinbart."
+    },
+    "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
+    "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
   },
   "spesen": {
     "titel": "Spesen",
@@ -13332,7 +13402,8 @@
       "werbemittel": "Werbemittel",
       "kreditor_zahlungen": "Lieferantenzahlungen",
       "finanz_konten": "Bankkonten",
-      "zahllaeufe": "Zahlläufe"
+      "zahllaeufe": "Zahlläufe",
+      "rechnung_zahlungen": "Zahlung"
     }
   },
   "zugehoerigkeit": {
