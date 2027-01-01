@@ -72,11 +72,12 @@ export function fehlt(g: Pick<Grossprojekt, 'bauherr' | 'ansprechperson' | 'rech
 }
 
 /**
- * Möglicher PV-Auftrag in Rappen: das ganze geeignete Dach (wie die Grösse in den Punkten). Wärme zählt hier bewusst
- * nicht (PV-Magnet). Die Anlage für Youdera (auf den Verbrauch ausgelegt) zeigen Akte und «In Arbeit».
+ * Möglicher PV-Auftrag in Rappen, gleich wie «Auftrag für uns» in der Akte: die Anlage auf den Verbrauch ausgelegt
+ * (Youdera-Prüfung), sonst das ganze geeignete Dach. Wärme zählt hier bewusst nicht (PV-Magnet).
  */
-export function auftragPv(g: Pick<Grossprojekt, 'schaetzung'>): number {
-  return g.schaetzung.investition_rappen ?? 0
+export function auftragPv(g: Pick<Grossprojekt, 'schaetzung' | 'eignung'>): number {
+  const anlage = g.eignung.investition_chf
+  return anlage && anlage > 0 ? anlage * 100 : (g.schaetzung.investition_rappen ?? 0)
 }
 
 /** Summe über Projekte in Arbeit: Leistung in kWp (dieselbe wie in der Akte, siehe `kwpMitQuelle`). */

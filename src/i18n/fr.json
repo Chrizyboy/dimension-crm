@@ -11701,7 +11701,8 @@
       "rechercheLaeuft": "Il manque encore le propriétaire ou l’interlocuteur : la recherche continue, tu peux aussi le saisir à la main.",
       "inArbeit": "En cours",
       "inArbeitSumme": "{{n}} projets · {{kwp}} kWc",
-      "kwpDach": "{{kwp}} kWc de toit"
+      "kwpDach": "{{kwp}} kWc de toit",
+      "kwpAnlage": "Installation {{kwp}} kWc · toit {{dach}} kWc"
     },
     "projekt": {
       "verlorenTitel": "Grand projet perdu",

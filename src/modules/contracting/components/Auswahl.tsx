@@ -55,6 +55,8 @@ function AuswahlKarte({
   const regeln = useRegeln().data
   const inv = auftragPv(g)
   const kwp = g.schaetzung.kwp ?? 0
+  // Anlage auf den Verbrauch (wie in der Akte); das Dach allein wäre zu gross versprochen.
+  const anlage = g.eignung.kwp_empfohlen
   const gruende = magnetGruende(g, 3, magnetMax(regeln))
   const luecken = fehlt(g)
   // Warum dieses Gebäude: aus dem Verkaufsblatt der Recherche, sonst die Zusammenfassung.
@@ -73,7 +75,9 @@ function AuswahlKarte({
           )}
           {kwp > 0 && (
             <span className="zahlen text-muted-foreground text-sm">
-              {t('grossprojekte.auswahl.kwpDach', { kwp: zahl(kwp) })}
+              {anlage && anlage < kwp
+                ? t('grossprojekte.auswahl.kwpAnlage', { kwp: zahl(anlage), dach: zahl(kwp) })
+                : t('grossprojekte.auswahl.kwpDach', { kwp: zahl(kwp) })}
             </span>
           )}
           <PunkteMarke g={g} t={t} />
@@ -271,7 +275,7 @@ export function Auswahl({ onOeffnen }: { onOeffnen: (id: string) => void }) {
     <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex min-w-0 flex-col gap-3">
         {darf || darfNein(aktiv) ? (
-          <p className="text-muted-foreground text-xs">
+          <p className="text-muted-foreground hidden text-xs sm:block">
             {t('grossprojekte.auswahl.tasten')} {darf && <Kbd>J</Kbd>} <Kbd>B</Kbd> <Kbd>N</Kbd> <Kbd>↓</Kbd>
           </p>
         ) : (

@@ -11701,7 +11701,8 @@
       "rechercheLaeuft": "Eigentümer oder Ansprechperson fehlt noch: Die Recherche sucht weiter, du kannst es auch von Hand eintragen.",
       "inArbeit": "In Arbeit",
       "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp",
-      "kwpDach": "{{kwp}} kWp Dach"
+      "kwpDach": "{{kwp}} kWp Dach",
+      "kwpAnlage": "{{kwp}} kWp Anlage · Dach {{dach}} kWp"
     },
     "projekt": {
       "verlorenTitel": "Grossprojekt verloren",

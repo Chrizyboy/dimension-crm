@@ -299,10 +299,11 @@ export interface Recherche {
 export interface Verkauf {
   warum: string
   wer: string
-  kanal: 'telefon' | 'besuch' | 'mail' | 'brief'
+  kanal?: 'telefon' | 'besuch' | 'mail' | 'brief'
   einstieg: string
-  argumente: string[]
-  einwaende: { einwand: string; antwort: string }[]
+  /** Kann fehlen, wenn die KI das Blatt nur teilweise gefüllt hat. */
+  argumente?: string[]
+  einwaende?: { einwand: string; antwort: string }[]
 }
 
 /** Einstellbare Zahlen der Youdera-Prüfung (Reiter Annahmen). */

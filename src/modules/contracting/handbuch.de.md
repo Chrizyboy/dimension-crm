@@ -16,7 +16,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 
 ### Die Treffer der Woche entscheiden
 
-1. Reiter **Diese Woche** (öffnet zuerst): eine Karte pro Treffer mit dem möglichen Auftrag für das ganze Dach («Auftrag ca. CHF …», «… kWp Dach»), den Gründen in Grün (zum Beispiel «820 kWp Dach», «Viel Strom am Tag: Kühlhaus», «Neubau oder Umbau gemeldet»), wer **entscheidet** und wen man **anruft**. Fehlt eines davon, steht es rot.
+1. Reiter **Diese Woche** (öffnet zuerst): eine Karte pro Treffer mit dem möglichen Auftrag («Auftrag ca. CHF …», gleich wie in der Akte: die Anlage auf den Verbrauch ausgelegt, daneben die Grösse des Dachs), den Gründen in Grün (zum Beispiel «820 kWp Dach», «Viel Strom am Tag: Kühlhaus», «Neubau oder Umbau gemeldet»), wer **entscheidet** und wen man **anruft**. Fehlt eines davon, steht es rot.
 2. **Übernehmen** (Taste J, Andy oder Vertretung): das Grossprojekt kommt in den Reiter **In Arbeit**, Stufe «Qualifizieren», ohne Lead. **Später** (B) mit Datum, **Nein …** (N) mit Grund.
 3. Rechts: was diese Woche entschieden ist und was **In Arbeit** ist (Projekte und kWp).
 4. Recherche-Vorschläge mit einem Klick übernehmen; von Hand Eingetragenes bleibt immer.

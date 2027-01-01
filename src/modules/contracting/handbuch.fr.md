@@ -16,7 +16,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ### Décider des résultats de la semaine
 
-1. Onglet **Cette semaine** (s’ouvre en premier) : une carte par résultat avec le mandat possible pour tout le toit (« Mandat env. CHF … », « … kWc de toit »), les raisons en vert (par exemple « Toit de 820 kWc », « Beaucoup de courant le jour : entrepôt frigorifique », « Construction ou transformation annoncée »), qui **décide** et qui **appeler**. S’il manque l’un des deux, c’est en rouge.
+1. Onglet **Cette semaine** (s’ouvre en premier) : une carte par résultat avec le mandat possible (« Mandat env. CHF … », comme dans le dossier : l’installation dimensionnée sur la consommation, à côté la taille du toit), les raisons en vert (par exemple « Toit de 820 kWc », « Beaucoup de courant le jour : entrepôt frigorifique », « Construction ou transformation annoncée »), qui **décide** et qui **appeler**. S’il manque l’un des deux, c’est en rouge.
 2. **Reprendre** (touche J, Andy ou remplaçant) : le grand projet passe dans l’onglet **En cours**, étape « Qualifier », sans lead. **Plus tard** (B) avec date, **Non …** (N) avec motif.
 3. À droite : ce qui est décidé cette semaine et ce qui est **En cours** (projets et kWc).
 4. Reprendre les propositions de recherche d’un clic ; ce qui a été saisi à la main reste toujours.
