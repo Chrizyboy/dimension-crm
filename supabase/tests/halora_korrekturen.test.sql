@@ -7,7 +7,7 @@ select plan(22);
 
 -- 1. Firmenname je Mandat
 select is(intern.marke_im_text(E'Freundliche Grüsse\n{Absender}\nDimension Solaire', 'halora'),
-  E'Freundliche Grüsse\n{Absender}\nHalora Energie', 'Halora: Gruss mit der eigenen Firma');
+  E'Freundliche Grüsse\n{Absender}\nHalora Energie AG', 'Halora: Gruss mit der eigenen Firma');
 select is(intern.marke_im_text('Fragen an info@dimension-solaire.ch, mehr auf www.dimension-solaire.ch.', 'halora'),
   'Fragen an info@halora.ch, mehr auf www.halora.ch.', 'Mail-Adresse und Website getauscht');
 select is(intern.marke_im_text('https://www.dimension-solaire.ch/de/termin/', 'halora'),
@@ -25,14 +25,14 @@ insert into public.verkaufschancen (id, kontakt_id, mandant) values
 select is(intern.automation_text('Guten Tag {Name}, Ihr Team von Dimension Solaire',
     jsonb_build_object('tabelle', 'verkaufschancen', 'id', '00000000-0000-0000-0000-0000000099f1',
                        'platzhalter', jsonb_build_object('Name', 'Hanna Halorakundin'))),
-  'Guten Tag Hanna Halorakundin, Ihr Team von Halora Energie', 'Automation für einen Halora-Lead nennt Halora');
+  'Guten Tag Hanna Halorakundin, Ihr Team von Halora Energie AG', 'Automation für einen Halora-Lead nennt Halora');
 select is(intern.automation_text('Ihr Team von Dimension Solaire',
     jsonb_build_object('tabelle', 'verkaufschancen', 'id', '00000000-0000-0000-0000-0000000099f2', 'platzhalter', '{}'::jsonb)),
   'Ihr Team von Dimension Solaire', 'Automation für einen Dimension-Lead bleibt');
 select is(intern.automation_text('{Name} schreibt über Dimension Solaire',
     jsonb_build_object('tabelle', 'verkaufschancen', 'id', '00000000-0000-0000-0000-0000000099f1',
                        'platzhalter', jsonb_build_object('Name', 'Dimension Solaire'))),
-  'Dimension Solaire schreibt über Halora Energie', 'nur die Vorlage wird getauscht, nie der eingesetzte Wert');
+  'Dimension Solaire schreibt über Halora Energie AG', 'nur die Vorlage wird getauscht, nie der eingesetzte Wert');
 
 -- 2. Empfehlung: Projekt entsteht gleich mit Unterschrift (wie «Auftrag erstellen»)
 insert into public.verkaufschancen (id, kontakt_id, empfohlen_von, mandant) values

@@ -36,13 +36,19 @@ export function zeileAlsText(z: TagZeile): string {
 
 /**
  * Text der Mail «Übersicht per Mail an mich» (V233 heuteMailText): pro Liste die Überschrift mit Anzahl und bis
- * zu 10 Zeilen. Leere Listen fehlen. `titel` liefert die Überschrift in der Sprache der Person.
+ * zu 10 Zeilen. Leere Listen und Listen aus Bereichen, die die Person nicht sehen darf (`erlaubt`), fehlen.
+ * `titel` liefert die Überschrift in der Sprache der Person.
  */
-export function tagesMailText(tag: MeinTag, titel: (liste: TagListeName) => string, kopf: string): string {
+export function tagesMailText(
+  tag: MeinTag,
+  titel: (liste: TagListeName) => string,
+  kopf: string,
+  erlaubt: (liste: TagListeName) => boolean = () => true,
+): string {
   const teile = [kopf, '']
   for (const liste of TAG_LISTEN) {
     const l = listeVon(tag, liste)
-    if (l.anzahl === 0) continue
+    if (l.anzahl === 0 || !erlaubt(liste)) continue
     teile.push(`${titel(liste)} (${l.anzahl})`)
     for (const z of l.zeilen.slice(0, 10)) teile.push(`- ${zeileAlsText(z)}`)
     if (l.anzahl > 10) teile.push(`- … +${l.anzahl - 10}`)

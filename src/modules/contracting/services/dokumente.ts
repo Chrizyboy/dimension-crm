@@ -1,6 +1,7 @@
 import { mailVorbereiten } from '@/services/ausgang'
 import { supabase } from '@/services/supabase'
 import type { Grossprojekt } from '../types'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Potenzialanalyse und Dossier ablegen und als Mail in den Ausgangskorb legen (Regel 6: gesendet wird erst nach dem
@@ -57,7 +58,7 @@ export async function ladeAbsender(g: Pick<Grossprojekt, 'id' | 'verantwortlich_
     person = p.data
   }
   return {
-    firma: firma?.name ?? 'Dimension Solaire',
+    firma: firma?.name ?? druckFirma().name,
     strasse: firma?.strasse ?? null,
     plz: firma?.plz ?? null,
     ort: firma?.ort ?? null,

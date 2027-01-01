@@ -21408,6 +21408,7 @@ export type Database = {
       rapporte_liste: {
         Row: {
           abgeschlossen_am: string | null
+          ablauf: string | null
           alt_daten: Json | null
           alt_id: string | null
           arbeiten: string | null
@@ -21433,6 +21434,7 @@ export type Database = {
           objekt_strasse: string | null
           person: string | null
           person_id: string | null
+          projekt_bau_status: string | null
           projekt_id: string | null
           projekt_nummer: string | null
           pruefpunkte: Json | null
@@ -23581,8 +23583,6 @@ export type Database = {
       offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
       offerte_portal_wahl: { Args: { p_offerte: string }; Returns: Json }
       offerte_portal_wahl_setzen: { Args: { p_offerte: string; p_regeln: Json }; Returns: Json }
-      unterschrift_portal: { Args: never; Returns: Json }
-      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
@@ -23752,6 +23752,15 @@ export type Database = {
         }
         Returns: Json
       }
+      portal_vertrag_freigeben: {
+        Args: { p_bytes: number; p_sha256: string; p_token: string; p_werkvertrag: string }
+        Returns: Json
+      }
+      portal_vertrag_unterschrieben: { Args: { p_fassung: string; p_token: string }; Returns: Json }
+      portal_vertrag_vorbereiten: {
+        Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
+        Returns: Json
+      }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }
       posteingang_aufgabe: {
@@ -23834,6 +23843,7 @@ export type Database = {
         Args: { p_kontakt: string; p_notiz?: string; p_projekt: string; p_rolle: string }
         Returns: string
       }
+      projekt_feiertage: { Args: { p_bis: string; p_projekt: string; p_von: string }; Returns: string[] }
       projekt_greiferzettel: {
         Args: { p_projekt: string }
         Returns: {
@@ -24041,6 +24051,7 @@ export type Database = {
         Args: { p_anlage?: string; p_id: string; p_kontakt: string; p_objekt?: string }
         Returns: undefined
       }
+      service_personen: { Args: never; Returns: { id: string; name: string }[] }
       service_zuteilen: { Args: { p_fall: string; p_person: string }; Returns: undefined }
       setze_naechste_kundennummer: { Args: { p_naechste: number }; Returns: undefined }
       setze_stand: { Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }; Returns: string }
@@ -24263,7 +24274,10 @@ export type Database = {
       termin_link_senden: { Args: { p_kanal?: string; p_verkaufschance: string }; Returns: Json }
       termin_link_zeiten: { Args: { p_schluessel: string }; Returns: Json }
       termin_vermerken: { Args: { p_person: string; p_text: string; p_verkaufschance: string }; Returns: undefined }
+      tranche_meilenstein: { Args: { p_id: string }; Returns: Json }
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
+      unterschrift_portal: { Args: Record<PropertyKey, never>; Returns: Json }
+      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
         Returns: {

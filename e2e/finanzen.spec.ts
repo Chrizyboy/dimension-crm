@@ -59,6 +59,10 @@ test('Rechnungen: Reiter ohne Verstösse, freie Rechnung stellen und bezahlen', 
   await akte.getByRole('button', { name: 'Speichern' }).click()
   await expect(akte.getByRole('button', { name: 'Stellen' })).toBeEnabled()
   await akte.getByRole('button', { name: 'Stellen' }).click()
+  // Stellen fragt nach (Nummer und Datum sind danach fest).
+  const frage = page.getByRole('dialog', { name: 'Rechnung stellen?' })
+  await frage.getByRole('button', { name: 'Stellen' }).click()
+  await expect(frage).toBeHidden()
   await expect(akte.getByText('Gestellt').first()).toBeVisible()
   await expect(akte.getByRole('heading', { name: /^R\d{4}-\d+/ })).toBeVisible()
   await expect(akte.getByText(`E2E Leistung ${lauf}`)).toBeVisible()

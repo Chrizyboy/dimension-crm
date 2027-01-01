@@ -2,6 +2,7 @@ import type { TFunction } from 'i18next'
 import { formatDatum } from '@/lib/format'
 import type { Bestellung, Position } from '../types'
 import { db } from './bestellungen'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Bestellung als PDF (A4) in der Sprache des Lieferanten, abgelegt bei den Dokumenten der Bestellung,
@@ -24,7 +25,7 @@ export async function bestellPdf(b: Bestellung, positionen: Position[], t: TFunc
   const { PDFDocument, StandardFonts, rgb } = await import('pdf-lib')
   const doc = await PDFDocument.create()
   doc.setTitle(sicher(t('einkauf.pdf.titel', { nummer: b.nummer })))
-  doc.setAuthor(sicher(b.firma ?? 'Dimension Solaire'))
+  doc.setAuthor(sicher(b.firma ?? druckFirma().name))
   const normal = await doc.embedFont(StandardFonts.Helvetica)
   const fett = await doc.embedFont(StandardFonts.HelveticaBold)
   const farbe = (c: readonly [number, number, number]) => rgb(c[0], c[1], c[2])
@@ -49,7 +50,7 @@ export async function bestellPdf(b: Bestellung, positionen: Position[], t: TFunc
   }
 
   try {
-    const logo = await fetch(`./logo/logo-hell-${b.lieferant_sprache}.png`).then((r) => (r.ok ? r.arrayBuffer() : null))
+    const logo = await fetch(druckFirma().logo(b.lieferant_sprache)).then((r) => (r.ok ? r.arrayBuffer() : null))
     if (logo) {
       const bild = await doc.embedPng(logo)
       const h = 30
@@ -129,7 +130,7 @@ export async function bestellPdf(b: Bestellung, positionen: Position[], t: TFunc
   y -= 22
   text(t('einkauf.pdf.gruss'), 50)
   y -= 13
-  text(b.firma ?? 'Dimension Solaire', 50, { fett: true })
+  text(b.firma ?? druckFirma().name, 50, { fett: true })
   return doc.save()
 }
 

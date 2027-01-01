@@ -7,10 +7,11 @@ import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zelle, Zeile } from '@
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useUi } from '@/stores/ui'
 import { useTage, useZeiten } from '../hooks/useZeit'
 import { zeitVermerk } from '../lib/aenderung'
 import { pauseFehlt, proTag } from '../lib/pause'
-import { heute, plusTage, stundenText, zuerich } from '../lib/zeit'
+import { feiertagName, heute, plusTage, stundenText, zuerich } from '../lib/zeit'
 import type { Zeit } from '../types'
 
 /**
@@ -30,6 +31,7 @@ export function WocheTabelle({
   onNachtragen?: (tag: string) => void
 }) {
   const { t } = useTranslation()
+  const sprache = useUi((z) => z.sprache)
   const arten = useAuswahl('abwesenheit')
   const tage = useTage(personId, montag, plusTage(montag, 6))
   const zeiten = useZeiten(personId, montag, plusTage(montag, 6))
@@ -143,7 +145,7 @@ export function WocheTabelle({
                       </Badge>
                     )}
                     {d.feiertag ? (
-                      <Badge ton="info">{d.feiertag}</Badge>
+                      <Badge ton="info">{feiertagName(d.feiertag, sprache)}</Badge>
                     ) : d.art ? (
                       <Badge ton={d.art === 'krank' || d.art === 'unfall' ? 'warnung' : 'marke'}>
                         {arten.text(d.art)}

@@ -11,8 +11,14 @@ import { Input } from '@/components/ui/input'
 import { kurzzeichenVon } from '@/lib/kurzzeichen'
 import { useAktion } from '../hooks/useAktion'
 import { useAusweisPflicht } from '../hooks/useAusweisPflicht'
-import { useAbwesenheiten, usePersonen, useProjektEinsaetze, useSubunternehmer } from '../hooks/useProjekte'
-import { alsIso, endeNachWerktagen, konflikte, naechsterWerktag } from '../lib/zeitplan'
+import {
+  useAbwesenheiten,
+  useFeiertage,
+  usePersonen,
+  useProjektEinsaetze,
+  useSubunternehmer,
+} from '../hooks/useProjekte'
+import { alsIso, endeNachWerktagen, konflikte, naechsterWerktag, type Feiertage } from '../lib/zeitplan'
 import { zeitplanSpeichern } from '../services/planung'
 import type { EinsatzArt, EinsatzEntwurf, Projekt } from '../types'
 
@@ -38,7 +44,9 @@ export function ZeitplanDialog({
 }) {
   const { t } = useTranslation()
   const vorhanden = useProjektEinsaetze(projekt.id)
-  if (vorhanden.isPending) {
+  // Feiertage des Standorts: ohne sie schlug der Dialog Neujahr als «nächsten Werktag» vor (Prüfung 1.1.2027).
+  const feiertage = useFeiertage(projekt.id)
+  if (vorhanden.isPending || feiertage.isLoading) {
     return (
       <Rahmen titel={t('projekte.zeitplan.dialogTitel')} onSchliessen={onSchliessen}>
         <Skelett className="h-48" />
@@ -48,6 +56,7 @@ export function ZeitplanDialog({
   return (
     <Formular
       projekt={projekt}
+      frei={feiertage.data ?? new Set()}
       anfang={(vorhanden.data ?? []).map((e) => ({
         id: e.id,
         art: e.art,
@@ -97,11 +106,11 @@ function Rahmen({
 }
 
 /** Neuer interner Einsatz ab einem Werktag, so lang wie die geschätzten Werktage des Projekts. */
-function neuerEinsatz(von: string, werktage: number | null): EinsatzEntwurf {
+function neuerEinsatz(von: string, werktage: number | null, frei: Feiertage): EinsatzEntwurf {
   return {
     art: 'intern',
     von,
-    bis: endeNachWerktagen(von, werktage ?? 1),
+    bis: endeNachWerktagen(von, werktage ?? 1, frei),
     personen: [],
     subunternehmer_id: null,
     notiz: null,
@@ -111,11 +120,13 @@ function neuerEinsatz(von: string, werktage: number | null): EinsatzEntwurf {
 
 function Formular({
   projekt,
+  frei,
   anfang,
   neuAb,
   onSchliessen,
 }: {
   projekt: Projekt
+  frei: Feiertage
   anfang: EinsatzEntwurf[]
   neuAb?: string
   onSchliessen: () => void
@@ -126,9 +137,11 @@ function Formular({
   const subs = useSubunternehmer()
   const pflicht = useAusweisPflicht()
   const ankreuzbar = pflicht.pflichten.filter((x) => !x.immer)
-  const [heute] = useState(() => alsIso(naechsterWerktag(new Date())))
+  const [heute] = useState(() => alsIso(naechsterWerktag(new Date(), frei)))
   const [liste, setListe] = useState<EinsatzEntwurf[]>(() =>
-    neuAb ? [...anfang, neuerEinsatz(alsIso(naechsterWerktag(new Date(`${neuAb}T12:00`))), projekt.werktage)] : anfang,
+    neuAb
+      ? [...anfang, neuerEinsatz(alsIso(naechsterWerktag(new Date(`${neuAb}T12:00`), frei)), projekt.werktage, frei)]
+      : anfang,
   )
   const [bau, setBau] = useState<string>(projekt.bau_status ?? 'ausstehend')
   const [material, setMaterial] = useState<string>(projekt.material_status ?? 'offen')
@@ -145,8 +158,8 @@ function Formular({
   }
   const dazu = () => {
     const start = liste.at(-1)?.bis ?? projekt.baubeginn ?? heute
-    const v = liste.length ? alsIso(naechsterWerktag(new Date(`${start}T12:00`))) : start
-    setListe([...liste, neuerEinsatz(v, projekt.werktage)])
+    const v = liste.length ? alsIso(naechsterWerktag(new Date(`${start}T12:00`), frei)) : start
+    setListe([...liste, neuerEinsatz(v, projekt.werktage, frei)])
   }
 
   async function speichern() {

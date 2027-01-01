@@ -1,4 +1,5 @@
 import { ArrowLeft, CheckCircle2, Globe, ListTodo, Phone, RotateCcw, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
 import { Aenderungsverlauf } from '@/components/shared/Aenderungsverlauf'
@@ -12,12 +13,14 @@ import { tonVonFarbe } from '@/lib/kontakt'
 import { useAktion } from '../hooks/useAktion'
 import { aufgabeZumFall, fallSpeichern } from '../services/service'
 import type { Akte, ServiceFall } from '../types'
+import { ErledigenDialog } from './ErledigenDialog'
 import { Zuteilen } from './Zuteilen'
 
 /** Kopf der Fall-Akte: zurück zum Leitstand, Nummer und Titel, Merkmale, Zuteilen, Anrufen, Aufgabe, Erledigt. */
 export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | undefined; onZurueck: () => void }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
+  const [erledigen, setErledigen] = useState(false)
   const mandatZiel = useMandatZiel()
   const stand = useAuswahl('servicestatus')
   const kat = useAuswahl('servicekategorie')
@@ -117,12 +120,9 @@ export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | 
           ) : (
             <Button
               laedt={laeuft}
-              onClick={() =>
-                void aus(() => fallSpeichern({ status: 'erledigt' }, f.id), {
-                  de: `${f.nummer} erledigt`,
-                  fr: `${f.nummer} terminé`,
-                })
-              }
+              onClick={() => {
+                setErledigen(true)
+              }}
             >
               <CheckCircle2 />
               {t('service.akte.erledigt')}
@@ -131,6 +131,14 @@ export function FallKopf({ f, akte, onZurueck }: { f: ServiceFall; akte: Akte | 
         </div>
       </div>
       {!f.zugeteilt_am && f.status !== 'erledigt' && <Zuteilen f={f} />}
+      {erledigen && (
+        <ErledigenDialog
+          f={f}
+          onSchliessen={() => {
+            setErledigen(false)
+          }}
+        />
+      )}
     </header>
   )
 }

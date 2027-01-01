@@ -77,7 +77,10 @@ export interface Posten {
 /** Alles, was der Bereich in einer Abfrage lädt (`zeiterfassung()`). */
 export interface Zeiterfassung {
   ich: string
+  /** Sieht alle (Zeit-Leitung oder Recht «personal»). */
   leitung: boolean
+  /** Darf für andere erfassen, ändern und bewilligen (nur Zeit-Leitung; «personal» sieht nur, Chris 1.1.2027). */
+  aendern: boolean
   jahr: number
   montag: string
   personen: ZeitPerson[]

@@ -32,6 +32,10 @@ export const useKundenAnlagen = (kontaktId: string | null) =>
 export const usePersonen = () =>
   useQuery({ queryKey: ['service', 'personen'], enabled: an, queryFn: s.ladePersonen, staleTime: 10 * 60_000 })
 
+/** Personen, denen ein Fall zugeteilt werden kann (mit Zugriff auf Aftersales). */
+export const useZuteilbare = () =>
+  useQuery({ queryKey: ['service', 'zuteilbare'], enabled: an, queryFn: s.ladeZuteilbare, staleTime: 10 * 60_000 })
+
 /** Nach einer Änderung alles zum Service neu laden. */
 export function useNeuLaden() {
   const qc = useQueryClient()

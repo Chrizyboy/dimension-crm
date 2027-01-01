@@ -10,7 +10,7 @@ import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte
 import { melde } from '@/services/meldungen'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useUi } from '@/stores/ui'
-import { useInternePosten, useTag, useTeamHeute, useZeiten } from '../hooks/useBaustelle'
+import { useInternePosten, useNachSenden, useTag, useTeamHeute, useZeiten } from '../hooks/useBaustelle'
 import { zielText } from '../lib/anzeige'
 import { PLAN_TAGE, dauerText, heute, minuten, plusTage, wochenStart, zuerich } from '../lib/zeit'
 import { zielAusWert, zielOptionen } from '../lib/ziel'
@@ -28,6 +28,9 @@ import { ZeitLaeuft } from './ZeitLaeuft'
 export default function Stempeluhr({ onRapport }: { onRapport?: (id: string) => void }) {
   const { t } = useTranslation()
   const qc = useQueryClient()
+  // Auch in der einfachen Ansicht (ohne «Baustelle» darum herum): nach dem Senden frisch laden, damit die
+  // Stempeluhr oben dieselbe laufende Zeit zeigt.
+  useNachSenden()
   const ich = useAnmeldung((z) => z.ich)
   const tag = heute()
   // Gleicher Zeitraum wie «Mein Plan», damit beide dieselbe Kopie am Gerät nutzen.

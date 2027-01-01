@@ -1,5 +1,6 @@
 import type { PDFDocument, PDFFont, PDFPage } from 'pdf-lib'
 import type { Absender } from './dokumente'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Gemeinsame Bausteine für Potenzialanalyse und Dossier (A4, Schrift Helvetica, Farben der Firma wie Bestellung und
@@ -115,7 +116,7 @@ export async function neuesPdf(titel: string, sprache: 'de' | 'fr', absender: Ab
   }
 
   try {
-    const logo = await fetch(`./logo/logo-hell-${sprache}.png`).then((r) => (r.ok ? r.arrayBuffer() : null))
+    const logo = await fetch(druckFirma().logo(sprache)).then((r) => (r.ok ? r.arrayBuffer() : null))
     if (logo) {
       const bild = await doc.embedPng(logo)
       const h = 30

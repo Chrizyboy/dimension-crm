@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   arbeitstage,
   jahrDerWoche,
+  kalenderwoche,
   minuten,
   monatsTage,
   plusTage,
@@ -58,5 +59,15 @@ describe('Zeiterfassung rechnen', () => {
     expect(monatsTage(2026, 2)).toHaveLength(28)
     expect(monatsTage(2028, 2).at(-1)).toBe('2028-02-29')
     expect(plusTage('2026-12-31', 1)).toBe('2027-01-01')
+  })
+})
+
+describe('kalenderwoche', () => {
+  it('rechnet ISO-Wochen über den Jahreswechsel', () => {
+    expect(kalenderwoche('2026-12-28')).toBe(53)
+    expect(kalenderwoche('2027-01-01')).toBe(53)
+    expect(kalenderwoche('2027-01-04')).toBe(1)
+    expect(kalenderwoche('2026-11-02')).toBe(45)
+    expect(kalenderwoche('2025-12-29')).toBe(1)
   })
 })

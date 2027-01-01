@@ -73,6 +73,8 @@ select is((select angaben ->> 'beginn' from public.werkvertraege where id = (sel
   'Angaben bleiben ohne «angaben»');
 
 -- Anzahlungsrechnung: nicht ohne «finanzen», sonst angelegt und gestellt, beim zweiten Mal dieselbe
+-- Ohne IBAN stellt die Datenbank keine Anzahlungsrechnung (Muster-IBAN aus dem Beispiel der Banken, nur im Test).
+update public.firmen set iban = 'CH9300762011623852957', mwst_nr = coalesce(mwst_nr, 'CHE-000.000.000 MWST');
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000030a2", "role": "authenticated"}', true);
 select throws_ok(format($$ select public.werkvertrag_anzahlungsrechnung(%L) $$, (select w from t30)),
   'finanzen.kein_recht', 'Verkauf stellt keine Rechnung');

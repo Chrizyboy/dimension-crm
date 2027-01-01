@@ -5,7 +5,7 @@
 -- «finanzen» nur mit Recht «finanzen», Liquidität (finanz_einstellungen, Zahlungen) nur für die Buchhaltung.
 -- Ausführen: npm run db:test
 begin;
-select plan(44);
+select plan(45);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000010a1', 'p10-bh@test.local'),
@@ -121,8 +121,20 @@ set local role authenticated;
 select throws_ok($$ select public.rechnung_mahnen((select id from t_r where name = 'sch')) $$, 'P0001', 'finanzen.nicht_ueberfaellig',
   'nicht fällige Rechnung wird nicht gemahnt');
 select is(public.rechnung_mahnen((select id from t_r where name = 'mon')), 0, 'zuerst die Zahlungserinnerung');
+-- Nächste Stufe erst nach Ablauf der Frist (Prüfung 1.1.2027: Erinnerung und Mahnung am selben Tag).
+select throws_ok($$ select public.rechnung_mahnen((select id from t_r where name = 'mon')) $$, 'P0001', 'finanzen.mahnfrist_laeuft',
+  'am Tag der Erinnerung noch keine Mahnung');
+reset role;
+update public.rechnungen set erinnert_am = erinnert_am - 20 where id = (select id from t_r where name = 'mon');
+set local role authenticated;
 select public.rechnung_mahnen((select id from t_r where name = 'mon'));
+reset role;
+update public.rechnungen set mahnfrist = current_date - 1 where id = (select id from t_r where name = 'mon');
+set local role authenticated;
 select public.rechnung_mahnen((select id from t_r where name = 'mon'));
+reset role;
+update public.rechnungen set mahnfrist = current_date - 1 where id = (select id from t_r where name = 'mon');
+set local role authenticated;
 select is(public.rechnung_mahnen((select id from t_r where name = 'mon')), 3, 'Mahnstufe 3');
 select is((select mahnfrist - gemahnt_am from public.rechnungen where id = (select id from t_r where name = 'mon')), 10, 'Mahnfrist 10 Tage');
 select throws_ok($$ select public.rechnung_mahnen((select id from t_r where name = 'mon')) $$, 'P0001', 'finanzen.mahnstufe_max',

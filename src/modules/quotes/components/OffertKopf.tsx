@@ -1,3 +1,4 @@
+import { mailAnrede } from '@/lib/mailAnrede'
 import { useNavigate } from '@tanstack/react-router'
 import {
   ArrowLeft,
@@ -268,7 +269,10 @@ export function OffertKopf({
           vorlage={{
             an: o.email ?? '',
             betreff: i18n.getFixedT(o.sprache)('mail.offerte.betreff', { nummer: o.nummer }),
-            text: i18n.getFixedT(o.sprache)('mail.offerte.text', { name: o.name, absender: ich?.name ?? '' }),
+            text: i18n.getFixedT(o.sprache)('mail.offerte.text', {
+              anrede: mailAnrede(i18n.getFixedT(o.sprache), o.name),
+              absender: ich?.name ?? '',
+            }),
             sprache: o.sprache,
             art: 'offerte',
             kontakt_id: o.kontaktId,
