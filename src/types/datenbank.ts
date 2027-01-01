@@ -23583,6 +23583,7 @@ export type Database = {
       meine_mandate: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_microsoft_verbindung: { Args: Record<PropertyKey, never>; Returns: Json }
       meine_mitarbeitenden: { Args: Record<PropertyKey, never>; Returns: string[] }
+      meine_sprachen: { Args: Record<PropertyKey, never>; Returns: Json }
       meldung_erfassen: { Args: { p: Json }; Returns: string }
       meldung_erledigen: { Args: { p_id: string; p_notiz?: string; p_wieder?: boolean }; Returns: undefined }
       messe_geloescht: { Args: { p_kennung: string; p_sids: string[] }; Returns: number }
@@ -23897,6 +23898,7 @@ export type Database = {
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
       portal_sprache_setzen: { Args: { p_sprache: string; p_token: string }; Returns: Json }
+      portal_sprachen: { Args: { p_mandant: string }; Returns: string[] }
       portal_stand: { Args: { p_kontakt: string }; Returns: Json }
       portal_termin_bestaetigen: { Args: { p_am: string; p_termin: string; p_token: string }; Returns: Json }
       portal_termin_verschieben: {
