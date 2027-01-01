@@ -17,7 +17,7 @@ const zahl = (n: number) =>
 
 /**
  * Potenzialanalyse für den Kunden in seiner Sprache: Anlage, Stromkosten heute und mit Solarstrom, Ersparnis, nächste
- * Schritte. Nennt nur Dimension Solaire (Antwort Chris 03.11.2026), nie den Finanzierungspartner und nie unsere
+ * Schritte. Nennt nur die eigene Firma des Mandats (Antwort Chris 03.11.2026), nie den Finanzierungspartner und nie unsere
  * Marge. Zahlen aus dem Rechner der Akte, damit PDF und Bildschirm übereinstimmen.
  */
 export async function potenzialPdf(

@@ -6,6 +6,21 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.65
+
+- Halora: Kundenrechnungen (Anzahlung, Zwischenrechnung, Schlussrechnung) geben nur Chris oder Andy frei, mit **Freigeben und stellen**. Danach liegt das PDF im Halora-Stil bei der Rechnung und sie geht als Entwurf ins eigene AbaNinja von Halora (sobald der Zugang eingetragen ist).
+- Halora: Hochgeladene Lieferantenrechnungen gehen nach der Freigabe von Chris oder Andy an die Beleg-Adresse von Halora (Rechnungen › Firmen & Einstellungen).
+- Mängel an einem Ort: Vorbehalte der Abnahme und Mängel aus dem Portal stehen im Projekt mit ihrer Herkunft; beim Stellen der Schlussrechnung steht, wie viele noch offen sind.
+- Ein Wort je Zahlung: «Zwischenrechnung» statt «Teilrechnung», bei vier Raten «1. Zwischenrechnung» und «2. Zwischenrechnung»; das PDF heisst «Anzahlungsrechnung».
+
+## 1.3.64
+
+- Grossprojekte sind jetzt ein Magnet für grosse PV-Aufträge: In die Liste kommen nur Dächer ab 75 kWp von Firmen, die selbst entscheiden und viel Strom brauchen (ohne viel Verbrauch kein Treffer; ob der Verbrauch gemessen oder geschätzt ist, steht am Fund). Gemeinden, Kantone und reine Heizungen fallen heraus (die laufen über Ausschreibungen).
+- **Übernehmen** legt keinen Lead mehr an. Leads, Kunden und Kennzahlen bleiben sauber, bis du in der Akte **An Verkauf übergeben** drückst.
+- Reiter **Diese Woche**, **In Arbeit**, **Später**. Jede Karte zeigt den möglichen Auftrag in CHF, die Gründe in Worten, wer entscheidet und wen man anruft.
+- Weniger Glocken: eine für alle neuen Treffer und eine für fällige Schritte. Die Karte auf Mein Tag erscheint nur, wenn du dort etwas tun musst.
+- Ein Geschäft liegt immer bei einer Person: Grossprojekt und Lead haben dieselbe verantwortliche Person. Später und Nein entscheidet wer übernimmt.
+
 ## 1.3.63
 
 - Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.

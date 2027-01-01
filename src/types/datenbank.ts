@@ -8665,6 +8665,7 @@ export type Database = {
           geaendert_am: string
           geloescht_am: string | null
           id: string
+          mandant: string
           name: string
           standort_id: string
         }
@@ -8679,6 +8680,7 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name: string
           standort_id: string
         }
@@ -8692,10 +8694,18 @@ export type Database = {
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
+          mandant?: string
           name?: string
           standort_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'lagerorte_mandant_fkey'
+            columns: ['mandant']
+            isOneToOne: false
+            referencedRelation: 'mandanten'
+            referencedColumns: ['schluessel']
+          },
           {
             foreignKeyName: 'lagerorte_standort_id_fkey'
             columns: ['standort_id']
@@ -13429,6 +13439,9 @@ export type Database = {
           id: string
           ort: string | null
           projekt_id: string
+          quelle: string
+          rapport_id: string | null
+          service_fall_id: string | null
           status: string
           subunternehmer_id: string | null
           text: string
@@ -13450,6 +13463,9 @@ export type Database = {
           id?: string
           ort?: string | null
           projekt_id: string
+          quelle?: string
+          rapport_id?: string | null
+          service_fall_id?: string | null
           status?: string
           subunternehmer_id?: string | null
           text: string
@@ -13470,6 +13486,9 @@ export type Database = {
           id?: string
           ort?: string | null
           projekt_id?: string
+          quelle?: string
+          rapport_id?: string | null
+          service_fall_id?: string | null
           status?: string
           subunternehmer_id?: string | null
           text?: string
@@ -13545,6 +13564,41 @@ export type Database = {
             isOneToOne: false
             referencedRelation: 'wartung_ohne_vertrag'
             referencedColumns: ['projekt_id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'offene_service_rapporte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'rapporte'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_rapport_id_fkey'
+            columns: ['rapport_id']
+            isOneToOne: false
+            referencedRelation: 'rapporte_liste'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_faelle'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'projekt_maengel_service_fall_id_fkey'
+            columns: ['service_fall_id']
+            isOneToOne: false
+            referencedRelation: 'service_termine'
+            referencedColumns: ['id']
           },
           {
             foreignKeyName: 'projekt_maengel_subunternehmer_id_fkey'
@@ -14596,10 +14650,12 @@ export type Database = {
       rechnungen: {
         Row: {
           abaninja_abgeglichen_am: string | null
+          abaninja_fehler: string | null
           abaninja_nummer: string | null
           abaninja_offen_rappen: number | null
           abaninja_status: string | null
           abaninja_uuid: string | null
+          abaninja_versucht_am: string | null
           alt_daten: Json | null
           alt_id: string | null
           art: string
@@ -14615,6 +14671,8 @@ export type Database = {
           erstellt_von: string | null
           faellig_am: string | null
           firma_id: string
+          freigegeben_am: string | null
+          freigegeben_von: string | null
           geaendert_am: string
           geloescht_am: string | null
           gemahnt_am: string | null
@@ -14654,10 +14712,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           abaninja_abgeglichen_am?: string | null
+          abaninja_fehler?: string | null
           abaninja_nummer?: string | null
           abaninja_offen_rappen?: number | null
           abaninja_status?: string | null
           abaninja_uuid?: string | null
+          abaninja_versucht_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           art: string
@@ -14673,6 +14733,8 @@ export type Database = {
           erstellt_von?: string | null
           faellig_am?: string | null
           firma_id: string
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
           gemahnt_am?: string | null
@@ -14711,10 +14773,12 @@ export type Database = {
         }
         Update: {
           abaninja_abgeglichen_am?: string | null
+          abaninja_fehler?: string | null
           abaninja_nummer?: string | null
           abaninja_offen_rappen?: number | null
           abaninja_status?: string | null
           abaninja_uuid?: string | null
+          abaninja_versucht_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           art?: string
@@ -14730,6 +14794,8 @@ export type Database = {
           erstellt_von?: string | null
           faellig_am?: string | null
           firma_id?: string
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
           gemahnt_am?: string | null
@@ -14779,6 +14845,20 @@ export type Database = {
             columns: ['firma_id']
             isOneToOne: false
             referencedRelation: 'firmen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'rechnungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'rechnungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
             referencedColumns: ['id']
           },
           {
@@ -22592,6 +22672,9 @@ export type Database = {
     }
     Functions: {
       abaninja_abgleich_anwenden: { Args: { p: Json }; Returns: Json }
+      abaninja_abgleich_anwenden_mandat: { Args: { p: Json; p_mandant: string }; Returns: Json }
+      abaninja_uebergabe_fehler: { Args: { p_code: string; p_id: string }; Returns: undefined }
+      abaninja_zu_uebergeben: { Args: { p_mandant: string }; Returns: string[] }
       ablage_dateien_offen: {
         Args: { p_limit?: number }
         Returns: {
@@ -23002,6 +23085,7 @@ export type Database = {
       fuhrpark_kosten: { Args: { p_jahr: number }; Returns: Json }
       gesundheit: { Args: Record<PropertyKey, never>; Returns: Json }
       grossprojekt_akte_setzen: { Args: { p: Json; p_id: string }; Returns: undefined }
+      grossprojekt_an_verkauf: { Args: { p_id: string }; Returns: string }
       grossprojekt_anreichern: { Args: { p: Json; p_id: string; p_meldung: string }; Returns: undefined }
       grossprojekt_aus_suche: { Args: { p: Json; p_meldung?: string }; Returns: string }
       grossprojekt_entscheiden: { Args: { p_angaben?: Json; p_entscheid: string; p_id: string }; Returns: string }
@@ -23868,6 +23952,7 @@ export type Database = {
           zu_bestellen: number
         }[]
       }
+      projekt_maengel_offen: { Args: { p_projekt: string }; Returns: number }
       projekt_mangel_erledigen: { Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }; Returns: undefined }
       projekt_mangel_speichern: { Args: { p: Json; p_id: string; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
@@ -23898,6 +23983,7 @@ export type Database = {
         Args: { p_art: string; p_betrag: number; p_grund: string; p_id: string }
         Returns: undefined
       }
+      rechnung_darf_freigeben: { Args: Record<PropertyKey, never>; Returns: boolean }
       rechnung_entwurf: { Args: { p: Json }; Returns: string }
       rechnung_mahnen: { Args: { p_id: string }; Returns: number }
       rechnung_mahnsperre: { Args: { p_bis: string; p_grund: string; p_id: string }; Returns: undefined }
@@ -24046,13 +24132,19 @@ export type Database = {
       service_kunde_aus_meldung: { Args: { p_id: string }; Returns: string }
       service_leitstand: { Args: Record<PropertyKey, never>; Returns: Json }
       service_notiz: { Args: { p_id: string; p_text: string }; Returns: undefined }
+      service_personen: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       service_seriennummer: { Args: { p_id: string; p_nr: number; p_seriennummer: string }; Returns: undefined }
       service_termin_verschieben: { Args: { p_datum: string; p_id: string; p_person?: string }; Returns: undefined }
       service_zuordnen: {
         Args: { p_anlage?: string; p_id: string; p_kontakt: string; p_objekt?: string }
         Returns: undefined
       }
-      service_personen: { Args: never; Returns: { id: string; name: string }[] }
       service_zuteilen: { Args: { p_fall: string; p_person: string }; Returns: undefined }
       setze_naechste_kundennummer: { Args: { p_naechste: number }; Returns: undefined }
       setze_stand: { Args: { p_angaben?: Json; p_geschaeft: string; p_ziel: string }; Returns: string }

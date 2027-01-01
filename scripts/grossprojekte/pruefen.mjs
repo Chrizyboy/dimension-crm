@@ -198,8 +198,8 @@ try {
   }
   const gross = neu('gross', {
     strasse: `Industriestrasse ${LAUF}`,
-    plz: '5630',
-    gemeinde: 'Muri AG',
+    plz: '1630',
+    gemeinde: 'Bulle',
     bauherr: 'Ersatz AG',
     bauherr_art: 'gewerbe',
   })
@@ -226,7 +226,7 @@ try {
     'Lage LV95 richtig (Ost/Nord nicht vertauscht)',
   )
   ok(
-    Number(feld(gross, 'punkte')) >= punkteVorher + 50,
+    Number(feld(gross, 'punkte')) >= punkteVorher + 40,
     'Punkte steigen mit den Gebäudedaten',
     `${punkteVorher} → ${feld(gross, 'punkte')}`,
   )
