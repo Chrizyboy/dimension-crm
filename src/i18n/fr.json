@@ -15015,6 +15015,7 @@
     "richtpreis": "Offre indicative : dans le portail, elle apparaît comme prix indicatif, sans délai et sans commande possible. Le client peut y demander un rendez-vous sur place.",
     "informieren": "Informer le client par e-mail",
     "informierenHinweis": "Bref e-mail sans prix, avec le lien de connexion. Il part dès ton clic.",
+    "ohneZugang": "Le client n’a pas encore d’accès au portail. Il ne verra cette version qu’après l’invitation (dossier client › « Inviter au portail »). Aucun e-mail ne part maintenant.",
     "hinweis": {
       "knopf": "Informer le client",
       "gesendet": "L’e-mail d’information est en route.",

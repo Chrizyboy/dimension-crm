@@ -18,6 +18,7 @@ import {
   istAbgeschlossen,
   ladeFassungZeichner,
   ladeFassungen,
+  ladeUnterzeichnerKandidaten,
   unterschriebenPfad,
   type FassungArt,
   type PortalFassung,
@@ -36,6 +37,7 @@ export function PortalFassungen({
   bezugId,
   erzeuge,
   kontaktId,
+  kundeId,
 }: {
   art: FassungArt
   bezugId: string
@@ -43,6 +45,8 @@ export function PortalFassungen({
   erzeuge?: (fuerUns?: string) => Promise<Blob>
   /** Kunde des Vertrags: damit lassen sich weitere Personen eintragen, die unterzeichnen müssen. */
   kontaktId?: string
+  /** Kunde, dessen Zugang zum Portal der Dialog prüft, wenn `kontaktId` fehlt (Offerte). */
+  kundeId?: string
 }) {
   const { t } = useTranslation()
   const qc = useQueryClient()
@@ -55,6 +59,12 @@ export function PortalFassungen({
     queryKey: ['portal', 'zeichner', art, bezugId],
     queryFn: () => ladeFassungZeichner(art, bezugId),
     enabled: art === 'werkvertrag' && offen === 'freigeben',
+  })
+  // Hat der Kunde noch keinen Zugang zum Portal, sagt es der Dialog, bevor jemand eine Hinweis-Mail erwartet.
+  const zugaenge = useQuery({
+    queryKey: ['portal', 'personen', kontaktId ?? kundeId],
+    queryFn: () => ladeUnterzeichnerKandidaten(kontaktId ?? kundeId ?? ''),
+    enabled: !!(kontaktId ?? kundeId) && offen === 'freigeben',
   })
   const [laeuft, setLaeuft] = useState(false)
   const liste = fassungen.data ?? []
@@ -220,6 +230,7 @@ export function PortalFassungen({
           ersetzt={gueltig?.fassung ?? null}
           laeuft={laeuft || (art === 'werkvertrag' && zeichner.isPending)}
           zeichner={zeichner.data}
+          ohneZugang={zugaenge.data?.length === 0}
           onSchliessen={() => {
             setOffen(null)
           }}

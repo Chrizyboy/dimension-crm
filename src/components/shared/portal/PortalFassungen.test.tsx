@@ -63,6 +63,7 @@ describe('PortalFassungen', () => {
     dienst.fassungHinweis.mockResolvedValue({ gesendet: 1, schon: 0 })
     dienst.fassungZurueckziehen.mockResolvedValue(undefined)
     dienst.ladeFassungZeichner.mockResolvedValue({ noetig: false, personen: [] })
+    dienst.ladeUnterzeichnerKandidaten.mockResolvedValue([{ zugang_id: 'z1', name: 'Hans Meier', sms_fehlt: false }])
   })
 
   it('zeigt ohne Fassung den Hinweis und den Knopf zum Freigeben', async () => {
@@ -220,6 +221,22 @@ describe('PortalFassungen', () => {
         de: 'Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal. Lade ihn zuerst in der Kundenakte ein.',
       }),
     )
+  })
+
+  it('Hat der Kunde noch keinen Zugang, sagt es der Dialog vorher und schickt keine Hinweis-Mail', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    dienst.ladeUnterzeichnerKandidaten.mockResolvedValue([])
+    const erzeuge = vi.fn().mockResolvedValue(new Blob(['%PDF-1.7'], { type: 'application/pdf' }))
+    const user = userEvent.setup()
+    zeige(erzeuge, 'k1')
+    await user.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    expect(await screen.findByText(/Der Kunde hat noch keinen Zugang zum Portal/)).toBeInTheDocument()
+    expect(screen.getByRole('checkbox', { name: /Kunde per E-Mail informieren/ })).toBeDisabled()
+    await user.click(screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1) as HTMLElement)
+    await waitFor(() => {
+      expect(dienst.fassungFreigeben).toHaveBeenCalled()
+    })
+    expect(dienst.fassungHinweis).not.toHaveBeenCalled()
   })
 
   it('hält den Werkvertrag ohne Dateiwahl als PDF fest', async () => {

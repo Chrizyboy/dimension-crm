@@ -144,6 +144,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): **Fürs Portal freigeben** sagt schon im Dialog, wenn der Kunde noch keinen Zugang zum Portal hat. Dann geht keine Hinweis-Mail; lade ihn zuerst in der Kundenakte ein (**Ins Portal einladen**).
 - 01.01.2027: **Kunde kann den Werkvertrag gleich unterschreiben** (Halora, noch aus): Die Zahlungsbedingungen sind dieselben wie beim Auftrag, neu auch **Eigene Raten** mit Bezeichnung und Prozent. Einschalten können es im Mandat Halora nur Andreas Meyer und Chris Rosenberg, weil nur sie Werkverträge freigeben und für die Firma unterschreiben.
 - 01.01.2027: Kundenportal (Halora, noch aus): **Varianten** im Portal. Im Abschnitt **Kundenportal** der Offert-Akte steht **3 Varianten im Portal** mit dem Stand **Noch keine gewählt** oder **Gewählt: Variante B**. Der Kunde vergleicht die Varianten mit Preis und PDF und wählt eine; du bekommst die Glocke «Variante im Kundenportal gewählt», und es steht im Verlauf des Kunden. Danach stellt er genau diese Variante zusammen. Unter jeder Komponente steht **In Variante …**; wo der Kunde sie nicht wählen kann, steht ein Hinweis.
 - 01.01.2027: Kundenportal (Halora, noch aus): Eine **Richtofferte** erscheint im Portal als **Richtpreis**: ohne Frist, nicht bestellbar, ohne «Auswahl im Portal». Der Kunde kann dort **Termin anfragen**; das kommt als Aufgabe «Terminanfrage zur Richtofferte …» zu der Person, die die Anfrage führt. Je Richtofferte läuft nur eine Anfrage.

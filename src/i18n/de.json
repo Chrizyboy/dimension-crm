@@ -15015,6 +15015,7 @@
     "richtpreis": "Richtofferte: Im Portal erscheint sie als Richtpreis, ohne Frist und nicht bestellbar. Der Kunde kann dort einen Termin vor Ort anfragen.",
     "informieren": "Kunde per E-Mail informieren",
     "informierenHinweis": "Kurze E-Mail ohne Preis, mit dem Link zur Anmeldung. Mit deinem Klick geht sie gleich raus.",
+    "ohneZugang": "Der Kunde hat noch keinen Zugang zum Portal. Er sieht die Fassung erst nach der Einladung (Kundenakte › «Ins Portal einladen»). Eine E-Mail geht jetzt nicht raus.",
     "hinweis": {
       "knopf": "Kunde informieren",
       "gesendet": "Die Hinweis-Mail ist unterwegs.",

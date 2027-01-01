@@ -19,6 +19,7 @@ export function FreigebenDialog({
   ersetzt,
   laeuft,
   zeichner,
+  ohneZugang = false,
   onFreigeben,
   onSchliessen,
 }: {
@@ -26,6 +27,8 @@ export function FreigebenDialog({
   ersetzt: number | null
   laeuft: boolean
   zeichner?: ZeichnerStand | undefined
+  /** Der Kunde hat noch keinen Zugang zum Portal: Dann geht keine Hinweis-Mail, und der Dialog sagt es vorher. */
+  ohneZugang?: boolean
   /** `informieren` = die kurze Hinweis-Mail an den Kunden geht gleich mit (der Klick ist ihre Freigabe). */
   onFreigeben: (datei: File | null, fuerUns: FassungZeichner | null, informieren: boolean) => void
   onSchliessen: () => void
@@ -59,7 +62,7 @@ export function FreigebenDialog({
               laedt={laeuft}
               disabled={(mitDatei && !datei) || grund !== null || zeichner?.darf === false}
               onClick={() => {
-                onFreigeben(datei, zeichner?.noetig ? fuerUns : null, informieren)
+                onFreigeben(datei, zeichner?.noetig ? fuerUns : null, informieren && !ohneZugang)
               }}
             >
               {t('portalFassung.freigeben')}
@@ -126,14 +129,21 @@ export function FreigebenDialog({
           )}
           <label className="flex items-start gap-2">
             <Checkbox
-              checked={informieren}
+              checked={informieren && !ohneZugang}
+              disabled={ohneZugang}
               onCheckedChange={(an) => {
                 setInformieren(an === true)
               }}
             />
             <span className="flex flex-col gap-0.5">
               <span>{t('portalFassung.informieren')}</span>
-              <span className="text-muted-foreground text-xs">{t('portalFassung.informierenHinweis')}</span>
+              {ohneZugang ? (
+                <span className="text-warn text-xs" role="status">
+                  {t('portalFassung.ohneZugang')}
+                </span>
+              ) : (
+                <span className="text-muted-foreground text-xs">{t('portalFassung.informierenHinweis')}</span>
+              )}
             </span>
           </label>
           <p>{t('portalFassung.fest')}</p>

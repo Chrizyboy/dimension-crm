@@ -29,7 +29,7 @@ export function OffertPortalBox({ o }: { o: Offerte }) {
       {richt.data && <p className="text-muted-foreground">{t('portalFassung.richtpreis')}</p>}
       {/* Mehrere Varianten: Der Kunde sieht alle; bei der Offerte wählt er eine, bei der Richtofferte vergleicht er nur. */}
       {richt.data !== undefined && <PortalVarianten offerteId={o.id} richtpreis={richt.data} />}
-      <PortalFassungen art="offerte" bezugId={o.id} />
+      <PortalFassungen art="offerte" bezugId={o.id} kundeId={o.kontaktId} />
       {richt.data === false && <PortalWahl offerteId={o.id} />}
     </Box>
   )
