@@ -133,6 +133,7 @@ export async function fassungFreigeben(
   bezugId: string,
   datei: Blob,
   mandant: string,
+  unterzeichnerId?: string | null,
 ): Promise<{ fassung: number }> {
   const bytes = await datei.arrayBuffer()
   if (!istPdf(bytes)) throw new Error('fassung.kein_pdf')
@@ -148,9 +149,49 @@ export async function fassungFreigeben(
     p_pfad: pfad,
     p_sha256: await sha256Hex(bytes),
     p_bytes: bytes.byteLength,
+    ...(unterzeichnerId ? { p_unterzeichner: unterzeichnerId } : {}),
   })
   if (error) throw error
   return data as { fassung: number }
+}
+
+/** Person, die für uns einen Werkvertrag im Portal unterschreiben kann. `bereit` = hinterlegt und fürs Portal erlaubt. */
+export interface FassungZeichner {
+  id: string
+  name: string
+  ich: boolean
+  hinterlegt: boolean
+  bereit: boolean
+}
+
+/** Was der Dialog «Fürs Portal freigeben» über unsere Unterschrift wissen muss. */
+export interface ZeichnerStand {
+  /** Der Kunde kann im Portal unterschreiben: ohne unterschreibende Person lässt sich nicht freigeben. */
+  noetig: boolean
+  personen: FassungZeichner[]
+}
+
+/** Braucht die Freigabe jemanden, der für uns unterschreibt, und wer kommt in Frage? (Nur beim Werkvertrag.) */
+export async function ladeFassungZeichner(art: FassungArt, bezugId: string): Promise<ZeichnerStand> {
+  const { data, error } = await db().rpc('portal_fassung_zeichner', { p_art: art, p_bezug: bezugId })
+  if (error) throw error
+  const d = data as unknown as Partial<ZeichnerStand> | null
+  return { noetig: d?.noetig === true, personen: d?.personen ?? [] }
+}
+
+/**
+ * Warum sich mit dieser Wahl noch nicht freigeben lässt (Schlüssel unter `portalWahl.vertrag.gruende`), sonst `null`.
+ */
+export function zeichnerGrund(
+  stand: ZeichnerStand,
+  id: string | null,
+): { art: 'waehlen' | 'fehlt' | 'fehltIch' | 'nichtErlaubt' | 'nichtErlaubtIch'; name: string } | null {
+  if (!stand.noetig) return null
+  const u = stand.personen.find((x) => x.id === id)
+  if (!u) return { art: 'waehlen', name: '' }
+  if (!u.hinterlegt) return { art: u.ich ? 'fehltIch' : 'fehlt', name: u.name }
+  if (!u.bereit) return { art: u.ich ? 'nichtErlaubtIch' : 'nichtErlaubt', name: u.name }
+  return null
 }
 
 /** Kurzlebiger Link (eine Minute) auf die abgelegte Datei, zum Ansehen im CRM. */

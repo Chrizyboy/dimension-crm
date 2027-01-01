@@ -1,16 +1,16 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import * as meldungen from '@/services/portalMeldungen'
 import * as portal from '../services/portal'
 import type { PortalMeldung } from '../services/portal'
 import { PortalMeldungen } from './PortalMeldungen'
 
 let an = true
 vi.mock('@/hooks/usePortalAktiv', () => ({ usePortalAktiv: () => an }))
-vi.mock('../services/portal', () => ({
-  ladePortalMeldungen: vi.fn(),
-  portalMeldungBeantworten: vi.fn(() => Promise.resolve()),
-}))
+vi.mock('../services/portal', () => ({ ladePortalMeldungen: vi.fn() }))
+// Geantwortet wird über den gemeinsamen Dienst (auch Aufgabe und Service-Fall nutzen ihn).
+vi.mock('@/services/portalMeldungen', () => ({ portalMeldungBeantworten: vi.fn(() => Promise.resolve()) }))
 
 const frage: PortalMeldung = {
   id: 'm1',
@@ -68,7 +68,7 @@ describe('PortalMeldungen', () => {
     expect(screen.getByRole('button', { name: 'Antwort senden' })).toBeDisabled()
     await userEvent.type(screen.getByLabelText('Antwort an den Kunden'), 'Ja, 10 kWh sind enthalten.')
     await userEvent.click(screen.getByRole('button', { name: 'Antwort senden' }))
-    expect(portal.portalMeldungBeantworten).toHaveBeenCalledWith('m1', 'Ja, 10 kWh sind enthalten.')
+    expect(meldungen.portalMeldungBeantworten).toHaveBeenCalledWith('m1', 'Ja, 10 kWh sind enthalten.')
   })
 
   it('zeigt eine beantwortete Meldung ohne Antwort-Knopf: eine Antwort wird nie überschrieben', async () => {

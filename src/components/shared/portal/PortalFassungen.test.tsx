@@ -11,6 +11,7 @@ const dienst = vi.hoisted(() => ({
   fassungFreigeben: vi.fn(),
   fassungZurueckziehen: vi.fn(),
   fassungAdresse: vi.fn(),
+  ladeFassungZeichner: vi.fn(),
   ladeUnterzeichnerKandidaten: vi.fn(),
   unterzeichnerSetzen: vi.fn(),
   unterzeichnerEntfernen: vi.fn(),
@@ -59,6 +60,7 @@ describe('PortalFassungen', () => {
     vi.clearAllMocks()
     dienst.fassungFreigeben.mockResolvedValue({ fassung: 1 })
     dienst.fassungZurueckziehen.mockResolvedValue(undefined)
+    dienst.ladeFassungZeichner.mockResolvedValue({ noetig: false, personen: [] })
   })
 
   it('zeigt ohne Fassung den Hinweis und den Knopf zum Freigeben', async () => {
@@ -174,6 +176,38 @@ describe('PortalFassungen', () => {
     await waitFor(() => {
       expect(dienst.fassungFreigeben).toHaveBeenCalledWith('offerte', 'o1', pdf, expect.any(String))
     })
+  })
+
+  it('Werkvertrag zum Unterschreiben: ohne Person mit bereitliegender Unterschrift keine Freigabe', async () => {
+    dienst.ladeFassungen.mockResolvedValue([])
+    dienst.ladeFassungZeichner.mockResolvedValue({
+      noetig: true,
+      personen: [
+        { id: 'p1', name: 'Anna Beispiel', ich: true, hinterlegt: false, bereit: false },
+        { id: 'p2', name: 'Bruno Beispiel', ich: false, hinterlegt: true, bereit: true },
+        { id: 'p3', name: 'Carla Beispiel', ich: false, hinterlegt: true, bereit: true },
+      ],
+    })
+    const pdf = new Blob(['%PDF-1.7'], { type: 'application/pdf' })
+    const erzeuge = vi.fn().mockResolvedValue(pdf)
+    const user = userEvent.setup()
+    zeige(erzeuge, 'k1')
+    await user.click(await screen.findByRole('button', { name: 'Fürs Portal freigeben' }))
+    expect(await screen.findByText('Wähle, wer für uns unterschreibt.')).toBeInTheDocument()
+    const los = screen.getAllByRole('button', { name: 'Fürs Portal freigeben' }).at(-1) as HTMLElement
+    expect(los).toBeDisabled()
+    // Wer nichts hinterlegt hat, kann nicht gewählt werden, ohne dass der Grund dasteht.
+    await user.click(screen.getByText('Anna Beispiel'))
+    expect(screen.getByText(/Du hast noch keine Unterschrift hinterlegt/)).toBeInTheDocument()
+    expect(los).toBeDisabled()
+    await user.click(screen.getByText('Bruno Beispiel'))
+    expect(screen.getByText(/Die Unterschrift von Bruno Beispiel liegt bereit/)).toBeInTheDocument()
+    await user.click(los)
+    await waitFor(() => {
+      expect(dienst.fassungFreigeben).toHaveBeenCalledWith('werkvertrag', 'o1', pdf, expect.any(String), 'p2')
+    })
+    // Unter der Linie der Unternehmerin steht der Name der gewählten Person.
+    expect(erzeuge).toHaveBeenCalledWith('Bruno Beispiel')
   })
 
   it('zieht nur mit Grund zurück', async () => {

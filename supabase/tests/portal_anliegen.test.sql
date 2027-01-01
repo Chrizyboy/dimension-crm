@@ -2,7 +2,7 @@
 -- Jede Meldung ist genau ein Vorgang mit genau einer Folge im CRM, auch bei Doppelklick oder zweitem Gerät.
 -- Ausführen: npm run db:test
 begin;
-select plan(34);
+select plan(36);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -142,8 +142,15 @@ select ok((select wert -> 'melden' -> 0 @> '{"stoerung": true, "mangel": true}' 
 -- ---------- Halora antwortet ----------
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000097a2", "role": "authenticated"}', true);
+-- «Erledigt» allein sagt der Kundin nichts: Die Aufgabe zu einer Frage schliesst erst die Antwort.
+select throws_ok($$ select public.aufgabe_erledigen((select a.aufgabe_id from public.portal_anliegen a
+                      where a.id = '00000000-0000-0000-0000-000000009701'), 'erledigt') $$,
+  'P0001', 'portal.antwort_fehlt', 'Die Aufgabe zu einer Frage aus dem Portal lässt sich nicht ohne Antwort erledigen');
 insert into t values ('antwort', public.portal_anliegen_beantworten('00000000-0000-0000-0000-000000009701',
   'Ja, der Speicher mit 10 kWh ist im Preis enthalten.'));
+select ok((select t2.erledigt_am is not null from public.aufgaben t2
+             join public.portal_anliegen a on a.aufgabe_id = t2.id where a.id = '00000000-0000-0000-0000-000000009701'),
+  'Mit der Antwort ist die Aufgabe erledigt');
 select throws_ok($$ select public.portal_anliegen_beantworten('00000000-0000-0000-0000-000000009701', 'Noch eine Antwort') $$,
   'P0001', 'portal.anliegen_beantwortet', 'Eine Meldung hat genau eine Antwort, sie wird nie überschrieben');
 reset role;

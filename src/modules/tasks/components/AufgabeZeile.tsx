@@ -6,6 +6,7 @@ import { Avatar } from '@/components/ui/diverses'
 import { Checkbox } from '@/components/ui/schalter'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { useNeuLaden } from '../hooks/useAufgaben'
@@ -70,7 +71,9 @@ export function AufgabeZeile({
       else await oeffneWieder(a.id)
       if (an) melde('ok', { de: 'Erledigt', fr: 'Terminée' })
     } catch (f) {
-      meldeFehler(f, 'aufgaben')
+      const s = fachFehlerSchluessel(f)
+      if (s) melde('kritisch', zweisprachig(s))
+      else meldeFehler(f, 'aufgaben')
     }
     neuLaden()
   }

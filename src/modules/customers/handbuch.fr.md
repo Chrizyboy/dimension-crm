@@ -110,6 +110,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Portail client (Halora, encore désactivé), après le contrôle indépendant : la page d’accueil du client affiche les mêmes jalons que **Projet** et, tout en haut, **Ce qui vous attend** (paiement ouvert avec montant et date, prochaine intervention de service). En bas figurent l’entreprise, l’adresse, les **mentions légales** et la **protection des données**. Comme personne de contact, le client voit qui suit son lead ou son offre en cours ; cette même personne reçoit ses questions comme tâche. Tu réponds désormais aussi directement dans la tâche ou dans le cas de service.
 - 01.01.2027 : Dans le portail client (Halora), **le téléphone et l’e-mail de Halora** figurent sur la page de connexion et sous **Aide**. C’est le même numéro que dans le contrat d’entreprise ; pour un autre numéro dans le portail, adressez-vous à l’administration.
 - 30.12.2026 : Le client peut envoyer dans le portail sa **facture d’électricité, des photos et d’autres documents**. Ils se trouvent sous **Documents** dans le dossier **Du client (portail client)**, la personne responsable reçoit une notification.
 - 30.12.2026 : Dans la section **Portail client**, nouveau **Personnes** : voir qui a accès et **Inviter une autre personne**. Dans le portail, le client choisit sa langue et peut se déconnecter de tous les appareils.

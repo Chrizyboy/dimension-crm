@@ -94,6 +94,7 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
+- 01.01.2027: Kommt ein Fall aus dem Kundenportal (Halora), steht in der Fall-Akte über dem Verlauf die **Nachricht aus dem Kundenportal**. Mit **Antworten** schreibst du dem Kunden direkt ins Portal, ohne die Kundenakte zu öffnen. Die Antwort steht auch im Verlauf des Falls.
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde hat einen Bereich **Anlage**. Dort stehen Leistung, Inbetriebnahme, die Komponenten mit Hersteller, Modell und Seriennummer, die Garantie-Daten aus der Anlage-Akte, der Link zum Monitoring des Herstellers, der Wartungsvertrag mit der nächsten Wartung und alle Service-Fälle mit Stand (gemeldet, in Arbeit, Termin vereinbart, erledigt). Eine Garantie-Frist erscheint nur, wenn hier ein Datum eingetragen ist. Auch Fälle, die ihr am Telefon erfasst, sieht der Kunde dort.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.

@@ -1001,7 +1001,9 @@
         "hinweis": "Die Antwort steht danach im Portal und lässt sich nicht mehr ändern. Der Kunde bekommt eine kurze Mail ohne den Inhalt.",
         "senden": "Antwort senden",
         "gesendet": "Antwort steht im Portal",
-        "antwortVon": "Antwort von {{name}} am {{am}}"
+        "antwortVon": "Antwort von {{name}} am {{am}}",
+        "eine": "Nachricht aus dem Kundenportal",
+        "hierAntworten": "Antworte hier: Die Antwort steht danach im Portal, und die Aufgabe dazu ist erledigt."
       },
       "was": {
         "anliegen": "Frage oder Meldung geschrieben",
@@ -3692,6 +3694,7 @@
     "portal_anliegen_beantwortet": "Diese Meldung ist schon beantwortet. Eine Antwort lässt sich nicht ändern.",
     "portal_anliegen_unbekannt": "Diese Meldung gibt es nicht (mehr).",
     "portal_anliegen_text": "Bitte eine Antwort mit höchstens 4000 Zeichen schreiben.",
+    "portal_antwort_fehlt": "Diese Aufgabe kommt aus dem Kundenportal. Sie ist erledigt, sobald du dem Kunden antwortest: oben in der Aufgabe bei «Nachricht aus dem Kundenportal».",
     "portal_url_fehlt": "Die Adresse des Kundenportals fehlt in den Einstellungen.",
     "portal_zugang_unbekannt": "Diesen Zugang gibt es nicht (mehr).",
     "team_taetigkeit_unbekannt": "Diese Tätigkeit gibt es nicht (mehr).",
@@ -9565,7 +9568,8 @@
       "selbst": "Selbst",
       "person": "Vergeben",
       "ki": "KI-Vorschlag",
-      "posteingang": "Posteingang"
+      "posteingang": "Posteingang",
+      "portal": "Kundenportal"
     },
     "wiederholung": {
       "nie": "Nie",

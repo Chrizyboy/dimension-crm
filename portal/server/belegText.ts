@@ -49,6 +49,8 @@ export interface Beleg {
   sha256?: string | null
   stand?: string
   abgeschlossen_am?: string | null
+  /** Wer für die Unternehmerin unterschreibt (Name), wenn das beim Vertrag feststeht. */
+  halora?: string | null
   unterzeichner?: BelegPerson[]
   erklaerungen?: { zustimmung?: string; berechtigung?: string } | null
 }
@@ -73,7 +75,9 @@ export interface BelegInhalt {
 const T = {
   de: {
     titel: 'Nachweis der Unterschrift zu Ihrem Werkvertrag',
-    alle: 'Dieser Nachweis hält fest, wer den Werkvertrag wann unterschrieben hat. Alle Personen haben unterschrieben. Der Vertrag ist seit dem {tag} abgeschlossen.',
+    alle: 'Dieser Nachweis hält fest, wer den Werkvertrag wann unterschrieben hat. Alle Personen haben unterschrieben, für {firma} {name}. Der Vertrag ist seit dem {tag} abgeschlossen.',
+    alleKunde:
+      'Dieser Nachweis hält fest, wer den Werkvertrag wann im Kundenportal unterschrieben hat. Auf Seite der Bauherrschaft haben alle Personen unterschrieben, zuletzt am {tag}.',
     teil: 'Dieser Nachweis hält fest, wer den Werkvertrag wann unterschrieben hat. Es fehlt noch die Unterschrift von {wer}. Abgeschlossen ist der Vertrag erst, wenn alle unterschrieben haben.',
     dokument: 'Das Dokument',
     vertrag: 'Vertrag',
@@ -103,7 +107,9 @@ const T = {
   },
   fr: {
     titel: 'Preuve de signature de votre contrat d’entreprise',
-    alle: 'Cette preuve indique qui a signé le contrat d’entreprise et quand. Toutes les personnes ont signé. Le contrat est conclu depuis le {tag}.',
+    alle: 'Cette preuve indique qui a signé le contrat d’entreprise et quand. Toutes les personnes ont signé, pour {firma} {name}. Le contrat est conclu depuis le {tag}.',
+    alleKunde:
+      'Cette preuve indique qui a signé le contrat d’entreprise dans le portail client et quand. Du côté du maître de l’ouvrage, toutes les personnes ont signé, en dernier le {tag}.',
     teil: 'Cette preuve indique qui a signé le contrat d’entreprise et quand. Il manque encore la signature de {wer}. Le contrat n’est conclu que lorsque toutes les personnes ont signé.',
     dokument: 'Le document',
     vertrag: 'Contrat',
@@ -165,7 +171,9 @@ export function belegInhalt(b: Beleg): BelegInhalt {
   const offene = personen.filter((p) => !p.am).map((p) => p.name)
   const einleitung =
     b.stand === 'unterzeichnet'
-      ? fuelle(t.alle, { tag: schweizerZeit(b.abgeschlossen_am).tag })
+      ? b.halora
+        ? fuelle(t.alle, { tag: schweizerZeit(b.abgeschlossen_am).tag, name: b.halora, firma: b.absender || 'Halora' })
+        : fuelle(t.alleKunde, { tag: schweizerZeit(b.abgeschlossen_am).tag })
       : fuelle(t.teil, { wer: offene.join(t.und) })
 
   const dokument: BelegZeile[] = []

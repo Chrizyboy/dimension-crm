@@ -46,7 +46,14 @@ describe('Inhalt des Belegs', () => {
     const i = belegInhalt(BELEG)
     expect(i.titel).toBe('Nachweis der Unterschrift zu Ihrem Werkvertrag')
     // 23:41 Weltzeit ist in der Schweiz schon der 17.: Der Abschlusstag darf nicht um einen Tag danebenliegen.
-    expect(i.einleitung).toContain('seit dem 17.01.2027 abgeschlossen')
+    // Ohne Person, die für uns unterschreibt, behauptet der Nachweis keinen Abschluss mit allen Unterschriften.
+    expect(i.einleitung).toContain(
+      'Auf Seite der Bauherrschaft haben alle Personen unterschrieben, zuletzt am 17.01.2027.',
+    )
+    expect(i.einleitung).not.toContain('abgeschlossen')
+    const mitUns = belegInhalt({ ...BELEG, absender: 'Halora Energie AG', halora: 'Anna Beispiel' })
+    expect(mitUns.einleitung).toContain('Alle Personen haben unterschrieben, für Halora Energie AG Anna Beispiel.')
+    expect(mitUns.einleitung).toContain('seit dem 17.01.2027 abgeschlossen')
     expect(i.abschnitte[0]?.zeilen).toEqual([
       { name: 'Vertrag', text: 'Werkvertrag Dach und Solaranlage' },
       { name: 'Nummer', text: '200031' },

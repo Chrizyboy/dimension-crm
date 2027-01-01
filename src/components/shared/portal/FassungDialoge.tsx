@@ -4,26 +4,38 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Textarea } from '@/components/ui/input'
+import { Filterchips } from '@/components/shared/Filterchips'
+import { zeichnerGrund, type FassungZeichner, type ZeichnerStand } from '@/services/portalFassungen'
 
 /**
  * Rückfrage vor der Freigabe: Was hier bestätigt wird, sieht der Kunde. Ohne `erzeuge` wählt man das PDF selbst
- * (Offerte aus Eturnity), sonst hält die App den jetzigen Stand als PDF fest (Werkvertrag).
+ * (Offerte aus Eturnity), sonst hält die App den jetzigen Stand als PDF fest (Werkvertrag). Kann der Kunde den
+ * Werkvertrag im Portal unterschreiben (`zeichner.noetig`), wählt man hier, wer für uns unterschreibt: Ohne eine
+ * Person mit bereitliegender Unterschrift gibt es keine Freigabe, sonst wäre der Vertrag einseitig unterschrieben.
  */
 export function FreigebenDialog({
   mitDatei,
   ersetzt,
   laeuft,
+  zeichner,
   onFreigeben,
   onSchliessen,
 }: {
   mitDatei: boolean
   ersetzt: number | null
   laeuft: boolean
-  onFreigeben: (datei: File | null) => void
+  zeichner?: ZeichnerStand | undefined
+  onFreigeben: (datei: File | null, fuerUns: FassungZeichner | null) => void
   onSchliessen: () => void
 }) {
   const { t } = useTranslation()
   const [datei, setDatei] = useState<File | null>(null)
+  // Gibt es nur eine Person mit bereitliegender Unterschrift, ist sie vorgewählt.
+  const bereite = zeichner?.personen.filter((p) => p.bereit) ?? []
+  const [wahl, setWahl] = useState<string | null>(null)
+  const gewaehlt = wahl ?? (bereite.length === 1 ? (bereite[0]?.id ?? null) : null)
+  const fuerUns = zeichner?.personen.find((p) => p.id === gewaehlt) ?? null
+  const grund = zeichner ? zeichnerGrund(zeichner, gewaehlt) : null
   return (
     <Dialog
       open
@@ -42,9 +54,9 @@ export function FreigebenDialog({
             <Button
               variant="primary"
               laedt={laeuft}
-              disabled={mitDatei && !datei}
+              disabled={(mitDatei && !datei) || grund !== null}
               onClick={() => {
-                onFreigeben(datei)
+                onFreigeben(datei, zeichner?.noetig ? fuerUns : null)
               }}
             >
               {t('portalFassung.freigeben')}
@@ -70,6 +82,34 @@ export function FreigebenDialog({
                 }}
               />
             </Feld>
+          )}
+          {zeichner?.noetig && (
+            <div className="flex flex-col gap-1.5">
+              <span className="text-xs font-medium">{t('portalWahl.vertrag.unterzeichner')}</span>
+              {zeichner.personen.length === 0 ? (
+                <p className="text-warn text-xs">{t('portalWahl.vertrag.niemand')}</p>
+              ) : (
+                <Filterchips
+                  einzeln
+                  beschriftung={t('portalWahl.vertrag.unterzeichner')}
+                  optionen={zeichner.personen.map((u) => ({ wert: u.id, text: u.name }))}
+                  gewaehlt={gewaehlt ? [gewaehlt] : []}
+                  onChange={(w) => {
+                    if (w[0]) setWahl(w[0])
+                  }}
+                />
+              )}
+              {fuerUns?.bereit && (
+                <p className="text-muted-foreground text-xs">
+                  {t('portalWahl.vertrag.bereit', { name: fuerUns.name })}
+                </p>
+              )}
+              {grund && zeichner.personen.length > 0 && (
+                <p className="text-warn text-xs" role="status">
+                  {t(`portalWahl.vertrag.gruende.${grund.art}`, { name: grund.name })}
+                </p>
+              )}
+            </div>
           )}
           <p>{t('portalFassung.fest')}</p>
           {ersetzt !== null && <p className="text-muted-foreground">{t('portalFassung.ersetzt', { n: ersetzt })}</p>}
