@@ -71,6 +71,8 @@ export interface WahlVertrag {
   unterzeichner_id: string | null
   /** Darf die angemeldete Person das einstellen? (Administration oder wer Verträge fürs Portal freigibt.) */
   darf: boolean
+  /** Namen derer, die es einstellen dürfen (für den Hinweis an alle anderen). */
+  freigeber?: string[]
   /** Ist das Unterschreiben im Portal für dieses Mandat eingeschaltet? */
   unterschrift_an: boolean
   unterzeichner: WahlUnterzeichner[]

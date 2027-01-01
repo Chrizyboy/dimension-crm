@@ -24,6 +24,8 @@ insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values
 
 -- Der Test beginnt immer mit ausgeschaltetem Portal, auch wenn es in der Datenbank schon an ist.
 update public.einstellungen set wert = wert || '{"aktiv": false}' where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 
 -- ---------- Aus Halora Work ----------
 set local role authenticated;

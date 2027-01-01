@@ -2920,7 +2920,30 @@
       "ibn": "Mise en service",
       "schluss": "Facture finale"
     },
-    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi."
+    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi.",
+    "freigabe": {
+      "regel": "Peuvent valider les contrats d’entreprise : {{namen}}.",
+      "regelText": "Seules les personnes qui signent pour l’entreprise peuvent envoyer un contrat ou le valider pour le portail client. Demande la validation dès que le contrat est correct. Tu reçois une notification quand il est parti.",
+      "notiz": "Message (facultatif)",
+      "anfragen": "Demander la validation",
+      "erneut": "Redemander la validation",
+      "angefragtMeldung": "Validation demandée. {{namen}} reçoit une notification.",
+      "wartet": "Validation demandée le {{am}}. En attente de {{namen}}.",
+      "angefragtVon": "Demandée par {{name}}.",
+      "bittet": "{{name}} demande la validation ({{am}}).",
+      "soGehts": "Vérifie le contrat. Avec «Envoyer au client» ou «Valider pour le portail», il est validé et {{name}} reçoit une notification.",
+      "zurueckAn": "Renvoyer à {{name}}",
+      "zurueckgeben": "Renvoyer",
+      "grund": "Que faut-il modifier ?",
+      "grundHinweis": "Reste ensuite sur le contrat et part en notification à la personne.",
+      "zurueckMeldung": "Renvoyé. {{name}} reçoit une notification.",
+      "zurueckgegeben": "{{name}} a renvoyé le contrat : {{grund}}",
+      "freigegeben": {
+        "mail": "Validé : {{name}} a envoyé le contrat par e-mail le {{am}}.",
+        "portal": "Validé : {{name}} a validé le contrat pour le portail client le {{am}}.",
+        "hand": "Validé : {{name}} a enregistré le contrat comme envoyé le {{am}}."
+      }
+    }
   },
   "preise": {
     "titel": "Prix",
@@ -3814,7 +3837,12 @@
     "finanzen_zahlung_zu_alt": "La date de paiement est plus d’un an avant la facture.",
     "wartung_beginn_ungueltig": "Le début du contrat remonte à plus d’un an ou est trop loin dans le futur.",
     "finanzen_rechnung_freigabe": "Seuls Chris ou Andy valident les factures Halora.",
-    "wahl_richtofferte": "Une offre indicative n’a pas de choix dans le portail : c’est un prix indicatif, sans commande possible."
+    "wahl_richtofferte": "Une offre indicative n’a pas de choix dans le portail : c’est un prix indicatif, sans commande possible.",
+    "werkvertrag_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent envoyer et valider des contrats d’entreprise. Merci de demander la validation.",
+    "werkvertrag_freigabe_fehlt": "Ce contrat n’est pas encore validé. Merci de demander d’abord la validation.",
+    "werkvertrag_freigabe_unnoetig": "Tu peux valider ce contrat toi-même, pas besoin de demande.",
+    "werkvertrag_freigabe_zu_spaet": "Ce contrat est déjà signé ou annulé.",
+    "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat."
   },
   "ausgang": {
     "knopf": {
@@ -14914,7 +14942,8 @@
         "schon": "La version {{n}} est validée. Le client a déjà reçu l’information.",
         "niemand": "La version {{n}} est validée. Aucun e-mail envoyé : le client n’a pas encore d’accès au portail."
       }
-    }
+    },
+    "nichtBerechtigtAnfragen": "Tu ne peux pas valider de contrats d’entreprise pour le portail. Peuvent le faire : {{namen}}. Demande la validation en haut du contrat."
   },
   "portalWahl": {
     "wunsch": {
@@ -14966,7 +14995,8 @@
         "nichtErlaubt": "{{name}} a déposé une signature, mais ne l'a pas encore autorisée pour le portail client. {{name}} coche lui-même la case sous « Mon compte ».",
         "nichtErlaubtIch": "Tu n'as pas encore autorisé ta signature pour le portail client. Tu coches la case sous « Mon compte ».",
         "anzahlung": "Saisis le montant de l'acompte."
-      }
+      },
+      "nurBerechtigteWer": "Seules ces personnes règlent si le client peut signer le contrat d’entreprise dans le portail : {{namen}}. D’ici là, son choix t’arrive comme souhait."
     }
   }
 }

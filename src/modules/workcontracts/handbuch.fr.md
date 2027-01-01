@@ -11,7 +11,7 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
 
 - **Vente et service interne** : créent la commande et envoient le contrat.
 - **Comptabilité (droit Finances)** : crée la facture d’acompte.
-- **Signataire** : Chris Rosenberg ; ta propre signature se dépose sous **Mon compte**.
+- **Signataire** : Chris Rosenberg ; dans le mandat Halora Andreas Meyer ou Chris Rosenberg (une signature suffit). Ta propre signature se dépose sous **Mon compte**.
 
 ## Comment faire {#so}
 
@@ -31,6 +31,14 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
 1. Ouvrir le contrat. Halora Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
+
+### Validation dans le mandat Halora
+
+Dans le mandat Halora, seules les personnes qui signent pour l’entreprise valident un contrat d’entreprise : Andreas Meyer et Chris Rosenberg. Une des deux suffit. Cela vaut pour l’e-mail comme pour le portail client.
+
+1. Tu ne signes pas pour l’entreprise : ouvrir le contrat, écrire au besoin un message sous les boutons et **Demander la validation**. Les deux reçoivent une notification. Tu ne vois pas **Envoyer au client** ni **Envoyé**.
+2. Tu signes pour l’entreprise : le contrat montre en haut qui demande la validation. Vérifier, puis **Envoyer au client** (avec **Signer avec ma signature**) ou **Valider pour le portail**. Le contrat est alors validé, la personne l’apprend par notification.
+3. Quelque chose ne va pas : **Renvoyer à …** avec le motif. La personne reçoit une notification, corrige et choisit **Redemander la validation**.
 
 ### Valider le contrat pour le portail client (Halora)
 
@@ -85,7 +93,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Les tranches propres doivent faire 100 % ensemble.
 - Formuler les objectifs du client comme fonctionnalité (« utiliser l’électricité solaire le soir »), **jamais** comme pourcentage garanti. Le document le précise de lui-même.
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
-- Seule l’administration ou une personne désignée peut valider des contrats pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
+- Dans le mandat Halora, seules les personnes qui signent pour l’entreprise (Andreas Meyer, Chris Rosenberg, une signature suffit) envoient et valident un contrat d’entreprise, l’administration non plus. Les autres demandent la validation. **Signé** ne peut être saisi que si le contrat est validé ou envoyé. Chez Dimension Solaire, l’administration ou une personne désignée valide pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
 - Une version signée dans le portail ne peut être ni retirée ni remplacée. Une modification ultérieure est un avenant.
 - Notre signature n’entre dans un contrat d’entreprise du portail client que de la personne choisie lors de l’activation, seulement si elle a elle-même autorisé sa signature pour cela, et seulement après la signature du client.
 
@@ -105,6 +113,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Dans le mandat Halora, chaque contrat d’entreprise est validé par Andreas Meyer ou Chris Rosenberg, par e-mail comme pour le portail client, et eux seuls signent pour l’entreprise. Les autres choisissent **Demander la validation** dans le dossier du contrat ; les deux reçoivent une notification et envoient, valident ou renvoient le contrat avec **Renvoyer à …** et le motif.
 - 01.01.2027: Portail client (Halora, encore désactivé), après le quatrième contrôle : si deux personnes signent, la deuxième voit aussi sur sa page d’accueil **Un contrat d’entreprise attend votre signature**, et celle qui a déjà signé lit quelle signature manque encore. Sous **Une autre personne signe**, Halora Work avertit si aucun numéro de mobile n’est enregistré pour la personne : le code arrive par SMS et ne lui parviendrait pas. Un code expiré ou bloqué ramène le client à **Demander le code**.
 - 01.01.2027: Portail client (Halora, encore désactivé) : avant de signer, le client voit **le prix de l’ouvrage, son choix et les acomptes** du plan de paiement et lit à quel numéro de portable le code est envoyé. S’il recharge la page ou passe au SMS, il reprend à l’étape du code. Après la signature, **Votre premier acompte** s’affiche avec le montant, tant qu’aucune facture n’est envoyée.
 - 01.01.2027: Portail client (Halora, encore désactivé) : **… ne doit pas signer** demande désormais d’abord confirmation (**Oui, retirer**). Seules les personnes qui peuvent libérer des contrats pour le portail peuvent retirer quelqu’un. Si le client a déjà signé et que la deuxième personne est retirée, le contrat est aussitôt considéré comme signé. **Libérer pour le portail** indique dès l’ouverture si tu n’as pas ce droit et nomme les personnes qui l’ont.

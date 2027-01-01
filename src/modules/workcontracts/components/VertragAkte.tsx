@@ -15,7 +15,8 @@ import { pdfZeigen } from '@/lib/datei'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
-import { useVertragAenderung } from '../hooks/useWerkvertraege'
+import { useVertragAenderung, useVertragFreigabe } from '../hooks/useWerkvertraege'
+import { darfSenden, darfUnterschriebenSetzen } from '../lib/freigabe'
 import { NAECHSTE, VERTRAG_TON } from '../lib/status'
 import { vertragInhalt, vorlagePasst } from '../lib/vertragInhalt'
 import { ladePositionen } from '../services/auftragsdaten'
@@ -24,6 +25,7 @@ import { werkvertragPdf } from '../services/vertragPdf'
 import type { Werkvertrag, WerkvertragStatus } from '../types'
 import { AuftragStand } from './AuftragStand'
 import { SendenDialog } from './SendenDialog'
+import { VertragFreigabe } from './VertragFreigabe'
 import { VertragPortal } from './VertragPortal'
 import { Zahlungsplan } from './Zahlungsplan'
 
@@ -61,6 +63,9 @@ export default function VertragAkte({
   const [dialog, setDialog] = useState<'unterschrieben' | 'storniert' | 'mail' | null>(null)
   const [pdfLaeuft, setPdfLaeuft] = useState(false)
   const schritt = useVertragAenderung((ziel: WerkvertragStatus) => setzeVertragStatus(w?.id ?? '', ziel))
+  // Freigabe (nur in Mandaten mit Regel): Solange sie lädt, zeigen wir die Knöpfe zum Senden noch nicht.
+  const freigabe = useVertragFreigabe(w?.id ?? null)
+  const senden = !freigabe.isPending && darfSenden(freigabe.data)
 
   async function setze(ziel: WerkvertragStatus) {
     try {
@@ -128,7 +133,7 @@ export default function VertragAkte({
               </p>
             )}
             <Knopfleiste haupt="erste" className="border-b pb-3">
-              {w.status !== 'storniert' && w.status !== 'unterschrieben' && (
+              {senden && w.status !== 'storniert' && w.status !== 'unterschrieben' && (
                 <Button
                   size="sm"
                   onClick={() => {
@@ -143,13 +148,13 @@ export default function VertragAkte({
                 <Printer />
                 {t('werkvertraege.akte.drucken')}
               </Button>
-              {moeglich.includes('versendet') && (
+              {senden && moeglich.includes('versendet') && (
                 <Button size="sm" variant="secondary" laedt={schritt.isPending} onClick={() => void setze('versendet')}>
                   <Send />
                   {t('werkvertraege.akte.versendet')}
                 </Button>
               )}
-              {moeglich.includes('unterschrieben') && (
+              {moeglich.includes('unterschrieben') && darfUnterschriebenSetzen(freigabe.data, w) && (
                 <Button
                   size="sm"
                   variant="secondary"
@@ -213,6 +218,7 @@ export default function VertragAkte({
                 onFertig={onSchliessen}
               />
             </Knopfleiste>
+            <VertragFreigabe w={w} stand={freigabe.data} />
             <VertragPortal w={w} />
             <AkteAbschnitt titel={t('werkvertraege.akte.angaben')}>
               <dl>

@@ -30,6 +30,8 @@ insert into storage.objects (bucket_id, name) values ('portal', 'halora/w1.pdf')
 update public.einstellungen
    set wert = jsonb_set(wert || '{"aktiv": true, "mandate": ["halora"]}', '{anliegen,pro_tag}', '20')
  where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 
 -- ---------- Der Berater sieht die optionalen Komponenten der Eturnity-Offerte ----------
 set local role authenticated;

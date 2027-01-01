@@ -31,6 +31,8 @@ insert into storage.objects (bucket_id, name) values ('portal', 'halora/a1.pdf')
 update public.einstellungen
    set wert = jsonb_set(wert || '{"aktiv": true, "mandate": ["halora"], "vertrag_freigabe": []}', '{anliegen,pro_tag}', '20')
  where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 
 -- Halora lädt Peter ein und gibt einen Werkvertrag frei. Sandra wohnt mit und liest mit.
 set local role authenticated;

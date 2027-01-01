@@ -2920,7 +2920,30 @@
       "ibn": "Inbetriebnahme",
       "schluss": "Schlussrechnung"
     },
-    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen."
+    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen.",
+    "freigabe": {
+      "regel": "Werkverträge freigeben können: {{namen}}.",
+      "regelText": "Senden und fürs Kundenportal freigeben kann nur, wer für die Firma unterschreibt. Frage die Freigabe an, sobald der Vertrag stimmt. Du bekommst die Glocke, wenn er draussen ist.",
+      "notiz": "Nachricht dazu (freiwillig)",
+      "anfragen": "Freigabe anfragen",
+      "erneut": "Erneut anfragen",
+      "angefragtMeldung": "Freigabe angefragt. {{namen}} bekommt die Glocke.",
+      "wartet": "Freigabe angefragt am {{am}}. Es wartet auf {{namen}}.",
+      "angefragtVon": "Angefragt von {{name}}.",
+      "bittet": "{{name}} bittet um die Freigabe ({{am}}).",
+      "soGehts": "Prüfe den Vertrag. Mit «An Kunden senden» oder «Fürs Portal freigeben» ist er freigegeben, {{name}} erfährt es über die Glocke.",
+      "zurueckAn": "Zurück an {{name}}",
+      "zurueckgeben": "Zurückgeben",
+      "grund": "Was muss geändert werden?",
+      "grundHinweis": "Steht danach am Vertrag und geht über die Glocke an die Person.",
+      "zurueckMeldung": "Zurückgegeben. {{name}} bekommt die Glocke.",
+      "zurueckgegeben": "{{name}} hat den Vertrag zurückgegeben: {{grund}}",
+      "freigegeben": {
+        "mail": "Freigegeben: {{name}} hat den Vertrag am {{am}} per E-Mail gesendet.",
+        "portal": "Freigegeben: {{name}} hat den Vertrag am {{am}} fürs Kundenportal freigegeben.",
+        "hand": "Freigegeben: {{name}} hat den Vertrag am {{am}} als versendet eingetragen."
+      }
+    }
   },
   "preise": {
     "titel": "Preise",
@@ -3814,7 +3837,12 @@
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
     "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
     "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei.",
-    "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar."
+    "wahl_richtofferte": "Zu einer Richtofferte gibt es keine Auswahl im Portal: Sie ist ein Richtpreis und nicht bestellbar.",
+    "werkvertrag_nur_zeichner": "Werkverträge senden und freigeben können nur die Personen, die für die Firma unterschreiben. Bitte frage die Freigabe an.",
+    "werkvertrag_freigabe_fehlt": "Dieser Vertrag ist noch nicht freigegeben. Bitte frage zuerst die Freigabe an.",
+    "werkvertrag_freigabe_unnoetig": "Du kannst diesen Vertrag selbst freigeben, eine Anfrage braucht es nicht.",
+    "werkvertrag_freigabe_zu_spaet": "Dieser Vertrag ist schon unterschrieben oder storniert.",
+    "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage."
   },
   "ausgang": {
     "knopf": {
@@ -14914,7 +14942,8 @@
         "schon": "Fassung {{n}} ist freigegeben. Den Hinweis hat der Kunde schon bekommen.",
         "niemand": "Fassung {{n}} ist freigegeben. Keine E-Mail verschickt: Der Kunde hat noch keinen Zugang zum Portal."
       }
-    }
+    },
+    "nichtBerechtigtAnfragen": "Du kannst Werkverträge nicht fürs Portal freigeben. Freigeben können: {{namen}}. Frage die Freigabe oben am Vertrag an."
   },
   "portalWahl": {
     "wunsch": {
@@ -14966,7 +14995,8 @@
         "nichtErlaubt": "{{name}} hat eine Unterschrift hinterlegt, sie aber fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt {{name}} selbst unter «Mein Konto».",
         "nichtErlaubtIch": "Du hast deine Unterschrift fürs Kundenportal noch nicht freigegeben. Das Häkchen setzt du unter «Mein Konto».",
         "anzahlung": "Trag den Betrag der Anzahlung ein."
-      }
+      },
+      "nurBerechtigteWer": "Ob der Kunde den Werkvertrag gleich im Portal unterschreiben kann, stellen nur diese Personen ein: {{namen}}. Bis dahin kommt seine Auswahl als Wunsch zu dir."
     }
   }
 }

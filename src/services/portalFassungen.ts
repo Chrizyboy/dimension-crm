@@ -184,6 +184,8 @@ export interface ZeichnerStand {
   darf?: boolean
   /** Wer freigeben darf (Namen), damit der Dialog sagen kann, an wen man sich wendet. */
   freigeber?: string[]
+  /** Im Mandat geben nur die Zeichnenden frei: Alle anderen fragen die Freigabe am Vertrag an. */
+  anfragen?: boolean
 }
 
 /** Braucht die Freigabe jemanden, der für uns unterschreibt, und wer kommt in Frage? (Nur beim Werkvertrag.) */
@@ -196,6 +198,7 @@ export async function ladeFassungZeichner(art: FassungArt, bezugId: string): Pro
     personen: d?.personen ?? [],
     darf: d?.darf !== false,
     freigeber: d?.freigeber ?? [],
+    anfragen: d?.anfragen === true,
   }
 }
 

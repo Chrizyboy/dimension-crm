@@ -37,7 +37,11 @@ export function PortalWahlVertrag({
               kondition: konditionen.text(stand.kondition),
               name: stand.unterzeichner.find((u) => u.id === stand.unterzeichner_id)?.name ?? '',
             })
-          : t(stand.unterschrift_an ? 'portalWahl.vertrag.nurBerechtigte' : 'portalWahl.vertrag.aus')}
+          : !stand.unterschrift_an
+            ? t('portalWahl.vertrag.aus')
+            : stand.freigeber?.length
+              ? t('portalWahl.vertrag.nurBerechtigteWer', { namen: stand.freigeber.join(', ') })
+              : t('portalWahl.vertrag.nurBerechtigte')}
       </p>
     )
   }

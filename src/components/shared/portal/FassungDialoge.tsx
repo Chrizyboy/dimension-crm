@@ -72,7 +72,9 @@ export function FreigebenDialog({
           {zeichner?.darf === false && (
             <p className="text-warn text-sm" role="status">
               {zeichner.freigeber?.length
-                ? t('portalFassung.nichtBerechtigtWer', { namen: zeichner.freigeber.join(', ') })
+                ? t(zeichner.anfragen ? 'portalFassung.nichtBerechtigtAnfragen' : 'portalFassung.nichtBerechtigtWer', {
+                    namen: zeichner.freigeber.join(', '),
+                  })
                 : t('portalFassung.nichtBerechtigt')}
             </p>
           )}

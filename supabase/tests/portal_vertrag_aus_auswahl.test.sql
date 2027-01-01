@@ -33,6 +33,8 @@ update public.einstellungen
    set wert = jsonb_set(wert || '{"aktiv": true, "mandate": ["halora"], "vertrag_freigabe": [], "codes_pro_stunde": 20, "vertrag": {"unterzeichner": ["vt_z"]}}',
                         '{unterschrift,aktiv}', 'true')
  where schluessel = 'portal';
+-- Diese Datei prüft den Ablauf ohne die Regel «nur die Zeichnenden» (die prüft werkvertrag_freigabe.test.sql).
+update public.einstellungen set wert = wert #- '{mandate,halora,zeichner}' where schluessel = 'werkvertrag';
 
 -- ---------- Die eigene Unterschrift fürs Portal erlaubt nur die Person selbst ----------
 set local role authenticated;

@@ -11,7 +11,7 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
 
 - **Verkauf und Innendienst**: erstellen den Auftrag und senden den Vertrag.
 - **Buchhaltung (Recht Finanzen)**: erstellt die Anzahlungsrechnung.
-- **Unterzeichner**: Chris Rosenberg; deine eigene Unterschrift legst du unter **Mein Konto** ab.
+- **Unterzeichner**: Chris Rosenberg; im Mandat Halora Andreas Meyer oder Chris Rosenberg (eine Unterschrift genügt). Deine eigene Unterschrift legst du unter **Mein Konto** ab.
 
 ## So geht's {#so}
 
@@ -31,6 +31,14 @@ Aus der angenommenen Offerte wird der Auftrag: Projekt, Zahlungsplan und Werkver
 1. Werkvertrag öffnen. Die **Anzahlungsrechnung** erstellt Halora Work beim Senden (Recht Finanzen); gibt es sie schon, wird sie beigelegt.
 2. **An Kunden senden** und die Punkte unter **Vor dem Versand prüfen** abhaken (Positionen = unterschriebene Offerte, Kundenziele, Montagetermin, Sprache). Erst dann geht **Mail vorbereiten**: Vertrag und Rechnung mit QR-Zahlteil liegen im [Ausgangskorb](kapitel:outbox) zur Freigabe.
 3. Nach dem Senden steht der Vertrag auf **Versendet**.
+
+### Freigabe im Mandat Halora
+
+Im Mandat Halora geben nur die Personen einen Werkvertrag frei, die für die Firma unterschreiben: Andreas Meyer und Chris Rosenberg. Eine der beiden genügt. Das gilt für die E-Mail genauso wie fürs Kundenportal.
+
+1. Du unterschreibst nicht für die Firma: Vertrag öffnen, unter den Knöpfen wenn nötig eine Nachricht schreiben und **Freigabe anfragen**. Beide bekommen die Glocke. **An Kunden senden** und **Versendet** siehst du nicht.
+2. Du unterschreibst für die Firma: Der Vertrag zeigt oben, wer um die Freigabe bittet. Prüfen, dann **An Kunden senden** (mit **Mit meiner Unterschrift unterschreiben**) oder **Fürs Portal freigeben**. Damit ist er freigegeben, die Person erfährt es über die Glocke.
+3. Stimmt etwas nicht: **Zurück an …** mit Grund. Die Person bekommt die Glocke, passt an und wählt **Erneut anfragen**.
 
 ### Den Werkvertrag fürs Kundenportal freigeben (Halora)
 
@@ -85,7 +93,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Eigene Raten müssen zusammen 100 % ergeben.
 - Kundenziele als Funktion formulieren («Solarstrom abends nutzen»), **nie** als garantierten Prozentwert. Das Dokument sagt das von selbst dazu.
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
-- Werkverträge fürs Kundenportal freigeben darf nur die Administration oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
+- Im Mandat Halora senden und geben nur die Personen einen Werkvertrag frei, die für die Firma unterschreiben (Andreas Meyer, Chris Rosenberg, eine Unterschrift genügt), auch die Administration nicht. Alle anderen fragen die Freigabe an. **Unterschrieben** lässt sich erst eintragen, wenn der Vertrag freigegeben oder versendet ist. Bei Dimension Solaire gibt fürs Kundenportal die Administration frei oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
 - Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
 - Unsere Unterschrift kommt in einen Werkvertrag aus dem Kundenportal nur von der Person, die beim Freischalten gewählt wurde, nur wenn sie ihre Unterschrift dafür selbst freigegeben hat, und erst nachdem der Kunde unterschrieben hat.
 
@@ -105,6 +113,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Im Mandat Halora gibt jeden Werkvertrag Andreas Meyer oder Chris Rosenberg frei, per E-Mail genauso wie fürs Kundenportal, und nur sie unterschreiben für die Firma. Alle anderen wählen in der Vertrags-Akte **Freigabe anfragen**; die beiden bekommen die Glocke und senden, geben frei oder geben den Vertrag mit **Zurück an …** und Grund zurück.
 - 01.01.2027: Kundenportal (Halora, noch aus), nach der vierten Prüfung: Unterschreiben zwei Personen, sieht auch die zweite auf ihrer Startseite **Ein Werkvertrag wartet auf Ihre Unterschrift**, und wer schon unterschrieben hat, liest, wessen Unterschrift noch fehlt. Unter **Weitere Person unterschreibt** warnt Halora Work, wenn bei der Person keine Handynummer erfasst ist: Der Code kommt per SMS und käme nicht an. Ein abgelaufener oder gesperrter Code führt den Kunden zurück zu **Code anfordern**.
 - 01.01.2027: Kundenportal (Halora, noch aus): Vor der Unterschrift sieht der Kunde **Werklohn, seine Auswahl und die Raten** aus dem Zahlungsplan und liest, an welche Handynummer der Code geht. Lädt er die Seite neu oder wechselt er zur SMS, geht es beim Code weiter. Nach der Unterschrift steht **Ihre erste Rate** mit Betrag da, solange noch keine Rechnung verschickt ist.
 - 01.01.2027: Kundenportal (Halora, noch aus): **… muss nicht unterschreiben** fragt neu zuerst nach (**Ja, entfernen**). Entfernen kann nur, wer Werkverträge fürs Portal freigeben darf. Hat der Kunde schon unterschrieben und fällt die zweite Person weg, gilt der Vertrag sofort als unterschrieben. **Fürs Portal freigeben** sagt gleich beim Öffnen, wenn du nicht freigeben darfst, und nennt, wer es kann.

@@ -18149,6 +18149,7 @@ export type Database = {
           erstellt_datum: string | null
           erstellt_von: string | null
           firma_id: string | null
+          freigabe: Json | null
           geaendert_am: string
           geloescht_am: string | null
           id: string
@@ -18178,6 +18179,7 @@ export type Database = {
           erstellt_datum?: string | null
           erstellt_von?: string | null
           firma_id?: string | null
+          freigabe?: Json | null
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -18206,6 +18208,7 @@ export type Database = {
           erstellt_datum?: string | null
           erstellt_von?: string | null
           firma_id?: string | null
+          freigabe?: Json | null
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -24601,6 +24604,9 @@ export type Database = {
         }[]
       }
       werkvertrag_anzahlungsrechnung: { Args: { p_werkvertrag: string }; Returns: string }
+      werkvertrag_freigabe: { Args: { p_id: string }; Returns: Json }
+      werkvertrag_freigabe_anfragen: { Args: { p_id: string; p_notiz?: string }; Returns: Json }
+      werkvertrag_freigabe_zurueck: { Args: { p_grund: string; p_id: string }; Returns: Json }
       werkvertrag_status: { Args: { p?: Json; p_id: string; p_ziel: string }; Returns: undefined }
       wetter_baustellen: { Args: Record<PropertyKey, never>; Returns: Json }
       wetter_plz: { Args: Record<PropertyKey, never>; Returns: string[] }
