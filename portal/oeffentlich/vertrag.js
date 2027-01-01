@@ -1,4 +1,5 @@
-// Werkvertrag im Portal verbindlich bestätigen: lesen, zwei Erklärungen anhaken, Code anfordern, Code eingeben.
+// Werkvertrag im Portal verbindlich unterschreiben: lesen, zwei Erklärungen anhaken, von Hand unterschreiben,
+// Code anfordern, Code eingeben.
 // Die Regeln (wer darf, Frist, einmal gültiger Code, genau ein Abschluss) stehen in der Datenbank. Die Seite zeigt
 // nur, was die Datenbank sagt, und sperrt jeden Knopf, solange seine Anfrage läuft.
 
@@ -6,11 +7,20 @@ import { ruf } from './api.js'
 import { h, karte, marke, tagKurz, zeichen } from './bausteine.js'
 import { fuelle } from './texte.js'
 import { oeffneDokument } from './unterlagen.js'
+import { istUnterschrift, unterschriftBild, unterschriftFeld } from './unterschriftFeld.js'
 
 /** Wo die Person im Ablauf steht. Gilt für eine Fassung; bei einer anderen beginnt der Ablauf neu. */
-const lage = { fassung: '', zustimmung: false, berechtigung: false, gesendet: null, meldung: '', fertig: '' }
+const lage = {
+  fassung: '',
+  zustimmung: false,
+  berechtigung: false,
+  striche: [],
+  gesendet: null,
+  meldung: '',
+  fertig: '',
+}
 
-/** Liste der Personen, die bestätigen müssen, mit ihrem Stand. */
+/** Liste der Personen, die unterschreiben müssen, mit ihrem Stand. */
 function personen(t, liste) {
   return h(
     'ul',
@@ -24,6 +34,7 @@ function personen(t, liste) {
           { klasse: 'zeile-text' },
           h('strong', null, u.ich ? `${u.name} (${t.sie})` : u.name),
           u.funktion ? h('small', null, u.funktion) : null,
+          unterschriftBild(u.zeichnung, fuelle(t.bildVon, { name: u.name })),
         ),
         u.am
           ? marke(u.weg === 'papier' ? t.papier : fuelle(t.am, { tag: tagKurz(u.am) }), 'gut')
@@ -34,7 +45,7 @@ function personen(t, liste) {
 }
 
 /**
- * Seite «Werkvertrag bestätigen» für eine Fassung.
+ * Seite «Werkvertrag unterschreiben» für eine Fassung.
  * @param {any} ctx
  * @param {string} id Fassung aus der Adresse
  * @returns {Node[]}
@@ -53,13 +64,18 @@ export function zeigeVertrag(ctx, id) {
       fassung: id,
       zustimmung: false,
       berechtigung: false,
+      striche: [],
       gesendet: null,
       meldung: '',
       fertig: '',
     })
 
   const u = d.unterschrift
+  // Der Vertrag aus der Auswahl in der Offerte: Dazu weiss die Sicht, wer für uns unterschreibt.
+  const ausWahl = (ctx.sicht.wahl ?? []).find((x) => x.vertrag?.fassung_id === d.id)
+  const wahl = ausWahl?.vertrag.moeglich ? ausWahl : null
   const kiste = h('div', { klasse: 'stapel' })
+  const titel = h('h1', { klasse: 'seitentitel' }, t.titel)
   const meldung = () =>
     lage.meldung
       ? h('p', { klasse: 'notiz ernst', role: 'alert' }, zeichen('warnung'), h('span', null, lage.meldung))
@@ -83,28 +99,77 @@ export function zeigeVertrag(ctx, id) {
       'click',
       () => void waehrend(knopf, async () => void (fehler.textContent = await oeffneDokument(ctx, d.id))),
     )
-    // Nach der Bestätigung ist es kein Schritt mehr, nur noch das Dokument zum Nachlesen.
+    // Nach der Unterschrift ist es kein Schritt mehr, nur noch das Dokument zum Nachlesen.
     const fertig = lage.fertig || u?.ich === 'unterzeichnet' || u?.stand === 'unterzeichnet'
     if (fertig) return karte(d.titel ?? t.oeffnen, null, knopf, fehler)
-    return karte(t.schritt1, null, h('p', null, t.lesen), h('p', { klasse: 'leise' }, d.titel ?? ''), knopf, fehler)
+    return karte(
+      t.schritt1,
+      null,
+      h('p', null, t.lesen),
+      h('p', { klasse: 'leise' }, d.titel ?? ''),
+      knopf,
+      fehler,
+      // Entstand der Vertrag aus der Auswahl in der Offerte, lässt sie sich bis zur Unterschrift ändern.
+      wahl && u?.kann
+        ? h(
+            'p',
+            { klasse: 'leise oben' },
+            t.ausAuswahl,
+            ' ',
+            h('a', { klasse: 'textlink', href: `#offerte/${wahl.fassung_id}` }, t.auswahl),
+          )
+        : null,
+    )
   }
 
   const erklaeren = () => {
-    const knopf = h(
-      'button',
-      { klasse: 'knopf haupt voll', disabled: !(lage.zustimmung && lage.berechtigung) },
-      t.anfordern,
-    )
+    // Von Hand unterschrieben wird nur, wenn die Datenbank es verlangt (Schalter der Firma).
+    const vonHand = u.zeichnung === true
+    const bereit = () => lage.zustimmung && lage.berechtigung && (!vonHand || istUnterschrift(lage.striche))
+    const knopf = h('button', { klasse: 'knopf haupt voll', disabled: !bereit() }, t.anfordern)
     const haken = (name) => {
       const feld = h('input', { type: 'checkbox', id: `f-${name}`, checked: lage[name] })
       feld.addEventListener('change', () => {
         lage[name] = feld.checked
-        knopf.disabled = !(lage.zustimmung && lage.berechtigung)
+        knopf.disabled = !bereit()
       })
       return h('label', { klasse: 'haken', for: `f-${name}` }, feld, h('span', null, u.erklaerungen?.[name] ?? ''))
     }
+    // Ist der Code unterwegs, steht die Unterschrift fest: Der Code gilt genau für sie. Ändern heisst neu anfordern.
+    const neu = h('button', { type: 'button', klasse: 'textlink' }, t.unterschriftAendern)
+    neu.addEventListener('click', () => {
+      Object.assign(lage, { striche: [], gesendet: null, meldung: '' })
+      zeichneKiste()
+    })
+    const unterschrift = !vonHand
+      ? null
+      : lage.gesendet
+        ? h(
+            'div',
+            { klasse: 'feld' },
+            h('span', { klasse: 'feldname' }, t.unterschrift),
+            h(
+              'div',
+              { klasse: 'unterschrift-rahmen fest' },
+              unterschriftBild({ striche: lage.striche }, t.unterschrift),
+            ),
+            h('div', { klasse: 'unterschrift-fuss' }, h('span', { klasse: 'leise' }, t.unterschriftFest), neu),
+          )
+        : h(
+            'div',
+            { klasse: 'feld' },
+            h('span', { klasse: 'feldname' }, t.unterschrift),
+            unterschriftFeld(
+              { feld: t.unterschriftFeld, hinweis: t.unterschriftHinweis, loeschen: t.unterschriftNeu },
+              lage.striche,
+              (striche) => {
+                lage.striche = striche
+                knopf.disabled = !bereit()
+              },
+            ),
+          )
     return karte(
-      t.schritt2,
+      vonHand ? t.schritt2Hand : t.schritt2,
       null,
       h(
         'form',
@@ -112,9 +177,14 @@ export function zeigeVertrag(ctx, id) {
           novalidate: true,
           onsubmit: (e) => {
             e.preventDefault()
-            if (!(lage.zustimmung && lage.berechtigung)) return
+            if (!bereit()) return
             void waehrend(knopf, async () => {
-              const r = await ruf('unterschrift-code', { fassung: d.id, zustimmung: true, berechtigung: true })
+              const r = await ruf('unterschrift-code', {
+                fassung: d.id,
+                zustimmung: true,
+                berechtigung: true,
+                ...(vonHand ? { zeichnung: { striche: lage.striche } } : {}),
+              })
               if (r.status === 401) return ctx.abgelaufen()
               if (r.status === 200) Object.assign(lage, { gesendet: r.daten, meldung: '' })
               else lage.meldung = t.gruende[r.daten.fehler] ?? ctx.fehlerText(r)
@@ -125,6 +195,7 @@ export function zeigeVertrag(ctx, id) {
         },
         haken('zustimmung'),
         haken('berechtigung'),
+        unterschrift,
         knopf,
       ),
       h('p', { klasse: 'leise oben' }, t.papierweg),
@@ -198,8 +269,29 @@ export function zeigeVertrag(ctx, id) {
         ),
       )
     }
-    teile.push(lesen())
-    // Sobald jemand bestätigt hat, gibt es den Beleg. Ob diese Person ihn bekommt, prüft der Server.
+    // Haben alle unterschrieben, gibt es den Werkvertrag mit den Unterschriften darin. Auf Papier Unterschriebenes
+    // liegt bei uns im Ordner, nicht hier.
+    const alle = u?.stand === 'unterzeichnet' && u.unterzeichner?.some((x) => x.weg === 'portal')
+    if (alle)
+      teile.push(
+        karte(
+          t.fertigTitel,
+          null,
+          h('p', null, t.fertigText),
+          h(
+            'a',
+            {
+              klasse: 'knopf dunkel voll',
+              href: `/api/werkvertrag.pdf?f=${encodeURIComponent(d.id)}`,
+              download: 'halora-werkvertrag-unterschrieben.pdf',
+            },
+            zeichen('datei'),
+            t.fertigKnopf,
+          ),
+        ),
+      )
+    else teile.push(lesen())
+    // Sobald jemand unterschrieben hat, gibt es den Nachweis. Ob diese Person ihn bekommt, prüft der Server.
     if (lage.fertig || u?.unterzeichner?.some((x) => x.am))
       teile.push(
         karte(
@@ -211,7 +303,7 @@ export function zeigeVertrag(ctx, id) {
             {
               klasse: 'knopf',
               href: `/api/beleg.pdf?f=${encodeURIComponent(d.id)}`,
-              download: 'halora-bestaetigung.pdf',
+              download: 'halora-nachweis-unterschrift.pdf',
             },
             zeichen('datei'),
             t.belegKnopf,
@@ -221,10 +313,36 @@ export function zeigeVertrag(ctx, id) {
     if (u?.kann && !lage.fertig) teile.push(erklaeren(), lage.gesendet ? bestaetigen() : null)
     else if (!u || (!ich && u.stand !== 'unterzeichnet' && !lage.fertig))
       teile.push(h('p', { klasse: 'notiz gold' }, d.offen ? t.nurLesen : t.gruende.frist))
-    if (u?.unterzeichner?.length) teile.push(karte(t.personen, null, personen(t, u.unterzeichner)))
+    if (u?.unterzeichner?.length) {
+      // Unsere Unterschrift kommt mit der letzten Unterschrift der Kundschaft in den Vertrag.
+      const letzte =
+        u.stand === 'unterzeichnet'
+          ? u.unterzeichner
+              .map((x) => x.am ?? '')
+              .sort()
+              .at(-1)
+          : null
+      const wir = ausWahl?.vertrag.fuer_halora
+        ? h(
+            'li',
+            null,
+            h(
+              'div',
+              { klasse: 'zeile-text' },
+              h('strong', null, ausWahl.vertrag.fuer_halora),
+              h('small', null, t.fuerUns),
+            ),
+            letzte ? marke(fuelle(t.am, { tag: tagKurz(letzte) }), 'gut') : marke(t.mitIhnen, 'offen'),
+          )
+        : null
+      const liste = personen(t, u.unterzeichner)
+      if (wir) liste.append(wir)
+      teile.push(karte(t.personen, null, liste))
+    }
+    titel.textContent = lage.fertig || u?.stand === 'unterzeichnet' ? t.titelFertig : t.titel
     kiste.replaceChildren(...teile.filter(Boolean))
   }
 
   zeichneKiste()
-  return [h('h1', { klasse: 'seitentitel' }, t.titel), zurueck, kiste]
+  return [titel, zurueck, kiste]
 }

@@ -198,7 +198,14 @@
       "zeichnenText": "Signe dans la zone blanche avec la souris, le doigt ou un stylet.",
       "neu": "Recommencer",
       "uebernehmen": "Utiliser",
-      "flaeche": "Zone de signature"
+      "flaeche": "Zone de signature",
+      "portal": {
+        "schalter": "Ma signature peut être apposée sur les contrats d'entreprise du portail client",
+        "text": "Seulement si tu es choisi comme signataire lors de l'activation d'une offre, et seulement après la signature du client. Tu reçois chaque fois un message dans la cloche. Tu peux retirer la coche à tout moment.",
+        "zuerst": "Dépose d'abord ta signature. Ensuite tu peux l'autoriser pour le portail client.",
+        "an": "Ta signature est autorisée pour le portail client.",
+        "aus": "Ta signature n'est plus utilisée dans le portail client."
+      }
     }
   },
   "fehler": {
@@ -3746,7 +3753,15 @@
     "fassung_zu_gross": "Le PDF dépasse 20 Mo.",
     "portal_dokument_unbekannt": "Ce document n’est pas (plus) visible dans le portail.",
     "fassung_unterzeichnet": "Cette version est signée et reste telle quelle.",
-    "unterschrift_fest": "Une signature donnée ne peut plus être modifiée."
+    "unterschrift_fest": "Une signature donnée ne peut plus être modifiée.",
+    "wahl_keine_optionen": "Cette offre n’a pas de composants optionnels.",
+    "wahl_keine_fassung": "Valide d’abord l’offre pour le portail.",
+    "wahl_regel_ungueltig": "Une règle ne correspond plus à l’offre. Merci de recharger la page.",
+    "wahl_nie_waehlbar": "Avec ces règles, un élément ne pourrait jamais être choisi (par exemple «A uniquement avec B» et «B uniquement avec A»). Merci d’adapter.",
+    "wahl_unterschrift_aus": "La signature dans le portail client est désactivée pour ce mandat.",
+    "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
+    "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
+    "unterschrift_fehlt": "Dépose d'abord ta signature."
   },
   "ausgang": {
     "knopf": {
@@ -14653,6 +14668,7 @@
     "abgeschlossen": "Signé",
     "unterzeichnetAm": "{{name}} : signé le {{datum}} ({{weg}})",
     "unterschriftOffen": "{{name}} : signature en attente",
+    "unterschriftVon": "Signature de {{name}}",
     "weg": {
       "portal": "dans le portail",
       "papier": "sur papier"
@@ -14664,6 +14680,55 @@
     "unterzeichnerEintragen": "Inscrire",
     "unterzeichnerGesetzt": "La personne est inscrite. Elle voit le contrat dans son portail.",
     "unterzeichnerEntfernen": "{{name}} ne doit pas signer",
-    "unterzeichnerEntfernt": "{{name}} ne doit plus signer."
+    "unterzeichnerEntfernt": "{{name}} ne doit plus signer.",
+    "unterschrieben": "Contrat signé (PDF)",
+    "unterschriebenFehlt": "Le contrat signé n'est pas encore déposé en PDF. Il est créé dès que le client l'ouvre dans le portail."
+  },
+  "portalWahl": {
+    "titel": "Choix dans le portail",
+    "an": "Le client peut choisir",
+    "aus": "Désactivé",
+    "text": "Le client peut ajouter lui-même dans le portail ces composants optionnels de l’offre Eturnity. Tu ne fixes ici que les règles, rien n’est encore choisi. Son choix t’arrive comme tâche «Wunsch zur Offerte».",
+    "preis": "+ {{betrag}} TVA incluse",
+    "empfehlen": "Recommander au client",
+    "braucht": "Le client ne peut le choisir que s’il choisit aussi l’un de ceux-ci :",
+    "nichtMit": "Le client ne peut jamais le choisir avec :",
+    "brauchtName": "{{a}} uniquement avec {{b}}",
+    "nichtMitName": "{{a}} incompatible avec {{b}}",
+    "regeln": "Modifier les règles",
+    "brauchtKurz": "Règle : uniquement avec {{liste}}",
+    "nichtMitKurz": "Règle : jamais avec {{liste}}",
+    "zusammenKurz": "Autorisé par toi : avec {{liste}}, bien que ce soit le même type",
+    "oder": " ou ",
+    "zuerstFreigeben": "Valide d’abord l’offre pour le portail. Tu peux ensuite activer le choix.",
+    "freischalten": "Activer le choix",
+    "speichern": "Enregistrer les règles",
+    "ausschalten": "Désactiver le choix",
+    "freigeschaltet": "Le client peut maintenant choisir dans le portail.",
+    "ausgeschaltet": "Le choix dans le portail est désactivé.",
+    "textVertrag": "Le client choisit dans le portail parmi ces composants optionnels de l'offre Eturnity. Son choix donne tout de suite le contrat d'entreprise, qu'il signe directement dans le portail. Tu fixes ici seulement les règles, rien n'est encore choisi.",
+    "freigeschaltetVertrag": "Le client peut maintenant choisir dans le portail et signer tout de suite le contrat d'entreprise.",
+    "vertrag": {
+      "schalter": "Le client peut signer tout de suite le contrat d'entreprise",
+      "text": "Le portail établit le contrat d'entreprise à partir de l'offre et du choix du client. Il signe à la main et confirme avec un code par SMS. Ensuite notre signature figure dans le contrat, la commande est créée et tu reçois une tâche.",
+      "kondition": "Conditions de paiement dans le contrat",
+      "anzahlung": "Acompte en CHF",
+      "unterzeichner": "Signe pour nous",
+      "bereit": "La signature de {{name}} est prête. Elle n'entre dans le contrat qu'une fois que le client a signé.",
+      "niemand": "Personne n'est inscrit comme signataire pour ce mandat. L'administration l'inscrit dans les réglages.",
+      "gilt": "Le client peut signer tout de suite le contrat d'entreprise. Conditions de paiement : {{kondition}}. {{name}} signe pour nous.",
+      "nurBerechtigte": "Seules les personnes autorisées règlent si le client peut signer le contrat d'entreprise dans le portail. D'ici là, son choix t'arrive comme souhait.",
+      "aus": "La signature dans le portail est encore désactivée pour ce mandat. Le choix du client t'arrive comme souhait.",
+      "entstanden": "Le portail a établi le contrat d'entreprise {{nummer}} ({{betrag}} TVA incl.).",
+      "besteht": "Cette offre a déjà le contrat d'entreprise {{nummer}} du domaine Contrats. Le portail n'en établit donc pas de nouveau, le choix du client t'arrive comme souhait.",
+      "gruende": {
+        "waehlen": "Choisis qui signe pour nous.",
+        "fehlt": "{{name}} n'a pas encore déposé de signature. {{name}} le fait lui-même sous « Mon compte ». Avant cela, l'activation n'est pas possible.",
+        "fehltIch": "Tu n'as pas encore déposé de signature. Tu le fais sous « Mon compte ». Avant cela, l'activation n'est pas possible.",
+        "nichtErlaubt": "{{name}} a déposé une signature, mais ne l'a pas encore autorisée pour le portail client. {{name}} coche lui-même la case sous « Mon compte ».",
+        "nichtErlaubtIch": "Tu n'as pas encore autorisé ta signature pour le portail client. Tu coches la case sous « Mon compte ».",
+        "anzahlung": "Saisis le montant de l'acompte."
+      }
+    }
   }
 }

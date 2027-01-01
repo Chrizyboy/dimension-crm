@@ -32,12 +32,16 @@ function kopf(req: Request, name: string, laenge: number): string {
  * Der Server schickt die Datei nur an den Speicher desselben Dienstes, zu dem auch die Edge Function gehört, und
  * nur an einen Ablageort des Portals. Was auch immer als Adresse zurückkommt: woanders hin geht nichts.
  */
-function speicherZiel(env: Umgebung, adresse: unknown): string | null {
+export function speicherZiel(
+  env: Umgebung,
+  adresse: unknown,
+  weg = '/storage/v1/object/upload/sign/dokumente/portal/',
+): string | null {
   if (typeof adresse !== 'string' || !env.PORTAL_EDGE_URL) return null
   try {
     const ziel = new URL(adresse)
     if (ziel.origin !== new URL(env.PORTAL_EDGE_URL).origin) return null
-    return ziel.pathname.startsWith('/storage/v1/object/upload/sign/dokumente/portal/') ? ziel.href : null
+    return ziel.pathname.startsWith(weg) ? ziel.href : null
   } catch {
     return null
   }

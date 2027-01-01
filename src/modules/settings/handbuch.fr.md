@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-23
+stand: 2026-12-31
 rollen: administration
 ---
 
@@ -100,6 +100,7 @@ Tout ce qui se règle dans Dimension Work se trouve ici, en quatre groupes : **E
 1. [Mon compte](/konto) : téléphone, jours de travail, point de départ des tournées, contact d’urgence.
 2. **Se connecter avec Microsoft**, pour que les mails partent de sa propre boîte et que les rendez-vous arrivent dans son agenda.
 3. **Ma signature** : **Dessiner** ou téléverser une image, pour les contrats d’entreprise.
+4. La personne qui signe les contrats d’entreprise du portail client (Halora) coche en dessous **Ma signature peut être apposée sur les contrats d’entreprise du portail client**. Sans cette coche, personne ne l’utilise là. Tu peux la retirer à tout moment.
 
 ## Statuts {#staende}
 
@@ -139,6 +140,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 
 ## Nouveautés {#neu}
 
+- 31.12.2026: [Mon compte](/konto), **Ma signature** : nouvelle coche **Ma signature peut être apposée sur les contrats d’entreprise du portail client** (seulement pour les personnes prévues pour cela). Toi seul la mets et la retires.
 - 23.12.2026 : **Clair** ou **Sombre**, chaque personne choisit dans [Mon compte](/konto) sous **Affichage** ou en haut dans le menu de l’image. Le choix vaut pour cette personne sur PC et mobile et reste au prochain démarrage.
 - 03.12.2026: Onglets comme dans l’ancien CRM : **Mon compte**, **Journal des modifications**, **Sauvegarde**, **Helpdesk**, **Corbeille**. Les paramètres de l’entreprise sont sous Mon compte dans la liste à gauche ; les automatisations sous **Automatisations**. Dans la **Corbeille**, filtre avec les boutons par domaine (avec le nombre).
 - 01.12.2026 : La sauvegarde lit les grandes tables par parties et fonctionne à nouveau. En cas d’échec, une seule cloche au lieu d’une nouvelle toutes les 5 minutes ; nouvel essai après 30 minutes.

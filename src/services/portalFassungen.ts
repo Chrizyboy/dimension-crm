@@ -31,6 +31,8 @@ export interface FassungUnterschrift {
   status: string
   weg: string | null
   unterzeichnet_am: string | null
+  /** Unterschrift von Hand aus dem Portal: Striche im Feld 1000 × 400 (je Strich x, y, x, y …). */
+  zeichnung?: unknown
 }
 
 /** Grösste Datei fürs Portal. Offerten aus Eturnity liegen weit darunter. */
@@ -49,7 +51,7 @@ export async function ladeFassungen(art: FassungArt, bezugId: string): Promise<P
   const { data, error } = await db()
     .from('dokument_fassungen')
     .select(
-      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund, portal_unterschriften(id, zugang_id, name, status, weg, unterzeichnet_am)',
+      'id, fassung, titel, bytes, speicher_pfad, freigegeben_am, annahme_bis, zurueckgezogen_am, zurueckgezogen_grund, portal_unterschriften(id, zugang_id, name, status, weg, unterzeichnet_am, zeichnung)',
     )
     .eq('art', art)
     .eq('bezug_id', bezugId)
@@ -64,6 +66,30 @@ export function gueltigeFassung(liste: PortalFassung[]): PortalFassung | null {
   return liste.find((f) => f.freigegeben_am && !f.zurueckgezogen_am) ?? null
 }
 
+/** Das Feld, in dem das Portal die Unterschrift zeichnet. */
+export const ZEICHNUNG_FELD = { breite: 1000, hoehe: 400 }
+
+/**
+ * Die Unterschrift von Hand als SVG-Wege, je Strich einer. Leer, wenn es keine gibt oder etwas anderes als Zahlen
+ * im Feld darin steht (die Datenbank lässt nur solche hinein, die Anzeige verlässt sich trotzdem nicht darauf).
+ */
+export function zeichnungWege(zeichnung: unknown): string[] {
+  const roh = (zeichnung as { striche?: unknown } | null | undefined)?.striche
+  if (!Array.isArray(roh)) return []
+  const wege: string[] = []
+  for (const s of roh as unknown[]) {
+    if (!Array.isArray(s) || s.length < 4 || s.length % 2 !== 0) return []
+    const z = s as unknown[]
+    if (!z.every((n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n <= ZEICHNUNG_FELD.breite)) return []
+    const p = z as number[]
+    let d = `M${p[0] ?? 0} ${p[1] ?? 0}`
+    for (let i = 2; i < p.length - 2; i += 2)
+      d += ` Q${p[i] ?? 0} ${p[i + 1] ?? 0} ${((p[i] ?? 0) + (p[i + 2] ?? 0)) / 2} ${((p[i + 1] ?? 0) + (p[i + 3] ?? 0)) / 2}`
+    wege.push(`${d} L${p[p.length - 2] ?? 0} ${p[p.length - 1] ?? 0}`)
+  }
+  return wege
+}
+
 /** Personen, die für diese Fassung zählen (ohne entfallene). */
 export function unterzeichner(f: PortalFassung): FassungUnterschrift[] {
   return (f.portal_unterschriften ?? []).filter((u) => u.status !== 'entfallen')
@@ -74,6 +100,17 @@ export function istAbgeschlossen(f: PortalFassung): boolean {
   const alle = unterzeichner(f)
   return alle.length > 0 && alle.every((u) => u.status === 'unterzeichnet')
 }
+
+/**
+ * Abgeschlossen und mindestens eine Unterschrift kam aus dem Portal: dann gibt es den Vertrag mit den Unterschriften
+ * im Unterschriftsfeld als eigenes PDF (auf Papier unterschriebene Verträge liegen als Papier vor).
+ */
+export function imPortalUnterschrieben(f: PortalFassung): boolean {
+  return istAbgeschlossen(f) && unterzeichner(f).some((u) => u.weg !== 'papier')
+}
+
+/** Wo der Portal-Server den unterschriebenen Vertrag zu einer Fassung ablegt (Speicher «portal»). */
+export const unterschriebenPfad = (mandant: string, fassungId: string) => `${mandant}/unterschrieben/${fassungId}.pdf`
 
 /** Prüfsumme der Datei (SHA-256, hexadezimal): Sie belegt später, welche Fassung der Kunde gesehen hat. */
 export async function sha256Hex(bytes: ArrayBuffer): Promise<string> {

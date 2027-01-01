@@ -2,10 +2,12 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { belegTests } from './portalBeleg'
 import { meldungenTests } from './portalMeldungen'
+import { offerteTests } from './portalOfferte'
 import { terminTests } from './portalTermin'
 import { unterlagenTests } from './portalUnterlagen'
+import { vertragTests } from './portalVertrag'
 import { zugangTests } from './portalZugang'
-import { ATTRAPPE, EMAIL, anmelden, zustand } from './portalHilfen'
+import { ATTRAPPE, EMAIL, anmelden, unterschreibeVonHand, zustand } from './portalHilfen'
 
 // Kundenportal «Mein Halora» (Ordner portal/): Oberfläche und Portal-Server gegen die Attrappe der Edge Function
 // (portal/pruefung/attrappe.mjs, erfundene Daten). Die Regeln der Datenbank prüfen die pgTAP-Tests portal_*.
@@ -14,9 +16,12 @@ test.describe.configure({ mode: 'serial' })
 
 /** Geht bis zum Feld für den Bestätigungscode des Werkvertrags. */
 async function bisZumCode(page: Page) {
-  await page.getByRole('link', { name: 'Werkvertrag ansehen und bestätigen' }).click()
+  await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
   await page.getByLabel(/Ich habe den Werkvertrag/).check()
   await page.getByLabel(/Ich bin berechtigt/).check()
+  // Ohne Unterschrift von Hand bleibt der Knopf gesperrt.
+  await expect(page.getByRole('button', { name: 'Code anfordern' })).toBeDisabled()
+  await unterschreibeVonHand(page)
   await page.getByRole('button', { name: 'Code anfordern' }).click()
   await expect(page.getByLabel('Code (sechs Ziffern)')).toBeVisible()
 }
@@ -60,19 +65,26 @@ test.describe('Kundenportal am Handy', () => {
     expect(ergebnis.violations).toEqual([])
   })
 
-  test('Werkvertrag bestätigen: Doppelklick schliesst genau einmal ab, danach zeigen alle Seiten denselben Stand', async ({
+  test('Werkvertrag unterschreiben: Doppelklick schliesst genau einmal ab, danach zeigen alle Seiten denselben Stand', async ({
     page,
   }) => {
     await anmelden(page)
     await bisZumCode(page)
-    const bestaetigen = page.getByRole('button', { name: 'Werkvertrag verbindlich bestätigen' })
+    // Der Code gilt für genau diese Unterschrift: Sie steht jetzt fest. «Neu unterschreiben» beginnt von vorn.
+    await expect(page.getByText('Mit dieser Unterschrift haben Sie den Code angefordert.')).toBeVisible()
+    await page.getByRole('button', { name: 'Neu unterschreiben' }).click()
+    await expect(page.getByLabel('Code (sechs Ziffern)')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Code anfordern' })).toBeDisabled()
+    await unterschreibeVonHand(page)
+    await page.getByRole('button', { name: 'Code anfordern' }).click()
+    const bestaetigen = page.getByRole('button', { name: 'Werkvertrag verbindlich unterschreiben' })
     await expect(bestaetigen).toBeDisabled()
     await page.getByLabel('Code (sechs Ziffern)').fill('000000')
     await bestaetigen.click()
     await expect(page.getByText(/Der Code stimmt nicht oder ist abgelaufen/)).toBeVisible()
     await page.getByLabel('Code (sechs Ziffern)').fill('654321')
     await bestaetigen.dblclick()
-    await expect(page.getByText('Vielen Dank. Sie haben den Werkvertrag verbindlich bestätigt.')).toBeVisible()
+    await expect(page.getByText('Vielen Dank. Sie haben den Werkvertrag verbindlich unterschrieben.')).toBeVisible()
     // Kein Knopf mehr, mit dem sich der Entscheid wiederholen liesse.
     await expect(page.getByRole('button', { name: 'Code anfordern' })).toHaveCount(0)
     await expect(bestaetigen).toHaveCount(0)
@@ -81,16 +93,18 @@ test.describe('Kundenportal am Handy', () => {
 
     // Nach dem Neuladen bleibt der Entscheid, und Start wie Unterlagen zeigen ihn.
     await page.reload()
-    await expect(page.getByText('Sie haben diesen Werkvertrag bereits bestätigt.')).toBeVisible()
+    await expect(page.getByText('Sie haben diesen Werkvertrag bereits unterschrieben.')).toBeVisible()
+    // Die eigene Unterschrift steht bei der Person, als Zeichnung.
+    await expect(page.getByRole('img', { name: 'Unterschrift von Hans Meier' })).toBeVisible()
     await page.getByRole('link', { name: 'Start' }).click()
     await expect(page.getByText('Ihr Auftrag ist bestätigt. Wir bereiten die Montage vor.')).toBeVisible()
-    await expect(page.getByRole('link', { name: /bestätigen/ })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: /unterschreiben/ })).toHaveCount(0)
     await page.getByRole('link', { name: 'Unterlagen' }).click()
-    await expect(page.getByText('bestätigt', { exact: true })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Ansehen und bestätigen' })).toHaveCount(0)
+    await expect(page.getByText('unterschrieben', { exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Ansehen und unterschreiben' })).toHaveCount(0)
   })
 
-  test('Zwei Geräte: Wer zu spät bestätigt, sieht den geltenden Stand, abgeschlossen wird nur einmal', async ({
+  test('Zwei Geräte: Wer zu spät unterschreibt, sieht den geltenden Stand, abgeschlossen wird nur einmal', async ({
     page,
     browser,
   }) => {
@@ -101,12 +115,12 @@ test.describe('Kundenportal am Handy', () => {
     await bisZumCode(zweites)
 
     await page.getByLabel('Code (sechs Ziffern)').fill('654321')
-    await page.getByRole('button', { name: 'Werkvertrag verbindlich bestätigen' }).click()
-    await expect(page.getByText('Vielen Dank. Sie haben den Werkvertrag verbindlich bestätigt.')).toBeVisible()
+    await page.getByRole('button', { name: 'Werkvertrag verbindlich unterschreiben' }).click()
+    await expect(page.getByText('Vielen Dank. Sie haben den Werkvertrag verbindlich unterschrieben.')).toBeVisible()
 
     await zweites.getByLabel('Code (sechs Ziffern)').fill('654321')
-    await zweites.getByRole('button', { name: 'Werkvertrag verbindlich bestätigen' }).click()
-    await expect(zweites.getByText(/verbindlich bestätigt|bereits bestätigt/)).toBeVisible()
+    await zweites.getByRole('button', { name: 'Werkvertrag verbindlich unterschreiben' }).click()
+    await expect(zweites.getByText(/verbindlich unterschrieben|bereits unterschrieben/)).toBeVisible()
     await expect(zweites.getByRole('button', { name: 'Code anfordern' })).toHaveCount(0)
     expect((await zustand()).zaehler.abschluss).toBe(1)
     await zweites.context().close()
@@ -188,8 +202,8 @@ test.describe('Kundenportal am PC', () => {
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     }
     await page.goto('/#unterlagen')
-    await page.getByRole('link', { name: 'Ansehen und bestätigen' }).click()
-    await expect(page.getByRole('heading', { name: 'Werkvertrag bestätigen' })).toBeVisible()
+    await page.getByRole('link', { name: 'Ansehen und unterschreiben' }).click()
+    await expect(page.getByRole('heading', { name: 'Werkvertrag unterschreiben' })).toBeVisible()
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
   })
 
@@ -214,3 +228,5 @@ unterlagenTests()
 
 terminTests()
 belegTests()
+offerteTests()
+vertragTests()

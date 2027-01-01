@@ -3,6 +3,9 @@
 
 import { terminAnfrage, type TerminAnfrage } from './portal_termin.ts'
 import { uploadAnfrage, type UploadAnfrage } from './portal_upload.ts'
+import { vertragAnfrage, type VertragAnfrage } from './portal_vertrag.ts'
+import { wahlAnfrage, type WahlAnfrage } from './portal_wahl.ts'
+import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
 
 /** Was das Portal will. */
 export type PortalAnfrage =
@@ -14,7 +17,14 @@ export type PortalAnfrage =
   | { art: 'sprache'; token: string; sprache: 'de' | 'fr' }
   | { art: 'dokument'; token: string; fassung: string }
   | { art: 'beleg'; token: string; fassung: string }
-  | { art: 'unterschrift_code'; token: string; fassung: string; zustimmung: boolean; berechtigung: boolean }
+  | {
+      art: 'unterschrift_code'
+      token: string
+      fassung: string
+      zustimmung: boolean
+      berechtigung: boolean
+      zeichnung: Zeichnung | null
+    }
   | { art: 'unterschreiben'; token: string; fassung: string; code: string }
   | {
       art: 'anliegen'
@@ -27,6 +37,8 @@ export type PortalAnfrage =
     }
   | UploadAnfrage
   | TerminAnfrage
+  | WahlAnfrage
+  | VertragAnfrage
   | { art: 'fehler'; fehler: string }
 
 /** Was eine Kundin im Portal melden kann. Die Datenbank kennt dieselben Arten (portal_anliegen). */
@@ -83,6 +95,8 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
         fassung,
         zustimmung: o.zustimmung === true,
         berechtigung: o.berechtigung === true,
+        // Die Unterschrift von Hand: nur Striche. Ob sie verlangt ist, entscheidet die Datenbank.
+        zeichnung: leseZeichnung(o.zeichnung),
       }
     }
     const code = text(o.code).replace(/[\s-]/g, '')
@@ -112,6 +126,8 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
   }
   if (o.aktion === 'upload_beginnen' || o.aktion === 'upload_abschliessen') return uploadAnfrage(o)
   if (o.aktion === 'termin_bestaetigen' || o.aktion === 'termin_verschieben') return terminAnfrage(o)
+  if (o.aktion === 'offerte_wunsch' || o.aktion === 'vertrag_vorbereiten') return wahlAnfrage(o)
+  if (o.aktion === 'vertrag_freigeben' || o.aktion === 'vertrag_unterschrieben') return vertragAnfrage(o)
   return { art: 'fehler', fehler: 'aktion' }
 }
 

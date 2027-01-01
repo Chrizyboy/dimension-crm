@@ -1,10 +1,11 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(31);
+select plan(35);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
+insert into t values ('zeichnung', '{"striche": [[40, 200, 120, 80, 200, 220, 300, 60, 380, 210, 470, 120], [500, 150, 620, 150, 700, 90, 760, 200]]}');
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000096a1', 'unterschrift-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
@@ -42,7 +43,8 @@ select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 insert into t values ('code', public.portal_code_anfordern('halora', 'peter@portal-unterschrift.test'));
 insert into t values ('an', public.portal_anmelden('halora', 'peter@portal-unterschrift.test', (select wert ->> 'code' from t where name = 'code')));
 select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-    (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}') $$,
+    (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')) $$,
   'P0001', 'portal.unterschrift_aus', 'Solange die Unterschrift ausgeschaltet ist, gibt es keinen Code');
 select ok((select v -> 'dokumente' -> 0 -> 'unterschrift' = 'null'::jsonb
              from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
@@ -61,8 +63,16 @@ select ok((select v -> 'dokumente' -> 0 -> 'unterschrift' @> '{"stand": "offen",
 select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true}') $$,
   'P0001', 'portal.erklaerung_fehlt', 'Ohne beide Häkchen kein Code');
+select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
+    (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}') $$,
+  'P0001', 'portal.zeichnung_fehlt', 'Ohne Unterschrift von Hand kein Code');
+select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
+    (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
+    '{"striche": [[0, 0, 10, 10]], "bild": "data:image/png;base64,AAAA"}') $$,
+  'P0001', 'portal.zeichnung_fehlt', 'Ein Punkt ist keine Unterschrift, und etwas anderes als Striche kommt nicht hinein');
 insert into t values ('c1', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w1'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select ok((select wert @> '{"senden": true, "kanal": "sms", "an": "+41795550123", "nummer": "T96-W1"}'
              and wert ->> 'text' like '%' || (wert ->> 'code') || '%' and wert ->> 'text' like 'Halora Energie:%T96-W1%'
              and wert ->> 'an_kurz' = '… 23' from t where name = 'c1'),
@@ -76,6 +86,11 @@ insert into t values ('u1', public.portal_unterschreiben((select wert ->> 'token
 select ok((select wert @> '{"ok": true, "stand": "unterzeichnet"}' and wert -> 'unterzeichner' -> 0 ->> 'name' = 'Peter Probe'
              and (wert -> 'unterzeichner' -> 0 ->> 'ich')::boolean from t where name = 'u1'),
   'Mit dem richtigen Code ist die Fassung unterzeichnet');
+select ok((select t.wert -> 'unterzeichner' -> 0 -> 'zeichnung' = z.wert from t, t z where t.name = 'u1' and z.name = 'zeichnung'),
+  'Die eigene Unterschrift kommt mit der Bestätigung zurück');
+select ok((select u.zeichnung = z.wert and not u.zeichnung ? 'bild' from public.portal_unterschriften u, t z
+            where z.name = 'zeichnung' and u.fassung_id = (select (wert ->> 'id')::uuid from t where name = 'w1') and u.status = 'unterzeichnet'),
+  'Gespeichert sind genau die Striche');
 -- Doppelklick oder Verbindungsabbruch: dieselbe Anfrage nochmals.
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w1'), (select wert ->> 'code' from t where name = 'c1')) ->> 'stand',
@@ -121,7 +136,8 @@ select public.portal_unterzeichner_setzen((select (wert ->> 'id')::uuid from t w
 set local role service_role;
 select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 insert into t values ('c2', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-  (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w2'), (select wert ->> 'code' from t where name = 'c2')) ->> 'stand',
   'teil', 'Hat erst eine von zwei Personen unterschrieben, ist der Vertrag teilunterzeichnet');
@@ -136,13 +152,15 @@ select ok((select exists (select 1 from jsonb_array_elements(v -> 'dokumente') d
              from public.portal_sicht((select wert ->> 'token' from t where name = 'an_a')) v),
   'Die zweite Person sieht genau den Vertrag, den sie mitunterzeichnen muss');
 select is(public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
-    (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}') ->> 'grund',
+    (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')) ->> 'grund',
   'keine_nummer', 'Ohne Handynummer gibt es keinen Code per SMS (Papierweg)');
 reset role;
 update public.einstellungen set wert = jsonb_set(wert, '{unterschrift,kanal}', '"mail"') where schluessel = 'portal';
 set local role service_role;
 insert into t values ('c2a', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
-  (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w2'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
     (select (wert ->> 'id')::uuid from t where name = 'w2'), (select wert ->> 'code' from t where name = 'c2a')) ->> 'stand',
   'unterzeichnet', 'Mit der zweiten Unterschrift (Code per Mail) ist der Vertrag geschlossen');
@@ -157,7 +175,8 @@ insert into t values ('w3a', public.portal_fassung_freigeben('werkvertrag', '000
 set local role service_role;
 select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 insert into t values ('c3a', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-  (select (wert ->> 'id')::uuid from t where name = 'w3a'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w3a'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-0000-0000-0000000096a1", "role": "authenticated"}', true);
 insert into t values ('w3b', public.portal_fassung_freigeben('werkvertrag', '00000000-0000-0000-0000-0000000096f3', 'halora/u3b.pdf', repeat('d', 64), 1000));
@@ -167,7 +186,8 @@ select throws_ok($$ select public.portal_unterschreiben((select wert ->> 'token'
     (select (wert ->> 'id')::uuid from t where name = 'w3a'), (select wert ->> 'code' from t where name = 'c3a')) $$,
   'P0002', 'portal.dokument_unbekannt', 'Die ersetzte Fassung lässt sich nicht mehr unterschreiben');
 insert into t values ('c3b', public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an'),
-  (select (wert ->> 'id')::uuid from t where name = 'w3b'), '{"zustimmung": true, "berechtigung": true}'));
+  (select (wert ->> 'id')::uuid from t where name = 'w3b'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung')));
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an'),
     (select (wert ->> 'id')::uuid from t where name = 'w3b'), (select wert ->> 'code' from t where name = 'c3a')) ->> 'ok',
   'false', 'Der Code der alten Fassung gilt für die neue nicht');
@@ -178,7 +198,8 @@ select public.portal_unterzeichner_setzen((select (wert ->> 'id')::uuid from t w
 set local role service_role;
 select set_config('request.jwt.claims', '{"role": "service_role"}', true);
 select public.portal_unterschrift_code((select wert ->> 'token' from t where name = 'an_a'),
-  (select (wert ->> 'id')::uuid from t where name = 'w3b'), '{"zustimmung": true, "berechtigung": true}');
+  (select (wert ->> 'id')::uuid from t where name = 'w3b'), '{"zustimmung": true, "berechtigung": true}',
+  (select wert from t where name = 'zeichnung'));
 select is(public.portal_unterschreiben((select wert ->> 'token' from t where name = 'an_a'),
     (select (wert ->> 'id')::uuid from t where name = 'w3b'), (select wert ->> 'code' from t where name = 'c3b')) ->> 'ok',
   'false', 'Den Code einer anderen Person nimmt das Portal nicht an');

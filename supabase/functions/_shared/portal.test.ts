@@ -63,6 +63,7 @@ describe('portalAnfrage', () => {
       fassung,
       zustimmung: true,
       berechtigung: false,
+      zeichnung: null,
     })
     expect(portalAnfrage({ aktion: 'unterschreiben', token, fassung, code: '123 456' })).toEqual({
       art: 'unterschreiben',
@@ -74,6 +75,26 @@ describe('portalAnfrage', () => {
       art: 'fehler',
       fehler: 'code',
     })
+  })
+
+  it('lässt als Unterschrift von Hand nur Striche aus ganzen Zahlen im Feld durch', () => {
+    const token = 'A'.repeat(43)
+    const fassung = '00000000-0000-4000-8000-0000000000ab'
+    const striche = [
+      [40, 200, 120, 80, 200, 220, 300, 60, 380, 210],
+      [500, 150, 620, 150, 700, 90],
+    ]
+    const mit = (zeichnung: unknown) =>
+      portalAnfrage({ aktion: 'unterschrift_code', token, fassung, zustimmung: true, berechtigung: true, zeichnung })
+    expect(mit({ striche, bild: 'data:image/png;base64,AAAA' })).toMatchObject({ zeichnung: { striche } })
+    // Ein Punkt, eine Zahl ausserhalb des Felds, Kommazahlen, Text oder ein Bild sind keine Unterschrift.
+    expect(mit({ striche: [[10, 10, 20, 20]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 1001, 10]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [[...(striche[0] ?? []), 10, 401]] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map((n) => n + 0.5)] })).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: [(striche[0] ?? []).map(String)] })).toMatchObject({ zeichnung: null })
+    expect(mit('data:image/png;base64,AAAA')).toMatchObject({ zeichnung: null })
+    expect(mit({ striche: Array.from({ length: 121 }, () => [0, 0, 1, 1]) })).toMatchObject({ zeichnung: null })
   })
 
   it('baut die SMS nur für eine Schweizer Handynummer und nur mit dem Code im Text', () => {
@@ -279,5 +300,97 @@ describe('portalAnfrage: Termin', () => {
     expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
     expect(portalAnfrage({ ...gut, text: ' ' })).toEqual({ art: 'fehler', fehler: 'text' })
     expect(portalAnfrage({ ...gut, text: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
+  })
+})
+
+describe('portalAnfrage: Wunsch zur Offerte', () => {
+  const TOKEN_W = 'c'.repeat(43)
+  const id = '0b6f1c1e-5a0c-4a57-9a53-3f1f0c2d9e11'
+  const gut = {
+    aktion: 'offerte_wunsch',
+    token: TOKEN_W,
+    id,
+    fassung: id.toUpperCase(),
+    auswahl: ['0123456789', 'abcdef0123-2'],
+  }
+
+  it('nimmt eine Auswahl aus Schlüsseln der Offerte, mit oder ohne Bemerkung', () => {
+    expect(portalAnfrage(gut)).toEqual({
+      art: 'offerte_wunsch',
+      token: TOKEN_W,
+      id,
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+      bemerkung: null,
+    })
+    expect(portalAnfrage({ ...gut, auswahl: [], bemerkung: ' doch ohne ' })).toMatchObject({
+      auswahl: [],
+      bemerkung: 'doch ohne',
+    })
+  })
+
+  it('nimmt dieselbe Auswahl auch für «Werkvertrag erstellen»', () => {
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten' })).toMatchObject({
+      art: 'vertrag_vorbereiten',
+      fassung: id,
+      auswahl: ['0123456789', 'abcdef0123-2'],
+    })
+    expect(portalAnfrage({ ...gut, aktion: 'vertrag_vorbereiten', auswahl: ['Speicher'] })).toEqual({
+      art: 'fehler',
+      fehler: 'auswahl',
+    })
+  })
+
+  it('prüft «Fassung freigeben» und «unterschriebener Vertrag» der Form nach', () => {
+    const frei = {
+      aktion: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id.toUpperCase(),
+      sha256: 'A'.repeat(64),
+      bytes: 77_091,
+    }
+    expect(portalAnfrage(frei)).toEqual({
+      art: 'vertrag_freigeben',
+      token: TOKEN_W,
+      werkvertrag: id,
+      sha256: 'a'.repeat(64),
+      bytes: 77_091,
+    })
+    expect(portalAnfrage({ ...frei, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...frei, werkvertrag: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      { sha256: 'abc' },
+      { bytes: 0 },
+      { bytes: 1.5 },
+      { bytes: '77091' },
+      { bytes: 20 * 1024 * 1024 + 1 },
+    ])
+      expect(portalAnfrage({ ...frei, ...falsch })).toEqual({ art: 'fehler', fehler: 'datei' })
+
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: id.toUpperCase() })).toEqual({
+      art: 'vertrag_unterschrieben',
+      token: TOKEN_W,
+      fassung: id,
+    })
+    expect(portalAnfrage({ aktion: 'vertrag_unterschrieben', token: TOKEN_W, fassung: '1' })).toEqual({
+      art: 'fehler',
+      fehler: 'dokument',
+    })
+  })
+
+  it('weist alles ab, was keine Auswahl ist', () => {
+    expect(portalAnfrage({ ...gut, token: 'x' })).toEqual({ art: 'fehler', fehler: 'sitzung' })
+    expect(portalAnfrage({ ...gut, id: '' })).toEqual({ art: 'fehler', fehler: 'anliegen' })
+    expect(portalAnfrage({ ...gut, fassung: 'x' })).toEqual({ art: 'fehler', fehler: 'dokument' })
+    for (const falsch of [
+      undefined,
+      'abc',
+      ['Speicher'],
+      ['0123456789', '0123456789'],
+      [12],
+      Array(41).fill('0123456789'),
+    ])
+      expect(portalAnfrage({ ...gut, auswahl: falsch })).toEqual({ art: 'fehler', fehler: 'auswahl' })
+    expect(portalAnfrage({ ...gut, bemerkung: 'a'.repeat(501) })).toEqual({ art: 'fehler', fehler: 'text' })
   })
 })

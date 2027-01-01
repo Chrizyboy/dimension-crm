@@ -209,7 +209,7 @@ export default defineConfig({
     },
     {
       // Portal-Server des Kundenportals mit Attrappe der Edge Function (Ports 8788 und 8799).
-      command: 'node --experimental-strip-types portal/dev.mjs --attrappe',
+      command: 'node --experimental-transform-types portal/dev.mjs --attrappe',
       port: 8788,
       timeout: 60_000,
       reuseExistingServer: !process.env.CI,

@@ -10284,6 +10284,7 @@ export type Database = {
           nachfassen_am: string | null
           nummer: string
           objekt_id: string | null
+          portal_wahl: NonNullable<Json>
           rabatt_prozent: number | null
           sprache: string
           standort_id: string | null
@@ -10337,6 +10338,7 @@ export type Database = {
           nachfassen_am?: string | null
           nummer: string
           objekt_id?: string | null
+          portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           sprache?: string
           standort_id?: string | null
@@ -10389,6 +10391,7 @@ export type Database = {
           nachfassen_am?: string | null
           nummer?: string
           objekt_id?: string | null
+          portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           sprache?: string
           standort_id?: string | null
@@ -11307,6 +11310,7 @@ export type Database = {
           rueckmeldung_bis: string | null
           service_fall_id: string | null
           text: string
+          wunsch: Json | null
           zugang_id: string
         }
         ComputedFields: never
@@ -11330,6 +11334,7 @@ export type Database = {
           rueckmeldung_bis?: string | null
           service_fall_id?: string | null
           text: string
+          wunsch?: Json | null
           zugang_id: string
         }
         Update: {
@@ -11352,6 +11357,7 @@ export type Database = {
           rueckmeldung_bis?: string | null
           service_fall_id?: string | null
           text?: string
+          wunsch?: Json | null
           zugang_id?: string
         }
         Relationships: [
@@ -11925,6 +11931,7 @@ export type Database = {
           status: string
           unterzeichnet_am: string | null
           weg: string | null
+          zeichnung: Json | null
           zugang_id: string | null
         }
         ComputedFields: never
@@ -11948,6 +11955,7 @@ export type Database = {
           status?: string
           unterzeichnet_am?: string | null
           weg?: string | null
+          zeichnung?: Json | null
           zugang_id?: string | null
         }
         Update: {
@@ -11970,6 +11978,7 @@ export type Database = {
           status?: string
           unterzeichnet_am?: string | null
           weg?: string | null
+          zeichnung?: Json | null
           zugang_id?: string | null
         }
         Relationships: [
@@ -18037,6 +18046,7 @@ export type Database = {
           notiz: string | null
           nummer: string
           offerte_id: string | null
+          portal: Json | null
           projekt_id: string | null
           sprache: string
           status: string
@@ -18065,6 +18075,7 @@ export type Database = {
           notiz?: string | null
           nummer: string
           offerte_id?: string | null
+          portal?: Json | null
           projekt_id?: string | null
           sprache?: string
           status?: string
@@ -18092,6 +18103,7 @@ export type Database = {
           notiz?: string | null
           nummer?: string
           offerte_id?: string | null
+          portal?: Json | null
           projekt_id?: string | null
           sprache?: string
           status?: string
@@ -23567,6 +23579,10 @@ export type Database = {
         }[]
       }
       offerte_nachfassen: { Args: { p?: Json; p_ergebnis: string; p_offerte: string }; Returns: string }
+      offerte_portal_wahl: { Args: { p_offerte: string }; Returns: Json }
+      offerte_portal_wahl_setzen: { Args: { p_offerte: string; p_regeln: Json }; Returns: Json }
+      unterschrift_portal: { Args: never; Returns: Json }
+      unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
       offerte_status_setzen: { Args: { p_angaben?: Json; p_status: string; p_verkaufschance: string }; Returns: string }
       offerte_version_entfernen: { Args: { p_offerte: string }; Returns: number }
       offerte_version_erfassen: { Args: { p: Json; p_offerte: string }; Returns: number }
@@ -23685,6 +23701,10 @@ export type Database = {
         Returns: Json
       }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
+      portal_offerte_wunsch: {
+        Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
+        Returns: Json
+      }
       portal_person_einladen: {
         Args: { p_email: string; p_nachname: string; p_objekt: string; p_rolle: string; p_vorname: string }
         Returns: Json
@@ -23710,7 +23730,10 @@ export type Database = {
         Returns: Json
       }
       portal_unterschreiben: { Args: { p_code: string; p_fassung: string; p_token: string }; Returns: Json }
-      portal_unterschrift_code: { Args: { p_erklaerungen: Json; p_fassung: string; p_token: string }; Returns: Json }
+      portal_unterschrift_code: {
+        Args: { p_erklaerungen: Json; p_fassung: string; p_token: string; p_zeichnung?: Json }
+        Returns: Json
+      }
       portal_unterzeichner_entfernen: { Args: { p_id: string }; Returns: undefined }
       portal_unterzeichner_setzen: {
         Args: { p_fassung: string; p_funktion?: string; p_zugang: string }

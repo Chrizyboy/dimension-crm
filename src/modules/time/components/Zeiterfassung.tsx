@@ -8,7 +8,7 @@ import { Skelett } from '@/components/ui/diverses'
 import { Reiter, ReiterInhalt, ReiterKnopf, ReiterListe } from '@/components/ui/reiter'
 import { supabase } from '@/services/supabase'
 import { useZeiterfassung } from '../hooks/useZeit'
-import { heute, wochenStart } from '../lib/zeit'
+import { heute, jahrDerWoche, wochenStart } from '../lib/zeit'
 import { REITER, type Abwesenheit, type ZeitReiter } from '../types'
 import { AbwesenheitDialog } from './AbwesenheitDialog'
 import { AbwesenheitenReiter } from './AbwesenheitenReiter'
@@ -38,7 +38,7 @@ export default function Zeiterfassung({
 }) {
   const { t } = useTranslation()
   const [montag, setMontag] = useState(() => wochenStart(heute()))
-  const jahr = Number(montag.slice(0, 4))
+  const jahr = jahrDerWoche(montag)
   const daten = useZeiterfassung(jahr, montag)
   const [neu, setNeu] = useState<Abwesenheit | 'neu' | null>(null)
   // Aus dem Plan: Abwesenheit für Person und Tag vorbelegt.

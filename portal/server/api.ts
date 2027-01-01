@@ -6,6 +6,7 @@ import { behandleBeleg } from './beleg.ts'
 import { behandleHochladen } from './hochladen.ts'
 import { behandleKalender } from './kalender.ts'
 import { json, leseSitzung, loescheSitzung, setzeSitzung, vonUns } from './kopf.ts'
+import { behandleVertragErstellen, behandleVertragPdf, unterschriebenerVertrag } from './vertrag.ts'
 
 /** Grösster Körper einer Anfrage, gleich wie in der Edge Function (eine Meldung hat bis 2000 Zeichen). */
 const HOECHSTENS_BYTES = 12_000
@@ -22,7 +23,7 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/unterschrift-code': {
     aktion: 'unterschrift_code',
     sitzung: true,
-    felder: ['fassung', 'zustimmung', 'berechtigung'],
+    felder: ['fassung', 'zustimmung', 'berechtigung', 'zeichnung'],
   },
   '/api/unterschreiben': { aktion: 'unterschreiben', sitzung: true, felder: ['fassung', 'code'] },
   // Frage, Nachricht, Störung oder Mangel. «id» kommt vom Gerät, damit eine Wiederholung nichts doppelt anlegt.
@@ -30,6 +31,8 @@ const WEGE: Record<string, { aktion: string; sitzung: boolean; felder: string[] 
   '/api/termin-bestaetigen': { aktion: 'termin_bestaetigen', sitzung: true, felder: ['termin', 'am'] },
   '/api/termin-verschieben': { aktion: 'termin_verschieben', sitzung: true, felder: ['id', 'termin', 'am', 'text'] },
   '/api/anliegen': { aktion: 'anliegen', sitzung: true, felder: ['id', 'was', 'text', 'objekt', 'fassung'] },
+  // Wunsch zur Offerte: die gewählten optionalen Komponenten. Ob sie zusammengehen, prüft die Datenbank.
+  '/api/offerte-wunsch': { aktion: 'offerte_wunsch', sitzung: true, felder: ['id', 'fassung', 'auswahl', 'bemerkung'] },
 }
 
 /** Liest den Körper als JSON-Objekt, höchstens 12 KB. `null`, wenn er zu gross oder kein Objekt ist. */
@@ -62,6 +65,9 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   // Beleg zur eigenen Bestätigung. Beide ändern nichts.
   if (pfad === '/api/termin.ics') return behandleKalender(req, env, abruf)
   if (pfad === '/api/beleg.pdf') return behandleBeleg(req, env, abruf)
+  // Werkvertrag aus der Auswahl erstellen (der Server zeichnet das PDF) und der unterschriebene Vertrag als PDF.
+  if (pfad === '/api/vertrag-erstellen') return behandleVertragErstellen(req, env, abruf)
+  if (pfad === '/api/werkvertrag.pdf') return behandleVertragPdf(req, env, abruf)
   const weg = WEGE[pfad]
   if (!weg) return json(404, { ok: false, fehler: 'weg' })
   if (req.method !== 'POST') return json(405, { ok: false, fehler: 'methode' })
@@ -81,6 +87,11 @@ export async function behandleApi(req: Request, env: Umgebung, abruf?: Abruf): P
   if (weg.sitzung) anfrage.token = token
 
   const r = await rufeEdge(env, anfrage, abruf)
+  // Mit der letzten Unterschrift entsteht gleich der unterschriebene Werkvertrag als PDF, damit er auch im CRM
+  // bereitliegt. Gelingt das nicht, gilt die Unterschrift trotzdem; das PDF entsteht dann beim ersten Abruf.
+  const fassung = typeof koerper.fassung === 'string' ? koerper.fassung : ''
+  if (weg.aktion === 'unterschreiben' && r.status === 200 && r.daten.stand === 'unterzeichnet' && token && fassung)
+    await unterschriebenerVertrag(env, token, fassung, req, abruf).catch(() => null)
   return antworte(weg.aktion, r)
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   arbeitstage,
+  jahrDerWoche,
   minuten,
   monatsTage,
   plusTage,
@@ -41,6 +42,16 @@ describe('Zeiterfassung rechnen', () => {
     expect(arbeitstage('2026-12-21', '2026-12-31', ['2026-12-25', '2026-12-26'])).toBe(8)
     expect(arbeitstage('2026-11-13', '2026-11-13', [], true)).toBe(0.5)
     expect(arbeitstage('2026-11-14', '2026-11-13', [])).toBe(0)
+  })
+
+  it('nimmt in der Woche über Neujahr ab dem 1. Januar das neue Jahr', () => {
+    // Woche Montag 28.12.2026 bis Sonntag 03.01.2027.
+    expect(jahrDerWoche('2026-12-28', '2026-12-31')).toBe(2026)
+    expect(jahrDerWoche('2026-12-28', '2027-01-01')).toBe(2027)
+    expect(jahrDerWoche('2026-12-28', '2027-01-03')).toBe(2027)
+    // Zurückgeblättert aus dem neuen Jahr: die Woche gehört zum Jahr ihres Montags.
+    expect(jahrDerWoche('2026-12-28', '2027-01-04')).toBe(2026)
+    expect(jahrDerWoche('2027-06-14', '2027-06-16')).toBe(2027)
   })
 
   it('kennt die Tage eines Monats', () => {

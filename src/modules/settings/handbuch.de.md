@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-23
+stand: 2026-12-31
 rollen: administration
 ---
 
@@ -100,6 +100,7 @@ Alles, was man in Dimension Work einstellt, steht hier an einem Ort, in vier Gru
 1. [Mein Konto](/konto): Telefon, Arbeitstage, Startpunkt für Touren, Notfallkontakt.
 2. **Mit Microsoft verbinden**, damit Mails aus dem eigenen Postfach gehen und Termine im eigenen Kalender landen.
 3. **Meine Unterschrift**: **Zeichnen** oder Bild hochladen, für Werkverträge.
+4. Wer für Werkverträge aus dem Kundenportal unterschreibt (Halora), setzt darunter das Häkchen **Meine Unterschrift darf in Werkverträge aus dem Kundenportal gesetzt werden**. Ohne dieses Häkchen verwendet sie dort niemand. Du kannst es jederzeit wieder entfernen.
 
 ## Stände {#staende}
 
@@ -139,6 +140,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 31.12.2026: [Mein Konto](/konto), **Meine Unterschrift**: neues Häkchen **Meine Unterschrift darf in Werkverträge aus dem Kundenportal gesetzt werden** (nur für Personen, die dafür vorgesehen sind). Nur du setzt und entfernst es.
 - 23.12.2026: **Hell** oder **Dunkel** wählt jede Person in [Mein Konto](/konto) unter **Darstellung** oder oben im Menü beim Bild. Die Wahl gilt für diese Person auf PC und Handy und bleibt beim nächsten Start.
 - 03.12.2026: Reiter wie im alten CRM: **Mein Konto**, **Änderungsprotokoll**, **Backup**, **Helpdesk**, **Papierkorb**. Die Firmen-Einstellungen stehen unter Mein Konto in der Liste links; Automationen dort unter **Automationen**. Im **Papierkorb** filterst du mit den Knöpfen je Bereich (mit Anzahl).
 - 01.12.2026: Die Datensicherung liest grosse Tabellen in Teilen und klappt wieder. Schlägt sie fehl, kommt nur noch eine Glocke statt alle 5 Minuten eine neue; neuer Versuch nach 30 Minuten.

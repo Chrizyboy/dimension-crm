@@ -115,3 +115,9 @@ export function anrede(person) {
 export function adresse(g) {
   return [g?.strasse, [g?.plz, g?.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')
 }
+
+/** «CHF 7'458.90» aus Rappen, in jedem Browser gleich geschrieben (wie auf Offerte und Rechnung). */
+export function chf(rappen) {
+  const [franken, rest] = (Math.round(Number(rappen)) / 100).toFixed(2).split('.')
+  return `CHF ${franken.replace(/\B(?=(\d{3})+(?!\d))/g, "'")}.${rest}`
+}

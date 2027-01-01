@@ -105,6 +105,33 @@ describe('PortalFassungen', () => {
     expect(screen.queryByRole('button', { name: 'Neue Fassung freigeben' })).not.toBeInTheDocument()
   })
 
+  it('Werkvertrag im Portal unterschrieben: der unterschriebene Vertrag lässt sich als PDF öffnen', async () => {
+    const offen = vi.spyOn(window, 'open').mockReturnValue(null)
+    dienst.fassungAdresse.mockResolvedValue('https://beispiel.test/unterschrieben.pdf')
+    dienst.ladeFassungen.mockResolvedValue([
+      {
+        ...GUELTIG,
+        portal_unterschriften: [
+          {
+            id: 'u1',
+            zugang_id: 'z1',
+            name: 'Peter Probe',
+            status: 'unterzeichnet',
+            weg: 'portal',
+            unterzeichnet_am: '2026-12-30T09:00:00Z',
+          },
+        ],
+      },
+    ])
+    zeige(undefined, 'k1')
+    await userEvent.click(await screen.findByRole('button', { name: 'Unterschriebener Vertrag (PDF)' }))
+    await waitFor(() => {
+      expect(dienst.fassungAdresse).toHaveBeenCalledWith(expect.stringMatching(/^[a-z]+\/unterschrieben\/f2\.pdf$/))
+    })
+    expect(offen).toHaveBeenCalledWith('https://beispiel.test/unterschrieben.pdf', '_blank', 'noopener')
+    offen.mockRestore()
+  })
+
   it('zeigt eine offene Unterschrift', async () => {
     dienst.ladeFassungen.mockResolvedValue([
       {

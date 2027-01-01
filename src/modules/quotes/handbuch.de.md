@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -70,6 +70,26 @@ Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Porta
 4. Ändert sich etwas: **Neue Fassung freigeben**. Die bisherige Fassung wird dabei von selbst zurückgezogen.
 5. Soll der Kunde die Offerte nicht mehr sehen: **Zurückziehen** und den Grund eintragen.
 
+### Den Kunden im Portal Optionen wählen lassen (Halora)
+
+Hat die Eturnity-Offerte **optionale Komponenten** (zum Beispiel einen grösseren Speicher oder eine Ladestation), kann der Kunde sie im Portal selbst dazu wählen. Er sieht sofort den neuen Preis. Seine Auswahl ist ein Wunsch, keine Bestellung.
+
+1. Zuerst die Offerte **Fürs Portal freigeben** (oben).
+2. Darunter im Abschnitt **Auswahl im Portal** stehen die optionalen Komponenten mit dem Kundenpreis.
+3. Bei einer Komponente **Regeln ändern** aufklappen und ankreuzen: **Der Kunde kann das nur wählen, wenn er auch eines davon wählt**, zum Beispiel Notstrom nur mit einem Speicher. **Der Kunde kann das nie zusammen wählen mit**, zum Beispiel Ladestation und Lastmanagement eines anderen Herstellers. Die Häkchen sind Regeln, gewählt ist damit nichts. **Dem Kunden empfehlen** setzt im Portal die Marke «Empfohlen». Unter jeder Komponente steht in einem Satz, was gilt (**Regel: …**). Zwei Varianten derselben Art (zwei Speicher, zwei Wechselrichter, zwei Modul-Typen, zwei Unterkonstruktionen) schliessen sich von selbst aus, auch wenn du nichts ankreuzt. Sollen ausnahmsweise beide wählbar sein, nimm das Häkchen bei **nie zusammen** weg; darunter steht dann **Von dir erlaubt**.
+4. **Auswahl freischalten**. Erst jetzt sieht der Kunde die Bausteine. Ohne Freischalten sieht er nur das PDF.
+5. Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke: darin steht, was er möchte und der neue Preis. Antworte ihm in der Kundenakte unter **Kundenportal** bei den Meldungen, passe die Offerte in Eturnity an und gib sie als **Neue Fassung** frei.
+
+### Den Kunden im Portal gleich den Werkvertrag unterschreiben lassen (Halora)
+
+Soll der Kunde nicht nur wünschen, sondern gleich bestellen, schaltest du im selben Abschnitt **Kunde kann den Werkvertrag gleich unterschreiben** ein. Das geht erst, wenn die Unterschrift im Portal für Halora eingeschaltet ist, und nur für Personen, die Werkverträge fürs Portal freigeben dürfen.
+
+1. Im Abschnitt **Auswahl im Portal** das Häkchen **Kunde kann den Werkvertrag gleich unterschreiben** setzen.
+2. **Zahlungsbedingung im Vertrag** wählen. Vorgeschlagen ist die übliche für diese Offerte. Bei **Eigene Anzahlung (CHF)** den Betrag eintragen. Eigene Raten gibt es hier nicht; solche Verträge erstellst du wie bisher im Bereich Verträge.
+3. Unter **Für uns unterschreibt** eine Person wählen. Es unterschreibt immer genau eine Person. Ihre Unterschrift muss in **Mein Konto** hinterlegt und dort fürs Kundenportal freigegeben sein, sonst steht der Grund da und **Auswahl freischalten** bleibt gesperrt.
+4. **Auswahl freischalten**. Der Kunde wählt im Portal, klickt **Werkvertrag erstellen und unterschreiben** und unterschreibt von Hand mit Code per SMS.
+5. Danach ist die Offerte angenommen, der Auftrag angelegt, und du bekommst eine Aufgabe mit Glocke. Den unterschriebenen Vertrag findest du in der Vertrags-Akte im Abschnitt **Kundenportal** unter **Unterschriebener Vertrag (PDF)**.
+
 ### Auswerten
 
 1. Reiter **Auswertung**: Zeitraum 30, 90 oder 365 Tage wählen.
@@ -103,6 +123,8 @@ Der Abschnitt **Kundenportal** in der Offert-Akte erscheint erst, wenn das Porta
 - Der Betrag der Offerte ist **exkl. MWST**. Werkvertrag und Vertragswert sind inkl.
 - Einkaufspreise, Marge und Kalkulation sieht nur, wer das Recht **Preise** hat.
 - Eine **Richtofferte** ist unverbindlich (Bandbreite, Annahmen). Sie geht erst nach der Checkliste und über **Per Mail senden** an den Kunden.
+- Im Portal wählen kann der Kunde nur optionale Komponenten aus der Eturnity-Offerte, und erst nach **Auswahl freischalten**. Mit einer neuen Fassung mit anderen Komponenten oder Preisen ist die Auswahl wieder aus, bis du sie neu freischaltest.
+- Mit **Kunde kann den Werkvertrag gleich unterschreiben** bestellt der Kunde verbindlich. Die Unterschrift von uns kommt erst in den Vertrag, wenn der Kunde unterschrieben hat. Eine Bemerkung des Kunden steht nie im Vertrag, sie kommt als Aufgabe zu dir.
 - Fürs Kundenportal freigegebene Fassungen lassen sich **nicht ändern**, nur zurückziehen (mit Grund). Der Kunde sieht immer nur die gültige Fassung.
 
 ## Häufige Fragen {#fragen}
@@ -117,6 +139,8 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 31.12.2026: **Kunde kann den Werkvertrag gleich unterschreiben** im Abschnitt **Auswahl im Portal** (Halora, noch aus): Aus der Auswahl des Kunden entsteht sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst die Zahlungsbedingung und wer für uns unterschreibt.
+- 31.12.2026: **Auswahl im Portal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): Der Kunde kann optionale Komponenten der Eturnity-Offerte selbst dazu wählen. Du kreuzt unter **Regeln ändern** an, was zusammengehört, und klickst **Auswahl freischalten**. Zwei Speicher (oder zwei Wechselrichter) kann der Kunde nie zusammen wählen, ausser du erlaubst es ausdrücklich. Sein Wunsch kommt als Aufgabe zu dir.
 - 30.12.2026: Abschnitt **Kundenportal** in der Offert-Akte (Halora, sobald das Portal eingeschaltet ist): **Fürs Portal freigeben**, **Ansehen**, **Zurückziehen**. Jede Freigabe ist eine feste Fassung.
 - 28.12.2026: Das PDF der Richtofferte sieht jetzt aus wie die Halora-Offerten aus Eturnity: Titel links, Logo rechts, Kosten als Tabelle mit Rahmen, schwarzer Tabellenkopf, Datum und Nummer unten. Dazu ein Foto oben, «Ihr Haus kann mehr» mit Bildern und ein klarer Aufruf «Termin vor Ort vereinbaren» mit Telefon.
 - 27.12.2026: In «Neue Offerten» hat jeder Eintrag ohne Offerte **Richtofferte schnell**: **Richtofferte erstellen** rechnet die Richtofferte mit echten Eturnity-Preisen und macht das PDF (Halora- oder Dimension-Stil, zwei Seiten). Oder das fertige Eturnity-PDF direkt ablegen.

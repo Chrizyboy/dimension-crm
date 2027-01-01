@@ -5,6 +5,7 @@ import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
 import { zeigeHilfe } from './hilfe.js'
+import { zeigeOfferte } from './offerte.js'
 import { zeigeStart } from './start.js'
 import { texte } from './texte.js'
 import { zeigeUnterlagen } from './unterlagen.js'
@@ -13,11 +14,14 @@ import { zeigeZugang } from './zugang.js'
 
 const REITER = [
   ['start', 'haus'],
+  // Nur solange es zu einer Offerte etwas zu wählen gibt.
+  ['offerte', 'regler'],
   ['unterlagen', 'ordner'],
   ['hilfe', 'hilfe'],
 ]
 const SEITEN = {
   start: zeigeStart,
+  offerte: zeigeOfferte,
   unterlagen: zeigeUnterlagen,
   vertrag: zeigeVertrag,
   hilfe: zeigeHilfe,
@@ -147,8 +151,9 @@ function zeichneReiter(seite) {
   const nav = el('reiter')
   nav.hidden = !zustand.sicht
   nav.setAttribute('aria-label', ctx.t.bereiche)
+  const zuWaehlen = (zustand.sicht?.wahl ?? []).length > 0
   nav.replaceChildren(
-    ...REITER.map(([name, bild]) =>
+    ...REITER.filter(([name]) => name !== 'offerte' || zuWaehlen).map(([name, bild]) =>
       h(
         'a',
         {

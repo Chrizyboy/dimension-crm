@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-30
+stand: 2026-12-31
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -70,6 +70,26 @@ La section **Portail client** du dossier d’offre n’apparaît que lorsque le 
 4. En cas de changement : **Valider une nouvelle version**. La version précédente est alors retirée automatiquement.
 5. Si le client ne doit plus voir l’offre : **Retirer** et indiquer le motif.
 
+### Laisser le client choisir des options dans le portail (Halora)
+
+Si l’offre Eturnity contient des **composants optionnels** (par exemple une batterie plus grande ou une borne de recharge), le client peut les ajouter lui-même dans le portail. Il voit tout de suite le nouveau prix. Son choix est un souhait, pas une commande.
+
+1. D’abord **Valider pour le portail** (ci-dessus).
+2. En dessous, la section **Choix dans le portail** liste les composants optionnels avec le prix client.
+3. Pour un composant, ouvrir **Modifier les règles** et cocher : **Le client ne peut le choisir que s’il choisit aussi l’un de ceux-ci**, par exemple le secours uniquement avec une batterie. **Le client ne peut jamais le choisir avec**, par exemple une borne et une gestion de charge d’un autre fabricant. Les coches sont des règles, rien n’est choisi pour autant. **Recommander au client** affiche la marque «Recommandé» dans le portail. Sous chaque composant, une phrase indique ce qui s’applique (**Règle : …**). Deux variantes du même type (deux batteries, deux onduleurs, deux types de modules, deux sous-constructions) s’excluent d’elles-mêmes, même si tu ne coches rien. Si exceptionnellement les deux doivent pouvoir être choisies, enlève la coche sous **jamais avec** ; la mention **Autorisé par toi** apparaît alors.
+4. **Activer le choix**. Ce n’est qu’alors que le client voit les éléments. Sans activation, il ne voit que le PDF.
+5. Si le client choisit quelque chose, tu reçois la tâche **Wunsch zur Offerte … (Kundenportal)** avec la cloche : elle indique ce qu’il souhaite et le nouveau prix. Réponds-lui dans le dossier client sous **Portail client** dans les messages, adapte l’offre dans Eturnity et valide-la comme **nouvelle version**.
+
+### Laisser le client signer tout de suite le contrat d’entreprise dans le portail (Halora)
+
+Si le client ne doit pas seulement souhaiter, mais commander tout de suite, active dans la même section **Le client peut signer tout de suite le contrat d’entreprise**. C’est possible seulement quand la signature dans le portail est activée pour Halora, et seulement pour les personnes autorisées à valider des contrats pour le portail.
+
+1. Dans la section **Choix dans le portail**, cocher **Le client peut signer tout de suite le contrat d’entreprise**.
+2. Choisir les **Conditions de paiement dans le contrat**. La condition habituelle pour cette offre est proposée. Pour **Eigene Anzahlung (CHF)**, saisir le montant. Les tranches libres n’existent pas ici ; ces contrats se créent comme avant dans le domaine Contrats.
+3. Sous **Signe pour nous**, choisir une personne. Une seule personne signe toujours. Sa signature doit être déposée sous **Mon compte** et y être autorisée pour le portail client, sinon la raison est indiquée et **Activer le choix** reste bloqué.
+4. **Activer le choix**. Le client choisit dans le portail, clique sur **Établir et signer le contrat** et signe à la main avec un code par SMS.
+5. Ensuite l’offre est acceptée, la commande est créée et tu reçois une tâche avec la cloche. Le contrat signé se trouve dans le dossier de contrat, section **Portail client**, sous **Contrat signé (PDF)**.
+
 ### Analyser
 
 1. Onglet **Analyse** : choisir la période 30, 90 ou 365 jours.
@@ -103,6 +123,8 @@ La section **Portail client** du dossier d’offre n’apparaît que lorsque le 
 - Le montant de l’offre est **hors TVA**. Contrat d’entreprise et valeur du contrat sont TTC.
 - Prix d’achat, marge et calcul seulement avec le droit **Prix**.
 - Une **offre indicative** est sans engagement (fourchette, hypothèses). Elle part au client seulement après la check-list et via **Envoyer par e-mail**.
+- Dans le portail, le client ne peut choisir que des composants optionnels de l’offre Eturnity, et seulement après **Activer le choix**. Avec une nouvelle version dont les composants ou les prix ont changé, le choix est de nouveau désactivé jusqu’à ce que tu le réactives.
+- Avec **Le client peut signer tout de suite le contrat d’entreprise**, le client commande de façon ferme. Notre signature n’entre dans le contrat qu’une fois que le client a signé. Une remarque du client ne figure jamais dans le contrat, elle t’arrive comme tâche.
 - Les versions validées pour le portail client ne peuvent **pas être modifiées**, seulement retirées (avec motif). Le client ne voit que la version valable.
 
 ## Questions fréquentes {#fragen}
@@ -117,6 +139,8 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 31.12.2026 : **Le client peut signer tout de suite le contrat d’entreprise** dans la section **Choix dans le portail** (Halora, encore désactivé) : le choix du client donne tout de suite le contrat d’entreprise, qu’il signe dans le portail. Tu choisis les conditions de paiement et qui signe pour nous.
+- 31.12.2026 : **Choix dans le portail** dans le dossier d’offre (Halora, dès que le portail est activé) : le client peut ajouter lui-même des composants optionnels de l’offre Eturnity. Tu coches sous **Modifier les règles** ce qui va ensemble et cliques sur **Activer le choix**. Le client ne peut jamais choisir deux batteries (ou deux onduleurs) ensemble, sauf si tu l’autorises expressément. Son souhait t’arrive comme tâche.
 - 30.12.2026 : Section **Portail client** dans le dossier d’offre (Halora, dès que le portail est activé) : **Valider pour le portail**, **Voir**, **Retirer**. Chaque validation est une version figée.
 - 28.12.2026 : Le PDF de l’offre indicative ressemble maintenant aux offres Halora d’Eturnity : titre à gauche, logo à droite, coûts en tableau encadré, en-tête de tableau noir, date et numéro en bas. En plus une photo en haut, « Votre maison peut faire plus » avec images et un appel clair « Fixer une visite sur place » avec téléphone.
 - 27.12.2026 : Dans « Nouvelles offres », chaque entrée sans offre a **Offre indicative rapide** : **Créer l'offre indicative** calcule l’offre avec les vrais prix Eturnity et crée le PDF (style Halora ou Dimension, deux pages). Ou déposer directement le PDF Eturnity terminé.

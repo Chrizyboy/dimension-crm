@@ -1,12 +1,15 @@
 // Lokaler Portal-Server zum Entwickeln und für die Browser-Tests: derselbe Code wie der Worker, nur von Node bedient.
-//   node portal/dev.mjs --attrappe      mit erfundenen Daten (ohne Supabase), http://localhost:8788
-//   PORTAL_EDGE_URL=… PORTAL_SCHLUESSEL=… node portal/dev.mjs      gegen die lokale Edge Function
+//   node --experimental-transform-types portal/dev.mjs --attrappe      mit erfundenen Daten (ohne Supabase), http://localhost:8788
+//   PORTAL_EDGE_URL=… PORTAL_SCHLUESSEL=… node --experimental-transform-types portal/dev.mjs      gegen die lokale Edge Function
 import { readFile } from 'node:fs/promises'
 import http from 'node:http'
 import { extname, join, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import worker from './server/worker.ts'
+import './haken.mjs'
+
+// Erst nach dem Haken laden: der Server benutzt für den Werkvertrag den Code des CRM (Importe «@/…»).
+const { default: worker } = await import('./server/worker.ts')
 
 const ORDNER = join(fileURLToPath(new URL('.', import.meta.url)), 'oeffentlich')
 const ARTEN = {
@@ -16,6 +19,7 @@ const ARTEN = {
   '.svg': 'image/svg+xml',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
+  '.ttf': 'font/ttf',
 }
 const PORT = Number(process.env.PORT ?? 8788)
 

@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
-import { Eye, Globe, Undo2 } from 'lucide-react'
+import { Eye, FileSignature, Globe, Undo2 } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
@@ -13,8 +13,10 @@ import {
   fassungFreigeben,
   fassungZurueckziehen,
   gueltigeFassung,
+  imPortalUnterschrieben,
   istAbgeschlossen,
   ladeFassungen,
+  unterschriebenPfad,
   type FassungArt,
   type PortalFassung,
 } from '@/services/portalFassungen'
@@ -58,6 +60,8 @@ export function PortalFassungen({
       await aktion()
       setOffen(null)
       await qc.invalidateQueries({ queryKey: schluessel })
+      // Eine neue Fassung kann die Auswahl im Portal ausschalten (geänderte Komponenten oder Preise).
+      await qc.invalidateQueries({ queryKey: ['portal', 'wahl'] })
     } catch (f) {
       const s = fachFehlerSchluessel(f)
       if (!s) meldeFehler(f, 'kundenportal')
@@ -73,6 +77,15 @@ export function PortalFassungen({
     } catch (fehler) {
       meldeFehler(fehler, 'kundenportal')
       melde('kritisch', zweisprachig('fachfehler.allgemein'))
+    }
+  }
+
+  /** Der Vertrag mit den Unterschriften im Unterschriftsfeld; ihn legt der Portal-Server nach der Unterschrift ab. */
+  async function unterschriebenAnsehen(f: PortalFassung) {
+    try {
+      window.open(await fassungAdresse(unterschriebenPfad(mandant, f.id)), '_blank', 'noopener')
+    } catch {
+      melde('info', zweisprachig('portalFassung.unterschriebenFehlt'))
     }
   }
 
@@ -107,6 +120,12 @@ export function PortalFassungen({
             <Button size="sm" variant="ghost" onClick={() => void ansehen(f)}>
               <Eye />
               {t('portalFassung.ansehen')}
+            </Button>
+          )}
+          {art === 'werkvertrag' && imPortalUnterschrieben(f) && (
+            <Button size="sm" variant="ghost" onClick={() => void unterschriebenAnsehen(f)}>
+              <FileSignature />
+              {t('portalFassung.unterschrieben')}
             </Button>
           )}
           {!f.zurueckgezogen_am && !istAbgeschlossen(f) && (

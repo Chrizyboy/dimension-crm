@@ -13,8 +13,32 @@ import {
   unterzeichner,
   unterzeichnerEntfernen,
   unterzeichnerSetzen,
+  ZEICHNUNG_FELD,
+  zeichnungWege,
   type PortalFassung,
 } from '@/services/portalFassungen'
+
+/** Die Unterschrift von Hand aus dem Portal, klein neben dem Namen. Ohne Zeichnung nichts. */
+function Unterschrift({ zeichnung, name }: { zeichnung: unknown; name: string }) {
+  const wege = zeichnungWege(zeichnung)
+  if (wege.length === 0) return null
+  return (
+    <svg
+      role="img"
+      aria-label={name}
+      viewBox={`0 0 ${ZEICHNUNG_FELD.breite} ${ZEICHNUNG_FELD.hoehe}`}
+      className="text-foreground h-10 w-24 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {wege.map((d, i) => (
+        <path key={i} d={d} strokeWidth={1.4} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  )
+}
 
 /**
  * Wer eine Fassung unterzeichnen muss oder unterzeichnet hat. Mit `kontaktId` (Werkvertrag) lässt sich bei der
@@ -61,6 +85,9 @@ export function Unterzeichner({
                   weg: t(`portalFassung.weg.${u.weg === 'papier' ? 'papier' : 'portal'}`),
                 })
               : t('portalFassung.unterschriftOffen', { name: u.name })}
+            {u.status === 'unterzeichnet' && (
+              <Unterschrift zeichnung={u.zeichnung} name={t('portalFassung.unterschriftVon', { name: u.name })} />
+            )}
             {aenderbar && u.status === 'offen' && alle.length > 1 && (
               <Button
                 size="sm"

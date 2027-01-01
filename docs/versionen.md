@@ -6,6 +6,15 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.58
+
+- Offerten (Halora, sobald das Kundenportal eingeschaltet ist): neuer Abschnitt **Auswahl im Portal** in der Offert-Akte. Der Kunde kann die optionalen Komponenten der Eturnity-Offerte im Portal selbst dazu wählen und sieht den neuen Preis. Du kreuzt an, was zusammengehört, und klickst **Auswahl freischalten**.
+- Wählt der Kunde etwas, bekommst du die Aufgabe **Wunsch zur Offerte … (Kundenportal)** mit Glocke. Bestellt ist damit nichts: verbindlich wird erst die angepasste Offerte.
+- Neu kann der Kunde gleich bestellen (Halora, noch aus): Mit **Kunde kann den Werkvertrag gleich unterschreiben** im selben Abschnitt entsteht aus seiner Auswahl sofort der Werkvertrag, den er im Portal unterschreibt. Du wählst dazu die Zahlungsbedingung und wer für uns unterschreibt. Danach ist der Auftrag angelegt und der unterschriebene Vertrag liegt in der Vertrags-Akte.
+- Mein Konto: Wer für Werkverträge aus dem Kundenportal unterschreibt, gibt seine hinterlegte Unterschrift dafür selbst mit einem Häkchen frei.
+- Werkverträge (Halora, Unterschrift im Kundenportal, noch aus): Der Kunde unterschreibt den Werkvertrag von Hand mit dem Finger oder der Maus und bestätigt mit einem Code per SMS. Die Unterschrift siehst du in der Vertrags-Akte neben dem Namen, der Kunde auf seinem Nachweis als PDF.
+- Zeiterfassung: In der Woche über Neujahr gilt ab dem 1. Januar das neue Jahr (Ferienkonto, Abwesenheiten). Vorher blieb die Ansicht bis zum ersten Montag im alten Jahr.
+
 ## 1.3.57
 
 - Preise: neuer Knopf **Artikel und Preise aus Eturnity**. Export der Eturnity-Bibliothek hineinziehen, Hersteller und Produktgruppen anhaken (vorgewählt ist, was Halora in der Regel anbietet), vergleichen und übernehmen.

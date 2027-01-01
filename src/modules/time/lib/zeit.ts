@@ -40,6 +40,16 @@ export function wochenStart(datum: string): string {
 }
 
 /**
+ * Das Jahr, das zur gezeigten Woche gehört (Ferienkonto, Liste der Abwesenheiten). Liegt heute in der Woche, zählt das
+ * Jahr von heute: In der Woche über Neujahr gilt so ab dem 1. Januar das neue Jahr, auch wenn der Montag noch im alten
+ * liegt. Für jede andere Woche zählt das Jahr ihres Montags.
+ */
+export function jahrDerWoche(montag: string, tagHeute: string = heute()): number {
+  const inDerWoche = tagHeute >= montag && tagHeute <= plusTage(montag, 6)
+  return Number((inDerWoche ? tagHeute : montag).slice(0, 4))
+}
+
+/**
  * Zeitpunkt für Schweizer Tag und Uhrzeit als ISO (mit richtiger Sommer-/Winterzeit). Zuerst als UTC angenommen,
  * dann um die Abweichung der Schweizer Uhr korrigiert.
  */
