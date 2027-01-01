@@ -1,5 +1,6 @@
 import { formatKundennummer } from '@/lib/kontakt'
 import type { Gruppe, Sprache, ZielFilter, Zielkontakt } from '../types'
+import { druckFirma } from '@/services/druckFirma'
 
 /** Leerer Filter: alle Gruppen, Abgemeldete ausgeblendet (V233). */
 export const LEERER_FILTER: ZielFilter = {
@@ -150,7 +151,7 @@ export function fuellen(
     PLZ: k.plz ?? '',
     Ort: k.ort ?? '',
     Kundennummer: formatKundennummer(k.kundennummer ?? null),
-    Absender: extra.absender ?? 'Dimension Solaire',
+    Absender: extra.absender ?? druckFirma().name,
     Abmeldelink: extra.abmeldelink ?? '',
   }
   return text.replace(/\{(\w+)\}/g, (ganz, name: string) => werte[name] ?? ganz)

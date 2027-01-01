@@ -22,6 +22,8 @@ import { KiWunschZeile } from '@/components/shared/ki/KiWunschZeile'
 import { KampagneWahl } from './KampagneWahl'
 import { abmeldeLink, ladeEmpfaenger, newsletterPapierkorb, senden, speichereNewsletter } from '../services/marketing'
 import { GRUPPEN, type Gruppe, type Newsletter, type NewsletterSegment, type Sprache } from '../types'
+import { druckFirma } from '@/services/druckFirma'
+import { useMandat } from '@/stores/mandat'
 
 const ALLE = '_alle'
 
@@ -37,6 +39,8 @@ export function NewsletterEditor({
   onSchliessen: () => void
 }) {
   const { t } = useTranslation()
+  // Chris 31.12.2026: Halora hat nur Muri, darum im Mandat Halora kein Bulle.
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const ich = useAnmeldung((z) => z.ich)
   const vorlagen = useVorlagen()
   const { laeuft, aus } = useAktion()
@@ -66,7 +70,7 @@ export function NewsletterEditor({
     sprachen.filter((s) => !empf.data || neu.some((e) => e.sprache === s)),
     vorlagen.data?.newsletter_max_woerter ?? 450,
   )
-  const unterschrift = ich?.name ?? 'Dimension Solaire'
+  const unterschrift = ich?.name ?? druckFirma().name
 
   async function speichern() {
     const r = await aus(() =>
@@ -258,7 +262,12 @@ export function NewsletterEditor({
                   }}
                   optionen={[
                     { wert: ALLE, text: t(`marketing.filter.${k}Alle`) },
-                    ...(k === 'sprache' ? ['de', 'fr'] : ['muri', 'bulle']).map((w) => ({
+                    ...(k === 'sprache'
+                      ? ['de', 'fr']
+                      : halora && segment.standort !== 'bulle'
+                        ? ['muri']
+                        : ['muri', 'bulle']
+                    ).map((w) => ({
                       wert: w,
                       text: t(`marketing.${k}.${w}`),
                     })),

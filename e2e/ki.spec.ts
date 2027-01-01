@@ -170,7 +170,7 @@ test('KI-Seite: Briefing, Reiter ohne Verstösse', async ({ page }) => {
     'Aufträge',
     'Dokument lesen',
     'Verlauf',
-    'In Dimension Work',
+    'In Halora Work',
     'Kosten',
     'Mein Schreibstil',
     'Einstellungen',

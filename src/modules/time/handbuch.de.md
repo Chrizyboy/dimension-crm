@@ -21,7 +21,7 @@ Hier stempelt jede Person Kommen, Pausen und Gehen, sieht Soll, Saldo und Ferien
 1. Reiter **Meine Zeit** öffnen.
 2. In der **Stempeluhr** (auch oben neben der Glocke) wählen, wofür (Standard **Büro**), und **Kommen** klicken.
 3. Für die Pause **Pause** klicken, danach **Weiter arbeiten**. Oben steht während der Pause «Pause 0:12» in Orange.
-4. Am Abend **Gehen** klicken. Die Pausen rechnet Dimension Work selbst, sie stehen mit Uhrzeit in der Liste.
+4. Am Abend **Gehen** klicken. Die Pausen rechnet Halora Work selbst, sie stehen mit Uhrzeit in der Liste.
 5. Montage stempelt Baustelle und Service wie bisher in «Baustelle & Rapporte»; die Zeit erscheint auch hier.
 
 ### Vergessene Zeit nachtragen

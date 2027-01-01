@@ -18,6 +18,7 @@ import { KiWunschZeile } from '@/components/shared/ki/KiWunschZeile'
 import { abmeldeLink, senden, speichereVorlagen, vermerken } from '../services/marketing'
 import { KampagneWahl } from './KampagneWahl'
 import type { MarketingVorlagen, Sprache, Textvorlage, ZielFilter, Zielkontakt } from '../types'
+import { druckFirma } from '@/services/druckFirma'
 
 /**
  * Serienbrief (PDF) oder Serien-E-Mail an die Auswahl (V233). Nur wer Post- bzw. Mail-Adresse hat und nicht
@@ -64,7 +65,7 @@ export function SerienDialog({
   const entwurf = art === 'mail' && nachruest ? vorlagen.nachruest?.[nachruest] : undefined
   const [texte, setTexte] = useState<Record<Sprache, Textvorlage>>(texteStart ?? entwurf ?? vorlagen[art])
   const [absender, setAbsender] = useState(vorlagen.absender)
-  const unterschrift = ich?.name ?? 'Dimension Solaire'
+  const unterschrift = ich?.name ?? druckFirma().name
 
   const mailText = (k: Zielkontakt) => {
     const link = abmeldeLink(k.abmelde_schluessel)

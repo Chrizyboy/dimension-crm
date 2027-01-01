@@ -75,7 +75,7 @@ La section **Portail client** n’apparaît que lorsque le portail est activé p
 
 ### Créer un nouveau client
 
-1. **Nouveau client**. Si le nom ou l’adresse existe déjà, Dimension Work indique un **doublon possible** : mieux vaut ouvrir l’existant.
+1. **Nouveau client**. Si le nom ou l’adresse existe déjà, Halora Work indique un **doublon possible** : mieux vaut ouvrir l’existant.
 2. Le plus souvent, un client naît tout seul d’un lead.
 
 ## Automatique {#automatisch}
@@ -116,7 +116,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 - 30.12.2026 : **Ce que voit le client** montre **Vos projets** avec l’étape, la date de réponse et le responsable.
 - 30.12.2026 : Section **Portail client** dans la fiche client (Halora, dès que le portail est activé) : **Inviter au portail**, **Ce que voit le client**, **Bloquer l’accès** et **Journal**. L’invitation passe par la corbeille d’envoi.
 - 29.12.2026 : Dans la chronologie, **E-mail envoyé** n’apparaît que si l’e-mail est vraiment parti. Ce qui attend dans la corbeille d’envoi s’appelle **E-mail en attente de validation** ou **E-mail validé, pas encore envoyé** ; ce qui a été rejeté n’apparaît pas.
-- 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
+- 16.12.2026 : Dans la fiche client, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Halora Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 15.12.2026 : Deux mandats. En haut, le bouton de mandat passe de **Dimension Solaire** à **Halora Energie** ; chacun ne montre que ses clients. Nouveau dans la fiche client : **Déplacer vers Halora Energie**.
 - 02.12.2026 : Sous **Affaires**, les contrats d'entreprise apparaissent aussi ; le total des commandes compte le contrat signé si le projet n'a pas de valeur.
 - 19.11.2026: Onglet **Documents** : un clic sur un fichier l’affiche directement dans l’app (images avec agrandissement et **Copier l'image**, PDF intégré, ← → pour le suivant). Le bouton ✉ envoie un fichier par e-mail au client, **Les … en ZIP** les télécharge tous d’un coup. **Charger les e-mails d'Outlook** récupère maintenant tout l’historique des e-mails avec ce client, pas seulement les derniers jours.

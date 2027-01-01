@@ -75,7 +75,7 @@ Der Abschnitt **Kundenportal** erscheint erst, wenn das Portal für Halora einge
 
 ### Neuen Kunden anlegen
 
-1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt Dimension Work **Mögliche Dublette**: lieber den bestehenden öffnen.
+1. **Neuer Kunde**. Gibt es den Namen oder die Adresse schon, zeigt Halora Work **Mögliche Dublette**: lieber den bestehenden öffnen.
 2. Meist entsteht ein Kunde aber von selbst aus einem Lead.
 
 ## Läuft automatisch {#automatisch}

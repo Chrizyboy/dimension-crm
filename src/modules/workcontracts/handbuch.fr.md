@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-31
+stand: 2027-01-01
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -24,11 +24,11 @@ L’offre acceptée devient la commande : projet, plan de paiement et contrat d�
    - **Positions de l’offre** : reprises 1:1 de l’offre. Pour les options, cocher ce que le client a commandé ; les autres figurent dans le document comme « non commandées ».
    - **Date de montage**, **Objectifs du client / fonctionnalités convenues** (d’un clic ou texte libre) et **Remarques du client**.
    - **Convenu en plus** : monitoring, contrat d’entretien, divers.
-4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Dimension Work arrondit les tranches au franc.
+4. **Créer**. Projet, plan de paiement et PDF du contrat sont créés en une étape. Halora Work arrondit les tranches au franc.
 
 ### Envoyer contrat et facture d’acompte
 
-1. Ouvrir le contrat. Dimension Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
+1. Ouvrir le contrat. Halora Work crée la **Facture d’acompte** à l’envoi (droit Finances) ; si elle existe déjà, elle est jointe.
 2. **Envoyer au client** et cocher les points sous **À vérifier avant l’envoi** (positions = offre signée, objectifs du client, date de montage, langue). Ensuite seulement **Préparer l’e-mail** : contrat et facture avec section de paiement QR sont dans la [Boîte d’envoi](kapitel:outbox) pour approbation.
 3. Après l’envoi, le contrat est **Envoyé**.
 
@@ -105,6 +105,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Dans le mandat Halora, les e-mails du contrat d'entreprise et de la confirmation de commande sont au nom de **Halora Energie AG**.
 - 31.12.2026 : Portail client (Halora, encore désactivé) : le contrat d’entreprise peut naître dans le portail à partir du choix du client et y est signé directement. Dans le dossier de contrat, **Contrat signé (PDF)** ouvre le contrat avec les signatures. La personne qui signe pour nous autorise sa signature pour cela sous **Mon compte**.
 - 31.12.2026 : Signature dans le portail client (Halora, encore désactivée) : le client signe désormais le contrat d’entreprise à la main, avec le doigt ou la souris, et confirme avec le code reçu par SMS. La signature figure dans le dossier du contrat à côté du nom et sur la preuve en PDF.
 - 30.12.2026 : CG dans le mandat Halora : le chiffre 12.3 indique désormais **5 ans de garantie pour les défauts dès la réception** et renvoie au chiffre 15. Rien ne change pour Dimension Solaire.

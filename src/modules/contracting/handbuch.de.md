@@ -1,11 +1,11 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: geschaeftsleitung, verkauf
 ---
 
 # Grossprojekte
 
-Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann: grosse Dächer, Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen. Jeder Treffer bekommt 0 bis 100 Punkte und eine Schätzung von Grösse, Investition und Contracting-Preis. Pro Woche kommen die besten zehn in die Liste. Alles bleibt in Dimension Work, keine Mail.
+Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohnen kann: grosse Dächer, Gewerbe, Industrie, Gemeinden, Überbauungen, alte Öl- und Gasheizungen. Jeder Treffer bekommt 0 bis 100 Punkte und eine Schätzung von Grösse, Investition und Contracting-Preis. Pro Woche kommen die besten zehn in die Liste. Alles bleibt in Halora Work, keine Mail.
 
 ## Wer arbeitet hier {#wer}
 
@@ -76,10 +76,10 @@ Findet Gebäude und Bauvorhaben, bei denen sich PV- oder Wärme-Contracting lohn
 - Treffer kommen erst in einen Vorrat; pro Woche gehen nur die besten in die Liste.
 - Eigentümer, Ansprechperson und Schritte recherchiert die KI im Hintergrund.
 - Starke Treffer meldet die Glocke einmal, die Karte auf Mein Tag zeigt die besten.
-- Im Mandat Halora führt jedes bewilligte Projekt einen nächsten Schritt mit Datum: Beim Bewilligen und bei jedem Wechsel der Stufe schlägt Dimension Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person, und das Projekt steht auf Mein Tag unter **Heute fällig**.
+- Im Mandat Halora führt jedes bewilligte Projekt einen nächsten Schritt mit Datum: Beim Bewilligen und bei jedem Wechsel der Stufe schlägt Halora Work ihn vor (zum Beispiel «Besichtigung vereinbaren» in sieben Tagen), du kannst Text und Datum ändern. Ist er überfällig oder fehlt er, läutet die Glocke bei der verantwortlichen Person, und das Projekt steht auf Mein Tag unter **Heute fällig**.
 - Schreibt dieselbe Firma über die Website, hängt die Anfrage am bestehenden Grossprojekt: kein zweiter Lead, die Glocke läutet, der nächste Schritt heisst «Anfrage über die Website beantworten».
 - Fragt ein Betrieb auf halora.ch über «Kauf prüfen» oder «Contracting prüfen» an, entsteht zum Lead ein Grossprojekt mit Stand «zu prüfen». Titel ist der Firmenname, Dachfläche und Stromverbrauch kommen aus dem Rechner, bei der Quelle steht das Anliegen. Die Glocke läutet bei den Personen, die bewilligen. Beim Bewilligen wird der Lead der Anfrage übernommen.
-- Nach dem Senden des Dossiers setzt Dimension Work «Antwort erwartet bis» und erinnert ans Nachfragen bei Youdera. Bei **Vertrag** oder **Verloren** schliessen sich offene Aufgaben des Projekts.
+- Nach dem Senden des Dossiers setzt Halora Work «Antwort erwartet bis» und erinnert ans Nachfragen bei Youdera. Bei **Vertrag** oder **Verloren** schliessen sich offene Aufgaben des Projekts.
 
 ## Häufige Fragen {#fragen}
 
@@ -105,6 +105,7 @@ Youdera finanziert und besitzt die Anlage, wir bauen und warten sie. Der Rechner
 
 ## Neu {#neu}
 
+- 01.01.2027: Dossier-Mail, Potenzialanalyse und Dossier tragen im Mandat Halora Name und Logo der **Halora Energie AG**.
 - 29.12.2026: Anfragen von halora.ch über «Kauf prüfen» und «Contracting prüfen» erscheinen im Mandat Halora von selbst als Grossprojekt «zu prüfen».
 - 29.12.2026: Im Mandat Halora ist ein Grossprojekt ein Vorgang von der Bewilligung bis zum Vertrag: nächster Schritt mit Datum als Pflicht, **Heute fällig** auf Mein Tag, Website-Anfragen derselben Firma am bestehenden Projekt, Erinnerung an Youdera, Dossier nur mit Einverständnis des Kunden. Die Leistung nennt, woher die Zahl kommt («auf den Verbrauch ausgelegt»). Im Mandat Dimension bleibt alles wie bisher.
 - 27.11.2026: Grossprojekte haben keinen eigenen Eintrag mehr: **Ausschreibungen** öffnen, oben **Grossprojekte** wählen.
