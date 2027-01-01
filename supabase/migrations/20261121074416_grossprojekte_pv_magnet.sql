@@ -13,7 +13,8 @@
 --
 -- Neu:
 --  1. Punkte nur für PV: Grösse in kWp, Eigenverbrauch, wer selbst entscheidet, Anlass (warum jetzt), Nähe.
---     Unter `magnet.min_kwp` (150 kWp) kein Grossprojekt. Öffentliche Bauherren laufen über «Ausschreibungen».
+--     Unter `magnet.min_kwp` (75 kWp, Chris 1.1.2027) oder unter `magnet.min_verbrauch_kwh` (viel Verbrauch ist Pflicht)
+--     kein Grossprojekt. Öffentliche Bauherren laufen über «Ausschreibungen».
 --  2. Baumeldungen nur noch mit grossem Gebäude und nicht öffentlich; reine Heizungs-Meldungen nicht mehr.
 --  3. «Übernehmen» (früher «Bewilligen») legt keinen Lead an. Lead und Kunde entstehen erst mit dem Knopf
 --     «An Verkauf übergeben» (`grossprojekt_an_verkauf`), also bewusst.
@@ -42,7 +43,7 @@ declare
   d jsonb := '[]';
   n numeric;
   kwp numeric;
-  min_kwp numeric := coalesce((m ->> 'min_kwp')::numeric, 150);
+  min_kwp numeric := coalesce((m ->> 'min_kwp')::numeric, 75);
   voll_kwp numeric := coalesce((m ->> 'voll_kwp')::numeric, 750);
   max_groesse numeric := coalesce((m ->> 'groesse_max')::numeric, 35);
   fahrzeit_max int;
@@ -155,6 +156,14 @@ begin
     n := coalesce((g.eignung ->> 'punkte')::int, 0);
     g.punkte_details := g.punkte_details || jsonb_build_object('was', 'youdera', 'punkte', n, 'wert', g.eignung ->> 'ampel');
     g.punkte := least(100, greatest(0, g.punkte + n));
+  end if;
+  -- Chris 1.1.2027: «PV-Dächer ab 75 kWp, die aber auch viel Verbrauch haben». Viel Strom im Haus ist Pflicht, nicht
+  -- nur ein Pluspunkt. Der Verbrauch kommt aus der Rechnung (Website-Rechner) oder ist geschätzt; das steht am Fund.
+  if g.ausschluss is null and g.art = 'pv' and g.eignung ? 'verbrauch_kwh'
+     and (g.eignung ->> 'verbrauch_kwh')::numeric < coalesce((intern.gp_cfg() #>> '{magnet,min_verbrauch_kwh}')::numeric, 100000)
+     and coalesce(g.quelle, '') not in ('hand', 'website') and g.stand is distinct from 'bewilligt' then
+    g.ausschluss := 'wenig_verbrauch';
+    g.punkte := 0;
   end if;
   return g;
 end
@@ -938,7 +947,8 @@ update public.einstellungen
    set wert = jsonb_set(jsonb_set(jsonb_set(wert || $json${
      "magnet": {
        "aktiv": true,
-       "min_kwp": 150,
+       "min_kwp": 75,
+       "min_verbrauch_kwh": 100000,
        "voll_kwp": 750,
        "groesse_max": 35,
        "eigenverbrauch": {"kuehlung": 25, "industrie": 25, "gewerbe": 20, "spital": 18, "landwirtschaft": 15, "heim": 12,
@@ -958,7 +968,7 @@ update public.einstellungen
      "mandat_je_standort": {"muri": "halora", "bulle": "dimension"},
      "melden_ab": 55
    }$json$::jsonb,
-   '{suche,min_dach_m2}', '850'), '{suche,ab_punkte}', '45'), '{suche,min_grundflaeche_m2}', '800')
+   '{suche,min_dach_m2}', '450'), '{suche,ab_punkte}', '45'), '{suche,min_grundflaeche_m2}', '500')
  where schluessel = 'grossprojekte';
 
 -- Dachsuche nach Gebäuden, die Firmen gehören und viel Strom brauchen: Industrie, Lager, Handel, Landwirtschaft, Büro,

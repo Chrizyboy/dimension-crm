@@ -97,6 +97,15 @@ function AuswahlKarte({
             g.eignung.ersparnis_chf
               ? t('grossprojekte.eignung.kunde_spart', { chf: zahl(g.eignung.ersparnis_chf) })
               : null,
+            // Viel Verbrauch ist Pflicht: immer zeigen, ob er gemessen (Rechnung) oder nur geschätzt ist.
+            g.eignung.verbrauch_kwh
+              ? t(
+                  g.eignung.verbrauch_quelle === 'rechnung'
+                    ? 'grossprojekte.auswahl.verbrauchRechnung'
+                    : 'grossprojekte.auswahl.verbrauchGeschaetzt',
+                  { kwh: zahl(g.eignung.verbrauch_kwh) },
+                )
+              : null,
             t(`grossprojekte.quelle.${g.quelle}`, { defaultValue: g.quelle }),
           ]
             .filter(Boolean)

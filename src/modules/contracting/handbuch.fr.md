@@ -5,7 +5,7 @@ rollen: geschaeftsleitung, verkauf
 
 # Grands projets
 
-Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entreprises qui décident elles-mêmes et consomment beaucoup de courant le jour (entrepôt frigorifique, industrie, artisanat, commerce, agriculture). Communes et cantons passent par **Appels d’offres**, un chauffage seul ne compte pas. Chaque résultat reçoit 0 à 100 points, le mandat possible en CHF et les raisons en mots. Chaque semaine, les dix meilleurs entrent dans la liste. Les grands projets sont séparés des affaires courantes : pas de lead, pas de client, pas de carte sur Ma journée des autres, jusqu’à ce que quelqu’un clique sur **Transmettre à la vente**.
+Un aimant pour les grands mandats PV : trouve des toits dès 75 kWc d’entreprises qui décident elles-mêmes et consomment beaucoup de courant le jour (une forte consommation est obligatoire) (entrepôt frigorifique, industrie, artisanat, commerce, agriculture). Communes et cantons passent par **Appels d’offres**, un chauffage seul ne compte pas. Chaque résultat reçoit 0 à 100 points, le mandat possible en CHF et les raisons en mots. Chaque semaine, les dix meilleurs entrent dans la liste. Les grands projets sont séparés des affaires courantes : pas de lead, pas de client, pas de carte sur Ma journée des autres, jusqu’à ce que quelqu’un clique sur **Transmettre à la vente**.
 
 ## Qui travaille ici {#wer}
 
@@ -73,7 +73,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ## Automatique {#automatisch}
 
-- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche d’industrie, d’entrepôts, de commerces, d’agriculture, de bureaux, d’hôpitaux et d’EMS avec au moins 850 m² de toit adapté. Les résultats autour de Muri vont dans le mandat Halora, autour de Bulle chez Dimension.
+- Chaque heure, la recherche de toits parcourt des zones autour de Muri et Bulle à la recherche d’industrie, d’entrepôts, de commerces, d’agriculture, de bureaux, d’hôpitaux et d’EMS avec au moins 450 m² de toit adapté (env. 75 kWc). Les résultats autour de Muri vont dans le mandat Halora, autour de Bulle chez Dimension.
 - De la feuille officielle ne viennent que les grands projets de construction qu’aucune commune ni aucun canton ne met au concours.
 - Chaque toit est comparé au registre fédéral des installations PV : là où une grande installation existe déjà, rien n’entre dans la liste.
 - Les résultats vont d’abord dans une réserve ; chaque semaine, seuls les meilleurs entrent dans la liste.
@@ -90,7 +90,7 @@ Un aimant pour les grands mandats PV : trouve des toits dès 150 kWc d’entrepr
 
 ### D’où viennent les points ?
 
-Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. La taille compte tout le toit adapté. En dessous de 150 kWc, communes, cantons et chauffages seuls n’entrent pas dans la liste ; ce que tu saisis à la main ou ce qui vient du site n’est exclu que comme maison individuelle ou bâtiment protégé, sinon il reçoit seulement moins de points. Les poids figurent sous **Hypothèses**.
+Seulement du PV : taille en kWc (jusqu’à 35), autoconsommation (jusqu’à 25), qui décide (jusqu’à 20), pourquoi maintenant (jusqu’à 10) et proximité (jusqu’à 10), plus le feu Youdera. La taille compte tout le toit adapté. En dessous de 75 kWc, trop peu de consommation (moins de 100'000 kWh par an ; la carte indique si la consommation vient de la facture ou est estimée), communes, cantons et chauffages seuls n’entrent pas dans la liste ; ce que tu saisis à la main ou ce qui vient du site n’est exclu que comme maison individuelle ou bâtiment protégé, sinon il reçoit seulement moins de points. Les poids figurent sous **Hypothèses**.
 
 ### Pourquoi un grand projet n’est-il pas dans les leads ?
 
@@ -114,7 +114,8 @@ Youdera finance et possède l’installation, nous la construisons et l’entret
 
 ## Nouveautés {#neu}
 
-- 01.01.2027: Les grands projets sont un aimant pour les grands mandats PV : points seulement pour le PV (taille dès 150 kWc, autoconsommation, qui décide, pourquoi maintenant, proximité), communes et chauffages seuls sont écartés. **Reprendre** ne crée plus de lead, seulement **Transmettre à la vente**. Onglets **Cette semaine**, **En cours**, **Plus tard** ; cartes avec mandat en CHF et raisons en mots ; cloche groupée ; Ma journée seulement si tu as quelque chose à faire.
+- 01.01.2027: Désormais dès 75 kWc au lieu de 150, mais une forte consommation est obligatoire (moins de 100'000 kWh par an : pas de résultat). La carte indique si la consommation vient de la facture ou est estimée.
+- 01.01.2027: Les grands projets sont un aimant pour les grands mandats PV : points seulement pour le PV (taille dès 75 kWc avec forte consommation, autoconsommation, qui décide, pourquoi maintenant, proximité), communes et chauffages seuls sont écartés. **Reprendre** ne crée plus de lead, seulement **Transmettre à la vente**. Onglets **Cette semaine**, **En cours**, **Plus tard** ; cartes avec mandat en CHF et raisons en mots ; cloche groupée ; Ma journée seulement si tu as quelque chose à faire.
 
 - 29.12.2026: Les demandes de halora.ch par « Kauf prüfen » et « Contracting prüfen » apparaissent d’elles-mêmes comme grand projet « à examiner » dans le mandat Halora.
 - 29.12.2026: Dans le mandat Halora, un grand projet est un seul dossier de l’approbation au contrat : prochaine étape avec date obligatoire, **À faire aujourd’hui** sur Ma journée, demandes du site web de la même entreprise rattachées au projet existant, rappel pour Youdera, dossier seulement avec l’accord du client. La puissance indique d’où vient le chiffre (« dimensionné sur la consommation »). Dans le mandat Dimension, rien ne change.

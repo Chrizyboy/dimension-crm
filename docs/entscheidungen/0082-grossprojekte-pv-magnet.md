@@ -24,15 +24,15 @@ Was der Code bis dahin tat:
 
 ## Entscheid
 
-1. **Nur PV zählt, nur Grosses.** Punkte 0–100 aus Grösse in kWp (bis 35, ab `magnet.min_kwp` = 150 kWp 40 %, volle
+1. **Nur PV zählt, nur Grosses.** Punkte 0–100 aus Grösse in kWp (bis 35, ab `magnet.min_kwp` = 75 kWp 40 %, volle
    Punkte ab 750 kWp), Eigenverbrauch der Nutzung (bis 25: Kühlhaus und Industrie vorne), wer entscheidet (bis 20:
    Firma auf eigenem Dach vorne), Anlass «warum jetzt» (bis 10: Neubau/Umbau gemeldet, Heizungsersatz, fossile
    Heizung) und Nähe (bis 10); dazu wie bisher die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach (eine
    Firma kann kaufen und einspeisen); die Youdera-Anlage auf den Verbrauch zeigt die Akte separat. Von Hand Erfasstes,
-   Website-Anfragen und Übernommenes fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur die Punkte. Unter 150 kWp, Gemeinde und Kanton (`magnet.oeffentlich`,
+   Website-Anfragen und Übernommenes fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur die Punkte. Unter 75 kWp (Chris 1.1.2027, vorher 150), mit Verbrauch unter `magnet.min_verbrauch_kwh` = 100'000 kWh/Jahr (Ausschluss `wenig_verbrauch`: viel Verbrauch ist Pflicht, Quelle Rechnung oder Schätzung steht am Fund), Gemeinde und Kanton (`magnet.oeffentlich`,
    laufen über «Ausschreibungen») und reine Heizungen ohne Dach sind ausgeschlossen. Die Schätzung (kWp, Ertrag,
    Investition) bleibt die alte Rechnung (`intern.gp_bewerten_alt`). Ohne `magnet.aktiv` gilt die alte Bewertung.
-2. **Quellen schärfer.** Dachsuche ab 850 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
+2. **Quellen schärfer.** Dachsuche ab 450 m² geeignetem Dach, nur Gebäudeklassen von Firmen (Industrie, Lager, Handel,
    Landwirtschaft, Büro, Spital, Heim; keine Schulen und Sporthallen). Baumeldungen nur mit grossem Gebäude, nicht
    öffentlich und nicht als reine Heizungs-Meldung. Der Vorrat wird beim Einspielen neu bewertet.
 3. **Getrennt vom Tagesgeschäft.** «Übernehmen» (früher «Bewilligen») legt keinen Lead an, in keinem Mandat. Kunde

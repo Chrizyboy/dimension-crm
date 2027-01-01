@@ -16,7 +16,7 @@ function liste(werte: Record<string, number> | undefined, text: (k: string) => s
  */
 export function magnetTexte(r: GrossprojektRegeln | undefined, t: TFunction): string[] {
   const m = r?.magnet ?? {}
-  const min = m.min_kwp ?? 150
+  const min = m.min_kwp ?? 75
   const gross = m.groesse_max ?? 35
   const naehe = (m.naehe ?? [])
     .map((s) => t('grossprojekte.annahmen.teil.naeheStufe', { bis: s.bis, punkte: s.punkte }))
@@ -40,6 +40,7 @@ export function magnetTexte(r: GrossprojektRegeln | undefined, t: TFunction): st
       weit: m.weit_ab_kwp ?? 500,
       max: m.fahrzeit_max_weit ?? 90,
     }),
+    t('grossprojekte.annahmen.teil.verbrauch', { kwh: (m.min_verbrauch_kwh ?? 100000).toLocaleString('de-CH') }),
     t('grossprojekte.annahmen.teil.aus'),
     t('grossprojekte.annahmen.teil.youdera'),
   ]

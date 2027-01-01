@@ -1,6 +1,6 @@
 # Modul: Grossprojekte (Contracting-Monitor)
 
-**Zweck:** Magnet für grosse PV-Aufträge (Entscheid 0082): findet Dächer ab 150 kWp von Firmen, die selbst
+**Zweck:** Magnet für grosse PV-Aufträge (Entscheid 0082): findet Dächer ab 75 kWp mit viel Verbrauch von Firmen, die selbst
 entscheiden und viel Strom brauchen, bewertet sie mit 0 bis 100 Punkten (nur PV), schätzt Grösse, Investition und
 Contracting-Preis und führt sie bis zum Vertrag, getrennt vom Tagesgeschäft. Alles bleibt im CRM, keine Mail.
 

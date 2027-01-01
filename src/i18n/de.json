@@ -11363,13 +11363,15 @@
       "pv_vorhanden": "Schon PV",
       "kein_weg": "Kein Weg",
       "oeffentlich": "Öffentlich",
-      "nur_waerme": "Nur Wärme"
+      "nur_waerme": "Nur Wärme",
+      "wenig_verbrauch": "Wenig Verbrauch"
     },
     "ausschlussText": {
       "geschuetzt": "Geschütztes Gebäude: Solaranlage und Heizungsersatz sind schwierig. Darum 0 Punkte.",
       "efh": "Einfamilienhaus: für Contracting zu klein. Darum 0 Punkte.",
       "fahrzeit": "Zu weit von Muri und Bulle entfernt für diese Grösse (sehr grosse Anlagen dürfen weiter weg sein). Darum 0 Punkte.",
-      "zu_klein": "Unter 150 kWp (rund 850 m² geeignetes Dach): kein Grossauftrag. Darum 0 Punkte.",
+      "zu_klein": "Unter 75 kWp (rund 450 m² geeignetes Dach): kein Grossauftrag. Darum 0 Punkte.",
+      "wenig_verbrauch": "Zu wenig Stromverbrauch im Gebäude: Der Strom vom Dach würde kaum selbst gebraucht. Darum 0 Punkte.",
       "pv_vorhanden": "Auf dem Dach steht schon eine grosse PV-Anlage (Bundesregister). Darum 0 Punkte.",
       "kein_weg": "Weder Strom-Contracting, ZEV noch Dachmiete möglich (zu wenig Verbrauch oder vermietet, Dach zu klein). Darum 0 Punkte.",
       "oeffentlich": "Gemeinde oder Kanton vergeben über eine Ausschreibung: Das läuft im Bereich «Ausschreibungen». Darum 0 Punkte.",
@@ -11553,7 +11555,8 @@
         "anlass": "Warum jetzt: {{liste}}",
         "naehe": "Nähe: {{liste}}; über 60 Min. nur ab {{weit}} kWp (bis {{max}} Min.)",
         "aus": "Nicht aufgenommen: Gemeinde und Kanton (laufen über Ausschreibungen), geschützt, Einfamilienhaus, Dach schon mit PV, nur Heizung. Von Hand Erfasstes und Website-Anfragen fallen nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommen sie nur weniger Punkte.",
-        "naeheStufe": "bis {{bis}} Min. {{punkte}}"
+        "naeheStufe": "bis {{bis}} Min. {{punkte}}",
+        "verbrauch": "Viel Verbrauch ist Pflicht: unter {{kwh}} kWh Strom im Jahr kein Grossprojekt. Der Verbrauch kommt aus der Rechnung (Website-Rechner) oder ist aus Fläche und Nutzung geschätzt; das steht am Fund."
       },
       "staffel": "Preis pro kWp",
       "staffelBis": "bis {{bis}} kWp: CHF {{chf}}",
@@ -11625,7 +11628,7 @@
     },
     "gebiet": {
       "titel": "Suchgebiet und Grössen",
-      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 850 m² geeigneter Fläche, und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
+      "text": "Standard sind alle Regionen der Website. Ein Gebiet ist eine PLZ als Mitte mit Radius. In den Vorrat kommt nur ein Dach ab 450 m² geeigneter Fläche (rund 75 kWp), und die Punkte (Grösse, Eigenverbrauch, wer entscheidet) bestimmen, welche pro Woche in die Liste kommen. Funde um Muri gehören ins Mandat Halora.",
       "pro_woche": "Neue pro Woche",
       "ab_punkte": "In den Vorrat ab Punkten",
       "min_dach_m2": "Dach mindestens (m²)",
@@ -11702,7 +11705,9 @@
       "inArbeit": "In Arbeit",
       "inArbeitSumme": "{{n}} Projekte · {{kwp}} kWp",
       "kwpDach": "{{kwp}} kWp Dach",
-      "kwpAnlage": "{{kwp}} kWp Anlage · Dach {{dach}} kWp"
+      "kwpAnlage": "{{kwp}} kWp Anlage · Dach {{dach}} kWp",
+      "verbrauchGeschaetzt": "Verbrauch ca. {{kwh}} kWh/Jahr (geschätzt)",
+      "verbrauchRechnung": "Verbrauch {{kwh}} kWh/Jahr (laut Rechnung)"
     },
     "projekt": {
       "verlorenTitel": "Grossprojekt verloren",

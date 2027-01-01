@@ -5,7 +5,7 @@ rollen: geschaeftsleitung, verkauf
 
 # Grossprojekte
 
-Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die selbst entscheiden und tagsüber viel Strom brauchen (Kühlhaus, Industrie, Gewerbe, Handel, Landwirtschaft). Gemeinden und Kantone laufen über **Ausschreibungen**, Heizungen allein zählen nicht. Jeder Treffer bekommt 0 bis 100 Punkte, den möglichen Auftrag in CHF und die Gründe in Worten. Pro Woche kommen die besten zehn in die Liste. Grossprojekte sind vom Tagesgeschäft getrennt: kein Lead, kein Kunde, keine Karte auf Mein Tag der anderen, bis jemand **An Verkauf übergeben** drückt.
+Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 75 kWp von Firmen, die selbst entscheiden und tagsüber viel Strom brauchen (viel Verbrauch ist Pflicht) (Kühlhaus, Industrie, Gewerbe, Handel, Landwirtschaft). Gemeinden und Kantone laufen über **Ausschreibungen**, Heizungen allein zählen nicht. Jeder Treffer bekommt 0 bis 100 Punkte, den möglichen Auftrag in CHF und die Gründe in Worten. Pro Woche kommen die besten zehn in die Liste. Grossprojekte sind vom Tagesgeschäft getrennt: kein Lead, kein Kunde, keine Karte auf Mein Tag der anderen, bis jemand **An Verkauf übergeben** drückt.
 
 ## Wer arbeitet hier {#wer}
 
@@ -73,7 +73,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 
 ## Läuft automatisch {#automatisch}
 
-- Stündlich durchsucht die Dachsuche Gebiete um Muri und Bulle nach Industrie, Lager, Handel, Landwirtschaft, Büro, Spital und Heim mit mindestens 850 m² geeignetem Dach. Funde um Muri kommen ins Mandat Halora, um Bulle zu Dimension.
+- Stündlich durchsucht die Dachsuche Gebiete um Muri und Bulle nach Industrie, Lager, Handel, Landwirtschaft, Büro, Spital und Heim mit mindestens 450 m² geeignetem Dach (rund 75 kWp). Funde um Muri kommen ins Mandat Halora, um Bulle zu Dimension.
 - Aus dem Amtsblatt kommen nur grosse Bauvorhaben, die keine Gemeinde und kein Kanton ausschreibt.
 - Jedes Dach wird mit dem PV-Register des Bundes verglichen: Wo schon eine grosse Anlage steht, kommt nichts in die Liste.
 - Treffer kommen erst in einen Vorrat; pro Woche gehen nur die besten in die Liste.
@@ -90,7 +90,7 @@ Ein Magnet für grosse PV-Aufträge: Findet Dächer ab 150 kWp von Firmen, die s
 
 ### Woher kommen die Punkte?
 
-Nur aus PV: Grösse in kWp (bis 35), Eigenverbrauch (bis 25), wer entscheidet (bis 20), warum jetzt (bis 10) und Nähe (bis 10), dazu die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach. Unter 150 kWp, Gemeinden, Kantone und reine Heizungen kommen nicht in die Liste; was du von Hand erfasst oder was über die Website kommt, fällt nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommt es nur weniger Punkte. Die Gewichte stehen unter **Annahmen**.
+Nur aus PV: Grösse in kWp (bis 35), Eigenverbrauch (bis 25), wer entscheidet (bis 20), warum jetzt (bis 10) und Nähe (bis 10), dazu die Youdera-Ampel. Die Grösse zählt das ganze geeignete Dach. Unter 75 kWp, zu wenig Stromverbrauch (unter 100'000 kWh im Jahr; die Karte zeigt, ob der Verbrauch laut Rechnung oder geschätzt ist), Gemeinden, Kantone und reine Heizungen kommen nicht in die Liste; was du von Hand erfasst oder was über die Website kommt, fällt nur als Einfamilienhaus oder geschützter Bau heraus, sonst bekommt es nur weniger Punkte. Die Gewichte stehen unter **Annahmen**.
 
 ### Warum steht ein Grossprojekt nicht bei den Leads?
 
@@ -114,7 +114,8 @@ Youdera finanziert und besitzt die Anlage, wir bauen und warten sie. Der Rechner
 
 ## Neu {#neu}
 
-- 01.01.2027: Grossprojekte sind ein Magnet für grosse PV-Aufträge: Punkte nur noch für PV (Grösse ab 150 kWp, Eigenverbrauch, wer entscheidet, warum jetzt, Nähe), Gemeinden und reine Heizungen fallen heraus. **Übernehmen** legt keinen Lead mehr an, erst **An Verkauf übergeben**. Reiter **Diese Woche**, **In Arbeit**, **Später**; Karten mit Auftrag in CHF und Gründen in Worten; Glocke gebündelt; Mein Tag nur, wenn du etwas tun musst.
+- 01.01.2027: Neu ab 75 kWp statt 150, dafür ist viel Stromverbrauch Pflicht (unter 100'000 kWh im Jahr kein Treffer). Die Karte zeigt, ob der Verbrauch laut Rechnung oder geschätzt ist.
+- 01.01.2027: Grossprojekte sind ein Magnet für grosse PV-Aufträge: Punkte nur noch für PV (Grösse ab 75 kWp mit viel Verbrauch, Eigenverbrauch, wer entscheidet, warum jetzt, Nähe), Gemeinden und reine Heizungen fallen heraus. **Übernehmen** legt keinen Lead mehr an, erst **An Verkauf übergeben**. Reiter **Diese Woche**, **In Arbeit**, **Später**; Karten mit Auftrag in CHF und Gründen in Worten; Glocke gebündelt; Mein Tag nur, wenn du etwas tun musst.
 
 - 29.12.2026: Anfragen von halora.ch über «Kauf prüfen» und «Contracting prüfen» erscheinen im Mandat Halora von selbst als Grossprojekt «zu prüfen».
 - 29.12.2026: Im Mandat Halora ist ein Grossprojekt ein Vorgang von der Bewilligung bis zum Vertrag: nächster Schritt mit Datum als Pflicht, **Heute fällig** auf Mein Tag, Website-Anfragen derselben Firma am bestehenden Projekt, Erinnerung an Youdera, Dossier nur mit Einverständnis des Kunden. Die Leistung nennt, woher die Zahl kommt («auf den Verbrauch ausgelegt»). Im Mandat Dimension bleibt alles wie bisher.

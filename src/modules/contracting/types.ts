@@ -347,6 +347,8 @@ export interface GrossprojektRegeln {
   magnet?: {
     aktiv?: boolean
     min_kwp?: number
+    /** Viel Verbrauch ist Pflicht (Chris 1.1.2027): darunter kein Grossprojekt. */
+    min_verbrauch_kwh?: number
     voll_kwp?: number
     groesse_max?: number
     eigenverbrauch?: Record<string, number>

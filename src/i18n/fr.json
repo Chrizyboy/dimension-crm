@@ -11363,13 +11363,15 @@
       "pv_vorhanden": "Déjà PV",
       "kein_weg": "Aucune voie",
       "oeffentlich": "Public",
-      "nur_waerme": "Chaleur seule"
+      "nur_waerme": "Chaleur seule",
+      "wenig_verbrauch": "Peu de consommation"
     },
     "ausschlussText": {
       "geschuetzt": "Bâtiment protégé : installation solaire et remplacement du chauffage difficiles. D’où 0 point.",
       "efh": "Maison individuelle : trop petite pour un contracting. D’où 0 point.",
       "fahrzeit": "Trop loin de Muri et de Bulle pour cette taille (les très grandes installations peuvent être plus loin). D’où 0 point.",
-      "zu_klein": "Moins de 150 kWc (env. 850 m² de toit adapté) : pas un grand mandat. D’où 0 point.",
+      "zu_klein": "Moins de 75 kWc (env. 450 m² de toit adapté) : pas un grand mandat. D’où 0 point.",
+      "wenig_verbrauch": "Trop peu de consommation dans le bâtiment : le courant du toit serait à peine utilisé sur place. D’où 0 point.",
       "pv_vorhanden": "Une grande installation PV existe déjà sur le toit (registre fédéral). D’où 0 point.",
       "kein_weg": "Ni contracting électrique, ni RCP, ni location de toit possible (trop peu de consommation ou loué, toit trop petit). D’où 0 point.",
       "oeffentlich": "Commune ou canton attribuent par appel d’offres : cela passe par le domaine « Appels d’offres ». D’où 0 point.",
@@ -11553,7 +11555,8 @@
         "anlass": "Pourquoi maintenant : {{liste}}",
         "naehe": "Proximité : {{liste}} ; au-delà de 60 min seulement dès {{weit}} kWc (jusqu’à {{max}} min)",
         "aus": "Non repris : commune et canton (passent par les appels d’offres), protégé, maison individuelle, toit déjà avec PV, chauffage seul. Les saisies manuelles et les demandes du site ne sont exclues que comme maison individuelle ou bâtiment protégé, sinon elles reçoivent seulement moins de points.",
-        "naeheStufe": "jusqu’à {{bis}} min {{punkte}}"
+        "naeheStufe": "jusqu’à {{bis}} min {{punkte}}",
+        "verbrauch": "Une forte consommation est obligatoire : en dessous de {{kwh}} kWh d’électricité par an, pas de grand projet. La consommation vient de la facture (calculateur du site) ou est estimée d’après la surface et l’usage ; c’est indiqué sur le résultat."
       },
       "staffel": "Prix par kWc",
       "staffelBis": "jusqu’à {{bis}} kWc : CHF {{chf}}",
@@ -11625,7 +11628,7 @@
     },
     "gebiet": {
       "titel": "Zone de recherche et tailles",
-      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 850 m² de surface adaptée entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
+      "text": "Par défaut, toutes les régions du site web. Une zone est un NPA central avec un rayon. Seul un toit dès 450 m² de surface adaptée (env. 75 kWc) entre dans la réserve, et les points (taille, autoconsommation, qui décide) déterminent lesquels passent chaque semaine dans la liste. Les résultats autour de Muri appartiennent au mandat Halora.",
       "pro_woche": "Nouveaux par semaine",
       "ab_punkte": "Dans la réserve dès (points)",
       "min_dach_m2": "Toiture au moins (m²)",
@@ -11702,7 +11705,9 @@
       "inArbeit": "En cours",
       "inArbeitSumme": "{{n}} projets · {{kwp}} kWc",
       "kwpDach": "{{kwp}} kWc de toit",
-      "kwpAnlage": "Installation {{kwp}} kWc · toit {{dach}} kWc"
+      "kwpAnlage": "Installation {{kwp}} kWc · toit {{dach}} kWc",
+      "verbrauchGeschaetzt": "Consommation env. {{kwh}} kWh/an (estimée)",
+      "verbrauchRechnung": "Consommation {{kwh}} kWh/an (selon facture)"
     },
     "projekt": {
       "verlorenTitel": "Grand projet perdu",

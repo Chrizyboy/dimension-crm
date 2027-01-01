@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(60);
+select plan(63);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -63,9 +63,20 @@ select is((select d ->> 'wert' from public.grossprojekte g, jsonb_array_elements
   where g.id = (select id from t where name = 'gross') and d ->> 'was' = 'anlass'), 'fossil',
   'fossile Heizung ist ein Anlass (bald Wärmepumpe, mehr Strom)');
 with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
-  ('Kleine Halle', 'suche', 'x', '5630', 'gewerbe', 'gewerbe', 600) returning id) insert into t select 'klein', id from n;
+  ('Kleine Halle', 'suche', 'x', '5630', 'gewerbe', 'gewerbe', 300) returning id) insert into t select 'klein', id from n;
 select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'klein')), '0/zu_klein',
-  '600 m² (108 kWp) ist kein Grossauftrag');
+  '300 m² (54 kWp) ist kein Grossauftrag (Grenze 75 kWp)');
+with n as (insert into public.grossprojekte (titel, quelle, quell_url, plz, bauherr_art, nutzung, dachflaeche_m2) values
+  ('Lagerhalle wenig Strom', 'suche', 'x', '5630', 'gewerbe', 'gewerbe', 600),
+  ('Kühlhalle viel Strom', 'suche', 'x', '5630', 'gewerbe', 'kuehlung', 600) returning id, titel)
+insert into t select case when titel like 'Lager%' then 'wenig' else 'viel' end, id from n;
+select is((select punkte || '/' || ausschluss from public.grossprojekte where id = (select id from t where name = 'wenig')),
+  '0/wenig_verbrauch', '108 kWp, aber wenig Verbrauch (geschätzt 80''000 kWh): kein Grossprojekt');
+select is((select ausschluss from public.grossprojekte where id = (select id from t where name = 'viel')), null,
+  'gleich gross mit Kühlung (viel Verbrauch): Grossprojekt');
+select is((select eignung ->> 'verbrauch_quelle' from public.grossprojekte where id = (select id from t where name = 'viel')),
+  'schaetzung', 'am Fund steht, dass der Verbrauch geschätzt ist');
+
 select is((select d ->> 'wert' from intern.gp_vorbereitet(jsonb_populate_record(null::public.grossprojekte,
   '{"quelle": "suche", "plz": "1630", "bauherr_art": "unbekannt", "nutzung": "landwirtschaft", "dachflaeche_m2": 1200}'), true) b,
   jsonb_array_elements(b.punkte_details) d where d ->> 'was' = 'entscheid'), 'landwirtschaft',
