@@ -14,6 +14,7 @@ import { formatChf, formatDatum } from '@/lib/format'
 import { formatKundennummer } from '@/lib/kontakt'
 import { pdfZeigen } from '@/lib/datei'
 import { meldeFehler } from '@/services/fehler'
+import { ladeFassungZeichner } from '@/services/portalFassungen'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
 import { useVertragAenderung } from '../hooks/useWerkvertraege'
@@ -57,7 +58,7 @@ export default function VertragAkte({
   onNeuErstellen: (offerteId: string) => void
   onSchliessen: () => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const navigate = useNavigate()
   const [dialog, setDialog] = useState<'unterschrieben' | 'storniert' | 'mail' | null>(null)
   const [pdfLaeuft, setPdfLaeuft] = useState(false)
@@ -74,12 +75,31 @@ export default function VertragAkte({
     }
   }
 
+  /**
+   * Wer unter der Linie der Unternehmerin steht, solange der Vertrag nicht freigegeben ist: Unterschreibt der Kunde im
+   * Portal, wird die Person erst bei der Freigabe gewählt. Die Vorschau nennt dann nicht irgendwen aus den
+   * Einstellungen, sondern die einzige mögliche Person oder «wird bei der Freigabe festgelegt» (Prüfrunde 5, K5-06d).
+   */
+  async function unterzeichnerVorschau(v: Werkvertrag, standard: string): Promise<string> {
+    try {
+      const z = await ladeFassungZeichner('werkvertrag', v.id)
+      if (!z.noetig) return standard
+      const einzige = z.personen.length === 1 ? z.personen[0]?.name : undefined
+      return einzige ?? i18n.getFixedT(v.sprache)('werkvertraege.unterzeichnerBeiFreigabe')
+    } catch {
+      return standard
+    }
+  }
+
   /** Vertrag als PDF ansehen (zum Drucken oder Prüfen), ohne ihn abzulegen. */
   async function zeigePdf() {
     if (!w) return
     setPdfLaeuft(true)
     try {
-      pdfZeigen(await werkvertragPdf(vertragInhalt(w, await ladeEinstellung(), await ladePositionen(w.offerteId))))
+      const inhalt = vertragInhalt(w, await ladeEinstellung(), await ladePositionen(w.offerteId))
+      pdfZeigen(
+        await werkvertragPdf({ ...inhalt, unterzeichner: await unterzeichnerVorschau(w, inhalt.unterzeichner) }),
+      )
     } catch (f) {
       meldeFehler(f, 'werkvertraege.pdf')
     } finally {

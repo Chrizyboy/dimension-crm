@@ -2968,7 +2968,8 @@
       "ibn": "Inbetriebnahme",
       "schluss": "Schlussrechnung"
     },
-    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen."
+    "vorlagePasstNicht": "Die Vorlage gilt für Photovoltaik und Batteriespeicher. Dieser Auftrag hat weder Module noch Batterie (z. B. Wärmepumpe): dann würde der Vertrag eine Photovoltaikanlage versprechen. Bitte vor dem Senden prüfen.",
+    "unterzeichnerBeiFreigabe": "wird bei der Freigabe festgelegt"
   },
   "preise": {
     "titel": "Preise",

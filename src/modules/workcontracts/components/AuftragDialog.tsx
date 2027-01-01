@@ -22,6 +22,8 @@ import {
   useWerkvertragEinstellung,
 } from '../hooks/useWerkvertraege'
 import { vorschlagGegenstand, vorschlagMaterial } from '../lib/vertragInhalt'
+import { optionenVorschlag } from '../lib/gewerke'
+import { aufteilen } from '../lib/positionen'
 import { berechneZahlungsplan, eigeneTranchen, ratenGueltig, ratenStart, vorschlagKondition } from '../lib/zahlungsplan'
 import { erstelleAuftrag, setzeVertragStatus, vorbereiteAuftrag } from '../services/werkvertraege'
 import type { AuftragsOfferte, EigeneRate, KonditionTranche, VertragAngaben } from '../types'
@@ -65,6 +67,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const [angaben, setAngaben] = useState<VertragAngaben>(() => {
     const kopie = { ...alt?.angaben }
     delete kopie.zahlung
+    // Neuer Vertrag: Optionen der gewählten Variante schon angehakt (Prüfrunde 5, S2).
+    if (!alt) {
+      const vorschlag = optionenVorschlag(o, o.positionen ?? [])
+      if (vorschlag.length) kopie.gewaehlt = vorschlag
+    }
     return kopie
   })
   const [wert, setWert] = useState(
@@ -284,7 +291,13 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           <AkteAbschnitt titel={t('werkvertraege.auftrag.imVertrag')}>
             <VertragFelder
               angaben={angaben}
-              vorschlag={{ gegenstand: vorschlagGegenstand(fuerVorschlag), material: vorschlagMaterial(fuerVorschlag) }}
+              vorschlag={{
+                gegenstand: vorschlagGegenstand(
+                  fuerVorschlag,
+                  aufteilen(o.positionen ?? [], angaben.gewaehlt).bestellt,
+                ),
+                material: vorschlagMaterial(fuerVorschlag),
+              }}
               positionen={o.positionen ?? []}
               onChange={setAngaben}
             />

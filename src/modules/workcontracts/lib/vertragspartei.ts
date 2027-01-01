@@ -61,10 +61,21 @@ const AGB_EIGEN: Record<'halora', Record<'de' | 'fr', Record<string, string>>> =
     de: {
       '12.3.':
         '12.3. Die Gewährleistung für das Werk beträgt 5 Jahre ab Abnahme. Es gelten die Bestimmungen von Ziffer 15.',
+      // «Dimension Solaire» wird wie überall durch die Vertragspartei ersetzt.
+      // Prüfrunde 5 (B1, K5-06): Halora baut auch Wärmepumpen, Klima, Ladestationen und Dächer, und jeder Vertrag
+      // hat einen eigenen Zahlungsplan. Vorschlag an Chris, Karte vom 01.01.2027.
+      'Diese AGB gelten für Verträge über die Erstellung oder Lieferung von Solaranlagen oder Teilen davon an Endkunden.':
+        'Diese AGB gelten für Verträge über die Erstellung oder Lieferung von Solaranlagen, Batteriespeichern, Ladestationen, Wärmepumpen, Klimaanlagen und Dacharbeiten oder Teilen davon an Endkunden.',
+      '9.1.':
+        '9.1. Die Zahlungen richten sich nach dem Zahlungsplan im Werkvertrag. Ist keiner festgelegt, verlangt die Dimension Solaire 55 % des Werklohns bei Vertragsunterzeichnung und 45 % bei Inbetriebnahme.',
     },
     fr: {
       '12.3.':
         '12.3. La garantie pour les défauts de l’ouvrage est de 5 ans dès la réception. Les dispositions du chiffre 15 s’appliquent.',
+      'Les présentes CG s’appliquent aux contrats portant sur la réalisation ou la livraison d’installations solaires ou de parties de celles-ci à des clients finaux.':
+        'Les présentes CG s’appliquent aux contrats portant sur la réalisation ou la livraison d’installations solaires, de batteries de stockage, de bornes de recharge, de pompes à chaleur, de climatisations et de travaux de toiture, ou de parties de ceux-ci, à des clients finaux.',
+      '9.1.':
+        '9.1. Les paiements suivent le plan de paiement du contrat d’entreprise. À défaut, Dimension Solaire exige 55 % du prix de l’ouvrage à la signature du contrat et 45 % à la mise en service.',
     },
   },
 }
@@ -84,6 +95,6 @@ export function agbFuer(
   const ziffer = (absatz: string) => absatz.slice(0, absatz.indexOf(' '))
   return agb.map(
     ([titel, absaetze]) =>
-      [titel, absaetze.map((a) => eigen[ziffer(a)] ?? a.replaceAll(FIRMA_STANDARD, firma))] as const,
+      [titel, absaetze.map((a) => (eigen[ziffer(a)] ?? eigen[a] ?? a).replaceAll(FIRMA_STANDARD, firma))] as const,
   )
 }

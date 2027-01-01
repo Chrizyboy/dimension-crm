@@ -2968,7 +2968,8 @@
       "ibn": "Mise en service",
       "schluss": "Facture finale"
     },
-    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi."
+    "vorlagePasstNicht": "Le modèle vaut pour le photovoltaïque et les batteries. Cette commande n’a ni modules ni batterie (p. ex. pompe à chaleur) : le contrat promettrait alors une installation photovoltaïque. Merci de vérifier avant l’envoi.",
+    "unterzeichnerBeiFreigabe": "sera désigné lors de la validation"
   },
   "preise": {
     "titel": "Prix",
