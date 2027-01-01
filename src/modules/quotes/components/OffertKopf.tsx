@@ -276,6 +276,7 @@ export function OffertKopf({
             ...(o.verkaufschanceId ? { verkaufschance_id: o.verkaufschanceId } : {}),
           }}
           dateien={dokumente.map((d, i) => ({ id: d.id, name: d.name, vorgewaehlt: i === 0 }))}
+          anhangPflicht={t('offerten.akte.mailOhnePdf')}
           onSchliessen={() => {
             setMail(false)
           }}

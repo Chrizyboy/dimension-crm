@@ -8,7 +8,7 @@ import { Input, Textarea } from '@/components/ui/input'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
-import { useOffertAenderung } from '../hooks/useOfferten'
+import { useOffertAenderung, useOffertEinstellungen } from '../hooks/useOfferten'
 import { heuteIso } from '../lib/nachfassen'
 import { setzeEingangStatus } from '../services/offerten'
 import type { Eingang } from '../types'
@@ -33,6 +33,8 @@ export default function EingangStatusDialog({
   const [notiz, setNotiz] = useState(status === 'rueckfrage' ? (eintrag.rueckfrage ?? '') : '')
   const [datum, setDatum] = useState(heuteIso())
   const [fehler, setFehler] = useState<string | null>(null)
+  // Erster Tag des Nachfass-Plans aus den Einstellungen, damit der Hinweis zum Datum in der Akte passt.
+  const ersterTag = useOffertEinstellungen().data?.nachfassPlan[0] ?? 14
   const speichern = useOffertAenderung(() =>
     setzeEingangStatus(eintrag.id, status, {
       uebernehmen,
@@ -105,7 +107,9 @@ export default function EingangStatusDialog({
                   }}
                 />
               </Feld>
-              <p className="text-muted-foreground text-sm">{t('offerten.eingang.versendetHinweis')}</p>
+              <p className="text-muted-foreground text-sm">
+                {t('offerten.eingang.versendetHinweis', { tage: ersterTag })}
+              </p>
             </>
           ) : (
             <Feld

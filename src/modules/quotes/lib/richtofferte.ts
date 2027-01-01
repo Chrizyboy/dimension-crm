@@ -193,6 +193,17 @@ function solarBlock(e: RoEingabe, module: number, kwp: number, p: RichtoffertePr
 }
 
 /** Rechnet die ganze Richtofferte. Ohne Solaranlage (z. B. nur Speicher-Nachrüstung) bleibt nur der Rest. */
+/**
+ * Passt die Eingabe zusammen? Von Hand gesetzte Module brauchen Platz auf der angegebenen Dachfläche
+ * (Prüfung 1.1.2027: «99999 Module auf 0 m²» ergab CHF 22 Mio.). Ergibt den Fehler-Schlüssel oder null.
+ */
+export function richtofferteFehler(e: RoEingabe, r: RichtofferteRegeln): string | null {
+  if (!e.solar || !e.module || e.module <= 0 || e.flaecheM2 === null) return null
+  if (e.flaecheM2 <= 0) return 'offerten.ro.fehler.ohneFlaeche'
+  const m2 = e.system === 'indach' ? r.modul_m2_indach : r.modul_m2_aufdach
+  return e.module * m2 > e.flaecheM2 ? 'offerten.ro.fehler.zuVieleModule' : null
+}
+
 export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: RichtofferteRegeln): RoErgebnis {
   const module = e.solar ? (e.module ?? moduleAusFlaeche(e, r)) : 0
   const kwp = zwei(module * (e.system === 'indach' ? r.modul_kwp_indach : r.modul_kwp_aufdach))

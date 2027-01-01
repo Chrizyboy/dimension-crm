@@ -1723,6 +1723,7 @@
       "keinHandy": "pas de mobile",
       "kopieren": "Copier le texte",
       "automatisch": "Envoyer automatiquement dès {{uhrzeit}}",
+      "alleSenden_zero": "Aucun SMS à envoyer",
       "alleSenden_one": "Envoyer {{count}} SMS",
       "alleSenden_other": "Envoyer les {{count}} SMS",
       "senden": "Envoyer"
@@ -2056,7 +2057,7 @@
       "notiz": "Note interne",
       "nichtMehr": "Cette entrée n’est plus dans «Nouvelles offres».",
       "versendetAm": "Envoyée le",
-      "versendetHinweis": "L’offre passe à Muri ou Bulle, la relance commence dans 14 jours.",
+      "versendetHinweis": "L’offre passe à la relance. Le premier appel de relance est dû {{tage}} jours après l’envoi.",
       "titel_rueckfrage": "Question en suspens",
       "titel_pruefung": "À vérifier par le service externe",
       "titel_offeriert": "Offre envoyée",
@@ -2091,12 +2092,13 @@
       "lead": "Ouvrir le lead",
       "kundenakte": "Dossier client",
       "version": "Nouvelle version",
-      "verlauf": "Historique"
+      "verlauf": "Historique",
+      "mailOhnePdf": "Aucune offre jointe. L’e-mail dit « Vous trouverez notre offre en pièce jointe » : merci de cocher le PDF ou de le déposer d’abord via « Nouvelle version »."
     },
     "versionen": {
       "titel": "Versions",
       "keine": "Pas encore de versions",
-      "neu": "Saisir une version révisée",
+      "neu": "Saisir une nouvelle version",
       "speichern": "Enregistrer la version",
       "gespeichert": "Version V{{v}} enregistrée",
       "pdf": "PDF de l’offre",
@@ -2104,11 +2106,15 @@
       "datum": "Date",
       "betrag": "Montant hors TVA",
       "text": "Qu’est-ce qui a changé ?",
-      "uebernehmen": "Reprendre comme offre actuelle (la relance recommence)",
+      "uebernehmen": "Reprendre comme offre actuelle",
       "entfernen": "Supprimer la dernière version",
       "entfernenFrage": "Vraiment supprimer ? Cliquer encore",
       "entfernt": "Version supprimée",
-      "dokumente": "Documents de l’offre"
+      "dokumente": "Documents de l’offre",
+      "uebernehmenVersendet": "Reprendre comme offre actuelle (la relance recommence)",
+      "nichtGesendet": "Une version ne modifie que les valeurs. L’offre ne compte comme envoyée qu’avec « Envoyée ».",
+      "betragFalsch": "Merci de saisir un montant supérieur à 0, p. ex. 12'500.00.",
+      "kwpFalsch": "Merci de saisir une puissance supérieure à 0, p. ex. 10.5."
     },
     "verlauf": {
       "leer": "Pas encore d’historique",
@@ -2710,6 +2716,10 @@
         },
         "versprechen": "Un contact  ·  Prix fixe  ·  Subventions gérées par nous  ·  Réponse en 1 jour ouvrable",
         "ruf": "Appelez-nous"
+      },
+      "fehler": {
+        "ohneFlaeche": "La surface du toit est de 0 m². Merci de saisir la surface ou de laisser le champ vide.",
+        "zuVieleModule": "Autant de modules ne tiennent pas sur la surface de toit indiquée. Merci de vérifier les modules ou la surface."
       }
     }
   },
@@ -3761,7 +3771,9 @@
     "wahl_unterschrift_aus": "La signature dans le portail client est désactivée pour ce mandat.",
     "wahl_unterzeichner_fehlt": "Choisis qui signe pour nous. Ce doit être une personne inscrite pour cela.",
     "wahl_unterschrift_fehlt": "La personne choisie n'a pas de signature prête pour le portail client. Elle la dépose elle-même sous « Mon compte » et y coche la case.",
-    "unterschrift_fehlt": "Dépose d'abord ta signature."
+    "unterschrift_fehlt": "Dépose d'abord ta signature.",
+    "offerte_wert_ungueltig": "Le montant et la puissance doivent être supérieurs à 0.",
+    "kontakt_leer": "Merci de choisir un résultat ou d’écrire une note."
   },
   "ausgang": {
     "knopf": {
@@ -3831,7 +3843,13 @@
       "baugesuch": "Demande de permis",
       "brief": "Lettre",
       "datei": "Fichiers",
-      "newsletter_test": "Newsletter : e-mail de test"
+      "newsletter_test": "Newsletter : e-mail de test",
+      "nicht_erreicht": "SMS « Pas joint »",
+      "termin_link": "Lien de rendez-vous",
+      "portal_einladung": "Invitation au portail client",
+      "portal_antwort": "Réponse dans le portail client",
+      "wartung_angebot": "Offre d’entretien",
+      "empfehlung_dank": "Remerciement pour la recommandation"
     },
     "titelMail": "Vérifier l'e-mail",
     "titelSms": "Vérifier le SMS",

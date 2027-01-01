@@ -25,6 +25,7 @@ export function MailDialog({
   onSchliessen,
   onGesendet,
   onFertig,
+  anhangPflicht,
 }: {
   vorlage: Omit<MailEntwurf, 'anhaenge'>
   /** Dateien zur Auswahl; die ersten `vorgewaehlt` sind angekreuzt. */
@@ -36,11 +37,17 @@ export function MailDialog({
   onGesendet?: () => void
   /** Nach Senden oder Ablegen, mit dem Text, wie er rausgeht (z. B. damit die KI den Schreibstil lernt). */
   onFertig?: (w: Omit<MailEntwurf, 'anhaenge'>) => void
+  /**
+   * Hinweis, wenn die Mail ohne Anhang keinen Sinn ergibt (z. B. «Im Anhang finden Sie unsere Offerte»):
+   * ohne angekreuzten Anhang zeigt der Dialog ihn und lässt weder senden noch ablegen.
+   */
+  anhangPflicht?: string
 }) {
   const { t } = useTranslation()
   const [w, setW] = useState(vorlage)
   const [gewaehlt, setGewaehlt] = useState(() => new Set(dateien.filter((d) => d.vorgewaehlt).map((d) => d.id)))
   const [laeuft, setLaeuft] = useState<'senden' | 'ablegen' | null>(null)
+  const ohneAnhang = anhangPflicht !== undefined && gewaehlt.size === 0
 
   async function weiter(sofort: boolean) {
     setLaeuft(sofort ? 'senden' : 'ablegen')
@@ -87,13 +94,17 @@ export function MailDialog({
             <Button
               variant="secondary"
               laedt={laeuft === 'ablegen'}
-              disabled={laeuft !== null}
+              disabled={laeuft !== null || ohneAnhang}
               onClick={() => void weiter(false)}
             >
               <Inbox />
               {t('mail.ablegen')}
             </Button>
-            <Button laedt={laeuft === 'senden'} disabled={laeuft !== null} onClick={() => void weiter(true)}>
+            <Button
+              laedt={laeuft === 'senden'}
+              disabled={laeuft !== null || ohneAnhang}
+              onClick={() => void weiter(true)}
+            >
               <Send />
               {t('mail.senden')}
             </Button>
@@ -159,6 +170,11 @@ export function MailDialog({
                 </label>
               ))}
             </fieldset>
+          )}
+          {ohneAnhang && (
+            <p role="alert" className="bg-warn-soft text-warn rounded-md p-3 text-sm">
+              {anhangPflicht}
+            </p>
           )}
         </div>
       </DialogInhalt>

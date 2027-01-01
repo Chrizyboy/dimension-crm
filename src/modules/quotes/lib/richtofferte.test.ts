@@ -6,6 +6,7 @@ import {
   eingabeAusLead,
   moduleAusFlaeche,
   rechneRichtofferte,
+  richtofferteFehler,
   waehleWechselrichter,
   type RoEingabe,
 } from './richtofferte'
@@ -125,5 +126,19 @@ describe('eingabeAusLead', () => {
       ladestation: true,
       waermepumpe: true,
     })
+  })
+})
+
+describe('richtofferteFehler', () => {
+  it('lässt Module ohne Handeingabe und passende Werte durch', () => {
+    expect(richtofferteFehler(faessler, R)).toBeNull()
+    expect(richtofferteFehler({ ...faessler, module: 20, flaecheM2: 84 }, R)).toBeNull()
+    expect(richtofferteFehler({ ...faessler, module: 20, flaecheM2: null }, R)).toBeNull()
+  })
+  it('meldet Module auf 0 m² und mehr Module als Platz', () => {
+    expect(richtofferteFehler({ ...faessler, module: 99_999, flaecheM2: 0 }, R)).toBe('offerten.ro.fehler.ohneFlaeche')
+    expect(richtofferteFehler({ ...faessler, module: 99_999, flaecheM2: 84 }, R)).toBe(
+      'offerten.ro.fehler.zuVieleModule',
+    )
   })
 })
