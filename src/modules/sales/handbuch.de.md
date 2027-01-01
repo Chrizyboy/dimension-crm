@@ -126,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 01.01.2027: Anfragen von halora.ch bringen die **Gebäudeart** mit (Einfamilienhaus, Mehrfamilienhaus, Gewerbe, Landwirtschaft, neu auch «Gemeinde, öffentliches Gebäude»). Hat der Rechner mit einem Speicher gerechnet, steht **Batterie** beim Interesse; 0 kWh zählt nicht. Eine Gemeinde wird nie ein Grossprojekt, ihr Wunsch steht in der Notiz.
 - 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt. Ein Doppelklick auf «Speichern» gibt nur noch einen Eintrag.
 - 01.01.2027: Wer einen Lead über **Termin bei** an jemanden gibt, gibt die offenen Aufgaben mit; die neue Person bekommt eine Glocke, der Verlauf nennt beide. Fragt ein bekannter Kunde nochmals an, bekommt die Person des Leads Glocke und Aufgabe **Erneute Anfrage**. Ein Doppelklick auf **Speichern** legt nur noch einen Lead an.
 - 01.01.2027: Neue Anfrage eines Kunden mit erledigtem Auftrag wird ein eigener Lead bei ihm. Eine gleiche Telefonnummer mit anderem Namen oder anderer Mail ist eine neue Person.

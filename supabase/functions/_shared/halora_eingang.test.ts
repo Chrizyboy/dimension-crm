@@ -95,6 +95,53 @@ describe('haloraAnfrage', () => {
     const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'Gewerbe' })
     expect(r.art === 'ok' && r.lead.objekt.gebaeudeart).toBe('gewerbe')
   })
+
+  it('liest die Gebäudeart aus der Kundenart, leer oder unbekannt setzt nichts', () => {
+    const art = (kundenart: string, rechner: Record<string, unknown> = {}) => {
+      const r = haloraAnfrage({ ...BEISPIEL, kundenart, rechner })
+      return r.art === 'ok' ? r.lead.objekt.gebaeudeart : 'fehler'
+    }
+    expect(art('efh')).toBe('einfamilienhaus')
+    expect(art('mfh')).toBe('mehrfamilienhaus')
+    expect(art('gewerbe')).toBe('gewerbe')
+    expect(art('landwirtschaft')).toBe('landwirtschaft')
+    expect(art('gemeinde')).toBe('gemeinde')
+    expect(art('')).toBeUndefined()
+    expect(art('Privat')).toBeUndefined()
+    expect(art('<script>')).toBeUndefined()
+    // Das Gebäude aus dem Rechner-Bericht gilt nur, wenn die Kundenart nichts sagt.
+    expect(art('', { gebaeude: 'mfh' })).toBe('mehrfamilienhaus')
+    expect(art('', { gebaeude: 'betrieb' })).toBe('gewerbe')
+    expect(art('efh', { gebaeude: 'betrieb' })).toBe('einfamilienhaus')
+  })
+
+  it('eine Gemeinde läuft nie als Grossprojekt, der Wunsch steht in der Notiz', () => {
+    const r = haloraAnfrage({ ...BEISPIEL, kundenart: 'gemeinde', grossprojekt: true, anliegen: 'kauf' })
+    expect(r.art).toBe('ok')
+    if (r.art !== 'ok') return
+    expect(r.lead.herkunft).not.toHaveProperty('grossprojekt')
+    expect(r.lead.objekt.gebaeudeart).toBe('gemeinde')
+    expect(r.lead.lead.notiz_intern).toContain('Anliegen der Gemeinde: Kauf prüfen')
+    expect(r.lead.lead.notiz_intern).not.toContain('Grossprojekt')
+    // Ein Landwirtschaftsbetrieb bleibt ein Grossprojekt und behält seine Gebäudeart.
+    const l = haloraAnfrage({ ...BEISPIEL, kundenart: 'landwirtschaft', grossprojekt: true, anliegen: 'kauf' })
+    expect(l.art === 'ok' && l.lead.herkunft.grossprojekt).toBe('ja')
+    expect(l.art === 'ok' && l.lead.objekt.gebaeudeart).toBe('landwirtschaft')
+  })
+
+  it('ein Speicher aus dem Rechner gehört zum Interesse, 0 kWh ist kein Wunsch', () => {
+    const mit = haloraAnfrage({ ...BEISPIEL, leistungen: ['Solaranlage'], rechner: { kwp: 8.2, speicher_kwh: 10 } })
+    expect(mit.art === 'ok' && mit.lead.lead.interesse).toEqual(['pv', 'batterie'])
+    expect(mit.art === 'ok' && mit.lead.lead.notiz_intern).toContain('Speicher 10 kWh')
+    const ohne = haloraAnfrage({ ...BEISPIEL, leistungen: ['Solaranlage'], rechner: { kwp: 8.2, speicher_kwh: 0 } })
+    expect(ohne.art === 'ok' && ohne.lead.lead.interesse).toEqual(['pv'])
+    expect(ohne.art === 'ok' && ohne.lead.lead.notiz_intern).not.toContain('Speicher')
+    // Ohne Rechner-Bericht (rechner = {}) ändert sich nichts, und doppelt steht die Batterie nie.
+    const leer = haloraAnfrage({ ...BEISPIEL, leistungen: ['Solaranlage'], rechner: {} })
+    expect(leer.art === 'ok' && leer.lead.lead.interesse).toEqual(['pv'])
+    const beides = haloraAnfrage({ ...BEISPIEL, leistungen: ['Batteriespeicher'], rechner: { speicher_kwh: 5 } })
+    expect(beides.art === 'ok' && beides.lead.lead.interesse).toEqual(['batterie'])
+  })
 })
 
 describe('leistungenZuordnen', () => {

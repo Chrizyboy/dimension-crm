@@ -14,6 +14,7 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Werkverträge (Halora): **Freigeben und unterschreiben** können nur Chris und Andreas. Alle anderen klicken **Freigabe anfragen**.
 - Kundenportal (Halora, noch aus): Beim Vertrag aus der Auswahl stehen dieselben **Zahlungsbedingungen** wie beim Auftrag zur Wahl, auch eigene Raten. Im Portal heisst jede Zahlung überall gleich: Anzahlung, Zwischenrechnung, Schlussrechnung.
 - Automationen: Eine Aufgabe «an eine Rolle» geht nur noch an Personen, die das Mandat des Datensatzes haben.
+- Anfragen von halora.ch bringen Gebäudeart und Batterie aus dem Rechner in den Lead. Eine Gemeinde wird nie ein Grossprojekt.
 
 ## 1.3.67
 
