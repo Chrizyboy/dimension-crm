@@ -11135,6 +11135,7 @@ export type Database = {
           mandate: string[]
           nachfolge_id: string | null
           name: string
+          portrait: string | null
           profil: NonNullable<Json>
           rechte: string[]
           rolle: string
@@ -11164,6 +11165,7 @@ export type Database = {
           mandate?: string[]
           nachfolge_id?: string | null
           name: string
+          portrait?: string | null
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -11192,6 +11194,7 @@ export type Database = {
           mandate?: string[]
           nachfolge_id?: string | null
           name?: string
+          portrait?: string | null
           profil?: NonNullable<Json>
           rechte?: string[]
           rolle?: string
@@ -11329,6 +11332,7 @@ export type Database = {
         Row: {
           alt_daten: Json | null
           alt_id: string | null
+          angaben: Json | null
           antwort: string | null
           art: string
           aufgabe_id: string | null
@@ -11347,12 +11351,15 @@ export type Database = {
           service_fall_id: string | null
           text: string
           wunsch: Json | null
+          zu_id: string | null
           zugang_id: string
+          zweck: string | null
         }
         ComputedFields: never
         Insert: {
           alt_daten?: Json | null
           alt_id?: string | null
+          angaben?: Json | null
           antwort?: string | null
           art: string
           aufgabe_id?: string | null
@@ -11371,11 +11378,14 @@ export type Database = {
           service_fall_id?: string | null
           text: string
           wunsch?: Json | null
+          zu_id?: string | null
           zugang_id: string
+          zweck?: string | null
         }
         Update: {
           alt_daten?: Json | null
           alt_id?: string | null
+          angaben?: Json | null
           antwort?: string | null
           art?: string
           aufgabe_id?: string | null
@@ -11394,7 +11404,9 @@ export type Database = {
           service_fall_id?: string | null
           text?: string
           wunsch?: Json | null
+          zu_id?: string | null
           zugang_id?: string
+          zweck?: string | null
         }
         Relationships: [
           {
@@ -11514,6 +11526,13 @@ export type Database = {
             columns: ['service_fall_id']
             isOneToOne: false
             referencedRelation: 'service_termine'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'portal_anliegen_zu_id_fkey'
+            columns: ['zu_id']
+            isOneToOne: false
+            referencedRelation: 'portal_anliegen'
             referencedColumns: ['id']
           },
           {
@@ -12101,6 +12120,7 @@ export type Database = {
         Row: {
           alt_daten: Json | null
           alt_id: string | null
+          anliegen_id: string | null
           art: string
           bytes: number
           dokument_id: string | null
@@ -12123,6 +12143,7 @@ export type Database = {
         Insert: {
           alt_daten?: Json | null
           alt_id?: string | null
+          anliegen_id?: string | null
           art: string
           bytes: number
           dokument_id?: string | null
@@ -12144,6 +12165,7 @@ export type Database = {
         Update: {
           alt_daten?: Json | null
           alt_id?: string | null
+          anliegen_id?: string | null
           art?: string
           bytes?: number
           dokument_id?: string | null
@@ -12163,6 +12185,13 @@ export type Database = {
           zugang_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: 'portal_uploads_anliegen_id_fkey'
+            columns: ['anliegen_id']
+            isOneToOne: false
+            referencedRelation: 'portal_anliegen'
+            referencedColumns: ['id']
+          },
           {
             foreignKeyName: 'portal_uploads_dokument_id_fkey'
             columns: ['dokument_id']
@@ -18143,6 +18172,7 @@ export type Database = {
           erstellt_datum: string | null
           erstellt_von: string | null
           firma_id: string | null
+          freigabe: Json | null
           geaendert_am: string
           geloescht_am: string | null
           id: string
@@ -18172,6 +18202,7 @@ export type Database = {
           erstellt_datum?: string | null
           erstellt_von?: string | null
           firma_id?: string | null
+          freigabe?: Json | null
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -18200,6 +18231,7 @@ export type Database = {
           erstellt_datum?: string | null
           erstellt_von?: string | null
           firma_id?: string | null
+          freigabe?: Json | null
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -22752,6 +22784,7 @@ export type Database = {
       anfrage_uebernehmen: { Args: { p: Json }; Returns: Json }
       anfrage_uebersprungen: { Args: { p_kennung: string; p_quelle: string }; Returns: undefined }
       anlage_akte: { Args: { p_id: string }; Returns: Json }
+      anlage_live_setzen: { Args: { p_anlage: string; p_werte: Json }; Returns: undefined }
       anmelde_sprache: { Args: { p_email: string; p_sprache: string }; Returns: undefined }
       anschreiben_ablehnen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       anschreiben_aendern: { Args: { p_betreff: string; p_id: string; p_text: string }; Returns: undefined }
@@ -23789,6 +23822,19 @@ export type Database = {
       portal_abmelden: { Args: { p_token: string }; Returns: undefined }
       portal_abmelden_alle: { Args: { p_token: string }; Returns: Json }
       portal_aktiv: { Args: Record<PropertyKey, never>; Returns: boolean }
+      portal_anfrage_erfassen: {
+        Args: {
+          p_fassung?: string
+          p_id: string
+          p_leistungen?: string[]
+          p_objekt?: string
+          p_text?: string
+          p_token: string
+          p_zweck: string
+        }
+        Returns: Json
+      }
+      portal_anliegen_anhang: { Args: { p_anliegen: string; p_token: string; p_upload: string }; Returns: Json }
       portal_anliegen_beantworten: { Args: { p_antwort: string; p_id: string; p_mail?: boolean }; Returns: Json }
       portal_anliegen_empfang: { Args: { p_anliegen: string; p_token: string }; Returns: Json }
       portal_anliegen_erfassen: {
@@ -23796,6 +23842,10 @@ export type Database = {
         Returns: Json
       }
       portal_anliegen_liste: { Args: { p_kontakt: string }; Returns: Json }
+      portal_anliegen_rueckfrage: {
+        Args: { p_id: string; p_text: string; p_token: string; p_zu: string }
+        Returns: Json
+      }
       portal_anmelden: { Args: { p_code: string; p_email: string; p_mandant: string }; Returns: Json }
       portal_beleg: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_code_anfordern: { Args: { p_email: string; p_mandant: string }; Returns: Json }
@@ -23815,6 +23865,7 @@ export type Database = {
         }
         Returns: Json
       }
+      portal_fassung_hinweis: { Args: { p_fassung: string }; Returns: Json }
       portal_fassung_zeichner: { Args: { p_art: string; p_bezug: string }; Returns: Json }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       portal_kontakt: { Args: { p_mandant: string; p_sprache: string }; Returns: Json }
@@ -23837,6 +23888,7 @@ export type Database = {
           was: string
         }[]
       }
+      portal_protokoll_datei: { Args: { p_id: string; p_token: string }; Returns: Json }
       portal_rechnung_datei: { Args: { p_rechnung: string; p_token: string }; Returns: Json }
       portal_sicht: { Args: { p_token: string }; Returns: Json }
       portal_sperren: { Args: { p_grund: string; p_zugang: string }; Returns: undefined }
@@ -23871,6 +23923,10 @@ export type Database = {
         }
         Returns: Json
       }
+      portal_upload_datei: { Args: { p_id: string; p_token: string }; Returns: Json }
+      portal_upload_zurueckziehen: { Args: { p_id: string; p_token: string }; Returns: Json }
+      portal_variante_datei: { Args: { p_fassung: string; p_k: string; p_token: string }; Returns: Json }
+      portal_variante_waehlen: { Args: { p_fassung: string; p_k: string; p_token: string }; Returns: Json }
       portal_vertrag_freigeben: {
         Args: { p_bytes: number; p_sha256: string; p_token: string; p_werkvertrag: string }
         Returns: Json
@@ -23881,6 +23937,8 @@ export type Database = {
         Returns: Json
       }
       portal_vorschau: { Args: { p_zugang: string }; Returns: Json }
+      portal_zugang_anlegen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }
+      portrait_setzen: { Args: { p_bild: string }; Returns: boolean }
       posteingang_antworten: { Args: { p_mails: Json }; Returns: number }
       posteingang_aufgabe: {
         Args: { p_faellig: string; p_id: string; p_person: string; p_titel: string }
@@ -24011,6 +24069,9 @@ export type Database = {
       }
       rapport_abschliessen: { Args: { p?: Json; p_id: string }; Returns: undefined }
       rapport_oeffnen: { Args: { p_id: string }; Returns: undefined }
+      rapport_portal_freigeben: { Args: { p_dokument: string; p_rapport: string }; Returns: Json }
+      rapport_portal_stand: { Args: { p_rapport: string }; Returns: Json }
+      rapport_portal_zurueckziehen: { Args: { p_rapport: string }; Returns: Json }
       rapport_speichern: { Args: { p: Json }; Returns: string }
       rapport_visieren: { Args: { p_id: string; p_rueckfrage?: string }; Returns: undefined }
       rechnung_angaben: { Args: { p: Json; p_id: string }; Returns: undefined }
@@ -24587,6 +24648,9 @@ export type Database = {
         }[]
       }
       werkvertrag_anzahlungsrechnung: { Args: { p_werkvertrag: string }; Returns: string }
+      werkvertrag_freigabe: { Args: { p_id: string }; Returns: Json }
+      werkvertrag_freigabe_anfragen: { Args: { p_id: string; p_notiz?: string }; Returns: Json }
+      werkvertrag_freigabe_zurueck: { Args: { p_grund: string; p_id: string }; Returns: Json }
       werkvertrag_status: { Args: { p?: Json; p_id: string; p_ziel: string }; Returns: undefined }
       wetter_baustellen: { Args: Record<PropertyKey, never>; Returns: Json }
       wetter_plz: { Args: Record<PropertyKey, never>; Returns: string[] }

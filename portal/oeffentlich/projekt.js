@@ -3,6 +3,8 @@
 // mit dem die Projektleitung im CRM arbeitet. Die Seite zählt nur, was sie zeigt.
 
 import { dp, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { fotoVon, personBild, vorhabenBild } from './bilder.js'
+import { maengelKarte } from './maengel.js'
 import { rueckmeldung } from './start.js'
 import { fuelle } from './texte.js'
 
@@ -77,47 +79,54 @@ function projekt(ctx, p, nr) {
   const fertig = alle.filter((m) => m.stand === 'erledigt').length
   const kopf = h(
     'section',
-    { klasse: 'karte gold', 'aria-labelledby': `projekt-${nr}` },
-    h('p', { klasse: 'etikett' }, t.etikett),
-    h('h2', { id: `projekt-${nr}`, klasse: 'vorhaben-titel' }, p.titel || t.titel),
-    p.satz ? h('p', { klasse: 'satz' }, p.satz) : null,
-    alle.length
-      ? h(
-          'p',
-          { klasse: 'fortschritt' },
-          h(
-            'span',
-            { klasse: 'balken', 'aria-hidden': 'true' },
-            alle.map((m) => h('i', { klasse: `ist-${TON[m.stand] ? m.stand : 'offen'}` })),
-          ),
-          // «0 von 6 abgeschlossen» klingt nach Stillstand: Am Anfang sagt die Seite, dass es losgegangen ist.
-          fertig === alle.length
-            ? t.alleFertig
-            : fertig === 0
-              ? t.anfang
-              : fuelle(t.fortschritt, { n: fertig, alle: alle.length }),
-        )
-      : null,
-    h(
-      'div',
-      { klasse: 'fuss' },
-      // Der Rückmeldetag nennt den Montagebeginn, solange er bevorsteht. Danach steht er hier als Angabe.
-      rueckmeldung(ctx.t.start, p.rueckmeldung, ctx.sprache) ??
-        (p.montage_ab
-          ? h(
-              'p',
-              { klasse: 'rueck' },
-              zeichen('uhr'),
-              h(
-                'span',
-                null,
-                h('strong', null, `${t.montageAb}${dp(ctx.sprache)}`),
-                tagLang(p.montage_ab, ctx.sprache),
-              ),
-            )
-          : null),
-    ),
+    { klasse: 'karte gold mit-bild neben', 'aria-labelledby': `projekt-${nr}` },
+    vorhabenBild(p.titel, ctx.t.beispielbild),
+    h('div', { klasse: 'karten-inhalt' }, kopfInhalt()),
   )
+  /** Was im Kopf steht: Titel, Stand in einem Satz, Fortschritt und der nächste Tag. */
+  function kopfInhalt() {
+    return [
+      h('p', { klasse: 'etikett' }, t.etikett),
+      h('h2', { id: `projekt-${nr}`, klasse: 'vorhaben-titel' }, p.titel || t.titel),
+      p.satz ? h('p', { klasse: 'satz' }, p.satz) : null,
+      alle.length
+        ? h(
+            'p',
+            { klasse: 'fortschritt' },
+            h(
+              'span',
+              { klasse: 'balken', 'aria-hidden': 'true' },
+              alle.map((m) => h('i', { klasse: `ist-${TON[m.stand] ? m.stand : 'offen'}` })),
+            ),
+            // «0 von 6 abgeschlossen» klingt nach Stillstand: Am Anfang sagt die Seite, dass es losgegangen ist.
+            fertig === alle.length
+              ? t.alleFertig
+              : fertig === 0
+                ? t.anfang
+                : fuelle(t.fortschritt, { n: fertig, alle: alle.length }),
+          )
+        : null,
+      h(
+        'div',
+        { klasse: 'fuss' },
+        // Der Rückmeldetag nennt den Montagebeginn, solange er bevorsteht. Danach steht er hier als Angabe.
+        rueckmeldung(ctx.t.start, p.rueckmeldung, ctx.sprache) ??
+          (p.montage_ab
+            ? h(
+                'p',
+                { klasse: 'rueck' },
+                zeichen('uhr'),
+                h(
+                  'span',
+                  null,
+                  h('strong', null, `${t.montageAb}${dp(ctx.sprache)}`),
+                  tagLang(p.montage_ab, ctx.sprache),
+                ),
+              )
+            : null),
+      ),
+    ]
+  }
   const weg = alle.length
     ? karte(
         t.weg,
@@ -136,7 +145,7 @@ function projekt(ctx, p, nr) {
         h(
           'p',
           { klasse: 'person' },
-          h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.zustaendig.name.slice(0, 1)),
+          personBild(p.zustaendig.name, fotoVon(ctx, p.zustaendig.name)),
           h('span', null, h('strong', null, p.zustaendig.name), h('br'), ctx.sicht.absender ?? ''),
         ),
         h('a', { klasse: 'knopf dunkel', href: `#hilfe/projekt:${p.id}` }, zeichen('brief'), t.frage),
@@ -148,7 +157,8 @@ function projekt(ctx, p, nr) {
       )
   const beide = spalten([weg], [leitung, alle.length ? h('p', { klasse: 'leise quelle' }, t.quelle) : null])
   beide.classList.add('projekt-spalten')
-  return [kopf, beide]
+  // Offene Punkte aus der Abnahme stehen vor dem Weg: das ist, was die Kundin jetzt wissen will.
+  return [kopf, maengelKarte(ctx, p.id), beide].filter(Boolean)
 }
 
 /**

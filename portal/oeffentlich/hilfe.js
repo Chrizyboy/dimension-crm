@@ -5,6 +5,7 @@ import { anliegenFormular, anliegenKarte } from './anliegen.js'
 import { merkeGelesen } from './anliegenListe.js'
 import { ruf } from './api.js'
 import { anrede, h, karte, spalten, zeichen } from './bausteine.js'
+import { fotoVon, personBild } from './bilder.js'
 import { kontaktLinks } from './kontakt.js'
 import { fuelle } from './texte.js'
 
@@ -31,7 +32,7 @@ export function zeigeHilfe(ctx, teil = '') {
       ? h(
           'p',
           { klasse: 'person' },
-          h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
+          personBild(p.name, fotoVon(ctx, p.name)),
           h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
         )
       : h('p', null, t.ohne),

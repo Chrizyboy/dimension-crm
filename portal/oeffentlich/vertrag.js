@@ -37,7 +37,8 @@ function ueberblick(ctx, d, ausWahl) {
   // Der Vertrag gehört zu genau einem Vorhaben an diesem Gebäude; sonst zeigt die Seite lieber nichts als das Falsche.
   const vorhaben = (ctx.sicht.vorgaenge ?? []).filter((v) => v.werkvertrag_id && v.objekt_id === d.objekt_id)
   const plan = vorhaben.length === 1 ? (ctx.sicht.zahlungen ?? []).find((z) => z.projekt_id === vorhaben[0].id) : null
-  const summe = ausWahl?.vertrag?.summe_inkl_rappen ?? plan?.summe_rappen
+  // Der Werklohn steht am Vertrag selbst; der Zahlungsplan kommt dazu, sobald das Projekt besteht.
+  const summe = ausWahl?.vertrag?.summe_inkl_rappen ?? plan?.summe_rappen ?? d.werklohn_rappen
   if (!summe) return null
   const gewaehlt = ausWahl
     ? (ausWahl.optionen ?? []).filter((o) => (ausWahl.vertrag.auswahl ?? []).includes(o.k)).map((o) => o.name)

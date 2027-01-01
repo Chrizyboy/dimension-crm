@@ -97,6 +97,7 @@ Chaque commande signée passe ici par les autorisations, la préparation et le m
 - Remise seulement quand aucun défaut ni travail restant n’est ouvert.
 - Les infos client aux étapes clés ne partent qu’après validation dans la [Boîte d’envoi](kapitel:outbox).
 - Halora avec portail client : la feuille de route informe aussi le client. Ne marquer une étape comme faite que si elle l’est vraiment ; la date apparaît dans le portail.
+- Halora avec portail client : les **réserves de la réception** et les défauts que le client signale lui-même apparaissent dans le portail sous « Projet », comme « Points en suspens », avec le texte du rapport ou le sien. Les défauts que tu saisis à la main dans le projet n’y apparaissent pas. Un point réglé reste affiché 30 jours comme réglé ; ta note reste interne.
 
 ## Questions fréquentes {#fragen}
 
@@ -115,6 +116,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 ## Nouveautés {#neu}
 
 - 01.01.2027 : Après la mise en service, le projet est **En service**. Il n’est **Terminé** que lorsque les étapes obligatoires, les défauts et toutes les tranches sont réglés. Le tableau de bord **Par site** ne montre que les sites avec des projets. **Planifié automatiquement** indique l’étape de l’e-mail au client.
+- 01.01.2027 : Portail client (Halora, encore désactivé) : sous « Projet », le client voit désormais les **points en suspens** après la réception : réserves du rapport de réception et ses propres signalements, chacun une seule fois. Les défauts saisis à la main et tes notes restent internes.
 - 01.01.2027 : Portail client (Halora, encore désactivé) : une étape clé n’est terminée pour le client que lorsque les travaux ont réellement eu lieu. Une étape ultérieure cochée à la main (par exemple « Pronovo annoncé ») ne termine plus **Préparation** ni **Montage** ; seul l’état du chantier le fait (montage commencé ou mise en service). Les étapes considérées comme faites uniquement pour cette raison ne figurent pas chez le client comme confirmées une à une.
 - 01.01.2027 : L’étape **Acompte** de la feuille de route passe maintenant à coup sûr à « fait » dès que la première tranche du plan de paiement est payée, même si les tranches n’ont pas de date d’échéance. Avant, elle pouvait rester ouverte. Dans le portail client (Halora, pas encore activé), **Nous en sommes ici** se trouve à l’étape clé jusqu’où le travail est arrivé ; ce qui manque encore avant s’appelle « reste à faire » chez le client.
 - 01.01.2027 : Halora, dès que le portail client est activé : le client voit la feuille de route de son projet sous forme d’**étapes clés** (commande, autorisations et subventions, préparation, montage, mise en service et réception, clôture). Ce que tu coches ou marques comme déposé dans la feuille de route apparaît aussitôt chez lui, avec la date. Il ne voit jamais les notes, les délais ni les étapes internes.

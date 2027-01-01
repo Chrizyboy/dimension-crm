@@ -6,6 +6,28 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.72
+
+- Rechnungen (Halora): Wer freigibt, steht mit Namen da. Wer nicht freigeben darf, drückt **Zur Freigabe geben**, die Freigebenden bekommen eine Glocke. Eine gestellte Halora-Rechnung stornieren nur die Freigebenden.
+- Zahlungserinnerung und Mahnung beginnen mit dem Namen des Kunden und enden mit Absender und Firma. Eine Mail mit leerem Platzhalter lässt sich nicht mehr freigeben.
+- Projekte: Nach der Inbetriebnahme steht das Projekt auf **In Betrieb**, abgeschlossen ist es erst, wenn Fahrplan, Mängel und Raten erledigt sind. Fahrplan-Schritte in Klartext.
+- Monteur: Auf der Startseite gibt es die Karte **Baustelle & Rapporte**. Eine Rechnung ohne Mengenangabe öffnet wieder.
+
+## 1.3.71
+
+- Kundenportal (Halora, noch aus): Das Portal hat **Bilder** (Offerte, Varianten, Anlage, Weitere Leistungen), bei der Anlage die Live-Ansicht **Jetzt gerade** (sobald die Anlage beim Hersteller angebunden ist) und neben der Ansprechperson ihr **Foto**. Das Foto lädt jede Person selbst hoch: Mein Konto › **Mein Foto**.
+- Kundenportal (Halora, noch aus): Jede **Variante** und jede **Option** hat ihr eigenes Bild, keines steht zweimal: Die Varianten zeigen dasselbe Haus je anders ausgestattet (am PC nebeneinander), die Optionen auch Notstrom, Lastmanagement und den Speicher in seinen Grössen. Beim Zusammenstellen zeigt das grosse Hausbild, was gewählt ist. Das gilt auch für **Wärmepumpe, Klima und Dach**: Die Varianten zeigen ihre Bauart (zum Beispiel aussen aufgestellt, innen aufgestellt, mit Erdsonde; Wandgerät, Multi-Split, Truhengerät; neue Ziegel, Dämmung, Dachfenster), die Optionen ihr eigenes Bild (Warmwasserspeicher, Pufferspeicher, Rückbau, Raumregler, Dachrinnen, Gerüst).
+- Kundenportal (Halora, noch aus), nach der unabhängigen Prüfung: Der **Werklohn** steht vor der Unterschrift immer auf der Seite. Nach der Wahl einer Variante steht da, wie es weitergeht. Ist der Termin schon bald, bittet die Seite beim Verschieben um einen Anruf. Als **Ansprechperson** steht schon vor der ersten Offerte, wer die Anfrage hat.
+- Kundenportal (Halora, noch aus): Ein **Termin** steht auch im Portal, wenn er abgemacht wird, während die Offerte schon in Arbeit ist. In der Kopfzeile heisst es bei mehreren Antworten richtig «2 neue Antworten».
+- Kundenportal (Halora, noch aus): Eine **Richtofferte** steht im Portal als **Richtpreis**: nicht bestellbar, der Kunde kann **Termin anfragen**. Bestehende Kunden können **Weitere Leistungen** anfragen. Beim Freigeben fürs Portal geht auf Wunsch eine kurze Hinweis-Mail mit (Häkchen **Kunde per E-Mail informieren**).
+- Kundenportal (Halora, noch aus): Hat eine Offerte mehrere **Varianten**, vergleicht der Kunde sie mit Preis und PDF und wählt eine. Danach stellt er genau diese Variante zusammen. In der Offert-Akte steht **Varianten im Portal** mit dem Stand der Wahl.
+- Kundenportal (Halora, noch aus): Der Kunde kann seine hochgeladenen Dateien **ansehen und zurückziehen**, einer Störungsmeldung **Fotos** anhängen und auf unsere Antwort eine **Rückfrage** stellen. Er findet das **Inbetriebnahme-Protokoll** (nach **Fürs Kundenportal freigeben** in der Rapport-Akte) und unter «Projekt» die **offenen Punkte** nach der Abnahme.
+- Werkverträge (Halora): **Freigeben und unterschreiben** können nur Chris und Andreas. Alle anderen klicken **Freigabe anfragen**. Wird ein freigegebener Vertrag geändert, gilt die Freigabe nicht mehr; hat eine zeichnende Person ihn zurückgegeben, sieht das auch die andere. Auch **Stornieren** und **In den Papierkorb** gibt es bei Halora nur für die beiden.
+- Kundenportal (Halora, noch aus): Beim Vertrag aus der Auswahl stehen dieselben **Zahlungsbedingungen** wie beim Auftrag zur Wahl, auch eigene Raten. Im Portal heisst jede Zahlung überall gleich: Anzahlung, Zwischenrechnung, Schlussrechnung.
+- Kundenportal (Halora, noch aus): Unter «Das haben wir bereits für Sie erledigt» steht neu **Ihre Anlage ist beim Netzbetreiber angemeldet.** statt «Wir haben … angemeldet».
+- Automationen: Eine Aufgabe «an eine Rolle» geht nur noch an Personen, die das Mandat des Datensatzes haben.
+- Anfragen von halora.ch bringen Gebäudeart und Batterie aus dem Rechner in den Lead. Eine Gemeinde wird nie ein Grossprojekt.
+
 ## 1.3.70
 
 - Leads, Offerten und Verträge: **eine gemeinsame Liste «Bis zum Vertrag»** ersetzt die fünf Checklisten (Vor Ort, Besichtigung, Unterlagen, Richtofferte, Vertragsversand). Sie steht in jeder Akte gleich und zeigt, was bis zum Vertrag noch fehlt.

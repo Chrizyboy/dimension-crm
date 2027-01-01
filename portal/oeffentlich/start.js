@@ -1,8 +1,10 @@
 // Startseite: wo steht mein Vorhaben, wann höre ich wieder von Halora, wer ist zuständig. Alle Angaben kommen
 // fertig aus der Datenbank; die Seite verspricht nichts, was dort nicht steht.
 
+import { leistungKarte, richtpreisZu, terminKnopf } from './anfrage.js'
 import { anliegenKarte } from './anliegen.js'
 import { chf, dp, h, karte, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { fotoVon, personBild } from './bilder.js'
 import { kontaktLinks } from './kontakt.js'
 import { terminKarten } from './termin.js'
 import { fuelle } from './texte.js'
@@ -130,6 +132,15 @@ export function wartetAuf(ctx, u) {
 /** Der eine Knopf, der zum Stand passt: Offerte ansehen (oder zusammenstellen) oder Werkvertrag unterschreiben. Sonst keiner. */
 function schritt(ctx, v, dokumente) {
   const t = ctx.t.start
+  // Richtpreis: ansehen und den Termin vor Ort anfragen. Bestellen lässt er sich nicht.
+  const richt = v.phase === 'offerte_bereit' && v.offerte_id ? richtpreisZu(ctx, v.offerte_id) : null
+  if (richt)
+    return h(
+      'div',
+      { klasse: 'zeile-knoepfe' },
+      h('a', { klasse: 'knopf haupt', href: '#unterlagen' }, zeichen('datei'), ctx.t.anfrage.richtpreis.ansehen),
+      terminKnopf(ctx, richt, 'knopf dunkel'),
+    )
   if (v.phase === 'offerte_bereit') {
     // Liegt der Werkvertrag aus der Auswahl schon zum Unterschreiben bereit, ist das der nächste Schritt.
     const bereit = (ctx.sicht.wahl ?? []).find((x) => x.vertrag?.fassung_id && x.vertrag.moeglich)?.vertrag
@@ -166,12 +177,15 @@ function vorhaben(ctx, v, nr) {
           .map((d) => wartetAuf(ctx, d.unterschrift))
           .find(Boolean)
       : ''
+  // Liegt zu diesem Vorhaben ein Richtpreis bereit, sagt die Seite das, statt von einer Offerte zu reden.
+  const richt = v.phase === 'offerte_bereit' && v.offerte_id ? richtpreisZu(ctx, v.offerte_id) : null
+  const satz = fehlt || (richt ? ctx.t.anfrage.richtpreis.startSatz : v.satz)
   return h(
     'section',
     { klasse: 'karte gold', 'aria-labelledby': `vorhaben-${nr}` },
     h('p', { klasse: 'etikett' }, t.stand),
     h('h2', { id: `vorhaben-${nr}`, klasse: 'vorhaben-titel' }, v.titel || t.vorhaben),
-    fehlt || v.satz ? h('p', { klasse: 'satz' }, fehlt || v.satz) : null,
+    satz ? h('p', { klasse: 'satz' }, satz) : null,
     ...(projekt?.meilensteine?.length ? leiter(ctx, projekt) : stationen(t, Number(v.station) || 0)),
     schritt(ctx, v, ctx.sicht.dokumente ?? []),
     h(
@@ -307,7 +321,7 @@ export function zeigeStart(ctx) {
         h(
           'p',
           { klasse: 'person' },
-          h('span', { klasse: 'rund', 'aria-hidden': 'true' }, p.name.slice(0, 1)),
+          personBild(p.name, fotoVon(ctx, p.name)),
           h('span', null, h('strong', null, p.name), h('br'), ctx.sicht.absender ?? ''),
         ),
         // Ein Weg zuerst: die Nachricht im Portal (sie bleibt sichtbar, mit Antwort). Daneben Telefon und E-Mail zum
@@ -340,6 +354,8 @@ export function zeigeStart(ctx) {
           (ctx.sicht.erledigt ?? []).filter((e) => e.text),
         ),
         person,
+        // Für bestehende Kundinnen und Kunden: nachbestellen, ohne ein neues Formular auf der Website zu suchen.
+        (ctx.sicht.projekte ?? []).length || (ctx.sicht.anlagen ?? []).length ? leistungKarte(ctx) : null,
       ],
     ),
   ]

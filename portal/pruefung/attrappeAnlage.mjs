@@ -74,3 +74,26 @@ export function anlageSicht(welt) {
     ],
   }
 }
+
+/**
+ * Werte von jetzt zur Anlage (nur wenn ein Test das einschaltet): `an` = eben gemeldet, `alt` = seit Stunden nichts.
+ * Erfundene Beispielwerte, gleiche Form wie `portal_sicht.live` (Anlage → Werte).
+ */
+export function liveSicht(welt) {
+  if (!welt.live || welt.projekt !== 'fertig') return {}
+  const vor = welt.live === 'alt' ? 5 * 3600000 : 3 * 60000
+  return {
+    live: {
+      [ANLAGE]: {
+        stand_am: new Date(Date.now() - vor).toISOString(),
+        quelle: 'Huawei FusionSolar',
+        pv_w: 4200,
+        haus_w: 1150,
+        speicher_w: 2000,
+        netz_w: 1050,
+        speicher_prozent: 68,
+        heute_wh: 18400,
+      },
+    },
+  }
+}

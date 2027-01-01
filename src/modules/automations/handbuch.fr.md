@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-29
+stand: 2027-01-01
 rollen: administration
 ---
 
@@ -47,6 +47,8 @@ Quand quelque chose se passe, Halora Work fait les étapes suivantes : tâches, 
 - Le moteur tourne sur le serveur chaque minute, même si personne n’a Halora Work ouvert.
 - Seul le nouveau déclenche : ce qui s’est passé avant l’activation ou vient de la reprise ne compte pas.
 - Les tâches apparaissent sous [Tâches](kapitel:tasks) et sur [Ma journée](kapitel:today).
+- Les tâches et les notifications « à un rôle » ne vont qu’aux personnes qui voient le mandat du dossier. Si personne n’y a ce rôle, l’entrée suivante de l’automatisation s’applique (en général l’administration).
+- Nouvelle commande, aussi après la signature dans le portail client : l’automatisation **Offre acceptée : préparer la commande** crée le brouillon de la facture d’acompte et donne à la comptabilité la tâche « Vérifier et émettre la facture d’acompte ». L’émission et l’envoi se font à la main. La personne qui reçoit la tâche se règle dans l’automatisation.
 
 ## Règles {#regeln}
 
@@ -66,6 +68,7 @@ Les nouveaux déclencheurs sont construits par le développement dans la base de
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Les tâches et les notifications « à un rôle » ne vont plus qu’aux personnes ayant le mandat du dossier. Avant, la tâche « Vérifier et émettre la facture d’acompte » d’une commande Halora pouvait arriver chez quelqu’un qui ne voit pas Halora et restait alors invisible.
 - 29.12.2026 : Les messages pour des dossiers du mandat Halora mentionnent Halora Energie, info@halora.ch et www.halora.ch au lieu de Dimension Solaire. Les modèles restent les mêmes, l’échange se fait à la création du message. Les étapes SMS sautent les numéros fixes suisses (« Pas de numéro de portable »).
 - 03.12.2026: Plus d’onglet en haut : Paramètres › Mon compte › **Automatisations** › lien vers le module.
 - 27.11.2026: Les automatisations n’ont plus d’entrée propre : ouvrir **Paramètres** (en bas de la barre latérale), puis **Automatisations** en haut.

@@ -140,6 +140,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 01.01.2027: [Mein Konto](/konto), neu **Mein Foto**: Es erscheint im Kundenportal und in Kundenmails von Halora neben deinem Namen. Nur du lädst es hoch (**Foto hochladen**, **Foto ersetzen**, **Entfernen**). Ohne Foto steht dort dein Anfangsbuchstabe.
 - 01.01.2027: Unter **Personen › Bereiche** fehlen Bereiche, die einem anderen folgen (Lager wie Einkauf); eine Zeile nennt die Bereiche, die alle immer sehen. **Mein Konto** prüft Telefon und Mobil und speichert sie wie «+41 76 123 45 67». Das Design-System sehen angemeldet nur Administratoren.
 - 31.12.2026: [Mein Konto](/konto), **Meine Unterschrift**: neues Häkchen **Meine Unterschrift darf in Werkverträge aus dem Kundenportal gesetzt werden** (nur für Personen, die dafür vorgesehen sind). Nur du setzt und entfernst es.
 - 23.12.2026: **Hell** oder **Dunkel** wählt jede Person in [Mein Konto](/konto) unter **Darstellung** oder oben im Menü beim Bild. Die Wahl gilt für diese Person auf PC und Handy und bleibt beim nächsten Start.

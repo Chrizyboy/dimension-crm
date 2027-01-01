@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 10 (Entscheid 0074): der Termin bei der Kundin zu Hause.
 -- Ausführen: npm run db:test
 begin;
-select plan(30);
+select plan(32);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -147,9 +147,24 @@ select ok((select public.portal_sicht((select wert ->> 'token' from t where name
              @> '{"stand": "beantwortet", "antwort": "Ihr neuer Termin: 13.03.2099, 15.00 Uhr."}'),
   'Unter «Ihre Fragen und Meldungen» steht die Antwort');
 
--- ---------- Vorbei ----------
+-- ---------- Offerte schon in Arbeit, Termin steht noch bevor ----------
 reset role;
 update public.verkaufschancen set stufe = 'zur_offerte' where id = '00000000-0000-0000-0000-0000000097f1';
+set local role service_role;
+select is((select jsonb_array_length(public.portal_sicht((select wert ->> 'token' from t where name = 'a1')) -> 'termine')), 1,
+  'Ein Termin in der Zukunft steht auch im Portal, wenn die Anfrage schon bei der Offerte ist');
+
+-- ---------- Kein Interesse ----------
+reset role;
+update public.verkaufschancen set stufe = 'kein_interesse' where id = '00000000-0000-0000-0000-0000000097f1';
+set local role service_role;
+select is((select jsonb_array_length(public.portal_sicht((select wert ->> 'token' from t where name = 'a1')) -> 'termine')), 0,
+  'Ohne Interesse zeigt das Portal den alten Zeitpunkt nicht als Termin');
+
+-- ---------- Vorbei ----------
+reset role;
+update public.verkaufschancen set stufe = 'zur_offerte', termin_am = now() - interval '1 hour'
+ where id = '00000000-0000-0000-0000-0000000097f1';
 set local role service_role;
 select is((select jsonb_array_length(public.portal_sicht((select wert ->> 'token' from t where name = 'a1')) -> 'termine')), 0,
   'Nach dem Termin zeigt das Portal keinen Termin mehr');

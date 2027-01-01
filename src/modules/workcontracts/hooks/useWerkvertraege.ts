@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ladeAuftragsOfferte, ladeEinstellung, ladeStandorte, ladeVertraege } from '../services/werkvertraege'
+import { ladeVertragFreigabe } from '../services/freigabe'
 
 /** Zwischenspeicher-Schlüssel der Werkverträge. */
 export const VERTRAG_SCHLUESSEL = ['werkvertraege'] as const
@@ -45,5 +46,18 @@ export function useWerkvertragEinstellung() {
     queryKey: [...VERTRAG_SCHLUESSEL, 'einstellung'],
     queryFn: ladeEinstellung,
     staleTime: 10 * 60_000,
+  })
+}
+
+/**
+ * Stand der Freigabe eines Werkvertrags. Kennt die Datenbank die Regel noch nicht (älterer Stand), gilt «keine
+ * Regel»: Gesperrt wird ohnehin in der Datenbank, die Oberfläche blendet nur aus, was nicht geht.
+ */
+export function useVertragFreigabe(id: string | null) {
+  return useQuery({
+    queryKey: [...VERTRAG_SCHLUESSEL, 'freigabe', id],
+    queryFn: () => ladeVertragFreigabe(id ?? ''),
+    enabled: id !== null,
+    retry: false,
   })
 }

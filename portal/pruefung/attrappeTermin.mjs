@@ -55,7 +55,8 @@ export function terminAktion(welt, a) {
       stand: 'offen',
       nummer: null,
       termin_am: null,
-      rueckmeldung_bis: '2027-01-04',
+      // Mit «/termin-bald» läge die übliche Antwortfrist erst nach dem Termin vom 12.01.
+      rueckmeldung_bis: welt.terminBald ? '2027-01-13' : '2027-01-04',
       ueberfaellig: false,
       antwort: null,
       beantwortet_am: null,
@@ -63,7 +64,7 @@ export function terminAktion(welt, a) {
     })
     welt.zaehler.vorgaenge++
   }
-  return [200, { ok: true, rueckmeldung_bis: '2027-01-04' }]
+  return [200, { ok: true, rueckmeldung_bis: welt.terminBald ? '2027-01-13' : '2027-01-04' }]
 }
 
 /** Was die Kundensicht vor dem ersten Termin zeigt (ersetzt Vorhaben, Unterlagen und «Bisher erledigt»). */

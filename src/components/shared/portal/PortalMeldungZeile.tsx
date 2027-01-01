@@ -53,16 +53,19 @@ export function PortalMeldungZeile({
   }
 
   const Huelle = alsEintrag ? 'li' : 'div'
+  // Eine Rückfrage heisst auch so: Sie gehört zu einem Thema, das schon eine Antwort hat.
+  const art = m.zu_id ? t('kundenseite.portal.meldungen.rueckfrage') : t(`kundenseite.portal.meldungen.art.${m.art}`)
+  const fotos = m.anhaenge ?? []
   return (
     <Huelle className="border-border flex flex-col gap-1 border-t pt-2 first:border-t-0 first:pt-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-medium">
           {m.service_fall_id ? (
             <a className="hover:underline" href={`#/aftersales?fall=${m.service_fall_id}`}>
-              {t(`kundenseite.portal.meldungen.art.${m.art}`)} {m.nummer ?? ''}
+              {art} {m.nummer ?? ''}
             </a>
           ) : (
-            t(`kundenseite.portal.meldungen.art.${m.art}`)
+            art
           )}
         </span>
         <Badge ton={m.ueberfaellig ? 'kritisch' : TON[m.stand]}>
@@ -78,6 +81,12 @@ export function PortalMeldungZeile({
           : ''}
       </p>
       <p className="whitespace-pre-line">{m.text}</p>
+      {fotos.length > 0 && (
+        <p className="text-muted-foreground text-xs">
+          {t('kundenseite.portal.meldungen.fotos', { namen: fotos.map((f) => f.name).join(', ') })}{' '}
+          {t('kundenseite.portal.meldungen.fotosWo')}
+        </p>
+      )}
       {m.antwort ? (
         <div className="bg-muted/60 rounded-lg p-2">
           <p className="text-muted-foreground text-xs">

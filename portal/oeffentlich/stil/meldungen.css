@@ -122,6 +122,52 @@
   margin-top: 8px;
 }
 
+/* Rückfrage zum selben Thema: eingerückt unter der ersten Meldung, mit eigener Antwort. */
+.folge {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+  padding-left: 14px;
+  border-left: 3px solid var(--linie);
+}
+.rueckfrage {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+.rueckfrage[hidden],
+.rueckzug-frage[hidden],
+.fotos[hidden] {
+  display: none;
+}
+.rueckfrage textarea {
+  width: 100%;
+}
+.meldung-fotos {
+  overflow-wrap: anywhere;
+}
+/* Eigene Uploads: Stand und Knöpfe rechts, am Handy darunter. */
+.hochgeladen-rechts {
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+.rueckzug-frage {
+  margin: 6px 0 0;
+  font-weight: 500;
+}
+.fotos .feld-titel {
+  font-weight: 500;
+}
+.fotos .datei-knopf {
+  justify-self: start;
+}
+@media (max-width: 560px) {
+  .hochgeladen-rechts {
+    justify-items: start;
+  }
+}
+
 /* Seite «Ihr Zugang». */
 .feld input[type='text'],
 .feld input[type='email'] {

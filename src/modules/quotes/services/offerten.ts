@@ -114,10 +114,20 @@ export async function legeOfferteAn(angaben: Record<string, unknown>): Promise<s
   return data
 }
 
-/** Merkt eine Offerte als unverbindliche Richtofferte (nie annehmbar, kein Werkvertrag daraus). */
+/**
+ * Merkt eine Offerte als unverbindliche Richtofferte (Entscheid 0086): nie annehmbar, kein Werkvertrag daraus. Im
+ * Kundenportal erscheint sie als Richtpreis, nicht bestellbar, mit «Termin anfragen».
+ */
 export async function markiereRichtofferte(offerteId: string): Promise<void> {
   const { error } = await db().from('offerten').update({ richtofferte: true }).eq('id', offerteId)
   if (error) throw error
+}
+
+/** Ist diese Offerte eine Richtofferte? (Die Liste `offerten_liste` führt das Kennzeichen nicht.) */
+export async function istRichtofferte(offerteId: string): Promise<boolean> {
+  const { data, error } = await db().from('offerten').select('richtofferte').eq('id', offerteId).maybeSingle()
+  if (error) throw error
+  return data?.richtofferte === true
 }
 
 /** Zuständige Person ändern (V193: offerPerson von Hand überschreiben). */

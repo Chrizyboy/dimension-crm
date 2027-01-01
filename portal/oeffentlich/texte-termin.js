@@ -17,6 +17,8 @@ export const TERMIN = {
     nochmal: 'Noch einmal senden',
     wunsch:
       'Ihr Wunsch ist bei uns angekommen. Wir melden uns bis spätestens {tag} mit einem neuen Vorschlag. Der Termin oben bleibt eingetragen, bis wir ihn gemeinsam geändert haben.',
+    wunschKnapp:
+      'Ihr Wunsch ist bei uns angekommen. Ihr Termin ist schon bald: Rufen Sie uns bitte an, damit wir ihn rechtzeitig verschieben können. Der Termin oben bleibt eingetragen, bis wir ihn gemeinsam geändert haben.',
     wunschVerzug:
       'Ihr Wunsch ist bei uns angekommen. Zugesagt war eine Antwort bis {tag}. Das tut uns leid. Wir melden uns so schnell wie möglich.',
     ablauf: 'So läuft der Termin ab',
@@ -48,6 +50,8 @@ export const TERMIN = {
     nochmal: 'Envoyer à nouveau',
     wunsch:
       'Nous avons bien reçu votre demande. Nous vous proposons une nouvelle date au plus tard le {tag}. Le rendez-vous ci-dessus reste inscrit jusqu’à ce que nous l’ayons modifié ensemble.',
+    wunschKnapp:
+      'Nous avons bien reçu votre demande. Votre rendez-vous est très proche : merci de nous appeler pour que nous puissions le déplacer à temps. Le rendez-vous ci-dessus reste inscrit jusqu’à ce que nous l’ayons modifié ensemble.',
     wunschVerzug:
       'Nous avons bien reçu votre demande. Une réponse était promise pour le {tag}. Nous en sommes désolés et vous contactons au plus vite.',
     ablauf: 'Déroulement du rendez-vous',

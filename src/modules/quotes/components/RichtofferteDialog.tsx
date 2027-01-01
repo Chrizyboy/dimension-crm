@@ -154,6 +154,7 @@ export default function RichtofferteDialog({
       ...(ergebnis.kwp > 0 ? { leistung_kwp: ergebnis.kwp, anzahl_module: ergebnis.module } : {}),
       ...(ergebnis.speicherKwh > 0 ? { batterie: `${ergebnis.speicherKwh} kWh` } : {}),
     })
+    // Im Kundenportal ist sie damit ein Richtpreis: nicht bestellbar, mit «Termin anfragen».
     await markiereRichtofferte(id)
     // Varianten in die Offerte (Chris 1.1.2027); gewählt ist die angekreuzte, vollständige.
     if (varianten.length > 1)

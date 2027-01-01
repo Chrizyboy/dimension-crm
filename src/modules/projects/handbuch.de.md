@@ -97,6 +97,7 @@ Jeder unterschriebene Auftrag läuft hier über Bewilligungen, Vorbereitung und 
 - Übergabe erst, wenn keine Mängel oder Restarbeiten mehr offen sind.
 - Kundeninfos bei Meilensteinen gehen nur nach Freigabe im [Ausgangskorb](kapitel:outbox) raus.
 - Halora mit Kundenportal: Der Fahrplan ist auch die Auskunft an den Kunden. Einen Schritt erst auf erledigt setzen, wenn er es wirklich ist; das Datum steht im Portal.
+- Halora mit Kundenportal: **Vorbehalte aus der Abnahme** und Mängel, die der Kunde selbst meldet, sieht er im Portal unter «Projekt» als «Offene Punkte», mit dem Wortlaut aus dem Rapport oder seinem eigenen. Mängel, die du von Hand im Projekt erfasst, sieht er nicht. Erledigst du einen Punkt, steht er im Portal noch 30 Tage als erledigt da; deine Notiz dazu bleibt intern.
 
 ## Häufige Fragen {#fragen}
 
@@ -115,6 +116,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 ## Neu {#neu}
 
 - 01.01.2027: Nach der Inbetriebnahme steht das Projekt auf **In Betrieb**. **Abgeschlossen** ist es erst, wenn die Pflichtschritte im Fahrplan, die Mängel und alle Raten erledigt sind. Der Leitstand zeigt **Nach Standort** nur Standorte mit Projekten. Im Fahrplan stehen die Schritte in Klartext (z. B. «Technisches Anschlussgesuch (TAG)», «Material bestellt / bereit»). **Automatisch geplant** nennt den Meilenstein der Kunden-Mail.
+- 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde sieht unter «Projekt» neu die **offenen Punkte** nach der Abnahme: Vorbehalte aus dem Abnahme-Rapport und eigene Meldungen, jeden nur einmal. Von Hand erfasste Mängel und deine Notizen bleiben intern.
 - 01.01.2027: Kundenportal (Halora, noch aus): Ein Meilenstein gilt für den Kunden erst als abgeschlossen, wenn wirklich gebaut wurde. Ein von Hand abgehakter späterer Schritt (zum Beispiel «Pronovo angemeldet») macht **Vorbereitung** und **Montage** nicht mehr fertig; das tut erst der Baustand (Montage begonnen oder Inbetriebnahme). Schritte, die nur dadurch als erledigt gelten, stehen beim Kunden nicht als einzeln bestätigt.
 - 01.01.2027: Der Schritt **Anzahlung** im Fahrplan wird jetzt sicher erledigt, sobald die erste Rate des Zahlungsplans bezahlt ist, auch wenn die Raten kein Fälligkeitsdatum haben. Vorher konnte er offen bleiben. Im Kundenportal (Halora, noch aus) steht **Hier stehen wir** beim Meilenstein, bis zu dem die Arbeit gekommen ist; was davor noch fehlt, heisst beim Kunden «noch offen».
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde sieht den Fahrplan seines Projekts als **Meilensteine** (Auftrag, Bewilligungen und Förderung, Vorbereitung, Montage, Inbetriebnahme und Abnahme, Abschluss). Was du im Fahrplan erledigst oder als eingereicht setzt, steht sofort bei ihm, mit Datum. Notizen, Fristen und interne Schritte sieht er nie.
