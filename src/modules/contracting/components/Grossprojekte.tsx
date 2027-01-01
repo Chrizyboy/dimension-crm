@@ -63,7 +63,8 @@ export default function Grossprojekte({
         <ProjektSeite
           g={projekt}
           onZurueck={() => {
-            onNavigation({ projekt: null })
+            // Der Knopf heisst «In Arbeit»: dorthin zurück, nicht auf die Startansicht «Diese Woche».
+            onNavigation({ ansicht: 'pipeline', projekt: null })
           }}
         />
       </div>

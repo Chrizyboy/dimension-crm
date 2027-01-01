@@ -44,7 +44,7 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await dialog.getByLabel('Gemeinde').fill('Bulle')
   await dialog.getByLabel('Bauherrschaft', { exact: true }).fill('Fromagerie Test SA')
   await dialog.getByRole('combobox', { name: 'Art der Bauherrschaft' }).click()
-  await page.getByRole('option', { name: 'Firma' }).click()
+  await page.getByRole('option', { name: 'Firma', exact: true }).click()
   await dialog.getByRole('combobox', { name: 'Nutzung' }).click()
   await page.getByRole('option', { name: 'Kühlung' }).click()
   await dialog.getByLabel('Geeignete Dachfläche (m²)').fill('1200')
@@ -87,6 +87,9 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await expect(page.getByRole('link', { name: 'Zum Lead' })).toBeHidden()
   // Erst «An Verkauf übergeben» legt Kunde und Lead an.
   await page.getByRole('button', { name: 'An Verkauf übergeben' }).click()
+  const uebergabe = page.getByRole('dialog', { name: /an den Verkauf übergeben\?/ })
+  await expect(uebergabe).toContainText('Legt Kunde und Lead an')
+  await uebergabe.getByRole('button', { name: 'An Verkauf übergeben' }).click()
   await expect(page.getByRole('link', { name: 'Zum Lead' })).toBeVisible()
   const stufen = page.getByRole('list', { name: 'Stufen bis zum Vertrag' })
   await expect(stufen.getByRole('button', { name: /Qualifizieren/ })).toHaveAttribute('aria-current', 'step')
@@ -127,6 +130,7 @@ test('Grossprojekt erfassen, bewerten, beobachten und bewilligen', async ({ page
   await expect(page.getByRole('button', { name: 'Dossier nochmals senden' })).toBeVisible()
   expect(await verstoesse(page)).toEqual([])
   // In «In Arbeit» steht es unter «Erstkontakt» mit dem nächsten Schritt.
+  // Zurück aus der Akte führt nach «In Arbeit».
   await page.getByRole('button', { name: /^In Arbeit/ }).click()
   const spalte = page.getByRole('region', { name: 'Erstkontakt' })
   await expect(spalte.getByRole('button', { name: /Fromagerie Test SA.*Betriebsleiter anrufen/ }).first()).toBeVisible()
