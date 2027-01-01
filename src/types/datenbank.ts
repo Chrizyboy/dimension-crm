@@ -10320,6 +10320,7 @@ export type Database = {
           portal_wahl: NonNullable<Json>
           rabatt_prozent: number | null
           richtofferte: boolean
+          richtwerte: Json | null
           sprache: string
           standort_id: string | null
           status: string
@@ -10375,6 +10376,7 @@ export type Database = {
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           richtofferte?: boolean
+          richtwerte?: Json | null
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -10429,6 +10431,7 @@ export type Database = {
           portal_wahl?: NonNullable<Json>
           rabatt_prozent?: number | null
           richtofferte?: boolean
+          richtwerte?: Json | null
           sprache?: string
           standort_id?: string | null
           status?: string
@@ -22890,6 +22893,7 @@ export type Database = {
       ausgang_kontext: { Args: { p_id: string }; Returns: Json }
       ausgang_planen: { Args: { p_ids: string[]; p_sende_ab: string }; Returns: number }
       ausgang_pruefen: { Args: { p_id: string }; Returns: Json }
+      ausgang_rahmen: { Args: { p_id: string }; Returns: Json }
       ausgang_ruecklauf: { Args: { p_id: string; p_zurueck?: boolean }; Returns: undefined }
       ausgang_verwerfen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       ausgang_zurueck: { Args: { p_an?: string; p_id: string; p_notiz: string }; Returns: string }
@@ -24468,6 +24472,7 @@ export type Database = {
       tranche_verrechnen: { Args: { p_id: string }; Returns: string }
       unterschrift_portal: { Args: Record<PropertyKey, never>; Returns: Json }
       unterschrift_portal_setzen: { Args: { p_an: boolean }; Returns: Json }
+      verkauf_feiertage: { Args: { p_bis: string; p_von: string }; Returns: string[] }
       versand_ergebnisse: {
         Args: { p_ids: string[] }
         Returns: {

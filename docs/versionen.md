@@ -6,11 +6,19 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.73
+## 1.3.74
 
 - **Halora nur noch Deutsch:** Das Kundenportal von Halora gibt es nur auf Deutsch (Anmeldeseite ohne Umschalter, Codes, Belege, Einladung). Neue Offerten, Werkverträge, Rechnungen und Wartungsverträge von Halora sind deutsch.
 - Im Mandat Halora ist Halora Work deutsch, die Wahl **Sprache** fällt dort weg (oben im Menü, in Mein Konto, am Lead, am Kunden, am Auftrag). Die Monteure behalten ihre Sprache. Dimension Solaire bleibt bei Deutsch und Französisch.
 - Französisch ist nur ausgeblendet und lässt sich über eine Einstellung wieder einschalten.
+
+## 1.3.73
+
+- Kundenmails im Mandat Halora kommen im **Halora-Design**: Logo, Karte der zuständigen Person mit Foto, Handynummer und Mail, Firmenangaben, und mit dem Knopf **Zum Kundenportal**, sobald der Kunde dort Zugang hat. Gilt für alle Mails an Kunden (Offerte, Nachfassen, Termin, Vertrag, Rechnung, Service, Wartung, Portal).
+- Offerten: neue Mail-Texte; die **Richtofferte-Mail** nennt Investition, Bandbreite und Termin vor Ort ab wie im PDF.
+- Offerten: an einer Richtofferte **«Verbindliche Offerte erstellen»** (mit dem Eturnity-PDF wird dieselbe Offerte verbindlich). Bei einer Richtpreis-Anfrage legt «Bearbeiten» keine gewöhnliche Offerte mehr an. Die Richtofferte nimmt Dachfläche und Verbrauch aus der Besichtigung; Varianten und neue Version melden falsche Beträge und nicht erkannte PDFs.
+- Werkvertrag: nennt alle Anlagen (z. B. Solaranlage und Wärmepumpe), hakt die Optionen der gewählten Variante an und zeigt die Fälligkeit der gestellten Rechnung.
+- Leads: die Uhr «ohne Anruf» ruht an Feiertagen und am Wochenende; ein Termin bleibt auch bei einem Lead, der schon bei der Offerte ist; ans Grossprojekt nur noch bei gleicher Firma oder Adresse.
 
 ## 1.3.72
 

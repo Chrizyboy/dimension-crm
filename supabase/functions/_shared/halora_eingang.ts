@@ -70,6 +70,7 @@ const HERKUNFT: [string, string[], number][] = [
  * Herkunft aus der Anfrage, flach oder im Objekt `herkunft`/`attribution` (der Website-Chat wählt). Die Website
  * ersetzt eine ältere Herkunft, sobald in derselben Sitzung ein neuer Anzeigen-Klick kommt; hier wird nur übernommen.
  */
+
 export function werbeHerkunft(k: Record<string, unknown>): Record<string, string> {
   const verschachtelt = [k.herkunft, k.attribution].find((v) => v && typeof v === 'object' && !Array.isArray(v)) as
     Record<string, unknown> | undefined
@@ -178,6 +179,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     art: 'neu',
     eingang_am:
       eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
+    // Halora führt alles auf Deutsch (Chris 1.1.2027: «es gibt kein französisch mehr»).
     sprache: 'de',
     kontakt: {
       ...nameTeilen(text(k.name, 160)),

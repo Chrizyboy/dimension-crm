@@ -73,6 +73,8 @@ export async function erfasseVersion(
     batterie?: string
     dokument?: { pfad: string; name: string }
     uebernehmen: boolean
+    /** Richtofferte wird mit dieser Version verbindlich (braucht PDF und Betrag). */
+    verbindlich?: boolean
   },
 ): Promise<number> {
   const { data, error } = await db().rpc('offerte_version_erfassen', { p_offerte: offerteId, p: v as Json })
@@ -114,13 +116,42 @@ export async function legeOfferteAn(angaben: Record<string, unknown>): Promise<s
   return data
 }
 
+/** Zahlen einer Richtofferte wie im PDF, für die Mail an den Kunden (Vorgabe Abschnitt 8). */
+export interface Richtwerte {
+  investition_rappen: number
+  von_rappen: number
+  bis_rappen: number
+  termin_ab: string | null
+}
+
 /**
- * Merkt eine Offerte als unverbindliche Richtofferte (Entscheid 0086): nie annehmbar, kein Werkvertrag daraus. Im
- * Kundenportal erscheint sie als Richtpreis, nicht bestellbar, mit «Termin anfragen».
+ * Merkt eine Offerte als unverbindliche Richtofferte (nie annehmbar, kein Werkvertrag daraus) und hält die Zahlen
+ * des PDFs fest, damit die Mail dieselben nennt.
  */
-export async function markiereRichtofferte(offerteId: string): Promise<void> {
-  const { error } = await db().from('offerten').update({ richtofferte: true }).eq('id', offerteId)
+export async function markiereRichtofferte(offerteId: string, richtwerte?: Richtwerte): Promise<void> {
+  const { error } = await db()
+    .from('offerten')
+    .update({ richtofferte: true, ...(richtwerte ? { richtwerte: richtwerte as unknown as Json } : {}) })
+    .eq('id', offerteId)
   if (error) throw error
+}
+
+/** Zahlen der Richtofferte für die Mail, null ohne (z. B. ältere Richtofferten). */
+export async function ladeRichtwerte(offerteId: string): Promise<Richtwerte | null> {
+  const { data, error } = await db().from('offerten').select('richtwerte').eq('id', offerteId).maybeSingle()
+  if (error) throw error
+  const r = data?.richtwerte as Partial<Richtwerte> | null | undefined
+  return r &&
+    typeof r.investition_rappen === 'number' &&
+    typeof r.von_rappen === 'number' &&
+    typeof r.bis_rappen === 'number'
+    ? {
+        investition_rappen: r.investition_rappen,
+        von_rappen: r.von_rappen,
+        bis_rappen: r.bis_rappen,
+        termin_ab: r.termin_ab ?? null,
+      }
+    : null
 }
 
 /** Ist diese Offerte eine Richtofferte? (Die Liste `offerten_liste` führt das Kennzeichen nicht.) */

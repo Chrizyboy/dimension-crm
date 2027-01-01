@@ -25,7 +25,10 @@ export function VarianteAusPdf({ o }: { o: Offerte }) {
   const { t } = useTranslation()
   const feld = useRef<HTMLInputElement>(null)
   const hinzufuegen = useOffertAenderung(async (datei: File) => {
-    const werte = leseEturnityOfferte(await pdfZeilen(datei))
+    // Ein PDF, das sich nicht lesen lässt, meldet dasselbe wie eines ohne Total (Prüfrunde 5, S5: «passiert nichts»).
+    const werte = await pdfZeilen(datei)
+      .then(leseEturnityOfferte)
+      .catch(() => ({ betragRappen: undefined }) as ReturnType<typeof leseEturnityOfferte>)
     if (werte.betragRappen === undefined) throw new Error('offerten.varianten.pdfUnlesbar')
     const bisher: OffertVariante[] = o.varianten.length
       ? o.varianten

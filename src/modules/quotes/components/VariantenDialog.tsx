@@ -9,6 +9,7 @@ import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel } from '@/services/fachfehler'
 import { useOffertAenderung } from '../hooks/useOfferten'
 import { setzeAngaben } from '../services/ablauf'
+import { variantenFehler } from '../lib/variantenPruefung'
 import type { Offerte, OffertVariante } from '../types'
 
 interface Zeile {
@@ -91,6 +92,11 @@ export default function VariantenDialog({ o, onSchliessen }: { o: Offerte; onSch
             <Button
               laedt={speichern.isPending}
               onClick={() => {
+                const falsch = variantenFehler(zeilen)
+                if (falsch) {
+                  setFehler(t(`offerten.varianten.fehler.${falsch.schluessel}`, { k: falsch.k }))
+                  return
+                }
                 setFehler(null)
                 speichern.mutate(undefined, {
                   onSuccess: onSchliessen,

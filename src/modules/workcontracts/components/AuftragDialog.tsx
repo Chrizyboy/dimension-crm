@@ -1,6 +1,7 @@
 import { ClipboardCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMandat } from '@/stores/mandat'
 import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
@@ -24,6 +25,8 @@ import {
   useWerkvertragEinstellung,
 } from '../hooks/useWerkvertraege'
 import { vorschlagGegenstand, vorschlagMaterial } from '../lib/vertragInhalt'
+import { optionenVorschlag } from '../lib/gewerke'
+import { aufteilen } from '../lib/positionen'
 import { berechneZahlungsplan, eigeneTranchen, ratenGueltig, ratenStart, vorschlagKondition } from '../lib/zahlungsplan'
 import { erstelleAuftrag, setzeVertragStatus, vorbereiteAuftrag } from '../services/werkvertraege'
 import type { AuftragsOfferte, EigeneRate, KonditionTranche, VertragAngaben } from '../types'
@@ -45,6 +48,7 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const { t } = useTranslation()
   const satz = useMwst()
   const standorte = useStandorte()
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const konditionen = useAuswahl('zahlungskondition')
   const einstellung = useWerkvertragEinstellung().data
   // Bearbeiten: Werte des bestehenden Vertrags; neu: Vorschläge aus Offerte und Einstellung.
@@ -67,6 +71,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const [angaben, setAngaben] = useState<VertragAngaben>(() => {
     const kopie = { ...alt?.angaben }
     delete kopie.zahlung
+    // Neuer Vertrag: Optionen der gewählten Variante schon angehakt (Prüfrunde 5, S2).
+    if (!alt) {
+      const vorschlag = optionenVorschlag(o, o.positionen ?? [])
+      if (vorschlag.length) kopie.gewaehlt = vorschlag
+    }
     return kopie
   })
   const [wert, setWert] = useState(
@@ -201,7 +210,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
               id="auftrag-standort"
               value={standortId}
               onValueChange={setStandortId}
-              optionen={(standorte.data ?? []).map((s) => ({ wert: s.id, text: s.name }))}
+              optionen={(standorte.data ?? [])
+                // Halora hat keinen Standort Bulle (Chris 15.12.2026); ist die Offerte schon dort, bleibt er wählbar
+                // (Prüfrunde 5, S9).
+                .filter((s) => !halora || s.kuerzel !== 'bulle' || s.id === standortId)
+                .map((s) => ({ wert: s.id, text: s.name }))}
             />
           </Feld>
           {kundenSprachen.length > 1 && (
@@ -287,7 +300,13 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           <AkteAbschnitt titel={t('werkvertraege.auftrag.imVertrag')}>
             <VertragFelder
               angaben={angaben}
-              vorschlag={{ gegenstand: vorschlagGegenstand(fuerVorschlag), material: vorschlagMaterial(fuerVorschlag) }}
+              vorschlag={{
+                gegenstand: vorschlagGegenstand(
+                  fuerVorschlag,
+                  aufteilen(o.positionen ?? [], angaben.gewaehlt).bestellt,
+                ),
+                material: vorschlagMaterial(fuerVorschlag),
+              }}
               positionen={o.positionen ?? []}
               onChange={setAngaben}
             />

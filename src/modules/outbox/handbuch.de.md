@@ -61,6 +61,7 @@ Alles, was Halora Work per Mail, SMS oder Brief nach aussen schicken will, warte
 - Gesendet wird nur auf dem Server, jede Minute. Die App kennt keine Zugangsdaten. Briefe sendet der Server nie.
 - Wartet etwas länger als 4 Arbeitsstunden, kommt eine Glocke; nach 8 Stunden auch an die Stellvertretung. Fehler melden sich sofort.
 - Nur Automationen, die die Administration ausdrücklich auf «automatisch» gestellt hat, senden ohne Freigabe. Sie tragen den Vermerk **Automatisch**.
+- Mails an Kunden im Mandat Halora bekommen beim Senden den Halora-Rahmen: Logo, dein Text, die Karte der zuständigen Person (Foto, Name, Funktion, Handynummer, Mail) und die Firmenangaben. Ist das Kundenportal eingeschaltet und hat der Kunde dort mit genau dieser Adresse Zugang, kommt ein Knopf **Zum Kundenportal** dazu. Schreib darum keine eigene Signatur mit Logo in den Text. Lieferanten, Partner, Newsletter und Serien-Mails bleiben ohne Rahmen.
 
 ## Regeln {#regeln}
 
@@ -84,6 +85,7 @@ Ja, Mails gehen aus deinem eigenen Postfach und stehen dort unter «Gesendete El
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenmails im Mandat Halora gehen im Halora-Design raus, mit Foto und Kontakt der zuständigen Person und, wenn der Kunde Zugang hat, dem Knopf **Zum Kundenportal**. Das Foto lädt jede Person selbst in **Mein Konto** hoch, ohne Foto steht der Anfangsbuchstabe.
 - 01.01.2027: Steht in der Prüfung ein roter Fehler, sind **Freigeben** und **Später** gesperrt und der Grund steht darüber; fehlt Microsoft, heisst der Knopf **Aus meinem Outlook senden** (Absender und Name in der Signatur werden deine). **Später senden** nimmt keine vergangene Zeit an, die Adresse unter **Kopie an** wird geprüft, die Übersicht von Mein Tag geht nur an dich. Im Mail-Fenster (Rechnung, Offerte, Werkvertrag …) steht oben, wenn dein Outlook nicht verbunden ist; nach **Senden** meldet es ehrlich, wenn die Mail unter **Fehler** liegt.
 - 09.12.2026: Am Handy passt der Ausgangskorb jetzt in die Breite: Ordner oben, Liste darunter.
 - 27.11.2026: Der Ausgangskorb hat keinen Eintrag mehr in der Seitenleiste: der runde Knopf **Ausgangskorb** oben neben der Glocke zeigt, was auf dich wartet.
