@@ -6,7 +6,6 @@ import {
   A4,
   BREITE,
   RAND,
-  BILD_DACH,
   LEISTUNGEN,
   absatz,
   bildFuellend,
@@ -15,6 +14,8 @@ import {
   haloraLogoBreite,
   kasten,
   ladeJpg,
+  obenAbdunkeln,
+  titelbild,
   linie,
   palette,
   rahmen,
@@ -36,6 +37,8 @@ export interface RichtoffertePdfDaten {
   annahmen: string[]
   kicker: string[]
   terminAb: string | null
+  /** Was angefragt ist, wählt das Titelbild (Solar, Wärmepumpe, Ladestation und Kombinationen). */
+  auswahl: { solar: boolean; waermepumpe: boolean; ladestation: boolean }
   /** Schon vereinbarter Termin vor Ort (Datum): dann kein «Termin vereinbaren» mehr im PDF. */
   terminVereinbart?: string | null
   /** Varianten A/B/C (Chris 1.1.2027); die letzte ist die ausführlich gezeigte. */
@@ -123,10 +126,11 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
       : p('headlineAndere')
   // Foto mit Überschrift wie die Titelseite der Offerte; ohne Foto nur die Überschrift.
   let y = 752
-  const dach = await ladeJpg(doc, BILD_DACH)
+  const dach = await ladeJpg(doc, titelbild(d.auswahl))
   if (dach) {
-    const h = 132
+    const h = 180
     bildFuellend(s1, dach, RAND, y, BREITE, h)
+    obenAbdunkeln(s1, RAND, y, BREITE, 90)
     absatz(s1, headline, RAND + 18, y - 38, 250, { groesse: 17, fett: true, farbe: [1, 1, 1] })
     y -= h + 22
   } else {

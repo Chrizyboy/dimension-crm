@@ -6,6 +6,10 @@ import { rechneRichtofferte, type RoEingabe } from '../lib/richtofferte'
 import { RICHTOFFERTE_PREISE, RICHTOFFERTE_REGELN } from '../lib/richtoffertePreise'
 import type { RichtofferteAbsender, RichtofferteGrundlage } from './richtofferte'
 import { richtoffertePdf } from './richtoffertePdf'
+import { titelbild } from './richtoffertePdfBausteine'
+
+// Bilder in public/richtofferte, damit jede Auswahl ein Titelbild findet.
+const BILDER = Object.keys(import.meta.glob('/public/richtofferte/*.jpg'))
 
 // Referenzfall Fässler (Übergabe «Richtofferten Halora»), Absender erfunden.
 const KUNDE: RichtofferteGrundlage = {
@@ -80,11 +84,35 @@ describe('richtoffertePdf', () => {
             annahmen: ergebnis.annahmen.map((a) => t(a.k, a.w ?? {})),
             kicker: ['Photovoltaik', 'Batteriespeicher'],
             terminAb: '11.01.2027',
+            auswahl: { solar: true, waermepumpe: false, ladestation: true },
           },
           t,
         )
         const doc = await PDFDocument.load(bytes)
         expect(doc.getPageCount()).toBe(2)
       }
+  })
+})
+
+describe('titelbild', () => {
+  it('nimmt das Bild der Auswahl wie der Rechner auf halora.ch', () => {
+    expect(titelbild({ solar: true, waermepumpe: false, ladestation: false })).toBe(
+      './richtofferte/titel-solaranlage.jpg',
+    )
+    expect(titelbild({ solar: true, waermepumpe: true, ladestation: true })).toBe(
+      './richtofferte/titel-solaranlage-waermepumpe-ladestation.jpg',
+    )
+    expect(titelbild({ solar: false, waermepumpe: true, ladestation: true })).toBe(
+      './richtofferte/titel-waermepumpe-ladestation.jpg',
+    )
+    expect(titelbild({ solar: false, waermepumpe: false, ladestation: false })).toBe('./richtofferte/dach.jpg')
+  })
+  it('hat für jede Auswahl ein Bild', () => {
+    for (const s of [false, true])
+      for (const w of [false, true])
+        for (const l of [false, true]) {
+          const pfad = titelbild({ solar: s, waermepumpe: w, ladestation: l }).replace('./', '/public/')
+          expect(BILDER, pfad).toContain(pfad)
+        }
   })
 })

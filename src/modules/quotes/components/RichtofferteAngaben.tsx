@@ -23,6 +23,7 @@ export function RichtofferteAngaben({
   setzeUnabhaengigkeit,
   terminAb,
   setzeTerminAb,
+  terminVorschlag,
 }: {
   e: RoEingabe
   setze: (teil: Partial<RoEingabe>) => void
@@ -32,9 +33,20 @@ export function RichtofferteAngaben({
   setzeUnabhaengigkeit: (s: string) => void
   terminAb: string
   setzeTerminAb: (s: string) => void
+  /** Erster freier Termin aus dem Kalender (Chris/Loris), solange Andy das Datum nicht selbst ändert. */
+  terminVorschlag: { beginn: string; name: string } | null
 }) {
   const { t } = useTranslation()
   const k = (x: string) => t(`offerten.ro.feld.${x}`)
+  const frei = (v: { beginn: string; name: string }) =>
+    t('offerten.ro.feld.terminFrei', {
+      name: v.name,
+      zeit: new Date(v.beginn).toLocaleTimeString('de-CH', {
+        timeZone: 'Europe/Zurich',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    })
   const haken = (feld: keyof RoEingabe, text: string) => (
     <label className="flex items-center gap-2 text-sm">
       <Checkbox
@@ -189,7 +201,7 @@ export function RichtofferteAngaben({
             }}
           />
         </Feld>
-        <Feld id="ro-termin" label={k('terminAb')}>
+        <Feld id="ro-termin" label={k('terminAb')} {...(terminVorschlag ? { hinweis: frei(terminVorschlag) } : {})}>
           <Input
             id="ro-termin"
             type="date"
