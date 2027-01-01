@@ -64,16 +64,19 @@ export function zeigeAnmelden(ctx, hinweis) {
     kiste.append(
       h('p', { klasse: 'leise oben' }, t.hinweis),
       erreichen(),
-      h(
-        'button',
-        {
-          type: 'button',
-          klasse: 'textlink',
-          lang: ctx.sprache === 'fr' ? 'de' : 'fr',
-          onclick: () => ctx.setzeSprache(ctx.sprache === 'fr' ? 'de' : 'fr'),
-        },
-        t.sprache,
-      ),
+      // Der Umschalter erscheint nur, wenn Halora mehr als eine Sprache anbietet.
+      ctx.sprachen.length > 1
+        ? h(
+            'button',
+            {
+              type: 'button',
+              klasse: 'textlink',
+              lang: ctx.sprache === 'fr' ? 'de' : 'fr',
+              onclick: () => ctx.setzeSprache(ctx.sprache === 'fr' ? 'de' : 'fr'),
+            },
+            t.sprache,
+          )
+        : '',
     )
   }
 

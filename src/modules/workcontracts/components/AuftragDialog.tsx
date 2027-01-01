@@ -13,9 +13,11 @@ import { Checkbox } from '@/components/ui/schalter'
 import { useAuswahl } from '@/hooks/useAuswahl'
 import { mitMwst, useMwst } from '@/hooks/useMwst'
 import { formatChf, parseChf } from '@/lib/format'
+import { sprachOptionen, wirksameSprache } from '@/lib/sprachen'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
+import { useSprachen } from '@/stores/sprachen'
 import {
   useAuftragsOfferte,
   useStandorte,
@@ -86,7 +88,9 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const [schonUnterschrieben, setSchonUnterschrieben] = useState(!!alt?.unterzeichnet)
   const [fehler, setFehler] = useState<string | null>(null)
   const standort = standorte.data?.find((s) => s.id === standortId)
-  const spracheJetzt = sprache ?? (standort?.sprache === 'fr' ? 'fr' : o.sprache)
+  // Halora bietet nur Deutsch an: Der Vertrag entsteht dann immer deutsch, was auch am Standort oder an der Offerte steht.
+  const kundenSprachen = useSprachen((z) => z.kunden)
+  const spracheJetzt = wirksameSprache(sprache ?? (standort?.sprache === 'fr' ? 'fr' : o.sprache), kundenSprachen)
   const rappen = parseChf(wert)
   const anzahlungRappen = kondition === 'anzahlung' ? parseChf(anzahlung) : null
   const tranchen =
@@ -213,19 +217,18 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
                 .map((s) => ({ wert: s.id, text: s.name }))}
             />
           </Feld>
-          <Feld id="auftrag-sprache" label={t('werkvertraege.auftrag.sprache')}>
-            <Auswahl
-              id="auftrag-sprache"
-              value={spracheJetzt}
-              onValueChange={(v) => {
-                setSprache(v === 'fr' ? 'fr' : 'de')
-              }}
-              optionen={[
-                { wert: 'de', text: 'Deutsch' },
-                { wert: 'fr', text: 'Français' },
-              ]}
-            />
-          </Feld>
+          {kundenSprachen.length > 1 && (
+            <Feld id="auftrag-sprache" label={t('werkvertraege.auftrag.sprache')}>
+              <Auswahl
+                id="auftrag-sprache"
+                value={spracheJetzt}
+                onValueChange={(v) => {
+                  setSprache(v === 'fr' ? 'fr' : 'de')
+                }}
+                optionen={sprachOptionen(kundenSprachen)}
+              />
+            </Feld>
+          )}
           <Feld
             id="auftrag-wert"
             label={t('werkvertraege.auftrag.wert')}

@@ -4,6 +4,11 @@
 begin;
 select plan(19);
 
+-- Die französische Fassung bleibt im Portal. Halora blendet sie nur aus (einstellungen.sprachen, Chris 01.01.2027):
+-- Für diesen Test ist sie eingeschaltet, damit sie geprüft bleibt.
+update public.einstellungen set wert = jsonb_set(wert, '{mandate,halora}', '["de", "fr"]')
+ where schluessel = 'sprachen';
+
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000092a1', 'projekt-admin@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
   ('00000000-0000-0000-0000-0000000092b1', 'prj_a', 'Petra Projekt', '00000000-0000-0000-0000-0000000092a1', 'admin', '{admin}', '{dimension,halora}', 'halora');

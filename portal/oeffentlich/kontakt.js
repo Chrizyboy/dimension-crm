@@ -7,6 +7,59 @@ import { h, zeichen } from './bausteine.js'
 /** Gemerkte Antwort je Sprache: die Anmeldeseite zeichnet sich oft neu und fragt trotzdem nur einmal. */
 const gemerkt = new Map()
 
+// Sprachen, die Halora anbietet (`einstellungen.sprachen` im CRM). Die Antwort kommt mit Telefon und E-Mail. Das
+// Gerät merkt sie sich, damit die Anmeldeseite beim nächsten Besuch sofort richtig dasteht.
+const MERKER = 'mh_sprachen'
+const BEKANNT = ['de', 'fr']
+/** @type {string[] | null} */
+let sprachen = gemerkteSprachen()
+/** @type {Array<() => void>} */
+const hoerer = []
+
+/** Nur bekannte Sprachen, jede einmal; leer oder unlesbar heisst: nichts gemerkt. */
+function alsSprachen(wert) {
+  const liste = Array.isArray(wert) ? BEKANNT.filter((s) => wert.includes(s)) : []
+  return liste.length ? liste : null
+}
+
+function gemerkteSprachen() {
+  try {
+    return alsSprachen(JSON.parse(localStorage.getItem(MERKER) ?? 'null'))
+  } catch {
+    return null
+  }
+}
+
+/** Übernimmt die Antwort des Servers. Hat sich etwas geändert, zeichnet sich die Seite neu. */
+function merkeSprachen(wert) {
+  const neu = alsSprachen(wert)
+  if (!neu || neu.join() === (sprachen ?? BEKANNT).join()) return void (sprachen ??= neu)
+  sprachen = neu
+  try {
+    localStorage.setItem(MERKER, JSON.stringify(neu))
+  } catch {
+    // Ohne Speicher (privater Modus) fragt der nächste Besuch einfach wieder.
+  }
+  for (const f of hoerer) f()
+}
+
+/** Angebotene Sprachen; solange der Server nichts gesagt hat, Deutsch und Französisch. */
+export const angeboteneSprachen = () => sprachen ?? BEKANNT
+
+/**
+ * Vor dem ersten Zeichnen: Weiss das Gerät noch nichts, wartet es kurz auf den Server, damit die Anmeldeseite nicht
+ * erst in einer Sprache erscheint, die es gar nicht gibt. Sonst gilt das Gemerkte, der Server berichtigt es danach.
+ * @param {string} sprache
+ * @param {() => void} beiAenderung wird gerufen, wenn der Server später etwas anderes meldet
+ * @param {number} [hoechstensMs]
+ */
+export async function bereiteSprachen(sprache, beiAenderung, hoechstensMs = 1500) {
+  const wusste = sprachen !== null
+  const frage = holeKontakt(sprache)
+  if (!wusste) await Promise.race([frage, new Promise((fertig) => setTimeout(fertig, hoechstensMs))])
+  hoerer.push(beiAenderung)
+}
+
 /**
  * Holt die Angaben ohne Anmeldung. Gelingt es nicht, fragt der nächste Aufruf noch einmal.
  * @param {string} sprache
@@ -15,6 +68,7 @@ const gemerkt = new Map()
 export function holeKontakt(sprache) {
   if (!gemerkt.has(sprache)) {
     const frage = ruf('kontakt', { sprache }).then((r) => {
+      if (r.status === 200) merkeSprachen(r.daten.sprachen)
       const k = r.status === 200 && r.daten.kontakt && typeof r.daten.kontakt === 'object' ? r.daten.kontakt : null
       if (!k) gemerkt.delete(sprache)
       return k

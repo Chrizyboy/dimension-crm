@@ -19,6 +19,7 @@ import {
   type Anmeldefehler,
 } from '@/services/anmeldung'
 import { useMandat } from '@/stores/mandat'
+import { useSprachen } from '@/stores/sprachen'
 import { useUi } from '@/stores/ui'
 
 /** Microsoft-Logo aus vier Quadraten (offizielle Farben), damit der Knopf sofort erkannt wird. */
@@ -43,6 +44,7 @@ export function Anmeldeseite() {
   // Vor der Anmeldung gilt das zuletzt benutzte Mandat (gemerkt im Gerät), damit Halora-Leute Halora sehen.
   const halora = useMandat((z) => z.aktiv) === 'halora'
   const { sprache, setSprache } = useUi()
+  const sprachen = useSprachen((z) => z.oberflaeche)
   // Die Anmeldeseite liegt ausserhalb des App-Rahmens: ohne das hier blieb sie nach DE/FR in der alten Sprache.
   useOberflaeche()
   const microsoft = useQuery({ queryKey: ['microsoft-verfuegbar'], queryFn: microsoftVerfuegbar, staleTime: Infinity })
@@ -89,25 +91,28 @@ export function Anmeldeseite() {
       <div className="flex w-full max-w-sm flex-col gap-6">
         <div className="flex items-center justify-between">
           <Logo className="h-10 sm:h-12" />
-          <div
-            role="group"
-            aria-label={t('einstellungen.sprache')}
-            className="flex h-7 rounded-md border p-0.5 text-xs font-semibold"
-          >
-            {(['de', 'fr'] as const).map((s) => (
-              <button
-                key={s}
-                type="button"
-                aria-pressed={sprache === s}
-                onClick={() => {
-                  setSprache(s)
-                }}
-                className="text-muted-foreground focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground rounded px-2 outline-none focus-visible:ring-2"
-              >
-                {s.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          {/* Zuletzt auf diesem Gerät nur eine Sprache (Halora: nur Deutsch)? Dann gibt es nichts umzuschalten. */}
+          {sprachen.length > 1 && (
+            <div
+              role="group"
+              aria-label={t('einstellungen.sprache')}
+              className="flex h-7 rounded-md border p-0.5 text-xs font-semibold"
+            >
+              {sprachen.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  aria-pressed={sprache === s}
+                  onClick={() => {
+                    setSprache(s)
+                  }}
+                  className="text-muted-foreground focus-visible:ring-ring aria-pressed:bg-primary aria-pressed:text-primary-foreground rounded px-2 outline-none focus-visible:ring-2"
+                >
+                  {s.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         <Karte className="shadow-pop flex flex-col gap-5 rounded-xl p-6">

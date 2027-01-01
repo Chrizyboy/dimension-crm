@@ -11,9 +11,11 @@ import { useAuswahl } from '@/hooks/useAuswahl'
 import { formatTelefon } from '@/lib/format'
 import { formatKundennummer } from '@/lib/kontakt'
 import { feldFehler } from '@/lib/formular'
+import { sprachOptionen } from '@/lib/sprachen'
 import { cn } from '@/lib/utils'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
+import { useSprachen } from '@/stores/sprachen'
 import { useAussendienst, useOrte, useVerkaufAenderung } from '../hooks/useVerkauf'
 import { fachFehlerSchluessel } from '@/services/fachfehler'
 import { heuteIso } from '../lib/geschaeft'
@@ -37,6 +39,8 @@ export default function LeadDialog({
   onSchliessen: (id: string | null) => void
 }) {
   const { t } = useTranslation()
+  // Sprachen für Kundinnen und Kunden des aktiven Mandats (Halora: nur Deutsch, dann fällt die Auswahl weg).
+  const kundenSprachen = useSprachen((z) => z.kunden)
   const quellen = useAuswahl('quelle')
   const gebaeudearten = useAuswahl('gebaeudeart')
   const interessen = useAuswahl('interesse')
@@ -310,19 +314,18 @@ export default function LeadDialog({
                 ]}
               />
             </Feld>
-            <Feld id="lead-sprache" label={t('verkauf.akte.sprache')}>
-              <Auswahl
-                id="lead-sprache"
-                value={w.sprache ?? 'de'}
-                onValueChange={(v) => {
-                  setze('sprache', v === 'fr' ? 'fr' : 'de')
-                }}
-                optionen={[
-                  { wert: 'de', text: 'Deutsch' },
-                  { wert: 'fr', text: 'Français' },
-                ]}
-              />
-            </Feld>
+            {kundenSprachen.length > 1 && (
+              <Feld id="lead-sprache" label={t('verkauf.akte.sprache')}>
+                <Auswahl
+                  id="lead-sprache"
+                  value={w.sprache ?? 'de'}
+                  onValueChange={(v) => {
+                    setze('sprache', v === 'fr' ? 'fr' : 'de')
+                  }}
+                  optionen={sprachOptionen(kundenSprachen)}
+                />
+              </Feld>
+            )}
           </div>
           <div role="group" aria-label={t('verkauf.akte.interesse')} className="flex flex-wrap gap-1.5">
             {interessen.werte.map((i) => {

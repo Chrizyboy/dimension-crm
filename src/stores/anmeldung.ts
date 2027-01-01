@@ -3,6 +3,7 @@ import { ladeMeineAnmeldung } from '@/services/anmeldung'
 import { meldeFehler } from '@/services/fehler'
 import { supabase } from '@/services/supabase'
 import { useMandat } from '@/stores/mandat'
+import { useSprachen } from '@/stores/sprachen'
 import type { Anmeldestatus, MeineAnmeldung } from '@/types/anmeldung'
 
 interface AnmeldungZustand {
@@ -36,6 +37,8 @@ export const useAnmeldung = create<AnmeldungZustand>()((set) => ({
       set({ status: ich ? 'angemeldet' : 'kein-zugang', ich, loginEmail: email })
       // Mandat (Farben, Umschalter) gleich mitladen; die Daten filtert die Datenbank ohnehin.
       if (ich) void useMandat.getState().laden()
+      // Ebenso, welche Sprachen das Mandat anbietet (Halora: nur Deutsch).
+      if (ich) void useSprachen.getState().laden()
     } catch (fehler) {
       meldeFehler(fehler, 'anmeldung')
       set({ status: 'kein-zugang', ich: null, loginEmail: email })

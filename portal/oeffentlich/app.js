@@ -7,7 +7,7 @@ import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
 import { neueAntworten } from './anliegenListe.js'
-import { holeKontakt, kontaktLinks } from './kontakt.js'
+import { angeboteneSprachen, bereiteSprachen, holeKontakt, kontaktLinks } from './kontakt.js'
 import { zeigeHilfe } from './hilfe.js'
 import { zeigeOfferte } from './offerte.js'
 import { zeigeProjekt } from './projekt.js'
@@ -68,6 +68,10 @@ const ctx = {
   },
   get sprache() {
     return zustand.sprache
+  },
+  /** Sprachen, die Halora anbietet. Mit nur einer gibt es nirgends eine Sprachwahl. */
+  get sprachen() {
+    return angeboteneSprachen()
   },
   get sicht() {
     return zustand.sicht
@@ -318,6 +322,8 @@ function staffle(inhalt) {
 
 /** Zeichnet die ganze Seite neu. Der Fokus geht nach einem Seitenwechsel in den Inhalt, damit er vorgelesen wird. */
 function zeichne() {
+  // Eine Sprache, die Halora nicht (mehr) anbietet, wird nie gezeigt: auch nicht aus einer alten Wahl des Geräts.
+  if (!angeboteneSprachen().includes(zustand.sprache)) zustand.sprache = angeboteneSprachen()[0]
   const t = ctx.t
   document.documentElement.lang = zustand.sprache
   el('sprung').textContent = t.sprung
@@ -403,5 +409,5 @@ window.addEventListener('afterprint', () => {
   vorDruck = []
 })
 window.addEventListener('resize', pruefePlatz)
-await lade()
+await Promise.all([lade(), bereiteSprachen(zustand.sprache, zeichne)])
 zeichne()

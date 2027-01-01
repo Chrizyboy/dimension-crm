@@ -140,6 +140,7 @@ Die Person verbindet sich in Mein Konto mit **Neu verbinden**. Hilft das nicht, 
 
 ## Neu {#neu}
 
+- 01.01.2027: **Halora nur noch Deutsch:** Im Mandat Halora ist Halora Work deutsch. Die Wahl **Sprache** in [Mein Konto](/konto), im Menü oben beim Bild und auf der Anmeldeseite fällt dort weg. Die Monteure behalten ihre Sprache, Dimension Solaire bleibt bei Deutsch und Französisch. Französisch ist nur ausgeblendet: Die Administration schaltet es über die Einstellung «sprachen» wieder ein.
 - 01.01.2027: [Mein Konto](/konto), neu **Mein Foto**: Es erscheint im Kundenportal und in Kundenmails von Halora neben deinem Namen. Nur du lädst es hoch (**Foto hochladen**, **Foto ersetzen**, **Entfernen**). Ohne Foto steht dort dein Anfangsbuchstabe.
 - 01.01.2027: Unter **Personen › Bereiche** fehlen Bereiche, die einem anderen folgen (Lager wie Einkauf); eine Zeile nennt die Bereiche, die alle immer sehen. **Mein Konto** prüft Telefon und Mobil und speichert sie wie «+41 76 123 45 67». Das Design-System sehen angemeldet nur Administratoren.
 - 31.12.2026: [Mein Konto](/konto), **Meine Unterschrift**: neues Häkchen **Meine Unterschrift darf in Werkverträge aus dem Kundenportal gesetzt werden** (nur für Personen, die dafür vorgesehen sind). Nur du setzt und entfernst es.

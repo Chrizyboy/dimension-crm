@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -84,6 +84,7 @@ Oui, via les boutons IA de Halora Work. L’appel passe par notre serveur avec l
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Halora uniquement en allemand : dans le mandat Halora, l’assistant écrit toujours les e-mails aux clients en allemand, le choix **Langue** y disparaît.
 - 04.11.2026: L’assistant lit aussi la boîte de réception (triée par urgence), la boîte d’envoi, les commandes, les factures fournisseurs, les frais, les grands projets, les appels d’offres, les installations, les interventions, les échéances, le stock, les véhicules, les appareils, les campagnes et les avenants.
 - 24.10.2026: Texte de lecture dès 12 px, tableaux au clavier.
 - 23.10.2026: Assistant IA avec coûts, Mon style, paramètres et briefing « Ta journée ».

@@ -1,5 +1,5 @@
 ---
-stand: 2026-11-04
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -84,6 +84,7 @@ Ja, über die KI-Knöpfe in Halora Work. Der Aufruf läuft über unseren Server 
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora nur noch Deutsch: Im Mandat Halora schreibt der Assistent Mails an Kunden immer deutsch, die Auswahl **Sprache** fällt dort weg.
 - 04.11.2026: Der Assistent liest jetzt auch Posteingang (sortiert nach Dringlichkeit), Ausgangskorb, Bestellungen, Lieferantenrechnungen, Spesen, Grossprojekte, Ausschreibungen, Anlagen, Einsätze, Fristen, Lager, Fahrzeuge, Geräte, Kampagnen und Nachträge.
 - 24.10.2026: Lesetext ab 12 px, Tabellen mit Tastatur.
 - 23.10.2026: KI-Assistent mit Kosten, Mein Schreibstil, Einstellungen und Briefing «Dein Tag».

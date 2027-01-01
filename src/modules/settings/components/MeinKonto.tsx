@@ -11,7 +11,9 @@ import { Input } from '@/components/ui/input'
 import { Karte, KarteInhalt, KarteKopf, KarteTitel } from '@/components/ui/karte'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
+import { sprachOptionen } from '@/lib/sprachen'
 import { useAnmeldung } from '@/stores/anmeldung'
+import { useSprachen } from '@/stores/sprachen'
 import { useUi } from '@/stores/ui'
 import type { MeineAnmeldung } from '@/types/anmeldung'
 import { useBenutzerDaten } from '../hooks/useBenutzer'
@@ -79,6 +81,8 @@ function KontoFormular({ ich, children }: { ich: MeineAnmeldung; children: React
   const { t } = useTranslation()
   const aktualisiere = useAnmeldung((z) => z.aktualisiere)
   const { sprache, setSprache, darstellung, setDarstellung } = useUi()
+  // Halora bietet nur Deutsch an: dann gibt es hier nichts zu wählen.
+  const sprachen = useSprachen((z) => z.oberflaeche)
   const { standorte } = useBenutzerDaten()
   const [werte, setWerte] = useState<KontoEingabe>(kontoAusProfil(ich.profil))
   const [standort, setStandort] = useState<string | null>(ich.standort_id)
@@ -139,19 +143,18 @@ function KontoFormular({ ich, children }: { ich: MeineAnmeldung; children: React
               )}
             </div>
           </Feld>
-          <Feld id="konto-sprache" label={t('einstellungen.sprache')}>
-            <Auswahl
-              id="konto-sprache"
-              value={sprache}
-              onValueChange={(w) => {
-                setSprache(w === 'fr' ? 'fr' : 'de')
-              }}
-              optionen={[
-                { wert: 'de', text: 'Deutsch' },
-                { wert: 'fr', text: 'Français' },
-              ]}
-            />
-          </Feld>
+          {sprachen.length > 1 && (
+            <Feld id="konto-sprache" label={t('einstellungen.sprache')}>
+              <Auswahl
+                id="konto-sprache"
+                value={sprache}
+                onValueChange={(w) => {
+                  setSprache(w === 'fr' ? 'fr' : 'de')
+                }}
+                optionen={sprachOptionen(sprachen)}
+              />
+            </Feld>
+          )}
           <Feld id="konto-darstellung" label={t('einstellungen.darstellung')} hinweis={t('konto.darstellungHinweis')}>
             <Auswahl
               id="konto-darstellung"

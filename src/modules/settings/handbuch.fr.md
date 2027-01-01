@@ -140,6 +140,7 @@ La personne se reconnecte dans Mon compte avec **Reconnecter**. Si cela n’aide
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: **Halora uniquement en allemand :** dans le mandat Halora, Halora Work est en allemand. Le choix **Langue** dans [Mon compte](/konto), dans le menu en haut près de la photo et sur la page de connexion y disparaît. Les monteurs gardent leur langue, Dimension Solaire reste en allemand et en français. Le français est seulement masqué : l’administration le réactive par le réglage « sprachen ».
 - 01.01.2027 : [Mon compte](/konto), nouveau **Ma photo** : elle apparaît dans le portail client et dans les e-mails aux clients de Halora, à côté de ton nom. Toi seul la déposes (**Déposer une photo**, **Remplacer la photo**, **Retirer**). Sans photo, c’est ton initiale qui s’affiche.
 - 01.01.2027: Sous **Personnes › Domaines**, les domaines qui en suivent un autre (Stock comme Achats) n’apparaissent plus ; une ligne nomme les domaines que tout le monde voit toujours. **Mon compte** vérifie téléphone et mobile et les enregistre comme « +41 76 123 45 67 ». Une fois connecté, seuls les administrateurs voient le système de design.
 - 31.12.2026: [Mon compte](/konto), **Ma signature** : nouvelle coche **Ma signature peut être apposée sur les contrats d’entreprise du portail client** (seulement pour les personnes prévues pour cela). Toi seul la mets et la retires.

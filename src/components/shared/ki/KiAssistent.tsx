@@ -8,6 +8,7 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/schalter'
+import { sprachOptionen } from '@/lib/sprachen'
 import type { MailEntwurf } from '@/services/ausgang'
 import { meldeIntegrationsFehler } from '@/services/integrationen'
 import {
@@ -21,6 +22,7 @@ import {
   type Sprache,
 } from '@/services/ki'
 import { melde } from '@/services/meldungen'
+import { useSprachen } from '@/stores/sprachen'
 import { KiHinweis } from './KiHinweis'
 
 /** Schnelle Änderungswünsche (V233 Chat-Überarbeitung), ein Klick statt tippen. */
@@ -56,6 +58,9 @@ export function KiAssistent({
   onSchliessen,
 }: KiAssistentProps) {
   const { t } = useTranslation()
+  // Sprachen für Kundinnen und Kunden des aktiven Mandats (Halora: nur Deutsch, dann fällt die Auswahl weg).
+  const kundenSprachen = useSprachen((z) => z.kunden)
+  const einzige = kundenSprachen.length === 1 ? kundenSprachen[0] : null
   const nachher = useKiNachher()
   const [art, setArt] = useState<KundenArt>(startArt)
   const [sprache, setSprache] = useState<Sprache | 'auto'>(mail?.sprache ?? 'auto')
@@ -77,7 +82,8 @@ export function KiAssistent({
       const r = await kiEntwurf({
         art,
         bezug,
-        ...(sprache === 'auto' ? {} : { sprache }),
+        // Bietet das Mandat nur eine Sprache an (Halora: Deutsch), schreibt die KI in dieser, was auch am Kunden steht.
+        ...(einzige ? { sprache: einzige } : sprache === 'auto' ? {} : { sprache }),
         // Beim Überarbeiten ist der neue Wunsch der Auftrag, die früheren geben den Rahmen.
         wunsch: neuerWunsch ?? wunsch,
         eingang,
@@ -176,20 +182,21 @@ export function KiAssistent({
                     optionen={KUNDEN_ARTEN.map((a) => ({ wert: a, text: t(`ki.art.${a}`) }))}
                   />
                 </Feld>
-                <Feld id="ki-sprache" label={t('ki.assistent.sprache')}>
-                  <Auswahl
-                    id="ki-sprache"
-                    value={sprache}
-                    onValueChange={(w) => {
-                      setSprache(w as Sprache | 'auto')
-                    }}
-                    optionen={[
-                      { wert: 'auto', text: t('ki.assistent.spracheKunde') },
-                      { wert: 'de', text: 'Deutsch' },
-                      { wert: 'fr', text: 'Français' },
-                    ]}
-                  />
-                </Feld>
+                {kundenSprachen.length > 1 && (
+                  <Feld id="ki-sprache" label={t('ki.assistent.sprache')}>
+                    <Auswahl
+                      id="ki-sprache"
+                      value={sprache}
+                      onValueChange={(w) => {
+                        setSprache(w as Sprache | 'auto')
+                      }}
+                      optionen={[
+                        { wert: 'auto', text: t('ki.assistent.spracheKunde') },
+                        ...sprachOptionen(kundenSprachen),
+                      ]}
+                    />
+                  </Feld>
+                )}
               </div>
               <Feld id="ki-wunsch" label={t('ki.assistent.wunsch')} hinweis={t('ki.assistent.wunschHilfe')}>
                 <Textarea

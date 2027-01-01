@@ -126,6 +126,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Halora uniquement en allemand : dans le mandat Halora, le champ **Langue** du lead disparaît. Dimension Solaire ne change pas.
 - 01.01.2027 : Le compteur « sans appel » s’arrête les jours fériés et le week-end, et la tâche « Premier contact » n’est jamais due un jour libre. Un rendez-vous saisi avec **Saisir un contact** est conservé même si le lead est déjà à l’offre. Une demande n’est rattachée à un grand projet qu’avec la même entreprise ou adresse, plus seulement à cause du même numéro de téléphone.
 - 01.01.2027 : Les demandes de halora.ch indiquent le **type de bâtiment** (maison individuelle, immeuble locatif, commercial, agriculture, nouveau : « Commune, bâtiment public »). Si le calculateur a compté avec une batterie, **Batterie** figure dans l’intérêt ; 0 kWh ne compte pas. Une commune ne devient jamais un grand projet, son souhait figure dans la note.
 - 01.01.2027 : Une liste commune **Jusqu’au contrat** remplace la check-list de visite dans le dossier : rendez-vous, offre et contrat montrent les mêmes points, les données viennent du mode sur place. **Prêt pour l’offre** transmet tout de suite le lead à l’offre.

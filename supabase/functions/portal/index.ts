@@ -63,11 +63,13 @@ Deno.serve(async (req) => {
       return r.ok ? antwort(200, r) : antwort(401, { ok: false, fehler: 'code' })
     }
     if (a.art === 'kontakt') {
-      const kontakt = await dienst.rpc<Record<string, string>>('portal_kontakt', {
-        p_mandant: MANDANT,
-        p_sprache: a.sprache,
-      })
-      return antwort(200, { ok: true, kontakt: kontakt ?? {} })
+      // Dazu die Sprachen, die das Mandat anbietet: Mit nur einer zeigt die Anmeldeseite keinen Umschalter.
+      const [kontakt, sprachen] = await Promise.all([
+        dienst.rpc<Record<string, string>>('portal_kontakt', { p_mandant: MANDANT, p_sprache: a.sprache }),
+        // Kennt die Datenbank die Funktion noch nicht (Function vor der Migration eingespielt), gilt: beide.
+        dienst.rpc<string[]>('portal_sprachen', { p_mandant: MANDANT }).catch(() => null),
+      ])
+      return antwort(200, { ok: true, kontakt: kontakt ?? {}, sprachen: sprachen ?? ['de', 'fr'] })
     }
     if (a.art === 'abmelden_alle') {
       await dienst.rpc('portal_abmelden_alle', { p_token: a.token })
@@ -407,6 +409,7 @@ Deno.serve(async (req) => {
   } catch (f) {
     const code = (f as { code?: unknown } | null)?.code
     if (code === 'portal.sitzung') return antwort(401, { ok: false, fehler: 'sitzung' })
+    if (code === 'portal.sprache') return antwort(400, { ok: false, fehler: 'sprache' })
     if (code === 'portal.dokument_unbekannt') return antwort(404, { ok: false, fehler: 'dokument' })
     if (code === 'portal.beleg_fehlt') return antwort(404, { ok: false, fehler: 'beleg' })
     if (code === 'portal.frist_vorbei') return antwort(409, { ok: false, fehler: 'frist' })
