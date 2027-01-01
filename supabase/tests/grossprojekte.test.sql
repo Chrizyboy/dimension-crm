@@ -5,7 +5,7 @@
 -- Grund, Wiedervorlage und eine gebündelte Glocke.
 -- Ausführen: npm run db:test
 begin;
-select plan(58);
+select plan(59);
 
 insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000008c1', 'gp-andy@test.local'),
@@ -88,6 +88,10 @@ select is(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp
   "titel": "Installation einer Wärmepumpe", "gemeinde": "Wohlen AG", "plz": "5610",
   "bauherr": "Muster Hans", "quell_url": "https://amtsblattportal.ch/test/gp-b00"}') ->> 'grossprojekt', null,
   '«Installation» ist kein Stall: Stichworte nur am Wortanfang');
+select isnt(public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b01", "art": "baugesuch",
+  "titel": "Neubau Lagerhalle mit Garage", "gemeinde": "Villars-sur-Glâne", "plz": "1752",
+  "bauherr": "Transport Test SA", "quell_url": "https://amtsblattportal.ch/test/gp-b01"}') ->> 'grossprojekt', null,
+  'Ausschluss nur als ganzes Wort: «Villars» ist keine Villa, Garage wirft die Halle nicht hinaus');
 select isnt((public.ausschreibung_einlesen('{"quelle": "amtsblatt", "quell_id": "gp-b1", "art": "baugesuch",
   "titel": "Neubau Gewerbehalle mit Büro und 24 Wohnungen", "gemeinde": "Wohlen AG", "plz": "5610",
   "bauherr": "Wohnbaugenossenschaft Test", "quell_url": "https://amtsblattportal.ch/test/gp-b1"}') ->> 'grossprojekt'), null,

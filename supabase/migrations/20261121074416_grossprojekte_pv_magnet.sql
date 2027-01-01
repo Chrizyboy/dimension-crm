@@ -172,6 +172,12 @@ language sql immutable set search_path = '' as $$
   select p_text ~ ('\m' || regexp_replace(lower(p_wort), '([.*+?^${}()|\[\]\\])', '\\\1', 'g'))
 $$;
 
+/** Ganzes Wort (Anfang und Ende), für die Ausschluss-Wörter. */
+create or replace function intern.gp_ganzes_wort(p_wort text, p_text text) returns boolean
+language sql immutable set search_path = '' as $$
+  select p_text ~ ('\m' || regexp_replace(lower(p_wort), '([.*+?^${}()|\[\]\\])', '\\\1', 'g') || '\M')
+$$;
+
 /** Wie `intern.gp_stichwort`, aber nur am Wortanfang (für die Nutzung aus Baugesuch-Titeln). */
 create or replace function intern.gp_stichwort_wort(p_listen jsonb, p_text text) returns text
 language sql stable set search_path = '' as $$
@@ -210,7 +216,13 @@ begin
   waerme := exists (select 1 from jsonb_array_elements_text(st -> 'waerme') w where position(w in t) > 0);
   if magnet and not gross then return null; end if;
   if not (gross or waerme) then return null; end if;
-  if (magnet or not waerme) and exists (select 1 from jsonb_array_elements_text(st -> 'aus') w where position(w in t) > 0) then
+  -- Mit dem Magnet nur als ganzes Wort («villa» nicht in «Villars-sur-Glâne»), und Nebenbauten wie Garage oder Pool
+  -- werfen eine Halle nicht hinaus.
+  if magnet and exists (select 1 from jsonb_array_elements_text(st -> 'aus') w
+                         where w not in ('garage', 'carport', 'pool', 'piscine') and intern.gp_ganzes_wort(w, t)) then
+    return null;
+  end if;
+  if not magnet and not waerme and exists (select 1 from jsonb_array_elements_text(st -> 'aus') w where position(w in t) > 0) then
     return null;
   end if;
   v_bauherr_art := coalesce(intern.gp_stichwort(st -> 'bauherr', ' ' || lower(coalesce(v_bauherr, '')) || ' '),
@@ -503,7 +515,9 @@ begin
     end loop;
   elsif new.geloescht_am is null and old.geloescht_am is not null then
     -- Wiederhergestellt: wieder an das Grossprojekt hängen, wenn es inzwischen keinen anderen Lead hat.
-    for r in update public.grossprojekte g set verkaufschance_id = new.id
+    -- Der Lead gewinnt die Person, wie beim Verknüpfen eines schon bearbeiteten Leads.
+    for r in update public.grossprojekte g set verkaufschance_id = new.id,
+                    verantwortlich_id = coalesce(new.tour_person_id, g.verantwortlich_id)
               where g.verkaufschance_id is null and g.geloescht_am is null
                 and g.id = (select a.grossprojekt_id from public.aktivitaeten a
                              where a.text = 'Lead im Papierkorb' and a.details ->> 'lead' = new.id::text
@@ -529,7 +543,9 @@ create trigger gp_lead_folgen after update of tour_person_id, geloescht_am on pu
 create or replace function intern.gp_verantwortlich_schuetzen() returns trigger
 language plpgsql set search_path = '' as $$
 begin
-  if auth.uid() is not null and coalesce(current_setting('gp.ablauf', true), '') <> 'ja'
+  -- Nur direkte Updates über die API sperren; Server-Abläufe (Austritt mit Nachfolge, Zeitplan …) laufen als
+  -- Besitzer der Funktion und bleiben frei.
+  if current_user in ('authenticated', 'anon') and coalesce(current_setting('gp.ablauf', true), '') <> 'ja'
      and new.verantwortlich_id is distinct from old.verantwortlich_id then
     raise exception using errcode = '42501', message = 'grossprojekt.nur_ablauf';
   end if;
@@ -549,10 +565,11 @@ select set_config('gp.eine_person', 'ja', true);
 update public.grossprojekte g set verantwortlich_id = v.tour_person_id
   from public.verkaufschancen v where v.id = g.verkaufschance_id and v.geloescht_am is null and g.geloescht_am is null
    and v.tour_person_id is not null and g.verantwortlich_id is distinct from v.tour_person_id
-   and v.stufe in ('offen', 'warten', 'termin_vereinbart', 'zur_offerte');
+   and (v.stufe in ('offen', 'warten', 'termin_vereinbart', 'zur_offerte') or (v.stufe = 'neu' and g.stand <> 'bewilligt'));
 update public.verkaufschancen v set tour_person_id = g.verantwortlich_id
   from public.grossprojekte g where v.id = g.verkaufschance_id and v.geloescht_am is null and g.geloescht_am is null
-   and g.verantwortlich_id is not null and v.tour_person_id is distinct from g.verantwortlich_id and v.stufe = 'neu';
+   and g.verantwortlich_id is not null and v.tour_person_id is distinct from g.verantwortlich_id and v.stufe = 'neu'
+   and g.stand = 'bewilligt';
 select set_config('gp.eine_person', '', true);
 
 
