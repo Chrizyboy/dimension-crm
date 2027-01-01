@@ -113,6 +113,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Portail client (Halora, encore désactivé) : sous « Projet », le client voit les **points en suspens** après la réception (réserves du rapport, ses propres signalements). Ils se gèrent dans le projet sous Défauts ; ceux saisis à la main restent internes.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le client trouve le **procès-verbal de mise en service** sous « Documents » et dans son installation dès qu’il est validé dans le rapport de mise en service (Chantier › Rapport › **Valider pour le portail client**).
 - 01.01.2027: Portail client (Halora, encore désactivé) : le client peut **voir** et **retirer** les fichiers qu’il a téléversés (ils vont alors dans la corbeille), joindre jusqu’à trois **photos** à une panne ou à un défaut et poser une **question complémentaire** après une réponse. La question complémentaire arrive comme tâche chez la personne qui a répondu ; la tâche et le cas de service affichent tout le sujet.
 - 01.01.2027: Portail client (Halora, encore désactivé) : les clients existants peuvent **demander d’autres prestations** dans le portail (batterie, borne de recharge, pompe à chaleur, entretien, etc.). La demande arrive comme tâche « Anfrage weitere Leistung (Kundenportal) » chez la personne responsable ; le client voit la réponse dans le portail. Les prestations proposées figurent dans les réglages du portail (administration uniquement).

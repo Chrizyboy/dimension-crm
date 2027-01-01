@@ -113,6 +113,7 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): Unter «Projekt» sieht der Kunde die **offenen Punkte** nach der Abnahme (Vorbehalte aus dem Rapport, eigene Meldungen). Gepflegt werden sie im Projekt unter Mängel; von Hand erfasste bleiben intern.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde findet das **Inbetriebnahme-Protokoll** unter «Unterlagen» und bei seiner Anlage, sobald es im IBN-Rapport freigegeben ist (Baustelle › Rapport › **Fürs Kundenportal freigeben**).
 - 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde kann seine hochgeladenen Dateien **ansehen** und **zurückziehen** (sie liegen dann im Papierkorb), zu einer Störung oder einem Mangel bis zu drei **Fotos** mitschicken und auf eine Antwort eine **Rückfrage** stellen. Die Rückfrage kommt als Aufgabe an die Person, die geantwortet hat; Aufgabe und Service-Fall zeigen das ganze Thema.
 - 01.01.2027: Kundenportal (Halora, noch aus): Bestehende Kunden können im Portal **Weitere Leistungen anfragen** (Batteriespeicher, Ladestation, Wärmepumpe, Wartung und weitere). Das kommt als Aufgabe «Anfrage weitere Leistung (Kundenportal)» zur zuständigen Person; die Antwort sieht der Kunde im Portal. Welche Leistungen zur Wahl stehen, steht in den Einstellungen des Portals (nur Administration).

@@ -176,6 +176,56 @@ export function ergaenzungenTests() {
       await expect(page.getByRole('heading', { name: 'Inbetriebnahme', exact: true })).toHaveCount(0)
     })
 
+    test('Offene Punkte im Projekt: Vorbehalte aus der Abnahme und eigene Meldungen stehen da, Erledigtes als erledigt', async ({
+      page,
+    }) => {
+      await fetch(`${ATTRAPPE}/projekt-fertig`)
+      await anmelden(page)
+      await page.goto('/#projekt')
+      // Ohne Punkte gibt es die Karte nicht.
+      await expect(page.getByRole('heading', { name: 'Ihr Projekt', level: 1 })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Offene Punkte', exact: true })).toHaveCount(0)
+      await fetch(`${ATTRAPPE}/maengel`)
+      await page.reload()
+      const karte = page.locator('section.karte', {
+        has: page.getByRole('heading', { name: 'Offene Punkte', exact: true }),
+      })
+      await expect(karte.getByText(/^3 Punkte sind bei Ihrem Projekt noch offen\./)).toBeVisible()
+      await expect(karte.locator('.zeilen li')).toHaveCount(4)
+      const abnahme = karte.locator('.zeilen li', { hasText: 'Abdeckung am Kabelkanal fehlt' })
+      await expect(abnahme.getByText('Bei der Abnahme festgehalten am 24.03.2027')).toBeVisible()
+      await expect(abnahme.getByText('Offen', { exact: true })).toBeVisible()
+      await expect(
+        karte
+          .locator('.zeilen li', { hasText: 'Der Wechselrichter hat vorne einen Kratzer.' })
+          .getByText('Von Ihnen gemeldet am 26.03.2027 · Service-Fall S-2027-0007'),
+      ).toBeVisible()
+      // Am Telefon gemeldet: kein Wortlaut von uns, nur dass es den Punkt gibt.
+      await expect(
+        karte
+          .locator('.zeilen li', { hasText: 'Gemeldeter Mangel' })
+          .getByText('Gemeldet am 27.03.2027 · Service-Fall S-2027-0008'),
+      ).toBeVisible()
+      await expect(
+        karte.locator('.zeilen li', { hasText: 'Beschriftung im Tableau' }).getByText('Erledigt am 29.03.2027'),
+      ).toBeVisible()
+      // Die offenen Punkte stehen vor dem Weg, nicht darunter.
+      const oben = (await karte.boundingBox())?.y ?? 0
+      const weg = (await page.locator('section.karte.weg').boundingBox())?.y ?? 0
+      expect(oben).toBeLessThan(weg)
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)
+      await page.setViewportSize({ width: 390, height: 844 })
+      await expect(abnahme).toBeVisible()
+      expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)
+      // Ist alles erledigt, sagt die Karte das und heisst nicht mehr «Offene Punkte».
+      await fetch(`${ATTRAPPE}/maengel-erledigt`)
+      await page.reload()
+      await expect(page.getByRole('heading', { name: 'Punkte aus der Abnahme', exact: true })).toBeVisible()
+      await expect(page.getByText('Alle Punkte sind erledigt.')).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Offene Punkte', exact: true })).toHaveCount(0)
+    })
+
     test('Französisch: Ansehen, Retirer und die question complémentaire in der Sprache der Kundin', async ({
       page,
     }) => {
@@ -204,6 +254,14 @@ export function ergaenzungenTests() {
       await page.reload()
       await expect(page.getByText('Procès-verbal de mise en service R0042')).toBeVisible()
       await expect(page.getByText('Mise en service du 24.03.2027')).toBeVisible()
+      await fetch(`${ATTRAPPE}/maengel`)
+      await page.goto('/#projekt')
+      await page.reload()
+      await expect(page.getByRole('heading', { name: 'Points en suspens', exact: true })).toBeVisible()
+      await expect(page.getByText('Consigné lors de la réception le 24.03.2027').first()).toBeVisible()
+      await expect(page.getByText('Signalé par vous le 26.03.2027 · Cas de service S-2027-0007')).toBeVisible()
+      await expect(page.getByText('Défaut signalé')).toBeVisible()
+      await expect(page.getByText('Réglé le 29.03.2027')).toBeVisible()
     })
   })
 }

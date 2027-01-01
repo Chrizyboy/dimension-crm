@@ -5,6 +5,36 @@ const PRO_ANLIEGEN = 3
 const PROTOKOLL = '99999999-9999-4999-8999-9999999999a1'
 const GEBAEUDE = '33333333-3333-4333-8333-333333333333'
 
+const PROJEKT = '77777777-7777-4777-8777-777777777777'
+
+/** Offene Punkte nach der Abnahme (nur wenn ein Test sie einschaltet): Vorbehalte, eigene Meldung, Reklamation vom Telefon. */
+export function maengelSicht(welt) {
+  if (!welt.projekt || !welt.maengel) return { maengel: [] }
+  const fr = welt.sprache === 'fr'
+  const m = (id, quelle, rest) => ({ id, projekt_id: PROJEKT, art: 'mangel', quelle, stand: 'offen', ...rest })
+  return {
+    maengel: [
+      m('99999999-9999-4999-8999-9999999999b1', 'abnahme', {
+        text: fr ? 'Le couvercle du chemin de câbles manque' : 'Abdeckung am Kabelkanal fehlt',
+        seit: '2027-03-24',
+      }),
+      m('99999999-9999-4999-8999-9999999999b2', 'portal', {
+        text: fr ? 'L’onduleur a une rayure à l’avant.' : 'Der Wechselrichter hat vorne einen Kratzer.',
+        seit: '2027-03-26',
+        fall: 'S-2027-0007',
+      }),
+      m('99999999-9999-4999-8999-9999999999b3', 'service', { seit: '2027-03-27', fall: 'S-2027-0008' }),
+      m('99999999-9999-4999-8999-9999999999b4', 'abnahme', {
+        art: 'restarbeit',
+        text: fr ? 'Étiquetage dans le tableau' : 'Beschriftung im Tableau',
+        seit: '2027-03-24',
+        stand: 'erledigt',
+        erledigt_am: '2027-03-29',
+      }),
+    ].filter((x) => welt.maengel === 'alle' || x.stand === 'erledigt'),
+  }
+}
+
 /** Das freigegebene Inbetriebnahme-Protokoll, sobald die Anlage läuft (Welt «Projekt fertig») und solange es freigegeben ist. */
 export function protokollSicht(welt) {
   if (welt.projekt !== 'fertig' || welt.protokollWeg) return { protokolle: [] }

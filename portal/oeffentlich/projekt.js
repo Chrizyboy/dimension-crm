@@ -3,6 +3,7 @@
 // mit dem die Projektleitung im CRM arbeitet. Die Seite zählt nur, was sie zeigt.
 
 import { dp, h, karte, marke, spalten, tagKurz, tagLang, zeichen } from './bausteine.js'
+import { maengelKarte } from './maengel.js'
 import { rueckmeldung } from './start.js'
 import { fuelle } from './texte.js'
 
@@ -148,7 +149,8 @@ function projekt(ctx, p, nr) {
       )
   const beide = spalten([weg], [leitung, alle.length ? h('p', { klasse: 'leise quelle' }, t.quelle) : null])
   beide.classList.add('projekt-spalten')
-  return [kopf, beide]
+  // Offene Punkte aus der Abnahme stehen vor dem Weg: das ist, was die Kundin jetzt wissen will.
+  return [kopf, maengelKarte(ctx, p.id), beide].filter(Boolean)
 }
 
 /**

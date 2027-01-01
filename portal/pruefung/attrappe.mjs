@@ -9,7 +9,7 @@ import { projektAn, projektSicht } from './attrappeProjekt.mjs'
 import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
 import { speicherPut, uploadAktion, uploadSicht } from './attrappeUpload.mjs'
-import { anhaengeVon, ergaenzungAktion, protokollSicht } from './attrappeErgaenzung.mjs'
+import { anhaengeVon, ergaenzungAktion, maengelSicht, protokollSicht } from './attrappeErgaenzung.mjs'
 import {
   vertragAktion,
   vertragAn,
@@ -57,6 +57,8 @@ const anfang = () => ({
   // Zeit «Richtpreis liegt bereit»: muss hier stehen, sonst bleibt sie nach dem Zurücksetzen für den nächsten Test an.
   richt: null,
   protokollWeg: false,
+  // Offene Punkte nach der Abnahme: «alle» oder «erledigt» (nur noch der erledigte).
+  maengel: null,
   sprache: 'de',
   zaehler: {
     unterschreiben: 0,
@@ -108,6 +110,7 @@ function sicht() {
     ...projektSicht(welt),
     ...anlageSicht(welt),
     ...protokollSicht(welt),
+    ...maengelSicht(welt),
     ...rechnungenSicht(welt),
     ...anfrageSicht(welt),
     // Nur zum Mitunterschreiben eingetragen: kein eigenes Vorhaben, nur der Vertrag.
@@ -409,6 +412,8 @@ export function starte() {
       if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))
       if (req.url === '/projekt-fertig') return (projektAn(welt, 'fertig'), sende(200, { ok: true }))
       if (req.url === '/protokoll-weg') return ((welt.protokollWeg = true), sende(200, { ok: true }))
+      if (req.url === '/maengel') return ((welt.maengel = 'alle'), sende(200, { ok: true }))
+      if (req.url === '/maengel-erledigt') return ((welt.maengel = 'erledigt'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)
         return vertrag.datei
