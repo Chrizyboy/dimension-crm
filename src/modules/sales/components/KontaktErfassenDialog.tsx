@@ -1,5 +1,5 @@
 import { Save } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { KiNotiz } from '@/components/shared/ki/KiNotiz'
 import { Auswahl } from '@/components/ui/auswahl'
@@ -73,8 +73,11 @@ export default function KontaktErfassenDialog({
   const [fehler, setFehler] = useState<string | null>(null)
   const speichern = useVerkaufAenderung(erfasseKontakt)
   const mitErgebnis = art !== 'notiz'
+  // Prüfung 1.1.2027: ein schneller Doppelklick speicherte zweimal, weil «laedt» erst nach dem Neuzeichnen greift.
+  const laeuft = useRef(false)
 
   async function absenden() {
+    if (laeuft.current) return
     setFehler(null)
     // Prüfung 1.1.2027: ein leerer Eintrag zählte als erster Kontakt, ein vergangenes Datum ging still verloren,
     // ein leeres Termin-Datum warf «Invalid time value».
@@ -108,6 +111,7 @@ export default function KontaktErfassenDialog({
       angaben.grund = grund
       if (wiedervorlage) angaben.wiedervorlage_am = inMonaten(heuteIso(), einstellung.verlust_wiedervorlage_monate)
     }
+    laeuft.current = true
     try {
       await speichern.mutateAsync({
         verkaufschanceId: geschaeft.verkaufschanceId ?? '',
@@ -126,6 +130,8 @@ export default function KontaktErfassenDialog({
         meldeFehler(f, 'kontakt')
         setFehler(t('fachfehler.allgemein'))
       }
+    } finally {
+      laeuft.current = false
     }
   }
 

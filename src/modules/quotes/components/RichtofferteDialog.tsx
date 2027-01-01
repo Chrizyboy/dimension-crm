@@ -113,6 +113,7 @@ export default function RichtofferteDialog({
         annahmen: (annahmen ?? vorschlagAnnahmen).split('\n'),
         kicker,
         terminAb: terminAb ? formatDatum(terminAb) : null,
+        terminVereinbart: e.terminAm ? formatDatum(e.terminAm) : null,
       },
       tk,
     )

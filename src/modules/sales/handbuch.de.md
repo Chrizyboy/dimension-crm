@@ -126,7 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Dimension Work für dich von selbs
 
 ## Neu {#neu}
 
-- 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt.
+- 01.01.2027: **Kontakt erfassen** speichert keinen leeren Eintrag mehr, ein neu vereinbartes Rückruf-Datum gilt auch bei «Später kontaktieren», und «Nicht erreicht» zieht einen vereinbarten Rückruf nicht mehr vor. Ohne Termin-Datum sagt der Dialog, was fehlt. Ein Doppelklick auf «Speichern» gibt nur noch einen Eintrag.
 - 31.12.2026: Vor-Ort-Termin ausgebaut: Checkliste denkt mit, Asbest- und Sicherheitshinweise, Fotofreigabe, **Geht nicht**, Arbeiten ohne Netz, Abschluss mit Ergebnis und Übergabe an den Innendienst.
 - 31.12.2026: Vor-Ort-Modus fürs Tablet: Kachel **Vor Ort** unter Apps und **Vor Ort starten** in der Lead-Akte, Checklisten für Solar, Wärmepumpe, Klima und Dach mit Pflichtfotos, speichert von selbst.
 - 30.12.2026: Kundenportal (erst sichtbar, wenn es eingeschaltet ist): Die Kundin sieht ihren Termin im Portal und kann ihn bestätigen; das steht dann im Verlauf des Leads. Passt ihr der Termin nicht, bekommt die Person, die zum Termin fährt, die Aufgabe «Termin verschieben (Kundenportal)» mit Glocke. Der Termin bleibt stehen, bis du ihn in der Lead-Akte neu setzt. Damit ist der Wunsch der Kundin beantwortet und die Aufgabe erledigt.
