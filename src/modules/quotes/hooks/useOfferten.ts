@@ -63,6 +63,7 @@ export function useOffertAenderung<A, R = unknown>(aktion: (a: A) => Promise<R>)
         qc.invalidateQueries({ queryKey: ['verkauf'] }),
         qc.invalidateQueries({ queryKey: ['kontakte'] }),
         qc.invalidateQueries({ queryKey: ['mein-tag'] }),
+        qc.invalidateQueries({ queryKey: ['weg-zum-vertrag'] }),
       ])
     },
   })

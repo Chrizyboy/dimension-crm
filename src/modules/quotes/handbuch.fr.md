@@ -19,7 +19,7 @@ Ici, un lead devient une offre : le service interne la prépare, le service exte
 
 1. **Travail en cours** montre chaque offre comme une carte dans sa phase, de « À offrir » à « Gagnée ». **Offres** s’ouvre la première fois sur **Nouvelles offres** (comme dans l’ancien CRM), ensuite sur la dernière vue utilisée.
 2. Traiter d’abord les indications rouges et orange : en retard (visite il y a plus de 5 jours ouvrables), relance due, question.
-3. Cliquer une carte : l’offre s’ouvre en pleine page avec étapes, documents et prochaine étape.
+3. Cliquer une carte : l’offre s’ouvre en pleine page avec étapes, la liste **Jusqu’au contrat** et prochaine étape.
 
 ### Préparer une nouvelle offre
 
@@ -124,7 +124,7 @@ Si le client ne doit pas seulement souhaiter, mais commander tout de suite, acti
 
 - Le montant de l’offre est **hors TVA**. Contrat d’entreprise et valeur du contrat sont TTC.
 - Prix d’achat, marge et calcul seulement avec le droit **Prix**.
-- Une **offre indicative** est sans engagement (fourchette, hypothèses). Elle part au client seulement après la check-list et via **Envoyer par e-mail**.
+- Une **offre indicative** est sans engagement (fourchette, hypothèses). La créer n’est possible qu’après avoir regardé le PDF avec **Voir le PDF** ; les points sous **À vérifier avant de créer** sont des rappels. Elle part via **Envoyer par e-mail**.
 - Une offre a **jusqu’à trois variantes**. L’offre indicative les calcule elle-même (A installation solaire, B avec batterie, C avec borne de recharge, selon les cases cochées ; **Afficher les variantes A/B/C** les désactive). Une autre variante Eturnity entre dans la même offre avec **PDF Eturnity comme variante**. **Choisir** reprend dans l’offre le montant, la puissance, la batterie et la liste de matériel de la variante ; le contrat en découle. Avec plusieurs variantes, une offre ne peut être acceptée qu’une fois une variante choisie.
 - **Pompe à chaleur** et **toit** figurent dans l’offre indicative comme prix indicatif avec fourchette, jamais dans le total (comme la climatisation). L’administration fixe les fourchettes sous `einstellungen.richtofferte.preise`.
 - Dans le portail, le client ne peut choisir que des composants optionnels de l’offre Eturnity, et seulement après **Activer le choix**. Avec une nouvelle version dont les composants ou les prix ont changé, le choix est de nouveau désactivé jusqu’à ce que tu le réactives.
@@ -143,6 +143,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : **Jusqu’au contrat** remplace les « Documents » à cocher. L’offre indicative n’a plus de cases à cocher, la créer est possible après **Voir le PDF**.
 - 01.01.2027: Portail client (Halora, encore désactivé) : la personne qui suit l’offre est, dès avant le contrat, **l’interlocuteur** du client dans le portail et reçoit ses messages comme tâche. Une fois l’offre acceptée ou un contrat d’entreprise établi au bureau signé, le client ne peut plus la composer dans le portail.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le **souhait du client depuis le portail** figure désormais directement dans le dossier de l’offre sous « Choix dans le portail » : ce qu’il a choisi et écrit, s’il a déjà reçu une réponse, et le lien **Vers la tâche avec la réponse**. La cloche va en plus à la personne qui suit le lead. Dès qu’une offre est dans le portail, le client lit « Votre offre est prête ». Si une offre est perdue, elle disparaît d’elle-même du portail. Les prix du portail sont arrondis à 5 centimes, comme dans le contrat.
 - 01.01.2027 : « Visite sur place dès le » de l’offre indicative se remplit seule avec la première visite libre dans l’agenda de Chris et Loris (Outlook, absences, visites réservées). En dessous figure qui est libre et quand ; la date reste modifiable. La photo de titre suit la sélection : les mêmes 7 images que le calculateur de halora.ch (solaire, pompe à chaleur, borne et chaque combinaison).

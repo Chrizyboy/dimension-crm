@@ -3,6 +3,7 @@ import { Ban, FileText, Mail, Pencil, Printer, Send, Signature, Undo2 } from 'lu
 import { Suspense, lazy, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Auftragskette } from '@/components/shared/Auftragskette'
+import { WegZumVertrag } from '@/components/shared/WegZumVertrag'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
 import { Knopfleiste } from '@/components/shared/Knopfleiste'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
@@ -122,6 +123,10 @@ export default function VertragAkte({
             <div className="pb-3">
               <AuftragStand vertrag={w} />
             </div>
+            {/* Bis zur Unterschrift die gemeinsame Liste vom Termin bis zum Vertrag; danach zeigt AuftragStand den Rest. */}
+            {w.offerteId && w.status !== 'unterschrieben' && (
+              <WegZumVertrag hier="vertrag" anker={{ offerteId: w.offerteId }} />
+            )}
             {!vorlagePasst(w) && (
               <p role="alert" className="bg-warn-soft text-warn mb-3 rounded-md p-3 text-sm">
                 {t('werkvertraege.vorlagePasstNicht')}
