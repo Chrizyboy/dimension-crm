@@ -1,7 +1,7 @@
 -- Kundenportal Stufe 1 Teil 3 (Entscheid 0074): Werkvertrag im Portal verbindlich bestätigen.
 -- Ausführen: npm run db:test
 begin;
-select plan(44);
+select plan(48);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -20,6 +20,7 @@ insert into public.werkvertraege (id, nummer, kontakt_id, mandant, status) value
   ('00000000-0000-0000-0000-0000000096f2', 'T96-W2', '00000000-0000-0000-0000-0000000096c1', 'halora', 'versendet'),
   ('00000000-0000-0000-0000-0000000096f3', 'T96-W3', '00000000-0000-0000-0000-0000000096c1', 'halora', 'versendet'),
   ('00000000-0000-0000-0000-0000000096f4', 'T96-W4', '00000000-0000-0000-0000-0000000096c1', 'halora', 'versendet');
+update public.werkvertraege set betrag_rappen = 3845000 where id = '00000000-0000-0000-0000-0000000096f1';
 insert into storage.objects (bucket_id, name) values
   ('portal', 'halora/u1.pdf'), ('portal', 'halora/u2.pdf'), ('portal', 'halora/u3a.pdf'), ('portal', 'halora/u3b.pdf'),
   ('portal', 'halora/u4.pdf');
@@ -51,9 +52,25 @@ select throws_ok($$ select public.portal_unterschrift_code((select wert ->> 'tok
 select ok((select v -> 'dokumente' -> 0 -> 'unterschrift' = 'null'::jsonb
              from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
   'Ausgeschaltet zeigt die Kundensicht nichts von einer Unterschrift');
+select ok((select jsonb_path_exists(v -> 'dokumente', '$[*] ? (@.art == "werkvertrag" && @.werklohn_rappen == 3845000)')
+             from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
+  'Der Werkvertrag nennt seinen Werklohn, auch ohne Projekt mit Zahlungsplan');
 
 reset role;
 select set_config('request.jwt.claims', '', true);
+
+-- Ansprechperson: ohne Projekt, Betreuer und Offerte die Person, der die laufende Anfrage zugeteilt ist.
+select is((select v -> 'ansprechperson' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
+  'null'::jsonb, 'Ohne Betreuer und ohne Anfrage steht keine Ansprechperson da');
+insert into public.verkaufschancen (id, nummer, kontakt_id, mandant) values
+  ('00000000-0000-0000-0000-0000000096e1', 'T96-L1', '00000000-0000-0000-0000-0000000096c1', 'halora');
+update public.verkaufschancen set tour_person_id = '00000000-0000-0000-0000-0000000096b1'
+ where id = '00000000-0000-0000-0000-0000000096e1';
+select is((select v #>> '{ansprechperson,name}' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
+  'Ursula Unterschrift', 'Mit zugeteilter Anfrage steht deren Person als Ansprechperson da');
+update public.verkaufschancen set stufe = 'kein_interesse' where id = '00000000-0000-0000-0000-0000000096e1';
+select is((select v -> 'ansprechperson' from public.portal_sicht((select wert ->> 'token' from t where name = 'an')) v),
+  'null'::jsonb, 'Eine abgeschlossene Anfrage ohne Interesse stellt keine Ansprechperson');
 update public.einstellungen set wert = jsonb_set(wert, '{unterschrift,aktiv}', 'true') where schluessel = 'portal';
 -- Ab jetzt braucht jede Freigabe eines Werkvertrags die Person, die für uns unterschreibt: Ursula, mit Unterschrift.
 update public.einstellungen set wert = jsonb_set(wert, '{vertrag}', coalesce(wert -> 'vertrag', '{}'::jsonb) || '{"unterzeichner": ["unt_a"]}')

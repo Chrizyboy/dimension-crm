@@ -73,6 +73,9 @@ export function anfrageTests() {
       await expect(page.locator('#n-dank')).toContainText(
         'Ihre Anfrage ist bei uns angekommen. Wir melden uns bis spätestens',
       )
+      // Die Bestätigung steht allein da; das leere Formular klappt nur auf Wunsch wieder auf.
+      await expect(page.getByRole('button', { name: 'Anfrage senden' })).toBeHidden()
+      await expect(page.getByText('Noch eine Leistung anfragen')).toBeVisible()
       await expect(
         page.getByText(
           'Anfrage für eine weitere Leistung: Batteriespeicher, Wartungsvertrag. Bemerkung: Gern im Frühling',

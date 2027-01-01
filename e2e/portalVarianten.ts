@@ -68,6 +68,8 @@ export function variantenTests() {
         // Wählen: Die Variante ist markiert, der Satz sagt es, und «Zusammenstellen» erscheint.
         await felder.nth(1).getByRole('button', { name: 'Variante B wählen' }).click()
         await expect(page.locator('#v-dank')).toHaveText('Variante B ist gewählt. Wir haben es erhalten.')
+        // Und es steht da, wie es weitergeht.
+        await expect(page.locator('.varianten-karte')).toContainText('Als Nächstes stellen Sie Ihre Offerte zusammen.')
         await expect(felder.nth(1)).toHaveClass(/gewaehlt/)
         await expect(felder.nth(1).getByText('Gewählt', { exact: true })).toBeVisible()
         await expect(felder.nth(1).getByRole('button', { name: 'Variante B wählen' })).toHaveCount(0)

@@ -53,6 +53,7 @@ const anfang = () => ({
   anliegen: [],
   uploads: [],
   termin: null,
+  terminBald: false,
   wahl: null,
   vertrag: null,
   projekt: null,
@@ -185,6 +186,7 @@ function grundSicht() {
         freigegeben_am: '2027-01-18T10:00:00Z',
         annahme_bis: '2027-02-17T22:59:59Z',
         offen: true,
+        werklohn_rappen: 3845000,
         unterschrift: {
           stand: fertig ? (welt.zweite ? 'teil' : 'unterzeichnet') : 'offen',
           ich: fertig ? 'unterzeichnet' : 'offen',
@@ -415,6 +417,7 @@ export function starte() {
       if (req.url === '/antworten') return (beantworte(), sende(200, { ok: true }))
       if (req.url === '/termin') return (terminAn(welt), sende(200, { ok: true }))
       if (req.url === '/termin-neu') return (terminNeu(welt), sende(200, { ok: true }))
+      if (req.url === '/termin-bald') return ((welt.terminBald = true), sende(200, { ok: true }))
       if (req.url === '/offerte') return (wahlAn(welt), sende(200, { ok: true }))
       if (req.url === '/richtpreis') return (richtAn(welt), sende(200, { ok: true }))
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))

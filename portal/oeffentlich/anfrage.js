@@ -224,7 +224,15 @@ function leistungSeite(ctx) {
     dank = bis ? fuelle(t.leistung.dankBis, { tag: bis }) : t.leistung.dank
     await ctx.neuLaden()
   })
-  return karte('', { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.text), formular)
+  // Nach dem Senden steht die Bestätigung allein da; das Formular für eine weitere Anfrage klappt auf Wunsch auf.
+  if (bestaetigt)
+    return karte(
+      '',
+      { id: 'anfrage' },
+      bestaetigt,
+      h('details', { klasse: 'mehr' }, h('summary', null, t.leistung.weitere), h('p', null, t.leistung.text), formular),
+    )
+  return karte('', { id: 'anfrage' }, h('p', null, t.leistung.text), formular)
 }
 
 /**

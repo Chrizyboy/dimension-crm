@@ -109,7 +109,8 @@ function eintrag(ctx, a, folgen, neu, kurz) {
         { klasse: 'folge', data: { rueckfrage: f.id } },
         h('strong', null, fuelle(t.rueckfrageVom, { tag: tagKurz(f.am) })),
         h('p', { klasse: 'meldung-text' }, f.text ?? ''),
-        zusage(ctx, f),
+        // Direkt nach dem Senden nennt schon der Dank den Tag: nicht zweimal untereinander.
+        dank && f === letzte ? null : zusage(ctx, f),
         antwortBlock(ctx, f),
       ),
     ),

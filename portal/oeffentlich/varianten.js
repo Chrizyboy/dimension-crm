@@ -135,7 +135,8 @@ export function variantenKarten(ctx, meldung, richtpreis) {
       : v.fest
         ? (t.fest[v.fest] ?? t.fest.zu)
         : v.gewaehlt
-          ? t.einleitungGewaehlt
+          ? // Nach der Wahl steht da, wie es weitergeht: selbst zusammenstellen, oder wir melden uns.
+            `${t.einleitungGewaehlt} ${kannZusammenstellen ? t.weiterSelbst : t.weiterTeam}`
           : fuelle(t.einleitung, { n: String(v.liste.length) })
     return karte(
       liste.length > 1 && dok?.titel ? `${t.titel}: ${dok.titel}` : t.titel,

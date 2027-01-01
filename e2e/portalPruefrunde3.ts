@@ -11,6 +11,17 @@ export function pruefrunde3Tests() {
       await fetch(`${ATTRAPPE}/zuruecksetzen`)
     })
 
+    test('Der Werklohn steht vor der Unterschrift da, auch wenn noch kein Projekt mit Zahlungsplan besteht', async ({
+      page,
+    }) => {
+      await anmelden(page)
+      await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
+      const ueberblick = page.locator('.ueberblick')
+      await expect(ueberblick).toContainText('Werklohn inkl. MWST')
+      await expect(ueberblick).toContainText("CHF 38'450.00")
+      await expect(ueberblick).not.toContainText('Zahlungsplan')
+    })
+
     test('Unterschreiben am Handy: was man unterschreibt und wohin der Code geht, steht vorher da; die Meldung zum falschen Code steht beim Feld; Neuladen verliert nichts', async ({
       page,
     }) => {

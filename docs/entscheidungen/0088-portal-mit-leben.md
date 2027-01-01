@@ -23,6 +23,11 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
   `optionenBilder`). «Ohne Speicher» zählt nicht als Speicher (`bereinigt`). Beim Zusammenstellen folgt das grosse
   Hausbild der Auswahl (`hausSzene`). Die Serie ist selbst erzeugt und als «Beispielbilder» bezeichnet.
   Wärmepumpe, Klima und Dach haben je ein Themenbild, noch keine Serie.
+- **Aus der unabhängigen Prüfung vom 01.01.2027:** Der Werklohn steht am Werkvertrag selbst in der Sicht
+  (`werklohn_rappen`), damit er vor der Unterschrift da ist, auch ohne Projekt. `intern.portal_zustaendig` nimmt bei
+  der Anfrage zuerst die zugeteilte Person (`tour_person_id`). Läge die zugesagte Antwort auf einen
+  Verschiebewunsch am Tag des Termins oder danach, nennt die Seite kein Datum und bittet um einen Anruf. Der Termin
+  bleibt an die Stufe «Termin vereinbart» gebunden, wie in Work.
 - **Live-Ansicht «Jetzt gerade»** bei der Anlage: Leistung von Dach, Haus, Speicher und Netz als Energiefluss und in
   Zahlen, dazu der Ertrag von heute. Die Werte liegen je Anlage in `intern.anlagen_live`; nur der Server schreibt sie
   (`anlage_live_setzen`, service_role). **Ohne Werte gibt es keine Karte, nie erfundene Zahlen.** Nach 45 Minuten

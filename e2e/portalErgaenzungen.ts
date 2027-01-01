@@ -126,8 +126,10 @@ export function ergaenzungenTests() {
       // Ein Thema, nicht zwei Einträge: Die Rückfrage steht unter der ersten Antwort, der Stand ist wieder offen.
       await expect(thema).toHaveCount(1)
       await expect(thema.locator('.folge')).toContainText('Auch der Notstrom?')
-      await expect(thema.locator('.folge')).toContainText('Wir melden uns bis spätestens Montag, 25. Januar.')
+      // Der zugesagte Tag steht einmal da (im Dank), nicht zweimal untereinander; nach dem Neuladen bei der Rückfrage.
+      await expect(thema.getByText(/Wir melden uns bis spätestens Montag, 25\. Januar/)).toHaveCount(1)
       await page.reload()
+      await expect(thema.locator('.folge')).toContainText('Wir melden uns bis spätestens Montag, 25. Januar.')
       await expect(thema).toContainText('bei uns eingegangen')
       await expect(page.getByRole('button', { name: 'Rückfrage stellen' })).toHaveCount(0)
       expect(await page.evaluate<boolean>('document.documentElement.scrollWidth <= window.innerWidth')).toBe(true)

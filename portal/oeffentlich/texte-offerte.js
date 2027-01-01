@@ -80,6 +80,8 @@ export const OFFERTE = {
       einleitung:
         'Wir haben Ihnen {n} Varianten offeriert. Wählen Sie die, die zu Ihnen passt. Sie können die Wahl ändern, solange nichts bestellt ist.',
       einleitungGewaehlt: 'Sie können die Wahl ändern, solange nichts bestellt ist.',
+      weiterSelbst: 'Als Nächstes stellen Sie Ihre Offerte zusammen.',
+      weiterTeam: 'Wir haben Ihre Wahl erhalten und melden uns bei Ihnen für den nächsten Schritt.',
       einleitungRicht:
         'Diese Varianten sind Richtpreise zum Vergleichen. Welche zu Ihrem Haus passt, klären wir beim Termin vor Ort.',
       variante: 'Variante {k}',
@@ -179,6 +181,8 @@ export const OFFERTE = {
       einleitung:
         'Nous vous avons proposé {n} variantes. Choisissez celle qui vous convient. Vous pouvez modifier votre choix tant que rien n’est commandé.',
       einleitungGewaehlt: 'Vous pouvez modifier votre choix tant que rien n’est commandé.',
+      weiterSelbst: 'Ensuite, composez votre offre.',
+      weiterTeam: 'Nous avons reçu votre choix et vous contacterons pour la suite.',
       einleitungRicht:
         'Ces variantes sont des prix indicatifs pour comparer. Nous verrons sur place laquelle convient à votre maison.',
       variante: 'Variante {k}',
