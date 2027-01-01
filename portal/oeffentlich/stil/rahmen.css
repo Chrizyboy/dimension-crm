@@ -180,6 +180,7 @@
   max-width: 820px;
 }
 [data-seite='start'] #inhalt,
+[data-seite='anlage'] #inhalt,
 [data-seite='hilfe'] #inhalt,
 [data-seite='offerte'] #inhalt,
 [data-seite='projekt'] #inhalt,

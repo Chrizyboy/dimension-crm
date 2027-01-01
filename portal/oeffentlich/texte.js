@@ -1,6 +1,7 @@
 // Alle Wörter der Oberfläche, Deutsch und Französisch mit denselben Schlüsseln. Sätze zum Stand eines Vorhabens
 // kommen dagegen aus der Datenbank (einstellungen.portal.phasen), nicht von hier.
 
+import { ANLAGE } from './texte-anlage.js'
 import { ANLIEGEN } from './texte-anliegen.js'
 import { HOCHLADEN } from './texte-hochladen.js'
 import { OFFERTE } from './texte-offerte.js'
@@ -15,11 +16,19 @@ const DE = {
   hochladen: HOCHLADEN.de,
   termin: TERMIN.de,
   offerte: OFFERTE.de,
+  anlage: ANLAGE.de,
   projekt: PROJEKT.de,
   rechnungen: RECHNUNGEN.de,
   sprung: 'Zum Inhalt springen',
   laden: 'Einen Moment bitte …',
-  reiter: { start: 'Start', offerte: 'Offerte', projekt: PROJEKT.de.reiter, unterlagen: 'Unterlagen', hilfe: 'Hilfe' },
+  reiter: {
+    start: 'Start',
+    offerte: 'Offerte',
+    projekt: PROJEKT.de.reiter,
+    anlage: 'Anlage',
+    unterlagen: 'Unterlagen',
+    hilfe: 'Hilfe',
+  },
   bereiche: 'Bereiche',
   beispielbild: 'Beispielbild',
   fehler: {
@@ -166,11 +175,19 @@ const FR = {
   hochladen: HOCHLADEN.fr,
   termin: TERMIN.fr,
   offerte: OFFERTE.fr,
+  anlage: ANLAGE.fr,
   projekt: PROJEKT.fr,
   rechnungen: RECHNUNGEN.fr,
   sprung: 'Aller au contenu',
   laden: 'Un instant, s’il vous plaît …',
-  reiter: { start: 'Accueil', offerte: 'Offre', projekt: PROJEKT.fr.reiter, unterlagen: 'Documents', hilfe: 'Aide' },
+  reiter: {
+    start: 'Accueil',
+    offerte: 'Offre',
+    projekt: PROJEKT.fr.reiter,
+    anlage: 'Installation',
+    unterlagen: 'Documents',
+    hilfe: 'Aide',
+  },
   bereiche: 'Rubriques',
   beispielbild: 'Image d’exemple',
   fehler: {

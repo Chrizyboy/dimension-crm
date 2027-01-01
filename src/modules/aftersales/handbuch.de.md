@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, innendienst, montage, geschaeftsleitung
 ---
 
@@ -80,6 +80,7 @@ Alles nach dem Bau: Störungen, Reklamationen, Garantiefälle beim Hersteller un
 
 - Reaktionszeiten, Checklisten, Verantwortliche und Bestätigungstexte stellt nur die Administration ein.
 - Was an den Kunden geht, läuft über den Ausgangskorb.
+- Halora mit Kundenportal: Der Kunde sieht dort seine Anlage so, wie sie in der Anlage-Akte steht (Komponenten, Seriennummern, Garantie-Daten, Monitoring-Link, Wartungsvertrag), und jeden Service-Fall mit Nummer, Art, Stand und Termin. Titel, Beschreibung, Verlauf und Checkliste eines Falls sieht er nie.
 
 ## Häufige Fragen {#fragen}
 
@@ -93,6 +94,7 @@ Beim Fall die richtige Anlage wählen. **Frühere Fälle** zeigt, was an dieser 
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde hat einen Bereich **Anlage**. Dort stehen Leistung, Inbetriebnahme, die Komponenten mit Hersteller, Modell und Seriennummer, die Garantie-Daten aus der Anlage-Akte, der Link zum Monitoring des Herstellers, der Wartungsvertrag mit der nächsten Wartung und alle Service-Fälle mit Stand (gemeldet, in Arbeit, Termin vereinbart, erledigt). Eine Garantie-Frist erscheint nur, wenn hier ein Datum eingetragen ist. Auch Fälle, die ihr am Telefon erfasst, sieht der Kunde dort.
 - 16.12.2026: In der Fall-Akte **Zu Halora Energie verschieben**: der ganze Auftrag (Lead, Offerte, Werkvertrag, Projekt, Rechnungen, Service) mit Aufgaben, Dokumenten und Verlauf wechselt ins Mandat Halora. Vorher steht, was mitkommt. Hat der Kunde bei Dimension noch andere Aufträge, bleibt er dort und Halora bekommt eine Kopie.
 - 03.12.2026: Wie im alten CRM ohne Reiter: nur die Liste der Fälle mit Spalten Nr., Kunde, Thema, Kategorie, Priorität, Zuständig, Termin, Stand. Filtern nach Stand, Kategorie und Person (oben rechts **Alle Personen**). Anlagen öffnest du aus dem Fall oder von Mein Tag.
 - 02.12.2026: Oben in der Akte steht die Kette **Kunde › Lead › Offerte › Werkvertrag › Projekt › Rechnung › Service**. Jeder Teil öffnet seine Akte mit einem Klick, noch fehlende Schritte stehen gestrichelt dahinter.

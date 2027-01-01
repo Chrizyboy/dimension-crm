@@ -3,6 +3,7 @@
 import http from 'node:http'
 
 import { belegDaten } from './attrappeBeleg.mjs'
+import { anlageSicht } from './attrappeAnlage.mjs'
 import { projektAn, projektSicht } from './attrappeProjekt.mjs'
 import { rechnungAktion, rechnungenSicht } from './attrappeRechnungen.mjs'
 import { terminAktion, terminAn, terminNeu, terminSicht } from './attrappeTermin.mjs'
@@ -81,6 +82,7 @@ function sicht() {
     ...wahlSicht(welt, vertrag, dokument),
     ...terminSicht(welt),
     ...projektSicht(welt),
+    ...anlageSicht(welt),
     ...rechnungenSicht(welt),
   }
 }

@@ -203,3 +203,9 @@
 .zahlungsplan .fortschritt {
   margin-bottom: 4px;
 }
+
+/* Seite «Anlage»: der Hinweis unter den Komponenten tritt zurück, bleibt aber gut lesbar. */
+.fein {
+  font-size: 0.85rem;
+  margin-top: 14px;
+}

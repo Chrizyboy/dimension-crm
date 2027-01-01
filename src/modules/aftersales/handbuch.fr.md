@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-16
+stand: 2027-01-01
 rollen: projektleitung, innendienst, montage, geschaeftsleitung
 ---
 
@@ -80,6 +80,7 @@ Tout ce qui suit la construction : pannes, réclamations, cas de garantie chez l
 
 - Seule l’administration règle délais de réaction, listes de contrôle, responsables et textes de confirmation.
 - Ce qui part vers le client passe par la boîte d’envoi.
+- Halora avec portail client : le client y voit son installation telle qu’elle figure dans la fiche d’installation (composants, numéros de série, dates de garantie, lien de monitoring, contrat d’entretien), et chaque cas de service avec numéro, type, état et rendez-vous. Il ne voit jamais le titre, la description, l’historique ni la liste de contrôle d’un cas.
 
 ## Questions fréquentes {#fragen}
 
@@ -93,6 +94,7 @@ Choisir la bonne installation dans le cas. **Cas précédents** montre ce qui s�
 
 ## Nouveautés {#neu}
 
+- 01.01.2027 : Halora, dès que le portail client est activé : le client dispose d’une rubrique **Installation**. On y trouve la puissance, la mise en service, les composants avec fabricant, modèle et numéro de série, les dates de garantie de la fiche d’installation, le lien vers le monitoring du fabricant, le contrat d’entretien avec le prochain entretien et tous les cas de service avec leur état (signalé, en cours, rendez-vous fixé, terminé). Un délai de garantie n’apparaît que si une date est saisie ici. Le client y voit aussi les cas que vous saisissez par téléphone.
 - 16.12.2026 : Dans la fiche du cas, **Déplacer vers Halora Energie** : tout le mandat (lead, offre, contrat, projet, factures, service) avec tâches, documents et historique passe au mandat Halora. Avant, Dimension Work montre ce qui sera déplacé. Si le client a encore d’autres mandats chez Dimension, il y reste et Halora en reçoit une copie.
 - 03.12.2026: Comme dans l’ancien CRM, sans onglets : seulement la liste des cas avec les colonnes N°, Client, Sujet, Catégorie, Priorité, Responsable, Rendez-vous, État. Filtrer par état, catégorie et personne (en haut à droite **Toutes les personnes**). Les installations s’ouvrent depuis le cas ou Ma journée.
 - 02.12.2026 : En haut du dossier, la chaîne **Client › Lead › Offre › Contrat › Projet › Facture › Service**. Chaque élément ouvre son dossier en un clic, les étapes manquantes sont en pointillé.

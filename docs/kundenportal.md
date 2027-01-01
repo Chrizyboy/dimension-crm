@@ -376,6 +376,26 @@ ein Entwurf zählt nicht), `offen`, `teilbezahlt`, `bezahlt`.
 - Oberfläche: `portal/oeffentlich/rechnungen.js`, Seite `#rechnungen` unter «Unterlagen» (dort die Karte
   «Zahlungen und Rechnungen» mit «n offen»). Attrappe: mit `/projekt` und `/projekt-fertig`.
 
+## Anlage, Garantie und Service
+
+Migration `…_portal_anlage` (Entscheid 0081). `portal_sicht` liefert zusätzlich:
+
+| Feld      | Inhalt                                                                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `anlagen` | je Anlage an einem Gebäude des Zugangs: `{ id, objekt_id, leistung_kwp, ibn_am, garantie_bis, garantie_laeuft, naechste_kontrolle?, komponenten[], monitoring?, wartung? }` |
+| `service` | Service-Fälle dieser Gebäude, neueste zuerst, höchstens 30: `{ id, nummer, objekt_id, anlage_id?, art, art_text, stand, gemeldet_am, termin_am?, erledigt_am?, garantie? }` |
+
+- `komponenten[]`: `{ art, art_text, hersteller?, modell?, anzahl?, seriennummer?, garantie_bis?, garantie_laeuft? }`,
+  Bezeichnung aus der Auswahlliste `komponente` in der Sprache des Zugangs. Frist nur mit gültigem Datum.
+- `monitoring`: `{ name, link }`, nur wenn der Link mit `https://` beginnt. Die Kennung beim Hersteller bleibt intern.
+- `wartung`: `{ paket, naechste?, termin_von?, termin_bis?, gekuendigt_per? }` des aktiven Vertrags, ohne Preis.
+- Stand eines Falls für Kunden: `gemeldet` (neu), `termin`, `erledigt`, sonst `in_arbeit`. Nie: Titel, Beschreibung,
+  Verlauf, Checkliste, Fehlercode, Priorität, Zuständige, Reaktionsfrist.
+- Sehen darf es, wer am Gebäude eine gültige Rolle hat (`intern.portal_haeuser`), im selben Mandat.
+- Oberfläche: `portal/oeffentlich/anlage.js`, Bereich «Anlage» (nur wenn `anlagen` nicht leer ist). Attrappe: mit
+  `/projekt-fertig`.
+- Messwerte im Portal selbst sind noch nicht gebaut: Sie brauchen die Zugänge der Hersteller.
+
 ## Regeln
 
 - Fassungen nie von Hand in `dokument_fassungen` schreiben und nie ändern; neue Fassung statt Korrektur.

@@ -1,6 +1,7 @@
 // Einstieg der Oberfläche «Mein Halora»: lädt, was die Person sehen darf, und zeigt die gewählte Seite.
 // Die Seite rechnet nichts selbst aus. Stand, Sätze und Rechte kommen fertig aus der Datenbank (portal_sicht).
 
+import { zeigeAnlage } from './anlage.js'
 import { zeigeAnmelden } from './anmelden.js'
 import { ruf } from './api.js'
 import { adresse, anrede, h, zeichen } from './bausteine.js'
@@ -20,11 +21,14 @@ const REITER = [
   ['offerte', 'regler'],
   // Sobald der Auftrag bestätigt ist: der Weg bis zur Übergabe.
   ['projekt', 'fahne'],
+  // Sobald die Anlage in Betrieb ist: Komponenten, Garantie, Überwachung, Service.
+  ['anlage', 'sonne'],
   ['unterlagen', 'ordner'],
   ['hilfe', 'hilfe'],
 ]
 const SEITEN = {
   start: zeigeStart,
+  anlage: zeigeAnlage,
   offerte: zeigeOfferte,
   projekt: zeigeProjekt,
   unterlagen: zeigeUnterlagen,
@@ -157,10 +161,12 @@ function zeichneReiter(seite) {
   const nav = el('reiter')
   nav.hidden = !zustand.sicht
   nav.setAttribute('aria-label', ctx.t.bereiche)
-  // Bereiche, die es nur zeitweise gibt: «Offerte», solange etwas zu wählen ist, «Projekt», sobald eines läuft.
+  // Bereiche, die es nur zeitweise gibt: «Offerte», solange etwas zu wählen ist, «Projekt», sobald eines läuft,
+  // «Anlage», sobald eine in Betrieb ist.
   const nur = {
     offerte: (zustand.sicht?.wahl ?? []).length > 0,
     projekt: (zustand.sicht?.projekte ?? []).length > 0,
+    anlage: (zustand.sicht?.anlagen ?? []).length > 0,
   }
   nav.replaceChildren(
     ...REITER.filter(([name]) => nur[name] !== false).map(([name, bild]) =>
