@@ -86,8 +86,10 @@ begin
     -- Die offene Aufgabe zur Terminanfrage ist damit erledigt.
     update public.aufgaben
        set erledigt_am = now(), erledigt_von = intern.meine_person_id(), erledigt_notiz = 'Termin vereinbart'
-     where bezug_tabelle = 'verkaufschancen' and bezug_id = v.id and erledigt_am is null and geloescht_am is null
-       and titel ilike 'Terminanfrage%';
+     where erledigt_am is null and geloescht_am is null and titel ilike 'Terminanfrage%'
+       and ((bezug_tabelle = 'verkaufschancen' and bezug_id = v.id)
+         or (bezug_tabelle = 'offerten'
+             and bezug_id in (select o.id from public.offerten o where o.verkaufschance_id = v.id)));
   end if;
 
   -- SMS-Entwurf nach «nicht erreicht»: wartet im Ausgangskorb, bis die Person ihn freigibt.
@@ -112,5 +114,27 @@ begin
   return neu;
 end
 $function$;
+
+-- Geht ein Lead ohne Besuch zur Offerte (Richtofferte), gilt ein noch geplanter Termin nicht mehr; sonst erschiene
+-- der alte Zeitpunkt im Kundenportal als Termin (Hinweis des Portal-Threads, 1.1.2027).
+create or replace function intern.lead_termin_bei_richtofferte()
+ returns trigger
+ language plpgsql
+ set search_path to ''
+as $function$
+begin
+  if new.stufe = 'zur_offerte' and old.stufe is distinct from 'zur_offerte'
+     and new.offerte_hinweis = 'Richtofferte' and new.termin_am > now() then
+    new.termin_am := null;
+  end if;
+  return new;
+end
+$function$;
+
+revoke all on function intern.lead_termin_bei_richtofferte() from public;
+
+drop trigger if exists termin_bei_richtofferte on public.verkaufschancen;
+create trigger termin_bei_richtofferte before update of stufe on public.verkaufschancen
+  for each row execute function intern.lead_termin_bei_richtofferte();
 
 select intern.mandatslogik_einrichten();

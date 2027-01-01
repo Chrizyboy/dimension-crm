@@ -1,6 +1,7 @@
 import { ClipboardCheck } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useMandat } from '@/stores/mandat'
 import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
@@ -45,6 +46,7 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const { t } = useTranslation()
   const satz = useMwst()
   const standorte = useStandorte()
+  const halora = useMandat((z) => z.aktiv) === 'halora'
   const konditionen = useAuswahl('zahlungskondition')
   const einstellung = useWerkvertragEinstellung().data
   // Bearbeiten: Werte des bestehenden Vertrags; neu: Vorschläge aus Offerte und Einstellung.
@@ -204,7 +206,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
               id="auftrag-standort"
               value={standortId}
               onValueChange={setStandortId}
-              optionen={(standorte.data ?? []).map((s) => ({ wert: s.id, text: s.name }))}
+              optionen={(standorte.data ?? [])
+                // Halora hat keinen Standort Bulle (Chris 15.12.2026); ist die Offerte schon dort, bleibt er wählbar
+                // (Prüfrunde 5, S9).
+                .filter((s) => !halora || s.kuerzel !== 'bulle' || s.id === standortId)
+                .map((s) => ({ wert: s.id, text: s.name }))}
             />
           </Feld>
           <Feld id="auftrag-sprache" label={t('werkvertraege.auftrag.sprache')}>

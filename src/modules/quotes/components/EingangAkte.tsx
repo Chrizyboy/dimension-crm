@@ -90,19 +90,22 @@ export default function EingangAkte({
                 {t('offerten.eingang.andere', { name: e.von, seit: e.seit ? formatRelativ(e.seit, sprache) : '' })}
               </p>
             )}
-            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben; «Bearbeiten» merkt nur,
-                wer daran ist, und legt keine gewöhnliche Offerte an (Prüfrunde 5, K5-03). */}
+            {/* Richtpreis-Anfrage: «Richtofferte erstellen» ist der Hauptweg und steht oben. «Bearbeiten» und
+                «Versendet» legten hier eine gewöhnliche Offerte an, danach war der Weg zur Richtofferte weg und das
+                Portal zeigte den Richtpreis als verbindliche Offerte (Prüfrunde 5, K5-03): darum erst mit Offerte. */}
             {richtWeg && <RichtofferteSchnell eintrag={e} onOffertOeffnen={onOffertOeffnen} />}
             <Knopfleiste haupt="erste" className="border-b pb-3">
-              <Button
-                size="sm"
-                variant={richtWeg ? 'secondary' : 'primary'}
-                laedt={bearbeiten.isPending}
-                onClick={() => void nimm()}
-              >
-                <Hand />
-                {t(andere ? 'offerten.eingang.uebernehmen' : 'offerten.eingang.bearbeiten')}
-              </Button>
+              {(!richtWeg || andere) && (
+                <Button
+                  size="sm"
+                  variant={richtWeg ? 'secondary' : 'primary'}
+                  laedt={bearbeiten.isPending}
+                  onClick={() => void nimm()}
+                >
+                  <Hand />
+                  {t(andere ? 'offerten.eingang.uebernehmen' : 'offerten.eingang.bearbeiten')}
+                </Button>
+              )}
               <Button
                 size="sm"
                 variant="secondary"
@@ -123,16 +126,18 @@ export default function EingangAkte({
                 <ShieldCheck />
                 {t('offerten.eingang.zurPruefung')}
               </Button>
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => {
-                  setDialog('offeriert')
-                }}
-              >
-                <Send />
-                {t('offerten.eingang.versendet')}
-              </Button>
+              {!richtWeg && (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  onClick={() => {
+                    setDialog('offeriert')
+                  }}
+                >
+                  <Send />
+                  {t('offerten.eingang.versendet')}
+                </Button>
+              )}
               {e.offerteId && (
                 <Button
                   size="sm"

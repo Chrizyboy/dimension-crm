@@ -2,7 +2,7 @@
 -- gespeichert, der Stand bleibt, die Aufgabe «Terminanfrage» ist erledigt.
 -- Ausführen: npm run db:test
 begin;
-select plan(9);
+select plan(7);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000095a1', 'tj-verkauf@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -30,12 +30,6 @@ select ok((select erledigt_am is not null from public.aufgaben where bezug_id = 
   'Aufgabe «Terminanfrage» ist erledigt');
 select throws_ok(format($$ select public.lead_kontakt_erfassen(%L, 'anruf', 'aus', 'termin', null, '{}') $$, (select vc from tj)),
   'stand.termin_fehlt', 'ohne Datum kein Termin');
-
--- Richtpreis-Anfrage: «Bearbeiten» legt keine gewöhnliche Offerte an (Prüfrunde 5, K5-03).
-select public.offerte_status_setzen((select vc from tj), 'bearbeitung');
-select is((select offerte_status from public.verkaufschancen where id = (select vc from tj)), 'bearbeitung', 'in Bearbeitung');
-select is((select count(*)::int from public.offerten where verkaufschance_id = (select vc from tj)), 0,
-  'aber noch keine Offerte: «Richtofferte erstellen» bleibt');
 
 -- Richtofferte → verbindliche Offerte mit dem Eturnity-PDF (Prüfrunde 5, S4/K5-02): dieselbe Offerte, nicht eine zweite.
 insert into tj (vc) select public.offerte_anlegen(jsonb_build_object('verkaufschance_id', (select vc from tj limit 1)));

@@ -48,9 +48,13 @@ declare
   summe numeric := 0;
 begin
   if p_von is null or p_bis is null or p_bis <= p_von then return 0; end if;
+  -- «arbeitszeit.feiertage: false» schaltet die Feiertage des Standorts aus (z. B. ein Team, das rund um die Uhr
+  -- arbeitet, und Tests, die an einem Feiertag laufen).
+  if coalesce((p_cfg -> 'arbeitszeit' ->> 'feiertage')::boolean, true) then
   frei := frei || coalesce((select array_agg(f.tag)
                               from intern.feiertage(coalesce(p_cfg ->> 'standort', 'muri'), a::date, least(b::date, a::date + 120)) f),
                            '{}');
+  end if;
   tag := a::date;
   while tag <= b::date and tag <= a::date + 120 loop
     if extract(isodow from tag)::int = any (tage) and not (tag = any (frei)) then

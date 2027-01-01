@@ -10,7 +10,7 @@ insert into public.personen (id, kuerzel, name, email, auth_user_id, rolle, rech
   ('00000000-0000-0000-0000-00000000a1b1', 'ld_ve', 'Lea Verkauf', 'ld-ve@test.local', '00000000-0000-0000-0000-00000000a1a1', 'verkauf', '{}', 'de', '{}'),
   ('00000000-0000-0000-0000-00000000a1b2', 'ld_gl', 'Gian Leitung', 'ld-gl@test.local', '00000000-0000-0000-0000-00000000a1a2', 'admin', '{}', 'de', '{}');
 update public.einstellungen
-   set wert = wert || '{"aktiv_seit": "2020-01-01T00:00:00Z", "eskalation_an": ["ld_gl"], "arbeitszeit": {"tage": [1,2,3,4,5,6,7], "von": "00:00", "bis": "23:59"}}'
+   set wert = wert || '{"aktiv_seit": "2020-01-01T00:00:00Z", "eskalation_an": ["ld_gl"], "arbeitszeit": {"tage": [1,2,3,4,5,6,7], "von": "00:00", "bis": "23:59", "feiertage": false}}'
  where schluessel = 'verkauf';
 
 set local role authenticated;

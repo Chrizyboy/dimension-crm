@@ -21,6 +21,6 @@ export async function ladeVerkaufEinstellung(): Promise<VerkaufEinstellung> {
   ])
   if (zeile.error) throw zeile.error
   const e = mitStandard(zeile.data?.wert)
-  const tage = frei.error ? [] : ((frei.data ?? []) as unknown as string[])
+  const tage: string[] = frei.error ? [] : frei.data
   return tage.length ? { ...e, feiertage: [...new Set([...e.feiertage, ...tage])] } : e
 }
