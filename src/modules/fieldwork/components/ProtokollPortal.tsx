@@ -10,6 +10,7 @@ import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { ladeProtokollStand, protokollFreigeben, protokollZurueckziehen } from '../services/protokollPortal'
 import type { Rapport } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Inbetriebnahme-Protokoll im Kundenportal (Chris, 1.1.2027): Der Kunde sieht das PDF des abgeschlossenen
@@ -84,7 +85,10 @@ export function ProtokollPortal({ rapport: r }: { rapport: Rapport }) {
               variant="secondary"
               laedt={laeuft}
               onClick={() =>
-                void aus(() => protokollFreigeben(r, (sprache) => i18n.getFixedT(sprache)), 'baustelle.portal.ok')
+                void aus(
+                  () => protokollFreigeben(r, (sprache) => i18n.getFixedT(kundenSprache(sprache))),
+                  'baustelle.portal.ok',
+                )
               }
             >
               <Globe />

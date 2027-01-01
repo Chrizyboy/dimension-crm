@@ -18,6 +18,7 @@ import { heuteZuerich, pdfZeigen } from '../lib/rechnung'
 import { useFreigabeNamen } from '../hooks/useFreigabeNamen'
 import { mahnungAusfuehren, mahnungVorschau, pdfsZusammen } from '../services/mahnungSenden'
 import type { MahnlaufZeile } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Mahnlauf (jeden Montag vorbereitet): je überfälliger Rechnung der nächste Schritt (Erinnerung, 1.–3. Mahnung,
@@ -35,7 +36,7 @@ export function Mahnlauf({ onRechnung }: { onRechnung: (id: string) => void }) {
   const sendbar = useMemo(() => zeilen.filter((z) => z.aktion === 'senden'), [zeilen])
   const [abgewaehlt, setAbgewaehlt] = useState<Set<string>>(new Set())
   const gewaehlt = sendbar.filter((z) => !abgewaehlt.has(z.rechnung_id))
-  const sprache = (s: 'de' | 'fr') => i18n.getFixedT(s)
+  const sprache = (s: 'de' | 'fr') => i18n.getFixedT(kundenSprache(s))
 
   async function vorschau(z: MahnlaufZeile) {
     try {

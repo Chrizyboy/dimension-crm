@@ -13,6 +13,7 @@ import { useNeuLaden } from '../hooks/useRechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import { rechnungPdfAblegen } from '@/services/rechnungsdaten'
 import type { RechnungVoll } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Rechnung oder Mahnung per Mail (Rückfall ohne AbaNinja): PDF mit QR-Zahlteil in der Sprache des Kunden
@@ -34,7 +35,8 @@ export function RechnungSenden({
   const { t, i18n } = useTranslation()
   const neuLaden = useNeuLaden()
   const ich = useAnmeldung((z) => z.ich)
-  const ts = i18n.getFixedT(r.sprache)
+  const sprache = kundenSprache(r.sprache)
+  const ts = i18n.getFixedT(sprache)
   const [geoeffnet] = useState(() => Date.now())
   const ablage = useQuery({
     queryKey: ['rechnung-pdf', r.id, mahnstufe, geoeffnet],
@@ -86,7 +88,7 @@ export function RechnungSenden({
         an: r.empfaenger.email ?? '',
         betreff: ts(`rechnungen.mailtext.${art ?? ''}${art ? 'Betreff' : 'betreff'}`, werte),
         text: ts(`rechnungen.mailtext.${art ?? ''}${art ? 'Text' : 'text'}`, werte),
-        sprache: r.sprache,
+        sprache,
         art: mahnstufe ? 'mahnung' : erinnerung ? 'zahlungserinnerung' : 'rechnung',
         kontakt_id: r.kontakt_id,
         ...(r.projekt_id ? { projekt_id: r.projekt_id } : {}),

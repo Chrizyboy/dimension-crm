@@ -22,6 +22,7 @@ import { ladePositionen } from '../services/auftragsdaten'
 import { anzahlungsrechnung, ladeEinstellung, ladeVertragDateien, vertragPdfAblegen } from '../services/werkvertraege'
 import { werkvertragPdf } from '../services/vertragPdf'
 import type { Werkvertrag } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 type Datei = { id: string; name: string; vorgewaehlt?: boolean }
 
@@ -80,7 +81,7 @@ export function SendenDialog({
         setUnterschrift(null)
       })
   }, [ich])
-  const ts = i18n.getFixedT(w.sprache)
+  const ts = i18n.getFixedT(kundenSprache(w.sprache))
   const betrag = w.anzahlung ? formatChf(w.anzahlung.betragRappen, { mitWaehrung: true }) : ''
 
   async function vorbereiten() {
@@ -135,7 +136,7 @@ export function SendenDialog({
             absender: ich?.name ?? '',
             betrag,
           }),
-          sprache: w.sprache,
+          sprache: kundenSprache(w.sprache),
           art: 'werkvertrag',
           kontakt_id: w.kontaktId,
           bezug_tabelle: 'werkvertraege',

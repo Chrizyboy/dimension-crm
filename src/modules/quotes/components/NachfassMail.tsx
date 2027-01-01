@@ -8,6 +8,7 @@ import { useAnmeldung } from '@/stores/anmeldung'
 import { useOffertAenderung } from '../hooks/useOfferten'
 import { erfasseNachfassMail } from '../services/ablauf'
 import type { Offerte } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Nachfass-Mail (V234 «✉ Nachfass-Mail»): freundliche Nachfrage zur Offerte in der Sprache des Kunden.
@@ -18,7 +19,8 @@ export default function NachfassMail({ o, onSchliessen }: { o: Offerte; onSchlie
   const { t } = useTranslation()
   const ich = useAnmeldung((z) => z.ich)
   const erfassen = useOffertAenderung((id: string) => erfasseNachfassMail(id))
-  const tk = i18n.getFixedT(o.sprache)
+  const sprache = kundenSprache(o.sprache)
+  const tk = i18n.getFixedT(sprache)
   return (
     <MailDialog
       titel={t('mail.nachfassTitel', { nummer: o.nummer })}
@@ -30,7 +32,7 @@ export default function NachfassMail({ o, onSchliessen }: { o: Offerte; onSchlie
           datum: o.angebotAm ? formatDatum(o.angebotAm) : '',
           absender: ich?.name ?? '',
         }),
-        sprache: o.sprache,
+        sprache,
         art: 'offerte',
         kontakt_id: o.kontaktId,
         offerte_id: o.id,

@@ -11,6 +11,7 @@ import { melde } from '@/services/meldungen'
 import { rapportPdf } from '../services/rapportPdf'
 import { ladeRapportKunde, rapportPdfAblegen } from '../services/rapportSenden'
 import type { Rapport } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Abgeschlossenen Rapport als PDF an den Kunden: PDF in der Sprache des Kunden erstellen, beim Rapport ablegen
@@ -23,7 +24,7 @@ export function RapportSenden({ rapport: r, onSchliessen }: { rapport: Rapport; 
     queryKey: ['rapport-pdf', r.id, geoeffnet],
     queryFn: async () => {
       const kunde = await ladeRapportKunde(r)
-      const sprache = kunde?.sprache ?? 'de'
+      const sprache = kundenSprache(kunde?.sprache)
       const pdf = await rapportPdfAblegen(r, await rapportPdf(r, i18n.getFixedT(sprache), sprache))
       return { kunde, sprache, pdf }
     },
