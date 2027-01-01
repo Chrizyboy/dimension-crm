@@ -6,7 +6,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { useLaufend, useZeiterfassung } from '../hooks/useZeit'
 import { pauseLaeuft } from '../lib/pause'
-import { heute, minuten, stundenText, wochenStart } from '../lib/zeit'
+import { heute, jahrDerWoche, minuten, stundenText, wochenStart } from '../lib/zeit'
 import { StempelKarte } from './StempelKarte'
 
 /**
@@ -17,7 +17,7 @@ export default function ZeitKnopf() {
   const { t } = useTranslation()
   const [offen, setOffen] = useState(false)
   const montag = wochenStart(heute())
-  const daten = useZeiterfassung(Number(montag.slice(0, 4)), montag).data
+  const daten = useZeiterfassung(jahrDerWoche(montag), montag).data
   const ich = daten?.personen.find((p) => p.id === daten.ich)
   const laeuft = ich?.laeuft ?? null
   const zeit = useLaufend(daten?.ich ?? null, laeuft?.id ?? null)

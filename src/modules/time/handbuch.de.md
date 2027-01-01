@@ -1,5 +1,5 @@
 ---
-stand: 2026-12-02
+stand: 2027-01-01
 rollen: verkauf, innendienst, projektleitung, montage, buchhaltung, geschaeftsleitung, administration
 ---
 
@@ -104,6 +104,7 @@ Sie sind noch **beantragt**. Sobald die Zeit-Leitung bewilligt, zählen sie.
 
 ## Neu {#neu}
 
+- 01.01.2027: In der Woche über Neujahr zeigt die Zeiterfassung ab dem 1. Januar das neue Jahr (Ferienkonto und Liste der Abwesenheiten). Bisher blieb sie bis zum ersten Montag im alten Jahr, ein Antrag fürs neue Jahr war dann in der Liste nicht zu sehen.
 - 02.12.2026: **Zeit nachtragen** geht mit Knöpfen (Heute/Gestern, Pause, Wofür). Die Woche zeigt je Tag **Kommen – Gehen** und **Pause**; nachgetragene oder später geänderte Zeiten tragen «nachgetragen» bzw. «geändert», unter **Gestempelt** steht wann, von wem und die Zeit davor.
 - 02.12.2026: Plan zeigt auch vorläufig geplante Einsätze der Bauplanung (gestrichelt, «vorläufig»). Neu **Zeiterfassung ab** je Person und Abwesenheit **Berufsschule**.
 - 02.12.2026: Stempeluhr mit **Kommen**, **Pause**, **Weiter arbeiten** und **Gehen**; Pausen mit Uhrzeit, Hinweis **Pause fehlt** nach Arbeitsgesetz. Neuer Reiter **Plan**: Team-Woche mit Projekten, Service, Büro/Lager, Abwesenheiten und Feiertagen, einteilen per Klick.
