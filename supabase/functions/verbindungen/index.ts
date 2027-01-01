@@ -3,7 +3,7 @@
 // testen: einen Dienst mit echtem Aufruf prüfen und das Ergebnis speichern (nur Admins).
 
 import { guthaben } from '../_shared/aspsms.ts'
-import { testen as abaTesten } from '../_shared/abaninja.ts'
+import { imMandat, testen as abaTesten } from '../_shared/abaninja.ts'
 import { dienst, gemessen } from '../_shared/datenbank.ts'
 import { starte, textFeld } from '../_shared/funktion.ts'
 import { DienstFehler } from '../_shared/http.ts'
@@ -19,7 +19,7 @@ const pruefe: Record<string, (personId: string) => Promise<string>> = {
     return me.mail ?? me.userPrincipalName ?? 'ok'
   },
   abaninja: async () => {
-    await abaTesten()
+    await imMandat('dimension', abaTesten)
     return 'ok'
   },
   sms: async () => `credits:${await guthaben()}`,
@@ -36,6 +36,8 @@ starte({
           // Phase 16 (Einstellungen › Betrieb): weitere Secrets, nur ja/nein
           ki: Boolean(env('ANTHROPIC_API_KEY')),
           app_url: Boolean(env('APP_URL')),
+          // Halora hat ein eigenes AbaNinja-Konto (1.1.2027)
+          abaninja_halora: Boolean(env('ABANINJA_KONTO_HALORA') && env('ABANINJA_TOKEN_HALORA')),
         },
         rueckruf: env('MS_CLIENT_ID') || env('SUPABASE_URL') ? safe(rueckrufAdresse) : '',
       }),

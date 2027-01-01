@@ -3780,7 +3780,8 @@
     "finanzen_mahnfrist_laeuft": "Die Frist der letzten Erinnerung oder Mahnung läuft noch.",
     "projekt_datum_ungueltig": "Das Datum liegt in der Zukunft oder lange vor dem Projekt.",
     "finanzen_zahlung_zu_alt": "Das Zahlungsdatum liegt über ein Jahr vor der Rechnung.",
-    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft."
+    "wartung_beginn_ungueltig": "Der Vertragsbeginn liegt mehr als ein Jahr zurück oder zu weit in der Zukunft.",
+    "finanzen_rechnung_freigabe": "Halora-Rechnungen geben nur Chris oder Andy frei."
   },
   "ausgang": {
     "knopf": {
@@ -4134,7 +4135,8 @@
       "elcom": "Die ElCom-Daten (LINDAS) sind gerade nicht erreichbar.",
       "elcom_leer": "Die ElCom hat für dieses Jahr noch keine Daten veröffentlicht.",
       "geo_admin": "geo.admin.ch antwortet gerade nicht.",
-      "video_nur_metricool": "Videos gehen nur über Metricool."
+      "video_nur_metricool": "Videos gehen nur über Metricool.",
+      "abaninja_mandat_fehlt": "AbaNinja ist für dieses Mandat noch nicht eingerichtet."
     }
   },
   "verbindungen": {
@@ -7416,7 +7418,8 @@
       "stundensatzHinweis": "Für Service-Rechnungen aus dem Rapport.",
       "abaninjaMail": "Beleg-Adresse AbaNinja (DeepBox)",
       "abaninjaMailHinweis": "Freigegebene Lieferantenrechnungen gehen als PDF an diese Adresse. Leer = es wird nichts verschickt.",
-      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben."
+      "abaninjaMailFalsch": "Bitte eine gültige E-Mail-Adresse eingeben.",
+      "abaninjaMailHalora": "Beleg-Adresse AbaNinja Halora (DeepBox)"
     },
     "pdf": {
       "titel": "Rechnung {{nummer}}",
@@ -7811,7 +7814,16 @@
     "neuOffeneRaten_one": "Dieses Projekt hat eine offene Rate im Zahlungsplan ({{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "neuOffeneRaten_other": "Dieses Projekt hat {{count}} offene Raten im Zahlungsplan (zusammen {{summe}}). Eine Rechnung hier kommt dazu und ersetzt sie nicht; Raten verrechnest du unter «Zu verrechnen».",
     "hinweisVerrechnen": "Zu verrechnen: {{anzahl}}",
-    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}"
+    "hinweisMahnlauf": "Mahnlauf: {{anzahl}}",
+    "halora": {
+      "freigebenStellen": "Freigeben und stellen",
+      "nurFreigebende": "Halora-Rechnungen geben nur Chris oder Andy frei.",
+      "nachFreigabe": "Danach wird das PDF im Halora-Stil abgelegt und die Rechnung geht an das AbaNinja von Halora.",
+      "freigegeben": "Freigegeben von {{name}} am {{datum}}.",
+      "ohneKonto": "AbaNinja für Halora ist noch nicht eingerichtet. Die Rechnung geht hinüber, sobald der Zugang eingetragen ist.",
+      "fehler": "Noch nicht in AbaNinja ({{code}}). Halora Work versucht es von selbst wieder.",
+      "wartet": "Geht in der nächsten Stunde an AbaNinja."
+    }
   },
   "spesen": {
     "titel": "Spesen",

@@ -14596,10 +14596,12 @@ export type Database = {
       rechnungen: {
         Row: {
           abaninja_abgeglichen_am: string | null
+          abaninja_fehler: string | null
           abaninja_nummer: string | null
           abaninja_offen_rappen: number | null
           abaninja_status: string | null
           abaninja_uuid: string | null
+          abaninja_versucht_am: string | null
           alt_daten: Json | null
           alt_id: string | null
           art: string
@@ -14615,6 +14617,8 @@ export type Database = {
           erstellt_von: string | null
           faellig_am: string | null
           firma_id: string
+          freigegeben_am: string | null
+          freigegeben_von: string | null
           geaendert_am: string
           geloescht_am: string | null
           gemahnt_am: string | null
@@ -14654,10 +14658,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           abaninja_abgeglichen_am?: string | null
+          abaninja_fehler?: string | null
           abaninja_nummer?: string | null
           abaninja_offen_rappen?: number | null
           abaninja_status?: string | null
           abaninja_uuid?: string | null
+          abaninja_versucht_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           art: string
@@ -14673,6 +14679,8 @@ export type Database = {
           erstellt_von?: string | null
           faellig_am?: string | null
           firma_id: string
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
           gemahnt_am?: string | null
@@ -14711,10 +14719,12 @@ export type Database = {
         }
         Update: {
           abaninja_abgeglichen_am?: string | null
+          abaninja_fehler?: string | null
           abaninja_nummer?: string | null
           abaninja_offen_rappen?: number | null
           abaninja_status?: string | null
           abaninja_uuid?: string | null
+          abaninja_versucht_am?: string | null
           alt_daten?: Json | null
           alt_id?: string | null
           art?: string
@@ -14730,6 +14740,8 @@ export type Database = {
           erstellt_von?: string | null
           faellig_am?: string | null
           firma_id?: string
+          freigegeben_am?: string | null
+          freigegeben_von?: string | null
           geaendert_am?: string
           geloescht_am?: string | null
           gemahnt_am?: string | null
@@ -14779,6 +14791,20 @@ export type Database = {
             columns: ['firma_id']
             isOneToOne: false
             referencedRelation: 'firmen'
+            referencedColumns: ['id']
+          },
+          {
+            foreignKeyName: 'rechnungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'aufgaben_liste'
+            referencedColumns: ['ersteller_id']
+          },
+          {
+            foreignKeyName: 'rechnungen_freigegeben_von_fkey'
+            columns: ['freigegeben_von']
+            isOneToOne: false
+            referencedRelation: 'personen'
             referencedColumns: ['id']
           },
           {
@@ -22592,6 +22618,9 @@ export type Database = {
     }
     Functions: {
       abaninja_abgleich_anwenden: { Args: { p: Json }; Returns: Json }
+      abaninja_abgleich_anwenden_mandat: { Args: { p: Json; p_mandant: string }; Returns: Json }
+      abaninja_uebergabe_fehler: { Args: { p_code: string; p_id: string }; Returns: undefined }
+      abaninja_zu_uebergeben: { Args: { p_mandant: string }; Returns: string[] }
       ablage_dateien_offen: {
         Args: { p_limit?: number }
         Returns: {
@@ -23898,6 +23927,7 @@ export type Database = {
         Args: { p_art: string; p_betrag: number; p_grund: string; p_id: string }
         Returns: undefined
       }
+      rechnung_darf_freigeben: { Args: Record<PropertyKey, never>; Returns: boolean }
       rechnung_entwurf: { Args: { p: Json }; Returns: string }
       rechnung_mahnen: { Args: { p_id: string }; Returns: number }
       rechnung_mahnsperre: { Args: { p_bis: string; p_grund: string; p_id: string }; Returns: undefined }

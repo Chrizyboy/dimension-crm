@@ -230,6 +230,8 @@ export interface VerbindungsStatus {
     zeitplan: boolean
     ki?: boolean
     app_url?: boolean
+    /** Eigenes AbaNinja-Konto von Halora (ABANINJA_KONTO_HALORA/ABANINJA_TOKEN_HALORA). */
+    abaninja_halora?: boolean
   }
   rueckruf: string
 }
