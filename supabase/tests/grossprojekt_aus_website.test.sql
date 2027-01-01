@@ -2,7 +2,7 @@
 -- Aus so einer Anfrage entsteht ein Grossprojekt «zu prüfen», der Lead hängt daran. Nur im Mandat der Einstellung.
 -- Ausführen: npm run db:test
 begin;
-select plan(14);
+select plan(15);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated;
@@ -13,7 +13,7 @@ insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, man
 
 -- Wer bewilligt, steht in den Einstellungen. Der Test setzt die eigene Person, damit er nicht von den Personen
 -- abhängt, die in der Datenbank gerade vorhanden sind.
-update public.einstellungen set wert = wert || '{"bewilligen": ["gp_web_h"], "bewilligen_vertretung": []}'
+update public.einstellungen set wert = wert || '{"bewilligen": ["gp_web_h"], "bewilligen_vertretung": [], "verantwortlich": ["gp_web_h"]}'
  where schluessel = 'grossprojekte';
 
 -- ---------- Halora: neue Firma fragt über «Contracting prüfen» an ----------
@@ -34,6 +34,10 @@ select ok((select g.stand = 'pruefen' and g.quelle = 'website' and g.quell_id = 
   'zu prüfen, mit Firmenname als Titel, Adresse, Dach und Verbrauch aus dem Rechner');
 select is((select g.verkaufschance_id from public.grossprojekte g where g.id = (select (wert ->> 'grossprojekt_id')::uuid from t where name = 'neu')),
   (select (wert ->> 'verkaufschance_id')::uuid from t where name = 'neu'), 'der Lead hängt am Grossprojekt');
+select is((select (v.tour_person_id is not null and v.tour_person_id = g.verantwortlich_id)::text from public.grossprojekte g
+  join public.verkaufschancen v on v.id = g.verkaufschance_id
+  where g.id = (select (wert ->> 'grossprojekt_id')::uuid from t where name = 'neu')), 'true',
+  'Lead und Grossprojekt liegen bei derselben Person');
 select ok((select g.kontakte @> '[{"email": "carla@kuehlhaus-beispiel.test", "rolle": "andere"}]'
              from public.grossprojekte g where g.id = (select (wert ->> 'grossprojekt_id')::uuid from t where name = 'neu')),
   'die anfragende Person steht bei den Kontakten');

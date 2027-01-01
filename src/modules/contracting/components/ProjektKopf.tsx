@@ -1,4 +1,4 @@
-import { ArrowLeft, Check, ChevronRight, ExternalLink, RotateCcw, X } from 'lucide-react'
+import { ArrowLeft, Check, ChevronRight, ExternalLink, RotateCcw, Send, X } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { InPapierkorbKnopf } from '@/components/shared/papierkorb/InPapierkorbKnopf'
@@ -9,10 +9,12 @@ import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { formatDatum } from '@/lib/format'
 import { cn } from '@/lib/utils'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useAktion } from '../hooks/useAktion'
+import { useDarfUebernehmen } from '../hooks/useGrossprojekte'
 import { adresse, leistungMitHerkunft } from '../lib/anzeige'
 import { heuteIso, kwpVon } from '../lib/pipeline'
-import { stufeSetzen } from '../services/grossprojekte'
+import { anVerkauf, stufeSetzen } from '../services/grossprojekte'
 import { STUFEN, type Grossprojekt } from '../types'
 import { PunkteMarke } from './PunkteMarke'
 
@@ -104,13 +106,56 @@ function StufeDialog({
 }
 
 /**
+ * Fragt vor «An Verkauf übergeben» nach: Kunde und Lead entstehen, das Grossprojekt erscheint im Tagesgeschäft.
+ */
+function AnVerkaufDialog({ g, onSchliessen }: { g: Grossprojekt; onSchliessen: () => void }) {
+  const { t } = useTranslation()
+  const { laeuft, aus } = useAktion()
+  async function ok() {
+    const fertig = await aus(() => anVerkauf(g.id), {
+      de: 'An den Verkauf übergeben',
+      fr: 'Transmis à la vente',
+    })
+    if (fertig) onSchliessen()
+  }
+  return (
+    <Dialog
+      open
+      onOpenChange={(o) => {
+        if (!o) onSchliessen()
+      }}
+    >
+      <DialogInhalt
+        titel={t('grossprojekte.akte.anVerkaufTitel', { name: g.bauherr ?? g.titel })}
+        beschreibung={t('grossprojekte.akte.anVerkaufHinweis')}
+        fuss={
+          <>
+            <Button variant="ghost" onClick={onSchliessen}>
+              {t('allgemein.abbrechen')}
+            </Button>
+            <Button laedt={laeuft} onClick={() => void ok()}>
+              <Send />
+              {t('grossprojekte.akte.anVerkauf')}
+            </Button>
+          </>
+        }
+      />
+    </Dialog>
+  )
+}
+
+/**
  * Kopf der Projekt-Akte: zurück, Name, Adresse, Marken, Knöpfe (nächste Stufe, verloren, Lead) und darunter die
  * Leiste der Stufen. Ein Klick auf eine Stufe setzt sie (zurück geht auch, z. B. nach einem Fehlklick).
  */
 export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () => void }) {
   const { t } = useTranslation()
   const { laeuft, aus } = useAktion()
-  const [frage, setFrage] = useState<'verloren' | 'vertrag' | null>(null)
+  const [frage, setFrage] = useState<'verloren' | 'vertrag' | 'verkauf' | null>(null)
+  const ich = useAnmeldung((z) => z.ich)
+  const darf = useDarfUebernehmen()
+  // Übergeben darf, wer übernehmen darf, und die verantwortliche Person (wie `grossprojekt_an_verkauf`).
+  const darfUebergeben = g.stand === 'bewilligt' && (darf || (!!ich?.id && g.verantwortlich_id === ich.id))
   const index = g.stufe ? STUFEN.indexOf(g.stufe as (typeof STUFEN)[number]) : -1
   const naechste = index >= 0 && index < STUFEN.length - 1 ? STUFEN[index + 1] : undefined
   const setze = (s: (typeof STUFEN)[number]) => {
@@ -149,17 +194,33 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
-          <InPapierkorbKnopf
-            tabelle="grossprojekte"
-            id={g.id}
-            name={[g.nummer, g.bauherr ?? g.titel].filter(Boolean).join(' ')}
-            onFertig={onZurueck}
-          />
-          {g.verkaufschance_id && (
+          {darfUebergeben && (
+            <InPapierkorbKnopf
+              tabelle="grossprojekte"
+              id={g.id}
+              name={[g.nummer, g.bauherr ?? g.titel].filter(Boolean).join(' ')}
+              onFertig={onZurueck}
+            />
+          )}
+          {g.verkaufschance_id ? (
             <a href={`#/sales?lead=${g.verkaufschance_id}`} className={buttonVariants({ variant: 'secondary' })}>
               <ExternalLink />
               {t('grossprojekte.akte.zumLead')}
             </a>
+          ) : (
+            g.stufe !== 'verloren' &&
+            darfUebergeben && (
+              // Erst hier kommt das Grossprojekt ins Tagesgeschäft: Kunde und Lead entstehen bewusst (Entscheid 0082).
+              <Button
+                variant="secondary"
+                onClick={() => {
+                  setFrage('verkauf')
+                }}
+              >
+                <Send />
+                {t('grossprojekte.akte.anVerkauf')}
+              </Button>
+            )
           )}
           {g.stufe === 'verloren' ? (
             <Button
@@ -228,7 +289,15 @@ export function ProjektKopf({ g, onZurueck }: { g: Grossprojekt; onZurueck: () =
           </li>
         ))}
       </ol>
-      {frage && (
+      {frage === 'verkauf' && (
+        <AnVerkaufDialog
+          g={g}
+          onSchliessen={() => {
+            setFrage(null)
+          }}
+        />
+      )}
+      {(frage === 'verloren' || frage === 'vertrag') && (
         <StufeDialog
           g={g}
           art={frage}

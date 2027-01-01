@@ -23,6 +23,14 @@ die Änderung mit Version und Abschnitt hier (docs/installation.md).
 - Aufgaben und Aftersales (Halora, Kundenportal noch aus): Eine Frage aus dem Kundenportal beantwortest du direkt in der Aufgabe oder im Service-Fall (**Nachricht aus dem Kundenportal**, **Antworten**). Die Aufgabe ist mit der Antwort erledigt; ohne Antwort lässt sie sich nicht abhaken. Sie geht an die Person, die den Lead oder die Offerte des Kunden betreut.
 - Projekte: Der Schritt **Anzahlung** im Fahrplan wird jetzt sicher erledigt, sobald die erste Rate bezahlt ist. Vorher konnte er offen bleiben, wenn die Raten kein Fälligkeitsdatum hatten.
 
+## 1.3.64
+
+- Grossprojekte sind jetzt ein Magnet für grosse PV-Aufträge: In die Liste kommen nur Dächer ab 75 kWp von Firmen, die selbst entscheiden und viel Strom brauchen (ohne viel Verbrauch kein Treffer; ob der Verbrauch gemessen oder geschätzt ist, steht am Fund). Gemeinden, Kantone und reine Heizungen fallen heraus (die laufen über Ausschreibungen).
+- **Übernehmen** legt keinen Lead mehr an. Leads, Kunden und Kennzahlen bleiben sauber, bis du in der Akte **An Verkauf übergeben** drückst.
+- Reiter **Diese Woche**, **In Arbeit**, **Später**. Jede Karte zeigt den möglichen Auftrag in CHF, die Gründe in Worten, wer entscheidet und wen man anruft.
+- Weniger Glocken: eine für alle neuen Treffer und eine für fällige Schritte. Die Karte auf Mein Tag erscheint nur, wenn du dort etwas tun musst.
+- Ein Geschäft liegt immer bei einer Person: Grossprojekt und Lead haben dieselbe verantwortliche Person. Später und Nein entscheidet wer übernimmt.
+
 ## 1.3.63
 
 - Verkauf und Offerten geprüft (01.01.): Kontakt erfassen speichert keinen leeren Eintrag, Rückruf-Daten gelten wie vereinbart, Termin ohne Datum sagt, was fehlt; ein Doppelklick gibt nur einen Eintrag.

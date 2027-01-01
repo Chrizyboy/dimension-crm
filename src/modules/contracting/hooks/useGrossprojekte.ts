@@ -1,5 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/services/supabase'
+import { hatRecht } from '@/lib/rechte'
+import { useAnmeldung } from '@/stores/anmeldung'
 import { useMandat } from '@/stores/mandat'
 import { ladeGrossprojekte, ladePersonen, ladeRegeln, ladeSucheStand, ladeVerlauf } from '../services/grossprojekte'
 
@@ -38,4 +40,17 @@ export function useNeuLaden() {
 export function useAutomatik(): boolean {
   const mandat = useMandat((z) => z.aktiv)
   return (useRegeln().data?.pipeline?.automatik?.mandate ?? []).includes(mandat)
+}
+
+/**
+ * Darf die angemeldete Person Treffer übernehmen (Administration, `bewilligen` oder Vertretung)? Gleiche Regel wie
+ * `intern.gp_darf_bewilligen`; die Datenbank prüft selbst, die Oberfläche blendet nur Knöpfe aus.
+ */
+export function useDarfUebernehmen(): boolean {
+  const ich = useAnmeldung((z) => z.ich)
+  const regeln = useRegeln().data
+  return (
+    hatRecht(ich, 'admin') ||
+    [...(regeln?.bewilligen ?? []), ...(regeln?.bewilligen_vertretung ?? [])].includes(ich?.kuerzel ?? '')
+  )
 }
