@@ -6,6 +6,15 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.68
+
+- Kundenportal (Halora, noch aus): Eine **Richtofferte** steht im Portal als **Richtpreis**: nicht bestellbar, der Kunde kann **Termin anfragen**. Bestehende Kunden können **Weitere Leistungen** anfragen. Beim Freigeben fürs Portal geht auf Wunsch eine kurze Hinweis-Mail mit (Häkchen **Kunde per E-Mail informieren**).
+- Kundenportal (Halora, noch aus): Hat eine Offerte mehrere **Varianten**, vergleicht der Kunde sie mit Preis und PDF und wählt eine. Danach stellt er genau diese Variante zusammen. In der Offert-Akte steht **Varianten im Portal** mit dem Stand der Wahl.
+- Kundenportal (Halora, noch aus): Der Kunde kann seine hochgeladenen Dateien **ansehen und zurückziehen**, einer Störungsmeldung **Fotos** anhängen und auf unsere Antwort eine **Rückfrage** stellen. Er findet das **Inbetriebnahme-Protokoll** (nach **Fürs Kundenportal freigeben** in der Rapport-Akte) und unter «Projekt» die **offenen Punkte** nach der Abnahme.
+- Werkverträge (Halora): **Freigeben und unterschreiben** können nur Chris und Andreas. Alle anderen klicken **Freigabe anfragen**.
+- Kundenportal (Halora, noch aus): Beim Vertrag aus der Auswahl stehen dieselben **Zahlungsbedingungen** wie beim Auftrag zur Wahl, auch eigene Raten. Im Portal heisst jede Zahlung überall gleich: Anzahlung, Zwischenrechnung, Schlussrechnung.
+- Automationen: Eine Aufgabe «an eine Rolle» geht nur noch an Personen, die das Mandat des Datensatzes haben.
+
 ## 1.3.67
 
 - Kundenportal (Halora, noch aus): **vierte unabhängige Prüfung**. Meilensteine gelten erst als abgeschlossen, wenn wirklich gebaut wurde. Unterschreiben zwei Personen, sieht jede ihren Vertrag und liest, wessen Unterschrift noch fehlt; Halora Work warnt, wenn der zweiten Person die Handynummer für den Code fehlt. Ein abgelaufener Code führt zurück zu «Code anfordern». Wer die Offerte betreut, steht schon vor dem Vertrag als Ansprechperson da.
