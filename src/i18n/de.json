@@ -2679,8 +2679,8 @@
         "geruest": "Gerüst als Richtwert, Miete bis 4 Wochen",
         "zev": "Unabhängigkeit mit ZEV über alle Wohnungen geschätzt",
         "ladestation": "Ladestation bis {{m}} m vom Verteiler",
-        "wp": "Wärmepumpe: Richtpreis für ein Einfamilienhaus inkl. Installation, vor Förderung; Grösse und Aufstellort klären wir vor Ort.",
-        "dach": "Dach: Richtpreis je m² Dachfläche inkl. Spenglerarbeiten; Zustand von Lattung und Dachstuhl prüfen wir vor Ort."
+        "wp": "Wärmepumpe: Richtpreis Einfamilienhaus inkl. Installation, vor Förderung.",
+        "dach": "Dach: Richtpreis je m² inkl. Spenglerarbeiten, Zustand prüfen wir vor Ort."
       },
       "check": {
         "dach": "Dachfläche auf sonnendach.ch angesehen (Ausrichtung, Hindernisse)",

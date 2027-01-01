@@ -321,7 +321,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     y -= 26
     schreibe(s2, p('variantenTitel'), RAND, y, { fett: true, groesse: 10 })
     y -= 10
-    const spalten = [RAND + 10, RAND + 250, RAND + 330, rechts - 110, rechts - 10]
+    const spalten = [RAND + 10, RAND + 200, RAND + 270, rechts - 110, rechts - 10]
     const kopfzeile = [p('variante'), p('kzLeistung'), p('kzSpeicher'), p('totalInkl'), p('investition')]
     flaeche(s2, RAND, y, BREITE, 18, pal.flaeche)
     kopfzeile.forEach((k, i) => {

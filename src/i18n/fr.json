@@ -2679,8 +2679,8 @@
         "geruest": "Échafaudage indicatif, location jusqu'à 4 semaines",
         "zev": "Autonomie estimée avec RCP sur tous les logements",
         "ladestation": "Borne jusqu'à {{m}} m du tableau",
-        "wp": "Pompe à chaleur : prix indicatif pour une maison individuelle, installation comprise, avant subvention ; taille et emplacement définis sur place.",
-        "dach": "Toit : prix indicatif par m² de toiture, ferblanterie comprise ; état du lattage et de la charpente vérifié sur place."
+        "wp": "Pompe à chaleur : prix indicatif maison individuelle, installation comprise, avant subvention.",
+        "dach": "Toit : prix indicatif par m², ferblanterie comprise, état vérifié sur place."
       },
       "check": {
         "dach": "Toit regardé sur sonnendach.ch (orientation, obstacles)",
