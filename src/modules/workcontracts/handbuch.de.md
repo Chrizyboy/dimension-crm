@@ -114,6 +114,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora: Wird ein freigegebener Werkvertrag geändert, gilt die Freigabe nicht mehr. Das grüne Band verschwindet, und Chris und Andreas bekommen die Glocke. Hat eine der beiden Personen den Vertrag mit Grund zurückgegeben, sieht das auch die andere, bevor sie sendet.
 - 01.01.2027: Im Mandat Halora gibt jeden Werkvertrag Andreas Meyer oder Chris Rosenberg frei, per E-Mail genauso wie fürs Kundenportal, und nur sie unterschreiben für die Firma. Alle anderen wählen in der Vertrags-Akte **Freigabe anfragen**; die beiden bekommen die Glocke und senden, geben frei oder geben den Vertrag mit **Zurück an …** und Grund zurück.
 - 01.01.2027: Die Vertrags-Akte zeigt bis zur Unterschrift **Bis zum Vertrag**. **Vor dem Versand prüfen** zeigt, was fehlt, ohne Häkchen.
 - 01.01.2027: Kundenportal (Halora, noch aus), nach der vierten Prüfung: Unterschreiben zwei Personen, sieht auch die zweite auf ihrer Startseite **Ein Werkvertrag wartet auf Ihre Unterschrift**, und wer schon unterschrieben hat, liest, wessen Unterschrift noch fehlt. Unter **Weitere Person unterschreibt** warnt Halora Work, wenn bei der Person keine Handynummer erfasst ist: Der Code kommt per SMS und käme nicht an. Ein abgelaufener oder gesperrter Code führt den Kunden zurück zu **Code anfordern**.

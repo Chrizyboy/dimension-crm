@@ -73,6 +73,15 @@ export function VertragFreigabe({ w, stand: f }: { w: Werkvertrag; stand: Vertra
 
   // Wer zeichnet, sieht nur etwas, wenn jemand um die Freigabe bittet.
   if (f.darf) {
+    // Hat eine Kollegin den Vertrag zurückgegeben, sieht das auch, wer selbst senden dürfte.
+    if (f.stand === 'zurueck') {
+      return (
+        <p className="bg-warn-soft text-warn mt-3 flex items-start gap-2 rounded-lg px-3 py-2 text-sm" role="status">
+          <Undo2 className="mt-0.5 size-4 shrink-0" aria-hidden />
+          {t('werkvertraege.freigabe.zurueckgegeben', { name: f.von ?? '', grund: f.grund ?? '' })}
+        </p>
+      )
+    }
     if (f.stand !== 'angefragt') return null
     return (
       <div className="bg-info-soft mt-3 flex flex-col gap-2 rounded-lg px-3 py-2 text-sm" role="status">

@@ -114,6 +114,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: Halora : si un contrat validé est modifié, la validation n’est plus valable. Le bandeau vert disparaît et Chris et Andreas reçoivent la cloche. Si l’une des deux personnes a renvoyé le contrat avec un motif, l’autre le voit aussi avant d’envoyer.
 - 01.01.2027: Dans le mandat Halora, chaque contrat d’entreprise est validé par Andreas Meyer ou Chris Rosenberg, par e-mail comme pour le portail client, et eux seuls signent pour l’entreprise. Les autres choisissent **Demander la validation** dans le dossier du contrat ; les deux reçoivent une notification et envoient, valident ou renvoient le contrat avec **Renvoyer à …** et le motif.
 - 01.01.2027 : Le dossier de contrat montre **Jusqu’au contrat** jusqu’à la signature. **À vérifier avant l’envoi** montre ce qui manque, sans cases à cocher.
 - 01.01.2027: Portail client (Halora, encore désactivé), après le quatrième contrôle : si deux personnes signent, la deuxième voit aussi sur sa page d’accueil **Un contrat d’entreprise attend votre signature**, et celle qui a déjà signé lit quelle signature manque encore. Sous **Une autre personne signe**, Halora Work avertit si aucun numéro de mobile n’est enregistré pour la personne : le code arrive par SMS et ne lui parviendrait pas. Un code expiré ou bloqué ramène le client à **Demander le code**.

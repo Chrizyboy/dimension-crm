@@ -6,6 +6,8 @@
 --
 -- Dazu: Die Ansprechperson im Portal ist vor der ersten Offerte die Person, der die Anfrage zugeteilt ist
 -- (`intern.portal_zustaendig`); bisher zählte dort nur das ältere Kürzel und die Stelle blieb meist leer.
+--
+-- Und: Wird ein freigegebener Werkvertrag geändert, gilt die Freigabe nicht mehr (Trigger `vertrag_freigabe_fassung`).
 
 /**
  * Wer für eine Kundin zuständig ist: Projektleitung, sonst Betreuer, sonst wer die Offerte betreut, sonst wer die
@@ -83,5 +85,36 @@ language sql stable security definer set search_path = '' as $$
                                  and (ich.status is not null or intern.portal_darf_unterschreiben(p_zugang, d.objekt_id)) as ja) kann),
     '[]'))
 $$;
+
+/**
+ * Ändert jemand einen freigegebenen Werkvertrag (neue Fassung), gilt die Freigabe nicht mehr: Freigegeben war die
+ * alte Fassung. Der Stand wird geleert (das Band «Freigegeben» verschwindet, Senden braucht eine neue Freigabe),
+ * und die Zeichnenden bekommen die Glocke, wenn es jemand anderes war.
+ */
+create or replace function intern.vertrag_freigabe_nach_aenderung() returns trigger
+language plpgsql security definer set search_path = '' as $$
+declare
+  ich public.personen;
+begin
+  if new.version is not distinct from old.version or coalesce(old.freigabe ->> 'stand', '') <> 'freigegeben' then
+    return new;
+  end if;
+  new.freigabe := null;
+  select * into ich from public.personen where id = intern.meine_person_id();
+  if ich.id is not null and not intern.darf_vertrag_freigeben(new.mandant) then
+    perform intern.glocke(intern.vertrag_zeichner_ids(new.mandant), 'info',
+      'Werkvertrag ' || new.nummer || ' wurde nach der Freigabe geändert',
+      'Le contrat ' || new.nummer || ' a été modifié après la validation',
+      ich.name || ' hat den Vertrag geändert. Die Freigabe gilt nicht mehr.',
+      ich.name || ' a modifié le contrat. La validation n’est plus valable.',
+      '/workcontracts?vertrag=' || new.id);
+  end if;
+  return new;
+end
+$$;
+drop trigger if exists vertrag_freigabe_fassung on public.werkvertraege;
+create trigger vertrag_freigabe_fassung before update of version on public.werkvertraege
+  for each row execute function intern.vertrag_freigabe_nach_aenderung();
+
 
 select intern.mandatslogik_einrichten();

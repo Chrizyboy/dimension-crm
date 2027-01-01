@@ -2,7 +2,7 @@
 -- «Immer mit Freigabe», «werkverträge unterschreiben nur andy und ich», «wir haben einzelunterschrift»).
 -- Alle anderen fragen die Freigabe an. Ausführen: npm run db:test
 begin;
-select plan(31);
+select plan(33);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -142,6 +142,13 @@ select ok((select public.portal_fassung_freigeben('werkvertrag', '00000000-0000-
 select ok((select public.werkvertrag_freigabe('00000000-0000-0000-0000-0000000091f2')
              @> '{"stand": "freigegeben", "weg": "portal"}'::jsonb), 'Am Vertrag steht: freigegeben fürs Portal');
 reset role;
+-- Eine neue Fassung nach der Freigabe: Freigegeben war die alte, der Stand ist wieder leer.
+update public.werkvertraege set version = version where id = '00000000-0000-0000-0000-0000000091f2';
+select ok((select freigabe ->> 'stand' = 'freigegeben' from public.werkvertraege where id = '00000000-0000-0000-0000-0000000091f2'),
+  'Ohne neue Fassung bleibt die Freigabe stehen');
+update public.werkvertraege set version = version + 1 where id = '00000000-0000-0000-0000-0000000091f2';
+select ok((select freigabe is null from public.werkvertraege where id = '00000000-0000-0000-0000-0000000091f2'),
+  'Mit einer neuen Fassung gilt die Freigabe nicht mehr');
 select throws_ok($$ insert into public.dokument_fassungen (art, bezug_tabelle, bezug_id, fassung, titel, speicher_pfad, sha256,
     mandant, unterzeichner_id) values ('werkvertrag', 'werkvertraege', '00000000-0000-0000-0000-0000000091f2', 9, 'Werkvertrag',
     'halora/wf9.pdf', repeat('b', 64), 'halora', '00000000-0000-0000-0000-0000000091b3') $$,

@@ -28,6 +28,10 @@ Herstellern. Das Portal bleibt für Kunden ausgeschaltet.
   der Anfrage zuerst die zugeteilte Person (`tour_person_id`). Läge die zugesagte Antwort auf einen
   Verschiebewunsch am Tag des Termins oder danach, nennt die Seite kein Datum und bittet um einen Anruf. Der Termin
   bleibt an die Stufe «Termin vereinbart» gebunden, wie in Work.
+- **Freigabe des Werkvertrags gilt für eine Fassung:** Ändert jemand den freigegebenen Vertrag (`version` steigt),
+  leert der Trigger `vertrag_freigabe_fassung` den Stand und meldet es den Zeichnenden. Eine Rückgabe mit Grund
+  sehen auch die Zeichnenden selbst. Offen für Chris: Anfrage als Aufgabe statt nur Glocke, «Stornieren» nur für
+  Zeichnende.
 - **Live-Ansicht «Jetzt gerade»** bei der Anlage: Leistung von Dach, Haus, Speicher und Netz als Energiefluss und in
   Zahlen, dazu der Ertrag von heute. Die Werte liegen je Anlage in `intern.anlagen_live`; nur der Server schreibt sie
   (`anlage_live_setzen`, service_role). **Ohne Werte gibt es keine Karte, nie erfundene Zahlen.** Nach 45 Minuten
