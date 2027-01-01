@@ -217,10 +217,13 @@ grant execute on function public.abaninja_abgleich_anwenden_mandat(text, jsonb) 
 create or replace function intern.mandatslogik_ausnahme(p_oid oid) returns boolean
 language sql stable as $$
   select p.proname in ('mandant', 'mandant_setzen', 'meine_mandate', 'mandant_wechseln', 'kunde_mandant_setzen',
-                       'mandat_verschieben', 'firma_fuer_beleg', 'naechste_rechnungsnummer')
+                       'mandat_verschieben', 'firma_fuer_beleg', 'marke_im_text',
+                       'ausgang_telefon_im_mandat', 'naechste_rechnungsnummer')
       or pg_get_functiondef(p.oid) ~* '(vault\.|\mnet\.|\mcron\.|storage\.|auth\.users|auth\.identities|auth\.sessions|supabase_migrations|(alter|create|drop)\s+(table|policy|trigger|index|function|role))'
     from pg_proc p where p.oid = p_oid
 $$;
 alter function intern.naechste_rechnungsnummer(integer) owner to postgres;
+alter function intern.marke_im_text(text, text) owner to postgres;
+alter function intern.ausgang_telefon_im_mandat() owner to postgres;
 
 select intern.mandatslogik_einrichten();
