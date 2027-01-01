@@ -95,7 +95,7 @@ function terminSeite(ctx, d) {
     const tag = tagLang(a.rueckmeldung_bis, ctx.sprache)
     const spaet = a.rueckmeldung_bis && new Date(a.rueckmeldung_bis) < new Date(new Date().toDateString())
     return karte(
-      t.termin.titel,
+      '',
       { id: 'anfrage' },
       h('p', { klasse: 'leise' }, fuelle(t.termin.zu, { titel: d.titel ?? '' })),
       h(
@@ -139,7 +139,7 @@ function terminSeite(ctx, d) {
     await ctx.neuLaden()
   })
   return karte(
-    t.termin.titel,
+    '',
     { id: 'anfrage' },
     h('p', { klasse: 'notiz gold' }, h('span', null, fuelle(t.termin.zu, { titel: d.titel ?? '' }))),
     h('p', null, t.termin.text),
@@ -154,7 +154,7 @@ function leistungSeite(ctx) {
   const gesagt = dank
   dank = ''
   const bestaetigt = gesagt ? h('p', { klasse: 'notiz gut', role: 'status', id: 'n-dank' }, gesagt) : null
-  if (!liste.length) return karte(t.leistung.titel, { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.leer))
+  if (!liste.length) return karte('', { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.leer))
   const meldung = h('p', { klasse: 'meldung', role: 'alert' })
   const kaesten = liste.map((l) => ({ k: l.k, feld: h('input', { type: 'checkbox', name: 'n-leistung', value: l.k }) }))
   const wahl = h(
@@ -206,7 +206,7 @@ function leistungSeite(ctx) {
     dank = bis ? fuelle(t.leistung.dankBis, { tag: bis }) : t.leistung.dank
     await ctx.neuLaden()
   })
-  return karte(t.leistung.titel, { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.text), formular)
+  return karte('', { id: 'anfrage' }, bestaetigt, h('p', null, t.leistung.text), formular)
 }
 
 /**
