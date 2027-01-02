@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.80
+
+- Wartungsverträge zeigen den Preis inkl. MWST jetzt genau wie die Jahresrechnung (ohne Rundung auf 5 Rappen).
+- Lieferantenrechnungen von Halora kommen nicht mehr in den SharePoint-Ordner von Dimension Solaire; sie bleiben in Halora Work und gehen wie bisher an AbaNinja.
+
 ## 1.3.79
 
 - Projektleitung im Mandat Halora ist nur noch, wer das Recht dazu hat; sonst übernimmt die zuständige Projektleitung oder die Geschäftsleitung.

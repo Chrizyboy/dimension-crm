@@ -42,12 +42,14 @@ export function UploadAngaben({ e }: { e: Eingangsrechnung }) {
           <span className="text-muted-foreground block text-xs">
             {e.abgelegt && e.ablage_url ? (
               <a href={e.ablage_url} target="_blank" rel="noopener noreferrer" className="text-primary underline">
-                {t(`${a}.inCompta`, { jahr: e.ablage_jahr })}
+                {t(`${a}.inCompta`, { ordner: e.ablage_ordner ?? '' })}
               </a>
+            ) : !e.ablage_ordner ? (
+              t(`${a}.ablageKeine`)
             ) : e.ablage_fehler ? (
               <span className="text-bad">{t(`${a}.ablageFehler`)}</span>
             ) : (
-              t(`${a}.ablageGleich`, { jahr: e.ablage_jahr })
+              t(`${a}.ablageGleich`, { ordner: e.ablage_ordner })
             )}
           </span>
         </Angabe>
