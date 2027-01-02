@@ -17,18 +17,33 @@ import {
   baueMeldungMail,
   baueUnterschriftMail,
   baueUnterschriftSms,
+  imRahmen,
   portalAnfrage,
   type CodeAuftrag,
   type EmpfangAuftrag,
   type MeldungEmpfang,
+  type PortalMail,
   type UnterschriftAuftrag,
 } from '../_shared/portal.ts'
 import { koerperLesen } from '../_shared/stoerung.ts'
 import { env, gleich } from '../_shared/umgebung.ts'
+import type { RahmenDaten } from '../_shared/kundenmail.ts'
 
 declare const Deno: { serve(h: (req: Request) => Promise<Response>): unknown }
 
 const MANDANT = 'halora'
+
+/**
+ * Sendet eine Mail des Portals im Kundenmail-Rahmen (Logo, zuständige Person, Firmenangaben). Kennt die Datenbank
+ * den Rahmen noch nicht oder scheitert die Abfrage, geht die schlichte Fassung hinaus: ein Code wartet nie.
+ */
+async function sende(absender: string, mail: PortalMail, rahmen: Promise<RahmenDaten | null>): Promise<boolean> {
+  const r = imRahmen(mail, await rahmen.catch(() => null))
+  return sendeAlsApp(absender, r.mail, r.inline)
+}
+
+/** Rahmen für eine angemeldete Person. */
+const rahmenFuer = (token: string) => dienst.rpc<RahmenDaten | null>('portal_mail_rahmen', { p_token: token })
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS })
@@ -46,7 +61,9 @@ Deno.serve(async (req) => {
     if (a.art === 'code') {
       const auftrag = await dienst.rpc<CodeAuftrag>('portal_code_anfordern', { p_mandant: MANDANT, p_email: a.email })
       const mail = baueCodeMail(auftrag)
-      if (mail && !(await sendeAlsApp(absender, mail))) {
+      const rahmen = () =>
+        dienst.rpc<RahmenDaten | null>('portal_code_rahmen', { p_mandant: MANDANT, p_email: a.email })
+      if (mail && !(await sende(absender, mail, rahmen()))) {
         // Nur die Art des Fehlers protokollieren, nie Adresse oder Code.
         console.error('portal: Versand des Codes abgelehnt')
         return antwort(502, { ok: false, fehler: 'versand' })
@@ -121,7 +138,7 @@ Deno.serve(async (req) => {
       const mail = baueUnterschriftMail(auftrag)
       try {
         if (sms) await smsSenden(sms.an, sms.text, sms.absender)
-        else if (!mail || !(await sendeAlsApp(absender, mail))) throw new Error('versand')
+        else if (!mail || !(await sende(absender, mail, rahmenFuer(a.token)))) throw new Error('versand')
       } catch {
         // Nur die Art des Fehlers protokollieren, nie Nummer, Adresse oder Code. Nie von selbst nochmals senden.
         console.error('portal: Versand des Bestätigungscodes gescheitert')
@@ -142,7 +159,7 @@ Deno.serve(async (req) => {
         const beleg = baueEmpfangMail(
           await dienst.rpc<EmpfangAuftrag>('portal_unterschrift_empfang', { p_token: a.token, p_fassung: a.fassung }),
         )
-        if (beleg && !(await sendeAlsApp(absender, beleg))) throw new Error('versand')
+        if (beleg && !(await sende(absender, beleg, rahmenFuer(a.token)))) throw new Error('versand')
       } catch {
         console.error('portal: Empfangsbeleg nach der Unterschrift nicht gesendet')
       }
@@ -160,7 +177,7 @@ Deno.serve(async (req) => {
         const beleg = baueMeldungMail(
           await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
         )
-        if (beleg) await sendeAlsApp(absender, beleg)
+        if (beleg) await sende(absender, beleg, rahmenFuer(a.token))
       } catch {
         console.error('portal: Empfangsbeleg zur Meldung nicht gesendet')
       }
@@ -187,7 +204,7 @@ Deno.serve(async (req) => {
           const beleg = baueMeldungMail(
             await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
           )
-          if (beleg) await sendeAlsApp(absender, beleg)
+          if (beleg) await sende(absender, beleg, rahmenFuer(a.token))
         } catch {
           console.error('portal: Empfangsbeleg zur Anfrage nicht gesendet')
         }
@@ -393,7 +410,7 @@ Deno.serve(async (req) => {
           const beleg = baueMeldungMail(
             await dienst.rpc<MeldungEmpfang>('portal_anliegen_empfang', { p_token: a.token, p_anliegen: a.id }),
           )
-          if (beleg) await sendeAlsApp(absender, beleg)
+          if (beleg) await sende(absender, beleg, rahmenFuer(a.token))
         } catch {
           console.error('portal: Empfangsbeleg zur Rückfrage nicht gesendet')
         }

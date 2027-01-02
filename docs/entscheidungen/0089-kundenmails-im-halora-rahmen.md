@@ -20,7 +20,8 @@ perfekt sein», «in allen mails die wir an die kunden schicken». Bisher gingen
 - **Wer ihn bekommt** entscheidet die Datenbank: Kanal Mail, Kontakt gesetzt, Mandat in `einstellungen.kundenmail.mandate`
   (heute nur Halora; Dimension Solaire läuft aus), Art nicht in `einstellungen.kundenmail.ohne_rahmen` (Lieferanten,
   Subunternehmer, Ausschreibungen, intern, Newsletter und Serien-Mails mit eigenem Layout), Kontakt ohne Rolle im
-  Adressbuch (Geschäftspartner). Code- und Login-Mails gehen nicht über den Ausgangskorb und bleiben schlicht.
+  Adressbuch (Geschäftspartner). Die Anmeldemail von Halora Work ans Team geht nicht über den Ausgangskorb und bleibt
+  schlicht; die Codes des Kundenportals siehe «Folgen».
 - **Zuständige Person wie im Portal** (`intern.portal_zustaendig`), sonst wer sendet. Nummer: `profil.mobil`, sonst
   `profil.telefon`; Funktion `profil.position`; Foto `personen.portrait` (setzt nur die Person selbst, Kundenportal
   Entscheid 0086). Ohne Foto der Anfangsbuchstabe, nie ein fremdes oder erfundenes Bild. Logo und Foto gehen als
@@ -37,6 +38,11 @@ perfekt sein», «in allen mails die wir an die kunden schicken». Bisher gingen
 
 - Die Portal-Mails (Einladung, Antwort, Hinweis) bekommen den Rahmen über den Ausgangskorb; die Empfangsbelege des
   Portals (direkt versendet) rufen `kundenRahmen()` selbst auf. Das Portal baut keinen eigenen Rahmen.
+- Nachtrag 01.01.2027 (Kundenportal): Auch **Anmeldecode, Bestätigungscode und beide Empfangsbelege** des Portals
+  tragen den Rahmen (`imRahmen` in `_shared/portal.ts`, Angaben aus `portal_code_rahmen` bzw. `portal_mail_rahmen`,
+  dieselbe Person und Firma wie `ausgang_rahmen`, Sprache über `intern.mandat_sprache`). In diesen Mails steht
+  weiterhin **kein Link ins Web**: kein Knopf zum Portal, kein Impressum-Link, nur Telefon und Mail. Kennt die
+  Datenbank den Rahmen nicht oder scheitert die Abfrage, geht die schlichte Fassung: ein Code wartet nie.
 - Offen, nach PR 233 (`portal_zugang_anlegen`): Beim Senden einer Offerte legt Halora Work den Portal-Zugang an, die
   Offert-Mail ist dann zugleich die Einladung, mit Schlüssel `portal_hinweis:<fassung>:<zugang>` gegen doppelte Mails.
 - Texte im Mail-Fenster bleiben Text; wer den Rahmen sehen will, findet Bilder je Art in der Projektablage.
