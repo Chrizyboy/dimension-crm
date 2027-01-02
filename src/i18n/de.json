@@ -787,14 +787,14 @@
       "unterschrieben": "Unterschrieben"
     },
     "check": {
-      "drt": "DRT",
-      "ai": "AI",
+      "drt": "TAG",
+      "ai": "IA",
       "schema": "Schema",
-      "iat": "IAT",
-      "rsF": "RS F.",
-      "pmF": "PM F.",
-      "rsR": "RS R.",
-      "pmR": "PM R.",
+      "iat": "Fertigstellungsanzeige",
+      "rsF": "SiNa F.",
+      "pmF": "MP F.",
+      "rsR": "SiNa R.",
+      "pmR": "MP R.",
       "certification": "Zertifizierung"
     },
     "feld": {

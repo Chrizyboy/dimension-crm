@@ -115,6 +115,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : en allemand, l’étape « IAT » s’appelle désormais **Fertigstellungsanzeige** et la check-list électricien du dossier client affiche les abréviations allemandes. En français, rien ne change.
 - 02.01.2027 : la **Date de chantier** affiche des avertissements si le premier jour n’est pas ouvrable, si des autorisations sont ouvertes ou si la commande n’est pas complète (par exemple l’acompte). La carte du tableau de bord écrit « À faire : … » devant la prochaine étape. Le filtre **Site** n’apparaît que si des projets sont en cours sur plusieurs sites. Halora : seule une personne habilitée au visa devient responsable de projet ; sinon la personne des Réglages › Responsabilités, le rôle Direction de projet ou la direction. La **Remise** ne peut pas non plus être mise sur « Pas nécessaire » s’il reste des défauts ouverts.
 - 01.01.2027 : Après la mise en service, le projet est **En service**. Il n’est **Terminé** que lorsque les étapes obligatoires, les défauts et toutes les tranches sont réglés. Le tableau de bord **Par site** ne montre que les sites avec des projets. **Planifié automatiquement** indique l’étape de l’e-mail au client.
 - 01.01.2027 : Portail client (Halora, encore désactivé) : sous « Projet », le client voit désormais les **points en suspens** après la réception : réserves du rapport de réception et ses propres signalements, chacun une seule fois. Les défauts saisis à la main et tes notes restent internes.
