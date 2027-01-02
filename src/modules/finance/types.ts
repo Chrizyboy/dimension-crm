@@ -202,6 +202,8 @@ export interface LiquiditaetEinstellungen {
 /** Alles, was die Vorschau braucht. */
 export interface Finanzdaten {
   zahlungen: Zahlung[]
+  /** Freigegebene Eingangsrechnungen ohne Kreditor-Zahlung: zählen bei «Wir schulden Lieferanten» mit. */
+  eingangBereit?: { betrag_rappen: number; faellig_am: string | null }[]
   material: Material[]
   fixkosten: Fixkosten[]
   eingaenge: Eingang[]

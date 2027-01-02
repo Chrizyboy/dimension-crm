@@ -5188,7 +5188,11 @@
         "gebaut": "saisi comme construit"
       },
       "vergangen": "La date est dans le passé. L’installation est alors considérée comme construite : projet terminé, toutes les étapes jusqu’à la mise en service faites, installation créée avec la date de mise en service. Réservé aux anciens projets déjà construits.",
-      "gebautBestaetigen": "Oui, l’installation est déjà construite et en service (reprendre un ancien projet)."
+      "gebautBestaetigen": "Oui, l’installation est déjà construite et en service (reprendre un ancien projet).",
+      "warnKeinWerktag": "Le premier jour est un samedi, un dimanche ou un jour férié.",
+      "warnBewilligungen_one": "{{count}} autorisation est encore ouverte.",
+      "warnBewilligungen_other": "{{count}} autorisations sont encore ouvertes.",
+      "warnAuftrag": "La commande n’est pas encore complète (par exemple acompte pas encore payé)."
     },
     "akte": {
       "greiferzettel": "Bon de prélèvement",
@@ -5266,7 +5270,8 @@
         "material": "Statut du matériel",
         "elektro": "Électricité"
       },
-      "materialliste": "Liste de matériel"
+      "materialliste": "Liste de matériel",
+      "offenSchritt": "À faire : {{schritt}}"
     },
     "zeitplan": {
       "dialogTitel": "Planning du chantier",
@@ -6878,7 +6883,7 @@
     },
     "verrechnung": {
       "titel": "Facturation",
-      "hinweis": "La garantie est gratuite. Les interventions payantes seront facturées en phase 10.",
+      "hinweis": "La garantie est gratuite. Le bureau facture les interventions payantes.",
       "garantie": "Garantie",
       "kostenpflichtig": "Payant",
       "kulanz": "Geste commercial",
@@ -6903,7 +6908,7 @@
       "material": "Matériel",
       "betrag": "Montant",
       "betragChf": "Montant en CHF (hors TVA)",
-      "betragHinweis": "Laisser vide si encore ouvert. La facturation suit en phase 10.",
+      "betragHinweis": "Laisser vide si encore ouvert. Le bureau établit la facture.",
       "bestaetigen": "Marquer comme confirmé",
       "ablehnen": "Refuser",
       "wiederOffen": "Rouvrir",

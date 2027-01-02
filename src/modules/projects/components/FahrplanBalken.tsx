@@ -38,7 +38,8 @@ export function FahrplanBalken({ stand, gross = false }: { stand: Projekt['stand
             <span className="text-foreground font-medium">{t(`projekte.phase.${n.phase}`)}</span>
             {' · '}
             <span className={cn(n.ueberfaellig && 'text-bad font-medium')}>
-              {sprache === 'fr' ? n.name_fr : n.name_de}
+              {/* Schritte heissen nach ihrem Ergebnis («Anzahlung eingegangen»): ohne «Offen» las es sich als erledigt (N9). */}
+              {t('projekte.fahrplan.offenSchritt', { schritt: sprache === 'fr' ? n.name_fr : n.name_de })}
             </span>
           </>
         ) : (

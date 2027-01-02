@@ -6,12 +6,18 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.79
+## 1.3.80
 
 - Halora: Einen vom Kunden **unterschriebenen Werkvertrag** ändern nur noch Andreas Meyer und Chris Rosenberg (Preis, Zahlungsbedingung, Datum der Unterschrift). Das Fenster «Auftrag ändern» sagt es oben; alle anderen speichern weiterhin alles Übrige.
 - Kundenportal (Halora, noch aus), Korrekturen aus der Nachprüfung: Vor der Unterschrift stehen Gegenstand und Raten da, die Leistung der Anlage stimmt («10 kWp»), ein alter Beratungstermin verschwindet nach dem Auftrag, «Störung melden» gibt es erst, wenn gebaut wird, und ein Richtpreis steht genau wie im PDF.
 - Halora, Projekte: Bei **Mängel und Restarbeiten** gibt es neu das Häkchen **Für Kunde sichtbar**. Nur mit Häkchen sieht der Kunde einen von Hand erfassten Punkt später im Kundenportal (noch aus); ohne Häkchen bleibt er intern wie bisher.
 - Am Handy: Die Bestätigung bei «Weitere Person einladen» steht im Bild, und bei einem abgelehnten Foto nennt die Meldung die Datei.
+
+## 1.3.79
+
+- Projektleitung im Mandat Halora ist nur noch, wer das Recht dazu hat; sonst übernimmt die zuständige Projektleitung oder die Geschäftsleitung.
+- Aufgaben «… stellen» erledigen sich, sobald die Rechnung gestellt ist. Übergabe «nicht nötig» geht erst ohne offene Mängel.
+- Bautermin warnt bei Wochenende, offenen Bewilligungen und unvollständigem Auftrag. Fahrplan-Karte zeigt «Offen: …», Teamzeit zeigt Namen, das Cockpit zählt freigegebene Eingangsrechnungen mit.
 
 ## 1.3.78
 

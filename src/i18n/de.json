@@ -5188,7 +5188,11 @@
         "gebaut": "als gebaut erfasst"
       },
       "vergangen": "Der Termin liegt in der Vergangenheit. Dann gilt die Anlage als gebaut: Projekt abgeschlossen, alle Schritte bis zur Inbetriebnahme erledigt, Anlage mit IBN-Datum angelegt. Das ist nur für Altprojekte gedacht, die schon gebaut sind.",
-      "gebautBestaetigen": "Ja, die Anlage ist schon gebaut und in Betrieb (Altprojekt übernehmen)."
+      "gebautBestaetigen": "Ja, die Anlage ist schon gebaut und in Betrieb (Altprojekt übernehmen).",
+      "warnKeinWerktag": "Der erste Tag ist ein Samstag, Sonntag oder Feiertag.",
+      "warnBewilligungen_one": "{{count}} Bewilligung ist noch offen.",
+      "warnBewilligungen_other": "{{count}} Bewilligungen sind noch offen.",
+      "warnAuftrag": "Der Auftrag ist noch nicht komplett (zum Beispiel Anzahlung noch nicht bezahlt)."
     },
     "akte": {
       "greiferzettel": "Greiferzettel",
@@ -5266,7 +5270,8 @@
         "material": "Material-Status",
         "elektro": "Elektro"
       },
-      "materialliste": "Materialliste"
+      "materialliste": "Materialliste",
+      "offenSchritt": "Offen: {{schritt}}"
     },
     "zeitplan": {
       "dialogTitel": "Zeitplan der Baustelle",
@@ -6878,7 +6883,7 @@
     },
     "verrechnung": {
       "titel": "Verrechnung",
-      "hinweis": "Garantie ist gratis. Kostenpflichtige Einsätze werden in Phase 10 verrechnet.",
+      "hinweis": "Garantie ist gratis. Kostenpflichtige Einsätze stellt das Büro in Rechnung.",
       "garantie": "Garantie",
       "kostenpflichtig": "Kostenpflichtig",
       "kulanz": "Kulanz",
@@ -6903,7 +6908,7 @@
       "material": "Material",
       "betrag": "Betrag",
       "betragChf": "Betrag in CHF (exkl. MWST)",
-      "betragHinweis": "Leer lassen, wenn noch offen. Verrechnet wird in Phase 10.",
+      "betragHinweis": "Leer lassen, wenn noch offen. Die Rechnung stellt das Büro.",
       "bestaetigen": "Als bestätigt markieren",
       "ablehnen": "Ablehnen",
       "wiederOffen": "Wieder offen",

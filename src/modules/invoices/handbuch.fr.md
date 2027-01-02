@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -154,6 +154,7 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : la tâche « … vérifier et émettre » se termine d’elle-même dès que la facture est émise et qu’aucun autre brouillon du projet n’est ouvert.
 - 01.01.2027 : Les personnes qui valident les factures Halora sont désormais nommées (aussi pour les factures fournisseurs, le second visa et les relances). Qui ne peut pas valider clique sur **Transmettre pour validation** ; les personnes habilitées reçoivent une notification. Seules les personnes habilitées annulent une facture Halora émise. Si personne n’est enregistré, la direction valide. Rappel, relance et e-mail de facture commencent par le nom du client et se terminent par votre nom et la société ; un e-mail avec un espace réservé vide ne peut plus être validé.
 - 01.01.2027 : Halora, dès que le portail client est activé : une facture n’apparaît dans le portail qu’une fois **envoyée** (transmise à AbaNinja ou envoyée par e-mail depuis la corbeille d’envoi). **Établir** ne suffit pas : jusque-là, la tranche s’appelle « Sera facturé plus tard » chez le client.
 - 01.01.2027 : Halora, dès que le portail client est activé : le client voit sous **Paiements et factures** son plan de paiement (chaque tranche avec « à venir », « ouvert, payable jusqu’au » ou « payé le ») et ses autres factures. **Ouvrir la facture** y apparaît quand le PDF est enregistré ici (après **Par e-mail** ou pour la facture d’acompte du contrat). Le portail n’envoie pas de rappels ; les relances restent dans la tournée de relances.
