@@ -43,7 +43,7 @@ export async function ladeAuftragsOfferte(offerteId: string): Promise<AuftragsOf
   // Bestehender Vertrag (für «Bearbeiten»): Angaben, Wert inkl. MWST, Datum der Unterzeichnung.
   const v = await db()
     .from('werkvertraege_liste')
-    .select('angaben, betrag_rappen, status, unterschrieben_am')
+    .select('id, angaben, betrag_rappen, status, unterschrieben_am')
     .eq('offerte_id', offerteId)
     .neq('status', 'storniert')
     .order('erstellt_datum', { ascending: false })
@@ -73,6 +73,7 @@ export async function ladeAuftragsOfferte(offerteId: string): Promise<AuftragsOf
     positionen,
     vertrag: v.data
       ? {
+          id: v.data.id,
           angaben: angabenAus(v.data.angaben),
           betragRappen: v.data.betrag_rappen,
           // Im Portal unterschrieben, aber ohne Projekt (Anlegen scheiterte): das Datum der Unterschrift gilt.

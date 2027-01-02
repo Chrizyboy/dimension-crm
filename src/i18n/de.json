@@ -2893,6 +2893,10 @@
       "vorbereitet": "Werkvertrag zu Offerte {{nummer}} vorbereitet",
       "vorbereiten": "Werkvertrag vorbereiten",
       "schonUnterschrieben": "Der Kunde hat schon unterschrieben (auf Papier)",
+      "fest": {
+        "gesperrt": "Der Kunde hat diesen Werkvertrag unterschrieben. Preis und Zahlungsbedingung ändern nur noch die Personen, die für die Firma unterschreiben ({{namen}}). Alles andere kannst du speichern.",
+        "zeichner": "Der Kunde hat diesen Werkvertrag unterschrieben. Was du hier an Preis oder Zahlungsbedingung änderst, gilt für Auftrag und Zahlungsplan. Das unterschriebene Dokument bleibt, wie es ist."
+      },
       "erstMitUnterschrift": "Projekt, Datum «Unterschrieben» und Raten entstehen, sobald der Kunde unterschrieben hat: im Kundenportal oder hier mit «Unterschrieben» eingetragen."
     },
     "felder": {
@@ -3930,6 +3934,7 @@
     "werkvertrag_freigabe_fehlt": "Dieser Vertrag ist noch nicht freigegeben. Bitte frage zuerst die Freigabe an.",
     "werkvertrag_storno_nur_zeichner": "Einen Werkvertrag stornieren können nur die Personen, die für die Firma unterschreiben.",
     "werkvertrag_loeschen_nur_zeichner": "Einen Werkvertrag in den Papierkorb legen können nur die Personen, die für die Firma unterschreiben.",
+    "werkvertrag_aendern_nur_zeichner": "Der Kunde hat diesen Werkvertrag unterschrieben. Preis, Zahlungsbedingung und Unterschrift ändern nur die Personen, die für die Firma unterschreiben.",
     "werkvertrag_freigabe_unnoetig": "Du kannst diesen Vertrag selbst freigeben, eine Anfrage braucht es nicht.",
     "werkvertrag_freigabe_zu_spaet": "Dieser Vertrag ist schon unterschrieben oder storniert.",
     "werkvertrag_freigabe_keine": "Zu diesem Vertrag läuft keine Anfrage.",

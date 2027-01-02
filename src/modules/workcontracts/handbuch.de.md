@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -72,6 +72,7 @@ Ist die Unterschrift im Portal eingeschaltet, unterschreibt der Kunde den freige
 
 1. Vor der Unterschrift: **Auftrag ändern** und neu erstellen.
 2. Fällt der Auftrag weg: **Stornieren** mit Grund.
+3. Nach der Unterschrift des Kunden (Halora): Preis und Zahlungsbedingung ändern über **Auftrag ändern** nur noch Andreas Meyer und Chris Rosenberg. Das unterschriebene Dokument bleibt dabei, wie es ist; im Verlauf steht, wer geändert hat. Alle anderen lesen oben im Fenster, wen sie fragen, und können alles andere speichern.
 
 ## Stände {#staende}
 
@@ -97,6 +98,7 @@ Oben in der Akte zeigt **Stand des Auftrags**, wie weit der Auftrag ist: Offerte
 - Nie «in einem Einsatz» versprechen: Montage, Anschluss durch den Elektriker und Inbetriebnahme sind oft an verschiedenen Tagen; so steht es auch im Dokument.
 - Im Mandat Halora senden und geben nur die Personen einen Werkvertrag frei, die für die Firma unterschreiben (Andreas Meyer, Chris Rosenberg, eine Unterschrift genügt), auch die Administration nicht. Alle anderen fragen die Freigabe an. **Unterschrieben** lässt sich erst eintragen, wenn der Vertrag freigegeben oder versendet ist. Bei Dimension Solaire gibt fürs Kundenportal die Administration frei oder wer dafür bestimmt ist. Eine freigegebene Fassung lässt sich nicht ändern, nur zurückziehen.
 - Im Mandat Halora **stornieren** und **in den Papierkorb legen** ebenfalls nur Andreas Meyer und Chris Rosenberg, auch bei einem Entwurf und auch die Administration nicht. Bei Dimension Solaire bleibt es wie bisher: Stornieren mit Grund, Unterschriebenes in den Papierkorb nur die Administration.
+- Im Mandat Halora ändern einen vom Kunden **unterschriebenen** Werkvertrag (Preis, Zahlungsbedingung, Datum der Unterschrift, zurück auf «Erstellt») ebenfalls nur Andreas Meyer und Chris Rosenberg, auch die Administration nicht. Eine Notiz schreiben oder das PDF ablegen können weiterhin alle. Bei Dimension Solaire bleibt es wie bisher.
 - Eine im Portal unterzeichnete Fassung lässt sich weder zurückziehen noch ersetzen. Eine Änderung danach ist ein Nachtrag.
 - Unsere Unterschrift kommt in einen Werkvertrag aus dem Kundenportal nur von der Person, die beim Freischalten gewählt wurde, nur wenn sie ihre Unterschrift dafür selbst freigegeben hat, und erst nachdem der Kunde unterschrieben hat.
 
@@ -116,6 +118,8 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 02.01.2027: Halora: Einen vom Kunden **unterschriebenen** Werkvertrag ändern nur noch Andreas Meyer und Chris Rosenberg. Im Fenster **Auftrag ändern** steht oben ein Hinweis dazu. Ändert eine der beiden Personen Preis oder Zahlungsbedingung, bleibt das unterschriebene Dokument stehen und der Verlauf nennt die Änderung.
+- 02.01.2027: Kundenportal (Halora, noch aus): Vor der Unterschrift sieht der Kunde neben dem Preis auch, **was wir bauen** (Gegenstand des Vertrags) und die **Raten** mit Betrag, auch wenn es noch kein Projekt gibt.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der **Bestätigungscode** per E-Mail und der **Empfangsbeleg** nach der Unterschrift kommen im Halora-Design wie alle Kundenmails, mit Logo, zuständiger Person und Firmenangaben. Der Text bleibt gleich, ein Link steht weiterhin nicht darin.
 - 01.01.2027: Halora-AGB wie auf halora.ch: Ziffer 8.2 beginnt mit «Hält die Unmöglichkeit der Lieferung …», in 15.3 entfernt die Halora Energie AG das Werk (statt «der Unternehmer»), 20.1 heisst «Streitbeilegung». Dimension Solaire bleibt unverändert.
 - 01.01.2027: Halora nur noch Deutsch: Ein Auftrag im Mandat Halora entsteht immer deutsch, das Feld **Vertragssprache** fällt dort weg. Neue Offerten, Werkverträge und Rechnungen von Halora sind deutsch, auch wenn am Kunden Französisch steht. Dimension Solaire bleibt unverändert.

@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -72,6 +72,7 @@ Si la signature dans le portail est activée, le client signe lui-même le contr
 
 1. Avant la signature : **Modifier la commande** et recréer.
 2. Si la commande tombe : **Annuler** avec motif.
+3. Après la signature du client (Halora) : seuls Andreas Meyer et Chris Rosenberg modifient encore le prix et les conditions de paiement via **Modifier la commande**. Le document signé reste tel quel ; l’historique indique qui a modifié. Les autres lisent en haut de la fenêtre à qui s’adresser et peuvent enregistrer tout le reste.
 
 ## Statuts {#staende}
 
@@ -97,6 +98,7 @@ En haut du dossier, **Avancement de la commande** montre où en est la commande 
 - Ne jamais promettre « en une seule intervention » : montage, raccordement par l’électricien et mise en service ont souvent lieu à des jours différents ; c’est aussi écrit dans le document.
 - Dans le mandat Halora, seules les personnes qui signent pour l’entreprise (Andreas Meyer, Chris Rosenberg, une signature suffit) envoient et valident un contrat d’entreprise, l’administration non plus. Les autres demandent la validation. **Signé** ne peut être saisi que si le contrat est validé ou envoyé. Chez Dimension Solaire, l’administration ou une personne désignée valide pour le portail client. Une version validée ne peut pas être modifiée, seulement retirée.
 - Dans le mandat Halora, seuls Andreas Meyer et Chris Rosenberg peuvent aussi **annuler** un contrat ou le **mettre à la corbeille**, même un brouillon, et l’administration non plus. Chez Dimension Solaire, rien ne change : annuler avec motif, un contrat signé ne va à la corbeille que par l’administration.
+- Dans le mandat Halora, seuls Andreas Meyer et Chris Rosenberg modifient aussi un contrat **signé** par le client (prix, conditions de paiement, date de signature, retour à « Créé »), l’administration non plus. Écrire une note ou déposer le PDF reste possible pour tous. Chez Dimension Solaire, rien ne change.
 - Une version signée dans le portail ne peut être ni retirée ni remplacée. Une modification ultérieure est un avenant.
 - Notre signature n’entre dans un contrat d’entreprise du portail client que de la personne choisie lors de l’activation, seulement si elle a elle-même autorisé sa signature pour cela, et seulement après la signature du client.
 
@@ -116,6 +118,8 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 02.01.2027: Halora : seuls Andreas Meyer et Chris Rosenberg modifient encore un contrat d’entreprise **signé** par le client. La fenêtre **Modifier la commande** l’indique en haut. Si l’une de ces deux personnes modifie le prix ou les conditions de paiement, le document signé reste tel quel et l’historique mentionne la modification.
+- 02.01.2027: Portail client (Halora, encore désactivé) : avant de signer, le client voit, en plus du prix, **ce que nous construisons** (objet du contrat) et les **acomptes** avec leur montant, même s’il n’y a pas encore de projet.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le **code de confirmation** par e-mail et l’**accusé de réception** après la signature arrivent dans le design Halora comme tous les e-mails aux clients, avec logo, personne responsable et coordonnées de l’entreprise. Le texte reste le même, toujours sans lien.
 - 01.01.2027: CG Halora comme sur halora.ch : chiffre 8.2 reformulé, au 15.3 c’est Halora Energie AG qui enlève l’ouvrage (au lieu de « l’entrepreneur »), le 20.1 s’intitule « Règlement des litiges ». Dimension Solaire reste inchangé.
 - 01.01.2027: Halora uniquement en allemand : un mandat dans le mandat Halora est toujours créé en allemand, le champ **Langue du contrat** y disparaît. Les nouvelles offres, les nouveaux contrats d’entreprise et les nouvelles factures de Halora sont en allemand, même si le français est saisi chez le client. Dimension Solaire ne change pas.
