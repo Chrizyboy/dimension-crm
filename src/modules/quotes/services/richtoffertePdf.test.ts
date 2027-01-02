@@ -5,7 +5,7 @@ import fr from '@/i18n/fr.json'
 import { rechneRichtofferte, type RoEingabe } from '../lib/richtofferte'
 import { RICHTOFFERTE_PREISE, RICHTOFFERTE_REGELN } from '../lib/richtoffertePreise'
 import type { RichtofferteAbsender, RichtofferteGrundlage } from './richtofferte'
-import { richtoffertePdf } from './richtoffertePdf'
+import { richtoffertePdf, strassenKey } from './richtoffertePdf'
 import { titelbild } from './richtoffertePdfBausteine'
 
 // Bilder in public/richtofferte, damit jede Auswahl ein Titelbild findet.
@@ -114,5 +114,16 @@ describe('titelbild', () => {
           const pfad = titelbild({ solar: s, waermepumpe: w, ladestation: l }).replace('./', '/public/')
           expect(BILDER, pfad).toContain(pfad)
         }
+  })
+})
+
+describe('strassenKey (Prüfrunde 6, Kundin N6)', () => {
+  it('wählt an der / am / ohne Vorwort', () => {
+    expect(strassenKey('Bahnhofstrasse 5', 'de')).toBe('headline')
+    expect(strassenKey('Kirchweg 5', 'de')).toBe('headlineAm')
+    expect(strassenKey('Dorfplatz 1', 'de')).toBe('headlineAm')
+    expect(strassenKey('Im Moos 3', 'de')).toBe('headlineOhne')
+    expect(strassenKey('Chemin des Vignes 2', 'fr')).toBe('headlineAm')
+    expect(strassenKey('Rue de Vevey 10', 'fr')).toBe('headline')
   })
 })

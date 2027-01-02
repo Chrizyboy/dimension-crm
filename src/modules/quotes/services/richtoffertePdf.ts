@@ -45,6 +45,27 @@ export interface RichtoffertePdfDaten {
   varianten?: { k: string; titel: string; ergebnis: RoErgebnis }[]
 }
 
+/**
+ * «an der Bahnhofstrasse 5», aber «am Kirchweg 5»; «Im Moos 3» ohne Vorwort (Prüfrunde 6, Kundin N6).
+ * Französisch: «à la Rue …», aber «au Chemin …».
+ */
+export function strassenKey(strasse: string, sprache: string): 'headline' | 'headlineAm' | 'headlineOhne' {
+  const s = strasse.trim().toLowerCase()
+  if (sprache === 'fr')
+    return /^(chemin|boulevard|quai|sentier|clos|pré|pont|carrefour|passage)\b/.test(s) ? 'headlineAm' : 'headline'
+  if (/^(im|am|an|auf|in|zum|zur|bei|beim|unter|ob|hinter|vor|uf|i)\s/.test(s)) return 'headlineOhne'
+  const wort = (s.split(/\s+\d/)[0] ?? s).trim()
+  return /(strasse|str\.|gasse|halde|matte|allee|zeile|au|egg|ebene|höhe|hohe|steig|promenade|weid|weide|rüti|rueti|strass)$/.test(
+    wort,
+  )
+    ? 'headline'
+    : 'headlineAm'
+}
+
+/** Lagen Dachdaten vor (sonnendach.ch oder Website)? Sonst nennt das PDF sonnendach.ch nicht (Prüfrunde 6, N6). */
+const mitDach = (k: RichtofferteGrundlage) =>
+  Boolean((k.flaecheM2 && k.flaecheM2 > 0) || (k.ertragKwh && k.ertragKwh > 0))
+
 /** Betrag mit «CHF»; ganz = auf Franken gerundet und ohne Rappen («CHF 42'412»). */
 const chf = (rappen: number, ganz = false) =>
   ganz
@@ -123,7 +144,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   const headline =
     r.kwp > 0
       ? d.kunde.strasse
-        ? p('headline', { strasse: d.kunde.strasse })
+        ? p(strassenKey(d.kunde.strasse, d.kunde.sprache), { strasse: d.kunde.strasse })
         : p('headlineOhne')
       : p('headlineAndere')
   // Foto mit Überschrift wie die Titelseite der Offerte; ohne Foto nur die Überschrift.
@@ -150,7 +171,10 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0, groesse: 9 })
   }
   y -= 22
-  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE, { groesse: 9 }) - 10
+  y =
+    absatz(s1, p(mitDach(d.kunde) ? 'einleitung' : 'einleitungOhneDach', { name: d.kunde.name }), RAND, y, BREITE, {
+      groesse: 9,
+    }) - 10
 
   // Kennzahlen: nur, was es gibt.
   const kz: [string, string, string][] = []

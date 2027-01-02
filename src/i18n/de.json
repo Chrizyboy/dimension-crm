@@ -2677,6 +2677,7 @@
       },
       "warum": {
         "modulAufdach": "{{anzahl}} Module auf {{m2}} m² Dachfläche (76 % belegbar, 2 m² pro Modul).",
+        "modulAufdachOhne": "{{anzahl}} Module, die Dachfläche prüfen wir vor Ort.",
         "modulIndach": "{{anzahl}} Module, ca. {{m2}} m² Indachfläche.",
         "wechselrichter": "{{name}} passt zu {{kwp}} kWp (bis {{max}} kW DC).",
         "dc4": "Über 20 kWp: 4 MPP-Tracker.",
@@ -2705,6 +2706,7 @@
       },
       "annahme": {
         "ziegeldach": "Ziegeldach (Typ wird vor Ort geklärt), ca. {{m2}} m²",
+        "ziegeldachOhne": "Ziegeldach (Typ und Fläche werden vor Ort geklärt)",
         "unterdach": "Unterdach in gutem Zustand",
         "indachMontage": "Indach: bestehende Eindeckung wird entfernt",
         "verteiler": "Anschluss am bestehenden Verteiler",
@@ -2733,9 +2735,11 @@
         "fuer": "Für",
         "ansprechpartner": "Ihr Ansprechpartner",
         "headline": "Was Ihre Solaranlage an der {{strasse}} ungefähr kostet",
+        "headlineAm": "Was Ihre Solaranlage am {{strasse}} ungefähr kostet",
         "headlineOhne": "Was Ihre Solaranlage ungefähr kostet",
         "headlineAndere": "Was Ihr Projekt ungefähr kostet",
         "einleitung": "Guten Tag {{name}}, vielen Dank für Ihre Anfrage. Die Schätzung beruht auf sonnendach.ch, Ihrem Stromverbrauch und unseren aktuellen Offerten. Die definitive Offerte folgt nach dem Termin vor Ort.",
+        "einleitungOhneDach": "Guten Tag {{name}}, vielen Dank für Ihre Anfrage. Die Schätzung beruht auf Ihren Angaben, Ihrem Stromverbrauch und unseren aktuellen Offerten. Die definitive Offerte folgt nach dem Termin vor Ort.",
         "kzLeistung": "Leistung",
         "kzModule": "{{anzahl}} Module à 490 W",
         "kzErtrag": "Jahresertrag",

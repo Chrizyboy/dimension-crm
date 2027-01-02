@@ -213,4 +213,12 @@ describe('Varianten und Richtpreise (Chris 1.1.2027)', () => {
     expect(r.exklRappen).toBe(0)
     expect(r.optionen.some((o) => o.richtwert)).toBe(true)
   })
+
+  it('ohne Dachfläche keine «0 m²» (Prüfrunde 6, Kundin N6)', () => {
+    const r = rechneRichtofferte({ ...faessler, flaecheM2: null, module: 24 }, P, R)
+    const texte = r.bloecke.flatMap((b) => b.positionen.map((p) => p.warum?.k))
+    expect(texte).toContain('offerten.ro.warum.modulAufdachOhne')
+    expect(texte).not.toContain('offerten.ro.warum.modulAufdach')
+    expect(r.annahmen.map((a) => a.k)).toContain('offerten.ro.annahme.ziegeldachOhne')
+  })
 })

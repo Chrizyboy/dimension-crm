@@ -169,7 +169,10 @@ function solarBlock(e: RoEingabe, module: number, kwp: number, p: RichtoffertePr
         'modulAufdach',
         module * p.modul_aufdach,
         { anzahl: module },
-        warum('modulAufdach', { anzahl: module, m2: e.flaecheM2 ?? 0 }),
+        // Prüfrunde 6 (Kundin N6): ohne bekannte Dachfläche keine «0 m²» im PDF.
+        e.flaecheM2 && e.flaecheM2 > 0
+          ? warum('modulAufdach', { anzahl: module, m2: e.flaecheM2 })
+          : warum('modulAufdachOhne', { anzahl: module }),
       ),
       wrPos,
       pos('uk', module * p.uk_pro_modul),
@@ -327,7 +330,11 @@ export function rechneRichtofferte(e: RoEingabe, p: RichtoffertePreise, r: Richt
 
   const annahmen: Text[] = []
   if (module > 0 && e.system === 'aufdach' && e.ziegeldach)
-    annahmen.push(text('offerten.ro.annahme.ziegeldach', { m2: Math.round(e.flaecheM2 ?? 0) }))
+    annahmen.push(
+      e.flaecheM2 && e.flaecheM2 > 0
+        ? text('offerten.ro.annahme.ziegeldach', { m2: Math.round(e.flaecheM2) })
+        : text('offerten.ro.annahme.ziegeldachOhne'),
+    )
   if (module > 0 && e.system === 'indach') {
     annahmen.push(text('offerten.ro.annahme.unterdach'))
     annahmen.push(text('offerten.ro.annahme.indachMontage'))
