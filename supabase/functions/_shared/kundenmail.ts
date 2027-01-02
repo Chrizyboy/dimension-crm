@@ -199,7 +199,7 @@ export function kundenRahmen(inhaltHtml: string, d: RahmenDaten): { html: string
   <tr><td style="padding:28px 40px 8px 40px"><img src="cid:logo" width="120" height="30" alt="Halora" style="display:block;border:0;width:120px;height:30px"></td></tr>
   <tr><td style="padding:18px 40px 10px 40px;font-size:15px;line-height:1.6;color:${FARBE.text}">${inhaltHtml}</td></tr>
   ${portal ? portalBlock(portal, t) : ''}
-  ${d.person ? personKarte(d.person, t, Boolean(foto), halora ? 'Halora Energie' : (f.firma ?? '')) : ''}
+  ${d.person ? personKarte(d.person, t, Boolean(foto), f.firma ?? (halora ? 'Halora Energie AG' : '')) : ''}
   ${fuss(f, t)}
 </table>
 </td></tr></table>
