@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -144,6 +144,8 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 02.01.2027: Das Richtofferten-PDF zeigt auf Seite 2 neue, eigene Bilder zu Solaranlage, Wärmepumpe, Klimaanlage und Dach, etwas grösser. Hast du in **Mein Konto** ein Foto hinterlegt, steht es rund bei «Ihr Ansprechpartner» auf Seite 1 und im dunklen Kasten auf Seite 2.
+- 02.01.2027: **Verbindliche Offerte erstellen** räumt die Richtofferte auf: Die Richtpreis-Varianten, die Vorauswahl und die Wahl im Kundenportal fallen weg, die Richtofferte verschwindet aus dem Portal, bis du die verbindliche Fassung freigibst, und der Titel «Richtofferte» wird z. B. «Photovoltaik 10.8 kWp mit Batterie». Eine angenommene Offerte ist nur noch zum Ansehen: **Neue Version**, **Per Mail senden**, **Eturnity-PDF als Variante** und **Varianten erfassen** sind weg, das automatische Nachfassen endet. Das Richtofferten-PDF schreibt ohne bekannte Dachfläche keine «0 m²» und nennt sonnendach.ch nur, wenn es Dachdaten gab. Eine Batterie ohne Einheit bekommt «kWh».
 - 01.01.2027: Halora nur noch Deutsch: Mails und SMS an Kunden im Mandat Halora sind immer deutsch, auch wenn am Kunden Französisch steht (Offerte, Nachfassen, Richtofferte, Rechnung, Mahnung, Werkvertrag, Rapport, Automationen, Wartung, Termin-Link). Die Sprache am Kunden bleibt stehen. Dimension Solaire bleibt unverändert.
 - 01.01.2027: **Per Mail senden** hat neue Texte: Die Offerte nennt ihre Nummer und bietet an, sie gemeinsam durchzugehen. Die Richtofferte folgt der Vorlage «Richtofferten Halora»: Dank, Satz zu Halora, Investition nach Förderung und Bandbreite wie im PDF, Termin vor Ort ab Datum. Beim Senden kommt der Halora-Rahmen mit deinem Foto und, wenn der Kunde Zugang hat, dem Kundenportal dazu.
 - 01.01.2027: An einer Richtofferte führt **Verbindliche Offerte erstellen** zur verbindlichen Offerte: Eturnity-PDF ablegen, Betrag prüfen, dieselbe Offerte wird verbindlich und lässt sich dann annehmen. Bei einer Richtpreis-Anfrage steht **Richtofferte erstellen** oben; **Bearbeiten** legt keine gewöhnliche Offerte mehr an. Die Richtofferte nimmt Dachfläche und Verbrauch aus der Besichtigung. **Varianten** und **Neue Version** sagen, wenn ein Betrag keine Zahl ist oder das PDF nicht erkannt wurde.

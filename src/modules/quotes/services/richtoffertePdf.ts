@@ -9,10 +9,12 @@ import {
   LEISTUNGEN,
   absatz,
   bildFuellend,
+  bildRund,
   flaeche,
   haloraLogo,
   haloraLogoBreite,
   kasten,
+  ladeDatenBild,
   ladeJpg,
   obenAbdunkeln,
   titelbild,
@@ -44,6 +46,27 @@ export interface RichtoffertePdfDaten {
   /** Varianten A/B/C (Chris 1.1.2027); die letzte ist die ausführlich gezeigte. */
   varianten?: { k: string; titel: string; ergebnis: RoErgebnis }[]
 }
+
+/**
+ * «an der Bahnhofstrasse 5», aber «am Kirchweg 5»; «Im Moos 3» ohne Vorwort (Prüfrunde 6, Kundin N6).
+ * Französisch: «à la Rue …», aber «au Chemin …».
+ */
+export function strassenKey(strasse: string, sprache: string): 'headline' | 'headlineAm' | 'headlineOhne' {
+  const s = strasse.trim().toLowerCase()
+  if (sprache === 'fr')
+    return /^(chemin|boulevard|quai|sentier|clos|pré|pont|carrefour|passage)\b/.test(s) ? 'headlineAm' : 'headline'
+  if (/^(im|am|an|auf|in|zum|zur|bei|beim|unter|ob|hinter|vor|uf|i)\s/.test(s)) return 'headlineOhne'
+  const wort = (s.split(/\s+\d/)[0] ?? s).trim()
+  return /(strasse|str\.|gasse|halde|matte|allee|zeile|au|egg|ebene|höhe|hohe|steig|promenade|weid|weide|rüti|rueti|strass)$/.test(
+    wort,
+  )
+    ? 'headline'
+    : 'headlineAm'
+}
+
+/** Lagen Dachdaten vor (sonnendach.ch oder Website)? Sonst nennt das PDF sonnendach.ch nicht (Prüfrunde 6, N6). */
+const mitDach = (k: RichtofferteGrundlage) =>
+  Boolean((k.flaecheM2 && k.flaecheM2 > 0) || (k.ertragKwh && k.ertragKwh > 0))
 
 /** Betrag mit «CHF»; ganz = auf Franken gerundet und ohne Rappen («CHF 42'412»). */
 const chf = (rappen: number, ganz = false) =>
@@ -123,7 +146,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   const headline =
     r.kwp > 0
       ? d.kunde.strasse
-        ? p('headline', { strasse: d.kunde.strasse })
+        ? p(strassenKey(d.kunde.strasse, d.kunde.sprache), { strasse: d.kunde.strasse })
         : p('headlineOhne')
       : p('headlineAndere')
   // Foto mit Überschrift wie die Titelseite der Offerte; ohne Foto nur die Überschrift.
@@ -142,15 +165,22 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   const links = [d.kunde.name, d.kunde.strasse ?? '', ortZeile].filter(Boolean)
   const kontakt = [d.absender.personTelefon ?? d.absender.telefon, d.absender.email].filter(Boolean)
   const rechtsBlock = [`${d.absender.person}, ${d.absender.firma}`, firmaZeile, kontakt.join(' · ')].filter(Boolean)
+  // Foto des Beraters (Chris 2.1.2027) vor seinem Namen, nur wenn er eines in Mein Konto hinterlegt hat.
+  const foto = await ladeDatenBild(doc, d.absender.personFoto)
+  const ap = RAND + 260 + (foto ? 42 : 0)
   schreibe(s1, p('fuer'), RAND, y, { groesse: 7.5, farbe: pal.grau })
-  schreibe(s1, p('ansprechpartner'), RAND + 260, y, { groesse: 7.5, farbe: pal.grau })
+  schreibe(s1, p('ansprechpartner'), ap, y, { groesse: 7.5, farbe: pal.grau })
+  if (foto) bildRund(s1, foto, RAND + 260, y + 2, 34)
   for (let i = 0; i < Math.max(links.length, rechtsBlock.length); i++) {
     y -= 12
     if (links[i]) schreibe(s1, links[i] ?? '', RAND, y, { fett: i === 0, groesse: 9 })
-    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', RAND + 260, y, { fett: i === 0, groesse: 9 })
+    if (rechtsBlock[i]) schreibe(s1, rechtsBlock[i] ?? '', ap, y, { fett: i === 0, groesse: 9 })
   }
   y -= 22
-  y = absatz(s1, p('einleitung', { name: d.kunde.name }), RAND, y, BREITE, { groesse: 9 }) - 10
+  y =
+    absatz(s1, p(mitDach(d.kunde) ? 'einleitung' : 'einleitungOhneDach', { name: d.kunde.name }), RAND, y, BREITE, {
+      groesse: 9,
+    }) - 10
 
   // Kennzahlen: nur, was es gibt.
   const kz: [string, string, string][] = []
@@ -370,7 +400,7 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
   const bilder = await Promise.all(LEISTUNGEN.map((k) => ladeJpg(doc, `./richtofferte/leistung-${k}.jpg`)))
   const bw = (BREITE - 3 * 10) / 4
   // Die Bilder gehören zur freigegebenen Seite: bei wenig Platz niedriger statt weg.
-  const bh = Math.min(bw * 0.5, yb - 34 - kastenY - 6)
+  const bh = Math.min(bw * 0.7, yb - 34 - kastenY - 6)
   if (bilder.every(Boolean) && bh >= bw * 0.25) {
     schreibe(s2, p('leistungenTitel'), RAND, yb - 2, { fett: true, groesse: 10 })
     yb -= 14
@@ -395,13 +425,23 @@ export async function richtoffertePdf(d: RichtoffertePdfDaten, t: TFunction): Pr
     groesse: 13,
     farbe: weiss,
   })
-  absatz(s2, p('naechsterText'), RAND + 20, kastenY - 43, 320, { groesse: 8.5, farbe: [0.85, 0.85, 0.87] })
+  absatz(s2, p('naechsterText'), RAND + 20, kastenY - 43, foto ? 270 : 320, { groesse: 8.5, farbe: [0.85, 0.85, 0.87] })
   schreibe(s2, p('versprechen'), RAND + 20, kastenY - 74, { groesse: 8, farbe: pal.akzent, fett: true })
   schreibe(s2, p('ruf'), rechts - 20, kastenY - 26, { groesse: 8, farbe: [0.75, 0.75, 0.78], rechts: true })
   schreibe(s2, d.absender.person, rechts - 20, kastenY - 42, { fett: true, groesse: 10, farbe: weiss, rechts: true })
   if (tel) schreibe(s2, tel, rechts - 20, kastenY - 58, { fett: true, groesse: 12, farbe: pal.akzent, rechts: true })
   if (d.absender.email)
     schreibe(s2, d.absender.email, rechts - 20, kastenY - 72, { groesse: 8.5, farbe: weiss, rechts: true })
+  if (foto) {
+    // Links neben Name und Nummer, so breit wie die längste Zeile rechts.
+    const breite = Math.max(
+      s2.fett.widthOfTextAtSize(sicher(d.absender.person), 10),
+      tel ? s2.fett.widthOfTextAtSize(sicher(tel), 12) : 0,
+      d.absender.email ? s2.normal.widthOfTextAtSize(sicher(d.absender.email), 8.5) : 0,
+      s2.normal.widthOfTextAtSize(sicher(p('ruf')), 8),
+    )
+    bildRund(s2, foto, rechts - 20 - breite - 12 - 46, kastenY - 32, 46)
+  }
   fuss(s2, 2)
 
   return doc.save()

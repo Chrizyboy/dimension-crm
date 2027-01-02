@@ -178,6 +178,11 @@ export default function RichtofferteDialog({
           batterie: v.ergebnis.speicherKwh > 0 ? `${v.ergebnis.speicherKwh} kWh` : null,
           text: null,
           quelle: 'richtofferte',
+          // Prüfrunde 6 (K5-04): dieselben Beträge wie im PDF («Ihre Investition» nach Förderung, Bandbreite),
+          // damit das Portal nicht einen eigenen Betrag aus «exkl. MWST» rechnet.
+          investitionRappen: v.ergebnis.investitionRappen,
+          vonRappen: v.ergebnis.bandbreite[0],
+          bisRappen: v.ergebnis.bandbreite[1],
         })),
         variante: varianten.at(-1)?.k ?? null,
       })

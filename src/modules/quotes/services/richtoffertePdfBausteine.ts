@@ -176,6 +176,46 @@ export async function ladeJpg(doc: PDFDocument, pfad: string): Promise<PDFImage 
   }
 }
 
+/** Foto aus einer Daten-Adresse (JPEG oder PNG), z. B. das eigene Foto aus Mein Konto; null bei allem anderen. */
+export async function ladeDatenBild(doc: PDFDocument, adresse: string | null | undefined): Promise<PDFImage | null> {
+  const m = /^data:image\/(jpeg|jpg|png);base64,(.+)$/.exec(adresse ?? '')
+  if (!m?.[2]) return null
+  try {
+    const bytes = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0))
+    return m[1] === 'png' ? await doc.embedPng(bytes) : await doc.embedJpg(bytes)
+  } catch {
+    return null
+  }
+}
+
+/** Bild rund zugeschnitten (Porträt); x/y = Ecke oben links des Quadrats, d = Durchmesser. */
+export function bildRund(z: Zeichner, bild: PDFImage, x: number, yOben: number, d: number) {
+  const r = d / 2
+  const cx = x + r
+  const cy = yOben - r
+  const k = r * 0.5523
+  const { pushGraphicsState, moveTo, appendBezierCurve, closePath, clip, endPath, popGraphicsState } = z.lib
+  z.seite.pushOperators(
+    pushGraphicsState(),
+    moveTo(cx + r, cy),
+    appendBezierCurve(cx + r, cy + k, cx + k, cy + r, cx, cy + r),
+    appendBezierCurve(cx - k, cy + r, cx - r, cy + k, cx - r, cy),
+    appendBezierCurve(cx - r, cy - k, cx - k, cy - r, cx, cy - r),
+    appendBezierCurve(cx + k, cy - r, cx + r, cy - k, cx + r, cy),
+    closePath(),
+    clip(),
+    endPath(),
+  )
+  const s = Math.max(d / bild.width, d / bild.height)
+  z.seite.drawImage(bild, {
+    x: cx - (bild.width * s) / 2,
+    y: cy - (bild.height * s) / 2,
+    width: bild.width * s,
+    height: bild.height * s,
+  })
+  z.seite.pushOperators(popGraphicsState())
+}
+
 /** Bild in einen Rahmen einpassen und zuschneiden (wie CSS object-fit: cover); x/y = Ecke oben links. */
 export function bildFuellend(z: Zeichner, bild: PDFImage, x: number, yOben: number, b: number, h: number) {
   const s = Math.max(b / bild.width, h / bild.height)

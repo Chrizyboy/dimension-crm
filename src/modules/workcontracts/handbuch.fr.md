@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, buchhaltung, geschaeftsleitung
 ---
 
@@ -116,6 +116,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : Les ballons tampon, d’eau chaude et combinés ne comptent plus comme batterie : un contrat de pompe à chaleur ne reçoit donc pas de lot « Stockage ». Le chiffre 1 cite les mêmes lots que l’**Objet**, même saisi à la main. Une batterie sans unité figure avec « kWh » dans la ligne du matériel. L’avancement en haut du contrat ne coche « Contrat envoyé » que s’il a vraiment été envoyé et commence par « Offre acceptée ». Montage et mise en service suivent l’état du chantier du projet.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le **code de confirmation** par e-mail et l’**accusé de réception** après la signature arrivent dans le design Halora comme tous les e-mails aux clients, avec logo, personne responsable et coordonnées de l’entreprise. Le texte reste le même, toujours sans lien.
 - 01.01.2027: CG Halora comme sur halora.ch : chiffre 8.2 reformulé, au 15.3 c’est Halora Energie AG qui enlève l’ouvrage (au lieu de « l’entrepreneur »), le 20.1 s’intitule « Règlement des litiges ». Dimension Solaire reste inchangé.
 - 01.01.2027: Halora uniquement en allemand : un mandat dans le mandat Halora est toujours créé en allemand, le champ **Langue du contrat** y disparaît. Les nouvelles offres, les nouveaux contrats d’entreprise et les nouvelles factures de Halora sont en allemand, même si le français est saisi chez le client. Dimension Solaire ne change pas.

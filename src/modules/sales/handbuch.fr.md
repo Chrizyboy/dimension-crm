@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -126,6 +126,7 @@ Halora Work mémorise tout seul personne, source, région et colonnes. Pour plus
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : **Saisir un contact** avec **Rendez-vous fixé** répond de lui-même à une demande de rendez-vous ouverte du portail client : la cliente voit dans le portail la confirmation avec jour, date et heure et reçoit l’e-mail d’avis habituel. La tâche de la demande est terminée.
 - 01.01.2027 : Sur place : en haut, **Photos : 3 sur 15** montre toutes les photos obligatoires par domaine. Nouvelles photos : tableau électrique aussi pour la climatisation, charpente de l’intérieur (solaire), chauffe-eau et compteur avec récepteur de télécommande (pompe à chaleur).
 - 01.01.2027 : Sur place : **Photo** propose l’appareil photo, la photothèque et les fichiers (facture aussi en PDF). Si l’on annule l’appareil photo, le bouton ne tourne plus sans fin.
 - 01.01.2027: Halora uniquement en allemand : dans le mandat Halora, le champ **Langue** du lead disparaît. Dimension Solaire ne change pas.

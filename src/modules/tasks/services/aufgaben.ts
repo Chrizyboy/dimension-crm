@@ -128,3 +128,16 @@ export async function ladeTeam(): Promise<TeamZeile[]> {
   if (error) throw error
   return data
 }
+
+/**
+ * Kunde einer Aufgabe: direkt bei Bezug «kontakte», bei einem Lead dessen Kunde. Damit zeigt die Aufgabe auch bei
+ * einer Terminanfrage aus dem Kundenportal (Bezug Lead) das Feld zum Antworten (Prüfrunde 6, Kundin N2).
+ */
+export async function ladeKundeZurAufgabe(bezugTabelle: string | null, bezugId: string | null): Promise<string | null> {
+  if (!bezugId) return null
+  if (bezugTabelle === 'kontakte') return bezugId
+  if (bezugTabelle !== 'verkaufschancen') return null
+  const { data, error } = await db().from('verkaufschancen').select('kontakt_id').eq('id', bezugId).maybeSingle()
+  if (error) throw error
+  return data?.kontakt_id ?? null
+}

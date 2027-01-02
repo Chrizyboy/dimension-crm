@@ -79,6 +79,16 @@ export function unterzeile(...teile: (string | null | undefined | false)[]): str
 }
 
 /**
+ * Batterie-Angabe mit Einheit: eine blosse Zahl («10», «9,5») bekommt «kWh», Text bleibt wie er ist
+ * (Prüfrunde 6, N7: «Batterie 10» stand ohne Einheit bis im Vertrag).
+ */
+export function batterieMitEinheit(text: string | null | undefined): string | null {
+  const t = (text ?? '').trim()
+  if (!t) return null
+  return /^\d+([.,]\d+)?$/.test(t) ? `${t.replace(',', '.')} kWh` : t
+}
+
+/**
  * Heutiges Datum in der Schweiz als `JJJJ-MM-TT`. Nie `new Date().toISOString().slice(0, 10)`: das ist Weltzeit und
  * liefert zwischen Mitternacht und 01:00 (Sommer 02:00) noch das Datum von gestern (Prüfrunde 6).
  */

@@ -1,4 +1,13 @@
-import { formatChf, formatDatum, formatRelativ, formatTelefon, heuteIso, parseChf, rundeAuf5Rappen } from './format'
+import {
+  batterieMitEinheit,
+  formatChf,
+  formatDatum,
+  formatRelativ,
+  formatTelefon,
+  heuteIso,
+  parseChf,
+  rundeAuf5Rappen,
+} from './format'
 
 describe('formatChf', () => {
   it('setzt Apostroph als Tausendertrenner', () => {
@@ -57,6 +66,15 @@ describe('formatRelativ', () => {
   })
   it('zeigt ab 7 Tagen das Datum', () => {
     expect(formatRelativ('2026-10-01T12:00:00Z', 'de', jetzt)).toBe('01.10.2026')
+  })
+})
+
+describe('batterieMitEinheit', () => {
+  it('ergänzt kWh nur bei einer blossen Zahl', () => {
+    expect(batterieMitEinheit('10')).toBe('10 kWh')
+    expect(batterieMitEinheit('9,5')).toBe('9.5 kWh')
+    expect(batterieMitEinheit('Sigenergy 10 kWh')).toBe('Sigenergy 10 kWh')
+    expect(batterieMitEinheit(' ')).toBeNull()
   })
 })
 

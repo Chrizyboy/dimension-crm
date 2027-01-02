@@ -6,7 +6,7 @@ import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input, Textarea } from '@/components/ui/input'
 import { Checkbox } from '@/components/ui/schalter'
-import { formatChf, parseChf } from '@/lib/format'
+import { batterieMitEinheit, formatChf, parseChf } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel, zweisprachig } from '@/services/fachfehler'
 import { melde } from '@/services/meldungen'
@@ -58,7 +58,7 @@ export default function VersionDialog({
       text,
       betrag_rappen: betrag.trim() ? parseChf(betrag) : null,
       kwp: leseKwp(kwp),
-      batterie,
+      batterie: batterieMitEinheit(batterie) ?? '',
       uebernehmen: uebernehmen || verbindlich,
       ...(verbindlich ? { verbindlich: true } : {}),
       ...(dokument ? { dokument } : {}),

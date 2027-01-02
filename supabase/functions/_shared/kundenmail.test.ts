@@ -62,4 +62,16 @@ describe('Kundenmail-Rahmen', () => {
     expect(portraitBild('https://example.test/bild.jpg')).toBeNull()
     expect(portraitBild(null)).toBeNull()
   })
+
+  it('nennt bei der Ansprechperson die ganze Firma (Prüfrunde 6, Portal N12)', () => {
+    const r = kundenRahmen('<p>x</p>', { mandant: 'halora', sprache: 'de', person })
+    expect(r.html).toContain('Energieberaterin, Halora Energie AG')
+    const mit = kundenRahmen('<p>x</p>', {
+      mandant: 'halora',
+      sprache: 'de',
+      person,
+      firma: { firma: 'Halora Energie AG' },
+    })
+    expect(mit.html).toContain('Energieberaterin, Halora Energie AG')
+  })
 })

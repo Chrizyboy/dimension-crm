@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -51,6 +51,7 @@ Die Regeln stellt die Administration im Kapitel [Automationen](kapitel:automatio
 
 ## Neu {#neu}
 
+- 02.01.2027: Eine Aufgabe aus dem Kundenportal, die an einem Lead hängt (z. B. Terminanfrage zur Richtofferte), zeigt oben **Nachricht aus dem Kundenportal** mit dem Feld zum Antworten.
 - 01.01.2027: Aufgaben aus dem **Kundenportal** (Halora, sobald das Portal eingeschaltet ist) zeigen oben die **Nachricht aus dem Kundenportal**. Mit **Antworten** schreibst du dem Kunden direkt: Die Antwort steht im Portal, und die Aufgabe ist damit erledigt. Ohne Antwort lässt sich eine solche Aufgabe nicht auf erledigt setzen, weil der Kunde sonst nie etwas hört. Die Aufgabe geht an die Person, die den laufenden Lead oder die Offerte des Kunden betreut.
 - 01.01.2027: Nach dem Abhaken in der Liste gibt es **Rückgängig** (nicht bei Aufgaben mit Wiederholung).
 - 03.12.2026: Aufgaben haben keinen eigenen Reiter mehr (wie im alten CRM): auf **Mein Tag** den Knopf **Aufgabe** benutzen.

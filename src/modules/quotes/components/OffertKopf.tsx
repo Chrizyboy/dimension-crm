@@ -189,16 +189,19 @@ export function OffertKopf({
             {t(o.projektId ? 'offerten.akte.konditionen' : 'offerten.akte.auftrag')}
           </Button>
         )}
-        <Button
-          size="sm"
-          variant="secondary"
-          onClick={() => {
-            setVersion(true)
-          }}
-        >
-          <FilePlus2 />
-          {t('offerten.akte.version')}
-        </Button>
+        {/* Prüfrunde 6 (Verkauf N10): nach der Annahme keine neue Version und keine Offert-Mail mehr. */}
+        {!angenommen && (
+          <Button
+            size="sm"
+            variant="secondary"
+            onClick={() => {
+              setVersion(true)
+            }}
+          >
+            <FilePlus2 />
+            {t('offerten.akte.version')}
+          </Button>
+        )}
         {!angenommen && o.status !== 'in_arbeit' && (
           <Button
             size="sm"
@@ -224,7 +227,7 @@ export function OffertKopf({
             {t('offerten.akte.kalkulation')}
           </Button>
         )}
-        {o.email && (
+        {o.email && !angenommen && (
           <Button
             size="sm"
             variant="ghost"
