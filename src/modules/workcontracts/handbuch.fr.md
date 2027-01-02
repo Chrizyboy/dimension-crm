@@ -116,6 +116,7 @@ Déposer ta signature sous **Mon compte**, puis recréer le contrat.
 
 ## Nouveautés {#neu}
 
+- 01.01.2027: CG Halora comme sur halora.ch : chiffre 8.2 reformulé, au 15.3 c’est Halora Energie AG qui enlève l’ouvrage (au lieu de « l’entrepreneur »), le 20.1 s’intitule « Règlement des litiges ». Dimension Solaire reste inchangé.
 - 01.01.2027: Halora uniquement en allemand : un mandat dans le mandat Halora est toujours créé en allemand, le champ **Langue du contrat** y disparaît. Les nouvelles offres, les nouveaux contrats d’entreprise et les nouvelles factures de Halora sont en allemand, même si le français est saisi chez le client. Dimension Solaire ne change pas.
 - 01.01.2027 : Le contrat d’entreprise nomme toutes les installations de l’offre (p. ex. photovoltaïque et pompe à chaleur), et l’installation solaire figure dans le matériel même sans nombre de modules. **Créer la commande** coche déjà les options de la variante choisie (p. ex. batterie). Dès que la facture d’une tranche est émise, le contrat affiche son échéance. Si le client signe dans le portail, l’aperçu ne nomme la personne qui signe pour nous qu’à la validation.
 - 01.01.2027: Halora : **Annuler** et **Mettre à la corbeille** ne sont proposés sur un contrat d’entreprise qu’à Andreas Meyer et Chris Rosenberg. Les autres ne voient pas ces boutons et lisent dessous à qui s’adresser.

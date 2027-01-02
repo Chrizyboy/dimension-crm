@@ -19,6 +19,7 @@ import {
   stellen,
 } from '../services/rechnungen'
 import type { RechnungVoll } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Rückfrage vor dem Stellen: Nummer und Datum sind danach fest. Zeigt, was auffällt (Betrag weicht vom
@@ -80,7 +81,7 @@ export function StellenDialog({ rechnung: r, onSchliessen }: { rechnung: Rechnun
       async () => {
         await stellen(r.id)
         // Halora: PDF ablegen und an AbaNinja; gelingt das nicht, holt es der Zeitplan nach.
-        if (r.firma_daten.mandant === 'halora') await haloraNachStellen(r.id, (s) => i18n.getFixedT(s))
+        if (r.firma_daten.mandant === 'halora') await haloraNachStellen(r.id, (s) => i18n.getFixedT(kundenSprache(s)))
       },
       { de: 'Rechnung gestellt', fr: 'Facture émise' },
     )

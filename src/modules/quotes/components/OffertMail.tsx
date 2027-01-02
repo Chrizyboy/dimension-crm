@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { richtofferteText } from '../lib/offertMail'
 import { ladeRichtwerte } from '../services/offerten'
 import type { Offerte } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Mail zur Offerte (Chris 1.1.2027: «sinnvoll geschickt»). Eine Richtofferte bekommt den Text nach der Vorgabe
@@ -32,7 +33,8 @@ export function OffertMail({
     enabled: o.richtofferte,
   })
   if (o.richtofferte && werte.isPending) return null
-  const tk = i18n.getFixedT(o.sprache)
+  const sprache = kundenSprache(o.sprache)
+  const tk = i18n.getFixedT(sprache)
   const anrede = mailAnrede(tk, o.name)
   const absender = ich?.name ?? ''
   return (
@@ -44,7 +46,7 @@ export function OffertMail({
         text: o.richtofferte
           ? richtofferteText(tk, { anrede, absender, halora: mandant === 'halora', werte: werte.data ?? null })
           : tk('mail.offerte.text', { anrede, absender, nummer: o.nummer }),
-        sprache: o.sprache,
+        sprache,
         art: 'offerte',
         kontakt_id: o.kontaktId,
         offerte_id: o.id,

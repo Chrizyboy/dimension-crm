@@ -45,6 +45,7 @@ import { StellenDialog } from './StellenDialog'
 import { StornoDialog } from './StornoDialog'
 import { Schritte, Verlauf } from './Verlauf'
 import { ZahlungDialog } from './ZahlungDialog'
+import { kundenSprache } from '@/stores/sprachen'
 
 type Fenster =
   | 'zahlung'
@@ -84,7 +85,7 @@ export function RechnungAkte({ id, onSchliessen }: { id: string; onSchliessen: (
     if (!r) return
     setPdfLaeuft(true)
     try {
-      pdfZeigen(await rechnungPdf(r, i18n.getFixedT(r.sprache)))
+      pdfZeigen(await rechnungPdf(r, i18n.getFixedT(kundenSprache(r.sprache))))
     } catch (f) {
       meldeFehler(f, 'rechnungen')
     } finally {

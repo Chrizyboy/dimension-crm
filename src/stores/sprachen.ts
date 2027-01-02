@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import { gemerktesAngebot, merkeAngebot, type SprachAngebot } from '@/lib/sprachen'
+import { gemerktesAngebot, merkeAngebot, wirksameSprache, type SprachAngebot } from '@/lib/sprachen'
+import type { Sprache } from '@/types/modul'
 import { meldeFehler } from '@/services/fehler'
 import { ladeMeineSprachen } from '@/services/mandate'
 
@@ -24,3 +25,11 @@ export const useSprachen = create<SprachenZustand>()((set) => ({
     }
   },
 }))
+
+/**
+ * Sprache einer Mail oder eines PDFs an Kunden im aktiven Mandat: die Sprache des Datensatzes, wenn das Mandat sie
+ * führt, sonst die erste geführte (Halora: immer Deutsch). Die Sprache am Datensatz bleibt dabei stehen.
+ */
+export function kundenSprache(wunsch: string | null | undefined): Sprache {
+  return wirksameSprache(wunsch === 'fr' ? 'fr' : 'de', useSprachen.getState().kunden)
+}

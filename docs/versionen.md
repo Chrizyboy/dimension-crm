@@ -6,6 +6,11 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.76
+
+- **Halora nur noch Deutsch** auch bei den Kundenmails: Offerte, Nachfassen, Richtofferte, Rechnung, Mahnung, Werkvertrag, Rapport, Automationen, Wartung und Termin-Link gehen bei Halora immer deutsch raus, auch wenn am Kunden Französisch steht. Dimension Solaire bleibt unverändert.
+- Werkvertrag (Halora): Die AGB stehen jetzt genau wie auf halora.ch (Ziffern 8.2, 15.3 und 20.1).
+
 ## 1.3.75
 
 - Vor Ort am Handy: Der Foto-Knopf dreht nicht mehr endlos, wenn man die Kamera abbricht.

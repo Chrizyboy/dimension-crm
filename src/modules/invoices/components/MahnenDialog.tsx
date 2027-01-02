@@ -11,6 +11,7 @@ import { heuteZuerich, pdfZeigen, plusTage } from '../lib/rechnung'
 import { ladeRechnung, mahnen } from '../services/rechnungen'
 import { rechnungPdf } from '@/services/rechnungPdf'
 import type { RechnungVoll } from '../types'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * Einzeln mahnen wie in V233 (sonst über den Mahnlauf): zuerst die Vorschau (Stufe, offener Betrag, neue
@@ -43,7 +44,7 @@ export function MahnenDialog({
   async function vorschau() {
     setPdfLaeuft(true)
     try {
-      pdfZeigen(await rechnungPdf(mitStufe, i18n.getFixedT(r.sprache), stufe))
+      pdfZeigen(await rechnungPdf(mitStufe, i18n.getFixedT(kundenSprache(r.sprache)), stufe))
     } catch (f) {
       meldeFehler(f, 'rechnungen')
     } finally {
@@ -80,7 +81,7 @@ export function MahnenDialog({
                 void aus(async () => {
                   await mahnen(r.id)
                   const neu = await ladeRechnung(r.id)
-                  pdfZeigen(await rechnungPdf(neu, i18n.getFixedT(r.sprache), stufe))
+                  pdfZeigen(await rechnungPdf(neu, i18n.getFixedT(kundenSprache(r.sprache)), stufe))
                   onSchliessen()
                 })
               }

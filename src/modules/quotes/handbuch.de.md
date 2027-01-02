@@ -144,6 +144,7 @@ In der Offerte **Kalkulation** wählen. Sie öffnet sich im Kapitel [Preise](kap
 
 ## Neu {#neu}
 
+- 01.01.2027: Halora nur noch Deutsch: Mails und SMS an Kunden im Mandat Halora sind immer deutsch, auch wenn am Kunden Französisch steht (Offerte, Nachfassen, Richtofferte, Rechnung, Mahnung, Werkvertrag, Rapport, Automationen, Wartung, Termin-Link). Die Sprache am Kunden bleibt stehen. Dimension Solaire bleibt unverändert.
 - 01.01.2027: **Per Mail senden** hat neue Texte: Die Offerte nennt ihre Nummer und bietet an, sie gemeinsam durchzugehen. Die Richtofferte folgt der Vorlage «Richtofferten Halora»: Dank, Satz zu Halora, Investition nach Förderung und Bandbreite wie im PDF, Termin vor Ort ab Datum. Beim Senden kommt der Halora-Rahmen mit deinem Foto und, wenn der Kunde Zugang hat, dem Kundenportal dazu.
 - 01.01.2027: An einer Richtofferte führt **Verbindliche Offerte erstellen** zur verbindlichen Offerte: Eturnity-PDF ablegen, Betrag prüfen, dieselbe Offerte wird verbindlich und lässt sich dann annehmen. Bei einer Richtpreis-Anfrage steht **Richtofferte erstellen** oben; **Bearbeiten** legt keine gewöhnliche Offerte mehr an. Die Richtofferte nimmt Dachfläche und Verbrauch aus der Besichtigung. **Varianten** und **Neue Version** sagen, wenn ein Betrag keine Zahl ist oder das PDF nicht erkannt wurde.
 - 01.01.2027: Kundenportal (Halora, noch aus): **Fürs Portal freigeben** sagt schon im Dialog, wenn der Kunde noch keinen Zugang zum Portal hat. Dann geht keine Hinweis-Mail; lade ihn zuerst in der Kundenakte ein (**Ins Portal einladen**).
