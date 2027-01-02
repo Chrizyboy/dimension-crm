@@ -37,7 +37,7 @@ describe('Stand des Auftrags', () => {
   })
 
   it('unterschrieben ohne Versand: kein falsch abgehaktes «versendet» (Prüfrunde 6, Abwicklung N4)', () => {
-    const w = { ...BEISPIEL, versendetAm: null, status: 'unterschrieben', unterschriebenAm: '2026-12-20' }
+    const w = { ...BEISPIEL, versendetAm: null, status: 'unterschrieben' as const, unterschriebenAm: '2026-12-20' }
     const s = standAus(w, { montage: OFFEN, ibn: OFFEN, schluss: OFFEN })
     expect(s.map((x) => x.schluessel)).not.toContain('versendet')
     expect(s.find((x) => x.schluessel === 'unterschrieben')?.erledigt).toBe(true)
