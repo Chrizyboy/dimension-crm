@@ -350,6 +350,8 @@ export interface Mangel {
   subunternehmer: string | null
   /** Herkunft: von Hand, Vorbehalt der Abnahme, Reklamation aus dem Portal oder als Service-Fall. */
   quelle?: 'hand' | 'abnahme' | 'portal' | 'service'
+  /** Häkchen «für Kunde»: von Hand erfasster Punkt, den der Kunde im Kundenportal sieht. */
+  fuer_kunde?: boolean
   /** Nummer des Rapports oder Service-Falls, aus dem der Mangel kommt. */
   herkunft?: string | null
   service_fall_id?: string | null

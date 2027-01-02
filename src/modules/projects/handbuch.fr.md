@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -26,6 +26,7 @@ Chaque commande signée passe ici par les autorisations, la préparation et le m
 1. Dans le dossier, la carte **Défauts et travaux restants** : choisir le type (**Défaut** ou **Travail restant**), texte, délai, **Saisir**.
 2. La coche le marque réglé ; les éléments réglés peuvent être rouverts.
 3. Tant que quelque chose est ouvert, la **remise** ne peut pas être clôturée.
+4. Halora avec portail client : si le client doit voir le point, cocher **Visible pour le client** avant **Saisir**. Plus tard, l’œil à droite du point l’active ou le désactive.
 
 ### Saisir les intervenants
 
@@ -97,7 +98,7 @@ Chaque commande signée passe ici par les autorisations, la préparation et le m
 - Remise seulement quand aucun défaut ni travail restant n’est ouvert.
 - Les infos client aux étapes clés ne partent qu’après validation dans la [Boîte d’envoi](kapitel:outbox).
 - Halora avec portail client : la feuille de route informe aussi le client. Ne marquer une étape comme faite que si elle l’est vraiment ; la date apparaît dans le portail.
-- Halora avec portail client : les **réserves de la réception** et les défauts que le client signale lui-même apparaissent dans le portail sous « Projet », comme « Points en suspens », avec le texte du rapport ou le sien. Les défauts que tu saisis à la main dans le projet n’y apparaissent pas. Un point réglé reste affiché 30 jours comme réglé ; ta note reste interne.
+- Halora avec portail client : les **réserves de la réception** et les défauts que le client signale lui-même apparaissent dans le portail sous « Projet », comme « Points en suspens », avec le texte du rapport ou le sien. Les défauts que tu saisis à la main dans le projet n’y apparaissent qu’avec la case **Visible pour le client**, alors avec ton texte (sans lieu, délai ni responsable) ; sans la case, ils restent internes. Un point réglé reste affiché 30 jours comme réglé ; ta note reste interne.
 
 ## Questions fréquentes {#fragen}
 
@@ -115,6 +116,7 @@ Au contrat, à la date, au montage, à la MES et à la réception, l’automatio
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : Portail client (Halora, encore désactivé) : le client ne voit un défaut ou un travail restant saisi à la main que si tu coches **Visible pour le client** (à la saisie ou plus tard avec l’œil sur le point). Il lit alors ton texte sous « Points en suspens », avec « Consigné par nos soins le … ». Sans la case, le point reste interne comme avant. Aucun e-mail n’est envoyé.
 - 01.01.2027 : Après la mise en service, le projet est **En service**. Il n’est **Terminé** que lorsque les étapes obligatoires, les défauts et toutes les tranches sont réglés. Le tableau de bord **Par site** ne montre que les sites avec des projets. **Planifié automatiquement** indique l’étape de l’e-mail au client.
 - 01.01.2027 : Portail client (Halora, encore désactivé) : sous « Projet », le client voit désormais les **points en suspens** après la réception : réserves du rapport de réception et ses propres signalements, chacun une seule fois. Les défauts saisis à la main et tes notes restent internes.
 - 01.01.2027 : Portail client (Halora, encore désactivé) : une étape clé n’est terminée pour le client que lorsque les travaux ont réellement eu lieu. Une étape ultérieure cochée à la main (par exemple « Pronovo annoncé ») ne termine plus **Préparation** ni **Montage** ; seul l’état du chantier le fait (montage commencé ou mise en service). Les étapes considérées comme faites uniquement pour cette raison ne figurent pas chez le client comme confirmées une à une.

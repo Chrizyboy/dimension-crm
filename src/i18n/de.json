@@ -5583,6 +5583,15 @@
         "abnahme": "Vorbehalt Abnahme {{nummer}}",
         "portal": "vom Kunden im Portal, Fall {{nummer}}",
         "service": "Service-Fall {{nummer}}"
+      },
+      "kunde": {
+        "haken": "Für Kunde sichtbar",
+        "hinweis": "Der Kunde sieht diesen Text im Kundenportal unter «Offene Punkte».",
+        "sichtbar": "für Kunde sichtbar",
+        "zeigen": "«{{text}}» dem Kunden im Kundenportal zeigen",
+        "verbergen": "«{{text}}» im Kundenportal nicht mehr zeigen",
+        "gezeigt": "Der Kunde sieht den Punkt jetzt im Kundenportal",
+        "verborgen": "Der Kunde sieht den Punkt nicht mehr"
       }
     },
     "beteiligte": {

@@ -33,6 +33,7 @@ export const PROJEKT = {
     punkte: {
       titel: 'Offene Punkte',
       titelErledigt: 'Punkte aus der Abnahme',
+      titelErledigtAlle: 'Erledigte Punkte',
       einer: 'Ein Punkt ist bei Ihrem Projekt noch offen. Sobald er erledigt ist, sehen Sie es hier.',
       mehrere: '{n} Punkte sind bei Ihrem Projekt noch offen. Sobald einer erledigt ist, sehen Sie es hier.',
       alleErledigt: 'Alle Punkte sind erledigt.',
@@ -40,6 +41,7 @@ export const PROJEKT = {
         abnahme: 'Bei der Abnahme festgehalten am {tag}',
         portal: 'Von Ihnen gemeldet am {tag}',
         service: 'Gemeldet am {tag}',
+        hand: 'Von uns festgehalten am {tag}',
       },
       ohneText: 'Gemeldeter Mangel',
       fall: 'Service-Fall {nr}',
@@ -79,6 +81,7 @@ export const PROJEKT = {
     punkte: {
       titel: 'Points en suspens',
       titelErledigt: 'Points de la réception',
+      titelErledigtAlle: 'Points réglés',
       einer: 'Un point reste en suspens sur votre projet. Dès qu’il est réglé, vous le voyez ici.',
       mehrere: '{n} points restent en suspens sur votre projet. Dès que l’un d’eux est réglé, vous le voyez ici.',
       alleErledigt: 'Tous les points sont réglés.',
@@ -86,6 +89,7 @@ export const PROJEKT = {
         abnahme: 'Consigné lors de la réception le {tag}',
         portal: 'Signalé par vous le {tag}',
         service: 'Signalé le {tag}',
+        hand: 'Consigné par nos soins le {tag}',
       },
       ohneText: 'Défaut signalé',
       fall: 'Cas de service {nr}',

@@ -31,6 +31,17 @@ export function maengelSicht(welt) {
         stand: 'erledigt',
         erledigt_am: '2027-03-29',
       }),
+      // Von Hand im Projekt erfasst und mit dem Häkchen «für Kunde» freigegeben (nur wenn ein Test es einschaltet).
+      ...(welt.maengelHand
+        ? [
+            m('99999999-9999-4999-8999-9999999999b5', 'hand', {
+              art: 'restarbeit',
+              text: fr ? 'Nous livrons encore le cache de l’onduleur' : 'Blende am Wechselrichter liefern wir nach',
+              seit: '2027-03-25',
+              ...(welt.maengelHand === 'erledigt' ? { stand: 'erledigt', erledigt_am: '2027-03-30' } : {}),
+            }),
+          ]
+        : []),
     ].filter((x) => welt.maengel === 'alle' || x.stand === 'erledigt'),
   }
 }

@@ -229,6 +229,32 @@ export function ergaenzungenTests() {
       await expect(page.getByRole('heading', { name: 'Offene Punkte', exact: true })).toHaveCount(0)
     })
 
+    test('Von Hand erfasster Punkt mit Häkchen «für Kunde» steht mit Wortlaut und Herkunft da', async ({ page }) => {
+      await fetch(`${ATTRAPPE}/projekt-fertig`)
+      await fetch(`${ATTRAPPE}/maengel`)
+      await fetch(`${ATTRAPPE}/maengel-hand`)
+      await anmelden(page)
+      await page.goto('/#projekt')
+      const karte = page.locator('section.karte', {
+        has: page.getByRole('heading', { name: 'Offene Punkte', exact: true }),
+      })
+      await expect(karte.getByText(/^4 Punkte sind bei Ihrem Projekt noch offen\./)).toBeVisible()
+      const hand = karte.locator('.zeilen li', { hasText: 'Blende am Wechselrichter liefern wir nach' })
+      await expect(hand.getByText('Von uns festgehalten am 25.03.2027')).toBeVisible()
+      await expect(hand.getByText('Offen', { exact: true })).toBeVisible()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      // Alles erledigt, aber nicht alles aus der Abnahme: die Karte heisst dann nicht «Punkte aus der Abnahme».
+      await fetch(`${ATTRAPPE}/maengel-erledigt`)
+      await fetch(`${ATTRAPPE}/maengel-hand-erledigt`)
+      await page.reload()
+      await expect(page.getByRole('heading', { name: 'Erledigte Punkte', exact: true })).toBeVisible()
+      await expect(
+        page
+          .locator('.zeilen li', { hasText: 'Blende am Wechselrichter liefern wir nach' })
+          .getByText('Erledigt am 30.03.2027'),
+      ).toBeVisible()
+    })
+
     test('Französisch: Ansehen, Retirer und die question complémentaire in der Sprache der Kundin', async ({
       page,
     }) => {

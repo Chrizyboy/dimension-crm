@@ -5583,6 +5583,15 @@
         "abnahme": "Réserve réception {{nummer}}",
         "portal": "signalé par le client au portail, cas {{nummer}}",
         "service": "Cas de service {{nummer}}"
+      },
+      "kunde": {
+        "haken": "Visible pour le client",
+        "hinweis": "Le client voit ce texte dans le portail client sous « Points en suspens ».",
+        "sichtbar": "visible pour le client",
+        "zeigen": "Montrer « {{text}} » au client dans le portail",
+        "verbergen": "Ne plus montrer « {{text}} » dans le portail client",
+        "gezeigt": "Le client voit maintenant ce point dans le portail",
+        "verborgen": "Le client ne voit plus ce point"
       }
     },
     "beteiligte": {

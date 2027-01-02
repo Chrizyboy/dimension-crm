@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -26,6 +26,7 @@ Jeder unterschriebene Auftrag läuft hier über Bewilligungen, Vorbereitung und 
 1. In der Akte die Karte **Mängel und Restarbeiten**: Art wählen (**Mangel** oder **Restarbeit**), Text, Frist, **Erfassen**.
 2. Haken setzt ihn erledigt; erledigte lassen sich wieder öffnen.
 3. Solange etwas offen ist, lässt sich die **Übergabe** nicht abschliessen.
+4. Halora mit Kundenportal: Soll der Kunde den Punkt sehen, vor **Erfassen** das Häkchen **Für Kunde sichtbar** setzen. Später geht es mit dem Auge rechts am Punkt: an oder wieder aus.
 
 ### Beteiligte erfassen
 
@@ -97,7 +98,7 @@ Jeder unterschriebene Auftrag läuft hier über Bewilligungen, Vorbereitung und 
 - Übergabe erst, wenn keine Mängel oder Restarbeiten mehr offen sind.
 - Kundeninfos bei Meilensteinen gehen nur nach Freigabe im [Ausgangskorb](kapitel:outbox) raus.
 - Halora mit Kundenportal: Der Fahrplan ist auch die Auskunft an den Kunden. Einen Schritt erst auf erledigt setzen, wenn er es wirklich ist; das Datum steht im Portal.
-- Halora mit Kundenportal: **Vorbehalte aus der Abnahme** und Mängel, die der Kunde selbst meldet, sieht er im Portal unter «Projekt» als «Offene Punkte», mit dem Wortlaut aus dem Rapport oder seinem eigenen. Mängel, die du von Hand im Projekt erfasst, sieht er nicht. Erledigst du einen Punkt, steht er im Portal noch 30 Tage als erledigt da; deine Notiz dazu bleibt intern.
+- Halora mit Kundenportal: **Vorbehalte aus der Abnahme** und Mängel, die der Kunde selbst meldet, sieht er im Portal unter «Projekt» als «Offene Punkte», mit dem Wortlaut aus dem Rapport oder seinem eigenen. Mängel, die du von Hand im Projekt erfasst, sieht er nur mit dem Häkchen **Für Kunde sichtbar**, dann mit deinem Wortlaut (ohne Ort, Frist und Verantwortliche); ohne Häkchen bleiben sie intern. Erledigst du einen Punkt, steht er im Portal noch 30 Tage als erledigt da; deine Notiz dazu bleibt intern.
 
 ## Häufige Fragen {#fragen}
 
@@ -115,6 +116,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 02.01.2027: Kundenportal (Halora, noch aus): Einen von Hand erfassten Mangel oder eine Restarbeit sieht der Kunde nur, wenn du das Häkchen **Für Kunde sichtbar** setzt (beim Erfassen oder später mit dem Auge am Punkt). Er liest dann deinen Text unter «Offene Punkte», mit «Von uns festgehalten am …». Ohne Häkchen bleibt der Punkt intern wie bisher. Es geht dabei keine Mail hinaus.
 - 01.01.2027: Nach der Inbetriebnahme steht das Projekt auf **In Betrieb**. **Abgeschlossen** ist es erst, wenn die Pflichtschritte im Fahrplan, die Mängel und alle Raten erledigt sind. Der Leitstand zeigt **Nach Standort** nur Standorte mit Projekten. Im Fahrplan stehen die Schritte in Klartext (z. B. «Technisches Anschlussgesuch (TAG)», «Material bestellt / bereit»). **Automatisch geplant** nennt den Meilenstein der Kunden-Mail.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde sieht unter «Projekt» neu die **offenen Punkte** nach der Abnahme: Vorbehalte aus dem Abnahme-Rapport und eigene Meldungen, jeden nur einmal. Von Hand erfasste Mängel und deine Notizen bleiben intern.
 - 01.01.2027: Kundenportal (Halora, noch aus): Ein Meilenstein gilt für den Kunden erst als abgeschlossen, wenn wirklich gebaut wurde. Ein von Hand abgehakter späterer Schritt (zum Beispiel «Pronovo angemeldet») macht **Vorbereitung** und **Montage** nicht mehr fertig; das tut erst der Baustand (Montage begonnen oder Inbetriebnahme). Schritte, die nur dadurch als erledigt gelten, stehen beim Kunden nicht als einzeln bestätigt.

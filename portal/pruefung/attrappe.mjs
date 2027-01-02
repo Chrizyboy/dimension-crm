@@ -67,6 +67,7 @@ const anfang = () => ({
   portrait: false,
   // Offene Punkte nach der Abnahme: «alle» oder «erledigt» (nur noch der erledigte).
   maengel: null,
+  maengelHand: null,
   // Die Offerte (und die Richtofferte) hat mehrere Varianten; `gewaehlt` ist der Buchstabe oder nichts.
   varianten: null,
   // Die Offerte als Wärmepumpe, Klimaanlage oder Dachsanierung statt Solar (nur die Namen).
@@ -461,6 +462,8 @@ export function starte() {
       if (req.url === '/live-alt') return ((welt.live = 'alt'), sende(200, { ok: true }))
       if (req.url === '/portrait') return ((welt.portrait = true), sende(200, { ok: true }))
       if (req.url === '/maengel-erledigt') return ((welt.maengel = 'erledigt'), sende(200, { ok: true }))
+      if (req.url === '/maengel-hand') return ((welt.maengelHand = 'offen'), sende(200, { ok: true }))
+      if (req.url === '/maengel-hand-erledigt') return ((welt.maengelHand = 'erledigt'), sende(200, { ok: true }))
       const vertrag = await vertragSpeicher(welt, req)
       if (vertrag)
         return vertrag.datei

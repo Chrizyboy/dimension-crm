@@ -13492,6 +13492,7 @@ export type Database = {
           erstellt_am: string
           erstellt_von: string | null
           frist: string | null
+          fuer_kunde: boolean
           geaendert_am: string
           geloescht_am: string | null
           id: string
@@ -13516,6 +13517,7 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           frist?: string | null
+          fuer_kunde?: boolean
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -13539,6 +13541,7 @@ export type Database = {
           erstellt_am?: string
           erstellt_von?: string | null
           frist?: string | null
+          fuer_kunde?: boolean
           geaendert_am?: string
           geloescht_am?: string | null
           id?: string
@@ -24053,6 +24056,7 @@ export type Database = {
       }
       projekt_maengel_offen: { Args: { p_projekt: string }; Returns: number }
       projekt_mangel_erledigen: { Args: { p_erledigt: boolean; p_id: string; p_notiz?: string }; Returns: undefined }
+      projekt_mangel_fuer_kunde: { Args: { p_an: boolean; p_id: string }; Returns: undefined }
       projekt_mangel_speichern: { Args: { p: Json; p_id: string; p_projekt: string }; Returns: string }
       projekt_material_entfernen: { Args: { p_material: string }; Returns: undefined }
       projekt_material_hinzufuegen: { Args: { p_artikel: string; p_menge: number; p_projekt: string }; Returns: string }
