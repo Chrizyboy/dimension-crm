@@ -46,6 +46,7 @@ const anfang = () => ({
   unterzeichnet: null,
   codeAngefordert: false,
   plan: false,
+  vertragRaten: false,
   // Eine zweite Person muss mitunterschreiben; und: die angemeldete Person ist nur Mitunterzeichnerin.
   zweite: false,
   nurZeichner: false,
@@ -195,6 +196,17 @@ function grundSicht() {
         annahme_bis: '2027-02-17T22:59:59Z',
         offen: true,
         werklohn_rappen: 3845000,
+        // Wie die Datenbank: Gegenstand und Raten stehen am Vertrag, auch bevor ein Projekt besteht.
+        ...(welt.vertragRaten
+          ? {
+              gegenstand: 'Solaranlage 12.4 kWp mit Batteriespeicher 10 kWh',
+              raten: [
+                { text: 'Anzahlung 50 % bei Vertragsunterzeichnung', betrag_rappen: 1922500 },
+                { text: '30 % vor Beginn der Arbeiten', betrag_rappen: 1153500 },
+                { text: 'Schlusszahlung 20 % nach Inbetriebnahme', betrag_rappen: 769000 },
+              ],
+            }
+          : {}),
         unterschrift: {
           stand: fertig ? (welt.zweite ? 'teil' : 'unterzeichnet') : 'offen',
           ich: fertig ? 'unterzeichnet' : 'offen',
@@ -431,6 +443,7 @@ export function starte() {
       if (req.url === '/offerte-vertrag') return (vertragAn(welt), sende(200, { ok: true }))
       // Der Werkvertrag hat einen Zahlungsplan, verrechnet ist noch nichts.
       if (req.url === '/zahlungsplan') return ((welt.plan = true), sende(200, { ok: true }))
+      if (req.url === '/vertrag-raten') return ((welt.vertragRaten = true), sende(200, { ok: true }))
       if (req.url === '/zweite-person') return ((welt.zweite = true), sende(200, { ok: true }))
       if (req.url === '/nur-zeichner') return ((welt.nurZeichner = true), sende(200, { ok: true }))
       if (req.url === '/projekt') return (projektAn(welt), sende(200, { ok: true }))

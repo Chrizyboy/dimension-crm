@@ -85,9 +85,14 @@ function plan(ctx, z, meldung) {
       h(
         'span',
         { klasse: 'balken', 'aria-hidden': 'true' },
-        raten.map((r) =>
-          h('i', { klasse: r.stand === 'bezahlt' ? 'ist-erledigt' : r.stand === 'folgt' ? 'ist-offen' : 'ist-laeuft' }),
-        ),
+        raten.map((r) => {
+          // So breit wie der Anteil der Rate; gefüllt ist nur, was bezahlt ist (teilweise: Gold), verrechnet = Rahmen.
+          const klasse =
+            { bezahlt: 'ist-erledigt', teilbezahlt: 'ist-teil', folgt: 'ist-offen' }[r.stand] ?? 'ist-laeuft'
+          const teil = h('i', { klasse })
+          teil.style.flexGrow = String(Math.max(1, Math.round(Number(r.betrag_rappen) / 100) || 1))
+          return teil
+        }),
       ),
       fuelle(t.bezahltVon, { bezahlt: chf(z.bezahlt_rappen), summe: chf(z.summe_rappen) }),
     ),

@@ -50,16 +50,19 @@ export function fotoFeld(ctx) {
   }
   zeichne()
   eingabe.addEventListener('change', () => {
-    meldung.textContent = ''
+    // Jede abgelehnte Datei mit ihrem Namen: Bei mehreren Dateien sieht die Kundin, welche nicht dabei ist.
+    const abgelehnt = []
     for (const datei of eingabe.files ?? []) {
       // Was sicher abgelehnt würde, gar nicht erst annehmen: Die Kundin erfährt es vor dem Senden.
-      if (!bilder.includes(datei.type)) meldung.textContent = t.fotoTyp
+      if (!bilder.includes(datei.type)) abgelehnt.push(`${datei.name}: ${t.fotoTyp}`)
       else if (!datei.size || datei.size > grenze.max_mb * 1048576)
-        meldung.textContent = fuelle(t.fotoGross, { mb: grenze.max_mb })
-      else if (gewaehlt.length >= hoechstens) meldung.textContent = fuelle(t.fotoZuViele, { n: hoechstens })
+        abgelehnt.push(`${datei.name}: ${fuelle(t.fotoGross, { mb: grenze.max_mb })}`)
+      else if (gewaehlt.length >= hoechstens)
+        abgelehnt.push(`${datei.name}: ${fuelle(t.fotoZuViele, { n: hoechstens })}`)
       else if (!gewaehlt.some((x) => x.datei.name === datei.name && x.datei.size === datei.size))
         gewaehlt.push({ id: crypto.randomUUID(), datei })
     }
+    meldung.replaceChildren(...abgelehnt.map((s) => h('span', { klasse: 'zeile' }, s)))
     eingabe.value = ''
     zeichne()
   })

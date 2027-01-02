@@ -40,6 +40,8 @@ function ueberblick(ctx, d, ausWahl) {
   // Der Werklohn steht am Vertrag selbst; der Zahlungsplan kommt dazu, sobald das Projekt besteht.
   const summe = ausWahl?.vertrag?.summe_inkl_rappen ?? plan?.summe_rappen ?? d.werklohn_rappen
   if (!summe) return null
+  // Die Raten stehen im Zahlungsplan des Projekts; besteht noch keines, rechnet sie die Datenbank aus dem Vertrag.
+  const raten = plan?.raten?.length ? plan.raten : (d.raten ?? [])
   const gewaehlt = ausWahl
     ? (ausWahl.optionen ?? []).filter((o) => (ausWahl.vertrag.auswahl ?? []).includes(o.k)).map((o) => o.name)
     : []
@@ -47,15 +49,16 @@ function ueberblick(ctx, d, ausWahl) {
   return h(
     'dl',
     { klasse: 'ueberblick' },
+    d.gegenstand ? zeile(t.gegenstand, d.gegenstand) : null,
     zeile(t.werklohn, chf(summe)),
     gewaehlt.length ? zeile(t.gewaehlt, gewaehlt.join(', ')) : null,
-    plan?.raten?.length
+    raten.length
       ? zeile(
           t.raten,
           h(
             'ul',
             null,
-            plan.raten.map((r) => h('li', null, h('strong', null, chf(r.betrag_rappen)), ` · ${r.text ?? ''}`)),
+            raten.map((r) => h('li', null, h('strong', null, chf(r.betrag_rappen)), ` · ${r.text ?? ''}`)),
           ),
         )
       : null,

@@ -5,7 +5,7 @@
 
 import { terminKnopf } from './anfrage.js'
 import { oeffneDatei, ruf } from './api.js'
-import { chf, h, karte, marke, zeichen } from './bausteine.js'
+import { chf, franken, h, karte, marke, zeichen } from './bausteine.js'
 import { bildFlaeche } from './bilder.js'
 import { variantenBilder } from './bildWahl.js'
 import { fuelle } from './texte.js'
@@ -100,7 +100,8 @@ function feld(ctx, v, x, meldung, bild) {
       ? h(
           'p',
           { klasse: 'variante-preis' },
-          h('strong', null, chf(x.preis_inkl_rappen)),
+          // Richtofferte mit den Zahlen des PDF: ganze Franken wie dort, darunter die Bandbreite.
+          h('strong', null, x.wie_pdf ? franken(x.preis_inkl_rappen) : chf(x.preis_inkl_rappen)),
           h(
             'small',
             null,
@@ -108,6 +109,9 @@ function feld(ctx, v, x, meldung, bild) {
               .filter(Boolean)
               .join(', '),
           ),
+          x.wie_pdf && x.von_rappen && x.bis_rappen
+            ? h('small', null, fuelle(t.bandbreite, { von: franken(x.von_rappen), bis: franken(x.bis_rappen) }))
+            : null,
         )
       : null,
     pdf || waehlen ? h('div', { klasse: 'variante-knoepfe' }, waehlen, pdf) : null,

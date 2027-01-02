@@ -82,11 +82,7 @@ function anlage(ctx, a, mehrere) {
   function kopfInhalt() {
     return [
       haus ? h('p', { klasse: 'etikett' }, adresse(haus)) : null,
-      h(
-        'h2',
-        null,
-        a.leistung_kwp ? fuelle(t.leistung, { kwp: String(a.leistung_kwp).replace(/\.?0+$/, '') }) : t.titel,
-      ),
+      h('h2', null, a.leistung_kwp ? fuelle(t.leistung, { kwp: String(Number(a.leistung_kwp)) }) : t.titel),
       a.ibn_am ? h('p', null, fuelle(t.inBetrieb, { tag: tagKurz(a.ibn_am) })) : null,
       a.garantie_bis ? h('p', null, garantieMarke(t, a.garantie_bis, a.garantie_laeuft, true)) : null,
       // Das Inbetriebnahme-Protokoll gehört zur Anlage: hier öffnen, ohne unter «Unterlagen» zu suchen.

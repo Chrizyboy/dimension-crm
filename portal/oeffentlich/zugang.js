@@ -81,7 +81,7 @@ function anmeldung(ctx) {
     frage,
     meldung,
     h('div', { klasse: 'zeile-knoepfe' }, eins, Number(z.geraete) > 1 ? alle : null, nein),
-    h('p', { klasse: 'leise' }, zeichen('schild'), ' ', ctx.t.hilfe.sicher),
+    h('p', { klasse: 'leise mit-zeichen' }, zeichen('schild'), h('span', null, ctx.t.hilfe.sicher)),
   )
 }
 
@@ -137,6 +137,18 @@ function einladen(ctx, haus) {
     if (gleich(ctx.sicht.zugang?.email)) return (meldung.textContent = t.eigene)
     if ((ctx.sicht.personen ?? []).some((p) => p.objekt_id === haus.id && gleich(p.email)))
       return (meldung.textContent = t.schonDa)
+    // Derselbe Wunsch liegt schon bei Halora und ist noch offen: nicht ein zweites Mal schicken.
+    if (
+      (ctx.sicht.anliegen ?? []).some(
+        (a) =>
+          a.ich &&
+          a.stand === 'offen' &&
+          String(a.text ?? '')
+            .toLowerCase()
+            .includes(adr.toLowerCase()),
+      )
+    )
+      return (meldung.textContent = t.schonGefragt)
     senden.disabled = true
     meldung.textContent = ''
     const r = await ruf('anliegen', {
@@ -161,6 +173,9 @@ function einladen(ctx, haus) {
     const bis = tagLang(r.daten.rueckmeldung_bis, ctx.sprache)
     dank = bis ? fuelle(t.dankBis, { name: wer, tag: bis }) : fuelle(t.dank, { name: wer })
     await ctx.neuLaden()
+    // Die Bestätigung steht oben auf der Seite: hinführen, sonst sieht man am Handy nur das zugeklappte Formular.
+    const oben = document.getElementById('z-dank')
+    oben?.scrollIntoView?.({ block: 'center', behavior: 'auto' })
   })
   return h('details', { klasse: 'mehr' }, h('summary', null, t.einladen), formular)
 }

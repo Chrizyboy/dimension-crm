@@ -41,6 +41,14 @@ export function zugangTests() {
       await page.getByRole('button', { name: 'Einladung wünschen' }).dblclick()
       await expect(page.locator('#z-dank')).toContainText('Ihr Wunsch ist bei uns angekommen. Wir prüfen ihn')
       expect((await zustand()).zaehler).toMatchObject({ anliegen: 1, vorgaenge: 1 })
+      // Die Bestätigung steht im Bild, und derselbe Wunsch geht kein zweites Mal hinaus (Nachprüfung 2.1.2027).
+      await expect(page.locator('#z-dank')).toBeInViewport()
+      await page.getByText('Weitere Person einladen').click()
+      await page.getByLabel('Vorname und Name').fill('Petra Meier')
+      await page.getByLabel('E-Mail-Adresse der Person').fill('Petra.Meier@test.local')
+      await page.getByRole('button', { name: 'Einladung wünschen' }).click()
+      await expect(page.getByText('Diesen Wunsch haben Sie uns schon geschickt.')).toBeVisible()
+      expect((await zustand()).zaehler.anliegen).toBe(1)
       await page.goto('/#hilfe')
       await expect(page.locator('.meldungsliste li')).toContainText(
         'Petra Meier, petra.meier@test.local. Gebäude: Sonnenweg 8, 5630 Muri. Recht: Mitlesen und Verträge mit mir unterschreiben.',

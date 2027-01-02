@@ -230,3 +230,12 @@
 .punkte .nr {
   white-space: nowrap;
 }
+
+/* Zahlungsplan: Eine verrechnete, noch nicht bezahlte Rate ist nur umrandet, damit sie nicht wie «bezahlt» aussieht. */
+.zahlungsplan .balken .ist-laeuft {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+.zahlungsplan .balken .ist-teil {
+  background: var(--gold);
+}

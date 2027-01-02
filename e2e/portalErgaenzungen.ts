@@ -63,7 +63,8 @@ export function ergaenzungenTests() {
       await expect(page.getByText('Fotos dazu (freiwillig)')).toBeVisible()
       await expect(page.getByText(/Höchstens 3 Fotos, je bis 15 MB\./)).toBeVisible()
       await page.getByLabel('Foto wählen').setInputFiles([foto('Anzeige.jpg'), PDF])
-      await expect(page.getByText('Bitte wählen Sie ein Foto (JPG, PNG oder WebP).')).toBeVisible()
+      // Die Meldung nennt die Datei, die nicht dabei ist (Nachprüfung 2.1.2027).
+      await expect(page.getByText('Strom 2026.pdf: Bitte wählen Sie ein Foto (JPG, PNG oder WebP).')).toBeVisible()
       await page.getByLabel('Foto wählen').setInputFiles([foto('a.jpg'), foto('b.jpg'), foto('c.jpg')])
       await expect(page.getByText('Mehr als 3 Fotos nimmt eine Meldung nicht.')).toBeVisible()
       await expect(page.locator('.fotos .dateien li')).toHaveCount(3)

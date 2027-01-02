@@ -136,3 +136,13 @@ img {
     transition: none !important;
   }
 }
+
+/* Ein Zeichen vor einem Absatz: Der Text läuft neben dem Zeichen weiter, nicht darunter. */
+.mit-zeichen {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.meldung .zeile {
+  display: block;
+}

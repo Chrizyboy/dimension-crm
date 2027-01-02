@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.78
+
+- Halora: Einen vom Kunden **unterschriebenen Werkvertrag** ändern nur noch Andreas Meyer und Chris Rosenberg (Preis, Zahlungsbedingung, Datum der Unterschrift). Das Fenster «Auftrag ändern» sagt es oben; alle anderen speichern weiterhin alles Übrige.
+- Kundenportal (Halora, noch aus), Korrekturen aus der Nachprüfung: Vor der Unterschrift stehen Gegenstand und Raten da, die Leistung der Anlage stimmt («10 kWp»), ein alter Beratungstermin verschwindet nach dem Auftrag, «Störung melden» gibt es erst, wenn gebaut wird, und ein Richtpreis steht genau wie im PDF.
+- Am Handy: Die Bestätigung bei «Weitere Person einladen» steht im Bild, und bei einem abgelehnten Foto nennt die Meldung die Datei.
+
 ## 1.3.77
 
 - Kundenportal (Halora, noch aus): Die Mails, die das Portal von selbst schickt, kommen im **Halora-Design** wie alle Kundenmails: Anmeldecode, Bestätigungscode zum Werkvertrag und die Empfangsbelege (Unterschrift, Frage, Störungsmeldung). Mit Logo, zuständiger Person samt Foto und Handynummer und den Firmenangaben.

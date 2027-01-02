@@ -115,7 +115,12 @@ export function variantenSicht(welt, sicht) {
       richtpreis: true,
       fest: 'richtpreis',
       mwst: 8.1,
-      liste: RICHTLISTE.map((x) => zeile(fr, x)),
+      // Variante B trägt die Zahlen des PDF («Ihre Investition» und Bandbreite), A und C sind ältere ohne sie.
+      liste: RICHTLISTE.map((x) =>
+        x[0] === 'B'
+          ? { ...zeile(fr, x), preis_inkl_rappen: 3284400, wie_pdf: true, von_rappen: 3000000, bis_rappen: 3600000 }
+          : zeile(fr, x),
+      ),
     })
   return { ...sicht, wahl, varianten }
 }

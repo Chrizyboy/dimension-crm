@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -113,6 +113,7 @@ Ouvrir la fiche client, dans le menu **…** choisir **Déplacer vers Halora Ene
 
 ## Nouveautés {#neu}
 
+- 02.01.2027: Portail client (Halora, encore désactivé), corrections après le contrôle : la puissance de l’installation est affichée correctement (« 10 kWc », auparavant « 1 kWc »). Si une demande est devenue un **mandat** qui ne lui est pas relié, le portail n’affiche le projet qu’une fois et l’ancien rendez-vous de conseil disparaît. Une **demande de report** est réglée dès que le rendez-vous est passé ou déplacé ; si le rendez-vous a lieu avant le jour de notre réponse, le portail demande d’appeler. **« Annoncer une panne »** n’apparaît que lorsque le chantier a commencé ou qu’une installation fonctionne. La **barre des paiements** montre les acomptes selon leur part. Un **prix indicatif** figure dans le portail exactement comme dans le PDF de l’offre indicative (francs entiers, avec fourchette). Sur le téléphone : la confirmation d’« Inviter une autre personne » est visible, la même demande ne part pas deux fois, et pour une photo refusée le message nomme le fichier.
 - 01.01.2027: Portail client (Halora, encore désactivé) : l’e-mail avec le **code de connexion** et l’**accusé de réception** d’une question, d’un message ou d’une annonce de panne arrivent dans le design Halora comme tous les e-mails aux clients : logo, texte, puis la personne responsable avec photo, numéro de portable et e-mail, et à la fin les coordonnées de l’entreprise. Ces e-mails ne contiennent toujours aucun lien.
 - 01.01.2027: Halora uniquement en allemand : le **portail client** de Halora n’existe qu’en allemand (page de connexion sans bouton de langue, codes de connexion, accusés de réception, invitation). Chez le client, le champ **Langue de correspondance** disparaît dans le mandat Halora ; ce qui est saisi reste. Dimension Solaire ne change pas.
 - 01.01.2027: Portail client (Halora, encore désactivé) : l’**interlocuteur** affiché dans le portail est, dès avant la première offre, la personne à qui la demande est attribuée ; les messages du client lui parviennent aussi. Le prix de l’ouvrage figure toujours sur la page avant la signature et, après le choix d’une variante, la page indique la suite.
