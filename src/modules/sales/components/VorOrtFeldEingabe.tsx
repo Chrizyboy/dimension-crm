@@ -83,7 +83,8 @@ export function VorOrtFeldEingabe({
           id={id}
           type={feld.art === 'zahl' ? 'number' : feld.art === 'datum' ? 'date' : 'text'}
           inputMode={feld.art === 'zahl' ? 'decimal' : undefined}
-          className="h-11 text-base"
+          // iOS gibt Datumsfeldern eine feste Mindestbreite; ohne min-w-0/appearance-none ragen sie aus der Karte.
+          className={cn('h-11 text-base', feld.art === 'datum' && 'min-w-0 appearance-none text-left')}
           value={wert}
           aria-describedby={feld.hinweis ? `${id}-hinweis` : undefined}
           onChange={(e) => {

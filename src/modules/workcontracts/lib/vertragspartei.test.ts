@@ -64,13 +64,18 @@ describe('Vertragspartei je Mandat', () => {
     expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'fr' }, halora).agb)).toEqual([
       '12.3. La garantie pour les défauts de l’ouvrage est de 5 ans dès la réception. Les dispositions du chiffre 15 s’appliquent.',
     ])
-    // Nur 12.3, der Geltungsbereich (2) und 9.1 weichen ab (Prüfrunde 5): gleich viele Abschnitte und Absätze.
+    // Nur 12.3, der Geltungsbereich (2), 9.1 (Prüfrunde 5) sowie 8.2, 15.3 und 20.1 (wie halora.ch) weichen ab.
     const v = vertragInhalt({ ...BEISPIEL, sprache: 'de' }, halora).agb
     const vorlage = agbFuer('Halora Energie AG', false)
     expect(v.map(([t, a]) => [t, a.length])).toEqual(vorlage.map(([t, a]) => [t, a.length]))
-    expect(v.flatMap(([, a]) => a).filter((a, i) => a !== vorlage.flatMap(([, b]) => b)[i])).toHaveLength(3)
+    expect(v.flatMap(([, a]) => a).filter((a, i) => a !== vorlage.flatMap(([, b]) => b)[i])).toHaveLength(6)
     const alle = v.flatMap(([, a]) => a).join(' ')
     expect(alle).toContain('Wärmepumpen, Klimaanlagen')
+    expect(alle).toContain('8.2. Hält die Unmöglichkeit der Lieferung nach 4 Wochen noch an')
+    expect(alle).toContain('Die Halora Energie AG muss das Werk innert angemessener Frist entfernen')
+    expect(alle).toContain('auf Kosten der Halora Energie AG entfernen lassen.')
+    expect(alle).toContain('20.1. Streitbeilegung:')
+    expect(alle).not.toContain('Schiedsklausel')
     expect(alle).toContain(
       '9.1. Die Zahlungen richten sich nach dem Zahlungsplan im Werkvertrag. Ist keiner festgelegt, verlangt die Halora Energie AG',
     )
@@ -80,6 +85,11 @@ describe('Vertragspartei je Mandat', () => {
       '12.3. Die Werkgarantie beläuft sich gemäss Obligationenrecht auf 2 Jahre nach Inbetriebnahme.',
     ])
     expect(absatz(vertragInhalt({ ...BEISPIEL, sprache: 'fr' }, dimension).agb)[0]).toContain('2 ans')
+    expect(
+      vertragInhalt({ ...BEISPIEL, sprache: 'de' }, dimension)
+        .agb.flatMap(([, a]) => a)
+        .join(' '),
+    ).toContain('20.1. Schiedsklausel:')
   })
 
   it('Halora-Briefblatt: Kopf, Parteien und UID erst, wenn sie eingetragen ist', () => {

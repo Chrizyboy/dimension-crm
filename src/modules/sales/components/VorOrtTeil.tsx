@@ -10,6 +10,7 @@ import {
   fotoPflicht,
   gilt,
   vorOrtOrdner,
+  vorOrtTeilAnker,
   type VorOrtDaten,
   type VorOrtFoto,
   type VorOrtTeil as Teil,
@@ -48,6 +49,9 @@ export function VorOrtTeil({
 }: Props) {
   const { t } = useTranslation()
   const kamera = useRef<HTMLInputElement>(null)
+  // Für welches Foto die Auswahl offen ist: nur ein Merker, kein Ladezustand. Bricht man die Kamera ab, kommt
+  // am iPhone kein «change», ein Ladekreis bliebe sonst für immer stehen.
+  const ziel = useRef<string | null>(null)
   const [foto, setFoto] = useState<string | null>(null)
   const [ohne, setOhne] = useState<VorOrtFoto | null>(null)
   const felder = teil.felder.filter((f) => !schonGezeigt.has(`f:${f.schluessel}`) && gilt(f.wenn, daten, bereiche))
@@ -56,9 +60,12 @@ export function VorOrtTeil({
   if (!felder.length && !fotos.length && !teil.hinweis) return null
 
   async function gewaehlt(liste: FileList | null) {
-    if (!liste?.length || !foto) return
+    const schluessel = ziel.current
+    ziel.current = null
+    if (!liste?.length || !schluessel) return
+    setFoto(schluessel)
     try {
-      await onFoto(foto, Array.from(liste))
+      await onFoto(schluessel, Array.from(liste))
       melde('ok', { de: 'Foto im Gerät gespeichert', fr: 'Photo enregistrée sur l’appareil' })
     } catch (f) {
       meldeFehler(f, 'vor-ort-foto')
@@ -70,7 +77,8 @@ export function VorOrtTeil({
   }
 
   return (
-    <Karte>
+    // scroll-mt: die feste Kopfzeile verdeckt sonst den Titel nach dem Sprung aus der Foto-Übersicht.
+    <Karte id={vorOrtTeilAnker(teil.schluessel)} className="scroll-mt-24">
       <KarteKopf>
         <KarteTitel>{teil.text[sprache]}</KarteTitel>
       </KarteKopf>
@@ -171,7 +179,7 @@ export function VorOrtTeil({
                           laedt={foto === f.schluessel}
                           aria-label={`${t('verkauf.vorOrt.foto')}: ${f.text[sprache]}`}
                           onClick={() => {
-                            setFoto(f.schluessel)
+                            ziel.current = f.schluessel
                             kamera.current?.click()
                           }}
                         >
@@ -187,8 +195,8 @@ export function VorOrtTeil({
             <input
               ref={kamera}
               type="file"
-              accept="image/*"
-              capture="environment"
+              // Ohne «capture»: das Handy bietet Kamera, Fotomediathek und Dateien an (Rechnung als PDF).
+              accept="image/*,application/pdf"
               multiple
               className="hidden"
               onChange={(e) => void gewaehlt(e.target.files)}

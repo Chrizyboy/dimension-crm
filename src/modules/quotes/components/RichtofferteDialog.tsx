@@ -39,6 +39,7 @@ import { richtoffertePdf } from '../services/richtoffertePdf'
 import type { Eingang } from '../types'
 import { RichtofferteAngaben } from './RichtofferteAngaben'
 import { RichtofferteErgebnis } from './RichtofferteErgebnis'
+import { kundenSprache } from '@/stores/sprachen'
 
 /**
  * «Richtofferte erstellen» (Chris 27.12.2026, Logik aus «Richtofferten Halora»): Dimension Work rechnet aus Dach,
@@ -101,7 +102,7 @@ export default function RichtofferteDialog({
     eingabe && daten.data ? rechneRichtofferte(eingabe, daten.data.preise.preise, daten.data.preise.regeln) : null
   const varianten =
     eingabe && daten.data ? richtofferteVarianten(eingabe, daten.data.preise.preise, daten.data.preise.regeln) : []
-  const sprache = daten.data?.grundlage?.sprache ?? e.sprache
+  const sprache = kundenSprache(daten.data?.grundlage?.sprache ?? e.sprache)
   const tk = i18n.getFixedT(sprache)
   const vorschlagAnnahmen = ergebnis ? ergebnis.annahmen.map((a) => tk(a.k, a.w ?? {})).join('\n') : ''
   const punkte = eingabe && ergebnis ? checkliste(eingabe, ergebnis) : []

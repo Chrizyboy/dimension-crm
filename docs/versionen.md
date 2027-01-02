@@ -6,10 +6,21 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.76
+## 1.3.77
 
 - Kundenportal (Halora, noch aus): Die Mails, die das Portal von selbst schickt, kommen im **Halora-Design** wie alle Kundenmails: Anmeldecode, Bestätigungscode zum Werkvertrag und die Empfangsbelege (Unterschrift, Frage, Störungsmeldung). Mit Logo, zuständiger Person samt Foto und Handynummer und den Firmenangaben.
 - Der Text dieser Mails bleibt gleich, und es steht weiterhin kein Link darin. Fehlt einmal eine Angabe, geht die Mail sofort in der bisherigen schlichten Form hinaus.
+
+## 1.3.76
+
+- **Halora nur noch Deutsch** auch bei den Kundenmails: Offerte, Nachfassen, Richtofferte, Rechnung, Mahnung, Werkvertrag, Rapport, Automationen, Wartung und Termin-Link gehen bei Halora immer deutsch raus, auch wenn am Kunden Französisch steht. Dimension Solaire bleibt unverändert.
+- Werkvertrag (Halora): Die AGB stehen jetzt genau wie auf halora.ch (Ziffern 8.2, 15.3 und 20.1).
+
+## 1.3.75
+
+- Vor Ort am Handy: Der Foto-Knopf dreht nicht mehr endlos, wenn man die Kamera abbricht.
+- Fotos lassen sich auch aus der Mediathek wählen, die Rechnung auch als PDF; das Feld «Bis wann» passt wieder in die Karte.
+- Neu oben: «Fotos: 3 von 15» mit Stand je Bereich, antippen springt hin. Dazu Fotos von Elektroverteilung (auch Klima), Dachstuhl, Warmwasserspeicher und Zähler mit Rundsteuerempfänger.
 
 ## 1.3.74
 

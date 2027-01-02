@@ -1,5 +1,5 @@
 import type { VorOrtTeil } from './vorOrt'
-import { FOTO_VERTEILUNG, JA_NEIN_UNKLAR, o, t } from './vorOrtBausteine'
+import { FOTO_VERTEILUNG, FOTO_ZAEHLER, JA_NEIN_UNKLAR, o, t } from './vorOrtBausteine'
 
 /** Checkliste Waermepumpe (Vor-Ort-Termin). */
 export const WAERMEPUMPE: VorOrtTeil = {
@@ -125,11 +125,13 @@ export const WAERMEPUMPE: VorOrtTeil = {
       innen: true,
       wenn: { feld: 'waermeabgabe', ist: ['radiatoren', 'beides'] },
     },
+    { schluessel: 'boiler', text: t('Warmwasserspeicher mit Typenschild', 'Chauffe-eau avec plaque'), innen: true },
     { schluessel: 'einbringweg', text: t('Engste Stelle Einbringweg', 'Passage le plus étroit'), innen: true },
     {
       schluessel: 'aussen_wp',
       text: t('Standort Aussengerät mit Umgebung', 'Emplacement unité extérieure et environs'),
     },
+    FOTO_ZAEHLER,
     FOTO_VERTEILUNG,
   ],
 }
