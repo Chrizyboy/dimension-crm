@@ -6,6 +6,7 @@
 import { leseJson, rufe } from './http.ts'
 import { graphBasis } from './microsoft.ts'
 import { brauche, env } from './umgebung.ts'
+import type { InlineBild } from './kundenmail.ts'
 
 /** Zugangs-Token der App (ohne Person). */
 async function appToken(): Promise<string> {
@@ -31,11 +32,13 @@ async function appToken(): Promise<string> {
 
 /**
  * Sendet eine HTML-Mail aus dem Postfach `absender`. Nie automatisch wiederholt (sonst womöglich zwei Codes).
+ * `inline` sind Bilder, die das HTML über `cid:` zeigt.
  * Gibt zurück, ob Microsoft die Mail angenommen hat.
  */
 export async function sendeAlsApp(
   absender: string,
   mail: { an: string; betreff: string; html: string },
+  inline: InlineBild[] = [],
 ): Promise<boolean> {
   const res = await rufe(
     `${graphBasis()}/users/${encodeURIComponent(absender)}/sendMail`,
@@ -47,6 +50,19 @@ export async function sendeAlsApp(
           subject: mail.betreff,
           body: { contentType: 'HTML', content: mail.html },
           toRecipients: [{ emailAddress: { address: mail.an } }],
+          // Bilder des Kundenmail-Rahmens (Logo, Foto der zuständigen Person) als Inline-Anhang (cid).
+          ...(inline.length > 0
+            ? {
+                attachments: inline.map((b) => ({
+                  '@odata.type': '#microsoft.graph.fileAttachment',
+                  name: b.name,
+                  contentType: b.contentType,
+                  contentBytes: b.base64,
+                  contentId: b.cid,
+                  isInline: true,
+                })),
+              }
+            : {}),
         },
         saveToSentItems: false,
       }),
