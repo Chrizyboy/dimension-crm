@@ -3815,7 +3815,7 @@
     "portal_anliegen_beantwortet": "Diese Meldung ist schon beantwortet. Eine Antwort lässt sich nicht ändern.",
     "portal_anliegen_unbekannt": "Diese Meldung gibt es nicht (mehr).",
     "portal_anliegen_text": "Bitte eine Antwort mit höchstens 4000 Zeichen schreiben.",
-    "portal_antwort_fehlt": "Diese Aufgabe kommt aus dem Kundenportal. Sie ist erledigt, sobald du dem Kunden antwortest: oben in der Aufgabe bei «Nachricht aus dem Kundenportal».",
+    "portal_antwort_fehlt": "Diese Aufgabe kommt aus dem Kundenportal. Sie ist erledigt, sobald du dem Kunden antwortest: oben in der Aufgabe bei «Nachricht aus dem Kundenportal» oder in der Kundenakte unter «Fragen und Meldungen aus dem Portal». Ein Termin vor Ort beantwortet eine Terminanfrage von selbst.",
     "portal_url_fehlt": "Die Adresse des Kundenportals fehlt in den Einstellungen.",
     "portal_zugang_unbekannt": "Diesen Zugang gibt es nicht (mehr).",
     "team_taetigkeit_unbekannt": "Diese Tätigkeit gibt es nicht (mehr).",

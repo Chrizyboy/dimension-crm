@@ -1,4 +1,5 @@
 import { ArrowUpRight, Trash2 } from 'lucide-react'
+import { useQuery } from '@tanstack/react-query'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { WarumKnopf } from '@/components/shared/automatik/WarumKnopf'
@@ -16,7 +17,7 @@ import { istAppZiel, zielVon } from '@/lib/ziel'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { useAufgabe, useNeuLaden } from '../hooks/useAufgaben'
-import { aendere, loesche } from '../services/aufgaben'
+import { aendere, ladeKundeZurAufgabe, loesche } from '../services/aufgaben'
 import type { AufgabeAenderung, Person, Wiederholung } from '../types'
 import { AkteAktionen } from './AkteAktionen'
 import { AUFGABEN_ZUSAETZE } from '../lib/zusaetze'
@@ -82,9 +83,7 @@ export function AufgabeAkte({
         ) : (
           <div className="flex flex-col gap-3">
             <AkteAktionen aufgabe={a} personen={personen} onFertig={neuLaden} />
-            {a.herkunft === 'portal' && a.bezug_tabelle === 'kontakte' && a.bezug_id && (
-              <PortalAntwort kontaktId={a.bezug_id} aufgabeId={a.id} onFertig={neuLaden} />
-            )}
+            {a.herkunft === 'portal' && <PortalAntwortZu aufgabe={a} onFertig={neuLaden} />}
             <Input
               aria-label={t('aufgaben.feld.titel')}
               className="h-9 text-base font-semibold"
@@ -204,4 +203,21 @@ export function AufgabeAkte({
       </DialogInhalt>
     </Dialog>
   )
+}
+
+/** Antwortfeld einer Aufgabe aus dem Kundenportal, auch wenn sie am Lead hängt (Terminanfrage zur Richtofferte). */
+function PortalAntwortZu({
+  aufgabe,
+  onFertig,
+}: {
+  aufgabe: { id: string; bezug_tabelle: string | null; bezug_id: string | null }
+  onFertig: () => void
+}) {
+  const kunde = useQuery({
+    queryKey: ['aufgaben', 'kunde', aufgabe.bezug_tabelle, aufgabe.bezug_id],
+    queryFn: () => ladeKundeZurAufgabe(aufgabe.bezug_tabelle, aufgabe.bezug_id),
+    staleTime: 60_000,
+  })
+  if (!kunde.data) return null
+  return <PortalAntwort kontaktId={kunde.data} aufgabeId={aufgabe.id} onFertig={onFertig} />
 }

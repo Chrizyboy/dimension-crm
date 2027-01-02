@@ -3815,7 +3815,7 @@
     "portal_anliegen_beantwortet": "Cette demande a déjà une réponse. Une réponse ne peut plus être modifiée.",
     "portal_anliegen_unbekannt": "Cette demande n’existe pas (ou plus).",
     "portal_anliegen_text": "Veuillez écrire une réponse de 4000 caractères au maximum.",
-    "portal_antwort_fehlt": "Cette tâche vient du portail client. Elle est terminée dès que tu réponds au client : en haut de la tâche, sous « Message du portail client ».",
+    "portal_antwort_fehlt": "Cette tâche vient du portail client. Elle est terminée dès que tu réponds au client : en haut de la tâche, sous « Message du portail client », ou dans le dossier client sous « Questions et demandes du portail ». Un rendez-vous sur place répond de lui-même à une demande de rendez-vous.",
     "portal_url_fehlt": "L’adresse du portail client manque dans les réglages.",
     "portal_zugang_unbekannt": "Cet accès n’existe pas (plus).",
     "team_taetigkeit_unbekannt": "Cette activité n’existe pas (plus).",
