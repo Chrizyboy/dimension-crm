@@ -8,6 +8,7 @@ import { useVersaende, useWerbekampagnen } from '../hooks/useKampagnen'
 import { useNewsletter, usePosts, useVorlagen } from '../hooks/useMarketing'
 import { kalenderEintraege, monatPlus, monatsRaster, type KalenderEintrag } from '../lib/kalender'
 import type { Ansicht } from '../types'
+import { heuteIso } from '@/lib/format'
 
 const FARBE: Record<KalenderEintrag['art'], string> = {
   post: 'bg-info-soft text-info',
@@ -35,7 +36,7 @@ export function Kalender({ onAnsicht }: { onAnsicht: (a: Ansicht) => void }) {
     monat,
   })
   const raster = monatsRaster(monat)
-  const heute = new Date().toISOString().slice(0, 10)
+  const heute = heuteIso()
   const titel = new Date(`${monat}-15T12:00:00Z`).toLocaleDateString(i18n.language === 'fr' ? 'fr-CH' : 'de-CH', {
     month: 'long',
     year: 'numeric',

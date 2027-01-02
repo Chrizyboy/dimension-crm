@@ -4,7 +4,7 @@
 // gekürzt und geprüft. Ohne Importe ausser Typen, damit Deno und die Tests (Vitest) dieselbe Datei nutzen.
 
 import type { WebLead, WebPruefung } from './webanfrage.ts'
-import { adresseTeilen, nameTeilen } from './webanfrage.ts'
+import { adresseTeilen, nameTeilen, tagInZuerich } from './webanfrage.ts'
 import { rechnerWerte } from './halora_rechner.ts'
 
 const text = (v: unknown, max: number): string | undefined => {
@@ -177,8 +177,7 @@ export function haloraAnfrage(k: Record<string, unknown>): WebPruefung {
     quelle: 'webseite',
     quelle_text: `Website Halora (${formular})`,
     art: 'neu',
-    eingang_am:
-      eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
+    eingang_am: tagInZuerich(eingang),
     // Halora führt alles auf Deutsch (Chris 1.1.2027: «es gibt kein französisch mehr»).
     sprache: 'de',
     kontakt: {

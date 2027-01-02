@@ -6,11 +6,15 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.78
+## 1.3.79
 
 - Halora: Einen vom Kunden **unterschriebenen Werkvertrag** ändern nur noch Andreas Meyer und Chris Rosenberg (Preis, Zahlungsbedingung, Datum der Unterschrift). Das Fenster «Auftrag ändern» sagt es oben; alle anderen speichern weiterhin alles Übrige.
 - Kundenportal (Halora, noch aus), Korrekturen aus der Nachprüfung: Vor der Unterschrift stehen Gegenstand und Raten da, die Leistung der Anlage stimmt («10 kWp»), ein alter Beratungstermin verschwindet nach dem Auftrag, «Störung melden» gibt es erst, wenn gebaut wird, und ein Richtpreis steht genau wie im PDF.
 - Am Handy: Die Bestätigung bei «Weitere Person einladen» steht im Bild, und bei einem abgelehnten Foto nennt die Meldung die Datei.
+
+## 1.3.78
+
+- Kurz nach Mitternacht zeigt Halora Work jetzt das richtige Datum. Bisher rechnete die Datenbank in Weltzeit, darum stand bis 01:00 Uhr (im Sommer bis 02:00 Uhr) noch das Datum von gestern, zum Beispiel bei «Erstellt am», Fälligkeiten und Fristen.
 
 ## 1.3.77
 

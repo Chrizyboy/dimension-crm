@@ -1,5 +1,6 @@
 import { supabase } from '@/services/supabase'
 import type { Subauftrag, Subunternehmer } from '../types'
+import { heuteIso } from '@/lib/format'
 
 /** Subunternehmer und ihre Aufträge je Projekt (ERP-Erweiterung, Entscheid 0009). */
 function db() {
@@ -50,8 +51,7 @@ export async function subauftragSpeichern(
   a: Omit<Subauftrag, 'id' | 'subunternehmer' | 'projekt' | 'angefragt_am'> & { id?: string },
 ): Promise<void> {
   const { id, bestaetigt_am, ...felder } = a
-  const mehr =
-    felder.status === 'bestaetigt' ? { bestaetigt_am: bestaetigt_am ?? new Date().toISOString().slice(0, 10) } : {}
+  const mehr = felder.status === 'bestaetigt' ? { bestaetigt_am: bestaetigt_am ?? heuteIso() } : {}
   const { error } = id
     ? await db()
         .from('subunternehmer_auftraege')
@@ -65,10 +65,7 @@ export async function subauftragSpeichern(
 
 /** Anfrage ist im Ausgangskorb: Datum merken. */
 export async function subauftragAngefragt(id: string): Promise<void> {
-  const { error } = await db()
-    .from('subunternehmer_auftraege')
-    .update({ angefragt_am: new Date().toISOString().slice(0, 10) })
-    .eq('id', id)
+  const { error } = await db().from('subunternehmer_auftraege').update({ angefragt_am: heuteIso() }).eq('id', id)
   if (error) throw error
 }
 
