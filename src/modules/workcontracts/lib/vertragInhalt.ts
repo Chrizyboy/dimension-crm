@@ -1,5 +1,5 @@
 import { gewerke, gewerkeText } from './gewerke'
-import { formatChf, formatDatum } from '@/lib/format'
+import { batterieMitEinheit, formatChf, formatDatum } from '@/lib/format'
 import type { OffertPosition, Werkvertrag, WerkvertragEinstellung } from '../types'
 import { aufteilen, positionText } from './positionen'
 import { zielText } from './ziele'
@@ -123,7 +123,7 @@ export function vorschlagMaterial(
         ? `${fr ? 'modules photovoltaïques' : 'Solarmodule'} ${fr ? 'pour' : 'für'} ${w.kwp} kWp`
         : null,
     w.wechselrichter ? `${fr ? 'onduleur' : 'Wechselrichter'} ${w.wechselrichter}` : null,
-    w.batterie ? `${fr ? 'batterie' : 'Batterie'} ${w.batterie}` : null,
+    w.batterie ? `${fr ? 'batterie' : 'Batterie'} ${batterieMitEinheit(w.batterie)}` : null,
   ]
     .filter(Boolean)
     .join(', ')

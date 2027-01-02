@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
-import { formatChf, parseChf } from '@/lib/format'
+import { batterieMitEinheit, formatChf, parseChf } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { fachFehlerSchluessel } from '@/services/fachfehler'
 import { useOffertAenderung } from '../hooks/useOfferten'
@@ -65,7 +65,7 @@ export default function VariantenDialog({ o, onSchliessen }: { o: Offerte; onSch
           titel: z.titel.trim() || null,
           betragRappen: parseChf(z.betrag),
           kwp: z.kwp.trim() ? Number(z.kwp.replace(',', '.')) : null,
-          batterie: z.batterie.trim() || null,
+          batterie: batterieMitEinheit(z.batterie),
           text: null,
         })),
     }),

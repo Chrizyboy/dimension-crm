@@ -77,3 +77,13 @@ export function formatRelativ(iso: string, sprache: 'de' | 'fr', jetzt: Date = n
 export function unterzeile(...teile: (string | null | undefined | false)[]): string {
   return teile.filter(Boolean).join(' · ')
 }
+
+/**
+ * Batterie-Angabe mit Einheit: eine blosse Zahl («10», «9,5») bekommt «kWh», Text bleibt wie er ist
+ * (Prüfrunde 6, N7: «Batterie 10» stand ohne Einheit bis im Vertrag).
+ */
+export function batterieMitEinheit(text: string | null | undefined): string | null {
+  const t = (text ?? '').trim()
+  if (!t) return null
+  return /^\d+([.,]\d+)?$/.test(t) ? `${t.replace(',', '.')} kWh` : t
+}
