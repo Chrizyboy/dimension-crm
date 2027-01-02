@@ -58,3 +58,43 @@ describe('Optionen der gewählten Variante (Prüfrunde 5, S2)', () => {
     expect(optionenVorschlag({ batterie: null, titel: 'Solar' }, p)).toEqual([])
   })
 })
+
+describe('Wärmespeicher sind keine Batterie (Prüfrunde 6, N2)', () => {
+  const wp: Werkvertrag = {
+    ...BEISPIEL,
+    sprache: 'de',
+    kwp: null,
+    anzahlModule: null,
+    batterie: null,
+    titel: 'Wärmepumpe Luft/Wasser 11 kW',
+    angaben: {},
+  }
+
+  it('reine Wärmepumpe mit Puffer- und Warmwasserspeicher: nur Wärmepumpe', () => {
+    const p = [pos('Wärmepumpe Luft/Wasser 11 kW'), pos('Pufferspeicher 300 l'), pos('Warmwasserspeicher 300 l')]
+    expect(gewerke(wp, p)).toEqual(['waermepumpe'])
+    const v = vertragInhalt(wp, EINSTELLUNG, p)
+    expect(v.gegenstand).not.toContain('Batterie')
+    expect(v.einleitung.map((t) => t.text).join('')).not.toContain('Batterie')
+  })
+
+  it('PV mit Kombispeicher 500 l: keine Batterie; echte Batterie 9 kWh zählt', () => {
+    const pvwp = { ...wp, kwp: 11.7, anzahlModule: 26, titel: 'PV und Wärmepumpe' }
+    expect(gewerke(pvwp, [pos('Kombispeicher 500 l')])).toEqual(['pv', 'waermepumpe'])
+    expect(gewerke({ ...pvwp, titel: 'PV' }, [pos('Sigenergy SigenStor 9 kWh')])).toEqual(['pv', 'speicher'])
+  })
+
+  it('von Hand ergänzter Gegenstand steht auch in Ziffer 1', () => {
+    const v = vertragInhalt(
+      {
+        ...wp,
+        kwp: 10.8,
+        anzahlModule: 24,
+        titel: 'PV 10.8 kWp',
+        angaben: { gegenstand: 'Photovoltaik und Wärmepumpe' },
+      },
+      EINSTELLUNG,
+    )
+    expect(v.einleitung.map((t) => t.text).join('')).toContain('Wärmepumpe')
+  })
+})

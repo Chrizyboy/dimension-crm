@@ -74,8 +74,9 @@ function adresse(w: Werkvertrag): string {
  * Passt die Vorlage (Photovoltaik oder Batteriespeicher) zum Auftrag? Für eine Wärmepumpe oder ein Klimagerät gibt
  * es noch keinen eigenen Vertragstext; dann würde der Vertrag eine Photovoltaikanlage versprechen.
  */
-export function vorlagePasst(w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batterie'>): boolean {
-  return (w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0 || !!w.batterie
+export function vorlagePasst(w: Pick<Werkvertrag, 'kwp' | 'anzahlModule' | 'batterie' | 'titel'>): boolean {
+  // Prüfrunde 6 (N2): Mit erkannten Gewerken (z. B. Wärmepumpe) nennt der Vertrag genau diese, die Warnung entfällt.
+  return gewerke(w).length > 0
 }
 
 /**
@@ -154,9 +155,11 @@ export function vertragInhalt(
   const nurBatterie = !pv && !!w.batterie
   const { bestellt, offen } = aufteilen(positionen, a.gewaehlt)
   // Mehr als Photovoltaik und Speicher (Wärmepumpe, Klima, Ladestation, Dach): alle Gewerke nennen (Prüfrunde 5, B1).
-  const liste = gewerke(w, bestellt)
+  // Ziffer 1 und Gegenstand aus derselben Quelle: ein von Hand ergänzter Gegenstand zählt mit (Prüfrunde 6, N2).
+  const eigenerGegenstand = a.gegenstand?.trim()
+  const liste = gewerke(w, eigenerGegenstand ? [...bestellt, { bezeichnung: eigenerGegenstand }] : bestellt)
   const mehrere = liste.some((g) => g !== 'pv' && g !== 'speicher')
-  const gegenstand = a.gegenstand?.trim() || vorschlagGegenstand(w, bestellt)
+  const gegenstand = eigenerGegenstand || vorschlagGegenstand(w, bestellt)
   const offerte = w.angebotAm ? formatDatum(w.angebotAm) : null
   const B = (fett: string, rest = ''): Teil[] => [{ text: fett, fett: true }, ...(rest ? [{ text: rest }] : [])]
   const gemaessOfferte = `${T(' gemäss Offerte', ' selon l’offre')}${w.offerteNummer ? ` ${w.offerteNummer}` : ''}${offerte ? T(` vom ${offerte}`, ` du ${offerte}`) : ''}`

@@ -10,6 +10,15 @@ const MUSTER: Record<Exclude<Gewerk, 'pv' | 'speicher'>, RegExp> = {
   dach: /dachsanierung|dach (neu|eindeck)|d[äa]mmung|toiture|couverture/i,
 }
 
+// Prüfrunde 6 (N2): Puffer-, Warmwasser- und Kombispeicher einer Wärmepumpe sind keine Batterie.
+const BATTERIE = /batterie|akku|stromspeicher|energiespeicher|stockage|sigenstor|luna2000|\d\s*kWh\b/i
+const WAERMESPEICHER = /puffer|warmwasser|brauchwasser|kombi|boiler|w[äa]rmespeicher|hygiene|tampon|eau chaude|ballon/i
+
+/** Steht im Text ein Batteriespeicher (und nicht ein Wärmespeicher)? */
+export function istBatterie(text: string): boolean {
+  return BATTERIE.test(text) && !WAERMESPEICHER.test(text)
+}
+
 const NAMEN: Record<Gewerk, { de: string; fr: string }> = {
   pv: { de: 'Photovoltaikanlage', fr: 'installation photovoltaïque' },
   speicher: { de: 'Batteriespeicher', fr: 'batterie de stockage' },
@@ -31,7 +40,7 @@ export function gewerke(
   const treffer = (m: RegExp) => texte.some((t) => m.test(t))
   const liste: Gewerk[] = []
   if ((w.kwp ?? 0) > 0 || (w.anzahlModule ?? 0) > 0) liste.push('pv')
-  if (w.batterie || treffer(/batterie|speicher|stockage/i)) liste.push('speicher')
+  if (w.batterie || texte.some(istBatterie)) liste.push('speicher')
   for (const g of Object.keys(MUSTER) as (keyof typeof MUSTER)[]) if (treffer(MUSTER[g])) liste.push(g)
   return liste
 }
@@ -60,7 +69,7 @@ export function optionenVorschlag(
     .filter((p) => p.optional)
     .filter(
       (p) =>
-        (!!o.batterie && /batterie|speicher|stockage/i.test(p.bezeichnung)) ||
+        (!!o.batterie && istBatterie(p.bezeichnung)) ||
         (MUSTER.ladestation.test(text) && MUSTER.ladestation.test(p.bezeichnung)) ||
         (MUSTER.waermepumpe.test(text) && MUSTER.waermepumpe.test(p.bezeichnung)),
     )
