@@ -7,7 +7,7 @@ insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000095a1
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
   ('00000000-0000-0000-0000-0000000095b1', 'sta_a', 'Stefan Start', '00000000-0000-0000-0000-0000000095a1', 'admin', '{admin}', '{dimension,halora}', 'halora'),
   ('00000000-0000-0000-0000-0000000095b2', 'sta_v', 'Vreni Verkauf', null, 'verkauf', '{}', '{halora}', 'halora'),
-  ('00000000-0000-0000-0000-0000000095b3', 'sta_p', 'Paul Projekt', null, 'verkauf', '{}', '{halora}', 'halora');
+  ('00000000-0000-0000-0000-0000000095b3', 'sta_p', 'Paul Projekt', null, 'projektleitung', '{}', '{halora}', 'halora');
 insert into public.kontakte (id, vorname, nachname, email, betreuer_id, mandant) values
   ('00000000-0000-0000-0000-0000000095c1', 'Sina', 'Start', 'sina@portal-start.test', '00000000-0000-0000-0000-0000000095b2', 'halora');
 insert into public.objekte (id, kontakt_id, strasse, plz, ort, mandant) values

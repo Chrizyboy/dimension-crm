@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -154,6 +154,7 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
+- 02.01.2027: Die Aufgabe «… prüfen und stellen» erledigt sich von selbst, sobald die Rechnung gestellt ist und kein weiterer Entwurf des Projekts offen ist.
 - 01.01.2027: Wer Halora-Rechnungen freigibt, steht jetzt mit Namen da (auch bei Lieferantenrechnungen, Zweitvisum und Mahnlauf). Wer nicht freigeben darf, drückt im Dialog **Zur Freigabe geben**; die Freigebenden bekommen eine Glocke. Eine gestellte Halora-Rechnung stornieren nur die Freigebenden. Ist niemand eingetragen, geben die Personen der Geschäftsleitung frei. Zahlungserinnerung, Mahnung und Rechnungs-Mail beginnen mit dem Namen des Kunden und enden mit Ihrem Namen und der Firma; eine Mail mit einem leeren Platzhalter lässt sich nicht mehr freigeben.
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Eine Rechnung steht im Portal erst, wenn sie **versendet** ist (an AbaNinja übergeben oder per Mail aus dem Ausgangskorb gesendet). Nur **Stellen** genügt nicht: Bis dahin heisst die Rate beim Kunden «Wird später verrechnet».
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde sieht unter **Zahlungen und Rechnungen** seinen Zahlungsplan (jede Rate mit «folgt», «offen, zahlbar bis» oder «bezahlt am») und seine übrigen Rechnungen. **Rechnung öffnen** gibt es dort, wenn das PDF hier abgelegt ist (nach **Per Mail** oder bei der Anzahlungsrechnung zum Werkvertrag). Das Portal mahnt nicht, Mahnungen laufen weiter über den Mahnlauf.

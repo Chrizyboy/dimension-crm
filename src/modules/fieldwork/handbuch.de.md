@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: montage, projektleitung, buchhaltung
 ---
 
@@ -104,6 +104,7 @@ Im Reiter **Zeiten** nachtragen oder dem Büro melden; die Buchhaltung korrigier
 
 ## Neu {#neu}
 
+- 02.01.2027: Im Rapport stehen unter **Team und Zeit** die Namen, nie mehr Kennungen. Im Service-Rapport steht, dass das Büro kostenpflichtige Einsätze in Rechnung stellt.
 - 01.01.2027: In der einfachen Ansicht steht auf der Startseite die Karte **Baustelle & Rapporte** mit dem Knopf **Zur Baustelle**: Rapport, Fotos, Problem melden und Inbetriebnahme.
 - 01.01.2027: Kundenportal (Halora, noch aus): Im abgeschlossenen **IBN-Rapport** steht neu der Abschnitt **Kundenportal**. Mit **Fürs Kundenportal freigeben** sieht der Kunde das Inbetriebnahme-Protokoll unter «Unterlagen» und bei seiner Anlage. Es ist dasselbe PDF wie beim Senden per Mail, in der Sprache des Kunden. **Aus dem Portal zurückziehen** nimmt es wieder heraus. Wird der Rapport wieder geöffnet, verschwindet es von selbst und muss danach neu freigegeben werden.
 - 01.01.2027: Beim Foto nimmt der Rapport nur Bilder an und meldet «Foto gespeichert». **Zeit erfassen** prüft wie die Zeiterfassung: Pause kürzer als die Zeit, höchstens 14 Stunden, nicht in der Zukunft.

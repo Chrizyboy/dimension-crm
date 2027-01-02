@@ -12,7 +12,7 @@ insert into auth.users (id, email) values
   ('00000000-0000-0000-0000-0000000097a2', 'anliegen-projekt@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte, mandate, mandant_aktiv) values
   ('00000000-0000-0000-0000-0000000097b1', 'anl_a', 'Anton Anliegen', '00000000-0000-0000-0000-0000000097a1', 'admin', '{admin}', '{dimension,halora}', 'halora'),
-  ('00000000-0000-0000-0000-0000000097b2', 'anl_p', 'Paula Projekt', '00000000-0000-0000-0000-0000000097a2', 'verkauf', '{}', '{dimension,halora}', 'halora');
+  ('00000000-0000-0000-0000-0000000097b2', 'anl_p', 'Paula Projekt', '00000000-0000-0000-0000-0000000097a2', 'projektleitung', '{}', '{dimension,halora}', 'halora');
 insert into public.kontakte (id, vorname, nachname, email, telefon, mandant) values
   ('00000000-0000-0000-0000-0000000097c1', 'Peter', 'Probe', 'peter@portal-anliegen.test', '+41 79 555 01 23', 'halora'),
   ('00000000-0000-0000-0000-0000000097c2', 'Sandra', 'Probe', 'sandra@portal-anliegen.test', null, 'halora'),
