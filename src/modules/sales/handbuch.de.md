@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, geschaeftsleitung
 ---
 
@@ -126,6 +126,7 @@ Person, Quelle, Region und Spalten merkt sich Halora Work für dich von selbst. 
 
 ## Neu {#neu}
 
+- 02.01.2027: **Kontakt erfassen** mit **Termin vereinbart** beantwortet eine offene Terminanfrage aus dem Kundenportal selbst: Die Kundin sieht im Portal «Gerne bestätigen wir Ihnen den Termin bei Ihnen vor Ort» mit Tag, Datum und Uhrzeit und bekommt die übliche Hinweis-Mail. Die Aufgabe zur Terminanfrage ist erledigt.
 - 01.01.2027: Vor Ort: Oben zeigt **Fotos: 3 von 15** alle Pflichtfotos mit Stand je Bereich. Neue Fotos: Elektroverteilung auch bei Klima, Dachstuhl von innen (Solar), Warmwasserspeicher und Zähler mit Rundsteuerempfänger (Wärmepumpe).
 - 01.01.2027: Vor Ort: **Foto** bietet Kamera, Fotomediathek und Dateien an (Rechnung auch als PDF). Bricht man die Kamera ab, dreht der Knopf nicht mehr weiter.
 - 01.01.2027: Halora nur noch Deutsch: Im Mandat Halora fällt am Lead das Feld **Sprache** weg. Dimension Solaire bleibt unverändert.

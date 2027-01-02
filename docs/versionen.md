@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.78
+
+- Offerten: **Verbindliche Offerte erstellen** räumt die Richtofferte auf (Richtpreis-Varianten, Vorauswahl und Portal-Wahl weg, Titel nach der Leistung). Eine angenommene Offerte ist nur noch zum Ansehen, das automatische Nachfassen endet.
+- Leads: **Termin vereinbart** beantwortet eine Terminanfrage aus dem Kundenportal mit Tag, Datum und Uhrzeit; die Aufgabe am Lead zeigt das Antwortfeld.
+- Richtofferten-PDF ohne Dachdaten ohne «0 m²»; Werkvertrag: Puffer- und Warmwasserspeicher sind keine Batterie, Batterie ohne Einheit bekommt «kWh».
+
 ## 1.3.77
 
 - Kundenportal (Halora, noch aus): Die Mails, die das Portal von selbst schickt, kommen im **Halora-Design** wie alle Kundenmails: Anmeldecode, Bestätigungscode zum Werkvertrag und die Empfangsbelege (Unterschrift, Frage, Störungsmeldung). Mit Logo, zuständiger Person samt Foto und Handynummer und den Firmenangaben.

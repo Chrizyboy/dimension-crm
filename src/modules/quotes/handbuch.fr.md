@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: innendienst, verkauf, geschaeftsleitung
 ---
 
@@ -144,6 +144,7 @@ Dans l’offre, choisir **Calcul**. Il s’ouvre dans le chapitre [Prix](kapitel
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : **Établir l’offre ferme** fait le ménage dans l’offre indicative : les variantes au prix indicatif, la présélection et le choix dans le portail client disparaissent, l’offre indicative quitte le portail jusqu’à la validation de la version ferme, et le titre « Offre indicative » devient p. ex. « Photovoltaik 10.8 kWp mit Batterie ». Une offre acceptée est en lecture seule : **Nouvelle version**, **Envoyer par e-mail**, **PDF Eturnity comme variante** et **Saisir des variantes** disparaissent, la relance automatique s’arrête. Le PDF de l’offre indicative n’écrit plus « 0 m² » sans surface de toit connue et ne cite sonnendach.ch que s’il y avait des données de toit. Une batterie sans unité reçoit « kWh ».
 - 01.01.2027 : Halora uniquement en allemand : les e-mails et SMS aux clients du mandat Halora sont toujours en allemand, même si le client est indiqué en français (offre, relance, offre indicative, facture, rappel, contrat d’entreprise, rapport, automatisations, maintenance, lien de rendez-vous). La langue du client reste enregistrée. Dimension Solaire reste inchangé.
 - 01.01.2027 : **Envoyer par e-mail** a de nouveaux textes : l’offre cite son numéro et propose de la parcourir ensemble. L’offre indicative suit le modèle « Offres indicatives Halora » : remerciement, phrase sur Halora, investissement après subventions et fourchette comme dans le PDF, visite sur place possible dès une date. À l’envoi s’ajoute le cadre Halora avec votre photo et, si le client y a accès, le portail client.
 - 01.01.2027 : Sur une offre indicative, **Établir l’offre ferme** mène à l’offre ferme : déposer le PDF Eturnity, vérifier le montant, la même offre devient ferme et peut ensuite être acceptée. Pour une demande de prix indicatif, **Créer l'offre indicative** est en haut ; **Traiter** ne crée plus d’offre ordinaire. L’offre indicative reprend surface de toit et consommation de la visite. **Variantes** et **Nouvelle version** signalent un montant invalide ou un PDF non reconnu.

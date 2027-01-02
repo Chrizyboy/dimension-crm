@@ -137,7 +137,7 @@ export async function ladeKundeZurAufgabe(bezugTabelle: string | null, bezugId: 
   if (!bezugId) return null
   if (bezugTabelle === 'kontakte') return bezugId
   if (bezugTabelle !== 'verkaufschancen') return null
-  const { data, error } = await supabase.from('verkaufschancen').select('kontakt_id').eq('id', bezugId).maybeSingle()
+  const { data, error } = await db().from('verkaufschancen').select('kontakt_id').eq('id', bezugId).maybeSingle()
   if (error) throw error
   return data?.kontakt_id ?? null
 }

@@ -23854,6 +23854,7 @@ export type Database = {
       portal_anmelden: { Args: { p_code: string; p_email: string; p_mandant: string }; Returns: Json }
       portal_beleg: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_code_anfordern: { Args: { p_email: string; p_mandant: string }; Returns: Json }
+      portal_code_rahmen: { Args: { p_email: string; p_mandant: string }; Returns: Json }
       portal_dokument: { Args: { p_fassung: string; p_token: string }; Returns: Json }
       portal_einladen: { Args: { p_kontakt: string; p_objekt?: string; p_rolle?: string }; Returns: Json }
       portal_entsperren: { Args: { p_zugang: string }; Returns: undefined }
@@ -23874,6 +23875,7 @@ export type Database = {
       portal_fassung_zeichner: { Args: { p_art: string; p_bezug: string }; Returns: Json }
       portal_fassung_zurueckziehen: { Args: { p_grund: string; p_id: string }; Returns: undefined }
       portal_kontakt: { Args: { p_mandant: string; p_sprache: string }; Returns: Json }
+      portal_mail_rahmen: { Args: { p_token: string }; Returns: Json }
       portal_offerte_wunsch: {
         Args: { p_auswahl: string[]; p_bemerkung?: string; p_fassung: string; p_id: string; p_token: string }
         Returns: Json
