@@ -116,7 +116,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
-- 02.01.2027: Puffer-, Warmwasser- und Kombispeicher zählen nicht mehr als Batterie: Ein Wärmepumpen-Vertrag bekommt dadurch kein Gewerk «Speicher». Ziffer 1 nennt dieselben Gewerke wie der **Gegenstand**, auch wenn du ihn von Hand schreibst. Eine Batterie ohne Einheit steht mit «kWh» in der Materialzeile.
+- 02.01.2027: Puffer-, Warmwasser- und Kombispeicher zählen nicht mehr als Batterie: Ein Wärmepumpen-Vertrag bekommt dadurch kein Gewerk «Speicher». Ziffer 1 nennt dieselben Gewerke wie der **Gegenstand**, auch wenn du ihn von Hand schreibst. Eine Batterie ohne Einheit steht mit «kWh» in der Materialzeile. Der Stand oben im Vertrag hakt «Werkvertrag versendet» nur noch ab, wenn er wirklich gesendet wurde, und beginnt mit «Offerte angenommen». Montage und Inbetriebnahme folgen dem Bau-Stand des Projekts.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der **Bestätigungscode** per E-Mail und der **Empfangsbeleg** nach der Unterschrift kommen im Halora-Design wie alle Kundenmails, mit Logo, zuständiger Person und Firmenangaben. Der Text bleibt gleich, ein Link steht weiterhin nicht darin.
 - 01.01.2027: Halora-AGB wie auf halora.ch: Ziffer 8.2 beginnt mit «Hält die Unmöglichkeit der Lieferung …», in 15.3 entfernt die Halora Energie AG das Werk (statt «der Unternehmer»), 20.1 heisst «Streitbeilegung». Dimension Solaire bleibt unverändert.
 - 01.01.2027: Halora nur noch Deutsch: Ein Auftrag im Mandat Halora entsteht immer deutsch, das Feld **Vertragssprache** fällt dort weg. Neue Offerten, Werkverträge und Rechnungen von Halora sind deutsch, auch wenn am Kunden Französisch steht. Dimension Solaire bleibt unverändert.

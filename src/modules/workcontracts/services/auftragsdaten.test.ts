@@ -35,4 +35,11 @@ describe('Stand des Auftrags', () => {
     expect(s.map((x) => x.schluessel)).not.toContain('unterschrieben')
     expect(s.at(-1)).toEqual({ schluessel: 'schluss', erledigt: true, datum: '2026-12-20' })
   })
+
+  it('unterschrieben ohne Versand: kein falsch abgehaktes «versendet» (Prüfrunde 6, Abwicklung N4)', () => {
+    const w = { ...BEISPIEL, versendetAm: null, status: 'unterschrieben', unterschriebenAm: '2026-12-20' }
+    const s = standAus(w, { montage: OFFEN, ibn: OFFEN, schluss: OFFEN })
+    expect(s.map((x) => x.schluessel)).not.toContain('versendet')
+    expect(s.find((x) => x.schluessel === 'unterschrieben')?.erledigt).toBe(true)
+  })
 })
