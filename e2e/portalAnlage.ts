@@ -21,7 +21,7 @@ export function anlageTests() {
         await expect(page.getByRole('heading', { name: 'Ihre Anlage', level: 1 })).toBeVisible()
         await expect(bereiche.getByRole('link', { name: 'Anlage' })).toHaveAttribute('aria-current', 'page')
 
-        await expect(page.getByRole('heading', { name: 'Anlage mit 13.2 kWp' })).toBeVisible()
+        await expect(page.getByRole('heading', { name: 'Anlage mit 10 kWp', exact: true })).toBeVisible()
         await expect(page.getByText('In Betrieb seit 24.03.2027')).toBeVisible()
         await expect(page.getByText('Garantie auf die Anlage bis 24.03.2032')).toBeVisible()
 
@@ -67,7 +67,7 @@ export function anlageTests() {
       await page.goto('/#anlage')
       await page.reload()
       await expect(page.getByRole('heading', { name: 'Votre installation', level: 1 })).toBeVisible()
-      await expect(page.getByRole('heading', { name: 'Installation de 13.2 kWc' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Installation de 10 kWc', exact: true })).toBeVisible()
       await expect(page.getByText('Onduleur')).toBeVisible()
       await expect(page.getByText('Rendez-vous fixé')).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])

@@ -17,9 +17,22 @@ export function pruefrunde3Tests() {
       await anmelden(page)
       await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
       const ueberblick = page.locator('.ueberblick')
-      await expect(ueberblick).toContainText('Werklohn inkl. MWST')
+      await expect(ueberblick).toContainText('Preis inkl. MWST (Werklohn)')
       await expect(ueberblick).toContainText("CHF 38'450.00")
       await expect(ueberblick).not.toContainText('Zahlungsplan')
+    })
+
+    test('Gegenstand und Raten stehen vor der Unterschrift da, auch ohne Projekt (Nachprüfung 2.1.2027)', async ({
+      page,
+    }) => {
+      await fetch(`${ATTRAPPE}/vertrag-raten`)
+      await anmelden(page)
+      await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
+      const ueberblick = page.locator('.ueberblick')
+      await expect(ueberblick).toContainText('Was wir für Sie bauen')
+      await expect(ueberblick).toContainText('Solaranlage 12.4 kWp mit Batteriespeicher 10 kWh')
+      await expect(ueberblick).toContainText("CHF 19'225.00 · Anzahlung 50 % bei Vertragsunterzeichnung")
+      await expect(ueberblick).toContainText("CHF 7'690.00 · Schlusszahlung 20 % nach Inbetriebnahme")
     })
 
     test('Unterschreiben am Handy: was man unterschreibt und wohin der Code geht, steht vorher da; die Meldung zum falschen Code steht beim Feld; Neuladen verliert nichts', async ({
@@ -31,7 +44,7 @@ export function pruefrunde3Tests() {
       await page.getByRole('link', { name: 'Werkvertrag ansehen und unterschreiben' }).click()
       // Werklohn und Raten aus dem Zahlungsplan, bevor jemand das PDF öffnet.
       const ueberblick = page.locator('.ueberblick')
-      await expect(ueberblick).toContainText('Werklohn inkl. MWST')
+      await expect(ueberblick).toContainText('Preis inkl. MWST (Werklohn)')
       await expect(ueberblick).toContainText("CHF 38'450.00")
       await expect(ueberblick).toContainText("CHF 15'380.00 · 40 % bei Vertragsunterzeichnung")
       await expect(page.getByText('Den Code schicken wir per SMS an die Nummer … 67.')).toBeVisible()

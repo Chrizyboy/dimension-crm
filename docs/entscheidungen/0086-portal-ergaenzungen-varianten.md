@@ -44,7 +44,11 @@ Varianten». Das Portal bleibt für Kunden ausgeschaltet.
 - **Offene Punkte nach der Abnahme** im Bereich «Projekt» (`intern.portal_maengel_fuer`): Vorbehalte aus dem
   Abnahme-Rapport, eigene Meldungen und Reklamationen. Von Hand erfasste interne Punkte nie. Wortlaut nur bei
   Abnahme und eigener Meldung. Erledigtes bleibt 30 Tage stehen. Gibt es die Anlage schon, steht ein Punkt mit
-  Service-Fall nur dort.
+  Service-Fall nur dort. **Nachtrag 02.01.2027** (Chris, Karte «Nur mit Häkchen 'für Kunde'»): Einen von Hand
+  erfassten Punkt sieht der Kunde, wenn die erfassende Person das Häkchen «Für Kunde sichtbar» setzt
+  (`projekt_maengel.fuer_kunde`, beim Erfassen über `projekt_mangel_speichern`, später über
+  `projekt_mangel_fuer_kunde`), dann mit ihrem Wortlaut, ohne Ort, Frist und Notiz. Das Häkchen ist die Freigabe;
+  es geht keine Mail hinaus. Ohne Häkchen bleibt alles wie vorher.
 - **Varianten A/B/C** (`offerten.varianten`, `offerten.variante`, gepflegt vom Bereich Offerten): Der Kunde sieht sie
   unter «Unterlagen» mit Preis inkl. MWST und PDF. Bei einer Offerte wählt er eine (`portal_variante_waehlen`):
   gleiche Wirkung wie die Wahl im CRM, Verlauf und Glocke. Fest ist die Variante, sobald ein Wunsch offen, ein

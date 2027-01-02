@@ -1,14 +1,17 @@
-import { Check, Plus, RotateCcw } from 'lucide-react'
+import { Check, Eye, EyeOff, Plus, RotateCcw } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Filterchips } from '@/components/shared/Filterchips'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/schalter'
+import { usePortalAktiv } from '@/hooks/usePortalAktiv'
 import { formatDatum } from '@/lib/format'
+import { zweisprachig } from '@/services/fachfehler'
 import { useAktion } from '../hooks/useAktion'
 import { heuteIso } from '../lib/leitstand'
-import { mangelErledigen, mangelSpeichern } from '../services/leitstand'
+import { mangelErledigen, mangelFuerKunde, mangelSpeichern } from '../services/leitstand'
 import type { Mangel } from '../types'
 import { Box } from './AkteBox'
 
@@ -17,6 +20,8 @@ const ARTEN = ['mangel', 'restarbeit'] as const
 /**
  * Mängel und Restarbeiten des Projekts: offene oben, mit Frist; Haken erledigt, erledigte bleiben sichtbar und lassen
  * sich wieder öffnen. Solange etwas offen ist, lässt sich der Schritt «Übergabe» nicht abschliessen (Datenbank).
+ * Ist das Kundenportal an, entscheidet das Häkchen «Für Kunde sichtbar», ob der Kunde einen von Hand erfassten
+ * Punkt dort sieht (Chris, 2.1.2027); ohne Häkchen bleibt er intern.
  */
 export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel: Mangel[] }) {
   const { t } = useTranslation()
@@ -25,6 +30,8 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
   const [text, setText] = useState('')
   const [frist, setFrist] = useState('')
   const [alle, setAlle] = useState(false)
+  const [fuerKunde, setFuerKunde] = useState(false)
+  const portalAn = usePortalAktiv()
   const heute = heuteIso()
   const offen = maengel.filter((m) => m.status === 'offen')
   const erledigt = maengel.filter((m) => m.status === 'erledigt')
@@ -39,12 +46,14 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
           ort: null,
           frist: frist || null,
           verantwortlich_id: null,
+          fuer_kunde: portalAn && fuerKunde,
         }),
       { de: 'Erfasst', fr: 'Enregistré' },
     )
     if (ok) {
       setText('')
       setFrist('')
+      setFuerKunde(false)
     }
   }
 
@@ -65,6 +74,8 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
         <ul className="flex flex-col divide-y">
           {zeige.map((m) => {
             const zuSpaet = m.status === 'offen' && m.frist != null && m.frist < heute
+            // Nur von Hand Erfasstes lässt sich schalten: alles andere sieht der Kunde ohnehin.
+            const vonHand = (m.quelle ?? 'hand') === 'hand'
             return (
               <li key={m.id} className="flex items-start gap-2 py-2">
                 <Button
@@ -93,6 +104,7 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
                       m.quelle && m.quelle !== 'hand'
                         ? t(`projekte.maengel.quelle.${m.quelle}`, { nummer: m.herkunft ?? '' })
                         : null,
+                      portalAn && vonHand && m.fuer_kunde ? t('projekte.maengel.kunde.sichtbar') : null,
                       m.ort,
                       m.verantwortlich ?? m.subunternehmer,
                       m.status === 'erledigt' && m.erledigt_am
@@ -108,6 +120,34 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
                   <Badge ton={zuSpaet ? 'kritisch' : 'neutral'}>
                     {t('projekte.maengel.bis', { datum: formatDatum(m.frist) })}
                   </Badge>
+                )}
+                {portalAn && vonHand && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="size-6 shrink-0"
+                    aria-pressed={m.fuer_kunde === true}
+                    aria-label={t(m.fuer_kunde ? 'projekte.maengel.kunde.verbergen' : 'projekte.maengel.kunde.zeigen', {
+                      text: m.text,
+                    })}
+                    title={t(m.fuer_kunde ? 'projekte.maengel.kunde.verbergen' : 'projekte.maengel.kunde.zeigen', {
+                      text: m.text,
+                    })}
+                    onClick={() =>
+                      void aus(
+                        () => mangelFuerKunde(m.id, !m.fuer_kunde),
+                        zweisprachig(
+                          m.fuer_kunde ? 'projekte.maengel.kunde.verborgen' : 'projekte.maengel.kunde.gezeigt',
+                        ),
+                      )
+                    }
+                  >
+                    {m.fuer_kunde ? (
+                      <Eye className="text-primary size-4" aria-hidden="true" />
+                    ) : (
+                      <EyeOff className="text-muted-foreground size-4" aria-hidden="true" />
+                    )}
+                  </Button>
                 )}
               </li>
             )
@@ -162,6 +202,20 @@ export function AkteMaengel({ projektId, maengel }: { projektId: string; maengel
             {t('projekte.maengel.erfassen')}
           </Button>
         </div>
+        {portalAn && (
+          <div className="flex flex-col gap-0.5">
+            <label className="flex items-center gap-2 text-sm">
+              <Checkbox
+                checked={fuerKunde}
+                onCheckedChange={(an) => {
+                  setFuerKunde(an === true)
+                }}
+              />
+              {t('projekte.maengel.kunde.haken')}
+            </label>
+            {fuerKunde && <p className="text-muted-foreground text-xs">{t('projekte.maengel.kunde.hinweis')}</p>}
+          </div>
+        )}
       </div>
     </Box>
   )

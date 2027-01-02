@@ -22,6 +22,7 @@ import {
   useAuftragsOfferte,
   useStandorte,
   useVertragAenderung,
+  useVertragFreigabe,
   useWerkvertragEinstellung,
 } from '../hooks/useWerkvertraege'
 import { vorschlagGegenstand, vorschlagMaterial } from '../lib/vertragInhalt'
@@ -53,6 +54,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
   const einstellung = useWerkvertragEinstellung().data
   // Bearbeiten: Werte des bestehenden Vertrags; neu: Vorschläge aus Offerte und Einstellung.
   const alt = o.vertrag
+  // Der Kunde hat unterschrieben: In einem Mandat mit Zeichnenden ändern Preis und Zahlungsbedingung nur sie
+  // (Chris, 2.1.2027); die Datenbank prüft dasselbe.
+  const freigabe = useVertragFreigabe(alt?.unterschrieben ? (alt.id ?? null) : null)
+  const festHinweis =
+    !alt?.unterschrieben || !freigabe.data?.regel ? null : freigabe.data.darf ? 'zeichner' : 'gesperrt'
   const [standortId, setStandortId] = useState(o.standortId ?? '')
   // Die Sprache folgt dem Standort (Bulle FR, Muri DE), bis man sie selbst wählt.
   const [sprache, setSprache] = useState<'de' | 'fr' | null>(null)
@@ -204,6 +210,11 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           void absenden()
         }}
       >
+        {festHinweis && (
+          <p className="bg-warn-soft text-warn rounded-lg px-3 py-2 text-sm" role="status">
+            {t(`werkvertraege.auftrag.fest.${festHinweis}`, { namen: (freigabe.data?.freigeber ?? []).join(', ') })}
+          </p>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           <Feld id="auftrag-standort" label={t('werkvertraege.auftrag.standort')} pflicht>
             <Auswahl
@@ -322,7 +333,14 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           {t('werkvertraege.auftrag.mitVertrag')}
         </label>
         {fehler && (
-          <p role="alert" className="text-bad text-sm">
+          // Die Meldung steht unten im langen Fenster: hinführen, sonst sieht man nach «Speichern» nichts.
+          <p
+            role="alert"
+            className="text-bad text-sm"
+            ref={(el) => {
+              el?.scrollIntoView({ block: 'nearest' })
+            }}
+          >
             {fehler}
           </p>
         )}

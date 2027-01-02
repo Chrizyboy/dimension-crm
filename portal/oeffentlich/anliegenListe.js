@@ -8,6 +8,9 @@ import { fuelle } from './texte.js'
 const TON = { offen: 'offen', in_arbeit: 'laeuft', beantwortet: 'gut', erledigt: 'gut' }
 const GESEHEN = 'mh_gesehen'
 
+/** Kalendertag eines Zeitpunkts in der Schweiz, als JJJJ-MM-TT. */
+const tagZuerich = (zeit) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(new Date(zeit))
+
 /** Bis wann Antworten schon gelesen sind (im Gerät gemerkt, kein Inhalt). */
 function gesehenBis() {
   try {
@@ -64,6 +67,9 @@ function zusage(ctx, a) {
   const t = ctx.t.anliegen
   const tag = tagLang(a.rueckmeldung_bis, ctx.sprache)
   if (a.stand !== 'offen' || !tag) return null
+  // Terminwunsch, dessen zugesagte Antwort erst am Tag des Termins oder danach käme: kein Datum versprechen.
+  if (a.zum_termin && !a.ueberfaellig && String(a.rueckmeldung_bis).slice(0, 10) >= tagZuerich(a.zum_termin))
+    return h('p', { klasse: 'meldung-zusage' }, t.terminBald)
   return h(
     'p',
     { klasse: a.ueberfaellig ? 'meldung-zusage ernst' : 'meldung-zusage' },

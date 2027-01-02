@@ -15,7 +15,7 @@ export function anlageSicht(welt) {
       {
         id: ANLAGE,
         objekt_id: GEBAEUDE,
-        leistung_kwp: 13.2,
+        leistung_kwp: 10,
         ibn_am: '2027-03-24',
         garantie_bis: '2032-03-24',
         garantie_laeuft: true,

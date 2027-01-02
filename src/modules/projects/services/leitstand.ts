@@ -51,7 +51,7 @@ export async function ladeNachkalkulation(id: string): Promise<Nachkalkulation> 
 export async function mangelSpeichern(
   id: string,
   projektId: string,
-  m: Pick<Mangel, 'art' | 'text' | 'ort' | 'frist' | 'verantwortlich_id'>,
+  m: Pick<Mangel, 'art' | 'text' | 'ort' | 'frist' | 'verantwortlich_id' | 'fuer_kunde'>,
 ): Promise<void> {
   const { error } = await db().rpc('projekt_mangel_speichern', { p_id: id, p_projekt: projektId, p: m })
   if (error) throw error
@@ -64,6 +64,12 @@ export async function mangelErledigen(id: string, erledigt: boolean, notiz?: str
     p_erledigt: erledigt,
     ...(notiz ? { p_notiz: notiz } : {}),
   })
+  if (error) throw error
+}
+
+/** Häkchen «für Kunde» an einem von Hand erfassten Punkt setzen oder wegnehmen (Kundenportal). */
+export async function mangelFuerKunde(id: string, an: boolean): Promise<void> {
+  const { error } = await db().rpc('projekt_mangel_fuer_kunde', { p_id: id, p_an: an })
   if (error) throw error
 }
 

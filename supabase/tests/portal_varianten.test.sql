@@ -1,7 +1,7 @@
 -- Kundenportal: Varianten A/B/C einer Offerte (Chris, 1.1.2027). Der Kunde sieht sie mit Preis und PDF, wählt eine,
 -- und «Zusammenstellen» gilt immer für die Komponenten der gewählten Variante. Ausführen: npm run db:test
 begin;
-select plan(39);
+select plan(42);
 
 create temporary table t (name text primary key, wert jsonb) on commit drop;
 grant all on t to authenticated, service_role;
@@ -238,6 +238,31 @@ reset role;
 update public.portal_anliegen set geloescht_am = now() where wunsch ->> 'offerte_id' = '00000000-0000-0000-0000-0000000097e1';
 select is((select intern.portal_variante_fest(o, now() - interval '1 day') from public.offerten o where o.id = '00000000-0000-0000-0000-0000000097e1'),
   'abgelaufen', 'Nach Ablauf der Frist lässt sich nichts mehr wählen');
+
+-- Nachprüfung 2.1.2027: Trägt eine Richtpreis-Variante die Zahlen des PDF, zeigt das Portal genau diese.
+update public.offerten set varianten =
+    '[{"k": "A", "titel": "Klein", "betrag_rappen": 2200000, "kwp": 7.2, "quelle": "richtofferte"},
+      {"k": "B", "titel": "Empfohlen", "betrag_rappen": 2800000, "kwp": 9.0, "quelle": "richtofferte",
+       "investitionRappen": 3284412, "vonRappen": 3000000, "bisRappen": 3600000}]'
+ where id = '00000000-0000-0000-0000-0000000097e3';
+create temporary table r6 on commit drop as
+  select x from jsonb_array_elements(
+           intern.portal_varianten_fuer((select (wert ->> 'zugang_id')::uuid from t where name = 'zu')) -> 'varianten') v,
+         jsonb_array_elements(v -> 'liste') x
+   where (v ->> 'richtpreis')::boolean;
+select ok((select x @> '{"preis_inkl_rappen": 3284400, "wie_pdf": true, "von_rappen": 3000000, "bis_rappen": 3600000}'
+             from r6 where x ->> 'k' = 'B'),
+  '«Ihre Investition» auf ganze Franken und die Bandbreite wie im PDF');
+select ok((select (x ->> 'preis_inkl_rappen')::bigint = intern.portal_inkl(2200000) and not x ? 'wie_pdf' and not x ? 'von_rappen'
+             from r6 where x ->> 'k' = 'A'),
+  'Ohne diese Zahlen (ältere Richtofferte) rechnet das Portal wie bisher');
+update public.offerten set varianten = jsonb_set(varianten, '{1,quelle}', '"eturnity"') where id = '00000000-0000-0000-0000-0000000097e3';
+select ok((select not x ? 'wie_pdf' and (x ->> 'preis_inkl_rappen')::bigint = intern.portal_inkl(2800000)
+             from jsonb_array_elements(
+                    intern.portal_varianten_fuer((select (wert ->> 'zugang_id')::uuid from t where name = 'zu')) -> 'varianten') v,
+                  jsonb_array_elements(v -> 'liste') x
+            where (v ->> 'richtpreis')::boolean and x ->> 'k' = 'B'),
+  'Die Zahlen gelten nur für Varianten aus der Richtofferte');
 
 select * from finish();
 rollback;

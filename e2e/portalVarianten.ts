@@ -67,7 +67,7 @@ export function variantenTests() {
 
         // Wählen: Die Variante ist markiert, der Satz sagt es, und «Zusammenstellen» erscheint.
         await felder.nth(1).getByRole('button', { name: 'Variante B wählen' }).click()
-        await expect(page.locator('#v-dank')).toHaveText('Variante B ist gewählt. Wir haben es erhalten.')
+        await expect(page.locator('#v-dank')).toHaveText('Variante B ist gewählt.')
         // Und es steht da, wie es weitergeht.
         await expect(page.locator('.varianten-karte')).toContainText('Als Nächstes stellen Sie Ihre Offerte zusammen.')
         await expect(felder.nth(1)).toHaveClass(/gewaehlt/)
@@ -88,7 +88,7 @@ export function variantenTests() {
         // Umentscheiden geht, solange nichts bestellt ist.
         await page.goto('/#unterlagen')
         await felder.nth(2).getByRole('button', { name: 'Variante C wählen' }).click()
-        await expect(page.locator('#v-dank')).toHaveText('Variante C ist gewählt. Wir haben es erhalten.')
+        await expect(page.locator('#v-dank')).toHaveText('Variante C ist gewählt.')
         await expect(felder.nth(2)).toHaveClass(/gewaehlt/)
         await expect(felder.nth(1)).not.toHaveClass(/gewaehlt/)
         expect((await zustand()).zaehler.varianteGewaehlt).toBe(2)
@@ -133,6 +133,10 @@ export function variantenTests() {
       await expect(karte.locator('.variante')).toHaveCount(3)
       await expect(karte.locator('.variante').nth(2)).toContainText("CHF 37'835.00")
       await expect(karte.locator('.variante').nth(2)).toContainText('Richtpreis, inkl. 8.1 % MWST')
+      // Trägt die Variante die Zahlen des PDF, stehen genau diese da: ganze Franken und die Bandbreite.
+      await expect(karte.locator('.variante').nth(1)).toContainText("CHF 32'844")
+      await expect(karte.locator('.variante').nth(1)).not.toContainText("32'844.00")
+      await expect(karte.locator('.variante').nth(1)).toContainText("Bandbreite CHF 30'000 bis CHF 36'000")
       await expect(karte.getByRole('button')).toHaveCount(0)
       // Der nächste Schritt steht gleich bei den Varianten: der Termin vor Ort.
       await expect(karte.getByRole('link', { name: 'Termin anfragen' })).toBeVisible()

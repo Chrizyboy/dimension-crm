@@ -63,7 +63,8 @@ export function ergaenzungenTests() {
       await expect(page.getByText('Fotos dazu (freiwillig)')).toBeVisible()
       await expect(page.getByText(/Höchstens 3 Fotos, je bis 15 MB\./)).toBeVisible()
       await page.getByLabel('Foto wählen').setInputFiles([foto('Anzeige.jpg'), PDF])
-      await expect(page.getByText('Bitte wählen Sie ein Foto (JPG, PNG oder WebP).')).toBeVisible()
+      // Die Meldung nennt die Datei, die nicht dabei ist (Nachprüfung 2.1.2027).
+      await expect(page.getByText('Strom 2026.pdf: Bitte wählen Sie ein Foto (JPG, PNG oder WebP).')).toBeVisible()
       await page.getByLabel('Foto wählen').setInputFiles([foto('a.jpg'), foto('b.jpg'), foto('c.jpg')])
       await expect(page.getByText('Mehr als 3 Fotos nimmt eine Meldung nicht.')).toBeVisible()
       await expect(page.locator('.fotos .dateien li')).toHaveCount(3)
@@ -226,6 +227,32 @@ export function ergaenzungenTests() {
       await expect(page.getByRole('heading', { name: 'Punkte aus der Abnahme', exact: true })).toBeVisible()
       await expect(page.getByText('Alle Punkte sind erledigt.')).toBeVisible()
       await expect(page.getByRole('heading', { name: 'Offene Punkte', exact: true })).toHaveCount(0)
+    })
+
+    test('Von Hand erfasster Punkt mit Häkchen «für Kunde» steht mit Wortlaut und Herkunft da', async ({ page }) => {
+      await fetch(`${ATTRAPPE}/projekt-fertig`)
+      await fetch(`${ATTRAPPE}/maengel`)
+      await fetch(`${ATTRAPPE}/maengel-hand`)
+      await anmelden(page)
+      await page.goto('/#projekt')
+      const karte = page.locator('section.karte', {
+        has: page.getByRole('heading', { name: 'Offene Punkte', exact: true }),
+      })
+      await expect(karte.getByText(/^4 Punkte sind bei Ihrem Projekt noch offen\./)).toBeVisible()
+      const hand = karte.locator('.zeilen li', { hasText: 'Blende am Wechselrichter liefern wir nach' })
+      await expect(hand.getByText('Von uns festgehalten am 25.03.2027')).toBeVisible()
+      await expect(hand.getByText('Offen', { exact: true })).toBeVisible()
+      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
+      // Alles erledigt, aber nicht alles aus der Abnahme: die Karte heisst dann nicht «Punkte aus der Abnahme».
+      await fetch(`${ATTRAPPE}/maengel-erledigt`)
+      await fetch(`${ATTRAPPE}/maengel-hand-erledigt`)
+      await page.reload()
+      await expect(page.getByRole('heading', { name: 'Erledigte Punkte', exact: true })).toBeVisible()
+      await expect(
+        page
+          .locator('.zeilen li', { hasText: 'Blende am Wechselrichter liefern wir nach' })
+          .getByText('Erledigt am 30.03.2027'),
+      ).toBeVisible()
     })
 
     test('Französisch: Ansehen, Retirer und die question complémentaire in der Sprache der Kundin', async ({

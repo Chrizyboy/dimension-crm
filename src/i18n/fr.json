@@ -2893,6 +2893,10 @@
       "vorbereitet": "Contrat pour l’offre {{nummer}} préparé",
       "vorbereiten": "Préparer le contrat",
       "schonUnterschrieben": "Le client a déjà signé (sur papier)",
+      "fest": {
+        "gesperrt": "Le client a signé ce contrat d’entreprise. Le prix et les conditions de paiement ne peuvent plus être modifiés que par les personnes qui signent pour l’entreprise ({{namen}}). Tu peux enregistrer tout le reste.",
+        "zeichner": "Le client a signé ce contrat d’entreprise. Ce que tu modifies ici au prix ou aux conditions de paiement vaut pour le mandat et le plan de paiement. Le document signé reste tel quel."
+      },
       "erstMitUnterschrift": "Le projet, la date « Signé » et les acomptes sont créés dès que le client a signé : dans le portail client ou saisi ici avec « Signé »."
     },
     "felder": {
@@ -3930,6 +3934,7 @@
     "werkvertrag_freigabe_fehlt": "Ce contrat n’est pas encore validé. Merci de demander d’abord la validation.",
     "werkvertrag_storno_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent annuler un contrat d’entreprise.",
     "werkvertrag_loeschen_nur_zeichner": "Seules les personnes qui signent pour l’entreprise peuvent mettre un contrat d’entreprise à la corbeille.",
+    "werkvertrag_aendern_nur_zeichner": "Le client a signé ce contrat d’entreprise. Seules les personnes qui signent pour l’entreprise peuvent modifier le prix, les conditions de paiement et la signature.",
     "werkvertrag_freigabe_unnoetig": "Tu peux valider ce contrat toi-même, pas besoin de demande.",
     "werkvertrag_freigabe_zu_spaet": "Ce contrat est déjà signé ou annulé.",
     "werkvertrag_freigabe_keine": "Aucune demande n’est en cours pour ce contrat.",
@@ -5583,6 +5588,15 @@
         "abnahme": "Réserve réception {{nummer}}",
         "portal": "signalé par le client au portail, cas {{nummer}}",
         "service": "Cas de service {{nummer}}"
+      },
+      "kunde": {
+        "haken": "Visible pour le client",
+        "hinweis": "Le client voit ce texte dans le portail client sous « Points en suspens ».",
+        "sichtbar": "visible pour le client",
+        "zeigen": "Montrer « {{text}} » au client dans le portail",
+        "verbergen": "Ne plus montrer « {{text}} » dans le portail client",
+        "gezeigt": "Le client voit maintenant ce point dans le portail",
+        "verborgen": "Le client ne voit plus ce point"
       }
     },
     "beteiligte": {

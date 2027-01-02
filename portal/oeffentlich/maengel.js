@@ -1,6 +1,7 @@
 // Seite «Projekt»: was nach der Abnahme noch offen ist (Chris, 1.1.2027). Die Liste kommt fertig aus der Datenbank
-// (portal_sicht.maengel): Vorbehalte aus dem Abnahme-Rapport und eigene Meldungen, ohne interne Punkte. Die Seite
-// entscheidet nichts, sie wählt nur die Worte.
+// (portal_sicht.maengel): Vorbehalte aus dem Abnahme-Rapport, eigene Meldungen und was wir von Hand erfasst und mit
+// dem Häkchen «für Kunde» freigegeben haben (Chris, 2.1.2027), ohne interne Punkte. Die Seite entscheidet nichts,
+// sie wählt nur die Worte.
 
 import { h, karte, marke, tagKurz } from './bausteine.js'
 import { fuelle } from './texte.js'
@@ -43,8 +44,10 @@ export function maengelKarte(ctx, projektId) {
   const liste = (ctx.sicht.maengel ?? []).filter((m) => m.projekt_id === projektId)
   if (!liste.length) return null
   const offen = liste.filter((m) => m.stand !== 'erledigt').length
+  // «Punkte aus der Abnahme» stimmt nur, wenn alle von dort kommen.
+  const nurAbnahme = liste.every((m) => m.quelle === 'abnahme')
   return karte(
-    offen ? t.titel : t.titelErledigt,
+    offen ? t.titel : nurAbnahme ? t.titelErledigt : t.titelErledigtAlle,
     { klasse: 'karte punkte' },
     h('p', null, offen ? (offen === 1 ? t.einer : fuelle(t.mehrere, { n: String(offen) })) : t.alleErledigt),
     h(

@@ -37,6 +37,7 @@ export const ANLIEGEN = {
     gesendet: 'Gesendet am {tag}',
     gesendetVon: 'Gesendet am {tag} von {name}',
     bis: 'Wir melden uns bis spätestens {tag}.',
+    terminBald: 'Ihr Termin ist schon bald: Bitte rufen Sie uns an, damit wir ihn rechtzeitig verschieben können.',
     verzug: 'Wir sind im Verzug. Zugesagt war {tag}. Das tut uns leid. Wir melden uns so schnell wie möglich.',
     termin: 'Termin bei Ihnen: {tag}',
     neu: 'neue Antwort',
@@ -108,6 +109,7 @@ export const ANLIEGEN = {
     gesendet: 'Envoyé le {tag}',
     gesendetVon: 'Envoyé le {tag} par {name}',
     bis: 'Nous vous répondons au plus tard le {tag}.',
+    terminBald: 'Votre rendez-vous est proche : merci de nous appeler pour que nous puissions le déplacer à temps.',
     verzug:
       'Nous avons du retard. Nous avions promis une réponse pour le {tag}. Nous en sommes désolés et revenons vers vous au plus vite.',
     termin: 'Rendez-vous chez vous : {tag}',

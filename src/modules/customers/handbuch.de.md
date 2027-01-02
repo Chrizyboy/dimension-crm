@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: verkauf, innendienst, projektleitung, buchhaltung, geschaeftsleitung
 ---
 
@@ -113,6 +113,8 @@ Kundenakte öffnen, oben im Menü **…** **Zu Halora Energie verschieben** wäh
 
 ## Neu {#neu}
 
+- 02.01.2027: Kundenportal (Halora, noch aus): Unter «Projekt» stehen bei den **offenen Punkten** jetzt auch Mängel und Restarbeiten, die wir von Hand erfasst und mit dem Häkchen **Für Kunde sichtbar** freigegeben haben. Gesetzt wird es im Projekt unter Mängel und Restarbeiten; ohne Häkchen bleibt ein Punkt intern.
+- 02.01.2027: Kundenportal (Halora, noch aus), Korrekturen aus der Nachprüfung: Die Leistung der Anlage steht richtig da («10 kWp», vorher «1 kWp»). Ist aus einer Anfrage ein **Auftrag** geworden, der nicht mit ihr verknüpft ist, zeigt das Portal das Vorhaben nur noch einmal, und der alte Beratungstermin verschwindet. Ein **Terminwunsch** gilt als erledigt, sobald der Termin vorbei oder verschoben ist; liegt der Termin vor dem Tag, bis zu dem wir antworten, steht dort die Bitte um einen Anruf. **«Störung melden»** gibt es erst, wenn gebaut wird oder eine Anlage läuft. Der **Zahlungsbalken** zeigt die Raten nach ihrem Anteil. Ein **Richtpreis** steht im Portal genau wie im PDF der Richtofferte (ganze Franken, mit Bandbreite). Am Handy: Die Bestätigung bei «Weitere Person einladen» steht im Bild, derselbe Wunsch geht nicht zweimal hinaus, und bei einem abgelehnten Foto nennt die Meldung die Datei.
 - 01.01.2027: Kundenportal (Halora, noch aus): Die E-Mail mit dem **Anmeldecode** und der **Empfangsbeleg** für eine Frage, Nachricht oder Störungsmeldung kommen im Halora-Design wie alle Kundenmails: Logo, Text, darunter die zuständige Person mit Foto, Handynummer und Mail, am Schluss die Firmenangaben. In diesen Mails steht weiterhin kein Link.
 - 01.01.2027: Halora nur noch Deutsch: Das **Kundenportal** von Halora gibt es nur auf Deutsch (Anmeldeseite ohne Umschalter, Anmelde-Codes, Empfangsbelege, Einladung). Beim Kunden fällt im Mandat Halora das Feld **Korrespondenzsprache** weg; was eingetragen ist, bleibt stehen. Dimension Solaire bleibt unverändert.
 - 01.01.2027: Kundenportal (Halora, noch aus): Als **Ansprechperson** steht im Portal schon vor der ersten Offerte, wem die Anfrage zugeteilt ist; an diese Person gehen auch die Nachrichten des Kunden. Der Werklohn steht vor der Unterschrift immer auf der Seite, und nach der Wahl einer Variante steht da, wie es weitergeht.

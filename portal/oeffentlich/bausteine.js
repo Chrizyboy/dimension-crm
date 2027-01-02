@@ -125,6 +125,11 @@ export function adresse(g) {
   return [g?.strasse, [g?.plz, g?.ort].filter(Boolean).join(' ')].filter(Boolean).join(', ')
 }
 
+/** «CHF 32'844» aus Rappen, auf ganze Franken gerundet (Richtpreise stehen so im PDF). */
+export function franken(rappen) {
+  return `CHF ${String(Math.round(Number(rappen) / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, "'")}`
+}
+
 /** «CHF 7'458.90» aus Rappen, in jedem Browser gleich geschrieben (wie auf Offerte und Rechnung). */
 export function chf(rappen) {
   const [franken, rest] = (Math.round(Number(rappen)) / 100).toFixed(2).split('.')
