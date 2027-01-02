@@ -6,12 +6,27 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
-## 1.3.78
+## 1.3.81
 
 - Richtofferten-PDF: neue eigene Bilder auf Seite 2 und das Foto des Beraters (aus Mein Konto) auf beiden Seiten.
 - Offerten: **Verbindliche Offerte erstellen** räumt die Richtofferte auf (Richtpreis-Varianten, Vorauswahl und Portal-Wahl weg, Titel nach der Leistung). Eine angenommene Offerte ist nur noch zum Ansehen, das automatische Nachfassen endet.
 - Leads: **Termin vereinbart** beantwortet eine Terminanfrage aus dem Kundenportal mit Tag, Datum und Uhrzeit; die Aufgabe am Lead zeigt das Antwortfeld.
 - Richtofferten-PDF ohne Dachdaten ohne «0 m²»; Werkvertrag: Puffer- und Warmwasserspeicher sind keine Batterie, Batterie ohne Einheit bekommt «kWh». Der Stand im Vertrag hakt «versendet» nur nach echtem Versand ab, Montage und Inbetriebnahme folgen dem Projekt.
+
+## 1.3.80
+
+- Wartungsverträge zeigen den Preis inkl. MWST jetzt genau wie die Jahresrechnung (ohne Rundung auf 5 Rappen).
+- Lieferantenrechnungen von Halora kommen nicht mehr in den SharePoint-Ordner von Dimension Solaire; sie bleiben in Halora Work und gehen wie bisher an AbaNinja.
+
+## 1.3.79
+
+- Projektleitung im Mandat Halora ist nur noch, wer das Recht dazu hat; sonst übernimmt die zuständige Projektleitung oder die Geschäftsleitung.
+- Aufgaben «… stellen» erledigen sich, sobald die Rechnung gestellt ist. Übergabe «nicht nötig» geht erst ohne offene Mängel.
+- Bautermin warnt bei Wochenende, offenen Bewilligungen und unvollständigem Auftrag. Fahrplan-Karte zeigt «Offen: …», Teamzeit zeigt Namen, das Cockpit zählt freigegebene Eingangsrechnungen mit.
+
+## 1.3.78
+
+- Kurz nach Mitternacht zeigt Halora Work jetzt das richtige Datum. Bisher rechnete die Datenbank in Weltzeit, darum stand bis 01:00 Uhr (im Sommer bis 02:00 Uhr) noch das Datum von gestern, zum Beispiel bei «Erstellt am», Fälligkeiten und Fristen.
 
 ## 1.3.77
 

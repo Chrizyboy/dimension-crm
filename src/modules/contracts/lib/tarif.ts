@@ -2,6 +2,7 @@
  * Tarif und Laufzeit der Wartungsverträge nach «Wartungsverträge 2026» der Website (ohne React, darum testbar).
  * Die Datenbank rechnet dasselbe (wartung_tarif, wartung_laeuft_bis); hier für die sofortige Anzeige im Dialog.
  */
+import { mwstBetrag } from '@/hooks/useMwst'
 import type { Katalog, Paket } from '../types'
 
 /** Stufe nach Anlagengrösse: 0 = bis 20 kWp, 1 = 20–50, 2 = 50–100, null = darüber (auf Anfrage). */
@@ -24,6 +25,14 @@ export function stufeText(stufen: number[], kwp: number | null, einheit = 'kWp')
   if (s == null) return `> ${String(stufen.at(-1) ?? 0)} ${einheit}`
   if (s === 0) return `≤ ${String(stufen[0])} ${einheit}`
   return `${String(stufen[s - 1])}–${String(stufen[s])} ${einheit}`
+}
+
+/**
+ * Jahrespreis inkl. MWST wie auf der Rechnung: MWST auf den Rappen genau, Total ohne 5-Rappen-Rundung
+ * (Prüfung 02.01.2027: Vertrag CHF 377.25, Rechnung CHF 377.27). Gleich wie intern.wartung_vorbereiten.
+ */
+export function inklWieRechnung(nettoRappen: number, satz: number): number {
+  return nettoRappen + mwstBetrag(nettoRappen, satz)
 }
 
 /** Rabatt in Prozent gegenüber dem Tarif (gerundet), 0 wenn keiner. */

@@ -87,3 +87,11 @@ export function batterieMitEinheit(text: string | null | undefined): string | nu
   if (!t) return null
   return /^\d+([.,]\d+)?$/.test(t) ? `${t.replace(',', '.')} kWh` : t
 }
+
+/**
+ * Heutiges Datum in der Schweiz als `JJJJ-MM-TT`. Nie `new Date().toISOString().slice(0, 10)`: das ist Weltzeit und
+ * liefert zwischen Mitternacht und 01:00 (Sommer 02:00) noch das Datum von gestern (Prüfrunde 6).
+ */
+export function heuteIso(jetzt: Date = new Date()): string {
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(jetzt)
+}

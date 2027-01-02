@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
-import { formatChf, formatDatum } from '@/lib/format'
+import { formatChf, formatDatum, heuteIso } from '@/lib/format'
 import { hatRecht } from '@/lib/rechte'
 import { useAnmeldung } from '@/stores/anmeldung'
 import { useNachkalkulation } from '../hooks/useProjekte'
@@ -119,7 +119,7 @@ export function Geld({ p, akte }: { p: Projekt; akte: Akte }) {
               ? { ton: 'info' as const, text: t('projekte.seite.gestellt', { nummer: r.nummer ?? '' }) }
               : r
                 ? { ton: 'neutral' as const, text: t('projekte.seite.entwurf') }
-                : z.faellig_am && z.faellig_am <= new Date().toISOString().slice(0, 10)
+                : z.faellig_am && z.faellig_am <= heuteIso()
                   ? { ton: 'warnung' as const, text: t('projekte.seite.stellen') }
                   : {
                       ton: 'neutral' as const,

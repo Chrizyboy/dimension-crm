@@ -4,6 +4,7 @@ import {
   formatDatum,
   formatRelativ,
   formatTelefon,
+  heuteIso,
   parseChf,
   rundeAuf5Rappen,
 } from './format'
@@ -74,5 +75,13 @@ describe('batterieMitEinheit', () => {
     expect(batterieMitEinheit('9,5')).toBe('9.5 kWh')
     expect(batterieMitEinheit('Sigenergy 10 kWh')).toBe('Sigenergy 10 kWh')
     expect(batterieMitEinheit(' ')).toBeNull()
+  })
+})
+
+describe('heuteIso', () => {
+  it('liefert kurz nach Mitternacht schon den Schweizer Tag (Prüfrunde 6)', () => {
+    expect(heuteIso(new Date('2027-01-01T23:52:00Z'))).toBe('2027-01-02')
+    expect(heuteIso(new Date('2027-07-01T22:30:00Z'))).toBe('2027-07-02')
+    expect(heuteIso(new Date('2027-01-02T10:00:00Z'))).toBe('2027-01-02')
   })
 })

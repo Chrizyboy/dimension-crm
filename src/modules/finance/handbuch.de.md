@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: buchhaltung, geschaeftsleitung
 ---
 
@@ -55,6 +55,7 @@ Oben **Löhne verbergen**. Die Summe bleibt in der Rechnung, nur die Zeilen sind
 
 ## Neu {#neu}
 
+- 02.01.2027: **Wir schulden Lieferanten** zählt auch freigegebene Eingangsrechnungen, die noch nicht als Zahlung erfasst sind.
 - 01.01.2027: **Eingänge**: Raten mit einem Rechnungs-Entwurf zählen jetzt unter «Zahlungsplan, noch nicht verrechnet». So steht jeder Franken in genau einer Liste.
 - 03.12.2026: Wieder eigener Punkt in der Leiste mit den Reitern wie im alten CRM: **Übersicht**, **Zahlungen**, **Material**, **Fixkosten**, **Eingänge**, **Bank**, dahinter **Projekte & Marge**.
 - 01.12.2026: Fixkosten aus dem Finanzplan (Stand 19.11.2026) übernommen, jede mit **Konto (AbaNinja)**. Spesen-Kategorien buchen auf die Konten von AbaNinja.

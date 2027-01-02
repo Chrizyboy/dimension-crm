@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: montage, projektleitung, buchhaltung
 ---
 
@@ -104,6 +104,7 @@ Le rattraper dans l’onglet **Heures** ou le signaler au bureau ; la comptabili
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : dans le rapport, **Équipe et temps** affiche les noms, plus jamais d’identifiants. Le rapport de service indique que le bureau facture les interventions payantes.
 - 01.01.2027 : Dans la vue simple, la page d’accueil affiche la carte **Chantier & rapports** avec le bouton **Vers le chantier** : rapport, photos, signaler un problème et mise en service.
 - 01.01.2027: Portail client (Halora, encore désactivé) : le **rapport de mise en service** clôturé comporte une nouvelle rubrique **Portail client**. Avec **Valider pour le portail client**, le client voit le procès-verbal de mise en service sous « Documents » et dans son installation. C’est le même PDF que pour l’envoi par e-mail, dans la langue du client. **Retirer du portail** l’enlève. Si le rapport est rouvert, il disparaît de lui-même et doit ensuite être validé à nouveau.
 - 01.01.2027: Pour les photos, le rapport n’accepte que des images et affiche « Photo enregistrée ». **Saisir un temps** vérifie comme la saisie du temps : pause plus courte que le temps, 14 heures au plus, pas dans le futur.

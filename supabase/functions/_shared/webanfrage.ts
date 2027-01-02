@@ -205,8 +205,7 @@ export function webAnfrage(k: Record<string, unknown>): WebPruefung {
       quelle: 'webseite',
       quelle_text: `Website (${TITEL[f]})`,
       art: 'neu',
-      eingang_am:
-        eingang && !Number.isNaN(Date.parse(eingang)) ? eingang.slice(0, 10) : new Date().toISOString().slice(0, 10),
+      eingang_am: tagInZuerich(eingang),
       sprache: lang,
       kontakt,
       objekt: { ...adresse, ...(gebaeudeart ? { gebaeudeart } : {}), ...(eigentum ? { eigentum } : {}) },
@@ -223,4 +222,13 @@ export function webAnfrage(k: Record<string, unknown>): WebPruefung {
       ...(verbrauch ? { verbrauch_kwh: verbrauch } : {}),
     },
   }
+}
+
+/**
+ * Tag eines Eingangs in der Schweiz (`JJJJ-MM-TT`), ohne gültige Angabe heute. Weltzeit würde zwischen Mitternacht
+ * und 01:00 (Sommer 02:00) noch den Vortag liefern (Prüfrunde 6).
+ */
+export function tagInZuerich(eingang?: string | null, jetzt: Date = new Date()): string {
+  const ms = eingang ? Date.parse(eingang) : Number.NaN
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Zurich' }).format(Number.isNaN(ms) ? jetzt : new Date(ms))
 }

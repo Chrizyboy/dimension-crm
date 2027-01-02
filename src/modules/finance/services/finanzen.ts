@@ -38,7 +38,7 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
     db().from('personen').select('id, name').is('geloescht_am', null),
   ])
   for (const x of [ko, fi, pf, mw, zl, pe]) if (x.error) throw x.error
-  const [z, m, f, e, r, t, s, entwuerfe] = await Promise.all([
+  const [z, m, f, e, r, t, s, entwuerfe, eb] = await Promise.all([
     db().from('kreditor_zahlungen').select('*').is('geloescht_am', null),
     db().from('material_zahlungen').select('*').is('geloescht_am', null),
     db().from('fixkosten').select('*').is('geloescht_am', null).order('gruppe').order('bezeichnung'),
@@ -56,8 +56,15 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
       .select('zahlungsplan_id, kunde, projekt_nummer, projekt_id')
       .eq('status', 'entwurf')
       .not('zahlungsplan_id', 'is', null),
+    // Freigegebene Eingangsrechnungen, die noch keine Kreditor-Zahlung haben (Prüfrunde 6, N8).
+    db()
+      .from('eingangsrechnungen')
+      .select('id, betrag_rappen, offen_rappen, faellig_am')
+      .eq('status', 'bereit')
+      .is('kreditor_zahlung_id', null)
+      .is('geloescht_am', null),
   ])
-  for (const x of [z, m, f, e, r, t, s, entwuerfe]) if (x.error) throw x.error
+  for (const x of [z, m, f, e, r, t, s, entwuerfe, eb]) if (x.error) throw x.error
   // Tranchen mit Rechnungs-ENTWURF fehlen in «offene_tranchen» und sind noch keine offene Rechnung: als «noch nicht
   // verrechnet» mitzählen, damit jeder Franken in genau einer Liste steht (Prüfung 1.1.2027).
   const zpIds = (entwuerfe.data ?? []).map((x) => x.zahlungsplan_id).filter((x): x is string => Boolean(x))
@@ -109,6 +116,10 @@ export async function ladeFinanzen(): Promise<Finanzdaten> {
     ),
     personen: Object.fromEntries((pe.data ?? []).map((p) => [p.id, p.name])),
     zahlungen: (z.data ?? []) as Zahlung[],
+    eingangBereit: (eb.data ?? []).map((x) => ({
+      betrag_rappen: x.offen_rappen ?? x.betrag_rappen,
+      faellig_am: x.faellig_am,
+    })),
     material: (m.data ?? []).map((x) => ({
       ...x,
       positionen: x.positionen as unknown as MaterialPosition[],

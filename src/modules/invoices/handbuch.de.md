@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -76,7 +76,7 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 
 1. Reiter **Eingangsrechnungen**. Das PDF (Scan vom Brief oder aus der Mail) oder ein Foto in das Feld **Rechnung hierher ziehen oder auswählen** ziehen. Mehrere gehen nacheinander.
 2. Halora Work liest die Rechnung: Rechnungssteller, Rechnungsnummer, Datum, Grund, Betrag, MWST, Fälligkeit, Skonto, IBAN, Referenz und die Leistungsperiode. Alles prüfen, bei Bedarf korrigieren, **PDF ansehen** zum Vergleichen.
-3. Unten stehen der Dateiname (z. B. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), der Ablageort in Compta und, falls nötig, der Hinweis **Abgrenzung** mit dem Betrag je Jahr.
+3. Unten stehen der Dateiname (z. B. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), der Ablageort in SharePoint und, falls nötig, der Hinweis **Abgrenzung** mit dem Betrag je Jahr.
 4. **Zur Freigabe**. Erich und Chris bekommen eine Glocke.
 
 ### Eine hochgeladene Rechnung freigeben (Erich oder Chris)
@@ -118,7 +118,7 @@ Rechnungen aus dem Zahlungsplan eines Projekts (Anzahlung, Montage, Schlussrechn
 
 - Jeden Montag bereitet Halora Work den Mahnlauf vor; hinaus geht er erst nach der Freigabe.
 - Neue Rechnungen übernehmen Rechnungsadresse, Rechnungs-Mail und Zahlungsfrist des Kunden.
-- Hochgeladene Rechnungen legt Halora Work innert Minuten in SharePoint ab: **Administration › Compta › factures <Jahr>**, Jahr der Leistungsperiode (Verkehrssteuer 2027 kommt zu 2027, auch wenn die Rechnung von 2026 ist). Wird der Name oder das Jahr später korrigiert, benennt es die Datei um oder verschiebt sie.
+- Hochgeladene Rechnungen legt Halora Work innert Minuten in SharePoint ab, bei Dimension Solaire in **Administration › Compta › factures <Jahr>**, bei einem anderen Mandat nur, wenn dafür ein eigener Ordner eingetragen ist (sonst steht in der Akte «wird nicht in SharePoint abgelegt»), Jahr der Leistungsperiode (Verkehrssteuer 2027 kommt zu 2027, auch wenn die Rechnung von 2026 ist). Wird der Name oder das Jahr später korrigiert, benennt es die Datei um oder verschiebt sie.
 - Nach der Freigabe geht das PDF an AbaNinja, sobald unter Einstellungen › **Firmen & Bank** im Feld **Beleg-Adresse AbaNinja (DeepBox)** eine Adresse steht. Kommt die Rechnung mit dem Abgleich zurück, verknüpft Halora Work sie über Nummer und Betrag statt sie doppelt anzulegen.
 - **Abgleich AbaNinja** (jede Nacht und auf Klick) übernimmt auch Rechnungen, die direkt in AbaNinja gestellt wurden, mit Nummer, Betrag und Zahlungsstand von dort. Der Kunde wird über die Verknüpfung mit AbaNinja oder die gleiche Kundennummer gefunden, das Projekt über die Projektnummer im Titel. Entwürfe aus AbaNinja kommen nicht. Für diese Rechnungen startet keine Automation; gemahnt wird weiter in AbaNinja.
 
@@ -154,6 +154,8 @@ Filter setzen und **Liste exportieren** (CSV).
 
 ## Neu {#neu}
 
+- 02.01.2027: Lieferantenrechnungen von Halora kommen nicht mehr in den Ordner von Dimension Solaire. Sie bleiben in Halora Work und gehen wie bisher an AbaNinja; in SharePoint erst, wenn für Halora ein Ordner eingetragen ist. Die Akte zeigt den richtigen Ordner.
+- 02.01.2027: Die Aufgabe «… prüfen und stellen» erledigt sich von selbst, sobald die Rechnung gestellt ist und kein weiterer Entwurf des Projekts offen ist.
 - 01.01.2027: Wer Halora-Rechnungen freigibt, steht jetzt mit Namen da (auch bei Lieferantenrechnungen, Zweitvisum und Mahnlauf). Wer nicht freigeben darf, drückt im Dialog **Zur Freigabe geben**; die Freigebenden bekommen eine Glocke. Eine gestellte Halora-Rechnung stornieren nur die Freigebenden. Ist niemand eingetragen, geben die Personen der Geschäftsleitung frei. Zahlungserinnerung, Mahnung und Rechnungs-Mail beginnen mit dem Namen des Kunden und enden mit Ihrem Namen und der Firma; eine Mail mit einem leeren Platzhalter lässt sich nicht mehr freigeben.
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Eine Rechnung steht im Portal erst, wenn sie **versendet** ist (an AbaNinja übergeben oder per Mail aus dem Ausgangskorb gesendet). Nur **Stellen** genügt nicht: Bis dahin heisst die Rate beim Kunden «Wird später verrechnet».
 - 01.01.2027: Halora, sobald das Kundenportal eingeschaltet ist: Der Kunde sieht unter **Zahlungen und Rechnungen** seinen Zahlungsplan (jede Rate mit «folgt», «offen, zahlbar bis» oder «bezahlt am») und seine übrigen Rechnungen. **Rechnung öffnen** gibt es dort, wenn das PDF hier abgelegt ist (nach **Per Mail** oder bei der Anzahlungsrechnung zum Werkvertrag). Das Portal mahnt nicht, Mahnungen laufen weiter über den Mahnlauf.

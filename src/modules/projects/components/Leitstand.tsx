@@ -61,6 +61,13 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
     () => (projekte.data ?? []).filter((p) => nochOffen(p, heute, sig.get(p.id))),
     [projekte.data, heute, sig],
   )
+  const ortOptionen = useMemo(
+    () =>
+      (standorte.data ?? [])
+        .filter((o) => laufend.some((p) => p.standort_id === o.id))
+        .map((o) => ({ wert: o.id, text: o.name })),
+    [standorte.data, laufend],
+  )
   const daten = useMemo(() => {
     const s = suche.trim().toLowerCase()
     return laufend.filter(
@@ -180,12 +187,16 @@ export function Leitstand({ aktiveId, onOeffnen }: { aktiveId: string | null; on
             setFilter([])
           }}
           vorne={
-            <Filterchips
-              beschriftung={t('projekte.feld.standort')}
-              optionen={(standorte.data ?? []).map((s) => ({ wert: s.id, text: s.name }))}
-              gewaehlt={orte}
-              onChange={setOrte}
-            />
+            // Nur Standorte mit laufenden Projekten, und nur wenn es mehr als einen gibt: im Mandat Halora stand
+            // sonst «Muri | Bulle» (Prüfrunde 6, S9).
+            ortOptionen.length > 1 ? (
+              <Filterchips
+                beschriftung={t('projekte.feld.standort')}
+                optionen={ortOptionen}
+                gewaehlt={orte}
+                onChange={setOrte}
+              />
+            ) : undefined
           }
         >
           <Filterchips

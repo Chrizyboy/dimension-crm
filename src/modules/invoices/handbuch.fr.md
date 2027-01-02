@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: buchhaltung, projektleitung, geschaeftsleitung
 ---
 
@@ -76,7 +76,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 1. Onglet **Factures fournisseurs**. Glisser le PDF (scan de la lettre ou reçu par mail) ou une photo dans le champ **Glisser la facture ici ou la choisir**. Plusieurs fichiers passent l’un après l’autre.
 2. Halora Work lit la facture : émetteur, n° de facture, date, objet, montant, TVA, échéance, escompte, IBAN, référence et période de prestation. Tout vérifier, corriger si besoin, **Voir le PDF** pour comparer.
-3. En bas figurent le nom du fichier (p. ex. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), le classement dans Compta et, si nécessaire, la **Régularisation** avec le montant par année.
+3. En bas figurent le nom du fichier (p. ex. «20261106_Strassenverkehrsamt Kanton Aargau_2026-1511295_KIA EV9.pdf»), le classement dans SharePoint et, si nécessaire, la **Régularisation** avec le montant par année.
 4. **En validation**. Erich et Chris reçoivent une cloche.
 
 ### Valider une facture déposée (Erich ou Chris)
@@ -118,7 +118,7 @@ Factures issues du plan de paiement d’un projet (acompte, montage, facture fin
 
 - Chaque lundi, Halora Work prépare les relances ; elles ne partent qu’après validation.
 - Les nouvelles factures reprennent l’adresse de facturation, l’e-mail de facturation et le délai de paiement du client.
-- Halora Work classe les factures déposées en quelques minutes dans SharePoint : **Administration › Compta › factures <année>**, année de la période de prestation (l’impôt sur les véhicules 2027 va dans 2027, même si la facture date de 2026). Si le nom ou l’année est corrigé plus tard, il renomme ou déplace le fichier.
+- Halora Work classe les factures déposées en quelques minutes dans SharePoint, pour Dimension Solaire dans **Administration › Compta › factures <année>**, pour un autre mandat seulement si un dossier propre est défini (sinon le dossier indique « n’est pas classée dans SharePoint »), année de la période de prestation (l’impôt sur les véhicules 2027 va dans 2027, même si la facture date de 2026). Si le nom ou l’année est corrigé plus tard, il renomme ou déplace le fichier.
 - Après la validation, le PDF part vers AbaNinja dès qu’une adresse figure dans Réglages › **Sociétés et banque**, champ **Adresse justificatifs AbaNinja (DeepBox)**. Quand la facture revient avec la synchronisation, Halora Work la relie par numéro et montant au lieu de la créer deux fois.
 - **Synchroniser AbaNinja** (chaque nuit et sur clic) reprend aussi les factures émises directement dans AbaNinja, avec numéro, montant et état de paiement. Le client est trouvé par le lien avec AbaNinja ou le même numéro client, le projet par le numéro de projet dans le titre. Les brouillons d’AbaNinja ne sont pas repris. Aucune automatisation ne démarre pour ces factures ; les rappels restent dans AbaNinja.
 
@@ -154,6 +154,8 @@ Choisir les filtres et **Exporter la liste** (CSV).
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : les factures fournisseurs de Halora ne vont plus dans le dossier de Dimension Solaire. Elles restent dans Halora Work et partent comme avant vers AbaNinja ; dans SharePoint seulement quand un dossier est défini pour Halora. Le dossier affiché est le bon.
+- 02.01.2027 : la tâche « … vérifier et émettre » se termine d’elle-même dès que la facture est émise et qu’aucun autre brouillon du projet n’est ouvert.
 - 01.01.2027 : Les personnes qui valident les factures Halora sont désormais nommées (aussi pour les factures fournisseurs, le second visa et les relances). Qui ne peut pas valider clique sur **Transmettre pour validation** ; les personnes habilitées reçoivent une notification. Seules les personnes habilitées annulent une facture Halora émise. Si personne n’est enregistré, la direction valide. Rappel, relance et e-mail de facture commencent par le nom du client et se terminent par votre nom et la société ; un e-mail avec un espace réservé vide ne peut plus être validé.
 - 01.01.2027 : Halora, dès que le portail client est activé : une facture n’apparaît dans le portail qu’une fois **envoyée** (transmise à AbaNinja ou envoyée par e-mail depuis la corbeille d’envoi). **Établir** ne suffit pas : jusque-là, la tranche s’appelle « Sera facturé plus tard » chez le client.
 - 01.01.2027 : Halora, dès que le portail client est activé : le client voit sous **Paiements et factures** son plan de paiement (chaque tranche avec « à venir », « ouvert, payable jusqu’au » ou « payé le ») et ses autres factures. **Ouvrir la facture** y apparaît quand le PDF est enregistré ici (après **Par e-mail** ou pour la facture d’acompte du contrat). Le portail n’envoie pas de rappels ; les relances restent dans la tournée de relances.

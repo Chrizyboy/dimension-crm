@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: projektleitung, geschaeftsleitung, innendienst
 ---
 
@@ -115,6 +115,7 @@ Bei Vertrag, Termin, Montage, IBN und Abnahme bereitet die Automation eine Info 
 
 ## Neu {#neu}
 
+- 02.01.2027: **Bautermin** zeigt Hinweise, wenn der erste Tag kein Werktag ist, Bewilligungen offen sind oder der Auftrag noch nicht komplett ist (zum Beispiel Anzahlung). Die Karte im Leitstand schreibt «Offen: …» vor den nächsten Schritt. Den Filter **Standort** gibt es nur, wenn Projekte an mehreren Standorten laufen. Halora: Projektleitung wird nur, wer Visa geben darf; sonst die Person aus Einstellungen › Zuständigkeiten, die Rolle Projektleitung oder die Geschäftsleitung. Die **Übergabe** lässt sich bei offenen Mängeln auch nicht auf «Nicht nötig» setzen.
 - 01.01.2027: Nach der Inbetriebnahme steht das Projekt auf **In Betrieb**. **Abgeschlossen** ist es erst, wenn die Pflichtschritte im Fahrplan, die Mängel und alle Raten erledigt sind. Der Leitstand zeigt **Nach Standort** nur Standorte mit Projekten. Im Fahrplan stehen die Schritte in Klartext (z. B. «Technisches Anschlussgesuch (TAG)», «Material bestellt / bereit»). **Automatisch geplant** nennt den Meilenstein der Kunden-Mail.
 - 01.01.2027: Kundenportal (Halora, noch aus): Der Kunde sieht unter «Projekt» neu die **offenen Punkte** nach der Abnahme: Vorbehalte aus dem Abnahme-Rapport und eigene Meldungen, jeden nur einmal. Von Hand erfasste Mängel und deine Notizen bleiben intern.
 - 01.01.2027: Kundenportal (Halora, noch aus): Ein Meilenstein gilt für den Kunden erst als abgeschlossen, wenn wirklich gebaut wurde. Ein von Hand abgehakter späterer Schritt (zum Beispiel «Pronovo angemeldet») macht **Vorbereitung** und **Montage** nicht mehr fertig; das tut erst der Baustand (Montage begonnen oder Inbetriebnahme). Schritte, die nur dadurch als erledigt gelten, stehen beim Kunden nicht als einzeln bestätigt.

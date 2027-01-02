@@ -7,11 +7,13 @@ import { Button } from '@/components/ui/button'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
 import { melde } from '@/services/meldungen'
-import { useTag } from '../hooks/useBaustelle'
+import { usePersonen, useTag } from '../hooks/useBaustelle'
 import { pflichtPause } from '../lib/arbeitsgesetz'
 import { heute, plusTage, zuerich } from '../lib/zeit'
 import { teamStoppen } from '../services/monteur'
 import type { Rapport, TeamPerson } from '../types'
+
+const ID = /^[0-9a-f]{8}-[0-9a-f]{4}-/i
 
 /**
  * Teamzeit im Rapport: wer heute dabei ist, wann der Sicherheits-Check war, und «Feierabend fürs Team» mit Pause.
@@ -37,7 +39,11 @@ export function TeamZeitAbschnitt({
   const [pause, setPause] = useState<string | null>(null)
   const [laeuft, setLaeuft] = useState(false)
   const vorschlag = pflichtPause(stunden, 0)
-  const namen = r.team.length ? r.team : team.map((p) => p.name)
+  const personen = usePersonen()
+  // Die Teamzeit speichert Personen-IDs, der IBN-Rapport Namen: IDs immer als Name zeigen, nie roh (Prüfrunde 5/6, S5).
+  const nameVon = (x: string) =>
+    team.find((p) => p.id === x)?.name ?? personen.data?.find((p) => p.id === x)?.name ?? (ID.test(x) ? null : x)
+  const namen = (r.team.length ? r.team.map(nameVon) : team.map((p) => p.name)).filter((n): n is string => Boolean(n))
 
   async function feierabend() {
     setLaeuft(true)
