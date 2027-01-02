@@ -35,6 +35,11 @@ export function Cockpit({
   const offen = daten.zahlungen.filter((z) => z.status === 'offen')
   const betrag = (z: (typeof offen)[number]) => z.offen_rappen ?? z.betrag_rappen ?? 0
   const lieferanten = offen.filter((z) => z.kategorie !== 'Lohn')
+  // Dazu freigegebene Eingangsrechnungen, die noch nicht als Zahlung erfasst sind (Prüfrunde 6, N8).
+  const schulden = [
+    ...lieferanten.map((z) => ({ rappen: betrag(z), faellig_am: z.faellig_am })),
+    ...(daten.eingangBereit ?? []).map((x) => ({ rappen: x.betrag_rappen, faellig_am: x.faellig_am })),
+  ]
   const debitoren = daten.rechnungen.reduce((s, r) => s + r.offen_rappen, 0)
   const ueberfaellig = daten.rechnungen
     .filter((r) => r.faellig_am && r.faellig_am < heute)
@@ -71,14 +76,12 @@ export function Cockpit({
     {
       label: t('finanzen.cockpit.lieferanten'),
       wert: formatChf(
-        lieferanten.reduce((s, z) => s + betrag(z), 0),
+        schulden.reduce((s, z) => s + z.rappen, 0),
         { mitWaehrung: true },
       ),
       klein: t('finanzen.cockpit.faellig7', {
         betrag: formatChf(
-          lieferanten
-            .filter((z) => !z.faellig_am || z.faellig_am <= plusTage(heute, 7))
-            .reduce((s, z) => s + betrag(z), 0),
+          schulden.filter((z) => !z.faellig_am || z.faellig_am <= plusTage(heute, 7)).reduce((s, z) => s + z.rappen, 0),
         ),
       }),
     },

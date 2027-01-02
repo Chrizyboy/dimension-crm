@@ -52,24 +52,12 @@ function mitStufe(r: RechnungVoll, stufe: number, mahnfristTage: number): Rechnu
 async function perMail(r: RechnungVoll, stufe: number, an: string, ts: TFunction, mahnfristTage: number) {
   const vorschau = mitStufe(r, stufe, mahnfristTage)
   const pdf = await rechnungPdfAblegen(r, await rechnungPdf(vorschau, ts, stufe), stufe)
-  const werte = {
-    nummer: r.nummer ?? '',
-    titel: r.titel,
-    betrag: formatChf(r.offen_rappen, { mitWaehrung: true }),
-    faellig: r.faellig_am ? formatDatum(r.faellig_am) : '',
-    frist: vorschau.mahnfrist ? formatDatum(vorschau.mahnfrist) : '',
-    stufe,
-    // Grussformel und Anrede wie bei «Per Mail»: ohne sie ging die Erinnerung mit «{{absender}} {{firma}}»
-    // hinaus (Prüfrunde 5, B1). Absender ist, wer den Mahnlauf freigibt.
-    absender: useAnmeldung.getState().ich?.name ?? '',
-    firma: r.firma_daten.name,
-    anrede: mailAnrede(ts, r.empfaenger.name),
-  }
+  const { betreff, text } = mahnMail(r, stufe, ts, mahnfristTage, useAnmeldung.getState().ich?.name ?? '')
   await mailVorbereiten(
     {
       an,
-      betreff: ts(stufe ? 'rechnungen.mailtext.mahnungBetreff' : 'rechnungen.mailtext.erinnerungBetreff', werte),
-      text: ts(stufe ? 'rechnungen.mailtext.mahnungText' : 'rechnungen.mailtext.erinnerungText', werte),
+      betreff,
+      text,
       sprache: r.sprache,
       art: stufe ? 'mahnung' : 'zahlungserinnerung',
       kontakt_id: r.kontakt_id,
@@ -92,4 +80,35 @@ export async function pdfsZusammen(teile: Uint8Array[]): Promise<Uint8Array> {
     for (const seite of await ganz.copyPages(doc, doc.getPageIndices())) ganz.addPage(seite)
   }
   return ganz.save()
+}
+
+/**
+ * Betreff und Text der Zahlungserinnerung (Stufe 0) oder Mahnung. Grussformel und Anrede wie bei «Per Mail»: ohne
+ * sie ging die Erinnerung mit «{{absender}} {{firma}}» hinaus (Prüfrunde 5, B1). Absender ist, wer den Mahnlauf
+ * freigibt. Eigene Funktion, damit ein Test belegt, dass kein Platzhalter stehen bleibt.
+ */
+export function mahnMail(
+  r: Pick<RechnungVoll, 'nummer' | 'titel' | 'offen_rappen' | 'faellig_am' | 'firma_daten' | 'empfaenger'> &
+    Partial<RechnungVoll>,
+  stufe: number,
+  ts: TFunction,
+  mahnfristTage: number,
+  absender: string,
+): { betreff: string; text: string } {
+  const frist = stufe ? plusTage(heuteZuerich(), mahnfristTage) : null
+  const werte = {
+    nummer: r.nummer ?? '',
+    titel: r.titel,
+    betrag: formatChf(r.offen_rappen, { mitWaehrung: true }),
+    faellig: r.faellig_am ? formatDatum(r.faellig_am) : '',
+    frist: frist ? formatDatum(frist) : '',
+    stufe,
+    absender,
+    firma: r.firma_daten.name,
+    anrede: mailAnrede(ts, r.empfaenger.name),
+  }
+  return {
+    betreff: ts(stufe ? 'rechnungen.mailtext.mahnungBetreff' : 'rechnungen.mailtext.erinnerungBetreff', werte),
+    text: ts(stufe ? 'rechnungen.mailtext.mahnungText' : 'rechnungen.mailtext.erinnerungText', werte),
+  }
 }

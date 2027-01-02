@@ -10,7 +10,7 @@ import { formatDatum } from '@/lib/format'
 import { melde } from '@/services/meldungen'
 import { useAktion } from '../hooks/useAktion'
 import { useFeiertage, useNeuLaden, useStandorte } from '../hooks/useProjekte'
-import { alsIso, endeNachWerktagen, naechsterWerktag } from '../lib/zeitplan'
+import { alsIso, endeNachWerktagen, naechsterWerktag, werktage } from '../lib/zeitplan'
 import { bauPlanen, bauRueckgaengig } from '../services/projekte'
 import type { Projekt } from '../types'
 
@@ -45,6 +45,18 @@ export function BauDialog({
   const bis = w.bis || (w.von ? endeNachWerktagen(w.von, tage, frei) : '')
   // «Heute» wie die Datenbank (Zürich), sonst sind App und Datenbank um Mitternacht verschiedener Meinung.
   const vergangen = Boolean(bis) && bis < new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Zurich' })
+
+  // Hinweise, keine Sperre: Der Bau lässt sich trotzdem planen, aber nicht mehr ohne es zu sehen (Prüfrunde 6, S3/M4).
+  const warnungen = [
+    w.von && werktage(w.von, w.von, frei) === 0 ? t('projekte.bau.warnKeinWerktag') : null,
+    (projekt.stand?.bewilligungen_offen ?? 0) > 0
+      ? t('projekte.bau.warnBewilligungen', { count: projekt.stand?.bewilligungen_offen ?? 0 })
+      : null,
+    projekt.stand?.phasen.some((ph) => ph.phase === 'auftrag' && ph.erledigt < ph.gesamt)
+      ? t('projekte.bau.warnAuftrag')
+      : null,
+  ].filter((x): x is string => Boolean(x))
+  const dauer = w.von && bis ? werktage(w.von, bis, frei) : tage
 
   async function speichern(mitTermin: boolean) {
     let ergebnis = ''
@@ -122,7 +134,7 @@ export function BauDialog({
               }}
             />
           </Feld>
-          <Feld id="bau-bis" label={t('projekte.feld.bis')} hinweis={t('projekte.bau.werktage', { count: tage })}>
+          <Feld id="bau-bis" label={t('projekte.feld.bis')} hinweis={t('projekte.bau.werktage', { count: dauer })}>
             <Input
               id="bau-bis"
               type="date"
@@ -134,6 +146,13 @@ export function BauDialog({
             />
           </Feld>
         </div>
+        {warnungen.length > 0 && (
+          <ul role="status" className="bg-warn-soft mt-3 flex list-disc flex-col gap-1 rounded-md p-3 pl-7 text-sm">
+            {warnungen.map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
+        )}
         {vergangen ? (
           <div role="alert" className="bg-warn-soft mt-3 flex flex-col gap-2 rounded-md p-3 text-sm">
             <p>{t('projekte.bau.vergangen')}</p>
