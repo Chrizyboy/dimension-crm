@@ -74,23 +74,27 @@ export function VariantenBox({ o }: { o: Offerte }) {
   const [bearbeiten, setBearbeiten] = useState(false)
   const waehlen = useOffertAenderung((k: string) => setzeAngaben(o.id, { variante: k }))
   const betrag = o.betragRappen ?? 0
+  // Prüfrunde 6 (Verkauf N10): nach der Annahme gilt, was unterschrieben ist; die Varianten sind nur noch zum Ansehen.
+  const fest = o.status === 'angenommen'
   return (
     <Box
       titel={t('offerten.varianten.titel')}
       rechts={
-        <span className="flex flex-wrap justify-end gap-1">
-          {!o.richtofferte && <VarianteAusPdf o={o} />}
-          <Button
-            size="sm"
-            variant="ghost"
-            onClick={() => {
-              setBearbeiten(true)
-            }}
-          >
-            <Pencil />
-            {t(o.varianten.length ? 'offerten.varianten.bearbeiten' : 'offerten.varianten.erfassen')}
-          </Button>
-        </span>
+        !fest && (
+          <span className="flex flex-wrap justify-end gap-1">
+            {!o.richtofferte && <VarianteAusPdf o={o} />}
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => {
+                setBearbeiten(true)
+              }}
+            >
+              <Pencil />
+              {t(o.varianten.length ? 'offerten.varianten.bearbeiten' : 'offerten.varianten.erfassen')}
+            </Button>
+          </span>
+        )
       }
     >
       {o.varianten.length === 0 ? (
@@ -142,7 +146,7 @@ export function VariantenBox({ o }: { o: Offerte }) {
                     {t('offerten.varianten.pdf')}
                   </Button>
                 )}
-                {!gewaehlt && (
+                {!gewaehlt && !fest && (
                   <Button
                     size="sm"
                     variant="secondary"
