@@ -6,6 +6,12 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.79
+
+- Projektleitung im Mandat Halora ist nur noch, wer das Recht dazu hat; sonst übernimmt die zuständige Projektleitung oder die Geschäftsleitung.
+- Aufgaben «… stellen» erledigen sich, sobald die Rechnung gestellt ist. Übergabe «nicht nötig» geht erst ohne offene Mängel.
+- Bautermin warnt bei Wochenende, offenen Bewilligungen und unvollständigem Auftrag. Fahrplan-Karte zeigt «Offen: …», Teamzeit zeigt Namen, das Cockpit zählt freigegebene Eingangsrechnungen mit.
+
 ## 1.3.78
 
 - Kurz nach Mitternacht zeigt Halora Work jetzt das richtige Datum. Bisher rechnete die Datenbank in Weltzeit, darum stand bis 01:00 Uhr (im Sommer bis 02:00 Uhr) noch das Datum von gestern, zum Beispiel bei «Erstellt am», Fälligkeiten und Fristen.
