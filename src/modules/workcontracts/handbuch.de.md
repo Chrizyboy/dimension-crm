@@ -116,6 +116,7 @@ Unter **Mein Konto** die eigene Unterschrift ablegen, dann den Vertrag neu erste
 
 ## Neu {#neu}
 
+- 01.01.2027: Kundenportal (Halora, noch aus): Der **Bestätigungscode** per E-Mail und der **Empfangsbeleg** nach der Unterschrift kommen im Halora-Design wie alle Kundenmails, mit Logo, zuständiger Person und Firmenangaben. Der Text bleibt gleich, ein Link steht weiterhin nicht darin.
 - 01.01.2027: Halora-AGB wie auf halora.ch: Ziffer 8.2 beginnt mit «Hält die Unmöglichkeit der Lieferung …», in 15.3 entfernt die Halora Energie AG das Werk (statt «der Unternehmer»), 20.1 heisst «Streitbeilegung». Dimension Solaire bleibt unverändert.
 - 01.01.2027: Halora nur noch Deutsch: Ein Auftrag im Mandat Halora entsteht immer deutsch, das Feld **Vertragssprache** fällt dort weg. Neue Offerten, Werkverträge und Rechnungen von Halora sind deutsch, auch wenn am Kunden Französisch steht. Dimension Solaire bleibt unverändert.
 - 01.01.2027: Der Werkvertrag nennt alle Anlagen der Offerte (z. B. Photovoltaik und Wärmepumpe), auch ohne Modulzahl die Solaranlage im Material. **Auftrag erstellen** hakt die Optionen der gewählten Variante (z. B. Batterie) schon an. Ist die Rechnung zu einer Rate gestellt, zeigt der Vertrag deren Fälligkeit. Unterschreibt der Kunde im Portal, nennt die Vorschau die Person, die für uns unterschreibt, erst bei der Freigabe.

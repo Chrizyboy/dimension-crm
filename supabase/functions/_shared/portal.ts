@@ -8,6 +8,7 @@ import { zweckAnfrage, type ZweckAnfrage } from './portal_anfrage.ts'
 import { ERGAENZUNG_AKTIONEN, ergaenzungAnfrage, type ErgaenzungAnfrage } from './portal_ergaenzung.ts'
 import { wahlAnfrage, type WahlAnfrage } from './portal_wahl.ts'
 import { leseZeichnung, type Zeichnung } from './portal_zeichnung.ts'
+import { kundenRahmen, type InlineBild, type RahmenDaten } from './kundenmail.ts'
 
 /** Was das Portal will. */
 export type PortalAnfrage =
@@ -149,6 +150,38 @@ export function portalAnfrage(k: unknown): PortalAnfrage {
   return { art: 'fehler', fehler: 'aktion' }
 }
 
+/** Eine Mail des Portals: `html` ist die schlichte Fassung, `inhalt` nur der Text für den Kundenmail-Rahmen. */
+export interface PortalMail {
+  an: string
+  betreff: string
+  html: string
+  inhalt: string
+}
+
+/** Absatz im Kundenmail-Rahmen. Nebentext in #4b4b52 (Kontrast über 6:1), nie kleiner als 13 px. */
+const absatz = (text: string, neben = false) =>
+  `<p style="margin:0 0 14px 0${neben ? ';font-size:13px;color:#4b4b52' : ''}">${text}</p>`
+
+/** Telefonnummer, die am Handy nicht mitten in der Zahl umbricht. */
+const amStueck = (nr: string) => (nr ? `<span style="white-space:nowrap">${nr}</span>` : '')
+
+/**
+ * Setzt eine Mail des Portals in den Kundenmail-Rahmen (Logo, zuständige Person, Firmenangaben; Entscheid 0089).
+ * Ohne Angaben aus der Datenbank bleibt die schlichte Fassung: der Rahmen darf einen Code nie aufhalten. Bewusst
+ * ohne Knopf zum Portal und ohne Impressum-Link: in diesen Mails steht kein Link ins Web, damit niemand lernt,
+ * sich über einen Link aus einer Mail anzumelden.
+ */
+export function imRahmen(
+  mail: PortalMail,
+  daten: RahmenDaten | null | undefined,
+): { mail: { an: string; betreff: string; html: string }; inline: InlineBild[] } {
+  const schlicht = { an: mail.an, betreff: mail.betreff, html: mail.html }
+  if (!daten || typeof daten !== 'object' || !daten.mandant) return { mail: schlicht, inline: [] }
+  const firma = daten.firma ? { ...daten.firma, impressum: null, datenschutz: null } : null
+  const r = kundenRahmen(mail.inhalt, { ...daten, firma, portal: null })
+  return { mail: { ...schlicht, html: r.html }, inline: r.inline }
+}
+
 /** Antwort der Datenbank auf «Code anfordern» (portal_code_anfordern). */
 export interface CodeAuftrag {
   senden: boolean
@@ -186,7 +219,7 @@ function sicher(s: string): string {
  * Baut die Mail mit dem Anmeldecode. Bewusst ohne Link: wer den Code will, tippt ihn im offenen Portal ein. So
  * lernt niemand, in einer Mail von «Halora» auf einen Link zu klicken und sich dort anzumelden.
  */
-export function baueCodeMail(a: CodeAuftrag): { an: string; betreff: string; html: string } | null {
+export function baueCodeMail(a: CodeAuftrag): PortalMail | null {
   if (!a.senden || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
   return codeMail(a, TEXTE[a.sprache === 'fr' ? 'fr' : 'de'])
 }
@@ -220,7 +253,7 @@ const TEXTE_UNTERSCHRIFT = {
 }
 
 /** Mail mit dem Bestätigungscode für die Unterschrift (wenn der Kanal «mail» eingestellt ist). Ohne Link. */
-export function baueUnterschriftMail(a: UnterschriftAuftrag): { an: string; betreff: string; html: string } | null {
+export function baueUnterschriftMail(a: UnterschriftAuftrag): PortalMail | null {
   if (!a.senden || a.kanal !== 'mail' || !a.an || !a.code || !/^\d{6}$/.test(a.code)) return null
   return codeMail(a, TEXTE_UNTERSCHRIFT[a.sprache === 'fr' ? 'fr' : 'de'])
 }
@@ -294,7 +327,7 @@ function schweiz(iso: string): { tag: string; zeit: string } | null {
  * Empfangsbeleg nach der Unterschrift: was, wann, und wo Vertrag und Nachweis liegen. Ohne Link und ohne Preis, wie
  * die Code-Mails. Geht von selbst hinaus (Chris 29.12.2026: «Nur Anmelde-Codes und Empfangsbelege»).
  */
-export function baueEmpfangMail(a: EmpfangAuftrag): { an: string; betreff: string; html: string } | null {
+export function baueEmpfangMail(a: EmpfangAuftrag): PortalMail | null {
   const wann = a.am ? schweiz(a.am) : null
   if (!a.senden || !a.an || !wann) return null
   const t = TEXTE_EMPFANG[a.sprache === 'fr' ? 'fr' : 'de']
@@ -316,6 +349,13 @@ ${zeile(stand)}
 ${zeile(t.wo)}
 ${zeile(t.fuss(telefon), 'font-size:13px;color:#4b4b52;margin:24px 0 28px 0')}
 </td></tr></table></td></tr></table>`,
+    inhalt: [
+      absatz(t.hallo(sicher(a.name || ''))),
+      absatz(t.text(nummer, wann.tag, wann.zeit)),
+      absatz(stand),
+      absatz(t.wo),
+      absatz(t.fuss(amStueck(telefon)), true),
+    ].join(''),
   }
 }
 
@@ -367,7 +407,7 @@ const TEXTE_MELDUNG = {
  * Empfangsbeleg für eine Frage, Nachricht, Störung oder einen Mangel aus dem Portal: was eingegangen ist, bis wann
  * wir uns melden, und die Telefonnummer für Dringendes. Ohne Link und ohne den Text des Kunden.
  */
-export function baueMeldungMail(a: MeldungEmpfang): { an: string; betreff: string; html: string } | null {
+export function baueMeldungMail(a: MeldungEmpfang): PortalMail | null {
   const wann = a.am ? schweiz(a.am) : null
   if (!a.senden || !a.an || !wann) return null
   const fr = a.sprache === 'fr'
@@ -395,13 +435,21 @@ ${bis ? zeile(t.bis(bis)) : ''}
 ${zeile(t.wo)}
 ${zeile(t.fuss(telefon), 'font-size:13px;color:#4b4b52;margin:24px 0 28px 0')}
 </td></tr></table></td></tr></table>`,
+    inhalt: [
+      absatz(t.hallo(sicher(a.name || ''))),
+      absatz(m(t.text(was, wann.tag, wann.zeit))),
+      nummer ? absatz(m(t.nummer(nummer))) : '',
+      bis ? absatz(t.bis(bis)) : '',
+      absatz(t.wo),
+      absatz(t.fuss(amStueck(telefon)), true),
+    ].join(''),
   }
 }
 
 type CodeTexte = (typeof TEXTE)['de']
 
 /** Gemeinsames Gerüst der Mails mit einem Code. */
-function codeMail(a: CodeAuftrag, t: CodeTexte): { an: string; betreff: string; html: string } {
+function codeMail(a: CodeAuftrag, t: CodeTexte): PortalMail {
   const absender = sicher(a.absender || 'Halora Energie')
   const marke = absender.split(' ')[0] ?? absender
   const zahl = a.code ?? ''
@@ -419,5 +467,12 @@ function codeMail(a: CodeAuftrag, t: CodeTexte): { an: string; betreff: string; 
 <p style="font-size:14px;color:#4b4b52;margin:8px 0 0 0">${t.gueltig(a.gueltig_min ?? 10)}</p>
 <p style="font-size:13px;color:#4b4b52;margin:24px 0 28px 0">${t.fuss}</p>
 </td></tr></table></td></tr></table>`,
+    inhalt: [
+      absatz(t.hallo(sicher(a.name || ''))),
+      absatz(t.text),
+      `<p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:6px 0 16px 0;padding:14px 0;text-align:center;background:#fdf3dc;border-radius:8px">${code}</p>`,
+      absatz(t.gueltig(a.gueltig_min ?? 10), true),
+      absatz(t.fuss, true),
+    ].join(''),
   }
 }
