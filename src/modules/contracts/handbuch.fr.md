@@ -1,5 +1,5 @@
 ---
-stand: 2027-01-01
+stand: 2027-01-02
 rollen: innendienst, verkauf, buchhaltung, geschaeftsleitung
 ---
 
@@ -89,6 +89,7 @@ Seuls les contrats avec formule la reçoivent automatiquement. Pour les anciens 
 
 ## Nouveautés {#neu}
 
+- 02.01.2027 : le prix TTC du contrat correspond exactement au montant de la facture annuelle (TVA au centime près, sans arrondi à 5 centimes). La ligne **Arrondi** disparaît.
 - 01.01.2027: Halora uniquement en allemand : les contrats de maintenance de Halora sont en allemand, le champ **Langue du contrat** disparaît dans le mandat Halora. Dimension Solaire ne change pas.
 - 01.01.2027 : un début de contrat avant 2000, plus de deux ans à l’avance ou (pour un nouveau contrat) plus d’un an en arrière est refusé. La TVA est indiquée au centime près, le prix TTC arrondi à 5 centimes ; la différence figure sur la ligne **Arrondi**.
 - 09.12.2026 : En haut du contrat, la chaîne **Client › … › Projet › Maintenance** ; chaque élément ouvre son dossier. Les chiffres en haut ne montrent que ce qui n’est pas 0.

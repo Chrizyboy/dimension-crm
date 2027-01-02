@@ -6090,8 +6090,7 @@
       "inkl": "Pro Jahr inkl. MWST",
       "hinweisTarif": "Vorschlag aus dem Tarif der Website. Ein tieferer Preis gilt als Rabatt und steht auf der Rechnung als eigene Zeile.",
       "hinweisAnfrage": "Über 100 kWp gibt es keinen Tarif: bitte den offerierten Preis eingeben.",
-      "abweichung": "{{prozent}} % Rabatt",
-      "rundung": "Rundung"
+      "abweichung": "{{prozent}} % Rabatt"
     },
     "bedingungen": {
       "kurz": "Danach verlängert sich der Vertrag jeweils um {{verl}} Jahr, Kündigung {{monate}} Monate vor Ablauf. Rechnung jährlich im Voraus, zahlbar in {{tage}} Tagen. Halora Work legt sie {{vorlauf}} Tage vorher als Entwurf an."
@@ -7975,9 +7974,10 @@
         "zahlung": "Zahlung",
         "periode": "Leistungsperiode",
         "datei": "Datei",
-        "inCompta": "in Compta › factures {{jahr}}",
-        "ablageGleich": "wird gleich in Compta › factures {{jahr}} abgelegt",
-        "ablageFehler": "Ablage in Compta hat nicht geklappt, wird stündlich neu versucht",
+        "inCompta": "in {{ordner}}",
+        "ablageGleich": "wird gleich in {{ordner}} abgelegt",
+        "ablageKeine": "wird nicht in SharePoint abgelegt, für dieses Mandat ist kein Ordner eingetragen",
+        "ablageFehler": "Ablage in SharePoint hat nicht geklappt, wird stündlich neu versucht",
         "von": "Hochgeladen von",
         "anAbaninja": "PDF an AbaNinja geschickt"
       }

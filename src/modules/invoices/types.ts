@@ -273,6 +273,8 @@ export interface Eingangsrechnung {
   ablage_fehler: string | null
   abgelegt: boolean
   an_abaninja: boolean
+  /** Ablage-Ordner des Mandats für die Anzeige, null = dieses Mandat legt nicht in SharePoint ab. */
+  ablage_ordner: string | null
 }
 
 /** Anteil der Leistungsperiode je Jahr (intern.eingang_abgrenzung). */

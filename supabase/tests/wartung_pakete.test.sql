@@ -3,7 +3,7 @@
 -- Rabattzeile, ohne doppelte) und Einstellung nur Administration.
 -- Ausführen: npm run db:test
 begin;
-select plan(17);
+select plan(18);
 
 insert into auth.users (id, email) values ('00000000-0000-0000-0000-0000000036a1', 'wp-verkauf@test.local');
 insert into public.personen (id, kuerzel, name, auth_user_id, rolle, rechte) values
@@ -48,6 +48,9 @@ select is((select jsonb_array_length(positionen) from public.rechnungen
             where wartungsvertrag_id = '00000000-0000-0000-0000-0000000036d1'), 2, 'Tarif und Rabatt als Zeilen');
 select is((select (positionen -> 1 ->> 'preis_rappen')::int from public.rechnungen
             where wartungsvertrag_id = '00000000-0000-0000-0000-0000000036d1'), -6900, 'Rabais CHF 69');
+select is((select total_rappen from public.rechnungen where wartungsvertrag_id = '00000000-0000-0000-0000-0000000036d1'),
+  (select preis_rappen::bigint from public.wartungsvertraege where id = '00000000-0000-0000-0000-0000000036d1'),
+  'Preis inkl. MWST im Vertrag = Total der Jahresrechnung (Prüfrunde 6, N17)');
 select public.wartung_jahreslauf();
 select is((select count(*) from public.rechnungen where wartungsvertrag_id = '00000000-0000-0000-0000-0000000036d1'),
   1::bigint, 'Zweiter Lauf erzeugt keine doppelte Rechnung');

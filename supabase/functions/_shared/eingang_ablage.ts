@@ -1,7 +1,8 @@
 // Eingangsrechnungen in Compta ablegen (Chris 27.11.2026): SharePoint-Bibliothek «Administration», Ordner
 // «Compta/factures <Jahr>» (Jahr der Leistungsperiode). Ändert sich Name oder Jahr später (Korrektur beim Prüfen),
 // wird die Datei umbenannt bzw. verschoben, nicht doppelt abgelegt. Läuft im Zeitplan; was offen ist, sagt die
-// Datenbank (eingang_ablage_offen).
+// Datenbank (eingang_ablage_offen), auch Bibliothek und Ordner je Mandat (Dimension wie bisher, andere Mandate nur mit
+// eigenem Eintrag unter einstellungen.finanzen.eingang.ablage.mandate.<mandat>, Prüfrunde 6, 02.01.2027).
 
 import { dienst } from './datenbank.ts'
 import { DienstFehler } from './http.ts'
@@ -16,6 +17,8 @@ interface Offen {
   dateiname: string
   jahr: number
   item_id: string | null
+  bibliothek: string
+  ordner: string
 }
 
 /** Ordner für ein Jahr aus der Vorlage «Compta/factures {jahr}». */
@@ -27,18 +30,22 @@ export function comptaOrdner(vorlage: string | undefined, jahr: number): string 
 export async function eingangAblegen(s: MsEinstellungen, limit = 10): Promise<string> {
   const offen = await dienst.rpc<Offen[]>('eingang_ablage_offen', { p_limit: limit })
   if (!offen.length) return 'nichts offen'
-  const [f] = await dienst.lies<{ wert: { eingang?: { ablage?: { bibliothek?: string; ordner?: string } } } }[]>(
-    'einstellungen?schluessel=eq.finanzen&select=wert',
-  )
-  const cfg = f?.wert.eingang?.ablage ?? {}
   const personId = await ablagePerson({ person: (await ablageEinstellung())?.person })
   if (!personId) return 'keine verbundene Person'
-  const laufwerk = await laufwerkId(personId, { ...s, sharepoint_bibliothek: cfg.bibliothek ?? 'Administration' })
-  const cache = new Map<string, { id: string; webUrl: string }>()
+  const laufwerke = new Map<string, string>()
+  // Ordner-Cache je Bibliothek: gleiche Pfade in zwei Bibliotheken sind verschiedene Ordner.
+  const caches = new Map<string, Map<string, { id: string; webUrl: string }>>()
   let ok = 0
   for (const o of offen) {
-    const ordner = comptaOrdner(cfg.ordner, o.jahr)
+    const ordner = comptaOrdner(o.ordner, o.jahr)
     try {
+      let laufwerk = laufwerke.get(o.bibliothek)
+      if (!laufwerk) {
+        laufwerk = await laufwerkId(personId, { ...s, sharepoint_bibliothek: o.bibliothek })
+        laufwerke.set(o.bibliothek, laufwerk)
+        caches.set(laufwerk, new Map())
+      }
+      const cache = caches.get(laufwerk) ?? new Map<string, { id: string; webUrl: string }>()
       let r: { id: string; url: string }
       if (o.item_id) {
         const eltern = await pfadSicher(personId, laufwerk, ordner, cache)

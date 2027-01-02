@@ -6090,8 +6090,7 @@
       "inkl": "Par an TVA incl.",
       "hinweisTarif": "Proposition selon le tarif du site. Un prix plus bas compte comme rabais et figure sur la facture comme ligne séparée.",
       "hinweisAnfrage": "Au-delà de 100 kWc, il n’y a pas de tarif : veuillez saisir le prix offert.",
-      "abweichung": "{{prozent}} % de rabais",
-      "rundung": "Arrondi"
+      "abweichung": "{{prozent}} % de rabais"
     },
     "bedingungen": {
       "kurz": "Ensuite, le contrat se renouvelle de {{verl}} an, résiliation {{monate}} mois avant l’échéance. Facture annuelle à l’avance, payable à {{tage}} jours. Halora Work la prépare {{vorlauf}} jours avant comme brouillon."
@@ -7975,9 +7974,10 @@
         "zahlung": "Paiement",
         "periode": "Période de prestation",
         "datei": "Fichier",
-        "inCompta": "dans Compta › factures {{jahr}}",
-        "ablageGleich": "sera classée sous peu dans Compta › factures {{jahr}}",
-        "ablageFehler": "Le classement dans Compta a échoué, nouvel essai chaque heure",
+        "inCompta": "dans {{ordner}}",
+        "ablageGleich": "sera classée sous peu dans {{ordner}}",
+        "ablageKeine": "n’est pas classée dans SharePoint, aucun dossier n’est défini pour ce mandat",
+        "ablageFehler": "Le classement dans SharePoint a échoué, nouvel essai chaque heure",
         "von": "Déposée par",
         "anAbaninja": "PDF envoyé à AbaNinja"
       }

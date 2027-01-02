@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { Katalog } from '../types'
 import {
   brauchtBestandsaufnahme,
+  inklWieRechnung,
   kuendbarBis,
   laeuftBis,
   mindestBis,
@@ -63,5 +64,11 @@ describe('Laufzeit nach Bedingungen', () => {
     expect(brauchtBestandsaufnahme(false, 2023, 2026, 2)).toBe(true)
     expect(brauchtBestandsaufnahme(false, 2025, 2026, 2)).toBe(false)
     expect(brauchtBestandsaufnahme(false, null, 2026, 2)).toBe(false)
+  })
+})
+
+describe('inklWieRechnung', () => {
+  it('rechnet wie die Rechnung, ohne 5-Rappen-Rundung (377.27 statt 377.25)', () => {
+    expect(inklWieRechnung(34900, 8.1)).toBe(37727)
   })
 })
