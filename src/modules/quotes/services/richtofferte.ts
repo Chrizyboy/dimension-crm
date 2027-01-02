@@ -132,6 +132,8 @@ export interface RichtofferteAbsender {
   email: string | null
   person: string
   personTelefon: string | null
+  /** Eigenes Foto der Person (Mein Konto, JPEG als Daten-Adresse); Chris 2.1.2027: «ein Bild vom Berater». */
+  personFoto?: string | null
 }
 
 /** Lädt Firma und eigenes Mobiltelefon (Mein Konto) für Kopf, Ansprechpartner und «Nächster Schritt». */
@@ -164,7 +166,7 @@ export async function ladeRichtofferteAbsender(
     if (r.error) throw r.error
     firma = r.data[0] ?? null
   }
-  const p = await db().from('personen').select('profil').eq('id', ich.id).maybeSingle()
+  const p = await db().from('personen').select('profil, portrait').eq('id', ich.id).maybeSingle()
   if (p.error) throw p.error
   const profil = (p.data?.profil ?? {}) as { mobil?: unknown }
   return {
@@ -177,6 +179,7 @@ export async function ladeRichtofferteAbsender(
     email: firma?.email ?? null,
     person: ich.name,
     personTelefon: typeof profil.mobil === 'string' && profil.mobil.trim() ? profil.mobil.trim() : null,
+    personFoto: p.data?.portrait ?? null,
   }
 }
 

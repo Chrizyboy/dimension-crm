@@ -127,3 +127,30 @@ describe('strassenKey (Prüfrunde 6, Kundin N6)', () => {
     expect(strassenKey('Rue de Vevey 10', 'fr')).toBe('headline')
   })
 })
+
+describe('Foto des Beraters (Chris 2.1.2027)', () => {
+  it('baut das PDF mit Foto, und ohne gültiges Foto ohne', async () => {
+    const { PDFDocument } = await import('pdf-lib')
+    const ergebnis = rechneRichtofferte(EINGABE, RICHTOFFERTE_PREISE, RICHTOFFERTE_REGELN)
+    const t = i18n.getFixedT('de')
+    for (const personFoto of ['data:image/jpeg;base64,kaputt', null]) {
+      const bytes = await richtoffertePdf(
+        {
+          nummer: '200098',
+          datum: new Date(2027, 0, 2),
+          kunde: KUNDE,
+          absender: { ...ABSENDER, personFoto },
+          ergebnis,
+          mwstProzent: 8.1,
+          unabhaengigkeit: '',
+          annahmen: [],
+          kicker: ['Photovoltaik'],
+          terminAb: null,
+          auswahl: { solar: true, waermepumpe: false, ladestation: false },
+        },
+        t,
+      )
+      expect((await PDFDocument.load(bytes)).getPageCount()).toBe(2)
+    }
+  })
+})
