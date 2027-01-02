@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.81
+
+- Im Projekt-Fahrplan heisst der Schritt «IAT» jetzt «Fertigstellungsanzeige»; die Checkliste Elektriker zeigt deutsche Kürzel (TAG, IA, SiNa, MP).
+
 ## 1.3.80
 
 - Wartungsverträge zeigen den Preis inkl. MWST jetzt genau wie die Jahresrechnung (ohne Rundung auf 5 Rappen).
