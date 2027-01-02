@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Skelett } from '@/components/ui/diverses'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { formatTelefon } from '@/lib/format'
+import { formatTelefon, heuteIso } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
@@ -73,7 +73,7 @@ export default function VorOrt({ g, verkaufschanceId, wert, ordner, onZurueck, o
   async function abschliessen(ergebnis: VorOrtErgebnis, text: string) {
     setSchliesst(true)
     try {
-      const heute = new Date().toISOString().slice(0, 10)
+      const heute = heuteIso()
       await geraet.aendern({
         ...daten,
         ergebnis,

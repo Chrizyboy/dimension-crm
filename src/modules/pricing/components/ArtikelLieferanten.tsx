@@ -5,7 +5,7 @@ import { AkteAbschnitt } from '@/components/shared/AkteAbschnitt'
 import { Auswahl } from '@/components/ui/auswahl'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { formatChf, formatDatum, parseChf } from '@/lib/format'
+import { formatChf, formatDatum, parseChf, heuteIso } from '@/lib/format'
 import { meldeFehler } from '@/services/fehler'
 import { melde } from '@/services/meldungen'
 import { useLieferanten, useLieferantenpreise, usePreisAenderung } from '../hooks/usePreise'
@@ -14,7 +14,7 @@ import type { Artikel } from '../types'
 import { PreisFeld } from './PreisFeld'
 
 function heute(): string {
-  return new Date().toISOString().slice(0, 10)
+  return heuteIso()
 }
 
 /**

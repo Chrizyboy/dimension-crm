@@ -3,6 +3,7 @@
  * (Prüfung durch zweite Person 3 Arbeitstage vor der Eingabe, Postversand «post_arbeitstage» vorher).
  */
 import type { Dossier } from '../types'
+import { heuteIso } from '@/lib/format'
 
 /** Eine Zeile im Fristenplan. */
 export interface FristEintrag {
@@ -30,7 +31,7 @@ export function fristenplan(
   dossiers: Dossier[],
   o: { postTage?: number; von?: string; pruefenAb?: number | undefined } = {},
 ): FristEintrag[] {
-  const von = o.von ?? new Date().toISOString().slice(0, 10)
+  const von = o.von ?? heuteIso()
   const post = o.postTage ?? 2
   const pruefenAb = o.pruefenAb ?? 10_000_000
   const liste: FristEintrag[] = []
@@ -64,7 +65,7 @@ export function fristenplan(
 }
 
 /** Offene Dossiers, deren Frist schon vorbei ist (älteste zuerst): gehören oben in die Agenda. */
-export function ueberfaellig(dossiers: Dossier[], heute = new Date().toISOString().slice(0, 10)): Dossier[] {
+export function ueberfaellig(dossiers: Dossier[], heute = heuteIso()): Dossier[] {
   return dossiers
     .filter((d) => d.spur === 'angebot' && (d.status === 'teilnahme' || d.status === 'kalkulation'))
     .filter((d) => {

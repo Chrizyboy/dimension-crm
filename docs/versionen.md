@@ -6,6 +6,10 @@ Neue Version: Abschnitt oben ergänzen und `version` in `package.json` erhöhen;
 Veröffentlichung von selbst. Die Vorschau ist nur zum Anschauen; Chris gibt im Chat frei, dann übernimmt Claude
 die Änderung mit Version und Abschnitt hier (docs/installation.md).
 
+## 1.3.78
+
+- Kurz nach Mitternacht zeigt Halora Work jetzt das richtige Datum. Bisher rechnete die Datenbank in Weltzeit, darum stand bis 01:00 Uhr (im Sommer bis 02:00 Uhr) noch das Datum von gestern, zum Beispiel bei «Erstellt am», Fälligkeiten und Fristen.
+
 ## 1.3.77
 
 - Kundenportal (Halora, noch aus): Die Mails, die das Portal von selbst schickt, kommen im **Halora-Design** wie alle Kundenmails: Anmeldecode, Bestätigungscode zum Werkvertrag und die Empfangsbelege (Unterschrift, Frage, Störungsmeldung). Mit Logo, zuständiger Person samt Foto und Handynummer und den Firmenangaben.

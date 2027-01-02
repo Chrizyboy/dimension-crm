@@ -1,4 +1,5 @@
 import type { Anlage } from '../types'
+import { heuteIso } from '@/lib/format'
 
 /** Eine laufende Garantie der Anlage für den Hinweis im Dialog. */
 export interface LaufendeGarantie {
@@ -15,7 +16,7 @@ export interface LaufendeGarantie {
 export function laufendeGarantien(
   a: Pick<Anlage, 'garantie_bis' | 'komponenten'> | null | undefined,
   komponente: string | null,
-  heute: string = new Date().toISOString().slice(0, 10),
+  heute: string = heuteIso(),
 ): LaufendeGarantie[] {
   if (!a) return []
   const liste: LaufendeGarantie[] = []
