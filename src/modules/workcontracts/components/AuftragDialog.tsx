@@ -333,7 +333,14 @@ function Formular({ o, onSchliessen }: { o: AuftragsOfferte; onSchliessen: (vert
           {t('werkvertraege.auftrag.mitVertrag')}
         </label>
         {fehler && (
-          <p role="alert" className="text-bad text-sm">
+          // Die Meldung steht unten im langen Fenster: hinführen, sonst sieht man nach «Speichern» nichts.
+          <p
+            role="alert"
+            className="text-bad text-sm"
+            ref={(el) => {
+              el?.scrollIntoView({ block: 'nearest' })
+            }}
+          >
             {fehler}
           </p>
         )}
