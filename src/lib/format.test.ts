@@ -1,4 +1,4 @@
-import { formatChf, formatDatum, formatRelativ, formatTelefon, parseChf, rundeAuf5Rappen } from './format'
+import { formatChf, formatDatum, formatRelativ, formatTelefon, heuteIso, parseChf, rundeAuf5Rappen } from './format'
 
 describe('formatChf', () => {
   it('setzt Apostroph als Tausendertrenner', () => {
@@ -57,5 +57,13 @@ describe('formatRelativ', () => {
   })
   it('zeigt ab 7 Tagen das Datum', () => {
     expect(formatRelativ('2026-10-01T12:00:00Z', 'de', jetzt)).toBe('01.10.2026')
+  })
+})
+
+describe('heuteIso', () => {
+  it('liefert kurz nach Mitternacht schon den Schweizer Tag (Prüfrunde 6)', () => {
+    expect(heuteIso(new Date('2027-01-01T23:52:00Z'))).toBe('2027-01-02')
+    expect(heuteIso(new Date('2027-07-01T22:30:00Z'))).toBe('2027-07-02')
+    expect(heuteIso(new Date('2027-01-02T10:00:00Z'))).toBe('2027-01-02')
   })
 })

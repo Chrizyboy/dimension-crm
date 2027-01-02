@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { Badge } from '@/components/ui/badge'
 import { Kopfzelle, Tabelle, TabelleKoerper, TabelleKopf, Zelle, Zeile } from '@/components/ui/tabelle'
 import { useAuswahl } from '@/hooks/useAuswahl'
-import { formatDatum } from '@/lib/format'
+import { formatDatum, heuteIso } from '@/lib/format'
 import type { Komponente } from '../types'
 import { Box } from './Box'
 
@@ -10,7 +10,7 @@ import { Box } from './Box'
 export function AnlageKomponenten({ komponenten }: { komponenten: Komponente[] }) {
   const { t } = useTranslation()
   const art = useAuswahl('komponente')
-  const heute = new Date().toISOString().slice(0, 10)
+  const heute = heuteIso()
   return (
     <Box titel={t('service.anlagen.komponenten')} rechts={<span className="zahlen">{komponenten.length}</span>}>
       {komponenten.length === 0 ? (

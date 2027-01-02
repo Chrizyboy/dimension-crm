@@ -9,6 +9,7 @@ import { useUi } from '@/stores/ui'
 import { useAktion } from '../hooks/useAktion'
 import { nachweisSpeichern } from '../services/submission'
 import type { NachweisArt } from '../types'
+import { heuteIso } from '@/lib/format'
 
 /**
  * Neuen Nachweis ablegen (Betreibungsauszug, SUVA, AHV, Steuern, Versicherung …). Die Gültigkeit rechnet die
@@ -32,7 +33,7 @@ export function NachweisDialog({
   const [w, setW] = useState({
     firma_id: vorgabe?.firma_id ?? firmen[0]?.id ?? '',
     art: vorgabe?.art ?? '',
-    ausgestellt_am: new Date().toISOString().slice(0, 10),
+    ausgestellt_am: heuteIso(),
     gueltig_bis: '',
     notiz: '',
   })

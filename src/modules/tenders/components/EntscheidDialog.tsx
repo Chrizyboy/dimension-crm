@@ -5,14 +5,14 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogInhalt } from '@/components/ui/dialog'
 import { Feld } from '@/components/ui/feld'
 import { Input } from '@/components/ui/input'
-import { formatChf, parseChf } from '@/lib/format'
+import { formatChf, parseChf, heuteIso } from '@/lib/format'
 import { feldFehler } from '@/lib/formular'
 import { useRegeln } from '../hooks/useSubmission'
 import { BRAUCHT } from '../lib/entscheide'
 import { entscheidSchema, type EntscheidFormular } from '../schema'
 import type { Dossier } from '../types'
 
-const heute = () => new Date().toISOString().slice(0, 10)
+const heute = () => heuteIso()
 
 /**
  * Fragt die Angaben zu einem Entscheid ab: No-Go-Grund bei «nicht teilnehmen», Datum bei «später», Form und

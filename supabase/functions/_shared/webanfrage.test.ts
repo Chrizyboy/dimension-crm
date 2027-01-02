@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
-import { adresseTeilen, nameTeilen, webAnfrage } from './webanfrage.ts'
+import { adresseTeilen, nameTeilen, tagInZuerich, webAnfrage } from './webanfrage.ts'
 
 // Felder wie der Offerten-Assistent auf dimension-solaire.ch nach validateLead; erfundene Personen.
 const OFFERTE = {
@@ -115,5 +115,14 @@ describe('adresseTeilen und nameTeilen', () => {
     expect(adresseTeilen('1630 Bulle')).toEqual({ plz: '1630', ort: 'Bulle' })
     expect(adresseTeilen('Bachstrasse 12', '5630')).toEqual({ strasse: 'Bachstrasse 12', plz: '5630' })
     expect(nameTeilen('Huber')).toEqual({ nachname: 'Huber' })
+  })
+})
+
+describe('tagInZuerich', () => {
+  it('rechnet einen Eingang kurz nach Mitternacht auf den Schweizer Tag (Prüfrunde 6)', () => {
+    expect(tagInZuerich('2027-01-01T23:52:00Z')).toBe('2027-01-02')
+    expect(tagInZuerich('2027-01-02')).toBe('2027-01-02')
+    expect(tagInZuerich(null, new Date('2027-01-01T23:10:00Z'))).toBe('2027-01-02')
+    expect(tagInZuerich('kein Datum', new Date('2027-01-02T08:00:00Z'))).toBe('2027-01-02')
   })
 })

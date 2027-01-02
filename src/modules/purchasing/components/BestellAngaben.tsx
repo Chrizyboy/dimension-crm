@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { AkteAbschnitt, Angabe } from '@/components/shared/AkteAbschnitt'
 import { Button } from '@/components/ui/button'
 import { Input, Textarea } from '@/components/ui/input'
-import { formatDatum, formatDatumZeit } from '@/lib/format'
+import { formatDatum, formatDatumZeit, heuteIso } from '@/lib/format'
 import { useAktion } from '../hooks/useAktion'
 import { bestellungAendern } from '../services/bestellungen'
 import type { Bestellung } from '../types'
@@ -73,7 +73,7 @@ export function BestellAngaben({ bestellung: b }: { bestellung: Bestellung }) {
                 size="sm"
                 variant="secondary"
                 onClick={() => {
-                  void aus(() => bestellungAendern(b.id, { bestaetigt_am: new Date().toISOString().slice(0, 10) }))
+                  void aus(() => bestellungAendern(b.id, { bestaetigt_am: heuteIso() }))
                 }}
               >
                 {t('einkauf.abErhalten')}
