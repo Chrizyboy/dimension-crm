@@ -19866,6 +19866,7 @@ export type Database = {
           abgrenzung: Json | null
           ablage_fehler: string | null
           ablage_jahr: number | null
+          ablage_ordner: string | null
           ablage_url: string | null
           an_abaninja: boolean | null
           bestellung_id: string | null
@@ -23114,10 +23115,12 @@ export type Database = {
       eingang_ablage_offen: {
         Args: { p_limit: number }
         Returns: {
+          bibliothek: string
           dateiname: string
           id: string
           item_id: string
           jahr: number
+          ordner: string
           speicher_pfad: string
         }[]
       }
